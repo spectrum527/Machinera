@@ -36,14 +36,14 @@ def spawn(directory, side, port, manifest, rejecting=None):
     if rejecting:
         original, variant = (manifest[key] for key in ("productionClasses", "mismatchClasses"))
         ids = env["MOD_CLASSES"].split(os.pathsep)
-        if ids.count("ic2%%" + original) != 1:
+        if ids.count("mhera%%" + original) != 1:
             raise AssertionError("Cannot locate the production Forge registrar in the client mod list")
         swapped = os.pathsep.join(
-            "ic2%%" + variant if entry == "ic2%%" + original else entry for entry in ids)
+            "mhera%%" + variant if entry == "mhera%%" + original else entry for entry in ids)
         env["MOD_CLASSES"] = swapped
         prefix = "-Dfml.modFolders="
         jvm = [prefix + os.pathsep.join(
-            "ic2%%" + variant if entry == "ic2%%" + original else entry
+            "mhera%%" + variant if entry == "mhera%%" + original else entry
             for entry in arg[len(prefix):].split(os.pathsep))
             if arg.startswith(prefix) else arg for arg in jvm]
         classpath = os.pathsep.join(variant if entry == original else entry
