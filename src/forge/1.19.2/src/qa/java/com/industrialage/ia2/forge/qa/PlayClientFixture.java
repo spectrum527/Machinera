@@ -404,7 +404,7 @@ final class PlayClientFixture {
                             .findFirst()
                             .orElseThrow()
                             .onPress();
-            case "reload-config" -> mc.player.commandUnsigned("ic2 config reload");
+            case "reload-config" -> mc.player.commandUnsigned("mhera config reload");
             case "values" -> mc.player.commandUnsigned("ic2accept values");
             case "menu" -> mc.player.commandUnsigned("ic2accept menu");
             case "use-native-machine" ->

@@ -29,7 +29,8 @@ final class PlatformWorldConfig {
 
     static void verify(String phase, MinecraftServer server, ConfigFacade config)
             throws IOException {
-        var file = server.getWorldPath(LevelResource.ROOT).resolve("serverconfig/ic2-server.toml");
+        var file =
+                server.getWorldPath(LevelResource.ROOT).resolve("serverconfig/mhera-server.toml");
         var trace = new ArrayList<String>();
         var initial = config.current().orElseThrow();
         if ("write".equals(phase)) {
@@ -146,7 +147,8 @@ final class PlatformWorldConfig {
     private static void expectCommand(MinecraftServer server, int permission, boolean expected) {
         var source = server.createCommandSourceStack().withPermission(permission);
         try {
-            int result = server.getCommands().getDispatcher().execute("ic2 config reload", source);
+            int result =
+                    server.getCommands().getDispatcher().execute("mhera config reload", source);
             if ((result > 0) != expected) {
                 throw new AssertionError(
                         "Unexpected reload result at permission " + permission + ": " + result);

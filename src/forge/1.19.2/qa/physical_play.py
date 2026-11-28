@@ -197,7 +197,7 @@ def normal(client):
     resource_checks(client)
     client.act("esc")
     client.check("status-esc", lambda s: not s["screen"])
-    file = session.directory / "server/world/serverconfig/ic2-server.toml"
+    file = session.directory / "server/world/serverconfig/mhera-server.toml"
     change_config(file, 0.25, 5000)
     client.chat_result("reload-config", "non-operator-denied",
                        lambda msg: "Unknown" in msg or "permission" in msg.lower() or "HERE" in msg)

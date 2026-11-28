@@ -55,7 +55,7 @@ def boot(directory, command, phase):
                   "scoreboard objectives add mhera_p2 dummy"])
         send(["execute if block 0 80 0 minecraft:emerald_block run say IC2_P2_WORLD_OK"])
         wait_for("[Server] IC2_P2_WORLD_OK")
-        send(["execute store success score reload mhera_p2 run ic2 config reload",
+        send(["execute store success score reload mhera_p2 run mhera config reload",
               "execute if score reload mhera_p2 matches 1 run say IC2_P2_RELOAD_OK"])
         wait_for("[Server] IC2_P2_RELOAD_OK")
         send(["save-all flush", "stop"])
@@ -105,7 +105,7 @@ def main():
         if digest(installed) != fingerprint:
             raise RuntimeError("Installed JAR changed between runs")
         pids.append(boot(args.directory, command, phase))
-        if not (args.directory / "world/serverconfig/ic2-server.toml").is_file():
+        if not (args.directory / "world/serverconfig/mhera-server.toml").is_file():
             raise RuntimeError("Missing per-world IC2 server configuration")
     result = {"minecraft": "1.19.2", "forge": "43.5.0", "sha256": fingerprint,
               "pids": pids, "server_exits": [0, 0], "config_reloads": 2,
