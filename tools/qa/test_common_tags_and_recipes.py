@@ -18,7 +18,7 @@ AUX_ITEM_MODELS = frozenset({
 })
 DUAL_INTEROP_FLUIDS = frozenset({"steam", "superheated_steam", "biogas", "creosote"})
 REDUNDANT_DEEPSLATE_ORES = frozenset({
-    "ic2:deepslate_tin_ore", "ic2:deepslate_lead_ore", "ic2:deepslate_uranium_ore",
+    "mhera:deepslate_tin_ore", "mhera:deepslate_lead_ore", "mhera:deepslate_uranium_ore",
 })
 
 
@@ -57,8 +57,8 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                     out = Path(tmp) / "pack"
                     _generate_pack(target, out, logistics=logistics)
 
-                    items = {p.stem for p in (out / "assets/ic2/models/item").glob("*.json")} - AUX_ITEM_MODELS
-                    blocks = {p.stem for p in (out / "assets/ic2/blockstates").glob("*.json")}
+                    items = {p.stem for p in (out / "assets/mhera/models/item").glob("*.json")} - AUX_ITEM_MODELS
+                    blocks = {p.stem for p in (out / "assets/mhera/blockstates").glob("*.json")}
 
                     tag_graph = {}
                     all_tag_keys = set()
@@ -106,8 +106,8 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                             required = entry.get("required", True) if isinstance(entry, dict) else True
                             if vid.startswith("#"):
                                 tag_graph[node].append((t_kind, vid[1:], required))
-                            elif required and vid.startswith("ic2:"):
-                                short = vid[4:]
+                            elif required and vid.startswith("mhera:"):
+                                short = vid.removeprefix("mhera:")
                                 if t_kind == item_dir and short not in items:
                                     dangling.append((rel, vid))
                                 elif t_kind == block_dir and short not in blocks:
@@ -140,7 +140,7 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                             check_cycle(node)
 
                     # Recipe invariants: syntax, 0 duplicates, 0 redundant deepslate smelting, blasting coverage
-                    recipes_root = out / "data/ic2" / recipe_dir
+                    recipes_root = out / "data/mhera" / recipe_dir
                     by_sig = collections.defaultdict(list)
                     blasting_count = 0
                     for file in sorted(recipes_root.rglob("*.json")):
@@ -189,33 +189,33 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         return json.loads(path.read_text(encoding="utf-8"))
 
                     # Shears loot table + crop_harvester recipe
-                    leaves_loot = read_json(f"data/ic2/{loot_dir}/blocks/rubber_leaves.json")
+                    leaves_loot = read_json(f"data/mhera/{loot_dir}/blocks/rubber_leaves.json")
                     shears_term = leaves_loot["pools"][0]["entries"][0]["children"][0]["conditions"][0]["terms"][0]
                     expected_pred = {"tag": "forge:shears"} if forge else {"items": "#c:tools/shear"}
                     self.assertEqual(shears_term["predicate"], expected_pred)
 
-                    harvester = read_json(f"data/ic2/{recipe_dir}/industry/shaped/crop_harvester.json")
+                    harvester = read_json(f"data/mhera/{recipe_dir}/industry/shaped/crop_harvester.json")
                     harvester_vals = {_ingredient_value(v) for v in harvester["key"].values()}
                     self.assertIn("#forge:shears" if forge else "#c:tools/shear", harvester_vals)
                     self.assertIn(f"#{ns}:circuits/basic", harvester_vals)
 
                     # rubber_boots wool, batch_crafter wrench, electric_wrench direct wrench
-                    boots = read_json(f"data/ic2/{recipe_dir}/industry/shaped/rubber_boots.json")
+                    boots = read_json(f"data/mhera/{recipe_dir}/industry/shaped/rubber_boots.json")
                     self.assertIn("#minecraft:wool", {_ingredient_value(v) for v in boots["key"].values()})
 
-                    crafter = read_json(f"data/ic2/{recipe_dir}/industry/shaped/batch_crafter.json")
+                    crafter = read_json(f"data/mhera/{recipe_dir}/industry/shaped/batch_crafter.json")
                     crafter_vals = {_ingredient_value(v) for v in crafter["key"].values()}
                     self.assertIn(f"#{ns}:tools/wrench", crafter_vals)
                     self.assertIn(f"#{ns}:circuits/advanced", crafter_vals)
 
-                    ewrench = read_json(f"data/ic2/{recipe_dir}/industry/shapeless/electric_wrench.json")
-                    self.assertIn("ic2:wrench", [_ingredient_value(v) for v in ewrench["ingredients"]])
+                    ewrench = read_json(f"data/mhera/{recipe_dir}/industry/shapeless/electric_wrench.json")
+                    self.assertIn("mhera:wrench", [_ingredient_value(v) for v in ewrench["ingredients"]])
 
                     # rubber_logs replaces book/ingredient_280; book/ingredient_79 uses mapped tags
-                    self.assertFalse((out / f"data/ic2/tags/{item_dir}/book/ingredient_280.json").exists())
-                    rplanks = read_json(f"data/ic2/{recipe_dir}/industry/shapeless/rubber_planks.json")
-                    self.assertEqual([_ingredient_value(v) for v in rplanks["ingredients"]], ["#ic2:rubber_logs"])
-                    ing79 = read_json(f"data/ic2/tags/{item_dir}/book/ingredient_79.json")["values"]
+                    self.assertFalse((out / f"data/mhera/tags/{item_dir}/book/ingredient_280.json").exists())
+                    rplanks = read_json(f"data/mhera/{recipe_dir}/industry/shapeless/rubber_planks.json")
+                    self.assertEqual([_ingredient_value(v) for v in rplanks["ingredients"]], ["#mhera:rubber_logs"])
+                    ing79 = read_json(f"data/mhera/tags/{item_dir}/book/ingredient_79.json")["values"]
                     ing79_ids = {v["id"] for v in ing79}
                     self.assertIn(f"#{ns}:storage_blocks/iron", ing79_ids)
                     self.assertIn("#forge:obsidian" if forge else "#c:obsidians", ing79_ids)
@@ -237,8 +237,8 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
 
                     reloc = set(read_json(f"data/{ns}/tags/{block_dir}/relocation_not_supported.json")["values"])
                     for block_id in (
-                        "ic2:nuclear_reactor", "ic2:coke_kiln", "ic2:personal_chest",
-                        "ic2:wooden_storage_box", "ic2:macerator", "ic2:batbox", "ic2:mfsu",
+                        "mhera:nuclear_reactor", "mhera:coke_kiln", "mhera:personal_chest",
+                        "mhera:wooden_storage_box", "mhera:macerator", "mhera:batbox", "mhera:mfsu",
                     ):
                         self.assertIn(block_id, reloc)
 
@@ -248,7 +248,7 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         self.assertIn(f"#{ns}:buckets/{fluid}", buckets)
                         self.assertEqual(
                             read_json(f"data/{ns}/tags/{item_dir}/buckets/{fluid}.json")["values"],
-                            [f"ic2:{fluid}_bucket"],
+                            [f"mhera:{fluid}_bucket"],
                         )
 
                     # Rubber wood block/item symmetry & boats
@@ -263,16 +263,16 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         read_json(f"data/minecraft/tags/{item_dir}/{mc_tag}.json")
                     self.assertEqual(
                         read_json(f"data/minecraft/tags/{item_dir}/boats.json")["values"],
-                        ["ic2:rubber_boat"],
+                        ["mhera:rubber_boat"],
                     )
                     if not forge:
                         self.assertEqual(
                             read_json(f"data/c/tags/{block_dir}/stripped_logs.json")["values"],
-                            ["ic2:stripped_rubber_log"],
+                            ["mhera:stripped_rubber_log"],
                         )
                         self.assertEqual(
                             read_json(f"data/c/tags/{item_dir}/stripped_woods.json")["values"],
-                            ["ic2:stripped_rubber_wood"],
+                            ["mhera:stripped_rubber_wood"],
                         )
                         # Enchantable checks on 1.21.1 vs 26.x
                         read_json("data/minecraft/tags/item/enchantable/mining.json")

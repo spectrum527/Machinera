@@ -38,7 +38,7 @@ final class NativeMount {
     static ItemStack electricJetpack() {
         return new ItemStack(
                 BuiltInRegistries.ITEM.getValue(
-                        Identifier.fromNamespaceAndPath("ic2", "electric_jetpack")));
+                        Identifier.fromNamespaceAndPath("mhera", "electric_jetpack")));
     }
 
     private static final class AttachRecipe extends CustomRecipe {

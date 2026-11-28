@@ -23,7 +23,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class MatterGameTests {
     private MatterGameTests() {}
@@ -40,7 +40,7 @@ public final class MatterGameTests {
         world.setBlockAndUpdate(
                 source, block("mfsu").defaultBlockState().setValue(facing, Direction.EAST));
         var charged = machine(helper, source).saveWithoutMetadata();
-        charged.putDouble("ic2_energy", 3_600_000);
+        charged.putDouble("mhera_energy", 3_600_000);
         machine(helper, source).load(charged);
         for (var cable :
                 new BlockPos[] {
@@ -60,7 +60,7 @@ public final class MatterGameTests {
                 helper,
                 scans.insertItem(0, new ItemStack(Items.COBBLESTONE), false).isEmpty(),
                 "Accepted one real cobblestone through the native scanning port");
-        var uu = ForgeRegistries.FLUIDS.getValue(ResourceLocation.parse("ic2:uu_matter"));
+        var uu = ForgeRegistries.FLUIDS.getValue(ResourceLocation.parse("mhera:uu_matter"));
         var intake =
                 machine(helper, duplicator)
                         .getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP)
@@ -81,7 +81,7 @@ public final class MatterGameTests {
                                 helper,
                                 machine(helper, scanner)
                                                 .saveWithoutMetadata()
-                                                .getInt("ic2_progress")
+                                                .getInt("mhera_progress")
                                         < 3300,
                                 "The native scanner did not finish before 3300 working ticks"));
         helper.runAtTickTime(
@@ -90,7 +90,7 @@ public final class MatterGameTests {
                     var finished = machine(helper, scanner).saveWithoutMetadata();
                     check(
                             helper,
-                            finished.getInt("ic2_progress") == 3300
+                            finished.getInt("mhera_progress") == 3300
                                     && patternItem(finished)
                                             .getString("id")
                                             .equals("minecraft:cobblestone"),
@@ -122,7 +122,7 @@ public final class MatterGameTests {
                                     && single.getCount() == 1
                                     && machine(helper, duplicator)
                                                     .saveWithoutMetadata()
-                                                    .getInt("ic2_mode")
+                                                    .getInt("mhera_mode")
                                             == 0,
                             "Single mode produced one item and stopped");
                     useOn(helper, operator, duplicator, Direction.NORTH, ItemStack.EMPTY);
@@ -143,7 +143,7 @@ public final class MatterGameTests {
                     useOn(helper, operator, duplicator, Direction.NORTH, ItemStack.EMPTY);
                     check(
                             helper,
-                            machine(helper, duplicator).saveWithoutMetadata().getInt("ic2_mode")
+                            machine(helper, duplicator).saveWithoutMetadata().getInt("mhera_mode")
                                     == 0,
                             "Player stopped replication and the mode persisted");
                     helper.succeed();

@@ -2,7 +2,7 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "ic2:solar_helmet"
+        "texture": "mhera:solar_helmet"
       }
     ]
   }

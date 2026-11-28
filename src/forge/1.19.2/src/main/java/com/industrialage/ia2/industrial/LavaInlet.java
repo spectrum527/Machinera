@@ -35,7 +35,7 @@ final class LavaInlet implements IFluidHandler {
         return tank == null
                 ? FluidStack.EMPTY
                 : WorkshopPlatform.fluid(
-                        slot == 0 ? "ic2:coolant" : "ic2:hot_coolant",
+                        slot == 0 ? "mhera:coolant" : "mhera:hot_coolant",
                         tank.coolantAmount(slot == 1));
     }
 
@@ -77,6 +77,6 @@ final class LavaInlet implements IFluidHandler {
             tank.hotCoolant -= removed;
             tank.setChanged();
         }
-        return WorkshopPlatform.fluid("ic2:hot_coolant", removed);
+        return WorkshopPlatform.fluid("mhera:hot_coolant", removed);
     }
 }

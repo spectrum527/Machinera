@@ -34,7 +34,8 @@ final class PlatformWorldServices {
 
     PlatformWorldServices(NeoForgePlatform host, Handle<? extends Block> block) {
         this.host = host;
-        var port = BlockCapability.createSided(ResourceLocation.parse("ic2:qa_side"), String.class);
+        var port =
+                BlockCapability.createSided(ResourceLocation.parse("mhera:qa_side"), String.class);
         host.blockCapabilities()
                 .registerBlock(
                         PORT,
@@ -48,7 +49,7 @@ final class PlatformWorldServices {
                         block);
         var bad =
                 BlockCapability.createSided(
-                        ResourceLocation.parse("ic2:qa_bad_side"), Integer.class);
+                        ResourceLocation.parse("mhera:qa_bad_side"), Integer.class);
         host.blockCapabilities().registerBlock(BAD, bad, wrongTypeProvider(), block);
     }
 

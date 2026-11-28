@@ -32,7 +32,7 @@ final class InstalledWaterFixture {
     private void start(ServerStartedEvent event) {
         var server = event.getServer();
         try {
-            var jar = ModList.get().getModFileById("ic2").getFile().getFilePath();
+            var jar = ModList.get().getModFileById("mhera").getFile().getFilePath();
             check(
                     "production-jar-loaded",
                     Files.isSameFile(jar, Path.of("mods", jar.getFileName().toString())));

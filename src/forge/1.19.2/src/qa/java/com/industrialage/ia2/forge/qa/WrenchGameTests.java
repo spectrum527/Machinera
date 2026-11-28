@@ -9,7 +9,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Native 1.19.2 wrench fixture. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class WrenchGameTests {
     private WrenchGameTests() {}

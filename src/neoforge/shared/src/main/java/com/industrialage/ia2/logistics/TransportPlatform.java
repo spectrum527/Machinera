@@ -31,12 +31,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** NeoForge registration and native capability entry points for the transport network. */
 public final class TransportPlatform {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
-            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "ic2");
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mhera");
 
     private static final List<DeferredBlock<TransportBlock>> DEVICES = new ArrayList<>();
     private static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransportNode>> TYPE =

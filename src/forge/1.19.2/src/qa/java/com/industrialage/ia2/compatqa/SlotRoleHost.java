@@ -42,6 +42,6 @@ final class SlotRoleHost {
     }
 
     static void wear(ItemStack stack, int value) {
-        stack.getOrCreateTag().putInt("ic2_reactor_use", value);
+        stack.getOrCreateTag().putInt("mhera_reactor_use", value);
     }
 }

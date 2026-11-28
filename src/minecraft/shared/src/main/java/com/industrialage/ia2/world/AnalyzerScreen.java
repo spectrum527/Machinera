@@ -13,40 +13,41 @@ final class AnalyzerScreen extends AuthoredScreen<AnalyzerMenu> {
     @Override
     protected void paint(PanelCanvas c) {
         c.background("guicropnalyzer", 176, 223);
-        c.text(Component.translatable("item.ic2.cropnalyzer"), 88, 9, 0xff303030, true);
+        c.text(Component.translatable("item.mhera.cropnalyzer"), 88, 9, 0xff303030, true);
         var seed = CropSeed.read(menu.getSlot(1).getItem());
         if (seed == null) seed = CropSeed.read(menu.getSlot(0).getItem());
         if (seed != null) {
             int stage = seed.genes().scan();
             c.text(
-                    Component.translatable("ic2.world.analyzer.stage", stage),
+                    Component.translatable("mhera.world.analyzer.stage", stage),
                     14,
                     39,
                     0xffb6e8e7,
                     false);
             if (stage > 0)
                 c.text(
-                        Component.translatable("block.ic2." + seed.crop().path()),
+                        Component.translatable("block.mhera." + seed.crop().path()),
                         14,
                         54,
                         0xffb6e8e7,
                         false);
             if (stage >= 4) {
                 c.text(
-                        Component.translatable("ic2.world.analyzer.growth", seed.genes().growth()),
+                        Component.translatable(
+                                "mhera.world.analyzer.growth", seed.genes().growth()),
                         14,
                         70,
                         0xffb6e8e7,
                         false);
                 c.text(
-                        Component.translatable("ic2.world.analyzer.gain", seed.genes().gain()),
+                        Component.translatable("mhera.world.analyzer.gain", seed.genes().gain()),
                         14,
                         83,
                         0xffb6e8e7,
                         false);
                 c.text(
                         Component.translatable(
-                                "ic2.world.analyzer.resistance", seed.genes().resistance()),
+                                "mhera.world.analyzer.resistance", seed.genes().resistance()),
                         14,
                         96,
                         0xffb6e8e7,

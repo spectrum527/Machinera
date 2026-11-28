@@ -31,8 +31,8 @@ def check_magnetizer(client, command, server_log, height_key="height"):
     for instruction in ("forceload add 32 32 47 47", "gamemode survival " + player,
                         f"item replace entity {player} armor.feet with minecraft:air",
                         "fill 36 149 32 40 149 36 minecraft:stone",
-                        f"setblock {location} ic2:magnetizer",
-                        "fill 39 150 34 39 163 34 ic2:iron_fence",
+                        f"setblock {location} mhera:magnetizer",
+                        "fill 39 150 34 39 163 34 mhera:iron_fence",
                         f"tp {player} 38.5 {floor} 34.5"):
         command(instruction)
     client.check("magnetizer-standing", lambda state: abs(state.get(height_key, 0) - floor) < 0.02, 15)

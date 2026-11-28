@@ -17,7 +17,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Forge sided pipe nozzle operations and saturation in a standard flat GameTest. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class NozzleGameTests {
     private NozzleGameTests() {}

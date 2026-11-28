@@ -123,16 +123,16 @@ final class EcosystemLiveChecks {
                     BuiltInRegistries.ITEM.keySet().stream()
                             .anyMatch(
                                     id ->
-                                            id.getNamespace().equals("ic2")
+                                            id.getNamespace().equals("mhera")
                                                     && id.getPath().equals("copper_ingot"));
             boolean hasBiogasCell =
                     BuiltInRegistries.ITEM.keySet().stream()
                             .anyMatch(
                                     id ->
-                                            id.getNamespace().equals("ic2")
+                                            id.getNamespace().equals("mhera")
                                                     && id.getPath().equals("biogas_cell"));
-            require(!hasCopperIngot, "ic2:copper_ingot must be absent from item registry");
-            require(hasBiogasCell, "ic2:biogas_cell must be registered");
+            require(!hasCopperIngot, "mhera:copper_ingot must be absent from item registry");
+            require(hasBiogasCell, "mhera:biogas_cell must be registered");
 
             // 2. Native rotor durabilities & steam_turbine unbreakable
             var expectedDurabilities =

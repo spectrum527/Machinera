@@ -15,7 +15,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Runs the storage matrix as a native Forge GameTest. */
-@GameTestHolder("ic2_storage")
+@GameTestHolder("mhera_storage")
 @PrefixGameTestTemplate(false)
 public final class StorageGameTests {
     private StorageGameTests() {}

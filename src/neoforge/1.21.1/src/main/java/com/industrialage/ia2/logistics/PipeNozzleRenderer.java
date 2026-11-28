@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
 /** Draws installed pipe sockets, smoothly gliding items, and flowing fluids on 1.21.1 clients. */
-@EventBusSubscriber(modid = "ic2", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "mhera", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNode> {
     private static final RenderType BRONZE = layer("bronze");
     private static final RenderType STEEL = layer("steel");
@@ -40,7 +40,7 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
     private static RenderType layer(String alloy) {
         return RenderType.entityCutout(
                 ResourceLocation.fromNamespaceAndPath(
-                        "ic2", "textures/blocks/transport/" + alloy + "/nozzle.png"));
+                        "mhera", "textures/blocks/transport/" + alloy + "/nozzle.png"));
     }
 
     /** Registers the client renderer for the existing pipe block entity. */

@@ -52,11 +52,11 @@ def boot(directory, command, phase):
         wait_for(')! For help')
         if phase == "write":
             send(["forceload add 0 0", "setblock 0 80 0 minecraft:emerald_block",
-                  "scoreboard objectives add ic2_p2 dummy"])
+                  "scoreboard objectives add mhera_p2 dummy"])
         send(["execute if block 0 80 0 minecraft:emerald_block run say IC2_P2_WORLD_OK"])
         wait_for("[Server] IC2_P2_WORLD_OK")
-        send(["execute store success score reload ic2_p2 run ic2 config reload",
-              "execute if score reload ic2_p2 matches 1 run say IC2_P2_RELOAD_OK"])
+        send(["execute store success score reload mhera_p2 run ic2 config reload",
+              "execute if score reload mhera_p2 matches 1 run say IC2_P2_RELOAD_OK"])
         wait_for("[Server] IC2_P2_RELOAD_OK")
         send(["save-all flush", "stop"])
         if process.wait(timeout=90) != 0:

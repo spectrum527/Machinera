@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.LiquidBlock;
 /** Server-side transport, electrolysis and heat-to-power machine cycles. */
 final class WorkshopDevices {
     private static final String WATER = "minecraft:water";
-    static final String HYDROGEN = "ic2:hydrogen";
-    static final String OXYGEN = "ic2:oxygen";
+    static final String HYDROGEN = "mhera:hydrogen";
+    static final String OXYGEN = "mhera:oxygen";
     static final int ELECTROLYSIS_WATER = 40;
     static final int ELECTROLYSIS_HYDROGEN = 26;
     static final int ELECTROLYSIS_OXYGEN = 13;

@@ -134,7 +134,7 @@ final class GearChecks {
                                 BuiltInRegistries.DATA_COMPONENT_TYPE
                                         .getKey(type)
                                         .toString()
-                                        .equals("ic2:saber_active"));
+                                        .equals("mhera:saber_active"));
     }
 
     boolean tick(ServerLevel level, BiConsumer<String, Boolean> check) {
@@ -185,7 +185,7 @@ final class GearChecks {
                                     .useItem(player, level, item, InteractionHand.MAIN_HAND)
                                     .consumesAction()
                             && item.isEmpty());
-            String type = "ic2:" + names[i];
+            String type = "mhera:" + names[i];
             check.accept(
                     "entity-" + names[i],
                     level.getEntitiesOfClass(
@@ -239,7 +239,7 @@ final class GearChecks {
                                 BuiltInRegistries.ENTITY_TYPE
                                         .getKey(entity.getType())
                                         .toString()
-                                        .equals("ic2:" + kind))
+                                        .equals("mhera:" + kind))
                 .size();
     }
 
@@ -300,7 +300,7 @@ final class GearChecks {
                                 BuiltInRegistries.ENTITY_TYPE
                                         .getKey(entity.getType())
                                         .toString()
-                                        .equals("ic2:laser_bullet"))
+                                        .equals("mhera:laser_bullet"))
                 .size();
     }
 
@@ -313,7 +313,7 @@ final class GearChecks {
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(type)
                                                 .toString()
-                                                .equals("ic2:laser_mode"))
+                                                .equals("mhera:laser_mode"))
                         .findFirst()
                         .orElseThrow();
     }
@@ -338,7 +338,7 @@ final class GearChecks {
                                         BuiltInRegistries.FLUID
                                                 .getKey(fluid)
                                                 .toString()
-                                                .equals("ic2:biogas"))
+                                                .equals("mhera:biogas"))
                         .findFirst()
                         .orElseThrow();
         NativeTransferAccess.fill(level, pos, Direction.UP, new FluidStack(biogas, 1_000), false);

@@ -68,106 +68,107 @@ final class Ic2RecipeCatalog {
             List.of(
                     category(
                             "macerator",
-                            "ic2:macerator",
-                            List.of("ic2:macerator"),
+                            "mhera:macerator",
+                            List.of("mhera:macerator"),
                             SourceKind.PROCESSING),
                     category(
                             "extractor",
-                            "ic2:extractor",
-                            List.of("ic2:extractor"),
+                            "mhera:extractor",
+                            List.of("mhera:extractor"),
                             SourceKind.PROCESSING),
                     category(
                             "compressor",
-                            "ic2:compressor",
-                            List.of("ic2:compressor"),
+                            "mhera:compressor",
+                            List.of("mhera:compressor"),
                             SourceKind.PROCESSING),
                     category(
                             "metal_former_rolling",
-                            "ic2:metal_former",
-                            List.of("ic2:metal_former"),
+                            "mhera:metal_former",
+                            List.of("mhera:metal_former"),
                             SourceKind.WORKSHOP),
                     category(
                             "metal_former_extruding",
-                            "ic2:metal_former",
-                            List.of("ic2:metal_former"),
+                            "mhera:metal_former",
+                            List.of("mhera:metal_former"),
                             SourceKind.WORKSHOP),
                     category(
                             "metal_former_cutting",
-                            "ic2:metal_former",
-                            List.of("ic2:metal_former"),
+                            "mhera:metal_former",
+                            List.of("mhera:metal_former"),
                             SourceKind.WORKSHOP),
                     category(
                             "ore_washer",
-                            "ic2:ore_washing_plant",
-                            List.of("ic2:ore_washing_plant"),
+                            "mhera:ore_washing_plant",
+                            List.of("mhera:ore_washing_plant"),
                             SourceKind.WORKSHOP),
                     category(
                             "centrifuge",
-                            "ic2:centrifuge",
-                            List.of("ic2:centrifuge"),
+                            "mhera:centrifuge",
+                            List.of("mhera:centrifuge"),
                             SourceKind.WORKSHOP),
                     category(
                             "blast_furnace",
-                            "ic2:blast_furnace",
-                            List.of("ic2:blast_furnace"),
+                            "mhera:blast_furnace",
+                            List.of("mhera:blast_furnace"),
                             SourceKind.WORKSHOP),
                     category(
                             "block_cutter",
-                            "ic2:block_cutter",
-                            List.of("ic2:block_cutter"),
+                            "mhera:block_cutter",
+                            List.of("mhera:block_cutter"),
                             SourceKind.WORKSHOP),
                     category(
                             "canner_bottle",
-                            "ic2:canner",
-                            List.of("ic2:canner", "ic2:solid_canner", "ic2:classic_canner"),
+                            "mhera:canner",
+                            List.of("mhera:canner", "mhera:solid_canner", "mhera:classic_canner"),
                             SourceKind.WORKSHOP),
                     category(
                             "canner_enrich",
-                            "ic2:canner",
-                            List.of("ic2:canner"),
+                            "mhera:canner",
+                            List.of("mhera:canner"),
                             SourceKind.CANNER_ENRICH),
                     blockCategory(
                             "coke_kiln",
                             "coke_kiln",
-                            List.of("ic2:coke_kiln"),
+                            List.of("mhera:coke_kiln"),
                             SourceKind.COKE_KILN),
                     blockCategory(
-                            "recycler", "recycler", List.of("ic2:recycler"), SourceKind.RECYCLER),
+                            "recycler", "recycler", List.of("mhera:recycler"), SourceKind.RECYCLER),
                     blockCategory(
                             "electrolyzer",
                             "electrolyzer",
-                            List.of("ic2:electrolyzer", "ic2:classic_electrolyzer"),
+                            List.of("mhera:electrolyzer", "mhera:classic_electrolyzer"),
                             SourceKind.ELECTROLYZER),
                     blockCategory(
                             "fermenter",
                             "fermenter",
-                            List.of("ic2:fermenter"),
+                            List.of("mhera:fermenter"),
                             SourceKind.FERMENTER),
                     blockCategory(
                             "mass_fabricator",
                             "mass_fabricator",
                             List.of(
-                                    "ic2:mass_fabricator",
-                                    "ic2:classic_mass_fabricator",
-                                    "ic2:matter_generator"),
+                                    "mhera:mass_fabricator",
+                                    "mhera:classic_mass_fabricator",
+                                    "mhera:matter_generator"),
                             SourceKind.MASS_FABRICATOR),
                     blockCategory(
                             "uu_assembly",
                             "uu_assembly_bench",
-                            List.of("ic2:uu_assembly_bench"),
+                            List.of("mhera:uu_assembly_bench"),
                             SourceKind.UU_ASSEMBLY));
 
     private Ic2RecipeCatalog() {}
 
     private static CategorySpec category(
             String id, String iconItemId, List<String> catalysts, SourceKind source) {
-        return new CategorySpec(id, "jei.ic2.category." + id, false, iconItemId, catalysts, source);
+        return new CategorySpec(
+                id, "jei.mhera.category." + id, false, iconItemId, catalysts, source);
     }
 
     private static CategorySpec blockCategory(
             String id, String blockPath, List<String> catalysts, SourceKind source) {
         return new CategorySpec(
-                id, "block.ic2." + blockPath, true, "ic2:" + blockPath, catalysts, source);
+                id, "block.mhera." + blockPath, true, "mhera:" + blockPath, catalysts, source);
     }
 
     static Map<CategorySpec, List<MachineRecipe>> buildAll() {
@@ -252,7 +253,7 @@ final class Ic2RecipeCatalog {
             } else if (categoryId.equals("blast_furnace")) {
                 int duration = recipe.requirements().getOrDefault("duration", 6000);
                 int perTick = recipe.requirements().getOrDefault("fluid", 1);
-                addFluidIfRegistered(fluidInputs, "ic2:air", Math.max(1, duration * perTick));
+                addFluidIfRegistered(fluidInputs, "mhera:air", Math.max(1, duration * perTick));
             }
             result.add(
                     new MachineRecipe(
@@ -304,31 +305,31 @@ final class Ic2RecipeCatalog {
     private static List<MachineRecipe> cokeKilnRecipes(Map<String, List<Item>> tagCache) {
         var result = new ArrayList<MachineRecipe>();
         var coal = resolveInput("minecraft:coal", 1, tagCache);
-        var coke = WorkshopPlatform.itemStack("ic2:coke", 1);
+        var coke = WorkshopPlatform.itemStack("mhera:coke", 1);
         if (coal != null
                 && !coke.isEmpty()
-                && !WorkshopPlatform.fluid("ic2:creosote", 500).isEmpty()) {
+                && !WorkshopPlatform.fluid("mhera:creosote", 500).isEmpty()) {
             result.add(
                     new MachineRecipe(
                             "coke_kiln_coal",
                             List.of(coal),
                             List.of(),
                             List.of(coke),
-                            List.of(new FluidAmount("ic2:creosote", 500)),
+                            List.of(new FluidAmount("mhera:creosote", 500)),
                             "1200t"));
         }
         var logs = resolveInput("#minecraft:logs", 1, tagCache);
         var charcoal = WorkshopPlatform.itemStack("minecraft:charcoal", 1);
         if (logs != null
                 && !charcoal.isEmpty()
-                && !WorkshopPlatform.fluid("ic2:creosote", 250).isEmpty()) {
+                && !WorkshopPlatform.fluid("mhera:creosote", 250).isEmpty()) {
             result.add(
                     new MachineRecipe(
                             "coke_kiln_logs",
                             List.of(logs),
                             List.of(),
                             List.of(charcoal),
-                            List.of(new FluidAmount("ic2:creosote", 250)),
+                            List.of(new FluidAmount("mhera:creosote", 250)),
                             "1200t"));
         }
         return result;
@@ -337,7 +338,7 @@ final class Ic2RecipeCatalog {
     private static List<MachineRecipe> recyclerRecipes(Map<String, List<Item>> tagCache) {
         var result = new ArrayList<MachineRecipe>();
         var sample = resolveInput("#forge:cobblestone", 1, tagCache);
-        var scrap = WorkshopPlatform.itemStack("ic2:scrap", 1);
+        var scrap = WorkshopPlatform.itemStack("mhera:scrap", 1);
         if (sample != null && !scrap.isEmpty()) {
             result.add(
                     new MachineRecipe(
@@ -354,7 +355,7 @@ final class Ic2RecipeCatalog {
             if (!stack.isEmpty()) excluded.add(stack.getItem());
         }
         for (String tag :
-                List.of("ic2:recycler_blacklist", "forge:glass_panes", "forge:rods/wooden")) {
+                List.of("mhera:recycler_blacklist", "forge:glass_panes", "forge:rods/wooden")) {
             excluded.addAll(resolveTagItems(tag, tagCache));
         }
         if (!excluded.isEmpty()) {
@@ -362,7 +363,7 @@ final class Ic2RecipeCatalog {
             result.add(
                     new MachineRecipe(
                             "recycler_blacklist",
-                            List.of(new ItemInput("ic2:recycler_blacklist", 1, stacks)),
+                            List.of(new ItemInput("mhera:recycler_blacklist", 1, stacks)),
                             List.of(),
                             List.of(),
                             List.of(),
@@ -374,8 +375,8 @@ final class Ic2RecipeCatalog {
     private static List<MachineRecipe> electrolyzerRecipes() {
         var result = new ArrayList<MachineRecipe>();
         if (!WorkshopPlatform.fluid("minecraft:water", 40).isEmpty()
-                && !WorkshopPlatform.fluid("ic2:hydrogen", 26).isEmpty()
-                && !WorkshopPlatform.fluid("ic2:oxygen", 13).isEmpty()) {
+                && !WorkshopPlatform.fluid("mhera:hydrogen", 26).isEmpty()
+                && !WorkshopPlatform.fluid("mhera:oxygen", 13).isEmpty()) {
             result.add(
                     new MachineRecipe(
                             "electrolyzer_water",
@@ -383,12 +384,12 @@ final class Ic2RecipeCatalog {
                             List.of(new FluidAmount("minecraft:water", 40)),
                             List.of(),
                             List.of(
-                                    new FluidAmount("ic2:hydrogen", 26),
-                                    new FluidAmount("ic2:oxygen", 13)),
+                                    new FluidAmount("mhera:hydrogen", 26),
+                                    new FluidAmount("mhera:oxygen", 13)),
                             ""));
         }
-        var waterCell = WorkshopPlatform.itemStack("ic2:water_cell", 1);
-        var elecCell = WorkshopPlatform.itemStack("ic2:electrolyzed_water_cell", 1);
+        var waterCell = WorkshopPlatform.itemStack("mhera:water_cell", 1);
+        var elecCell = WorkshopPlatform.itemStack("mhera:electrolyzed_water_cell", 1);
         if (!waterCell.isEmpty() && !elecCell.isEmpty()) {
             result.add(
                     new MachineRecipe(
@@ -412,25 +413,25 @@ final class Ic2RecipeCatalog {
 
     private static List<MachineRecipe> fermenterRecipes() {
         var result = new ArrayList<MachineRecipe>();
-        if (!WorkshopPlatform.fluid("ic2:biomass", 20).isEmpty()
-                && !WorkshopPlatform.fluid("ic2:biogas", 400).isEmpty()) {
+        if (!WorkshopPlatform.fluid("mhera:biomass", 20).isEmpty()
+                && !WorkshopPlatform.fluid("mhera:biogas", 400).isEmpty()) {
             result.add(
                     new MachineRecipe(
                             "fermenter_biogas",
                             List.of(),
-                            List.of(new FluidAmount("ic2:biomass", 20)),
+                            List.of(new FluidAmount("mhera:biomass", 20)),
                             List.of(),
-                            List.of(new FluidAmount("ic2:biogas", 400)),
+                            List.of(new FluidAmount("mhera:biogas", 400)),
                             "800 hU"));
-            var fertilizer = WorkshopPlatform.itemStack("ic2:fertilizer", 1);
+            var fertilizer = WorkshopPlatform.itemStack("mhera:fertilizer", 1);
             if (!fertilizer.isEmpty()) {
                 result.add(
                         new MachineRecipe(
                                 "fermenter_fertilizer",
                                 List.of(),
-                                List.of(new FluidAmount("ic2:biomass", 500)),
+                                List.of(new FluidAmount("mhera:biomass", 500)),
                                 List.of(fertilizer),
-                                List.of(new FluidAmount("ic2:biogas", 10_000)),
+                                List.of(new FluidAmount("mhera:biogas", 10_000)),
                                 "25x"));
             }
         }
@@ -439,10 +440,10 @@ final class Ic2RecipeCatalog {
 
     private static List<MachineRecipe> massFabricatorRecipes() {
         var result = new ArrayList<MachineRecipe>();
-        var scrap = WorkshopPlatform.itemStack("ic2:scrap", 1);
-        var scrapBox = WorkshopPlatform.itemStack("ic2:scrap_box", 1);
-        var uuItem = WorkshopPlatform.itemStack("ic2:uu_matter", 1);
-        boolean hasUuFluid = !WorkshopPlatform.fluid("ic2:uu_matter", 1).isEmpty();
+        var scrap = WorkshopPlatform.itemStack("mhera:scrap", 1);
+        var scrapBox = WorkshopPlatform.itemStack("mhera:scrap_box", 1);
+        var uuItem = WorkshopPlatform.itemStack("mhera:uu_matter", 1);
+        boolean hasUuFluid = !WorkshopPlatform.fluid("mhera:uu_matter", 1).isEmpty();
         if (!scrap.isEmpty() && !uuItem.isEmpty()) {
             result.add(
                     new MachineRecipe(
@@ -470,7 +471,7 @@ final class Ic2RecipeCatalog {
                             List.of(new ItemInput(null, 1, List.of(scrap.copy()))),
                             List.of(),
                             List.of(),
-                            List.of(new FluidAmount("ic2:uu_matter", 1)),
+                            List.of(new FluidAmount("mhera:uu_matter", 1)),
                             "150k amp"));
         }
         if (!scrapBox.isEmpty() && hasUuFluid) {
@@ -480,7 +481,7 @@ final class Ic2RecipeCatalog {
                             List.of(new ItemInput(null, 1, List.of(scrapBox.copy()))),
                             List.of(),
                             List.of(),
-                            List.of(new FluidAmount("ic2:uu_matter", 1)),
+                            List.of(new FluidAmount("mhera:uu_matter", 1)),
                             "1.35M amp"));
         }
         return result;
@@ -491,7 +492,7 @@ final class Ic2RecipeCatalog {
         int idx = 0;
         for (var entry : UuValues.allAssemblyRecipes()) {
             var template = WorkshopPlatform.itemStack(entry.templateId(), 1);
-            var uu = WorkshopPlatform.itemStack("ic2:uu_matter", entry.uuCost());
+            var uu = WorkshopPlatform.itemStack("mhera:uu_matter", entry.uuCost());
             var output = WorkshopPlatform.itemStack(entry.outputId(), entry.outputCount());
             if (!template.isEmpty() && !uu.isEmpty() && !output.isEmpty()) {
                 result.add(

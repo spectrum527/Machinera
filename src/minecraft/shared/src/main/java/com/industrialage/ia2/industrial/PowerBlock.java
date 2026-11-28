@@ -156,7 +156,7 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
             device.setChanged();
             player.sendSystemMessage(
                     net.minecraft.network.chat.Component.translatable(
-                            "ic2.trade.offer", device.saleSize));
+                            "mhera.trade.offer", device.saleSize));
             return true;
         }
         if ((stack.getItem() instanceof CellItem

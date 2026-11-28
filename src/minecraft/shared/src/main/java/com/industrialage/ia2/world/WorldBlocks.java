@@ -108,7 +108,7 @@ final class WorldBlocks {
                 "rubber_stairs",
                 p ->
                         new StairBlock(
-                                WorldNative.block("ic2:rubber_planks").defaultBlockState(),
+                                WorldNative.block("mhera:rubber_planks").defaultBlockState(),
                                 wood(p).noOcclusion()));
         ordinary("rubber_fence", p -> new FenceBlock(wood(p).noOcclusion()));
         ordinary("rubber_fence_gate", p -> WorldNative.gate(wood(p).noOcclusion()));
@@ -199,7 +199,8 @@ final class WorldBlocks {
         }
 
         boolean harden(ServerLevel level, BlockPos pos, BlockState state) {
-            String hard = state.getValue(REINFORCED) ? "ic2:reinforced_stone" : "ic2:white_wall";
+            String hard =
+                    state.getValue(REINFORCED) ? "mhera:reinforced_stone" : "mhera:white_wall";
             return level.setBlockAndUpdate(pos, WorldNative.block(hard).defaultBlockState());
         }
     }

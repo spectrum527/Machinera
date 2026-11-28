@@ -10,10 +10,17 @@ from zipfile import BadZipFile, ZipFile
 PACKAGING = {"META-INF/MANIFEST.MF", "LICENSE", "COPYING", "LICENSE-ASSETS", "NOTICE.md"}
 TEST_SOURCE = Path(__file__).resolve().parent / "src"
 FIXTURE_MARKERS = (b"ic2_gametest", b"ic2_modern_smoke", b"ic2:qa_platform_pillar", b"ic2:qa_fuel_generator", b"ic2:qa_side",
-                   b"ic2_qa:platform_blocks", b"ic2_qa:platform_items", b"ic2accept")
+                   b"ic2_qa:platform_blocks", b"ic2_qa:platform_items", b"ic2accept",
+                   b"mce_gametest", b"mce_modern_smoke", b"mce:qa_platform_pillar", b"mce:qa_fuel_generator", b"mce:qa_side",
+                   b"mce_qa:platform_blocks", b"mce_qa:platform_items", b"mceaccept",
+                   b"mhera_gametest", b"mhera_modern_smoke", b"mhera:qa_platform_pillar", b"mhera:qa_fuel_generator", b"mhera:qa_side",
+                   b"mhera_qa:platform_blocks", b"mhera_qa:platform_items", b"mheraaccept")
 TEST_PREFIXES = ("com/industrialage/ia2/gametest/", "com/industrialage/ia2/modernsmoke/",
                  "data/ic2_gametest/", "assets/ic2_modern_smoke/", "data/ic2_modern_smoke/", "assets/ic2_qa/",
-                 "data/ic2_qa/", "org/junit/", "org/opentest4j/", "org/apiguardian/")
+                 "data/ic2_qa/", "data/mce_gametest/", "assets/mce_modern_smoke/", "data/mce_modern_smoke/",
+                 "assets/mce_qa/", "data/mce_qa/", "data/mhera_gametest/", "assets/mhera_modern_smoke/",
+                 "data/mhera_modern_smoke/", "assets/mhera_qa/", "data/mhera_qa/",
+                 "org/junit/", "org/opentest4j/", "org/apiguardian/")
 
 
 def fixture_classes():

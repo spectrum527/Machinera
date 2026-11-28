@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  * Queues snapshots of installed pipe sockets, smoothly gliding items, and flowing fluids for the
  * 26.x render pipeline.
  */
-@EventBusSubscriber(modid = "ic2", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "mhera", value = Dist.CLIENT)
 public final class PipeNozzleRenderer
         implements BlockEntityRenderer<TransportNode, PipeNozzleRenderer.State> {
     private static final RenderType BRONZE = layer("bronze");
@@ -52,7 +52,7 @@ public final class PipeNozzleRenderer
     private static RenderType layer(String alloy) {
         return RenderTypes.entityCutoutCull(
                 Identifier.fromNamespaceAndPath(
-                        "ic2", "textures/blocks/transport/" + alloy + "/nozzle.png"));
+                        "mhera", "textures/blocks/transport/" + alloy + "/nozzle.png"));
     }
 
     /** Registers the client renderer for the existing pipe block entity. */

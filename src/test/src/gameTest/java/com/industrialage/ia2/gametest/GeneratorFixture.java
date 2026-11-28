@@ -41,7 +41,7 @@ final class GeneratorFixture {
     private boolean readSave;
 
     GeneratorFixture(RegistryFacade registry, IEventBus bus) {
-        var id = new RegistryFacade.Id("ic2:qa_fuel_generator");
+        var id = new RegistryFacade.Id("mhera:qa_fuel_generator");
         var block =
                 registry.register(
                         new RegistryFacade.Kind<>("block", Block.class), id, GeneratorBlock::new);
@@ -50,7 +50,7 @@ final class GeneratorFixture {
                         new RegistryFacade.Kind<>("item", BlockItem.class),
                         id,
                         () -> new BlockItem(block.get(), new Item.Properties()));
-        var entities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2_gametest");
+        var entities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera_gametest");
         type =
                 entities.register(
                         "fuel_generator",

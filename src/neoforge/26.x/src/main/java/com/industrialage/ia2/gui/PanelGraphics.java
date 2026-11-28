@@ -16,7 +16,7 @@ public final class PanelGraphics {
     private static Identifier texture(String path) {
         return TEXTURES.computeIfAbsent(
                 path,
-                name -> Identifier.fromNamespaceAndPath("ic2", "textures/gui/" + name + ".png"));
+                name -> Identifier.fromNamespaceAndPath("mhera", "textures/gui/" + name + ".png"));
     }
 
     /** Bind an IC2 panel to a translated origin in a live native screen. */

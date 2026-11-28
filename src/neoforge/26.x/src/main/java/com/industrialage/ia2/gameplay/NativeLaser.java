@@ -31,7 +31,7 @@ final class NativeLaser {
                 .build(
                         ResourceKey.create(
                                 Registries.ENTITY_TYPE,
-                                Identifier.fromNamespaceAndPath("ic2", "laser_bullet")));
+                                Identifier.fromNamespaceAndPath("mhera", "laser_bullet")));
     }
 
     static final class Bolt extends Arrow {
@@ -102,7 +102,7 @@ final class NativeLaser {
                                                                         .TippableArrowRenderState
                                                                 state) {
                                                     return Identifier.fromNamespaceAndPath(
-                                                            "ic2", "textures/models/beam.png");
+                                                            "mhera", "textures/models/beam.png");
                                                 }
                                             }));
         }

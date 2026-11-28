@@ -71,7 +71,7 @@ def change_config(path, ratio, heat):
 
 def resource_checks(client):
     pack = client.directory / "resourcepacks/qa-status"
-    asset = pack / "assets/ic2/status/client.json"
+    asset = pack / "assets/mhera/status/client.json"
     asset.parent.mkdir(parents=True)
     (pack / "pack.mcmeta").write_text(json.dumps(
         {"pack": {"pack_format": 34, "description": "IC2 P2 acceptance"}}))
@@ -90,7 +90,7 @@ def resource_checks(client):
         if label == "invalid-resource-retains-old":
             with log.open("rb") as stream:
                 stream.seek(offset)
-                if b"Failed to load IC2 client status resource ic2:status/client.json" not in stream.read():
+                if b"Failed to load Machinera client status resource mhera:status/client.json" not in stream.read():
                     raise AssertionError("No rejection was recorded for the invalid resource candidate")
 
 
@@ -117,7 +117,7 @@ def live_checks(client):
     sequence = re.search(r"Last echo reply (-?\d+)", echo["text"])[1]
     for side, flow in [("server", "CLIENT_TO_SERVER"), ("client", "SERVER_TO_CLIENT")]:
         log = (run.directory / (side + ".log")).read_text(errors="replace")
-        values = re.findall(rf"IC2 echo completed on {flow} sequence (-?\d+)", log)
+        values = re.findall(rf"Machinera echo completed on {flow} sequence (-?\d+)", log)
         if values != [sequence]:
             raise AssertionError(f"{side} handled {values}, expected exactly one {sequence}")
     resource_checks(client)
@@ -129,13 +129,13 @@ def live_checks(client):
                        lambda msg: "Unknown" in msg or "permission" in msg.lower() or "HERE" in msg)
     run.command("op P2Tester")
     client.chat_result("values", "rejected-command-kept-values", lambda msg: "0.8/4000" in msg)
-    client.chat_result("reload-config", "operator-reload", lambda msg: "Reloaded IC2" in msg)
+    client.chat_result("reload-config", "operator-reload", lambda msg: "Reloaded Machinera" in msg)
     client.chat_result("values", "both-changed", lambda msg: "0.25/5000" in msg)
     change_config(config, 1.5, 6000)
     client.chat_result("reload-config", "invalid-config", lambda msg: "rejected" in msg)
     client.chat_result("values", "rollback", lambda msg: "0.25/5000" in msg)
     change_config(config, 0.5, 6000)
-    client.chat_result("reload-config", "corrected-reload", lambda msg: "Reloaded IC2" in msg)
+    client.chat_result("reload-config", "corrected-reload", lambda msg: "Reloaded Machinera" in msg)
     client.chat_result("values", "corrected-values", lambda msg: "0.5/6000" in msg)
     client.act("menu")
     client.check("server-opened-menu", lambda s: s["screen"] == "SampleScreen"
@@ -200,13 +200,13 @@ def live_checks(client):
         client.act("quantum-release")
     for kind in ("rubber_boat", "carbon_boat", "electric_boat"):
         client.act("boat-" + kind)
-        client.check("holding-" + kind, lambda s: s.get("heldItem") == "ic2:" + kind
+        client.check("holding-" + kind, lambda s: s.get("heldItem") == "mhera:" + kind
                      and s.get("height") == 81 and s.get("grounded"))
         client.act("boat-launch")
         client.check("launched-" + kind, lambda s: s.get("boatNearby") and s.get("heldItem") == "minecraft:air")
         client.act("boat-board")
-        client.check("riding-" + kind, lambda s: s.get("vehicle") == "ic2:" + kind)
-        texture = "ic2:textures/entity/boat/boat_" + kind.removesuffix("_boat") + ".png"
+        client.check("riding-" + kind, lambda s: s.get("vehicle") == "mhera:" + kind)
+        texture = "mhera:textures/entity/boat/boat_" + kind.removesuffix("_boat") + ".png"
         client.check("vehicle-texture-" + kind,
                      lambda s: s.get("boatTexture") == texture and s.get("boatTextureLoaded"))
         client.act("rider-camera")

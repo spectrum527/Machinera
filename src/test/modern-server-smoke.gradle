@@ -15,8 +15,8 @@ dependencies {
     modernSmokeCompileOnly sourceSets.main.output
     modernSmokeCompileOnly project(':common')
 }
-def productionMod = neoForge.mods.named('ic2').get()
-def fixtureMod = neoForge.mods.create('ic2_modern_smoke') { sourceSet sourceSets.modernSmoke }
+def productionMod = neoForge.mods.named('mhera').get()
+def fixtureMod = neoForge.mods.create('mhera_modern_smoke') { sourceSet sourceSets.modernSmoke }
 neoForge.runs.configureEach { run -> run.loadedMods.set([productionMod]) }
 neoForge.runs.create('modernServerSmoke') {
     server()
@@ -100,8 +100,8 @@ serverRun.configure {
             declared.add(environmentProperty.get().get('MOD_CLASSES'))
         }
         if (declared.empty) { throw new GradleException('Missing ModDev mod folders') }
-        def expected = [ic2: sourceSets.main.output.files + project(':common').sourceSets.main.output.files,
-                        ic2_modern_smoke: sourceSets.modernSmoke.output.files]
+        def expected = [mhera: sourceSets.main.output.files + project(':common').sourceSets.main.output.files,
+                        mhera_modern_smoke: sourceSets.modernSmoke.output.files]
         declared.each { folders ->
             def entries = folders.split(Pattern.quote(File.pathSeparator))
             expected.each { mod, paths ->

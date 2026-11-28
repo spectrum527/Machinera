@@ -12,9 +12,9 @@ public enum CellFamily {
             Map.of(
                     "water_cell", "minecraft:water",
                     "lava_cell", "minecraft:lava",
-                    "air_cell", "ic2:air",
-                    "weed_ex_cell", "ic2:weed_ex",
-                    "biogas_cell", "ic2:biogas"));
+                    "air_cell", "mhera:air",
+                    "weed_ex_cell", "mhera:weed_ex",
+                    "biogas_cell", "mhera:biogas"));
 
     /** Volume of one filled cell, in millibuckets. */
     public static final int CAPACITY = 1000;
@@ -49,7 +49,7 @@ public enum CellFamily {
     }
 
     static String itemPath(String id) {
-        return id.startsWith("ic2:") ? id.substring(4) : "";
+        return id.startsWith("mhera:") ? id.substring("mhera:".length()) : "";
     }
 
     boolean admits(String liquid) {

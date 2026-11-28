@@ -20,12 +20,12 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class WorldPlatform {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
-            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "ic2");
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mhera");
     private static final List<DeferredBlock<Block>> PLOTS = new ArrayList<>();
     private static final List<DeferredBlock<Block>> DEVICES = new ArrayList<>();
     private static final List<String> SUPPLIES =
@@ -177,7 +177,7 @@ public final class WorldPlatform {
         for (String product :
                 List.of("weed", "hops", "coffee_beans", "oil_berry", "terra_wart", "milk_wart")) {
             net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(
-                    WorldNative.item("ic2:" + product), 0.65F);
+                    WorldNative.item("mhera:" + product), 0.65F);
         }
     }
 

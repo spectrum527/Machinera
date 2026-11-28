@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Menu registration lives apart from workshop processor screens. */
 public final class ToolMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "mhera");
     private static final EnumMap<WorkshopToolBox.Kind, Supplier<? extends MenuType<ToolBoxMenu>>>
             MENUS = new EnumMap<>(WorkshopToolBox.Kind.class);
 

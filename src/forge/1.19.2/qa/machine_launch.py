@@ -37,7 +37,7 @@ class Development:
     def verify(self, result):
         folders = self.config["world"]["env"]["MOD_CLASSES"].split(os.pathsep)
         inputs = {}
-        for mod in ("ic2", "ic2_qa"):
+        for mod in ("mhera", "mhera_qa"):
             declared = [Path(p.split("%%", 1)[1]).resolve() for p in folders if p.startswith(mod + "%%")]
             origin = Path(result["generator.modFile." + mod]).resolve()
             if origin not in declared:

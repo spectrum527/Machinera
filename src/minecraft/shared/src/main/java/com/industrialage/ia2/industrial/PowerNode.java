@@ -451,8 +451,9 @@ public final class PowerNode extends PowerSaveBase
         return core == null
                 ? List.of()
                 : List.of(
-                        readTank("ic2:coolant", core.coolant, ReactorVessel.TANK_CAPACITY),
-                        readTank("ic2:hot_coolant", core.hotCoolant, ReactorVessel.TANK_CAPACITY));
+                        readTank("mhera:coolant", core.coolant, ReactorVessel.TANK_CAPACITY),
+                        readTank(
+                                "mhera:hot_coolant", core.hotCoolant, ReactorVessel.TANK_CAPACITY));
     }
 
     private static FluidContents readTank(String id, int amount, int capacity) {
@@ -539,7 +540,7 @@ public final class PowerNode extends PowerSaveBase
     private boolean serviceContainer(int slot, boolean filling) {
         var input = inventory.getItem(slot);
         if (input.isEmpty() || !filling && coolant >= ReactorVessel.TANK_CAPACITY) return false;
-        String liquid = filling ? "ic2:hot_coolant" : "ic2:coolant";
+        String liquid = filling ? "mhera:hot_coolant" : "mhera:coolant";
         WorkshopPlans.ContainerResult move;
         if (filling) {
             var tank = new WorkshopNode.Tank(ReactorVessel.TANK_CAPACITY);
@@ -592,7 +593,7 @@ public final class PowerNode extends PowerSaveBase
                                 level,
                                 target,
                                 side.getOpposite(),
-                                "ic2:hot_coolant",
+                                "mhera:hot_coolant",
                                 Math.min(limit, core.hotCoolant));
             } else if (!extract && core.coolant < ReactorVessel.TANK_CAPACITY) {
                 var drawn =
@@ -743,7 +744,7 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.ic2." + kind.path);
+        return Component.translatable("block.mhera." + kind.path);
     }
 
     @Override

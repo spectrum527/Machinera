@@ -61,14 +61,14 @@ public final class MeterPlatform {
             var pos = context.getClickedPos();
             if (!metered(level, pos)) {
                 NativeGameplay.overlay(
-                        player, Component.translatable("item.ic2.meter.invalid_target"));
+                        player, Component.translatable("item.mhera.meter.invalid_target"));
                 return InteractionResult.FAIL;
             }
             player.openMenu(
                     new SimpleMenuProvider(
                             (id, inventory, opener) ->
                                     new MeterMenu(menu.get(), id, inventory, level, pos),
-                            Component.translatable("item.ic2.meter")));
+                            Component.translatable("item.mhera.meter")));
             return InteractionResult.SUCCESS;
         }
     }

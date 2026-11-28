@@ -45,12 +45,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registers the same workshop blocks on all NeoForge targets and delegates native transfer. */
 public final class WorkshopPlatform {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(Registries.MENU, "ic2");
+            DeferredRegister.create(Registries.MENU, "mhera");
     private static final DeferredHolder<MenuType<?>, MenuType<WorkshopMenu>> MENU =
             MENUS.register(
                     "workshop",
@@ -181,7 +181,7 @@ public final class WorkshopPlatform {
     }
 
     static ItemStack classicFuelCan(int value) {
-        var result = stack("ic2:filled_fuel_can", 1);
+        var result = stack("mhera:filled_fuel_can", 1);
         var data = new CompoundTag();
         data.putInt("value", value);
         result.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
@@ -191,7 +191,7 @@ public final class WorkshopPlatform {
     /** Returns the verified fuel time stored in a classic filled fuel can. */
     public static int classicFuelValue(ItemStack stack) {
         var data = stack.get(DataComponents.CUSTOM_DATA);
-        return itemId(stack).equals("ic2:filled_fuel_can") && data != null
+        return itemId(stack).equals("mhera:filled_fuel_can") && data != null
                 ? WorkshopNative.fuelCanValue(data.copyTag())
                 : 0;
     }
@@ -199,7 +199,7 @@ public final class WorkshopPlatform {
     /** Returns the reusable unfilled can after its fuel is consumed. */
     public static ItemStack classicFuelRemainder(ItemStack stack) {
         return classicFuelValue(stack) > 0
-                ? WorkshopPlatform.stack("ic2:empty_fuel_can", 1)
+                ? WorkshopPlatform.stack("mhera:empty_fuel_can", 1)
                 : ItemStack.EMPTY;
     }
 
@@ -241,7 +241,7 @@ public final class WorkshopPlatform {
                 return fluid.getFluidType().getDescription();
             }
         }
-        return Component.translatable("gui.ic2.workshop.empty");
+        return Component.translatable("gui.mhera.workshop.empty");
     }
 
     static BlockEntityType<WorkshopNode> type() {
@@ -434,7 +434,7 @@ public final class WorkshopPlatform {
     static void announceRoute(Player player, Direction face, int priority) {
         var message =
                 Component.translatable(
-                        "gui.ic2.workshop.fluid_priority", face.getSerializedName(), priority);
+                        "gui.mhera.workshop.fluid_priority", face.getSerializedName(), priority);
         WorkshopNative.announce(player, message);
     }
 
@@ -445,12 +445,13 @@ public final class WorkshopPlatform {
 
     static void writeCrystalPattern(ItemStack memory, String value) {
         CustomData.update(
-                DataComponents.CUSTOM_DATA, memory, data -> data.putString("ic2_pattern", value));
+                DataComponents.CUSTOM_DATA, memory, data -> data.putString("mhera_pattern", value));
     }
 
     static void announcePattern(Player player, ItemStack pattern) {
         var text =
-                Component.translatable("gui.ic2.workshop.recorded_pattern", pattern.getHoverName());
+                Component.translatable(
+                        "gui.mhera.workshop.recorded_pattern", pattern.getHoverName());
         WorkshopNative.announce(player, text);
     }
 

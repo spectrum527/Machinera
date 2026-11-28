@@ -21,19 +21,19 @@ class Installed:
         if not (directory / self.args).is_file():
             raise FileNotFoundError(self.args)
         self.java = str(args.java)
-        self.inputs = {"ic2": args.jar.resolve(), "ic2_qa": args.fixtures.resolve()}
+        self.inputs = {"mhera": args.jar.resolve(), "mhera_qa": args.fixtures.resolve()}
         mods = directory / "mods"
         mods.mkdir()
         self.files = {mod: mods / source.name for mod, source in self.inputs.items()}
         self.hashes = {mod: sha(path) for mod, path in self.inputs.items()}
-        if self.files["ic2"] == self.files["ic2_qa"]:
+        if self.files["mhera"] == self.files["mhera_qa"]:
             raise ValueError("Select separate production and QA JARs")
         for mod, path in self.inputs.items():
             with zipfile.ZipFile(path) as jar:
                 files = set(jar.namelist())
                 is_fixture = any(name.startswith("com/industrialage/ia2/forge/qa/") for name in files)
                 machine = "com/industrialage/ia2/machine/FuelGeneratorBlockEntity.class" in files
-                if is_fixture != (mod == "ic2_qa") or machine != (mod == "ic2"):
+                if is_fixture != (mod == "mhera_qa") or machine != (mod == "mhera"):
                     raise AssertionError(f"Mixed or incomplete JAR {path.name}")
             shutil.copyfile(path, self.files[mod])
 

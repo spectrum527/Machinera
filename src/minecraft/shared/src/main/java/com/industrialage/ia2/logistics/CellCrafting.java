@@ -16,8 +16,8 @@ final class CellCrafting {
         FILL(""),
         WATER("minecraft:water"),
         LAVA("minecraft:lava"),
-        COOLANT("ic2:coolant"),
-        WEED_EX("ic2:weed_ex"),
+        COOLANT("mhera:coolant"),
+        WEED_EX("mhera:weed_ex"),
         BIND_WATER("minecraft:water"),
         RECOVER("");
 
@@ -38,12 +38,12 @@ final class CellCrafting {
 
     private static final Set<String> CAPSULES =
             Set.of(
-                    "ic2:electrolyzed_water_cell",
-                    "ic2:hydration_cell",
-                    "ic2:bio_cell",
-                    "ic2:hydrated_coal_cell",
-                    "ic2:biofuel_cell",
-                    "ic2:coalfuel_cell");
+                    "mhera:electrolyzed_water_cell",
+                    "mhera:hydration_cell",
+                    "mhera:bio_cell",
+                    "mhera:hydrated_coal_cell",
+                    "mhera:biofuel_cell",
+                    "mhera:coalfuel_cell");
 
     private CellCrafting() {}
 

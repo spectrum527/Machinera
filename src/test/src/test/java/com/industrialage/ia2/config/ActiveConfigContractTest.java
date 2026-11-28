@@ -68,10 +68,10 @@ class ActiveConfigContractTest {
             assertThrows(IllegalArgumentException.class, () -> heat.resolve(bad));
         }
         var allowed = ENTRIES.get("balance/recyclerWhitelist");
-        var example = List.of("ic2:test", "Tag:c:items", "Fluid:minecraft:water");
+        var example = List.of("mhera:test", "Tag:c:items", "Fluid:minecraft:water");
         assertEquals(example, allowed.resolve(example));
         assertEquals(List.of(), allowed.resolve(List.of()));
-        for (var bad : List.of(List.of(8), List.of("Other:ic2:test"), List.of("ic2:test*3"))) {
+        for (var bad : List.of(List.of(8), List.of("Other:mhera:test"), List.of("mhera:test*3"))) {
             assertThrows(IllegalArgumentException.class, () -> allowed.resolve(bad));
         }
         assertThrows(

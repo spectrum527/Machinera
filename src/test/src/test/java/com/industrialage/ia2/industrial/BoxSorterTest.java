@@ -126,34 +126,34 @@ class BoxSorterTest {
         List<FakeStack> input =
                 List.of(
                         stack("minecraft:redstone", 12),
-                        stack("ic2:tin_ingot", 5),
-                        stack("ic2:copper_ingot", 10),
-                        stack("ic2:copper_ingot", 64),
+                        stack("mhera:tin_ingot", 5),
+                        stack("mhera:copper_ingot", 10),
+                        stack("mhera:copper_ingot", 64),
                         stack("minecraft:iron_sword", 42, "Iron Sword", "", 1, 1),
                         stack("minecraft:iron_sword", 0, "Zeta Blade", "ench=sharpness:1", 1, 1),
                         stack("minecraft:iron_sword", 0, "Alpha Blade", "ench=unbreaking:3", 1, 1),
                         stack("minecraft:iron_sword", 0, "Alpha Blade", "ench=mending:1", 1, 1),
                         stack("minecraft:iron_sword", 7, "Iron Sword", "", 1, 1),
-                        stack("ic2:fluid_cell", 0, "Fluid Cell", "fluid=minecraft:water", 16, 4),
-                        stack("ic2:fluid_cell", 0, "Fluid Cell", "fluid=ic2:biogas", 16, 2));
+                        stack("mhera:fluid_cell", 0, "Fluid Cell", "fluid=minecraft:water", 16, 4),
+                        stack("mhera:fluid_cell", 0, "Fluid Cell", "fluid=mhera:biogas", 16, 2));
 
         List<FakeStack> sorted = BoxSorter.mergeAndSort(input, 64, OPS);
         assertEquals(11, sorted.size());
 
         // 1. ic2:copper_ingot: full stack 64 before partial stack 10
-        assertEquals("ic2:copper_ingot", sorted.get(0).itemId);
+        assertEquals("mhera:copper_ingot", sorted.get(0).itemId);
         assertEquals(64, sorted.get(0).count);
-        assertEquals("ic2:copper_ingot", sorted.get(1).itemId);
+        assertEquals("mhera:copper_ingot", sorted.get(1).itemId);
         assertEquals(10, sorted.get(1).count);
 
         // 2. ic2:fluid_cell: components tie-break (biogas < water)
-        assertEquals("ic2:fluid_cell", sorted.get(2).itemId);
-        assertEquals("fluid=ic2:biogas", sorted.get(2).components);
-        assertEquals("ic2:fluid_cell", sorted.get(3).itemId);
+        assertEquals("mhera:fluid_cell", sorted.get(2).itemId);
+        assertEquals("fluid=mhera:biogas", sorted.get(2).components);
+        assertEquals("mhera:fluid_cell", sorted.get(3).itemId);
         assertEquals("fluid=minecraft:water", sorted.get(3).components);
 
         // 3. ic2:tin_ingot
-        assertEquals("ic2:tin_ingot", sorted.get(4).itemId);
+        assertEquals("mhera:tin_ingot", sorted.get(4).itemId);
 
         // 4. minecraft:iron_sword: damage 0 (Alpha mending < Alpha unbreaking < Zeta) < damage 7 <
         // damage 42
@@ -186,11 +186,11 @@ class BoxSorterTest {
         List<FakeStack> slots = new ArrayList<>(126);
         String[] ids = {
             "minecraft:stone",
-            "ic2:copper_ingot",
-            "ic2:tin_ingot",
+            "mhera:copper_ingot",
+            "mhera:tin_ingot",
             "minecraft:diamond",
             "minecraft:redstone",
-            "ic2:rubber"
+            "mhera:rubber"
         };
         for (int i = 0; i < 126; i++) {
             if (i % 11 == 0) {

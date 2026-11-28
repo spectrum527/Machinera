@@ -24,7 +24,7 @@ public final class RadiationRules {
 
     /** Effect from one unshielded item, or null for material with no measured exposure. */
     public static Dose exposure(String id) {
-        return EXPOSURES.get(id.startsWith("ic2:") ? id.substring(4) : id);
+        return EXPOSURES.get(id.startsWith("mhera:") ? id.substring("mhera:".length()) : id);
     }
 
     /** Whether the item is eligible for the shielding container. */

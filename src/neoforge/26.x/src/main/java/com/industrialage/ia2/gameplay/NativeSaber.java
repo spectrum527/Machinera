@@ -8,17 +8,17 @@ import net.neoforged.bus.api.IEventBus;
 final class NativeSaber {
     static final AttributeModifier ACTIVE_DAMAGE =
             new AttributeModifier(
-                    Identifier.fromNamespaceAndPath("ic2", "saber_damage"),
+                    Identifier.fromNamespaceAndPath("mhera", "saber_damage"),
                     20,
                     AttributeModifier.Operation.ADD_VALUE);
     static final AttributeModifier IDLE_DAMAGE =
             new AttributeModifier(
-                    Identifier.fromNamespaceAndPath("ic2", "saber_damage"),
+                    Identifier.fromNamespaceAndPath("mhera", "saber_damage"),
                     4,
                     AttributeModifier.Operation.ADD_VALUE);
     static final AttributeModifier SPEED =
             new AttributeModifier(
-                    Identifier.fromNamespaceAndPath("ic2", "saber_speed"),
+                    Identifier.fromNamespaceAndPath("mhera", "saber_speed"),
                     -3,
                     AttributeModifier.Operation.ADD_VALUE);
 

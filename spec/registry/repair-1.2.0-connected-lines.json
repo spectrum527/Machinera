@@ -9,7 +9,7 @@
           120,
           400
         ],
-        "initial_block": "ic2:generator"
+        "initial_block": "mhera:generator"
       },
       "fuelbin": {
         "pos": [
@@ -25,7 +25,7 @@
           120,
           399
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "geo": {
         "pos": [
@@ -33,7 +33,7 @@
           120,
           400
         ],
-        "initial_block": "ic2:geo_generator"
+        "initial_block": "mhera:geo_generator"
       },
       "lava": {
         "pos": [
@@ -41,7 +41,7 @@
           120,
           397
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "lava_pump": {
         "pos": [
@@ -49,7 +49,7 @@
           120,
           398
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "lava_pipe": {
         "pos": [
@@ -57,7 +57,7 @@
           120,
           399
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "source_wire0": {
         "pos": [
@@ -65,7 +65,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "source_wire1": {
         "pos": [
@@ -73,7 +73,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "source_wire2": {
         "pos": [
@@ -81,7 +81,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "source_wire3": {
         "pos": [
@@ -89,7 +89,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "storage": {
         "pos": [
@@ -97,7 +97,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:batbox"
+        "initial_block": "mhera:batbox"
       },
       "wire5": {
         "pos": [
@@ -105,7 +105,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire6": {
         "pos": [
@@ -113,7 +113,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire7": {
         "pos": [
@@ -121,7 +121,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire8": {
         "pos": [
@@ -129,7 +129,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire9": {
         "pos": [
@@ -137,7 +137,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire10": {
         "pos": [
@@ -145,7 +145,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire11": {
         "pos": [
@@ -153,7 +153,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire12": {
         "pos": [
@@ -161,7 +161,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire13": {
         "pos": [
@@ -169,7 +169,7 @@
           120,
           401
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "feed": {
         "pos": [
@@ -185,7 +185,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt6": {
         "pos": [
@@ -193,7 +193,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt8": {
         "pos": [
@@ -201,7 +201,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt9": {
         "pos": [
@@ -209,7 +209,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt11": {
         "pos": [
@@ -217,7 +217,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "mill": {
         "pos": [
@@ -225,7 +225,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:macerator"
+        "initial_block": "mhera:macerator"
       },
       "washer": {
         "pos": [
@@ -233,7 +233,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:ore_washing_plant"
+        "initial_block": "mhera:ore_washing_plant"
       },
       "sink": {
         "pos": [
@@ -249,7 +249,7 @@
           120,
           402
         ],
-        "initial_block": "ic2:pump"
+        "initial_block": "mhera:pump"
       },
       "water": {
         "pos": [
@@ -257,7 +257,7 @@
           119,
           402
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "water_pipe10": {
         "pos": [
@@ -265,7 +265,7 @@
           120,
           403
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "water_pipe11": {
         "pos": [
@@ -273,7 +273,7 @@
           120,
           403
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "water_pipe12": {
         "pos": [
@@ -281,7 +281,7 @@
           120,
           403
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "water_pipe13": {
         "pos": [
@@ -289,7 +289,7 @@
           120,
           403
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       }
     },
     "solar": {
@@ -299,7 +299,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:tin_cable"
+        "initial_block": "mhera:tin_cable"
       },
       "solar0_-1": {
         "pos": [
@@ -307,7 +307,7 @@
           120,
           415
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar0_1": {
         "pos": [
@@ -315,7 +315,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar_bus1": {
         "pos": [
@@ -323,7 +323,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:tin_cable"
+        "initial_block": "mhera:tin_cable"
       },
       "solar1_-1": {
         "pos": [
@@ -331,7 +331,7 @@
           120,
           415
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar1_1": {
         "pos": [
@@ -339,7 +339,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar_bus2": {
         "pos": [
@@ -347,7 +347,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:tin_cable"
+        "initial_block": "mhera:tin_cable"
       },
       "solar2_-1": {
         "pos": [
@@ -355,7 +355,7 @@
           120,
           415
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar2_1": {
         "pos": [
@@ -363,7 +363,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar_bus3": {
         "pos": [
@@ -371,7 +371,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:tin_cable"
+        "initial_block": "mhera:tin_cable"
       },
       "solar3_-1": {
         "pos": [
@@ -379,7 +379,7 @@
           120,
           415
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "solar3_1": {
         "pos": [
@@ -387,7 +387,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:solar_generator"
+        "initial_block": "mhera:solar_generator"
       },
       "storage": {
         "pos": [
@@ -395,7 +395,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:batbox"
+        "initial_block": "mhera:batbox"
       },
       "wire5": {
         "pos": [
@@ -403,7 +403,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire6": {
         "pos": [
@@ -411,7 +411,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire7": {
         "pos": [
@@ -419,7 +419,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire8": {
         "pos": [
@@ -427,7 +427,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire9": {
         "pos": [
@@ -435,7 +435,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire10": {
         "pos": [
@@ -443,7 +443,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire11": {
         "pos": [
@@ -451,7 +451,7 @@
           120,
           416
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "feed": {
         "pos": [
@@ -467,7 +467,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:steel_item_pipe_small"
+        "initial_block": "mhera:steel_item_pipe_small"
       },
       "belt9": {
         "pos": [
@@ -475,7 +475,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:steel_item_pipe_small"
+        "initial_block": "mhera:steel_item_pipe_small"
       },
       "belt10": {
         "pos": [
@@ -483,7 +483,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:steel_item_pipe_small"
+        "initial_block": "mhera:steel_item_pipe_small"
       },
       "belt12": {
         "pos": [
@@ -491,7 +491,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:steel_item_pipe_small"
+        "initial_block": "mhera:steel_item_pipe_small"
       },
       "furnace": {
         "pos": [
@@ -499,7 +499,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:electric_furnace"
+        "initial_block": "mhera:electric_furnace"
       },
       "former": {
         "pos": [
@@ -507,7 +507,7 @@
           120,
           417
         ],
-        "initial_block": "ic2:metal_former"
+        "initial_block": "mhera:metal_former"
       },
       "sink": {
         "pos": [
@@ -525,7 +525,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:semifluid_generator"
+        "initial_block": "mhera:semifluid_generator"
       },
       "bad_supply": {
         "pos": [
@@ -533,7 +533,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "bad_pump": {
         "pos": [
@@ -541,7 +541,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "bad_end": {
         "pos": [
@@ -549,7 +549,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "fuel": {
         "pos": [
@@ -557,7 +557,7 @@
           120,
           429
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "gas_pump": {
         "pos": [
@@ -565,7 +565,7 @@
           120,
           430
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "gas_end": {
         "pos": [
@@ -573,7 +573,7 @@
           120,
           431
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "wire1": {
         "pos": [
@@ -581,7 +581,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire2": {
         "pos": [
@@ -589,7 +589,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire3": {
         "pos": [
@@ -597,7 +597,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire4": {
         "pos": [
@@ -605,7 +605,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire5": {
         "pos": [
@@ -613,7 +613,7 @@
           120,
           432
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "bottler": {
         "pos": [
@@ -621,7 +621,7 @@
           120,
           433
         ],
-        "initial_block": "ic2:fluid_bottler"
+        "initial_block": "mhera:fluid_bottler"
       },
       "feed": {
         "pos": [
@@ -637,7 +637,7 @@
           120,
           433
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt4": {
         "pos": [
@@ -645,7 +645,7 @@
           120,
           433
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "belt6": {
         "pos": [
@@ -653,7 +653,7 @@
           120,
           433
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "sink": {
         "pos": [
@@ -669,7 +669,7 @@
           120,
           436
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "water_pump": {
         "pos": [
@@ -677,7 +677,7 @@
           120,
           435
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "water_end": {
         "pos": [
@@ -685,7 +685,7 @@
           120,
           434
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       }
     },
     "transformers": {
@@ -695,7 +695,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:rt_generator"
+        "initial_block": "mhera:rt_generator"
       },
       "in_wire": {
         "pos": [
@@ -703,7 +703,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "mfe": {
         "pos": [
@@ -711,7 +711,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:mfe"
+        "initial_block": "mhera:mfe"
       },
       "glass": {
         "pos": [
@@ -719,7 +719,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:glass_fibre_cable"
+        "initial_block": "mhera:glass_fibre_cable"
       },
       "mv": {
         "pos": [
@@ -727,7 +727,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:mv_transformer"
+        "initial_block": "mhera:mv_transformer"
       },
       "gold": {
         "pos": [
@@ -735,7 +735,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:double_insulated_gold_cable"
+        "initial_block": "mhera:double_insulated_gold_cable"
       },
       "lv": {
         "pos": [
@@ -743,7 +743,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:lv_transformer"
+        "initial_block": "mhera:lv_transformer"
       },
       "wire7": {
         "pos": [
@@ -751,7 +751,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire8": {
         "pos": [
@@ -759,7 +759,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire9": {
         "pos": [
@@ -767,7 +767,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire10": {
         "pos": [
@@ -775,7 +775,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire11": {
         "pos": [
@@ -783,7 +783,7 @@
           120,
           448
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "compressor": {
         "pos": [
@@ -791,7 +791,7 @@
           120,
           449
         ],
-        "initial_block": "ic2:compressor"
+        "initial_block": "mhera:compressor"
       },
       "hopper_in": {
         "pos": [
@@ -833,7 +833,7 @@
           119,
           464
         ],
-        "initial_block": "ic2:solid_heat_generator"
+        "initial_block": "mhera:solid_heat_generator"
       },
       "fuelbin": {
         "pos": [
@@ -849,7 +849,7 @@
           119,
           464
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "stirling": {
         "pos": [
@@ -857,7 +857,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:stirling_generator"
+        "initial_block": "mhera:stirling_generator"
       },
       "wire1": {
         "pos": [
@@ -865,7 +865,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire2": {
         "pos": [
@@ -873,7 +873,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire3": {
         "pos": [
@@ -881,7 +881,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire4": {
         "pos": [
@@ -889,7 +889,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire5": {
         "pos": [
@@ -897,7 +897,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire6": {
         "pos": [
@@ -905,7 +905,7 @@
           120,
           464
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "feed": {
         "pos": [
@@ -921,7 +921,7 @@
           120,
           465
         ],
-        "initial_block": "ic2:macerator"
+        "initial_block": "mhera:macerator"
       },
       "furnace": {
         "pos": [
@@ -929,7 +929,7 @@
           120,
           465
         ],
-        "initial_block": "ic2:electric_furnace"
+        "initial_block": "mhera:electric_furnace"
       },
       "sink": {
         "pos": [
@@ -947,7 +947,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:rt_generator"
+        "initial_block": "mhera:rt_generator"
       },
       "coal": {
         "pos": [
@@ -955,7 +955,7 @@
           120,
           479
         ],
-        "initial_block": "ic2:generator"
+        "initial_block": "mhera:generator"
       },
       "fuelbin": {
         "pos": [
@@ -971,7 +971,7 @@
           120,
           478
         ],
-        "initial_block": "ic2:bronze_item_pipe_small"
+        "initial_block": "mhera:bronze_item_pipe_small"
       },
       "wire1": {
         "pos": [
@@ -979,7 +979,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire2": {
         "pos": [
@@ -987,7 +987,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire3": {
         "pos": [
@@ -995,7 +995,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire4": {
         "pos": [
@@ -1003,7 +1003,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire5": {
         "pos": [
@@ -1011,7 +1011,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire6": {
         "pos": [
@@ -1019,7 +1019,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire7": {
         "pos": [
@@ -1027,7 +1027,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "wire8": {
         "pos": [
@@ -1035,7 +1035,7 @@
           120,
           480
         ],
-        "initial_block": "ic2:insulated_gold_cable"
+        "initial_block": "mhera:insulated_gold_cable"
       },
       "pump": {
         "pos": [
@@ -1043,7 +1043,7 @@
           120,
           481
         ],
-        "initial_block": "ic2:pump"
+        "initial_block": "mhera:pump"
       },
       "raw_water": {
         "pos": [
@@ -1051,7 +1051,7 @@
           119,
           481
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "regulator": {
         "pos": [
@@ -1059,7 +1059,7 @@
           120,
           481
         ],
-        "initial_block": "ic2:fluid_regulator"
+        "initial_block": "mhera:fluid_regulator"
       },
       "supply_pipe": {
         "pos": [
@@ -1067,7 +1067,7 @@
           120,
           481
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "cell": {
         "pos": [
@@ -1075,7 +1075,7 @@
           120,
           481
         ],
-        "initial_block": "ic2:electrolyzer"
+        "initial_block": "mhera:electrolyzer"
       },
       "h_out": {
         "pos": [
@@ -1083,7 +1083,7 @@
           119,
           481
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "h_line": {
         "pos": [
@@ -1091,7 +1091,7 @@
           119,
           481
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "hydrogen": {
         "pos": [
@@ -1099,7 +1099,7 @@
           119,
           481
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       },
       "o_out": {
         "pos": [
@@ -1115,7 +1115,7 @@
           121,
           481
         ],
-        "initial_block": "ic2:bronze_fluid_pipe_small"
+        "initial_block": "mhera:bronze_fluid_pipe_small"
       },
       "oxygen": {
         "pos": [
@@ -1123,7 +1123,7 @@
           121,
           481
         ],
-        "initial_block": "ic2:bronze_tank"
+        "initial_block": "mhera:bronze_tank"
       }
     },
     "wind": {
@@ -1133,7 +1133,7 @@
           180,
           496
         ],
-        "initial_block": "ic2:wind_kinetic_generator"
+        "initial_block": "mhera:wind_kinetic_generator"
       },
       "generator": {
         "pos": [
@@ -1141,7 +1141,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:kinetic_generator"
+        "initial_block": "mhera:kinetic_generator"
       },
       "in_wire": {
         "pos": [
@@ -1149,7 +1149,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:glass_fibre_cable"
+        "initial_block": "mhera:glass_fibre_cable"
       },
       "lv": {
         "pos": [
@@ -1157,7 +1157,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:lv_transformer"
+        "initial_block": "mhera:lv_transformer"
       },
       "storage": {
         "pos": [
@@ -1165,7 +1165,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:batbox"
+        "initial_block": "mhera:batbox"
       },
       "wire4": {
         "pos": [
@@ -1173,7 +1173,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire5": {
         "pos": [
@@ -1181,7 +1181,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "wire6": {
         "pos": [
@@ -1189,7 +1189,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:insulated_copper_cable"
+        "initial_block": "mhera:insulated_copper_cable"
       },
       "extractor": {
         "pos": [
@@ -1197,7 +1197,7 @@
           180,
           498
         ],
-        "initial_block": "ic2:extractor"
+        "initial_block": "mhera:extractor"
       },
       "feed": {
         "pos": [
@@ -1213,7 +1213,7 @@
           180,
           498
         ],
-        "initial_block": "ic2:steel_item_pipe_tiny"
+        "initial_block": "mhera:steel_item_pipe_tiny"
       },
       "belt5": {
         "pos": [
@@ -1221,7 +1221,7 @@
           180,
           498
         ],
-        "initial_block": "ic2:steel_item_pipe_tiny"
+        "initial_block": "mhera:steel_item_pipe_tiny"
       },
       "belt7": {
         "pos": [
@@ -1229,7 +1229,7 @@
           180,
           498
         ],
-        "initial_block": "ic2:steel_item_pipe_tiny"
+        "initial_block": "mhera:steel_item_pipe_tiny"
       },
       "sink": {
         "pos": [
@@ -1245,7 +1245,7 @@
           180,
           496
         ],
-        "initial_block": "ic2:wind_kinetic_generator"
+        "initial_block": "mhera:wind_kinetic_generator"
       },
       "direct_gen": {
         "pos": [
@@ -1253,7 +1253,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:kinetic_generator"
+        "initial_block": "mhera:kinetic_generator"
       },
       "direct_wire": {
         "pos": [
@@ -1261,7 +1261,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:glass_fibre_cable"
+        "initial_block": "mhera:glass_fibre_cable"
       },
       "direct_batbox": {
         "pos": [
@@ -1269,7 +1269,7 @@
           180,
           497
         ],
-        "initial_block": "ic2:batbox"
+        "initial_block": "mhera:batbox"
       }
     }
   },
@@ -1338,9 +1338,9 @@
       "name": "coal and geothermal line washes all iron and recovers both byproducts",
       "passed": true,
       "actual": {
-        "ic2:purified_iron": 2,
-        "ic2:small_iron_dust": 4,
-        "ic2:stone_dust": 2
+        "mhera:purified_iron": 2,
+        "mhera:small_iron_dust": 4,
+        "mhera:stone_dust": 2
       }
     },
     {
@@ -1407,11 +1407,11 @@
       "passed": true,
       "actual": {
         "hydrogen": [
-          "ic2:hydrogen",
+          "mhera:hydrogen",
           52
         ],
         "oxygen": [
-          "ic2:oxygen",
+          "mhera:oxygen",
           26
         ],
         "water_remaining": 0
@@ -1423,7 +1423,7 @@
       "actual": {
         "sticks": 3,
         "peak_generator_EU_out": 34.25,
-        "BatBox": "ic2:batbox",
+        "BatBox": "mhera:batbox",
         "peak_BatBox_EU_out": 32.0
       }
     },
@@ -1452,9 +1452,9 @@
       "actual": {
         "before": {
           "ore": {
-            "ic2:purified_iron": 2,
-            "ic2:small_iron_dust": 4,
-            "ic2:stone_dust": 2
+            "mhera:purified_iron": 2,
+            "mhera:small_iron_dust": 4,
+            "mhera:stone_dust": 2
           },
           "ore_water": 0,
           "plates": 66,
@@ -1468,9 +1468,9 @@
         },
         "after": {
           "ore": {
-            "ic2:purified_iron": 2,
-            "ic2:small_iron_dust": 4,
-            "ic2:stone_dust": 2
+            "mhera:purified_iron": 2,
+            "mhera:small_iron_dust": 4,
+            "mhera:stone_dust": 2
           },
           "ore_water": 0,
           "plates": 66,

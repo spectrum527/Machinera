@@ -16,10 +16,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Native IC2 radiation effect, shielding and single-tablet player interaction. */
 public final class Radiation {
     private static final DeferredRegister<MobEffect> EFFECTS =
-            DeferredRegister.create(Registries.MOB_EFFECT, "ic2");
+            DeferredRegister.create(Registries.MOB_EFFECT, "mhera");
     private static final DeferredHolder<MobEffect, MobEffect> EFFECT =
             EFFECTS.register("radiation", NativeRadiation::new);
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
 
     private Radiation() {}
 

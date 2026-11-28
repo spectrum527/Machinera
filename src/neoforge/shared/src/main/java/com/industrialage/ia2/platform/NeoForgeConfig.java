@@ -79,7 +79,7 @@ public final class NeoForgeConfig {
     private void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher()
                 .register(
-                        Commands.literal("ic2")
+                        Commands.literal("mhera")
                                 .then(
                                         Commands.literal("config")
                                                 .requires(NeoForgeVersion::canReload)
@@ -92,15 +92,17 @@ public final class NeoForgeConfig {
         var source = context.getSource();
         var session = active.get();
         if (session == null || session.server() != source.getServer()) {
-            source.sendFailure(Component.literal("No IC2 configuration is active for this world."));
+            source.sendFailure(
+                    Component.literal("No Machinera configuration is active for this world."));
             return 0;
         }
         var error = load(session, false);
         if (error.isPresent()) {
-            source.sendFailure(Component.literal("IC2 configuration rejected. " + error.get()));
+            source.sendFailure(
+                    Component.literal("Machinera configuration rejected. " + error.get()));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal("Reloaded IC2 configuration."), true);
+        source.sendSuccess(() -> Component.literal("Reloaded Machinera configuration."), true);
         return 1;
     }
 
@@ -127,7 +129,7 @@ public final class NeoForgeConfig {
                             throw new IllegalArgumentException(detail);
                         }
                         LOGGER.warn(
-                                "IC2 configuration at {}: {} (using default for this entry)",
+                                "Machinera configuration at {}: {} (using default for this entry)",
                                 session.file(),
                                 detail);
                     });
@@ -137,7 +139,9 @@ public final class NeoForgeConfig {
             }
             session.publisher().publish(values);
             LOGGER.info(
-                    "Loaded {} IC2 configuration values from {}", values.size(), session.file());
+                    "Loaded {} Machinera configuration values from {}",
+                    values.size(),
+                    session.file());
             return Optional.empty();
         } catch (IOException
                 | ParsingException
@@ -146,7 +150,8 @@ public final class NeoForgeConfig {
             var reason =
                     Optional.ofNullable(failure.getMessage())
                             .orElse(failure.getClass().getSimpleName());
-            LOGGER.warn("Rejected IC2 configuration at {} because {}", session.file(), reason);
+            LOGGER.warn(
+                    "Rejected Machinera configuration at {} because {}", session.file(), reason);
             return Optional.of(reason);
         }
     }
@@ -155,7 +160,7 @@ public final class NeoForgeConfig {
         var defaults = TomlFormat.newConfig(LinkedHashMap::new);
         schema.correct(defaults);
         Files.createDirectories(file.getParent());
-        var temporary = Files.createTempFile(file.getParent(), "ic2-config-", ".toml");
+        var temporary = Files.createTempFile(file.getParent(), "mhera-config-", ".toml");
         try {
             try (var writer = Files.newBufferedWriter(temporary)) {
                 new TomlWriter().write(defaults, writer);

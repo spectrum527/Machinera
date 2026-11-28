@@ -36,7 +36,7 @@ phases.each { phase ->
         server()
         programArgument '--nogui'
         sourceSet.set(sourceSets.gameTest)
-        loadedMods.set([neoForge.mods.named('ic2').get(), neoForge.mods.named('ic2_gametest').get()])
+        loadedMods.set([neoForge.mods.named('mhera').get(), neoForge.mods.named('mhera_gametest').get()])
         gameDirectory.set(runDirectory)
         systemProperty 'ic2.qa.worldPhase', phase
     }
@@ -73,9 +73,9 @@ phases.each { phase ->
                 pack.mkdirs()
                 new File(pack, 'pack.mcmeta').text = '{"pack":{"pack_format":48,"description":"External platform registry check"}}'
                 [block: 'platform_blocks', item: 'platform_items'].each { type, tag ->
-                    def tags = new File(pack, "data/ic2_qa/tags/${type}")
+                    def tags = new File(pack, "data/mhera_qa/tags/${type}")
                     tags.mkdirs()
-                    new File(tags, "${tag}.json").text = '{"values":["ic2:qa_platform_pillar"]}'
+                    new File(tags, "${tag}.json").text = '{"values":["mhera:qa_platform_pillar"]}'
                 }
                 new File(dir, 'server.properties').text = '''server-ip=127.0.0.1
 server-port=0

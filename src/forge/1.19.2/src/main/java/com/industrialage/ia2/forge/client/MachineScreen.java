@@ -45,7 +45,7 @@ final class MachineScreen extends AuthoredScreen<MachineMenu> {
     }
 
     private Component redstoneMode() {
-        return Component.translatable("gui.ic2.redstone." + menu.redstoneMode());
+        return Component.translatable("gui.mhera.redstone." + menu.redstoneMode());
     }
 
     @Override

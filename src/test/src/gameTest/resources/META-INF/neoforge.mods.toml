@@ -3,13 +3,13 @@ loaderVersion = "[4,)"
 license = "LGPL-3.0-only"
 
 [[mods]]
-modId = "ic2_gametest"
+modId = "mhera_gametest"
 version = "1"
-displayName = "IndustrialCraft 2 GameTest Fixtures"
-description = "Development fixtures for the IndustrialCraft 2 GameTest server."
+displayName = "Machinera GameTest Fixtures"
+description = "Development fixtures for the Machinera GameTest server."
 
-[[dependencies.ic2_gametest]]
-modId = "ic2"
+[[dependencies.mhera_gametest]]
+modId = "mhera"
 type = "required"
 versionRange = "[0,)"
 ordering = "AFTER"

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** A fixed native slot layout for each physical storage box and the industrial workbench. */
 final class BoxMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "mhera");
     private static final EnumMap<BoxKind, Supplier<? extends MenuType<BoxMenu>>> ALL =
             new EnumMap<>(BoxKind.class);
 

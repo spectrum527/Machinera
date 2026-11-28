@@ -9,7 +9,7 @@ public final class CellProcessing {
     /** Applies mutations specific to the compressor's fill and the extractor's shell recovery. */
     public static ItemStack result(String machine, ItemStack input, ItemStack result) {
         if ("compressor".equals(machine)
-                && "ic2:air_cell".equals(TransportPlatform.itemId(result))) {
+                && "mhera:air_cell".equals(TransportPlatform.itemId(result))) {
             return TransportPlatform.bindCell(input, result);
         }
         if ("extractor".equals(machine)) {

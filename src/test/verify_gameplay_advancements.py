@@ -19,12 +19,12 @@ def require(condition, message):
 
 def verify(target, path):
     forge = target == '1.19.2'
-    base = 'data/ic2/' + ('advancements/' if forge else 'advancement/')
+    base = 'data/mhera/' + ('advancements/' if forge else 'advancement/')
     expected_paths = {base + node['id'].split(':', 1)[1] + '.json' for node in NODES}
     with ZipFile(path) as jar:
         actual = {entry for entry in jar.namelist() if entry.startswith(base + 'industry/') and entry.endswith('.json')}
         require(actual == expected_paths, f'{target}: missing/extra advancement files: {actual ^ expected_paths}')
-        languages = {language: json.loads(jar.read(f'assets/ic2/lang/{language}.json'))
+        languages = {language: json.loads(jar.read(f'assets/mhera/lang/{language}.json'))
                      for language in ('en_us', 'zh_cn')}
         for node in NODES:
             aid = node['id']
@@ -35,7 +35,7 @@ def verify(target, path):
             require(display['icon'].get('item' if forge else 'id') == node['icon'], f'{target}: {aid} icon')
             require(data.get('rewards', {}).get('experience', 0) == node['xp'], f'{target}: {aid} XP')
             for part in ('title', 'description'):
-                key = 'advancements.ic2.' + aid.split(':', 1)[1].replace('/', '.') + '.' + part
+                key = 'advancements.mhera.' + aid.split(':', 1)[1].replace('/', '.') + '.' + part
                 require(display[part] == {'translate': key}, f'{target}: {aid} {part} translation key')
                 for language in languages:
                     require(languages[language].get(key) == node[part][language],

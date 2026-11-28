@@ -1,17 +1,17 @@
-# IndustrialCraft²: The New Era 1.0.6 player guide
+# Machinera (机电纪元) 1.0.6 player guide
 
 [简体中文](first-playable.md) · **English**
 
 ## Installing the mod
 
-Pick the loader build that matches your Minecraft version, put the same JAR into `mods/` on both the client and the dedicated server, and start a new world. Single-player only needs the client JAR. The original IC2, the older repair project, and this rebuild all use the `ic2` mod ID, so give each one its own instance and save folder.
+Pick the loader build that matches your Minecraft version, put the same JAR into `mods/` on both the client and the dedicated server, and start a new world. Single-player only needs the client JAR. The original IC2, the older repair project, and this rebuild all use the `mhera` mod ID, so give each one its own instance and save folder.
 
 | Minecraft | Tested loader | Java | File |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `ic2-forge-1.19.2-1.0.6.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `ic2-neoforge-1.21.1-1.0.6.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `ic2-neoforge-26.1.2-1.0.6.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `ic2-neoforge-26.2-1.0.6.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-1.0.6.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-1.0.6.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-1.0.6.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-1.0.6.jar` |
 
 Creative mode has eight tabs covering machines, power and wiring, nuclear engineering, tools and armor, materials and components, fluids and containers, transport and storage, and agriculture and building. The vanilla search tab also lists these items.
 

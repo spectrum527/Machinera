@@ -18,7 +18,7 @@ final class MachineSideHost {
 
     static java.util.List<String> registeredBlocks() {
         return net.minecraft.core.registries.BuiltInRegistries.BLOCK.keySet().stream()
-                .filter(id -> id.getNamespace().equals("ic2"))
+                .filter(id -> id.getNamespace().equals("mhera"))
                 .map(id -> id.getPath())
                 .sorted()
                 .toList();

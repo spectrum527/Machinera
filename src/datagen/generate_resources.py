@@ -34,13 +34,13 @@ destination = args.output.resolve()
 if destination == Path("/") or len(destination.parts) < 3:
     raise SystemExit("Choose a dedicated resource output directory")
 destination.parent.mkdir(parents=True, exist_ok=True)
-workspace = tempfile.TemporaryDirectory(prefix=".ic2-pack-", dir=destination.parent)
+workspace = tempfile.TemporaryDirectory(prefix=".mhera-pack-", dir=destination.parent)
 out = Path(workspace.name)
 
 seen_recipes = set()
 blasting_emitted = set()
 REDUNDANT_DEEPSLATE_ORES = frozenset({
-    'ic2:deepslate_tin_ore', 'ic2:deepslate_lead_ore', 'ic2:deepslate_uranium_ore',
+    'mhera:deepslate_tin_ore', 'mhera:deepslate_lead_ore', 'mhera:deepslate_uranium_ore',
 })
 
 def _recipe_signature(value):
@@ -69,7 +69,7 @@ def _blasting_eligible(value):
     return isinstance(out_id, str) and out_id.endswith('_ingot')
 
 def write(path, value):
-    is_recipe = path.startswith(("data/ic2/recipes/", "data/ic2/recipe/"))
+    is_recipe = path.startswith(("data/mhera/recipes/", "data/mhera/recipe/"))
     if is_recipe:
         value = cell_recipe(value, newest)
         sig = _recipe_signature(value)
@@ -87,11 +87,11 @@ def write(path, value):
             blast_recipe = dict(value)
             blast_recipe['type'] = 'minecraft:blasting'
             blast_recipe['cookingtime'] = 100
-            write(f"data/ic2/{'recipes' if forge else 'recipe'}/blasting/{blast_stem}", blast_recipe)
+            write(f"data/mhera/{'recipes' if forge else 'recipe'}/blasting/{blast_stem}", blast_recipe)
 
-def asset(path, value): write('assets/ic2/' + path, value)
-def data(path, value): write('data/ic2/' + path, value)
-def mod(name): return 'ic2:' + name
+def asset(path, value): write('assets/mhera/' + path, value)
+def data(path, value): write('data/mhera/' + path, value)
+def mod(name): return 'mhera:' + name
 def tex(name): return mod(name)
 
 def block_model(name, value): asset('models/block/' + name, value)
@@ -280,22 +280,22 @@ for name, texture in {
     'bronze_chestplate':'armor/bronze_chestplate', 'bronze_leggings':'armor/bronze_leggings', 'bronze_boots':'armor/bronze_boots',
 }.items(): item_sprite(name, 'items/' + texture)
 if forge:
-    # Forge registers ic2:charge as the stack's 0..1 EU fraction.
+    # Forge registers mhera:charge as the stack's 0..1 EU fraction.
     for level in range(1, 5):
         item_sprite('re_battery_' + str(level), 'items/battery/re_battery_' + str(level))
     item_model('re_battery', {'parent': 'minecraft:item/generated',
         'textures': {'layer0': tex('items/battery/re_battery_0')},
-        'overrides': [{'predicate': {'ic2:charge': level / 4},
+        'overrides': [{'predicate': {'mhera:charge': level / 4},
                        'model': mod('item/re_battery_' + str(level))} for level in range(1, 5)]})
 for name in ('treetap','forge_hammer','cutter','bronze_pickaxe'):
     item_sprite(name, 'items/tool/' + name, True)
 if materials_enabled:
     with (Path(__file__).parent / 'material-assets.tsv').open(encoding='utf-8',newline='') as f:
         for material in csv.DictReader(f,delimiter='\t'):
-            item_sprite(material['id'].removeprefix('ic2:'), material['texture'])
+            item_sprite(material['id'].removeprefix('mhera:'), material['texture'])
 if newest:
-    asset('equipment/bronze', {'layers': {'humanoid': [{'texture': 'ic2:bronze'}],
-        'humanoid_leggings': [{'texture': 'ic2:bronze'}]}})
+    asset('equipment/bronze', {'layers': {'humanoid': [{'texture': 'mhera:bronze'}],
+        'humanoid_leggings': [{'texture': 'mhera:bronze'}]}})
 
 if args.logistics:
     for name, texture in {
@@ -432,71 +432,71 @@ if args.logistics:
 R = {
  'treetap':([' P ','PPP','P  '], {'P':'#minecraft:planks'},1),
  'forge_hammer':(['II ','ISS','II '], {'I':'minecraft:iron_ingot','S':'minecraft:stick'},1),
- 'cutter':(['P P',' P ','I I'], {'P':'ic2:iron_plate','I':'minecraft:iron_ingot'},1),
- 'circuit':(['CCC','RPR','CCC'], {'C':'ic2:insulated_copper_cable','R':'minecraft:redstone','P':'ic2:iron_plate'},1),
- 'machine':(['PPP','P P','PPP'], {'P':'ic2:iron_plate'},1),
- 're_battery':([' C ','TRT','TRT'], {'C':'ic2:insulated_tin_cable','T':'ic2:tin_casing','R':'minecraft:redstone'},1),
- 'iron_furnace':([' P ','P P','PFP'], {'P':'ic2:iron_plate','F':'minecraft:furnace'},1),
- 'generator':([' B ','PPP',' F '], {'B':'ic2:re_battery','P':'ic2:iron_plate','F':'ic2:iron_furnace'},1),
- 'batbox':(['PCP','BBB','PPP'], {'P':'#minecraft:planks','C':'ic2:insulated_tin_cable','B':'ic2:re_battery'},1),
- 'macerator':(['FFF','CMC',' E '], {'F':'minecraft:flint','C':'minecraft:cobblestone','M':'ic2:machine','E':'ic2:circuit'},1),
- 'electric_furnace':([' C ','RFR'], {'C':'ic2:circuit','R':'minecraft:redstone','F':'ic2:iron_furnace'},1),
- 'compressor':(['S S','SMS','SCS'], {'S':'minecraft:stone','M':'ic2:machine','C':'ic2:circuit'},1),
- 'extractor':(['TMT','TCT'], {'T':'ic2:treetap','M':'ic2:machine','C':'ic2:circuit'},1),
- 'bronze_pickaxe':(['BBB',' S ',' S '], {'B':'ic2:bronze_ingot','S':'minecraft:stick'},1),
- 'bronze_helmet':(['BBB','B B'], {'B':'ic2:bronze_ingot'},1),
- 'bronze_chestplate':(['B B','BBB','BBB'], {'B':'ic2:bronze_ingot'},1),
- 'bronze_leggings':(['BBB','B B','B B'], {'B':'ic2:bronze_ingot'},1),
- 'bronze_boots':(['B B','B B'], {'B':'ic2:bronze_ingot'},1),
+ 'cutter':(['P P',' P ','I I'], {'P':'mhera:iron_plate','I':'minecraft:iron_ingot'},1),
+ 'circuit':(['CCC','RPR','CCC'], {'C':'mhera:insulated_copper_cable','R':'minecraft:redstone','P':'mhera:iron_plate'},1),
+ 'machine':(['PPP','P P','PPP'], {'P':'mhera:iron_plate'},1),
+ 're_battery':([' C ','TRT','TRT'], {'C':'mhera:insulated_tin_cable','T':'mhera:tin_casing','R':'minecraft:redstone'},1),
+ 'iron_furnace':([' P ','P P','PFP'], {'P':'mhera:iron_plate','F':'minecraft:furnace'},1),
+ 'generator':([' B ','PPP',' F '], {'B':'mhera:re_battery','P':'mhera:iron_plate','F':'mhera:iron_furnace'},1),
+ 'batbox':(['PCP','BBB','PPP'], {'P':'#minecraft:planks','C':'mhera:insulated_tin_cable','B':'mhera:re_battery'},1),
+ 'macerator':(['FFF','CMC',' E '], {'F':'minecraft:flint','C':'minecraft:cobblestone','M':'mhera:machine','E':'mhera:circuit'},1),
+ 'electric_furnace':([' C ','RFR'], {'C':'mhera:circuit','R':'minecraft:redstone','F':'mhera:iron_furnace'},1),
+ 'compressor':(['S S','SMS','SCS'], {'S':'minecraft:stone','M':'mhera:machine','C':'mhera:circuit'},1),
+ 'extractor':(['TMT','TCT'], {'T':'mhera:treetap','M':'mhera:machine','C':'mhera:circuit'},1),
+ 'bronze_pickaxe':(['BBB',' S ',' S '], {'B':'mhera:bronze_ingot','S':'minecraft:stick'},1),
+ 'bronze_helmet':(['BBB','B B'], {'B':'mhera:bronze_ingot'},1),
+ 'bronze_chestplate':(['B B','BBB','BBB'], {'B':'mhera:bronze_ingot'},1),
+ 'bronze_leggings':(['BBB','B B','B B'], {'B':'mhera:bronze_ingot'},1),
+ 'bronze_boots':(['B B','B B'], {'B':'mhera:bronze_ingot'},1),
 }
 shapeless = {
- 'iron_plate':(['minecraft:iron_ingot','ic2:forge_hammer'],1),
- 'copper_plate':(['minecraft:copper_ingot','ic2:forge_hammer'],1),
- 'tin_plate':(['ic2:tin_ingot','ic2:forge_hammer'],1),
- 'tin_casing':(['ic2:tin_plate','ic2:forge_hammer'],2),
- 'copper_cable':(['ic2:copper_plate','ic2:cutter'],2),
- 'tin_cable':(['ic2:tin_plate','ic2:cutter'],3),
- 'insulated_copper_cable':(['ic2:rubber','ic2:copper_cable'],1),
- 'insulated_tin_cable':(['ic2:rubber','ic2:tin_cable'],1),
- 'bronze_dust':(['ic2:crushed_tin'] + ['ic2:crushed_copper'] * 3,4),
+ 'iron_plate':(['minecraft:iron_ingot','mhera:forge_hammer'],1),
+ 'copper_plate':(['minecraft:copper_ingot','mhera:forge_hammer'],1),
+ 'tin_plate':(['mhera:tin_ingot','mhera:forge_hammer'],1),
+ 'tin_casing':(['mhera:tin_plate','mhera:forge_hammer'],2),
+ 'copper_cable':(['mhera:copper_plate','mhera:cutter'],2),
+ 'tin_cable':(['mhera:tin_plate','mhera:cutter'],3),
+ 'insulated_copper_cable':(['mhera:rubber','mhera:copper_cable'],1),
+ 'insulated_tin_cable':(['mhera:rubber','mhera:tin_cable'],1),
+ 'bronze_dust':(['mhera:crushed_tin'] + ['mhera:crushed_copper'] * 3,4),
 }
 if extended_energy:
-    shapeless['insulated_iron_cable']=(['ic2:rubber','ic2:iron_cable'],1)
-    shapeless['double_insulated_iron_cable']=(['ic2:rubber','ic2:insulated_iron_cable'],1)
-    shapeless['triple_insulated_iron_cable']=(['ic2:rubber','ic2:double_insulated_iron_cable'],1)
-    R['detector_cable']=([' C ','RIR',' R '],{'C':'ic2:circuit','R':'minecraft:redstone',
-        'I':'ic2:triple_insulated_iron_cable'},1)
-    R['splitter_cable']=([' R ','ILI',' R '],{'R':'minecraft:redstone','I':'ic2:triple_insulated_iron_cable',
+    shapeless['insulated_iron_cable']=(['mhera:rubber','mhera:iron_cable'],1)
+    shapeless['double_insulated_iron_cable']=(['mhera:rubber','mhera:insulated_iron_cable'],1)
+    shapeless['triple_insulated_iron_cable']=(['mhera:rubber','mhera:double_insulated_iron_cable'],1)
+    R['detector_cable']=([' C ','RIR',' R '],{'C':'mhera:circuit','R':'minecraft:redstone',
+        'I':'mhera:triple_insulated_iron_cable'},1)
+    R['splitter_cable']=([' R ','ILI',' R '],{'R':'minecraft:redstone','I':'mhera:triple_insulated_iron_cable',
         'L':'minecraft:lever'},1)
 if args.logistics:
     for material in ('bronze','steel'):
         for size,count in [('tiny',6),('small',3),('medium',2),('large',1)]:
             fluid=f'{material}_fluid_pipe_{size}'
             item=f'{material}_item_pipe_{size}'
-            component=f'ic2:{material}_' + ('casing' if size in ('tiny','small') else 'plate')
+            component=f'mhera:{material}_' + ('casing' if size in ('tiny','small') else 'plate')
             pattern=['PPP','   ','PPP'] if size in ('tiny','medium') else ['P P','P P','P P']
             R[fluid]=(pattern,{'P':component},count)
             shapeless[item]=([mod(fluid),'minecraft:hopper'],1)
     # Bronze is confirmed by the live recipe book; steel requires a separate
     # production route and must not acquire an invented hammer shortcut.
-    shapeless['bronze_plate']=(['ic2:bronze_ingot','ic2:forge_hammer'],1)
-    shapeless['bronze_casing']=(['ic2:bronze_plate','ic2:forge_hammer'],2)
-    shapeless['gold_plate']=(['minecraft:gold_ingot','ic2:forge_hammer'],1)
-    shapeless['gold_casing']=(['ic2:gold_plate','ic2:forge_hammer'],2)
-    shapeless['gold_cable']=(['ic2:gold_plate','ic2:cutter'],4)
-    shapeless['insulated_gold_cable']=(['ic2:rubber','ic2:gold_cable'],1)
-    shapeless['double_insulated_gold_cable']=(['ic2:rubber','ic2:insulated_gold_cable'],1)
-    R['wrench']=(['B B','BBB',' B '],{'B':'ic2:bronze_ingot'},1)
-    R['wrench_down']=([' B ','BBB','B B'],{'B':'ic2:bronze_ingot'},1)
-    R['crowbar']=([' DB','DBD','BD '],{'D':'minecraft:red_dye','B':'ic2:bronze_ingot'},1)
-    R['empty_cell']=(['TGT'],{'T':'ic2:tin_casing','G':'minecraft:glass_pane'},4)
+    shapeless['bronze_plate']=(['mhera:bronze_ingot','mhera:forge_hammer'],1)
+    shapeless['bronze_casing']=(['mhera:bronze_plate','mhera:forge_hammer'],2)
+    shapeless['gold_plate']=(['minecraft:gold_ingot','mhera:forge_hammer'],1)
+    shapeless['gold_casing']=(['mhera:gold_plate','mhera:forge_hammer'],2)
+    shapeless['gold_cable']=(['mhera:gold_plate','mhera:cutter'],4)
+    shapeless['insulated_gold_cable']=(['mhera:rubber','mhera:gold_cable'],1)
+    shapeless['double_insulated_gold_cable']=(['mhera:rubber','mhera:insulated_gold_cable'],1)
+    R['wrench']=(['B B','BBB',' B '],{'B':'mhera:bronze_ingot'},1)
+    R['wrench_down']=([' B ','BBB','B B'],{'B':'mhera:bronze_ingot'},1)
+    R['crowbar']=([' DB','DBD','BD '],{'D':'minecraft:red_dye','B':'mhera:bronze_ingot'},1)
+    R['empty_cell']=(['TGT'],{'T':'mhera:tin_casing','G':'minecraft:glass_pane'},4)
     for material in ('bronze','iron','steel'):
-        R[material+'_tank']=(['PCP','C C','PCP'],{'P':f'ic2:{material}_plate','C':'ic2:empty_cell'},1)
+        R[material+'_tank']=(['PCP','C C','PCP'],{'P':f'mhera:{material}_plate','C':'mhera:empty_cell'},1)
     for mode, actuator in (('extraction', 'piston'), ('injection', 'dropper')):
         shapeless['pipe_' + mode + '_nozzle'] = (
-            ['ic2:bronze_casing', 'ic2:bronze_casing', 'ic2:bronze_fluid_pipe_tiny', 'minecraft:' + actuator], 1)
-    shapeless['pump_cover_lv']=(['ic2:bronze_fluid_pipe_medium','minecraft:piston','ic2:insulated_copper_cable'],1)
-    shapeless['pump_cover_mv']=(['ic2:steel_fluid_pipe_medium','minecraft:piston','ic2:insulated_gold_cable'],1)
+            ['mhera:bronze_casing', 'mhera:bronze_casing', 'mhera:bronze_fluid_pipe_tiny', 'minecraft:' + actuator], 1)
+    shapeless['pump_cover_lv']=(['mhera:bronze_fluid_pipe_medium','minecraft:piston','mhera:insulated_copper_cable'],1)
+    shapeless['pump_cover_mv']=(['mhera:steel_fluid_pipe_medium','minecraft:piston','mhera:insulated_gold_cable'],1)
 recipe_dir = 'recipes/' if forge else 'recipe/'
 def ingredient(name):
     name = common_tag_for(name, forge)
@@ -647,7 +647,7 @@ data('tags/worldgen/biome/has_rubber_trees', {'replace': False, 'values': [
     'minecraft:sunflower_plains', 'minecraft:snowy_plains', 'minecraft:ice_spikes',
 ]})
 loader='forge' if forge else 'neoforge'
-for name,biomes,step in [('tin_ore','#minecraft:is_overworld','underground_ores'), ('rubber_tree','#ic2:has_rubber_trees','vegetal_decoration')]:
+for name,biomes,step in [('tin_ore','#minecraft:is_overworld','underground_ores'), ('rubber_tree','#mhera:has_rubber_trees','vegetal_decoration')]:
     data(loader + '/biome_modifier/add_' + name, {'type':loader + ':add_features','biomes':biomes,'features':mod(name),'step':step})
 
 repo = Path(__file__).resolve().parents[2]

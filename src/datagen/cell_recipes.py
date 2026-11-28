@@ -4,10 +4,10 @@ import csv
 from common_tags import common_tag_for
 
 
-WATER_CELLS = ["ic2:basic_water_cell", "ic2:water_cell", "ic2:empty_cell", "ic2:fluid_cell"]
-LAVA_CELLS = ["ic2:basic_lava_cell", "ic2:lava_cell", "ic2:empty_cell", "ic2:fluid_cell"]
-CHEMICAL_SHELLS = {"ic2:bio_cell", "ic2:hydrated_coal_cell", "ic2:weed_ex_cell", "ic2:near_depleted_uranium"}
-WATER_REAGENTS = {"ic2:coal_fuel_dust", "ic2:cold_coffee_mug", "ic2:hydrated_tin_dust", "ic2:heavy_water_bucket"}
+WATER_CELLS = ["mhera:basic_water_cell", "mhera:water_cell", "mhera:empty_cell", "mhera:fluid_cell"]
+LAVA_CELLS = ["mhera:basic_lava_cell", "mhera:lava_cell", "mhera:empty_cell", "mhera:fluid_cell"]
+CHEMICAL_SHELLS = {"mhera:bio_cell", "mhera:hydrated_coal_cell", "mhera:weed_ex_cell", "mhera:near_depleted_uranium"}
+WATER_REAGENTS = {"mhera:coal_fuel_dust", "mhera:cold_coffee_mug", "mhera:hydrated_tin_dust", "mhera:heavy_water_bucket"}
 RECOVERABLE = (
     "water_cell", "lava_cell", "air_cell", "weed_ex_cell", "biogas_cell", "electrolyzed_water_cell",
     "hydration_cell", "bio_cell", "hydrated_coal_cell", "biofuel_cell", "coalfuel_cell",
@@ -23,23 +23,23 @@ def cell_recipe(recipe, modern):
     replacements = {}
     rule = recipe.get("cell_use")
     if output in CHEMICAL_SHELLS:
-        replacements["ic2:empty_cell"] = "ic2:fluid_cell"
-    if output in ("ic2:water_cell", "ic2:lava_cell") and rule is None:
-        replacements["ic2:empty_cell"] = "ic2:fluid_cell"
+        replacements["mhera:empty_cell"] = "mhera:fluid_cell"
+    if output in ("mhera:water_cell", "mhera:lava_cell") and rule is None:
+        replacements["mhera:empty_cell"] = "mhera:fluid_cell"
         rule = "fill"
     if output in WATER_REAGENTS:
-        replacements["ic2:water_cell"] = "#ic2:crafting/water_cells"
+        replacements["mhera:water_cell"] = "#mhera:crafting/water_cells"
         rule = "water"
-    elif output == "ic2:heatpack":
-        replacements["ic2:lava_cell"] = "#ic2:crafting/lava_cells"
+    elif output == "mhera:heatpack":
+        replacements["mhera:lava_cell"] = "#mhera:crafting/lava_cells"
         rule = "lava"
-    elif output == "ic2:hydration_cell" and rule is None:
-        replacements["ic2:water_cell"] = "#ic2:crafting/universal_water_cells"
+    elif output == "mhera:hydration_cell" and rule is None:
+        replacements["mhera:water_cell"] = "#mhera:crafting/universal_water_cells"
         rule = "bind_water"
-    elif output == "ic2:reactor_coolant_cell":
+    elif output == "mhera:reactor_coolant_cell":
         rule = "coolant"
-    elif output == "ic2:weed_ex_bucket":
-        replacements["ic2:weed_ex_cell"] = "#ic2:crafting/weed_ex_cells"
+    elif output == "mhera:weed_ex_bucket":
+        replacements["mhera:weed_ex_cell"] = "#mhera:crafting/weed_ex_cells"
         rule = "weed_ex"
 
     def ingredient(entry):
@@ -48,7 +48,7 @@ def cell_recipe(recipe, modern):
         if name is None:
             return entry
         name = replacements.get(name, name)
-        if rule is None and name in ("ic2:empty_cell", "ic2:fluid_cell"):
+        if rule is None and name in ("mhera:empty_cell", "mhera:fluid_cell"):
             rule = "empty"
         if modern:
             return name
@@ -59,7 +59,7 @@ def cell_recipe(recipe, modern):
     else:
         recipe["ingredients"] = [ingredient(value) for value in recipe["ingredients"]]
     if rule is not None:
-        recipe["type"] = recipe["type"].replace("minecraft:crafting_", "ic2:cell_")
+        recipe["type"] = recipe["type"].replace("minecraft:crafting_", "mhera:cell_")
         recipe["cell_use"] = rule
     return recipe
 
@@ -67,7 +67,7 @@ def cell_recipe(recipe, modern):
 def expand_liquid_choices(choices):
     """The measured recipe book lists older cell IDs; named basic cells carry the same fluids."""
     for bucket, cells in (("minecraft:water_bucket", WATER_CELLS), ("minecraft:lava_bucket", LAVA_CELLS)):
-        if bucket in choices and "ic2:fluid_cell" in choices:
+        if bucket in choices and "mhera:fluid_cell" in choices:
             return list(dict.fromkeys([*choices, *cells]))
     return choices
 
@@ -78,10 +78,10 @@ def generate_cell_recipes(repo, forge, modern, write):
     ns = "forge" if forge else "c"
     for name, values in {
         "water_cells": WATER_CELLS, "lava_cells": LAVA_CELLS,
-        "universal_water_cells": ["ic2:fluid_cell", "ic2:water_cell"],
-        "weed_ex_cells": ["ic2:fluid_cell", "ic2:weed_ex_cell"],
+        "universal_water_cells": ["mhera:fluid_cell", "mhera:water_cell"],
+        "weed_ex_cells": ["mhera:fluid_cell", "mhera:weed_ex_cell"],
     }.items():
-        write(f"data/ic2/tags/{tags}/crafting/{name}", {"replace": False, "values": values})
+        write(f"data/mhera/tags/{tags}/crafting/{name}", {"replace": False, "values": values})
 
     def to_ingredient(entry):
         if modern:
@@ -91,18 +91,18 @@ def generate_cell_recipes(repo, forge, modern, write):
     def craft(name, inputs, result, use, preview_fluid=None):
         ingredients = [to_ingredient(entry) for entry in inputs]
         recipe = {
-            "type": "ic2:cell_shapeless", "cell_use": use, "ingredients": ingredients, "result": result,
+            "type": "mhera:cell_shapeless", "cell_use": use, "ingredients": ingredients, "result": result,
         }
         if preview_fluid:
             recipe["cell_preview_fluid"] = preview_fluid
-        write(f"data/ic2/{recipe_dir}/cells/{name}", recipe)
+        write(f"data/mhera/{recipe_dir}/cells/{name}", recipe)
 
     def stack(path):
-        return {"item" if forge else "id": "ic2:" + path, "count": 1}
+        return {"item" if forge else "id": "mhera:" + path, "count": 1}
 
     for liquid in ("water", "lava"):
         bucket_input = common_tag_for("minecraft:" + liquid + "_bucket", forge)
-        craft("basic_" + liquid, ["ic2:empty_cell", bucket_input],
+        craft("basic_" + liquid, ["mhera:empty_cell", bucket_input],
               stack("basic_" + liquid + "_cell"), "fill")
     with (repo / "spec/registry/industrial-fluids.tsv").open(encoding="utf-8") as source:
         for definition in csv.DictReader(source, delimiter="\t"):
@@ -113,13 +113,13 @@ def generate_cell_recipes(repo, forge, modern, write):
             else:
                 sample = stack("fluid_cell")
                 if forge:
-                    sample["nbt"] = {"Fluid": {"FluidName": "ic2:" + fluid, "Amount": 1000}}
+                    sample["nbt"] = {"Fluid": {"FluidName": "mhera:" + fluid, "Amount": 1000}}
                 elif modern:
                     # Modern fluid components become available after recipes have been decoded.
-                    preview_fluid = "ic2:" + fluid
+                    preview_fluid = "mhera:" + fluid
                 else:
-                    sample["components"] = {"ic2:cell_fluid": {"id": "ic2:" + fluid, "amount": 1000}}
-            craft("fill_" + fluid, ["ic2:fluid_cell", f"#{ns}:buckets/{fluid}"], sample, "fill", preview_fluid)
+                    sample["components"] = {"mhera:cell_fluid": {"id": "mhera:" + fluid, "amount": 1000}}
+            craft("fill_" + fluid, ["mhera:fluid_cell", f"#{ns}:buckets/{fluid}"], sample, "fill", preview_fluid)
     for path in ("empty_cell", "basic_water_cell", "basic_lava_cell", "fluid_cell", *RECOVERABLE):
         shell = "empty_cell" if path in ("empty_cell", "basic_water_cell", "basic_lava_cell") else "fluid_cell"
-        craft("recover_" + path, ["ic2:" + path], stack(shell), "recover")
+        craft("recover_" + path, ["mhera:" + path], stack(shell), "recover")

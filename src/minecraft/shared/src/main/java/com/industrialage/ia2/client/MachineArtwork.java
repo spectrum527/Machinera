@@ -88,10 +88,10 @@ public final class MachineArtwork {
                     default -> within(x, y, 59, 37, 7, 13);
                 };
         if (capacity > 0 && energyGauge) {
-            return Component.translatable("container.ic2.energy", energy, capacity);
+            return Component.translatable("container.mhera.energy", energy, capacity);
         }
         if (duration > 0 && within(x, y, 80, 35, 22, 15)) {
-            return Component.translatable("container.ic2.progress", progress, duration);
+            return Component.translatable("container.mhera.progress", progress, duration);
         }
         return null;
     }

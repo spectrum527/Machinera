@@ -20,22 +20,22 @@ public final class WindMeter {
         if (device instanceof WorkshopNode kinetic && kinetic.windRotor() >= 0) {
             return kinetic.windRotor() == 0
                     ? new Reading(
-                            Component.translatable("item.ic2.wind_meter.missing_rotor"), false)
+                            Component.translatable("item.mhera.wind_meter.missing_rotor"), false)
                     : new Reading(
                             Component.translatable(
-                                    "item.ic2.wind_meter.kinetic", kinetic.windPotential(level)),
+                                    "item.mhera.wind_meter.kinetic", kinetic.windPotential(level)),
                             true);
         }
         if (device instanceof PowerNode generator) {
             double output = generator.measuredWind(level);
             if (output >= 0)
                 return new Reading(
-                        Component.translatable("item.ic2.wind_meter.generator", decimal(output)),
+                        Component.translatable("item.mhera.wind_meter.generator", decimal(output)),
                         true);
         }
         return new Reading(
                 Component.translatable(
-                        "item.ic2.wind_meter.ambient",
+                        "item.mhera.wind_meter.ambient",
                         decimal(PowerNode.ambientWind(level, position.getY()))),
                 true);
     }

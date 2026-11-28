@@ -74,7 +74,7 @@ public final class NativeGameplay {
     private NativeGameplay() {}
 
     static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> packetType(String path) {
-        return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("ic2", path));
+        return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("mhera", path));
     }
 
     static boolean allowLaserBreak(
@@ -184,9 +184,9 @@ public final class NativeGameplay {
         var id =
                 ResourceKey.<ConfiguredFeature<?, ?>>create(
                         Registries.CONFIGURED_FEATURE,
-                        Identifier.fromNamespaceAndPath("ic2", "rubber_tree"));
+                        Identifier.fromNamespaceAndPath("mhera", "rubber_tree"));
         return new TreeGrower(
-                "ic2:rubber_tree",
+                "mhera:rubber_tree",
                 java.util.Optional.empty(),
                 java.util.Optional.of(id),
                 java.util.Optional.empty());
@@ -195,10 +195,11 @@ public final class NativeGameplay {
     static void bronzeGear(IEventBus bus, DeferredRegister.Items items) {
         var repair =
                 TagKey.create(
-                        Registries.ITEM, Identifier.fromNamespaceAndPath("ic2", "bronze_ingots"));
+                        Registries.ITEM, Identifier.fromNamespaceAndPath("mhera", "bronze_ingots"));
         var asset =
                 ResourceKey.create(
-                        EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("ic2", "bronze"));
+                        EquipmentAssets.ROOT_ID,
+                        Identifier.fromNamespaceAndPath("mhera", "bronze"));
         var bronze =
                 new ArmorMaterial(
                         15,

@@ -161,7 +161,7 @@ final class CellMachineChecks {
                                 + pos.getY()
                                 + " "
                                 + pos.getZ()
-                                + " {ic2_mode:"
+                                + " {mhera_mode:"
                                 + mode
                                 + "}");
         var node = (WorkshopNode) world.getBlockEntity(pos);

@@ -20,7 +20,7 @@ tasks.named('processNativeGameplayResources') {
     inputs.property('loaderMetadata', loaderMetadata)
     filesMatching('META-INF/neoforge.mods.toml') { expand(loaderMetadata: loaderMetadata) }
 }
-def verification = neoForge.mods.create('ic2_native_gameplay') { sourceSet sourceSets.nativeGameplay }
+def verification = neoForge.mods.create('mhera_native_gameplay') { sourceSet sourceSets.nativeGameplay }
 def productionJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
 def loadChecks = { File file ->
     if (!file.isFile()) { throw new GradleException("Missing native gameplay evidence: ${file}") }

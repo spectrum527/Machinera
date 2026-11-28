@@ -54,7 +54,7 @@ public final class BoxNode extends BoxHost
             owner = player.getUUID();
             setChanged();
         }
-        var title = Component.translatable("block.ic2." + kind.path);
+        var title = Component.translatable("block.mhera." + kind.path);
         player.openMenu(
                 new SimpleMenuProvider((id, inventory, who) -> menu(id, inventory, page), title));
     }

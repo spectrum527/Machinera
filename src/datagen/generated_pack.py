@@ -32,7 +32,7 @@ def lock_file(path):
 def publish(staged, destination):
     """Commit only files owned by the generator, preserving other callers' files."""
     names = {path.relative_to(staged).as_posix() for path in staged.rglob("*.json")}
-    marker = destination / ".ic2-generated-output"
+    marker = destination / ".mhera-generated-output"
     with lock_file(destination.parent / ("." + destination.name + ".lock")):
         if destination.exists() and not destination.is_dir():
             raise SystemExit("Resource output must be a directory")
@@ -42,7 +42,7 @@ def publish(staged, destination):
         elif any(destination.iterdir()):
             # Gradle can prune tracked outputs at the start of another task, including our marker.
             # Only the conventional generated build folder may recover by adopting its JSON files.
-            if not (destination.name == "ic2-resources" and destination.parent.name == "generated"):
+            if not (destination.name in ("mhera-resources", "ic2-resources") and destination.parent.name == "generated"):
                 raise SystemExit("Choose an empty directory for the generated pack")
             previous = set()
         else:
@@ -56,5 +56,5 @@ def publish(staged, destination):
             if not rel.is_absolute() and ".." not in rel.parts and rel.suffix == ".json":
                 (destination / rel).unlink(missing_ok=True)
         ready = staged / marker.name
-        ready.write_text("IC2 generated resources\n" + "\n".join(sorted(names)) + "\n", encoding="utf-8")
+        ready.write_text("Machinera generated resources\n" + "\n".join(sorted(names)) + "\n", encoding="utf-8")
         os.replace(ready, marker)

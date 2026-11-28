@@ -150,7 +150,7 @@ public final class CellItem extends Item {
 
     static ItemStack retype(ItemStack stack, String target) {
         var saved = stack.save(new CompoundTag());
-        saved.putString("id", "ic2:" + target);
+        saved.putString("id", "mhera:" + target);
         saved.putByte("Count", (byte) 1);
         return ItemStack.of(saved);
     }

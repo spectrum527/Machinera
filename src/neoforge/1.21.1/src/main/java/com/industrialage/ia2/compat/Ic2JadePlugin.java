@@ -30,9 +30,9 @@ import snownee.jade.api.config.IPluginConfig;
 @WailaPlugin
 public final class Ic2JadePlugin implements IWailaPlugin {
     private static final ResourceLocation DEVICE_UID =
-            ResourceLocation.fromNamespaceAndPath("ic2", "device");
+            ResourceLocation.fromNamespaceAndPath("mhera", "device");
     private static final ResourceLocation ENTITY_UID =
-            ResourceLocation.fromNamespaceAndPath("ic2", "electric_entity");
+            ResourceLocation.fromNamespaceAndPath("mhera", "electric_entity");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -88,7 +88,7 @@ public final class Ic2JadePlugin implements IWailaPlugin {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-            tooltip.add(Component.translatable("top.ic2.conductor"));
+            tooltip.add(Component.translatable("top.mhera.conductor"));
         }
     }
 

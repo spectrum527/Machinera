@@ -1,21 +1,21 @@
-<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> IndustrialCraft²: The New Era</h1>
+<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> Machinera (机电纪元)</h1>
 
 [简体中文](README.md) · **English**
 
-![IndustrialCraft²: The New Era project cover](assets/brand/cover.jpg)
+![Machinera project cover](assets/brand/cover.jpg)
 
-**IndustrialCraft²: The New Era** is an independent community reimplementation of IC2 Experimental gameplay.
+**Machinera (`mhera`)** is an independent community clean-room electromechanical industrial mod for Minecraft featuring EU power networks, machines, logistics, and nuclear technology.
 
 ## Download and install
 
-**The current stable release is 1.0.10.** Pick the JAR for your Minecraft version and put it in the instance’s `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server. The original mod, the previous repair project and this rebuild all use the `ic2` ID. Give each its own instance. [Release notes](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/tag/v1.0.10) · [SHA-256 checksums](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/SHA256SUMS.txt) · [1.0.10 source review](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/SELF-REVIEW-1.0.10.md)
+**The current stable release is 2.0.0 (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance’s `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | [Forge 1.19.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-forge-1.19.2-1.0.10.jar) |
-| 1.21.1 | NeoForge 21.1.265 | 21 | [NeoForge 1.21.1 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-1.21.1-1.0.10.jar) |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | [NeoForge 26.1.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-26.1.2-1.0.10.jar) |
-| 26.2 | NeoForge 26.2.0.95 | 25 | [NeoForge 26.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-26.2-1.0.10.jar) |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.0.jar` |
 
 Gameplay starts with your first machine and a coal-fired generator. To get rubber, look for rubber trees, a distinct tree added by the mod. See the player guide linked here, or check MC百科 (linked in the credits below) for more guidance. [Player guide and wiring examples](docs/first-playable.en.md)
 
@@ -33,9 +33,9 @@ The project credits **MC百科 (mcmod.cn)** as the public reference for machine 
 
 ## Contribute
 
-The maintainers are committed to keeping the project **open source and non-profit**. Official builds are free to download. Pull requests are welcome. If you would like to maintain a port, contribute artwork, write documentation or help test the mod, you can apply to collaborate. When reporting a bug, include your Minecraft and loader versions, the steps to reproduce it and what happened. [Report an issue](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/compare) · [Apply to collaborate](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/issues/new?template=co-creation.yml)
+The maintainers are committed to keeping the project **open source and non-profit**. Official builds are free to download. Pull requests are welcome. If you would like to maintain a port, contribute artwork, write documentation or help test the mod, you can apply to collaborate. When reporting a bug, include your Minecraft and loader versions, the steps to reproduce it and what happened. [Report an issue](https://github.com/spectrum527/Machinera/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/Machinera/compare) · [Apply to collaborate](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
 
-The three NeoForge targets build from `main`. Forge 1.19.2 lives on the separate `1.19.2` branch. Run the matching command from the root of that branch. On Windows, use `gradlew.bat`. [NeoForge release source](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/tree/v1.0.10) · [Forge release source](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/tree/v1.0.10-forge-1.19.2)
+The three NeoForge targets build from `main`. Forge 1.19.2 lives on the separate `1.19.2` branch. Run the matching command from the root of that branch. On Windows, use `gradlew.bat`. [NeoForge release source](https://github.com/spectrum527/Machinera/tree/v1.0.10) · [Forge release source](https://github.com/spectrum527/Machinera/tree/v1.0.10-forge-1.19.2)
 
 ```sh
 # main — build the three NeoForge JARs

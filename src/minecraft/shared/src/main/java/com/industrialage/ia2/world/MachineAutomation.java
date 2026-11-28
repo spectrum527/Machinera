@@ -58,11 +58,11 @@ public final class MachineAutomation {
         for (var stack : installed) {
             var type = WorldNative.itemId(stack);
             boolean eject =
-                    type.equals("ic2:ejector_upgrade")
-                            || type.equals("ic2:advanced_ejector_upgrade");
+                    type.equals("mhera:ejector_upgrade")
+                            || type.equals("mhera:advanced_ejector_upgrade");
             boolean pull =
-                    type.equals("ic2:pulling_upgrade")
-                            || type.equals("ic2:advanced_pulling_upgrade");
+                    type.equals("mhera:pulling_upgrade")
+                            || type.equals("mhera:advanced_pulling_upgrade");
             if (!eject && !pull) continue;
             var settings = settings(stack);
             int limit = ProcessingUpgrades.transferLimit(stack.getCount());
@@ -165,19 +165,19 @@ public final class MachineAutomation {
             WorldNative.reply(
                     player,
                     Component.translatable(
-                            "ic2.upgrades.route",
+                            "mhera.upgrades.route",
                             Component.translatable(
                                     side == null
-                                            ? "ic2.upgrades.all_faces"
-                                            : "ic2.upgrades.face." + side.getName())));
+                                            ? "mhera.upgrades.all_faces"
+                                            : "mhera.upgrades.face." + side.getName())));
         }
         return true;
     }
 
     static boolean filter(Level level, Player player, ItemStack upgrade, ItemStack sample) {
         String path = WorldNative.itemId(upgrade);
-        if (!(path.equals("ic2:advanced_ejector_upgrade")
-                || path.equals("ic2:advanced_pulling_upgrade"))) return false;
+        if (!(path.equals("mhera:advanced_ejector_upgrade")
+                || path.equals("mhera:advanced_pulling_upgrade"))) return false;
         if (sample.isEmpty() && !player.isShiftKeyDown()) {
             if (level instanceof ServerLevel) {
                 var hand =
@@ -199,11 +199,11 @@ public final class MachineAutomation {
             WorldNative.reply(
                     player,
                     sample.isEmpty()
-                            ? Component.translatable("ic2.upgrades.filter_clear")
+                            ? Component.translatable("mhera.upgrades.filter_clear")
                             : Component.translatable(
                                     denied
-                                            ? "ic2.upgrades.filter_exclude"
-                                            : "ic2.upgrades.filter_include",
+                                            ? "mhera.upgrades.filter_exclude"
+                                            : "mhera.upgrades.filter_include",
                                     sample.getHoverName()));
         }
         return true;
@@ -211,12 +211,12 @@ public final class MachineAutomation {
 
     private static boolean isRouted(String path) {
         return switch (path) {
-            case "ic2:ejector_upgrade",
-                    "ic2:advanced_ejector_upgrade",
-                    "ic2:pulling_upgrade",
-                    "ic2:advanced_pulling_upgrade",
-                    "ic2:fluid_ejector_upgrade",
-                    "ic2:fluid_pulling_upgrade" ->
+            case "mhera:ejector_upgrade",
+                    "mhera:advanced_ejector_upgrade",
+                    "mhera:pulling_upgrade",
+                    "mhera:advanced_pulling_upgrade",
+                    "mhera:fluid_ejector_upgrade",
+                    "mhera:fluid_pulling_upgrade" ->
                     true;
             default -> false;
         };

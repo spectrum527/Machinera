@@ -142,7 +142,7 @@ final class FluidCellChecks {
                                         BuiltInRegistries.FLUID
                                                 .getKey(fluid)
                                                 .toString()
-                                                .equals("ic2:biogas"))
+                                                .equals("mhera:biogas"))
                         .findFirst()
                         .orElseThrow();
         var biogasStack = new FluidStack(biogas, 1000);

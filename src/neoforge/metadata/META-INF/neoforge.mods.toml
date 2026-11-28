@@ -1,18 +1,18 @@
 ${loaderMetadata}
 license="LGPL-3.0-only"
 [[mods]]
-modId="ic2"
+modId="mhera"
 version="${version}"
-displayName="IndustrialCraft²: The New Era"
-displayURL="https://github.com/spectrum527/IndustrialCraft2-The-New-Era"
-description="A clean-room industrial mod featuring power, machines, logistics, and nuclear technology."
-[[dependencies.ic2]]
+displayName="Machinera"
+displayURL="https://github.com/spectrum527/Machinera"
+description="Machinera (机电纪元) — a clean-room electromechanical industrial mod featuring EU power networks, machines, logistics, and nuclear technology."
+[[dependencies.mhera]]
 modId="neoforge"
 type="required"
 versionRange="[${neoForgeVersion},)"
 ordering="NONE"
 side="BOTH"
-[[dependencies.ic2]]
+[[dependencies.mhera]]
 modId="minecraft"
 type="required"
 versionRange="[${minecraftVersion}]"
@@ -20,4 +20,4 @@ ordering="NONE"
 side="BOTH"
 
 [[mixins]]
-config="ic2.mixins.json"
+config="mhera.mixins.json"

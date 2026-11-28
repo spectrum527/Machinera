@@ -36,7 +36,7 @@ final class PlatformRegistrationFailures {
                             .setExceptionHandler((ignored, input, listeners, index, failure) -> {})
                             .build();
             var registry = new ForgeRegistry(bus);
-            var id = new RegistryFacade.Id("ic2:qa_failed_" + scenario);
+            var id = new RegistryFacade.Id("mhera:qa_failed_" + scenario);
             expect(
                     IllegalArgumentException.class,
                     () ->

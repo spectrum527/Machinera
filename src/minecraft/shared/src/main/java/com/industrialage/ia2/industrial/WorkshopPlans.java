@@ -48,7 +48,7 @@ final class WorkshopPlans {
                         List.of(new Input(0, 1)),
                         WorkshopPlatform.excludedFromRecycling(input)
                                 ? List.of()
-                                : List.of(WorkshopPlatform.stack("ic2:scrap", 1)),
+                                : List.of(WorkshopPlatform.stack("mhera:scrap", 1)),
                         Liquid.EMPTY,
                         Liquid.EMPTY,
                         kind.duration,
@@ -68,7 +68,7 @@ final class WorkshopPlans {
                             WorkshopPlatform.itemId(template),
                             tag -> WorkshopPlatform.tagged(template, tag));
             if (recipe == null
-                    || !WorkshopPlatform.itemId(supply).equals("ic2:uu_matter")
+                    || !WorkshopPlatform.itemId(supply).equals("mhera:uu_matter")
                     || supply.getCount() < recipe.uuCost()) {
                 return null;
             }
@@ -117,7 +117,7 @@ final class WorkshopPlans {
         for (int slot = 0; slot < slots; slot++) {
             var stack = node.inventory.getItem(slot);
             if (stack.isEmpty()) continue;
-            if (canSlot < 0 && WorkshopPlatform.itemId(stack).equals("ic2:tin_can")) {
+            if (canSlot < 0 && WorkshopPlatform.itemId(stack).equals("mhera:tin_can")) {
                 canSlot = slot;
             } else if (foodSlot < 0 && cannedServings(stack) > 0) {
                 foodSlot = slot;
@@ -132,7 +132,7 @@ final class WorkshopPlans {
         if (servings <= 0 || cans.getCount() < servings) {
             return null;
         }
-        var output = WorkshopPlatform.stack("ic2:filled_tin_can", servings);
+        var output = WorkshopPlatform.stack("mhera:filled_tin_can", servings);
         return output.isEmpty()
                 ? null
                 : new Job(
@@ -149,9 +149,9 @@ final class WorkshopPlans {
     static int cannedServings(ItemStack item) {
         if (item.isEmpty()) return 0;
         String id = WorkshopPlatform.itemId(item);
-        if (id.equals("ic2:tin_can")
-                || id.equals("ic2:filled_tin_can")
-                || id.equals("ic2:terra_wart")
+        if (id.equals("mhera:tin_can")
+                || id.equals("mhera:filled_tin_can")
+                || id.equals("mhera:terra_wart")
                 || id.endsWith("coffee_mug")) {
             return 0;
         }
@@ -165,10 +165,10 @@ final class WorkshopPlans {
         for (int slot = 0; slot < 2; slot++) {
             var item = node.inventory.getItem(slot);
             String id = WorkshopPlatform.itemId(item);
-            if (id.equals("ic2:coalfuel_cell") && item.getCount() >= 6) {
+            if (id.equals("mhera:coalfuel_cell") && item.getCount() >= 6) {
                 cells = slot;
             }
-            if (id.equals("ic2:empty_fuel_can")) {
+            if (id.equals("mhera:empty_fuel_can")) {
                 can = slot;
             }
         }
@@ -335,7 +335,9 @@ final class WorkshopPlans {
                     slot == WorkshopInventory.AUX_SLOT || storedInput(node.kind, node.mode, item);
             case CLASSIC_CANNER -> {
                 String id = WorkshopPlatform.itemId(item);
-                yield (slot == 0 ? id.equals("ic2:coalfuel_cell") : id.equals("ic2:empty_fuel_can"))
+                yield (slot == 0
+                                ? id.equals("mhera:coalfuel_cell")
+                                : id.equals("mhera:empty_fuel_can"))
                         || acceptsCanningInput(node.kind, node.mode, slot, item);
             }
             default -> storedInput(node.kind, node.mode, item);

@@ -58,7 +58,7 @@ public interface RegistryFacade {
      * @param value complete entry ID
      */
     record Id(String value) {
-        private static final Pattern VALID_ID = Pattern.compile("ic2:[a-z0-9/._-]+");
+        private static final Pattern VALID_ID = Pattern.compile("mhera:[a-z0-9/._-]+");
 
         /**
          * Creates an ID with the {@code ic2:} namespace and a nonempty resource path.
@@ -69,7 +69,7 @@ public interface RegistryFacade {
          */
         public Id {
             if (!VALID_ID.matcher(Objects.requireNonNull(value, "value")).matches()) {
-                throw new IllegalArgumentException("Invalid IC2 registry ID: " + value);
+                throw new IllegalArgumentException("Invalid Machinera registry ID: " + value);
             }
         }
     }

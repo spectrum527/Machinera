@@ -71,14 +71,14 @@ final class ClassicCraftChecks {
 
     private static ItemStack sampleIngredient(String output, String id) {
         // The observed layouts are retained, with the native shell required by this release.
-        if (id.equals("ic2:empty_cell")) {
+        if (id.equals("mhera:empty_cell")) {
             id =
                     switch (output) {
                         case "near_depleted_uranium",
                                 "bio_cell",
                                 "hydrated_coal_cell",
                                 "weed_ex_cell" ->
-                                "ic2:fluid_cell";
+                                "mhera:fluid_cell";
                         default -> id;
                     };
         }

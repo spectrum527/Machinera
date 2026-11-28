@@ -95,7 +95,7 @@ public final class ForgeNetwork implements MessageChannel.Transport {
         try {
             declarations.receive(id, flow, body, new Endpoint(this, connection, direction));
         } catch (IllegalArgumentException invalidBody) {
-            connection.disconnect(Component.literal("Invalid IC2 play message: " + id));
+            connection.disconnect(Component.literal("Invalid Machinera play message: " + id));
         }
     }
 

@@ -18,7 +18,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /** Draws the shaft and installed wind or water rotor in the world. */
-@Mod.EventBusSubscriber(modid = "ic2", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "mhera", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode> {
     private static final EnumMap<WindRotorMount.Material, ResourceLocation> SPRITES =
             new EnumMap<>(WindRotorMount.Material.class);
@@ -28,7 +28,7 @@ public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode
             var texture = material.texture;
             var sprite =
                     texture.substring("textures/".length(), texture.length() - ".png".length());
-            SPRITES.put(material, ResourceLocation.parse("ic2:" + sprite));
+            SPRITES.put(material, ResourceLocation.parse("mhera:" + sprite));
         }
     }
 

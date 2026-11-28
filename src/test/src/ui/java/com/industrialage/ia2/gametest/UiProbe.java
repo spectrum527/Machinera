@@ -43,14 +43,14 @@ public final class UiProbe {
         if (item) {
             String held =
                     BuiltInRegistries.ITEM.getKey(mc.player.getMainHandItem().getItem()).toString();
-            if (!held.equals("ic2:" + id))
+            if (!held.equals("mhera:" + id))
                 throw new IllegalStateException("Unexpected held item " + held);
         } else {
             String block =
                     BuiltInRegistries.BLOCK
                             .getKey(mc.level.getBlockState(TARGET).getBlock())
                             .toString();
-            if (!block.equals("ic2:" + id))
+            if (!block.equals("mhera:" + id))
                 throw new IllegalStateException("Unexpected target block " + block);
         }
         if (!item || targetBlock) {
@@ -135,7 +135,7 @@ public final class UiProbe {
         data.addProperty("count", stack.getCount());
         for (var component : stack.getComponents().keySet()) {
             String id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component).toString();
-            if (id.equals("ic2:crop_genome") || id.equals("ic2:eu")) {
+            if (id.equals("mhera:crop_genome") || id.equals("mhera:eu")) {
                 var value = stack.get(component);
                 if (value != null) data.addProperty(id, value.toString());
             }

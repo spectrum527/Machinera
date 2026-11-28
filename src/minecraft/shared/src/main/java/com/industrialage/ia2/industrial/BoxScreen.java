@@ -13,7 +13,7 @@ final class BoxScreen extends AuthoredScreen<BoxMenu> {
     static final int SORT_Y = 4;
     static final int SORT_WIDTH = 12;
     static final int SORT_HEIGHT = 11;
-    static final String SORT_TOOLTIP_KEY = "gui.ic2.box.sort";
+    static final String SORT_TOOLTIP_KEY = "gui.mhera.box.sort";
 
     BoxScreen(BoxMenu menu, Inventory player, Component title) {
         super(menu, player, title, menu.width, menu.height);

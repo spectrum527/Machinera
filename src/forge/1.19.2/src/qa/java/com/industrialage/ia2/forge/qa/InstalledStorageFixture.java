@@ -30,7 +30,7 @@ final class InstalledStorageFixture {
         level.setChunkForced(0, 0, true);
         level.getChunk(0, 0);
         try {
-            var artifact = ModList.get().getModFileById("ic2").getFile().getFilePath();
+            var artifact = ModList.get().getModFileById("mhera").getFile().getFilePath();
             check(
                     "production-jar-loaded",
                     Files.isSameFile(artifact, Path.of("mods", artifact.getFileName().toString())));

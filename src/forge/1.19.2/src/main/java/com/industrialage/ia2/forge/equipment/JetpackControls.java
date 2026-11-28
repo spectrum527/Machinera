@@ -26,7 +26,7 @@ final class JetpackControls {
         var controls = new JetpackControls();
         var channel =
                 NetworkRegistry.newSimpleChannel(
-                        new ResourceLocation("ic2", "jetpack_input"),
+                        new ResourceLocation("mhera", "jetpack_input"),
                         () -> "3",
                         "3"::equals,
                         "3"::equals);
@@ -93,7 +93,7 @@ final class JetpackControls {
         if (input.toggleHover())
             player.displayClientMessage(
                     net.minecraft.network.chat.Component.translatable(
-                            hover ? "item.ic2.jetpack.hover_on" : "item.ic2.jetpack.hover_off"),
+                            hover ? "item.mhera.jetpack.hover_on" : "item.mhera.jetpack.hover_off"),
                     true);
     }
 
@@ -135,12 +135,12 @@ final class JetpackControls {
     private static final class Client {
         private final KeyMapping hover =
                 new KeyMapping(
-                        "key.ic2.jetpack_hover",
+                        "key.mhera.jetpack_hover",
                         InputConstants.UNKNOWN.getValue(),
                         KeyMapping.CATEGORY_MISC);
         private final KeyMapping boost =
                 new KeyMapping(
-                        "key.ic2.quantum_boost",
+                        "key.mhera.quantum_boost",
                         InputConstants.UNKNOWN.getValue(),
                         KeyMapping.CATEGORY_MISC);
         private boolean sent;

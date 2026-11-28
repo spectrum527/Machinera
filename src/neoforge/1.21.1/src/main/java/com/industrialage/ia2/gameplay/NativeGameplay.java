@@ -69,7 +69,7 @@ public final class NativeGameplay {
     private NativeGameplay() {}
 
     static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> packetType(String path) {
-        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("ic2", path));
+        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("mhera", path));
     }
 
     static boolean allowLaserBreak(
@@ -175,9 +175,9 @@ public final class NativeGameplay {
         var id =
                 ResourceKey.<ConfiguredFeature<?, ?>>create(
                         Registries.CONFIGURED_FEATURE,
-                        ResourceLocation.fromNamespaceAndPath("ic2", "rubber_tree"));
+                        ResourceLocation.fromNamespaceAndPath("mhera", "rubber_tree"));
         return new TreeGrower(
-                "ic2:rubber_tree",
+                "mhera:rubber_tree",
                 java.util.Optional.empty(),
                 java.util.Optional.of(id),
                 java.util.Optional.empty());
@@ -187,8 +187,8 @@ public final class NativeGameplay {
         var bronzeRepair =
                 TagKey.create(
                         Registries.ITEM,
-                        ResourceLocation.fromNamespaceAndPath("ic2", "bronze_ingots"));
-        var materials = DeferredRegister.create(Registries.ARMOR_MATERIAL, "ic2");
+                        ResourceLocation.fromNamespaceAndPath("mhera", "bronze_ingots"));
+        var materials = DeferredRegister.create(Registries.ARMOR_MATERIAL, "mhera");
         var bronze =
                 materials.register(
                         "bronze",
@@ -209,7 +209,7 @@ public final class NativeGameplay {
                                         List.of(
                                                 new ArmorMaterial.Layer(
                                                         ResourceLocation.fromNamespaceAndPath(
-                                                                "ic2", "bronze"))),
+                                                                "mhera", "bronze"))),
                                         0,
                                         0));
         materials.register(bus);

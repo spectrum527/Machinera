@@ -25,9 +25,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Native crafting, stored mount charge and equipped armor break checks on Forge. */
 public final class MountPlatform {
-    private static final String MOUNTED = "ic2_mounted_jetpack";
+    private static final String MOUNTED = "mhera_mounted_jetpack";
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
-            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "ic2");
+            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "mhera");
     private static final java.util.function.Supplier<RecipeSerializer<?>> ATTACHMENT =
             RECIPES.register(
                     "jetpack_attachment", () -> new SimpleRecipeSerializer<>(AttachRecipe::new));
@@ -56,7 +56,7 @@ public final class MountPlatform {
                         event.getToolTip()
                                 .add(
                                         Component.translatable(
-                                                "item.ic2.jetpack.mounted",
+                                                "item.mhera.jetpack.mounted",
                                                 Math.round(
                                                         JetpackMount.energy(
                                                                 event.getItemStack()))));
@@ -90,7 +90,7 @@ public final class MountPlatform {
         var pack =
                 new ItemStack(
                         ForgeRegistries.ITEMS.getValue(
-                                new ResourceLocation("ic2", "electric_jetpack")));
+                                new ResourceLocation("mhera", "electric_jetpack")));
         ForgeGear.restoreEnergy(pack, eu);
         return pack;
     }

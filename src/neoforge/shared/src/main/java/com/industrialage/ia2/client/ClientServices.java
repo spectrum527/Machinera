@@ -27,8 +27,8 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** Hooks IC2 into the physical client's input, connection and resource lifecycles. */
 public final class ClientServices {
-    private static final String STATUS_KEY = "key.ic2.open_status";
-    private static final String STATUS_LISTENER = "ic2:client_status";
+    private static final String STATUS_KEY = "key.mhera.open_status";
+    private static final String STATUS_LISTENER = "mhera:client_status";
 
     private final EchoProtocol echo;
     private final StatusResources resources =
@@ -118,7 +118,7 @@ public final class ClientServices {
     private static void send(CustomPacketPayload payload) {
         var listener = Minecraft.getInstance().getConnection();
         if (!connected(listener) || !listener.hasChannel(payload)) {
-            throw new IllegalStateException("IC2 play channel is unavailable");
+            throw new IllegalStateException("Machinera play channel is unavailable");
         }
         listener.send(payload);
     }

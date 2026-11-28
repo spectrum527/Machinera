@@ -137,7 +137,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         if (completedFuel.isEmpty()) {
             var fuel = item(SlotRole.FUEL);
             if (kind == MachineKind.IRON_FURNACE && fuel.is(Items.BUCKET)
-                    || NativeGameplay.itemId(fuel).equals("ic2:empty_fuel_can")) {
+                    || NativeGameplay.itemId(fuel).equals("mhera:empty_fuel_can")) {
                 completedFuel = fuel.copy();
             }
         }
@@ -217,7 +217,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
                 pump == null
                         ? result(level, input)
                         : new Output(
-                                new Recipe("ic2:pumped_water", 1, "minecraft:snowball", 1),
+                                new Recipe("mhera:pumped_water", 1, "minecraft:snowball", 1),
                                 NativeGameplay.stack("minecraft:snowball", 1));
         double energyBefore = processor.energy();
         int progressBefore = processor.progress();
@@ -588,8 +588,8 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         NativeGameplay.overlay(
                 player,
                 Component.translatable(
-                        "container.ic2.redstone_mode",
-                        Component.translatable("container.ic2.redstone_mode." + redstoneMode)));
+                        "container.mhera.redstone_mode",
+                        Component.translatable("container.mhera.redstone_mode." + redstoneMode)));
     }
 
     private void updateSignal() {

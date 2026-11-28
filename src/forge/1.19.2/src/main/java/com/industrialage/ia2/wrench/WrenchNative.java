@@ -20,9 +20,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Native permissions and tool costs for the single wrench interaction path. */
 public final class WrenchNative {
     private static final ResourceLocation WRENCH =
-            ResourceLocation.fromNamespaceAndPath("ic2", "wrench");
+            ResourceLocation.fromNamespaceAndPath("mhera", "wrench");
     private static final ResourceLocation ELECTRIC =
-            ResourceLocation.fromNamespaceAndPath("ic2", "electric_wrench");
+            ResourceLocation.fromNamespaceAndPath("mhera", "electric_wrench");
 
     private WrenchNative() {}
 

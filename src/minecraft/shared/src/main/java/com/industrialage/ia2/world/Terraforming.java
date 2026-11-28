@@ -14,12 +14,12 @@ final class Terraforming {
     private static final int AREA = WIDTH * WIDTH;
     private static final Map<String, Plan> PLANS =
             Map.of(
-                    "ic2:flatification_tfbp", Plan.FLAT,
-                    "ic2:chilling_tfbp", Plan.COLD,
-                    "ic2:cultivation_tfbp", Plan.GREEN,
-                    "ic2:desertification_tfbp", Plan.SAND,
-                    "ic2:irrigation_tfbp", Plan.WATER,
-                    "ic2:mushroom_tfbp", Plan.FUNGI);
+                    "mhera:flatification_tfbp", Plan.FLAT,
+                    "mhera:chilling_tfbp", Plan.COLD,
+                    "mhera:cultivation_tfbp", Plan.GREEN,
+                    "mhera:desertification_tfbp", Plan.SAND,
+                    "mhera:irrigation_tfbp", Plan.WATER,
+                    "mhera:mushroom_tfbp", Plan.FUNGI);
 
     private Terraforming() {}
 

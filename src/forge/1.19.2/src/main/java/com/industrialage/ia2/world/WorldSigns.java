@@ -18,7 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
 final class WorldSigns {
-    private static final WoodType RUBBER = WoodType.register(new WoodType("ic2:rubber") {});
+    private static final WoodType RUBBER = WoodType.register(new WoodType("mhera:rubber") {});
 
     private WorldSigns() {}
 

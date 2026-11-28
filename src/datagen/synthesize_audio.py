@@ -94,15 +94,15 @@ def main():
         if args.saber_only and not saber:
             continue
         key = event.replace('.', '/')
-        dest = ROOT/'assets/ic2/sounds'/f'{key}.ogg'
+        dest = ROOT/'assets/mhera/sounds'/f'{key}.ogg'
         dest.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run([os.environ.get('FFMPEG', 'ffmpeg'),'-nostdin','-hide_banner','-loglevel','error','-y','-f','s16le',
                         '-ar',str(RATE),'-ac','1','-i','pipe:0','-c:a','libvorbis','-q:a','3',
                         *(['-fflags', '+bitexact'] if saber else []), str(dest)],
                        input=sound(event),check=True)
-        definitions[event]={'sounds':['ic2:'+key],'subtitle':'subtitles.ic2.'+event}
+        definitions[event]={'sounds':['mhera:'+key],'subtitle':'subtitles.mhera.'+event}
     if not args.saber_only:
-        (ROOT/'assets/ic2/sounds.json').write_text(
+        (ROOT/'assets/mhera/sounds.json').write_text(
             json.dumps(definitions, indent=2, sort_keys=True) + '\n')
 
 

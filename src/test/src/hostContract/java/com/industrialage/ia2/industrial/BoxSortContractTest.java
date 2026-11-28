@@ -124,11 +124,11 @@ class BoxSortContractTest {
     void componentSignatureCanonicalizesOrderDeterministically() {
         String first =
                 BoxSort.formatComponentEntries(
-                        List.of("ic2:eu=5000", "minecraft:custom_name=Alpha"));
+                        List.of("mhera:eu=5000", "minecraft:custom_name=Alpha"));
         String reversed =
                 BoxSort.formatComponentEntries(
-                        List.of("minecraft:custom_name=Alpha", "ic2:eu=5000"));
-        assertEquals("ic2:eu=5000;minecraft:custom_name=Alpha", first);
+                        List.of("minecraft:custom_name=Alpha", "mhera:eu=5000"));
+        assertEquals("mhera:eu=5000;minecraft:custom_name=Alpha", first);
         assertEquals(first, reversed);
         assertEquals("", BoxSort.formatComponentEntries(List.of()));
     }
@@ -141,8 +141,8 @@ class BoxSortContractTest {
             "minecraft:cobblestone",
             "minecraft:diamond",
             "minecraft:redstone",
-            "ic2:copper_ingot",
-            "ic2:tin_ingot"
+            "mhera:copper_ingot",
+            "mhera:tin_ingot"
         };
         for (int i = 0; i < BoxKind.IRIDIUM_STORAGE_BOX.slots; i++) {
             if (i % 6 == 0) {
@@ -155,7 +155,7 @@ class BoxSortContractTest {
                                 "Sword " + (i % 3),
                                 BoxSort.formatComponentEntries(
                                         List.of(
-                                                "ic2:tag=" + (i % 2),
+                                                "mhera:tag=" + (i % 2),
                                                 "minecraft:damage=" + (i % 19))),
                                 1,
                                 1));
@@ -181,7 +181,7 @@ class BoxSortContractTest {
 
     @Test
     void sortButtonGeometryHasCleanClearanceAcrossAllBoxKinds() {
-        assertEquals("gui.ic2.box.sort", BoxScreen.SORT_TOOLTIP_KEY);
+        assertEquals("gui.mhera.box.sort", BoxScreen.SORT_TOOLTIP_KEY);
         assertEquals(20, BoxScreen.SORT_RIGHT_MARGIN);
         assertEquals(4, BoxScreen.SORT_Y);
         assertEquals(12, BoxScreen.SORT_WIDTH);

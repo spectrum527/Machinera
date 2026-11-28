@@ -19,7 +19,7 @@ tasks.named('processOptionalCompatResources') {
     inputs.property('loaderMetadata', loaderMetadata)
     filesMatching('META-INF/neoforge.mods.toml') { expand(loaderMetadata: loaderMetadata) }
 }
-def fixtureMod = neoForge.mods.create('ic2_compat_qa') { sourceSet sourceSets.optionalCompat }
+def fixtureMod = neoForge.mods.create('mhera_compat_qa') { sourceSet sourceSets.optionalCompat }
 def artifact = tasks.named('jar', Jar).flatMap { it.archiveFile }
 neoForge.runs.create('optionalCompat') {
     server()

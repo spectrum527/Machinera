@@ -35,7 +35,7 @@ final class Mining {
 
     private static boolean descend(WorldMachine machine, ServerLevel level) {
         if (!machine.inventory.canPlaceItem(0, machine.inventory.getItem(0))
-                || !machine.inventory.has(2, "ic2:mining_pipe")
+                || !machine.inventory.has(2, "mhera:mining_pipe")
                 || !machine.canPay(40)) return false;
         var origin = machine.getBlockPos();
         var head = origin.below(machine.pipeDepth + 1);
@@ -49,9 +49,9 @@ final class Mining {
             if (!machine.inventory.store(drops)) return false;
         }
         int radius =
-                machine.inventory.has(1, "ic2:advanced_scanner")
+                machine.inventory.has(1, "mhera:advanced_scanner")
                         ? 3
-                        : machine.inventory.has(1, "ic2:scanner") ? 2 : 0;
+                        : machine.inventory.has(1, "mhera:scanner") ? 2 : 0;
         if (radius > 0) {
             for (var pos :
                     BlockPos.betweenClosed(
@@ -68,8 +68,8 @@ final class Mining {
             }
         }
         var previous = head.above();
-        var tip = WorldNative.block("ic2:mining_pipe_tip");
-        var pipe = WorldNative.block("ic2:mining_pipe");
+        var tip = WorldNative.block("mhera:mining_pipe_tip");
+        var pipe = WorldNative.block("mhera:mining_pipe");
         if (level.getBlockState(previous).is(tip))
             level.setBlockAndUpdate(previous, pipeState(pipe, level, previous));
         level.setBlockAndUpdate(head, pipeState(tip, level, head));
@@ -81,8 +81,8 @@ final class Mining {
     private static boolean withdraw(WorldMachine machine, ServerLevel level) {
         if (machine.pipeDepth <= 0 || !machine.canPay(20)) return false;
         var head = machine.getBlockPos().below(machine.pipeDepth);
-        var pipe = WorldNative.block("ic2:mining_pipe");
-        var tip = WorldNative.block("ic2:mining_pipe_tip");
+        var pipe = WorldNative.block("mhera:mining_pipe");
+        var tip = WorldNative.block("mhera:mining_pipe_tip");
         var state = level.getBlockState(head);
         if ((state.is(pipe) || state.is(tip))
                 && !machine.inventory.store(List.of(new ItemStack(pipe)))) return false;
@@ -107,7 +107,8 @@ final class Mining {
         if (!machine.inventory.canPlaceItem(0, machine.inventory.getItem(0))
                 || !machine.canPay(128)
                 || level.hasNeighborSignal(machine.getBlockPos())
-                        != machine.inventory.has(9, "ic2:redstone_inverter_upgrade")) return false;
+                        != machine.inventory.has(9, "mhera:redstone_inverter_upgrade"))
+            return false;
         var origin = machine.getBlockPos();
         var tool = new ItemStack(Items.NETHERITE_PICKAXE);
         for (int checked = 0; checked < 48; checked++) {
@@ -188,9 +189,9 @@ final class Mining {
         var installed = machine.inventory.getItem(0);
         var base =
                 new ItemStack(
-                        machine.inventory.has(0, "ic2:drill")
+                        machine.inventory.has(0, "mhera:drill")
                                 ? Items.IRON_PICKAXE
-                                : machine.inventory.has(0, "ic2:iridium_drill")
+                                : machine.inventory.has(0, "mhera:iridium_drill")
                                         ? Items.NETHERITE_PICKAXE
                                         : Items.DIAMOND_PICKAXE);
         WorldNative.copyEnchantments(installed, base);

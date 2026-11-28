@@ -54,7 +54,7 @@ class CoffeeMug extends Item {
         serve(consumer);
         return consumer instanceof Player player && player.isCreative()
                 ? remaining
-                : new ItemStack(WorldNative.item("ic2:empty_mug"));
+                : new ItemStack(WorldNative.item("mhera:empty_mug"));
     }
 
     private void serve(LivingEntity consumer) {

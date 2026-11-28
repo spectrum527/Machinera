@@ -65,7 +65,7 @@ final class WorldFluidAccess {
     static boolean refillFoam(
             Level level, BlockPos pos, Direction side, ItemStack stack, FoamEquip tool) {
         if (!(level instanceof ServerLevel server)) return false;
-        int drawn = drain(server, pos, side, "ic2:construction_foam", tool.room(stack));
+        int drawn = drain(server, pos, side, "mhera:construction_foam", tool.room(stack));
         if (drawn <= 0) return false;
         tool.add(stack, drawn);
         return true;
@@ -108,11 +108,11 @@ final class WorldFluidAccess {
     }
 
     private static Fluid kind(int slot) {
-        return slot == 0 ? Fluids.WATER : fluid("ic2:weed_ex");
+        return slot == 0 ? Fluids.WATER : fluid("mhera:weed_ex");
     }
 
     private static String canonical(int slot) {
-        return slot == 0 ? "minecraft:water" : "ic2:weed_ex";
+        return slot == 0 ? "minecraft:water" : "mhera:weed_ex";
     }
 
     static final class Port implements IFluidHandler {

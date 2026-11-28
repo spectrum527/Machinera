@@ -29,7 +29,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Server-side mining laser operation and material drops. */
 final class NeoLaser {
     private static final DeferredRegister<EntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.ENTITY_TYPE, "mhera");
     private static final DeferredHolder<EntityType<?>, EntityType<NativeLaser.Bolt>> BOLT =
             ENTITIES.register("laser_bullet", NativeLaser::entityType);
     private static final Map<ServerPlayer, Integer> COOLDOWN = new WeakHashMap<>();
@@ -57,7 +57,7 @@ final class NeoLaser {
 
     private static Component label(int index) {
         return Component.translatable(
-                "item.ic2.mining_laser.mode",
+                "item.mhera.mining_laser.mode",
                 Component.translatable(MiningLaserModes.translationKey(index)),
                 MiningLaserModes.get(index).cost());
     }
@@ -86,7 +86,7 @@ final class NeoLaser {
         if (tick < COOLDOWN.getOrDefault(player, 0)) return;
         var look = player.getLookAngle();
         if (profile.levelOnly() && Math.abs(look.y) > 0.5) {
-            NativeGameplay.overlay(player, Component.translatable("item.ic2.mining_laser.angle"));
+            NativeGameplay.overlay(player, Component.translatable("item.mhera.mining_laser.angle"));
             return;
         }
         double stored = PortableGear.stored(stack);

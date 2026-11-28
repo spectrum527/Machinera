@@ -42,7 +42,7 @@ public final class WrenchNative {
     static boolean isWrench(ItemStack tool) {
         if (tool.isEmpty()) return false;
         var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
-        return (id.getNamespace().equals("ic2")
+        return (id.getNamespace().equals("mhera")
                         && (id.getPath().equals("wrench")
                                 || id.getPath().equals("electric_wrench")))
                 || WorkshopPlatform.tagged(tool, "c:tools/wrench");
@@ -50,7 +50,7 @@ public final class WrenchNative {
 
     private static boolean electric(ItemStack tool) {
         var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
-        return id.getNamespace().equals("ic2") && id.getPath().equals("electric_wrench");
+        return id.getNamespace().equals("mhera") && id.getPath().equals("electric_wrench");
     }
 
     static boolean canPay(ItemStack tool, int cost) {

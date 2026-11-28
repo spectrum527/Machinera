@@ -22,26 +22,26 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Powered saber transitions, genuine melee modifiers on Forge 1.19.2. */
 final class ForgeSaber {
-    private static final String STATE = "ic2_saber_active";
+    private static final String STATE = "mhera_saber_active";
     private static final int SWING = 400;
     private static final int IDLE = 64;
     private static final int START_THRESHOLD = 16;
     private static final AttributeModifier ACTIVE_DAMAGE =
             new AttributeModifier(
                     UUID.fromString("d04c28f9-6592-46fc-9f05-f225d6a63a1f"),
-                    "IC2 nano saber damage",
+                    "Machinera nano saber damage",
                     20,
                     AttributeModifier.Operation.ADDITION);
     private static final AttributeModifier IDLE_DAMAGE =
             new AttributeModifier(
                     ACTIVE_DAMAGE.getId(),
-                    "IC2 nano saber damage",
+                    "Machinera nano saber damage",
                     4,
                     AttributeModifier.Operation.ADDITION);
     private static final AttributeModifier SPEED =
             new AttributeModifier(
                     UUID.fromString("04306501-90e4-4a5b-8d6a-49cf7ef990df"),
-                    "IC2 nano saber speed",
+                    "Machinera nano saber speed",
                     -3,
                     AttributeModifier.Operation.ADDITION);
 
@@ -121,8 +121,8 @@ final class ForgeSaber {
                                             ItemProperties.register(
                                                     ForgeRegistries.ITEMS.getValue(
                                                             new ResourceLocation(
-                                                                    "ic2", "nano_saber")),
-                                                    new ResourceLocation("ic2", "saber_active"),
+                                                                    "mhera", "nano_saber")),
+                                                    new ResourceLocation("mhera", "saber_active"),
                                                     (stack, world, entity, seed) ->
                                                             active(stack) ? 1F : 0F)));
         }

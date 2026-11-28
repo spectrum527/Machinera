@@ -18,8 +18,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Loads the independent Forge acceptance fixtures only in the QA source set. */
-@Mod("ic2_qa")
-@GameTestHolder("ic2_qa")
+@Mod("mhera_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class ForgeQa {
     /** Registers only the probes selected for this launch. */
@@ -59,7 +59,7 @@ public final class ForgeQa {
     /** Loads an external structure, places a block, and checks it two ticks later. */
     @GameTest(template = "smoke", required = true, timeoutTicks = 20)
     public static void harnessSmoke(GameTestHelper helper) {
-        if (!ModList.get().isLoaded("ic2")) {
+        if (!ModList.get().isLoaded("mhera")) {
             throw new AssertionError("Missing production mod");
         }
         helper.assertBlockPresent(Blocks.GOLD_BLOCK, 0, 1, 0);

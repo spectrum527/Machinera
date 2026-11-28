@@ -26,7 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /** Loader entry point for IndustrialCraft 2. */
-@Mod("ic2")
+@Mod("mhera")
 public final class IndustrialAge2 {
     private static final Logger LOG = LoggerFactory.getLogger(IndustrialAge2.class);
 
@@ -61,12 +61,12 @@ public final class IndustrialAge2 {
     private static void bindServerEvents(IEventBus gameBus, NeoForgePlatform platform) {
         var lifecycle = new ServerLifecycle(platform.services().events());
         lifecycle.initialize();
-        LOG.info("IC2 platform initialized");
+        LOG.info("Machinera (mhera) platform initialized");
         gameBus.addListener(
                 ServerAboutToStartEvent.class,
                 event -> {
                     lifecycle.start();
-                    LOG.info("IC2 server session started");
+                    LOG.info("Machinera server session started");
                 });
         gameBus.addListener(
                 LevelEvent.Load.class,
@@ -74,14 +74,14 @@ public final class IndustrialAge2 {
                     if (event.getLevel() instanceof ServerLevel level) {
                         String id = NeoForgeVersion.dimension(level);
                         lifecycle.loadWorld(id);
-                        LOG.info("IC2 world loaded {}", id);
+                        LOG.info("Machinera world loaded {}", id);
                     }
                 });
         gameBus.addListener(
                 ServerTickEvent.Post.class,
                 event -> {
                     if (lifecycle.tick() == 1) {
-                        LOG.info("IC2 first server tick");
+                        LOG.info("Machinera first server tick");
                     }
                 });
         gameBus.addListener(
@@ -90,7 +90,7 @@ public final class IndustrialAge2 {
                     if (event.getLevel() instanceof ServerLevel level) {
                         String id = NeoForgeVersion.dimension(level);
                         lifecycle.unloadWorld(id);
-                        LOG.info("IC2 world unloaded {}", id);
+                        LOG.info("Machinera world unloaded {}", id);
                     }
                 });
         gameBus.addListener(
@@ -98,7 +98,7 @@ public final class IndustrialAge2 {
                 event -> {
                     try {
                         lifecycle.stop();
-                        LOG.info("IC2 server session stopped");
+                        LOG.info("Machinera server session stopped");
                     } finally {
                         platform.hostEvents().endServerSession();
                     }

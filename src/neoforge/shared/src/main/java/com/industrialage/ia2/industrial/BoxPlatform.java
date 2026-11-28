@@ -15,10 +15,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registers portable storage, the personal safe and the industrial workbench. */
 public final class BoxPlatform {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final List<DeferredBlock<BoxBlock>> BOXES = new ArrayList<>();
     private static final java.util.function.Supplier<BlockEntityType<BoxNode>> TYPE =
             TYPES.register(

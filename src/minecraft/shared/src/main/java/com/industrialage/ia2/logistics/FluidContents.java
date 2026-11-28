@@ -6,6 +6,6 @@ import net.minecraft.network.chat.Component;
 public record FluidContents(Component name, int amount, int capacity) {
     /** Snapshot of an empty tank with its installed capacity. */
     public static FluidContents empty(int capacity) {
-        return new FluidContents(Component.translatable("top.ic2.empty"), 0, capacity);
+        return new FluidContents(Component.translatable("top.mhera.empty"), 0, capacity);
     }
 }

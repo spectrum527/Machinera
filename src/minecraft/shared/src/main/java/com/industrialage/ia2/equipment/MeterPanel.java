@@ -23,11 +23,11 @@ final class MeterPanel {
     private MeterPanel() {}
 
     static Component mode(MeterMenu menu) {
-        return Component.translatable("container.ic2.meter.mode." + menu.mode());
+        return Component.translatable("container.mhera.meter.mode." + menu.mode());
     }
 
     static Component resetLabel() {
-        return Component.translatable("container.ic2.meter.reset");
+        return Component.translatable("container.mhera.meter.reset");
     }
 
     static void draw(MeterMenu menu, PanelCanvas canvas) {
@@ -38,19 +38,19 @@ final class MeterPanel {
     static void labels(MeterMenu menu, Component title, PanelCanvas canvas) {
         var reading = menu.reading();
         canvas.text(title, WIDTH / 2, 6, 0xff26323a, true);
-        canvas.text(Component.translatable("container.ic2.meter.mean"), 14, 43, READOUT, false);
+        canvas.text(Component.translatable("container.mhera.meter.mean"), 14, 43, READOUT, false);
         canvas.text(value(menu.mode(), reading.average()), 14, 53, READOUT, false);
-        canvas.text(Component.translatable("container.ic2.meter.range"), 14, 65, READOUT, false);
+        canvas.text(Component.translatable("container.mhera.meter.range"), 14, 65, READOUT, false);
         canvas.text(value(menu.mode(), reading.max()), 14, 76, READOUT, false);
         canvas.text(value(menu.mode(), reading.min()), 14, 86, READOUT, false);
         canvas.text(
                 Component.translatable(
-                        "container.ic2.meter.period", decimal(reading.count() / 20.0)),
+                        "container.mhera.meter.period", decimal(reading.count() / 20.0)),
                 14,
                 99,
                 READOUT,
                 false);
-        canvas.text(Component.translatable("container.ic2.meter.dial"), 132, 42, READOUT, true);
+        canvas.text(Component.translatable("container.mhera.meter.dial"), 132, 42, READOUT, true);
         canvas.text(mode(menu), 132, 99, READOUT, true);
         canvas.text(resetLabel(), RESET_X + RESET_WIDTH / 2, 113, READOUT, true);
     }

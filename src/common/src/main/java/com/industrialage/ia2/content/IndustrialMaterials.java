@@ -17,7 +17,7 @@ public final class IndustrialMaterials {
      */
     public static final List<String> ADDITIONAL =
             rows("industrial-materials.tsv").stream()
-                    .map(id -> id.substring("ic2:".length()))
+                    .map(id -> id.substring("mhera:".length()))
                     .toList();
 
     private IndustrialMaterials() {}

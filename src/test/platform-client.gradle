@@ -9,7 +9,7 @@ def runs = [:]
     neoForge.runs.create(name) {
         type.set(side)
         sourceSet.set(sourceSets.gameTest)
-        loadedMods.set([neoForge.mods.named('ic2').get(), neoForge.mods.named('ic2_gametest').get()])
+        loadedMods.set([neoForge.mods.named('mhera').get(), neoForge.mods.named('mhera_gametest').get()])
         gameDirectory.set(directory)
         systemProperty 'ic2.qa.clientAcceptance', 'true'
         logLevel.set(Level.DEBUG)

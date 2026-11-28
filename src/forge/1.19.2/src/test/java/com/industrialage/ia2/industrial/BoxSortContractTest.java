@@ -47,7 +47,7 @@ class BoxSortContractTest {
 
     @Test
     void sortButtonGeometryHasCleanClearanceAcrossAllBoxKinds() {
-        assertEquals("gui.ic2.box.sort", BoxScreen.SORT_TOOLTIP_KEY);
+        assertEquals("gui.mhera.box.sort", BoxScreen.SORT_TOOLTIP_KEY);
         assertEquals(20, BoxScreen.SORT_RIGHT_MARGIN);
         assertEquals(4, BoxScreen.SORT_Y);
         assertEquals(12, BoxScreen.SORT_WIDTH);

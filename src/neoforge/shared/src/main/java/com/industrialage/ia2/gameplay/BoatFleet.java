@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** The three rideable IC2 watercraft and their map-independent identities. */
 final class BoatFleet {
     private static final DeferredRegister<EntityType<?>> TYPES =
-            DeferredRegister.create(Registries.ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.ENTITY_TYPE, "mhera");
     private static final Map<Kind, DeferredHolder<EntityType<?>, EntityType<NativeBoats.Craft>>>
             TYPES_BY_KIND = new EnumMap<>(Kind.class);
     private static final Map<Kind, DeferredHolder<Item, Item>> ITEMS_BY_KIND =

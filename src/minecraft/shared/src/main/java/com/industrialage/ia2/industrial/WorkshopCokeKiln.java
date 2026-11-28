@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 final class WorkshopCokeKiln {
     static final String BRICKS = "refractory_bricks";
-    private static final String CREOSOTE = "ic2:creosote";
+    private static final String CREOSOTE = "mhera:creosote";
 
     private WorkshopCokeKiln() {}
 
@@ -122,7 +122,7 @@ final class WorkshopCokeKiln {
         String recipe = WorkshopPlatform.itemId(input);
         boolean coal = recipe.equals("minecraft:coal");
         int byproduct = coal ? 500 : 250;
-        var result = WorkshopPlatform.stack(coal ? "ic2:coke" : "minecraft:charcoal", 1);
+        var result = WorkshopPlatform.stack(coal ? "mhera:coke" : "minecraft:charcoal", 1);
         if (!node.canOutputTo(0, result)
                 || grate.outlet.fill(CREOSOTE, byproduct, true) != byproduct) {
             return false;
@@ -166,7 +166,7 @@ final class WorkshopCokeKiln {
                             continue;
                         }
                         if (!WorkshopPlatform.blockId(level.getBlockState(pos).getBlock())
-                                .equals("ic2:" + BRICKS)) {
+                                .equals("mhera:" + BRICKS)) {
                             return null;
                         }
                     }

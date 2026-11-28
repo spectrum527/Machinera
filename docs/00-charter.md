@@ -1,6 +1,6 @@
 # IndustrialCraft 2 项目章程（P0-T1）
 
-2026-11-27 修订。**首个玩家版本交付修复版 1.19.2 的主要可玩能力**。以 `1.2.0-port.20261119` 及后续修复版的发行记录、真实生存流程与故障回归为对照，在统一 `main` 仓库中面向 Forge 1.19.2 与 NeoForge 1.21.1 / 26.1.2 / 26.2 依行为规格独立重写。游戏命名空间为 `ic2`，内部 Java 包及 Maven group 为 `com.industrialage.ia2`。[现行决定 A5/A23/A27](../decisions.md)
+2026-11-27 修订。**首个玩家版本交付修复版 1.19.2 的主要可玩能力**。以 `1.2.0-port.20261119` 及后续修复版的发行记录、真实生存流程与故障回归为对照，在统一 `main` 仓库中面向 Forge 1.19.2 与 NeoForge 1.21.1 / 26.1.2 / 26.2 依行为规格独立重写。游戏命名空间为 `mhera`，内部 Java 包及 Maven group 为 `com.industrialage.ia2`。[现行决定 A5/A23/A27](../decisions.md)
 
 ## 首发范围与验收
 
@@ -19,45 +19,45 @@
 
 | # | 注册 ID | 类别 | MVP 用途 |
 |---|---|---|---|
-| 1 | `ic2:rubber_log` | 方块 | 橡胶树树干与树脂来源 |
-| 2 | `ic2:rubber_leaves` | 方块 | 树冠及再生来源 |
-| 3 | `ic2:rubber_sapling` | 方块 | 种植橡胶树 |
-| 4 | `ic2:tin_ore` | 方块 | 锡矿来源 |
-| 5 | `ic2:deepslate_tin_ore` | 方块 | 深层锡矿来源 |
-| 6 | `ic2:raw_tin` | 物品 | 锡矿掉落与加工输入 |
-| 7 | `ic2:tin_ingot` | 物品 | 锡制零件原料 |
-| 8 | `ic2:resin` | 物品 | 橡胶前体 |
-| 9 | `ic2:rubber` | 物品 | 导线绝缘材料 |
-| 10 | `ic2:treetap` | 物品 | 无电采集树脂 |
-| 11 | `ic2:forge_hammer` | 物品 | 无电制板与外壳 |
-| 12 | `ic2:cutter` | 物品 | 无电制线 |
-| 13 | `ic2:iron_plate` | 物品 | 外壳与电路材料 |
-| 14 | `ic2:copper_plate` | 物品 | 铜线材料 |
-| 15 | `ic2:tin_plate` | 物品 | 锡线与锡外壳材料 |
-| 16 | `ic2:tin_casing` | 物品 | 电池零件 |
-| 17 | `ic2:copper_cable` | 方块 | 裸铜线 |
-| 18 | `ic2:insulated_copper_cable` | 方块 | 1 级输电与电路材料 |
-| 19 | `ic2:tin_cable` | 方块 | 裸锡线 |
-| 20 | `ic2:insulated_tin_cable` | 方块 | 1 级输电与电池材料 |
-| 21 | `ic2:circuit` | 物品 | 基础机器电路 |
-| 22 | `ic2:machine` | 方块 | 基础机器外壳 |
-| 23 | `ic2:re_battery` | 物品 | 电池及供电设备零件 |
-| 24 | `ic2:iron_furnace` | 机器 | 熔炼与电炉前置 |
-| 25 | `ic2:generator` | 机器 | 燃料发电 |
-| 26 | `ic2:batbox` | 机器 | 低压储电与输出 |
-| 27 | `ic2:macerator` | 机器 | 矿物打粉 |
-| 28 | `ic2:electric_furnace` | 机器 | 电力熔炼 |
-| 29 | `ic2:compressor` | 机器 | 基础压缩加工 |
-| 30 | `ic2:extractor` | 机器 | 提取橡胶 |
-| 31 | `ic2:crushed_tin` | 物品 | 锡粉碎产物 |
-| 32 | `ic2:crushed_copper` | 物品 | 铜粉碎产物 |
-| 33 | `ic2:bronze_dust` | 物品 | 青铜混合粉 |
-| 34 | `ic2:bronze_ingot` | 物品 | 装备材料 |
-| 35 | `ic2:bronze_pickaxe` | 物品 | 基础采矿工具 |
-| 36 | `ic2:bronze_helmet` | 物品 | 头部防护 |
-| 37 | `ic2:bronze_chestplate` | 物品 | 躯干防护 |
-| 38 | `ic2:bronze_leggings` | 物品 | 腿部防护 |
-| 39 | `ic2:bronze_boots` | 物品 | 足部防护 |
+| 1 | `mhera:rubber_log` | 方块 | 橡胶树树干与树脂来源 |
+| 2 | `mhera:rubber_leaves` | 方块 | 树冠及再生来源 |
+| 3 | `mhera:rubber_sapling` | 方块 | 种植橡胶树 |
+| 4 | `mhera:tin_ore` | 方块 | 锡矿来源 |
+| 5 | `mhera:deepslate_tin_ore` | 方块 | 深层锡矿来源 |
+| 6 | `mhera:raw_tin` | 物品 | 锡矿掉落与加工输入 |
+| 7 | `mhera:tin_ingot` | 物品 | 锡制零件原料 |
+| 8 | `mhera:resin` | 物品 | 橡胶前体 |
+| 9 | `mhera:rubber` | 物品 | 导线绝缘材料 |
+| 10 | `mhera:treetap` | 物品 | 无电采集树脂 |
+| 11 | `mhera:forge_hammer` | 物品 | 无电制板与外壳 |
+| 12 | `mhera:cutter` | 物品 | 无电制线 |
+| 13 | `mhera:iron_plate` | 物品 | 外壳与电路材料 |
+| 14 | `mhera:copper_plate` | 物品 | 铜线材料 |
+| 15 | `mhera:tin_plate` | 物品 | 锡线与锡外壳材料 |
+| 16 | `mhera:tin_casing` | 物品 | 电池零件 |
+| 17 | `mhera:copper_cable` | 方块 | 裸铜线 |
+| 18 | `mhera:insulated_copper_cable` | 方块 | 1 级输电与电路材料 |
+| 19 | `mhera:tin_cable` | 方块 | 裸锡线 |
+| 20 | `mhera:insulated_tin_cable` | 方块 | 1 级输电与电池材料 |
+| 21 | `mhera:circuit` | 物品 | 基础机器电路 |
+| 22 | `mhera:machine` | 方块 | 基础机器外壳 |
+| 23 | `mhera:re_battery` | 物品 | 电池及供电设备零件 |
+| 24 | `mhera:iron_furnace` | 机器 | 熔炼与电炉前置 |
+| 25 | `mhera:generator` | 机器 | 燃料发电 |
+| 26 | `mhera:batbox` | 机器 | 低压储电与输出 |
+| 27 | `mhera:macerator` | 机器 | 矿物打粉 |
+| 28 | `mhera:electric_furnace` | 机器 | 电力熔炼 |
+| 29 | `mhera:compressor` | 机器 | 基础压缩加工 |
+| 30 | `mhera:extractor` | 机器 | 提取橡胶 |
+| 31 | `mhera:crushed_tin` | 物品 | 锡粉碎产物 |
+| 32 | `mhera:crushed_copper` | 物品 | 铜粉碎产物 |
+| 33 | `mhera:bronze_dust` | 物品 | 青铜混合粉 |
+| 34 | `mhera:bronze_ingot` | 物品 | 装备材料 |
+| 35 | `mhera:bronze_pickaxe` | 物品 | 基础采矿工具 |
+| 36 | `mhera:bronze_helmet` | 物品 | 头部防护 |
+| 37 | `mhera:bronze_chestplate` | 物品 | 躯干防护 |
+| 38 | `mhera:bronze_leggings` | 物品 | 腿部防护 |
+| 39 | `mhera:bronze_boots` | 物品 | 足部防护 |
 
 候选链路：无电制橡胶、板材和导线 → 电池与发电机 → 线缆及 BatBox → 打粉、熔炼、提取和压缩 → 基础装备。打粉机处理锡与原版铜材料，粉碎产物混合为青铜粉后熔炼；压缩机首批候选为 4 个原版雪球加工成 1 个原版雪块，不额外引入 ID。具体掉落、配方、耗能、升级和边界必须经 P1 规格评审，静态依赖闭合不等于实机通过。
 
@@ -71,7 +71,7 @@
 - 电动力机与动能发电机按 B#33 在首发验证转换链。盖板按 B#23 重新设计为真功能，不能当作砍掉项。
 - 不实施真正异步的能量计算；同步计算并预留可插拔接口（B#6）。不重建 33 个死配置键，也不做旧键兼容层，只保留 58 个活键和后续迁移文档（A10）。
 - 四个正式目标（Forge 1.19.2 与 NeoForge 1.21.1、26.1.2、26.2）在同一 `main` 分支统一构建与分发。修复版 1.19.2 仍另起独立实例用于行为对照（A5 / A20）。
-- 本项目以 IndustrialCraft²: The New Era 标识社区重建。原作书面授权状态见[授权说明](01-legal.md)。
+- 本项目以 Machinera (机电纪元) 标识社区重建。原作书面授权状态见[授权说明](01-legal.md)。
 - 1.0.0 从主仓库公开发布，游戏美术采用作者重绘及其派生，独立参考仓库保持私有（A7、A12、A13、A21）。
 
 ## 门禁与未完成事项

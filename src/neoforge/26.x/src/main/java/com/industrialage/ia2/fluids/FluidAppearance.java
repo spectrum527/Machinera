@@ -19,10 +19,11 @@ final class FluidAppearance {
                         var still =
                                 new Material(
                                         Identifier.fromNamespaceAndPath(
-                                                "ic2", family.spec.still()));
+                                                "mhera", family.spec.still()));
                         var flow =
                                 new Material(
-                                        Identifier.fromNamespaceAndPath("ic2", family.spec.flow()));
+                                        Identifier.fromNamespaceAndPath(
+                                                "mhera", family.spec.flow()));
                         var model =
                                 new FluidModel.Unbaked(
                                         still,

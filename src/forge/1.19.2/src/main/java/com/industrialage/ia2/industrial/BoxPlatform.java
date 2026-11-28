@@ -20,11 +20,11 @@ import net.minecraftforge.registries.RegistryObject;
 /** Registers portable storage, the personal safe and the industrial workbench. */
 public final class BoxPlatform {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final List<RegistryObject<BoxBlock>> BOXES = new ArrayList<>();
     private static final RegistryObject<BlockEntityType<BoxNode>> TYPE =
             TYPES.register(

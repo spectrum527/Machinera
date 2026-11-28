@@ -9,7 +9,7 @@
   "cases": {
     "macerator": {
       "devices": {
-        "ic2:macerator": "519 120 519"
+        "mhera:macerator": "519 120 519"
       },
       "observations": [
         {
@@ -20,8 +20,8 @@
         },
         {
           "elapsedSampleTick": 566,
-          "measurement": "output contains exactly 2 ic2:crushed_iron",
-          "result": "[{Index: 0b, id: \"ic2:crushed_iron\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:crushed_iron",
+          "result": "[{Index: 0b, id: \"mhera:crushed_iron\", Count: 2b}]",
           "matches": true
         },
         {
@@ -34,7 +34,7 @@
     },
     "compressor": {
       "devices": {
-        "ic2:compressor": "535 120 519"
+        "mhera:compressor": "535 120 519"
       },
       "observations": [
         {
@@ -59,7 +59,7 @@
     },
     "extractor": {
       "devices": {
-        "ic2:extractor": "551 120 519"
+        "mhera:extractor": "551 120 519"
       },
       "observations": [
         {
@@ -84,7 +84,7 @@
     },
     "electric_furnace": {
       "devices": {
-        "ic2:electric_furnace": "567 120 519"
+        "mhera:electric_furnace": "567 120 519"
       },
       "observations": [
         {
@@ -109,7 +109,7 @@
     },
     "iron_furnace": {
       "devices": {
-        "ic2:iron_furnace": "583 120 519"
+        "mhera:iron_furnace": "583 120 519"
       },
       "observations": [
         {
@@ -134,7 +134,7 @@
     },
     "solid_canner": {
       "devices": {
-        "ic2:solid_canner": "599 120 519"
+        "mhera:solid_canner": "599 120 519"
       },
       "observations": [
         {
@@ -145,8 +145,8 @@
         },
         {
           "elapsedSampleTick": 545,
-          "measurement": "output contains exactly 4 ic2:filled_tin_can",
-          "result": "[{Index: 0b, id: \"ic2:filled_tin_can\", Count: 4b}]",
+          "measurement": "output contains exactly 4 mhera:filled_tin_can",
+          "result": "[{Index: 0b, id: \"mhera:filled_tin_can\", Count: 4b}]",
           "matches": true
         },
         {
@@ -159,7 +159,7 @@
     },
     "block_cutter": {
       "devices": {
-        "ic2:block_cutter": "615 120 519"
+        "mhera:block_cutter": "615 120 519"
       },
       "observations": [
         {
@@ -184,7 +184,7 @@
     },
     "batch_crafter": {
       "devices": {
-        "ic2:batch_crafter": "631 120 519"
+        "mhera:batch_crafter": "631 120 519"
       },
       "observations": [
         {
@@ -209,7 +209,7 @@
     },
     "uu_assembly_bench": {
       "devices": {
-        "ic2:uu_assembly_bench": "647 120 519"
+        "mhera:uu_assembly_bench": "647 120 519"
       },
       "observations": [
         {
@@ -234,13 +234,13 @@
     },
     "canner_modern_solids": {
       "devices": {
-        "ic2:canner": "663 120 519"
+        "mhera:canner": "663 120 519"
       },
       "observations": [
         {
           "elapsedSampleTick": 528,
-          "measurement": "output contains exactly 4 ic2:filled_tin_can",
-          "result": "[{Index: 0b, id: \"ic2:filled_tin_can\", Count: 4b}]",
+          "measurement": "output contains exactly 4 mhera:filled_tin_can",
+          "result": "[{Index: 0b, id: \"mhera:filled_tin_can\", Count: 4b}]",
           "matches": true
         },
         {
@@ -259,13 +259,13 @@
     },
     "canner_classic_food": {
       "devices": {
-        "ic2:classic_canner": "679 120 519"
+        "mhera:classic_canner": "679 120 519"
       },
       "observations": [
         {
           "elapsedSampleTick": 524,
-          "measurement": "output contains exactly 4 ic2:filled_tin_can",
-          "result": "[{Index: 0b, id: \"ic2:filled_tin_can\", Count: 4b}]",
+          "measurement": "output contains exactly 4 mhera:filled_tin_can",
+          "result": "[{Index: 0b, id: \"mhera:filled_tin_can\", Count: 4b}]",
           "matches": true
         },
         {
@@ -284,13 +284,13 @@
     },
     "canner_classic_fuel": {
       "devices": {
-        "ic2:classic_canner": "695 120 519"
+        "mhera:classic_canner": "695 120 519"
       },
       "observations": [
         {
           "elapsedSampleTick": 757,
-          "measurement": "output contains exactly 1 ic2:filled_fuel_can",
-          "result": "[{Index: 0b, id: \"ic2:filled_fuel_can\", Count: 1b, tag: {value: 15288}}]",
+          "measurement": "output contains exactly 1 mhera:filled_fuel_can",
+          "result": "[{Index: 0b, id: \"mhera:filled_fuel_can\", Count: 1b, tag: {value: 15288}}]",
           "matches": true
         },
         {
@@ -309,7 +309,7 @@
     },
     "canner_empty_liquid": {
       "devices": {
-        "ic2:canner": "519 120 535"
+        "mhera:canner": "519 120 535"
       },
       "observations": [
         {
@@ -326,15 +326,15 @@
         },
         {
           "elapsedSampleTick": 753,
-          "measurement": "output contains exactly 2 ic2:empty_cell",
-          "result": "[{Index: 0b, id: \"ic2:empty_cell\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:empty_cell",
+          "result": "[{Index: 0b, id: \"mhera:empty_cell\", Count: 2b}]",
           "matches": true
         }
       ]
     },
     "canner_bottle_liquid": {
       "devices": {
-        "ic2:canner": "535 120 535"
+        "mhera:canner": "535 120 535"
       },
       "observations": [
         {
@@ -351,15 +351,15 @@
         },
         {
           "elapsedSampleTick": 749,
-          "measurement": "output contains exactly 2 ic2:water_cell",
-          "result": "[{Index: 0b, id: \"ic2:water_cell\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:water_cell",
+          "result": "[{Index: 0b, id: \"mhera:water_cell\", Count: 2b}]",
           "matches": true
         }
       ]
     },
     "canner_enrich_liquid": {
       "devices": {
-        "ic2:canner": "551 120 535"
+        "mhera:canner": "551 120 535"
       },
       "observations": [
         {
@@ -371,20 +371,20 @@
         {
           "elapsedSampleTick": 745,
           "measurement": "liquid transfer conserves recipe quantity",
-          "result": "{FluidName: \"ic2:construction_foam\", Amount: 1000}",
+          "result": "{FluidName: \"mhera:construction_foam\", Amount: 1000}",
           "matches": true
         }
       ]
     },
     "fluid_bottler_fill": {
       "devices": {
-        "ic2:fluid_bottler": "567 120 535"
+        "mhera:fluid_bottler": "567 120 535"
       },
       "observations": [
         {
           "elapsedSampleTick": 503,
-          "measurement": "output contains exactly 2 ic2:water_cell",
-          "result": "[{Index: 0b, id: \"ic2:water_cell\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:water_cell",
+          "result": "[{Index: 0b, id: \"mhera:water_cell\", Count: 2b}]",
           "matches": true
         },
         {
@@ -403,13 +403,13 @@
     },
     "fluid_bottler_drain": {
       "devices": {
-        "ic2:fluid_bottler": "583 120 535"
+        "mhera:fluid_bottler": "583 120 535"
       },
       "observations": [
         {
           "elapsedSampleTick": 499,
-          "measurement": "output contains exactly 2 ic2:empty_cell",
-          "result": "[{Index: 0b, id: \"ic2:empty_cell\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:empty_cell",
+          "result": "[{Index: 0b, id: \"mhera:empty_cell\", Count: 2b}]",
           "matches": true
         },
         {
@@ -428,7 +428,7 @@
     },
     "metal_former_extruding": {
       "devices": {
-        "ic2:metal_former": "599 120 535"
+        "mhera:metal_former": "599 120 535"
       },
       "observations": [
         {
@@ -439,8 +439,8 @@
         },
         {
           "elapsedSampleTick": 495,
-          "measurement": "output contains exactly 3 ic2:copper_cable",
-          "result": "[{Index: 0b, id: \"ic2:copper_cable\", Count: 3b}]",
+          "measurement": "output contains exactly 3 mhera:copper_cable",
+          "result": "[{Index: 0b, id: \"mhera:copper_cable\", Count: 3b}]",
           "matches": true
         },
         {
@@ -453,7 +453,7 @@
     },
     "metal_former_rolling": {
       "devices": {
-        "ic2:metal_former": "615 120 535"
+        "mhera:metal_former": "615 120 535"
       },
       "observations": [
         {
@@ -464,8 +464,8 @@
         },
         {
           "elapsedSampleTick": 490,
-          "measurement": "output contains exactly 1 ic2:copper_plate",
-          "result": "[{Index: 0b, id: \"ic2:copper_plate\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:copper_plate",
+          "result": "[{Index: 0b, id: \"mhera:copper_plate\", Count: 1b}]",
           "matches": true
         },
         {
@@ -478,7 +478,7 @@
     },
     "metal_former_cutting": {
       "devices": {
-        "ic2:metal_former": "631 120 535"
+        "mhera:metal_former": "631 120 535"
       },
       "observations": [
         {
@@ -489,8 +489,8 @@
         },
         {
           "elapsedSampleTick": 486,
-          "measurement": "output contains exactly 1 ic2:coin",
-          "result": "[{Index: 0b, id: \"ic2:coin\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:coin",
+          "result": "[{Index: 0b, id: \"mhera:coin\", Count: 1b}]",
           "matches": true
         },
         {
@@ -503,7 +503,7 @@
     },
     "ore_washing_plant": {
       "devices": {
-        "ic2:ore_washing_plant": "647 120 535"
+        "mhera:ore_washing_plant": "647 120 535"
       },
       "observations": [
         {
@@ -514,33 +514,33 @@
         },
         {
           "elapsedSampleTick": 720,
-          "measurement": "cell contains exactly 1 ic2:empty_cell",
-          "result": "[{Index: 0b, id: \"ic2:empty_cell\", Count: 1b}]",
+          "measurement": "cell contains exactly 1 mhera:empty_cell",
+          "result": "[{Index: 0b, id: \"mhera:empty_cell\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 720,
-          "measurement": "output contains exactly 1 ic2:purified_iron",
-          "result": "[{Index: 0b, id: \"ic2:purified_iron\", Count: 1b}, {Index: 1b, id: \"ic2:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:purified_iron",
+          "result": "[{Index: 0b, id: \"mhera:purified_iron\", Count: 1b}, {Index: 1b, id: \"mhera:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 720,
-          "measurement": "output contains exactly 2 ic2:small_iron_dust",
-          "result": "[{Index: 0b, id: \"ic2:purified_iron\", Count: 1b}, {Index: 1b, id: \"ic2:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 2 mhera:small_iron_dust",
+          "result": "[{Index: 0b, id: \"mhera:purified_iron\", Count: 1b}, {Index: 1b, id: \"mhera:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 720,
-          "measurement": "output contains exactly 1 ic2:stone_dust",
-          "result": "[{Index: 0b, id: \"ic2:purified_iron\", Count: 1b}, {Index: 1b, id: \"ic2:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:stone_dust",
+          "result": "[{Index: 0b, id: \"mhera:purified_iron\", Count: 1b}, {Index: 1b, id: \"mhera:small_iron_dust\", Count: 2b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         }
       ]
     },
     "induction_furnace_dual_cold_start": {
       "devices": {
-        "ic2:induction_furnace": "663 120 535"
+        "mhera:induction_furnace": "663 120 535"
       },
       "observations": [
         {
@@ -571,7 +571,7 @@
     },
     "centrifuge_cold_start": {
       "devices": {
-        "ic2:centrifuge": "679 120 535"
+        "mhera:centrifuge": "679 120 535"
       },
       "observations": [
         {
@@ -582,27 +582,27 @@
         },
         {
           "elapsedSampleTick": 2285,
-          "measurement": "output contains exactly 1 ic2:iron_dust",
-          "result": "[{Index: 0b, id: \"ic2:iron_dust\", Count: 1b}, {Index: 1b, id: \"ic2:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:iron_dust",
+          "result": "[{Index: 0b, id: \"mhera:iron_dust\", Count: 1b}, {Index: 1b, id: \"mhera:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 2285,
-          "measurement": "output contains exactly 1 ic2:small_gold_dust",
-          "result": "[{Index: 0b, id: \"ic2:iron_dust\", Count: 1b}, {Index: 1b, id: \"ic2:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:small_gold_dust",
+          "result": "[{Index: 0b, id: \"mhera:iron_dust\", Count: 1b}, {Index: 1b, id: \"mhera:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 2285,
-          "measurement": "output contains exactly 1 ic2:stone_dust",
-          "result": "[{Index: 0b, id: \"ic2:iron_dust\", Count: 1b}, {Index: 1b, id: \"ic2:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"ic2:stone_dust\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:stone_dust",
+          "result": "[{Index: 0b, id: \"mhera:iron_dust\", Count: 1b}, {Index: 1b, id: \"mhera:small_gold_dust\", Count: 1b}, {Index: 2b, id: \"mhera:stone_dust\", Count: 1b}]",
           "matches": true
         }
       ]
     },
     "recycler_reduces_and_produces_scrap": {
       "devices": {
-        "ic2:recycler": "695 120 535"
+        "mhera:recycler": "695 120 535"
       },
       "observations": [
         {
@@ -614,14 +614,14 @@
         {
           "elapsedSampleTick": 3052,
           "measurement": "allowed inputs yield some scrap",
-          "result": "[{Index: 0b, id: \"ic2:scrap\", Count: 9b}]",
+          "result": "[{Index: 0b, id: \"mhera:scrap\", Count: 9b}]",
           "matches": true
         }
       ]
     },
     "recycler_blacklist": {
       "devices": {
-        "ic2:recycler": "519 120 551"
+        "mhera:recycler": "519 120 551"
       },
       "observations": [
         {
@@ -640,7 +640,7 @@
     },
     "blast_furnace_cold_start": {
       "devices": {
-        "ic2:blast_furnace": "535 120 551"
+        "mhera:blast_furnace": "535 120 551"
       },
       "observations": [
         {
@@ -657,20 +657,20 @@
         },
         {
           "elapsedSampleTick": 6740,
-          "measurement": "cellOutput contains exactly 6 ic2:empty_cell",
-          "result": "[{Index: 0b, id: \"ic2:empty_cell\", Count: 6b}]",
+          "measurement": "cellOutput contains exactly 6 mhera:empty_cell",
+          "result": "[{Index: 0b, id: \"mhera:empty_cell\", Count: 6b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 6740,
-          "measurement": "output contains exactly 1 ic2:steel_ingot",
-          "result": "[{Index: 0b, id: \"ic2:steel_ingot\", Count: 1b}, {Index: 1b, id: \"ic2:slag\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:steel_ingot",
+          "result": "[{Index: 0b, id: \"mhera:steel_ingot\", Count: 1b}, {Index: 1b, id: \"mhera:slag\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 6740,
-          "measurement": "output contains exactly 1 ic2:slag",
-          "result": "[{Index: 0b, id: \"ic2:steel_ingot\", Count: 1b}, {Index: 1b, id: \"ic2:slag\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:slag",
+          "result": "[{Index: 0b, id: \"mhera:steel_ingot\", Count: 1b}, {Index: 1b, id: \"mhera:slag\", Count: 1b}]",
           "matches": true
         },
         {
@@ -683,13 +683,13 @@
     },
     "fermenter_no_heat_preset": {
       "devices": {
-        "ic2:fermenter": "551 120 551"
+        "mhera:fermenter": "551 120 551"
       },
       "observations": [
         {
           "elapsedSampleTick": 2360,
           "measurement": "50 runs send all 20 buckets of biogas to a real tank",
-          "result": "{FluidName: \"ic2:biogas\", Amount: 20000}",
+          "result": "{FluidName: \"mhera:biogas\", Amount: 20000}",
           "matches": true
         },
         {
@@ -700,52 +700,52 @@
         },
         {
           "elapsedSampleTick": 2360,
-          "measurement": "output contains exactly 2 ic2:fertilizer",
-          "result": "[{Index: 0b, id: \"ic2:fertilizer\", Count: 2b}]",
+          "measurement": "output contains exactly 2 mhera:fertilizer",
+          "result": "[{Index: 0b, id: \"mhera:fertilizer\", Count: 2b}]",
           "matches": true
         }
       ]
     },
     "mass_fabricator_whole_uu_cycle": {
       "devices": {
-        "ic2:mass_fabricator": "567 120 551"
+        "mhera:mass_fabricator": "567 120 551"
       },
       "observations": [
         {
           "elapsedSampleTick": 2250,
-          "measurement": "output contains exactly 1 ic2:uu_matter",
-          "result": "[{Index: 0b, id: \"ic2:uu_matter\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:uu_matter",
+          "result": "[{Index: 0b, id: \"mhera:uu_matter\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 2250,
           "measurement": "machine status at end of cycle",
-          "result": "{components: {energy: {storage: 19968.0d}}, scrap: 130032, InvSlots: {output: {Contents: [{Index: 0b, id: \"ic2:uu_matter\", Count: 1b}]}, scrap: {Contents: [{Index: 0b, id: \"ic2:scrap\", Count: 9b}]}, upgrade: {Contents: []}, discharge: {Contents: []}}, x: 567, active: 0b, y: 120, z: 551, id: \"ic2:mass_fabricator\", consumedScrap: 19968}",
+          "result": "{components: {energy: {storage: 19968.0d}}, scrap: 130032, InvSlots: {output: {Contents: [{Index: 0b, id: \"mhera:uu_matter\", Count: 1b}]}, scrap: {Contents: [{Index: 0b, id: \"mhera:scrap\", Count: 9b}]}, upgrade: {Contents: []}, discharge: {Contents: []}}, x: 567, active: 0b, y: 120, z: 551, id: \"mhera:mass_fabricator\", consumedScrap: 19968}",
           "matches": true
         },
         {
           "elapsedSampleTick": 2250,
           "measurement": "used at least one scrap from supplied stack",
-          "result": "[{Index: 0b, id: \"ic2:scrap\", Count: 9b}]",
+          "result": "[{Index: 0b, id: \"mhera:scrap\", Count: 9b}]",
           "matches": true
         }
       ]
     },
     "classic_mass_fabricator_whole_uu_cycle": {
       "devices": {
-        "ic2:classic_mass_fabricator": "583 120 551"
+        "mhera:classic_mass_fabricator": "583 120 551"
       },
       "observations": [
         {
           "elapsedSampleTick": 2260,
-          "measurement": "output contains exactly 1 ic2:uu_matter",
-          "result": "[{Index: 0b, id: \"ic2:uu_matter\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:uu_matter",
+          "result": "[{Index: 0b, id: \"mhera:uu_matter\", Count: 1b}]",
           "matches": true
         },
         {
           "elapsedSampleTick": 2260,
           "measurement": "machine status at end of cycle",
-          "result": "{lastEnergy: 819712.0d, components: {energy: {storage: 819712.0d}}, scrap: 0, InvSlots: {output: {Contents: [{Index: 0b, id: \"ic2:uu_matter\", Count: 1b}]}, scrap: {Contents: []}, discharge: {Contents: []}}, x: 583, active: 1b, y: 120, z: 551, id: \"ic2:classic_mass_fabricator\"}",
+          "result": "{lastEnergy: 819712.0d, components: {energy: {storage: 819712.0d}}, scrap: 0, InvSlots: {output: {Contents: [{Index: 0b, id: \"mhera:uu_matter\", Count: 1b}]}, scrap: {Contents: []}, discharge: {Contents: []}}, x: 583, active: 1b, y: 120, z: 551, id: \"mhera:classic_mass_fabricator\"}",
           "matches": true
         },
         {
@@ -758,19 +758,19 @@
     },
     "matter_generator_whole_uu_cycle": {
       "devices": {
-        "ic2:matter_generator": "599 120 551"
+        "mhera:matter_generator": "599 120 551"
       },
       "observations": [
         {
           "elapsedSampleTick": 2255,
           "measurement": "liquid UU mB after natural cycle",
-          "result": "{FluidName: \"ic2:uu_matter\", Amount: 1}",
+          "result": "{FluidName: \"mhera:uu_matter\", Amount: 1}",
           "matches": true
         },
         {
           "elapsedSampleTick": 2255,
           "measurement": "machine status at end of cycle",
-          "result": "{lastEnergy: 819712.0d, components: {fluid: {fluidTank: {FluidName: \"ic2:uu_matter\", Amount: 1}}, energy: {storage: 819712.0d}}, scrap: 0, InvSlots: {output: {Contents: []}, container: {Contents: []}, scrap: {Contents: []}, upgrade: {Contents: []}, discharge: {Contents: []}}, x: 599, active: 1b, y: 120, z: 551, id: \"ic2:matter_generator\"}",
+          "result": "{lastEnergy: 819712.0d, components: {fluid: {fluidTank: {FluidName: \"mhera:uu_matter\", Amount: 1}}, energy: {storage: 819712.0d}}, scrap: 0, InvSlots: {output: {Contents: []}, container: {Contents: []}, scrap: {Contents: []}, upgrade: {Contents: []}, discharge: {Contents: []}}, x: 599, active: 1b, y: 120, z: 551, id: \"mhera:matter_generator\"}",
           "matches": true
         },
         {
@@ -783,13 +783,13 @@
     },
     "mass_fabricator_finishes_after_output_clears": {
       "devices": {
-        "ic2:mass_fabricator": "615 120 551"
+        "mhera:mass_fabricator": "615 120 551"
       },
       "observations": [
         {
           "elapsedSampleTick": 440,
-          "measurement": "output contains exactly 64 ic2:uu_matter",
-          "result": "[{Index: 0b, id: \"ic2:uu_matter\", Count: 64b}]",
+          "measurement": "output contains exactly 64 mhera:uu_matter",
+          "result": "[{Index: 0b, id: \"mhera:uu_matter\", Count: 64b}]",
           "matches": true
         },
         {
@@ -806,8 +806,8 @@
         },
         {
           "elapsedSampleTick": 678,
-          "measurement": "output contains exactly 1 ic2:uu_matter",
-          "result": "[{Index: 0b, id: \"ic2:uu_matter\", Count: 1b}]",
+          "measurement": "output contains exactly 1 mhera:uu_matter",
+          "result": "[{Index: 0b, id: \"mhera:uu_matter\", Count: 1b}]",
           "matches": true
         },
         {
@@ -826,9 +826,9 @@
     },
     "scanner_storage_replicator_full_chain": {
       "devices": {
-        "ic2:uu_scanner": "631 120 551",
-        "ic2:pattern_storage": "632 120 551",
-        "ic2:replicator": "633 120 551"
+        "mhera:uu_scanner": "631 120 551",
+        "mhera:pattern_storage": "632 120 551",
+        "mhera:replicator": "633 120 551"
       },
       "observations": [
         {
@@ -888,7 +888,7 @@
         {
           "elapsedSampleTick": 3755,
           "measurement": "UU depleted during duplication",
-          "result": "{FluidName: \"ic2:uu_matter\", Amount: 15999}",
+          "result": "{FluidName: \"mhera:uu_matter\", Amount: 15999}",
           "matches": true
         },
         {
@@ -901,7 +901,7 @@
     },
     "industrial_workbench_craft": {
       "devices": {
-        "ic2:industrial_workbench": "647 120 551"
+        "mhera:industrial_workbench": "647 120 551"
       },
       "observations": [
         {
@@ -914,7 +914,7 @@
     },
     "batch_crafter_reloads_template_while_running": {
       "devices": {
-        "ic2:batch_crafter": "663 120 551"
+        "mhera:batch_crafter": "663 120 551"
       },
       "observations": [
         {
@@ -963,7 +963,7 @@
     },
     "generator_coal": {
       "devices": {
-        "ic2:generator": "679 120 551"
+        "mhera:generator": "679 120 551"
       },
       "observations": [
         {
@@ -988,7 +988,7 @@
     },
     "geo_generator_lava": {
       "devices": {
-        "ic2:geo_generator": "695 120 551"
+        "mhera:geo_generator": "695 120 551"
       },
       "observations": [
         {
@@ -1013,7 +1013,7 @@
     },
     "rt_generator_pellets": {
       "devices": {
-        "ic2:rt_generator": "519 120 567"
+        "mhera:rt_generator": "519 120 567"
       },
       "observations": [
         {
@@ -1030,15 +1030,15 @@
         },
         {
           "elapsedSampleTick": 415,
-          "measurement": "fuel contains 2 ic2:rtg_pellet",
-          "result": "[{Index: 0b, id: \"ic2:rtg_pellet\", Count: 1b}, {Index: 1b, id: \"ic2:rtg_pellet\", Count: 1b}]",
+          "measurement": "fuel contains 2 mhera:rtg_pellet",
+          "result": "[{Index: 0b, id: \"mhera:rtg_pellet\", Count: 1b}, {Index: 1b, id: \"mhera:rtg_pellet\", Count: 1b}]",
           "matches": true
         }
       ]
     },
     "semifluid_generator_biogas": {
       "devices": {
-        "ic2:semifluid_generator": "535 120 567"
+        "mhera:semifluid_generator": "535 120 567"
       },
       "observations": [
         {
@@ -1063,7 +1063,7 @@
     },
     "solar_generator_sun": {
       "devices": {
-        "ic2:solar_generator": "551 120 567"
+        "mhera:solar_generator": "551 120 567"
       },
       "observations": [
         {
@@ -1082,7 +1082,7 @@
     },
     "water_generator_bucket": {
       "devices": {
-        "ic2:water_generator": "567 120 567"
+        "mhera:water_generator": "567 120 567"
       },
       "observations": [
         {
@@ -1107,7 +1107,7 @@
     },
     "water_generator_world_water": {
       "devices": {
-        "ic2:water_generator": "583 120 567"
+        "mhera:water_generator": "583 120 567"
       },
       "observations": [
         {
@@ -1132,7 +1132,7 @@
     },
     "wind_generator_altitude": {
       "devices": {
-        "ic2:wind_generator": "599 190 567"
+        "mhera:wind_generator": "599 190 567"
       },
       "observations": [
         {
@@ -1151,7 +1151,7 @@
     },
     "creative_generator_no_fuel": {
       "devices": {
-        "ic2:creative_generator": "615 120 567"
+        "mhera:creative_generator": "615 120 567"
       },
       "observations": [
         {
@@ -1170,7 +1170,7 @@
     },
     "solar_generator_under_roof": {
       "devices": {
-        "ic2:solar_generator": "631 120 567"
+        "mhera:solar_generator": "631 120 567"
       },
       "observations": [
         {
@@ -1195,7 +1195,7 @@
     },
     "inactive_generator_no_fuel": {
       "devices": {
-        "ic2:generator": "647 120 567"
+        "mhera:generator": "647 120 567"
       },
       "observations": [
         {
@@ -1220,8 +1220,8 @@
     },
     "solid_heat_generator_to_stirling_to_storage": {
       "devices": {
-        "ic2:solid_heat_generator": "663 120 567",
-        "ic2:stirling_generator": "663 121 567"
+        "mhera:solid_heat_generator": "663 120 567",
+        "mhera:stirling_generator": "663 121 567"
       },
       "observations": [
         {
@@ -1240,8 +1240,8 @@
     },
     "rt_heat_generator_to_stirling_to_storage": {
       "devices": {
-        "ic2:rt_heat_generator": "679 120 567",
-        "ic2:stirling_generator": "679 121 567"
+        "mhera:rt_heat_generator": "679 120 567",
+        "mhera:stirling_generator": "679 121 567"
       },
       "observations": [
         {
@@ -1252,16 +1252,16 @@
         },
         {
           "elapsedSampleTick": 373,
-          "measurement": "fuelSlot contains 3 ic2:rtg_pellet",
-          "result": "[{Index: 0b, id: \"ic2:rtg_pellet\", Count: 1b}, {Index: 1b, id: \"ic2:rtg_pellet\", Count: 1b}, {Index: 2b, id: \"ic2:rtg_pellet\", Count: 1b}]",
+          "measurement": "fuelSlot contains 3 mhera:rtg_pellet",
+          "result": "[{Index: 0b, id: \"mhera:rtg_pellet\", Count: 1b}, {Index: 1b, id: \"mhera:rtg_pellet\", Count: 1b}, {Index: 2b, id: \"mhera:rtg_pellet\", Count: 1b}]",
           "matches": true
         }
       ]
     },
     "fluid_heat_generator_to_stirling_to_storage": {
       "devices": {
-        "ic2:fluid_heat_generator": "695 120 567",
-        "ic2:stirling_generator": "695 121 567"
+        "mhera:fluid_heat_generator": "695 120 567",
+        "mhera:stirling_generator": "695 121 567"
       },
       "observations": [
         {
@@ -1280,8 +1280,8 @@
     },
     "electric_heat_generator_to_stirling_to_storage": {
       "devices": {
-        "ic2:electric_heat_generator": "519 120 583",
-        "ic2:stirling_generator": "519 121 583"
+        "mhera:electric_heat_generator": "519 120 583",
+        "mhera:stirling_generator": "519 121 583"
       },
       "observations": [
         {
@@ -1300,8 +1300,8 @@
     },
     "electric_kinetic_to_eu": {
       "devices": {
-        "ic2:electric_kinetic_generator": "535 120 583",
-        "ic2:kinetic_generator": "535 121 583"
+        "mhera:electric_kinetic_generator": "535 120 583",
+        "mhera:kinetic_generator": "535 121 583"
       },
       "observations": [
         {
@@ -1320,7 +1320,7 @@
     },
     "manual_kinetic_to_eu": {
       "devices": {
-        "ic2:manual_kinetic_generator": "551 120 583"
+        "mhera:manual_kinetic_generator": "551 120 583"
       },
       "observations": [
         {
@@ -1339,7 +1339,7 @@
     },
     "wind_kinetic_open_rotor": {
       "devices": {
-        "ic2:wind_kinetic_generator": "567 180 583"
+        "mhera:wind_kinetic_generator": "567 180 583"
       },
       "observations": [
         {
@@ -1358,7 +1358,7 @@
     },
     "water_kinetic_deep_ocean": {
       "devices": {
-        "ic2:water_kinetic_generator": "1024 120 518"
+        "mhera:water_kinetic_generator": "1024 120 518"
       },
       "observations": [
         {
@@ -1377,7 +1377,7 @@
     },
     "water_kinetic_ocean": {
       "devices": {
-        "ic2:water_kinetic_generator": "1024 151 518"
+        "mhera:water_kinetic_generator": "1024 151 518"
       },
       "observations": [
         {
@@ -1396,7 +1396,7 @@
     },
     "water_kinetic_river": {
       "devices": {
-        "ic2:water_kinetic_generator": "1024 182 518"
+        "mhera:water_kinetic_generator": "1024 182 518"
       },
       "observations": [
         {
@@ -1415,7 +1415,7 @@
     },
     "water_kinetic_plains": {
       "devices": {
-        "ic2:water_kinetic_generator": "1024 213 518"
+        "mhera:water_kinetic_generator": "1024 213 518"
       },
       "observations": [
         {
@@ -1434,7 +1434,7 @@
     },
     "batbox_storage_facing": {
       "devices": {
-        "ic2:batbox": "647 120 583"
+        "mhera:batbox": "647 120 583"
       },
       "observations": [
         {
@@ -1459,7 +1459,7 @@
     },
     "cesu_storage_facing": {
       "devices": {
-        "ic2:cesu": "663 120 583"
+        "mhera:cesu": "663 120 583"
       },
       "observations": [
         {
@@ -1484,7 +1484,7 @@
     },
     "mfe_storage_facing": {
       "devices": {
-        "ic2:mfe": "679 120 583"
+        "mhera:mfe": "679 120 583"
       },
       "observations": [
         {
@@ -1509,7 +1509,7 @@
     },
     "mfsu_storage_facing": {
       "devices": {
-        "ic2:mfsu": "695 120 583"
+        "mhera:mfsu": "695 120 583"
       },
       "observations": [
         {
@@ -1534,7 +1534,7 @@
     },
     "classic_mfe_storage_facing": {
       "devices": {
-        "ic2:classic_mfe": "519 120 599"
+        "mhera:classic_mfe": "519 120 599"
       },
       "observations": [
         {
@@ -1559,7 +1559,7 @@
     },
     "classic_mfsu_storage_facing": {
       "devices": {
-        "ic2:classic_mfsu": "535 120 599"
+        "mhera:classic_mfsu": "535 120 599"
       },
       "observations": [
         {
@@ -1584,7 +1584,7 @@
     },
     "batbox_battery_charge_and_signal_block": {
       "devices": {
-        "ic2:batbox": "551 120 599"
+        "mhera:batbox": "551 120 599"
       },
       "observations": [
         {
@@ -1609,7 +1609,7 @@
     },
     "lv_transformer_up": {
       "devices": {
-        "ic2:lv_transformer": "567 120 599"
+        "mhera:lv_transformer": "567 120 599"
       },
       "observations": [
         {
@@ -1628,7 +1628,7 @@
     },
     "lv_transformer_down": {
       "devices": {
-        "ic2:lv_transformer": "583 120 599"
+        "mhera:lv_transformer": "583 120 599"
       },
       "observations": [
         {
@@ -1647,7 +1647,7 @@
     },
     "mv_transformer_up": {
       "devices": {
-        "ic2:mv_transformer": "599 120 599"
+        "mhera:mv_transformer": "599 120 599"
       },
       "observations": [
         {
@@ -1666,7 +1666,7 @@
     },
     "mv_transformer_down": {
       "devices": {
-        "ic2:mv_transformer": "615 120 599"
+        "mhera:mv_transformer": "615 120 599"
       },
       "observations": [
         {
@@ -1685,7 +1685,7 @@
     },
     "hv_transformer_up": {
       "devices": {
-        "ic2:hv_transformer": "631 120 599"
+        "mhera:hv_transformer": "631 120 599"
       },
       "observations": [
         {
@@ -1704,7 +1704,7 @@
     },
     "hv_transformer_down": {
       "devices": {
-        "ic2:hv_transformer": "647 120 599"
+        "mhera:hv_transformer": "647 120 599"
       },
       "observations": [
         {
@@ -1723,7 +1723,7 @@
     },
     "ev_transformer_up": {
       "devices": {
-        "ic2:ev_transformer": "663 120 599"
+        "mhera:ev_transformer": "663 120 599"
       },
       "observations": [
         {
@@ -1748,7 +1748,7 @@
     },
     "lv_transformer_redstone_up_then_down": {
       "devices": {
-        "ic2:lv_transformer": "679 120 599"
+        "mhera:lv_transformer": "679 120 599"
       },
       "observations": [
         {
@@ -1785,13 +1785,13 @@
     },
     "classic_electrolyzer_save": {
       "devices": {
-        "ic2:classic_electrolyzer": "695 120 599"
+        "mhera:classic_electrolyzer": "695 120 599"
       },
       "observations": [
         {
           "elapsedSampleTick": 703,
-          "measurement": "hydrogen contains 1 ic2:electrolyzed_water_cell",
-          "result": "[{Index: 0b, id: \"ic2:electrolyzed_water_cell\", Count: 1b}]",
+          "measurement": "hydrogen contains 1 mhera:electrolyzed_water_cell",
+          "result": "[{Index: 0b, id: \"mhera:electrolyzed_water_cell\", Count: 1b}]",
           "matches": true
         },
         {
@@ -1804,13 +1804,13 @@
     },
     "classic_electrolyzer_restore": {
       "devices": {
-        "ic2:classic_electrolyzer": "519 120 615"
+        "mhera:classic_electrolyzer": "519 120 615"
       },
       "observations": [
         {
           "elapsedSampleTick": 718,
-          "measurement": "water contains 1 ic2:water_cell",
-          "result": "[{Index: 0b, id: \"ic2:water_cell\", Count: 1b}]",
+          "measurement": "water contains 1 mhera:water_cell",
+          "result": "[{Index: 0b, id: \"mhera:water_cell\", Count: 1b}]",
           "matches": true
         },
         {
@@ -1823,7 +1823,7 @@
     },
     "batbox_chargepad_hands_charge_on_contact": {
       "devices": {
-        "ic2:batbox_chargepad": "535 120 615"
+        "mhera:batbox_chargepad": "535 120 615"
       },
       "observations": [
         {
@@ -1848,7 +1848,7 @@
     },
     "cesu_chargepad_hands_charge_on_contact": {
       "devices": {
-        "ic2:cesu_chargepad": "551 120 615"
+        "mhera:cesu_chargepad": "551 120 615"
       },
       "observations": [
         {
@@ -1873,7 +1873,7 @@
     },
     "mfe_chargepad_hands_charge_on_contact": {
       "devices": {
-        "ic2:mfe_chargepad": "567 120 615"
+        "mhera:mfe_chargepad": "567 120 615"
       },
       "observations": [
         {
@@ -1898,7 +1898,7 @@
     },
     "mfsu_chargepad_hands_charge_on_contact": {
       "devices": {
-        "ic2:mfsu_chargepad": "583 120 615"
+        "mhera:mfsu_chargepad": "583 120 615"
       },
       "observations": [
         {
@@ -1923,8 +1923,8 @@
     },
     "solar_day_night_and_dark_dimensions": {
       "devices": {
-        "ic2:solar_generator": "599 120 615",
-        "ic2:solar_distiller": "601 120 615"
+        "mhera:solar_generator": "599 120 615",
+        "mhera:solar_distiller": "601 120 615"
       },
       "observations": [
         {
@@ -1942,7 +1942,7 @@
         {
           "elapsedSampleTick": 1450,
           "measurement": "overworld sunlight distilled water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 20}",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 20}",
           "matches": true
         },
         {
@@ -1985,7 +1985,7 @@
     },
     "pump_world_intake": {
       "devices": {
-        "ic2:pump": "615 120 615"
+        "mhera:pump": "615 120 615"
       },
       "observations": [
         {
@@ -1998,7 +1998,7 @@
     },
     "pump_tank_to_snowball_route": {
       "devices": {
-        "ic2:pump": "631 120 615"
+        "mhera:pump": "631 120 615"
       },
       "observations": [
         {
@@ -2023,7 +2023,7 @@
     },
     "fluid_distributor_distribute": {
       "devices": {
-        "ic2:fluid_distributor": "647 120 615"
+        "mhera:fluid_distributor": "647 120 615"
       },
       "observations": [
         {
@@ -2048,7 +2048,7 @@
     },
     "fluid_distributor_concentrate": {
       "devices": {
-        "ic2:fluid_distributor": "663 120 615"
+        "mhera:fluid_distributor": "663 120 615"
       },
       "observations": [
         {
@@ -2073,7 +2073,7 @@
     },
     "weighted_fluid_distributor_priority_and_fallback": {
       "devices": {
-        "ic2:weighted_fluid_distributor": "679 120 615"
+        "mhera:weighted_fluid_distributor": "679 120 615"
       },
       "observations": [
         {
@@ -2098,7 +2098,7 @@
     },
     "fluid_regulator_mode_0_partial": {
       "devices": {
-        "ic2:fluid_regulator": "695 120 615"
+        "mhera:fluid_regulator": "695 120 615"
       },
       "observations": [
         {
@@ -2123,7 +2123,7 @@
     },
     "fluid_regulator_mode_1_partial": {
       "devices": {
-        "ic2:fluid_regulator": "519 120 631"
+        "mhera:fluid_regulator": "519 120 631"
       },
       "observations": [
         {
@@ -2148,7 +2148,7 @@
     },
     "machine_tank_accepts_at_capacity": {
       "devices": {
-        "ic2:tank": "535 120 631"
+        "mhera:tank": "535 120 631"
       },
       "observations": [
         {
@@ -2167,7 +2167,7 @@
     },
     "bronze_tank_capacity_fill_and_drain": {
       "devices": {
-        "ic2:bronze_tank": "551 120 631"
+        "mhera:bronze_tank": "551 120 631"
       },
       "observations": [
         {
@@ -2185,7 +2185,7 @@
         {
           "elapsedSampleTick": 440,
           "measurement": "actual player-use handler fills an empty IC2 cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"ic2:water_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"mhera:water_cell\"}]",
           "matches": true
         },
         {
@@ -2197,7 +2197,7 @@
         {
           "elapsedSampleTick": 605,
           "measurement": "actual player-use handler returns an empty cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"ic2:empty_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"mhera:empty_cell\"}]",
           "matches": true
         },
         {
@@ -2210,7 +2210,7 @@
     },
     "iron_tank_capacity_fill_and_drain": {
       "devices": {
-        "ic2:iron_tank": "567 120 631"
+        "mhera:iron_tank": "567 120 631"
       },
       "observations": [
         {
@@ -2228,7 +2228,7 @@
         {
           "elapsedSampleTick": 436,
           "measurement": "actual player-use handler fills an empty IC2 cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"ic2:water_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"mhera:water_cell\"}]",
           "matches": true
         },
         {
@@ -2240,7 +2240,7 @@
         {
           "elapsedSampleTick": 601,
           "measurement": "actual player-use handler returns an empty cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"ic2:empty_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"mhera:empty_cell\"}]",
           "matches": true
         },
         {
@@ -2253,7 +2253,7 @@
     },
     "steel_tank_capacity_fill_and_drain": {
       "devices": {
-        "ic2:steel_tank": "583 120 631"
+        "mhera:steel_tank": "583 120 631"
       },
       "observations": [
         {
@@ -2271,7 +2271,7 @@
         {
           "elapsedSampleTick": 432,
           "measurement": "actual player-use handler fills an empty IC2 cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"ic2:water_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"mhera:water_cell\"}]",
           "matches": true
         },
         {
@@ -2283,7 +2283,7 @@
         {
           "elapsedSampleTick": 597,
           "measurement": "actual player-use handler returns an empty cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"ic2:empty_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"mhera:empty_cell\"}]",
           "matches": true
         },
         {
@@ -2296,7 +2296,7 @@
     },
     "iridium_tank_capacity_fill_and_drain": {
       "devices": {
-        "ic2:iridium_tank": "599 120 631"
+        "mhera:iridium_tank": "599 120 631"
       },
       "observations": [
         {
@@ -2314,7 +2314,7 @@
         {
           "elapsedSampleTick": 427,
           "measurement": "actual player-use handler fills an empty IC2 cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"ic2:water_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:0b,id:\"mhera:water_cell\"}]",
           "matches": true
         },
         {
@@ -2326,7 +2326,7 @@
         {
           "elapsedSampleTick": 592,
           "measurement": "actual player-use handler returns an empty cell",
-          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"ic2:empty_cell\"}]",
+          "result": "result=SUCCESS inventory=[{Count:1b,Slot:1b,id:\"mhera:empty_cell\"}]",
           "matches": true
         },
         {
@@ -2339,26 +2339,26 @@
     },
     "solar_distiller_conserves_water_in_daylight": {
       "devices": {
-        "ic2:solar_distiller": "615 120 631"
+        "mhera:solar_distiller": "615 120 631"
       },
       "observations": [
         {
           "elapsedSampleTick": 423,
-          "measurement": "outputTank holds some mB ic2:distilled_water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 6}",
+          "measurement": "outputTank holds some mB mhera:distilled_water",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 6}",
           "matches": true
         },
         {
           "elapsedSampleTick": 423,
           "measurement": "sum of water and distilled water remains 100 mB",
-          "result": "{outputTank: {FluidName: \"ic2:distilled_water\", Amount: 6}, inputTank: {FluidName: \"minecraft:water\", Amount: 94}}",
+          "result": "{outputTank: {FluidName: \"mhera:distilled_water\", Amount: 6}, inputTank: {FluidName: \"minecraft:water\", Amount: 94}}",
           "matches": true
         }
       ]
     },
     "liquid_heat_exchanger_cold_and_empty": {
       "devices": {
-        "ic2:liquid_heat_exchanger": "631 120 631"
+        "mhera:liquid_heat_exchanger": "631 120 631"
       },
       "observations": [
         {
@@ -2369,8 +2369,8 @@
         },
         {
           "elapsedSampleTick": 419,
-          "measurement": "outputTank holds 100 mB ic2:coolant",
-          "result": "{FluidName: \"ic2:coolant\", Amount: 100}",
+          "measurement": "outputTank holds 100 mB mhera:coolant",
+          "result": "{FluidName: \"mhera:coolant\", Amount: 100}",
           "matches": true
         },
         {
@@ -2383,19 +2383,19 @@
     },
     "liquid_heat_exchanger_partial_capacity": {
       "devices": {
-        "ic2:liquid_heat_exchanger": "647 120 631"
+        "mhera:liquid_heat_exchanger": "647 120 631"
       },
       "observations": [
         {
           "elapsedSampleTick": 415,
-          "measurement": "inputTank holds 99 mB ic2:hot_coolant",
-          "result": "{FluidName: \"ic2:hot_coolant\", Amount: 99}",
+          "measurement": "inputTank holds 99 mB mhera:hot_coolant",
+          "result": "{FluidName: \"mhera:hot_coolant\", Amount: 99}",
           "matches": true
         },
         {
           "elapsedSampleTick": 415,
-          "measurement": "outputTank holds 2000 mB ic2:coolant",
-          "result": "{FluidName: \"ic2:coolant\", Amount: 2000}",
+          "measurement": "outputTank holds 2000 mB mhera:coolant",
+          "result": "{FluidName: \"mhera:coolant\", Amount: 2000}",
           "matches": true
         },
         {
@@ -2408,19 +2408,19 @@
     },
     "liquid_heat_exchanger_full": {
       "devices": {
-        "ic2:liquid_heat_exchanger": "663 120 631"
+        "mhera:liquid_heat_exchanger": "663 120 631"
       },
       "observations": [
         {
           "elapsedSampleTick": 411,
-          "measurement": "inputTank holds 100 mB ic2:hot_coolant",
-          "result": "{FluidName: \"ic2:hot_coolant\", Amount: 100}",
+          "measurement": "inputTank holds 100 mB mhera:hot_coolant",
+          "result": "{FluidName: \"mhera:hot_coolant\", Amount: 100}",
           "matches": true
         },
         {
           "elapsedSampleTick": 411,
-          "measurement": "outputTank holds 2000 mB ic2:coolant",
-          "result": "{FluidName: \"ic2:coolant\", Amount: 2000}",
+          "measurement": "outputTank holds 2000 mB mhera:coolant",
+          "result": "{FluidName: \"mhera:coolant\", Amount: 2000}",
           "matches": true
         },
         {
@@ -2433,7 +2433,7 @@
     },
     "stirling_kinetic_live_water_conversion": {
       "devices": {
-        "ic2:stirling_kinetic_generator": "679 120 631"
+        "mhera:stirling_kinetic_generator": "679 120 631"
       },
       "observations": [
         {
@@ -2445,7 +2445,7 @@
         {
           "elapsedSampleTick": 407,
           "measurement": "15 mB water became hot water",
-          "result": "{FluidName: \"ic2:hot_water\", Amount: 15}",
+          "result": "{FluidName: \"mhera:hot_water\", Amount: 15}",
           "matches": true
         },
         {
@@ -2458,13 +2458,13 @@
     },
     "steam_generator_cold_start_steam": {
       "devices": {
-        "ic2:steam_generator": "695 120 631"
+        "mhera:steam_generator": "695 120 631"
       },
       "observations": [
         {
           "elapsedSampleTick": 0,
-          "measurement": "waterTank holds 50 mB ic2:distilled_water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 50}",
+          "measurement": "waterTank holds 50 mB mhera:distilled_water",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 50}",
           "matches": true
         },
         {
@@ -2481,8 +2481,8 @@
         },
         {
           "elapsedSampleTick": 1404,
-          "measurement": "fluid holds 5000 mB ic2:steam",
-          "result": "{FluidName: \"ic2:steam\", Amount: 5000}",
+          "measurement": "fluid holds 5000 mB mhera:steam",
+          "result": "{FluidName: \"mhera:steam\", Amount: 5000}",
           "matches": true
         },
         {
@@ -2495,13 +2495,13 @@
     },
     "steam_generator_cold_start_superheated_steam": {
       "devices": {
-        "ic2:steam_generator": "519 120 647"
+        "mhera:steam_generator": "519 120 647"
       },
       "observations": [
         {
           "elapsedSampleTick": 0,
-          "measurement": "waterTank holds 50 mB ic2:distilled_water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 50}",
+          "measurement": "waterTank holds 50 mB mhera:distilled_water",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 50}",
           "matches": true
         },
         {
@@ -2518,8 +2518,8 @@
         },
         {
           "elapsedSampleTick": 3991,
-          "measurement": "fluid holds 5000 mB ic2:superheated_steam",
-          "result": "{FluidName: \"ic2:superheated_steam\", Amount: 5000}",
+          "measurement": "fluid holds 5000 mB mhera:superheated_steam",
+          "result": "{FluidName: \"mhera:superheated_steam\", Amount: 5000}",
           "matches": true
         },
         {
@@ -2532,7 +2532,7 @@
     },
     "condenser_complete_cycle": {
       "devices": {
-        "ic2:condenser": "535 120 647"
+        "mhera:condenser": "535 120 647"
       },
       "observations": [
         {
@@ -2543,8 +2543,8 @@
         },
         {
           "elapsedSampleTick": 394,
-          "measurement": "outputTank holds 100 mB ic2:distilled_water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 100}",
+          "measurement": "outputTank holds 100 mB mhera:distilled_water",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 100}",
           "matches": true
         },
         {
@@ -2557,7 +2557,7 @@
     },
     "steam_turbine_delivers_kU_and_exhaust": {
       "devices": {
-        "ic2:steam_kinetic_generator": "551 120 647"
+        "mhera:steam_kinetic_generator": "551 120 647"
       },
       "observations": [
         {
@@ -2568,8 +2568,8 @@
         },
         {
           "elapsedSampleTick": 390,
-          "measurement": "distilledWaterTank holds 10 mB ic2:distilled_water",
-          "result": "{FluidName: \"ic2:distilled_water\", Amount: 10}",
+          "measurement": "distilledWaterTank holds 10 mB mhera:distilled_water",
+          "result": "{FluidName: \"mhera:distilled_water\", Amount: 10}",
           "matches": true
         },
         {
@@ -2588,13 +2588,13 @@
     },
     "steam_turbine_blocks_superheated_without_receiver": {
       "devices": {
-        "ic2:steam_kinetic_generator": "567 120 647"
+        "mhera:steam_kinetic_generator": "567 120 647"
       },
       "observations": [
         {
           "elapsedSampleTick": 385,
-          "measurement": "steamTank holds 1000 mB ic2:superheated_steam",
-          "result": "{FluidName: \"ic2:superheated_steam\", Amount: 1000}",
+          "measurement": "steamTank holds 1000 mB mhera:superheated_steam",
+          "result": "{FluidName: \"mhera:superheated_steam\", Amount: 1000}",
           "matches": true
         },
         {
@@ -2607,7 +2607,7 @@
     },
     "steam_repressurizer_steam": {
       "devices": {
-        "ic2:steam_repressurizer": "583 120 647"
+        "mhera:steam_repressurizer": "583 120 647"
       },
       "observations": [
         {
@@ -2618,15 +2618,15 @@
         },
         {
           "elapsedSampleTick": 381,
-          "measurement": "output holds 1600 mB ic2:steam",
-          "result": "{FluidName: \"ic2:steam\", Amount: 1600}",
+          "measurement": "output holds 1600 mB mhera:steam",
+          "result": "{FluidName: \"mhera:steam\", Amount: 1600}",
           "matches": true
         }
       ]
     },
     "steam_repressurizer_superheated_steam": {
       "devices": {
-        "ic2:steam_repressurizer": "599 120 647"
+        "mhera:steam_repressurizer": "599 120 647"
       },
       "observations": [
         {
@@ -2637,15 +2637,15 @@
         },
         {
           "elapsedSampleTick": 377,
-          "measurement": "output holds 3200 mB ic2:steam",
-          "result": "{FluidName: \"ic2:steam\", Amount: 3200}",
+          "measurement": "output holds 3200 mB mhera:steam",
+          "result": "{FluidName: \"mhera:steam\", Amount: 3200}",
           "matches": true
         }
       ]
     },
     "electrolyzer_one_water_cycle": {
       "devices": {
-        "ic2:electrolyzer": "615 120 647"
+        "mhera:electrolyzer": "615 120 647"
       },
       "observations": [
         {
@@ -2656,22 +2656,22 @@
         },
         {
           "elapsedSampleTick": 373,
-          "measurement": "fluid holds 26 mB ic2:hydrogen",
-          "result": "{FluidName: \"ic2:hydrogen\", Amount: 26}",
+          "measurement": "fluid holds 26 mB mhera:hydrogen",
+          "result": "{FluidName: \"mhera:hydrogen\", Amount: 26}",
           "matches": true
         },
         {
           "elapsedSampleTick": 373,
-          "measurement": "fluid holds 13 mB ic2:oxygen",
-          "result": "{FluidName: \"ic2:oxygen\", Amount: 13}",
+          "measurement": "fluid holds 13 mB mhera:oxygen",
+          "result": "{FluidName: \"mhera:oxygen\", Amount: 13}",
           "matches": true
         }
       ]
     },
     "reactor_electric_expanded": {
       "devices": {
-        "ic2:nuclear_reactor": "631 120 647",
-        "ic2:reactor_chamber": "632 120 647"
+        "mhera:nuclear_reactor": "631 120 647",
+        "mhera:reactor_chamber": "632 120 647"
       },
       "observations": [
         {
@@ -2702,9 +2702,9 @@
     },
     "reactor_fluid_multiblock_all_ports": {
       "devices": {
-        "ic2:reactor_fluid_port": "647 122 647",
-        "ic2:reactor_access_hatch": "649 120 647",
-        "ic2:reactor_redstone_port": "645 120 647"
+        "mhera:reactor_fluid_port": "647 122 647",
+        "mhera:reactor_access_hatch": "649 120 647",
+        "mhera:reactor_redstone_port": "645 120 647"
       },
       "observations": [
         {
@@ -2715,14 +2715,14 @@
         },
         {
           "elapsedSampleTick": 365,
-          "measurement": "inputTank holds 1000 mB ic2:coolant",
-          "result": "{FluidName: \"ic2:coolant\", Amount: 1000}",
+          "measurement": "inputTank holds 1000 mB mhera:coolant",
+          "result": "{FluidName: \"mhera:coolant\", Amount: 1000}",
           "matches": true
         },
         {
           "elapsedSampleTick": 365,
           "measurement": "access hatch set an actual fuel rod in reactor slot",
-          "result": "[{Index: 0b, id: \"ic2:uranium_fuel_rod\", Count: 1b}, {Index: 1b, id: \"ic2:reactor_heat_vent\", Count: 1b, tag: {use: 0}}]",
+          "result": "[{Index: 0b, id: \"mhera:uranium_fuel_rod\", Count: 1b}, {Index: 1b, id: \"mhera:reactor_heat_vent\", Count: 1b, tag: {use: 0}}]",
           "matches": true
         },
         {
@@ -2733,21 +2733,21 @@
         },
         {
           "elapsedSampleTick": 530,
-          "measurement": "outputTank holds some mB ic2:hot_coolant",
-          "result": "{FluidName: \"ic2:hot_coolant\", Amount: 32}",
+          "measurement": "outputTank holds some mB mhera:hot_coolant",
+          "result": "{FluidName: \"mhera:hot_coolant\", Amount: 32}",
           "matches": true
         },
         {
           "elapsedSampleTick": 530,
           "measurement": "redstone port created hot coolant from actual reactor vent",
-          "result": "{FluidName: \"ic2:coolant\", Amount: 968}",
+          "result": "{FluidName: \"mhera:coolant\", Amount: 968}",
           "matches": true
         }
       ]
     },
     "rci_rsh_wear_and_resource_contract": {
       "devices": {
-        "ic2:rci_rsh": "663 120 647"
+        "mhera:rci_rsh": "663 120 647"
       },
       "observations": [
         {
@@ -2765,7 +2765,7 @@
         {
           "elapsedSampleTick": 360,
           "measurement": "target wear removed on successful repair",
-          "result": "{Index: 0b, id: \"ic2:rsh_condensator\", Count: 1b, tag: {use: 0}}",
+          "result": "{Index: 0b, id: \"mhera:rsh_condensator\", Count: 1b, tag: {use: 0}}",
           "matches": true
         },
         {
@@ -2784,7 +2784,7 @@
     },
     "rci_lzh_wear_and_resource_contract": {
       "devices": {
-        "ic2:rci_lzh": "679 120 647"
+        "mhera:rci_lzh": "679 120 647"
       },
       "observations": [
         {
@@ -2802,7 +2802,7 @@
         {
           "elapsedSampleTick": 356,
           "measurement": "target wear removed on successful repair",
-          "result": "{Index: 0b, id: \"ic2:lzh_condensator\", Count: 1b, tag: {use: 0}}",
+          "result": "{Index: 0b, id: \"mhera:lzh_condensator\", Count: 1b, tag: {use: 0}}",
           "matches": true
         },
         {
@@ -2821,7 +2821,7 @@
     },
     "solid_heat_residual_refuels_after_cable_loss": {
       "devices": {
-        "ic2:solid_heat_generator": "695 120 647"
+        "mhera:solid_heat_generator": "695 120 647"
       },
       "observations": [
         {
@@ -2858,7 +2858,7 @@
     },
     "item_buffer_ejector_inventory": {
       "devices": {
-        "ic2:item_buffer": "519 120 663"
+        "mhera:item_buffer": "519 120 663"
       },
       "observations": [
         {
@@ -2877,7 +2877,7 @@
     },
     "sorting_machine_filtered_east_and_default_down": {
       "devices": {
-        "ic2:sorting_machine": "535 120 663"
+        "mhera:sorting_machine": "535 120 663"
       },
       "observations": [
         {
@@ -2902,7 +2902,7 @@
     },
     "weighted_item_distributor_fallback_capacity": {
       "devices": {
-        "ic2:weighted_item_distributor": "551 120 663"
+        "mhera:weighted_item_distributor": "551 120 663"
       },
       "observations": [
         {
@@ -2927,7 +2927,7 @@
     },
     "trade_o_mat_exchanges_one_item": {
       "devices": {
-        "ic2:trade_o_mat": "567 120 663"
+        "mhera:trade_o_mat": "567 120 663"
       },
       "observations": [
         {
@@ -2958,7 +2958,7 @@
     },
     "energy_o_mat_uses_real_grid_after_payment": {
       "devices": {
-        "ic2:energy_o_mat": "583 120 663"
+        "mhera:energy_o_mat": "583 120 663"
       },
       "observations": [
         {
@@ -3001,7 +3001,7 @@
     },
     "personal_chest_ownership_and_item": {
       "devices": {
-        "ic2:personal_chest": "599 120 663"
+        "mhera:personal_chest": "599 120 663"
       },
       "observations": [
         {
@@ -3026,7 +3026,7 @@
     },
     "wooden_storage_box_capacity_and_survival_drop": {
       "devices": {
-        "ic2:wooden_storage_box": "615 120 663"
+        "mhera:wooden_storage_box": "615 120 663"
       },
       "observations": [
         {
@@ -3050,14 +3050,14 @@
         {
           "elapsedSampleTick": 323,
           "measurement": "actual drop preserves first and last inventory slots",
-          "result": "{id: \"ic2:wooden_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 26b, id: \"minecraft:redstone\", Count: 1b}]}}",
+          "result": "{id: \"mhera:wooden_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 26b, id: \"minecraft:redstone\", Count: 1b}]}}",
           "matches": true
         }
       ]
     },
     "iron_storage_box_capacity_and_survival_drop": {
       "devices": {
-        "ic2:iron_storage_box": "631 120 663"
+        "mhera:iron_storage_box": "631 120 663"
       },
       "observations": [
         {
@@ -3081,14 +3081,14 @@
         {
           "elapsedSampleTick": 319,
           "measurement": "actual drop preserves first and last inventory slots",
-          "result": "{id: \"ic2:iron_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 44b, id: \"minecraft:redstone\", Count: 1b}]}}",
+          "result": "{id: \"mhera:iron_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 44b, id: \"minecraft:redstone\", Count: 1b}]}}",
           "matches": true
         }
       ]
     },
     "bronze_storage_box_capacity_and_survival_drop": {
       "devices": {
-        "ic2:bronze_storage_box": "647 120 663"
+        "mhera:bronze_storage_box": "647 120 663"
       },
       "observations": [
         {
@@ -3112,14 +3112,14 @@
         {
           "elapsedSampleTick": 315,
           "measurement": "actual drop preserves first and last inventory slots",
-          "result": "{id: \"ic2:bronze_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 44b, id: \"minecraft:redstone\", Count: 1b}]}}",
+          "result": "{id: \"mhera:bronze_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 44b, id: \"minecraft:redstone\", Count: 1b}]}}",
           "matches": true
         }
       ]
     },
     "steel_storage_box_capacity_and_survival_drop": {
       "devices": {
-        "ic2:steel_storage_box": "663 120 663"
+        "mhera:steel_storage_box": "663 120 663"
       },
       "observations": [
         {
@@ -3143,14 +3143,14 @@
         {
           "elapsedSampleTick": 311,
           "measurement": "actual drop preserves first and last inventory slots",
-          "result": "{id: \"ic2:steel_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 62b, id: \"minecraft:redstone\", Count: 1b}]}}",
+          "result": "{id: \"mhera:steel_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 62b, id: \"minecraft:redstone\", Count: 1b}]}}",
           "matches": true
         }
       ]
     },
     "iridium_storage_box_capacity_and_survival_drop": {
       "devices": {
-        "ic2:iridium_storage_box": "679 120 663"
+        "mhera:iridium_storage_box": "679 120 663"
       },
       "observations": [
         {
@@ -3174,14 +3174,14 @@
         {
           "elapsedSampleTick": 307,
           "measurement": "actual drop preserves first and last inventory slots",
-          "result": "{id: \"ic2:iridium_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 125b, id: \"minecraft:redstone\", Count: 1b}]}}",
+          "result": "{id: \"mhera:iridium_storage_box\", Count: 1b, tag: {Contents: [{Index: 0b, id: \"minecraft:diamond\", Count: 2b}, {Index: 125b, id: \"minecraft:redstone\", Count: 1b}]}}",
           "matches": true
         }
       ]
     },
     "magnetizer_contact_and_controlled_descent": {
       "devices": {
-        "ic2:magnetizer": "695 120 663"
+        "mhera:magnetizer": "695 120 663"
       },
       "observations": [
         {
@@ -3224,7 +3224,7 @@
     },
     "teleporter_bound_pair_moves_item_with_power": {
       "devices": {
-        "ic2:teleporter": "519 120 679"
+        "mhera:teleporter": "519 120 679"
       },
       "observations": [
         {
@@ -3261,7 +3261,7 @@
     },
     "tesla_coil_redstone_and_shock": {
       "devices": {
-        "ic2:tesla_coil": "535 120 679"
+        "mhera:tesla_coil": "535 120 679"
       },
       "observations": [
         {
@@ -3292,7 +3292,7 @@
     },
     "miner_descends_and_withdraws": {
       "devices": {
-        "ic2:miner": "551 120 679"
+        "mhera:miner": "551 120 679"
       },
       "observations": [
         {
@@ -3309,8 +3309,8 @@
         },
         {
           "elapsedSampleTick": 455,
-          "measurement": "pipe contains exactly 1 ic2:mining_pipe",
-          "result": "[{Index: 0b, id: \"ic2:mining_pipe\", Count: 1b}]",
+          "measurement": "pipe contains exactly 1 mhera:mining_pipe",
+          "result": "[{Index: 0b, id: \"mhera:mining_pipe\", Count: 1b}]",
           "matches": true
         },
         {
@@ -3321,15 +3321,15 @@
         },
         {
           "elapsedSampleTick": 651,
-          "measurement": "buffer contains exactly 1 ic2:mining_pipe",
-          "result": "[{Index: 0b, id: \"minecraft:raw_iron\", Count: 1b}, {Index: 1b, id: \"ic2:mining_pipe\", Count: 1b}]",
+          "measurement": "buffer contains exactly 1 mhera:mining_pipe",
+          "result": "[{Index: 0b, id: \"minecraft:raw_iron\", Count: 1b}, {Index: 1b, id: \"mhera:mining_pipe\", Count: 1b}]",
           "matches": true
         }
       ]
     },
     "advanced_miner_natural_scan_whitelist": {
       "devices": {
-        "ic2:advanced_miner": "567 240 679"
+        "mhera:advanced_miner": "567 240 679"
       },
       "observations": [
         {
@@ -3354,7 +3354,7 @@
     },
     "advanced_miner_natural_scan_blacklist": {
       "devices": {
-        "ic2:advanced_miner": "583 245 679"
+        "mhera:advanced_miner": "583 245 679"
       },
       "observations": [
         {
@@ -3379,7 +3379,7 @@
     },
     "crop_harvester_mature_wheat_output": {
       "devices": {
-        "ic2:crop_harvester": "599 120 679"
+        "mhera:crop_harvester": "599 120 679"
       },
       "observations": [
         {
@@ -3398,7 +3398,7 @@
     },
     "cropmatron_fertilizes_and_waters": {
       "devices": {
-        "ic2:cropmatron": "615 120 679"
+        "mhera:cropmatron": "615 120 679"
       },
       "observations": [
         {
@@ -3423,7 +3423,7 @@
     },
     "classic_cropmatron_fertilizes_and_waters": {
       "devices": {
-        "ic2:classic_cropmatron": "631 120 679"
+        "mhera:classic_cropmatron": "631 120 679"
       },
       "observations": [
         {
@@ -3448,7 +3448,7 @@
     },
     "terraformer_flatification": {
       "devices": {
-        "ic2:terraformer": "880 120 888"
+        "mhera:terraformer": "880 120 888"
       },
       "observations": [
         {
@@ -3461,7 +3461,7 @@
     },
     "terraformer_chilling": {
       "devices": {
-        "ic2:terraformer": "912 120 888"
+        "mhera:terraformer": "912 120 888"
       },
       "observations": [
         {
@@ -3474,7 +3474,7 @@
     },
     "terraformer_cultivation": {
       "devices": {
-        "ic2:terraformer": "944 120 888"
+        "mhera:terraformer": "944 120 888"
       },
       "observations": [
         {
@@ -3487,7 +3487,7 @@
     },
     "terraformer_desertification": {
       "devices": {
-        "ic2:terraformer": "976 120 888"
+        "mhera:terraformer": "976 120 888"
       },
       "observations": [
         {
@@ -3500,7 +3500,7 @@
     },
     "terraformer_irrigation": {
       "devices": {
-        "ic2:terraformer": "1008 120 888"
+        "mhera:terraformer": "1008 120 888"
       },
       "observations": [
         {
@@ -3513,7 +3513,7 @@
     },
     "terraformer_mushroom": {
       "devices": {
-        "ic2:terraformer": "1040 120 888"
+        "mhera:terraformer": "1040 120 888"
       },
       "observations": [
         {
@@ -3526,7 +3526,7 @@
     },
     "chunk_loader_loads_releases_selected_chunk": {
       "devices": {
-        "ic2:chunk_loader": "887 120 519"
+        "mhera:chunk_loader": "887 120 519"
       },
       "observations": [
         {

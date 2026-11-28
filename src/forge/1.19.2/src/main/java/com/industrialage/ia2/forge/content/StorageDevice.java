@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
-    static final String STORED_ENERGY = "ic2_energy";
+    static final String STORED_ENERGY = "mhera_energy";
     private final PowerGrid.Storage storage;
     private double energy;
     private int mode;
@@ -196,7 +196,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putDouble(STORED_ENERGY, energy);
-        tag.putInt("ic2_redstone_mode", mode);
+        tag.putInt("mhera_redstone_mode", mode);
     }
 
     @Override
@@ -204,7 +204,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
         super.load(tag);
         double stored = tag.getDouble(STORED_ENERGY);
         energy = Double.isFinite(stored) ? Mth.clamp(stored, 0, capacity()) : 0;
-        int savedMode = tag.getInt("ic2_redstone_mode");
+        int savedMode = tag.getInt("mhera_redstone_mode");
         mode = savedMode >= 0 && savedMode < 7 ? savedMode : 0;
     }
 }

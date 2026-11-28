@@ -250,7 +250,7 @@ final class ForgeArmorChecks {
     }
 
     private static Item item(String path) {
-        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("ic2", path));
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("mhera", path));
     }
 
     private static final EquipmentSlot[] SUIT_SLOTS = {

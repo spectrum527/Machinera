@@ -38,10 +38,10 @@ import net.minecraftforge.registries.RegistryObject;
 
 /** The Forge mining laser's position, charge, and native block-destruction rules. */
 final class ForgeLaser {
-    private static final String MODE = "ic2_laser_mode";
+    private static final String MODE = "mhera_laser_mode";
     private static final Map<ServerPlayer, Integer> COOLDOWN = new WeakHashMap<>();
     private static final DeferredRegister<EntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "mhera");
     private static final RegistryObject<EntityType<Bolt>> BOLT =
             ENTITIES.register(
                     "laser_bullet",
@@ -51,7 +51,7 @@ final class ForgeLaser {
                                     .clientTrackingRange(8)
                                     .updateInterval(1)
                                     .noSave()
-                                    .build("ic2:laser_bullet"));
+                                    .build("mhera:laser_bullet"));
 
     private ForgeLaser() {}
 
@@ -66,7 +66,7 @@ final class ForgeLaser {
 
     private static Component label(int index) {
         return Component.translatable(
-                "item.ic2.mining_laser.mode",
+                "item.mhera.mining_laser.mode",
                 Component.translatable(MiningLaserModes.translationKey(index)),
                 MiningLaserModes.get(index).cost());
     }
@@ -96,7 +96,7 @@ final class ForgeLaser {
         Vec3 look = player.getLookAngle();
         if (profile.levelOnly() && Math.abs(look.y) > 0.5) {
             player.displayClientMessage(
-                    Component.translatable("item.ic2.mining_laser.angle"), true);
+                    Component.translatable("item.mhera.mining_laser.angle"), true);
             return;
         }
         var stored = ForgeGear.stored(stack);
@@ -236,7 +236,7 @@ final class ForgeLaser {
                                                 public ResourceLocation getTextureLocation(
                                                         Arrow arrow) {
                                                     return ResourceLocation.fromNamespaceAndPath(
-                                                            "ic2", "textures/models/beam.png");
+                                                            "mhera", "textures/models/beam.png");
                                                 }
                                             }));
         }

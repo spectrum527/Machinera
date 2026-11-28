@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 final class WorldMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "mhera");
     private static final EnumMap<WorldMachineBlock.Kind, Supplier<? extends MenuType<WorldMenu>>>
             MENUS = new EnumMap<>(WorldMachineBlock.Kind.class);
     private static final Supplier<? extends MenuType<AnalyzerMenu>> ANALYZER =

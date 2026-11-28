@@ -5,7 +5,7 @@ import json
 
 
 def translation_key(advancement_id, part):
-    return 'advancements.ic2.' + advancement_id.split(':', 1)[1].replace('/', '.') + '.' + part
+    return 'advancements.mhera.' + advancement_id.split(':', 1)[1].replace('/', '.') + '.' + part
 
 
 def load_contract(repo):
@@ -20,8 +20,8 @@ def load_contract(repo):
                 'inventory': 22, 'placed': 3, 'equipped': 2, 'action': 1}):
         raise ValueError('Gameplay advancement contract has an unexpected shape')
     for node in nodes:
-        if not node['id'].startswith('ic2:industry/') or not node['icon'].startswith('ic2:'):
-            raise ValueError('Advancement ID or icon outside the IC2 namespace')
+        if not node['id'].startswith('mhera:industry/') or not node['icon'].startswith('mhera:'):
+            raise ValueError('Advancement ID or icon outside the mhera namespace')
         if node['parent'] is not None and node['parent'] not in ids:
             raise ValueError('Unknown advancement parent: ' + node['id'])
         for part in ('title', 'description'):
@@ -38,7 +38,7 @@ def generate(repo, target, write):
                   if target.startswith('neoforge-26.')
                   else 'minecraft:textures/gui/advancements/backgrounds/stone.png')
     directory = 'advancements/' if forge else 'advancement/'
-    languages = {lang: json.loads((repo / 'assets/ic2/lang' / (lang + '.json')).read_text(encoding='utf-8'))
+    languages = {lang: json.loads((repo / 'assets/mhera/lang' / (lang + '.json')).read_text(encoding='utf-8'))
                  for lang in ('en_us', 'zh_cn')}
     for node in nodes:
         trigger = node['trigger']
@@ -90,4 +90,4 @@ def generate(repo, target, write):
             value['parent'] = node['parent']
         if node['xp']:
             value['rewards'] = {'experience': node['xp']}
-        write('data/ic2/' + directory + node['id'].split(':', 1)[1], value)
+        write('data/mhera/' + directory + node['id'].split(':', 1)[1], value)

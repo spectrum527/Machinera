@@ -57,20 +57,20 @@ final class WorldInteractions {
                     && !player.isCreative()) stack.shrink(1);
             return true;
         }
-        if (item.equals("ic2:water_sheet") || item.equals("ic2:lava_sheet"))
+        if (item.equals("mhera:water_sheet") || item.equals("mhera:lava_sheet"))
             return ObscuredWall.applySheet(
-                    level, pos, player, stack, state, item.equals("ic2:lava_sheet"));
-        if (item.equals("ic2:obscurator"))
+                    level, pos, player, stack, state, item.equals("mhera:lava_sheet"));
+        if (item.equals("mhera:obscurator"))
             return ObscuredWall.use(level, pos, player, stack, state);
-        if (item.startsWith("ic2:") && item.endsWith("_painter")) {
-            String dye = item.substring("ic2:".length(), item.length() - "_painter".length());
+        if (item.startsWith("mhera:") && item.endsWith("_painter")) {
+            String dye = item.substring("mhera:".length(), item.length() - "_painter".length());
             int color = CableColors.dye(dye);
             if (color < 0) return false;
             boolean painted = WorldNative.paintCable(level, pos, state, color);
             if (!painted
                     && (state.getBlock() instanceof WorldBlocks.PaintedWall
                             || state.getBlock() instanceof ObscuredWall)) {
-                var wall = WorldNative.block("ic2:" + dye + "_wall");
+                var wall = WorldNative.block("mhera:" + dye + "_wall");
                 painted =
                         !state.is(wall)
                                 && (!server
@@ -79,13 +79,14 @@ final class WorldInteractions {
             if (painted && server && !player.isCreative()) {
                 WorldNative.damage(stack, 1, player, hand);
                 if (stack.isEmpty())
-                    player.setItemInHand(hand, new ItemStack(WorldNative.item("ic2:painter")));
+                    player.setItemInHand(hand, new ItemStack(WorldNative.item("mhera:painter")));
             }
             return painted;
         }
-        if (state.getBlock() instanceof WorldBlocks.Scaffold && item.equals("ic2:iron_fence")) {
-            if (path.startsWith("ic2:reinforced_")) return false;
-            var reinforced = WorldNative.block("ic2:reinforced_" + path.substring(4));
+        if (state.getBlock() instanceof WorldBlocks.Scaffold && item.equals("mhera:iron_fence")) {
+            if (path.startsWith("mhera:reinforced_")) return false;
+            var reinforced =
+                    WorldNative.block("mhera:reinforced_" + path.substring("mhera:".length()));
             if (server
                     && level.setBlockAndUpdate(
                             pos, WorldNative.copySharedState(state, reinforced.defaultBlockState()))
@@ -115,7 +116,7 @@ final class WorldInteractions {
             String item,
             CropBlock crop,
             ItemStack stack) {
-        if (crop.species == null && item.equals("ic2:crop_stick")) {
+        if (crop.species == null && item.equals("mhera:crop_stick")) {
             var state = level.getBlockState(pos);
             if (state.getValue(CropBlock.CROSSED)) return false;
             if (level instanceof ServerLevel
@@ -136,9 +137,9 @@ final class WorldInteractions {
         boolean nutrient = WorldInventory.isFertilizer(stack);
         boolean waterBucket = WorldInventory.isWaterBucket(stack);
         boolean weedBucket = WorldInventory.isWeedExBucket(stack);
-        boolean irrigation = item.equals("ic2:hydration_cell") || waterBucket;
-        boolean protection = item.equals("ic2:weed_ex_cell") || weedBucket;
-        boolean analyze = item.equals("ic2:cropnalyzer");
+        boolean irrigation = item.equals("mhera:hydration_cell") || waterBucket;
+        boolean protection = item.equals("mhera:weed_ex_cell") || weedBucket;
+        boolean analyze = item.equals("mhera:cropnalyzer");
         boolean emptyHand = hand == InteractionHand.MAIN_HAND && stack.isEmpty();
         if (!nutrient && !irrigation && !protection && !analyze && !emptyHand) return false;
         if (!(level instanceof ServerLevel world)
@@ -206,7 +207,7 @@ final class WorldInteractions {
             }
         }
         String item = WorldNative.itemId(tool);
-        if (item.equals("ic2:cropnalyzer")) {
+        if (item.equals("mhera:cropnalyzer")) {
             var opposite =
                     hand == InteractionHand.MAIN_HAND
                             ? InteractionHand.OFF_HAND
@@ -228,9 +229,9 @@ final class WorldInteractions {
             }
             return true;
         }
-        if (item.equals("ic2:scanner") || item.equals("ic2:advanced_scanner")) {
+        if (item.equals("mhera:scanner") || item.equals("mhera:advanced_scanner")) {
             if (level instanceof ServerLevel world)
-                scanOre(world, player, tool, item.equals("ic2:advanced_scanner"));
+                scanOre(world, player, tool, item.equals("mhera:advanced_scanner"));
             return true;
         }
         return false;
@@ -240,8 +241,8 @@ final class WorldInteractions {
             net.minecraft.world.level.block.state.BlockState old) {
         String candidate =
                 switch (WorldNative.blockId(old.getBlock())) {
-                    case "ic2:rubber_log" -> "ic2:stripped_rubber_log";
-                    case "ic2:rubber_wood" -> "ic2:stripped_rubber_wood";
+                    case "mhera:rubber_log" -> "mhera:stripped_rubber_log";
+                    case "mhera:rubber_wood" -> "mhera:stripped_rubber_wood";
                     default -> null;
                 };
         if (candidate == null) return null;
@@ -253,7 +254,7 @@ final class WorldInteractions {
     private static void scanOre(
             ServerLevel world, Player player, ItemStack tool, boolean advanced) {
         if (!player.isCreative() && !WorldNative.spend(tool, advanced ? 250 : 50)) {
-            WorldNative.reply(player, Component.translatable("ic2.world.empty_charge"));
+            WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
             return;
         }
         int radius = advanced ? 6 : 3;
@@ -274,20 +275,20 @@ final class WorldInteractions {
             Player player, ItemStack tool, CropSpecies crop, CropGenes genes, boolean advance) {
         int step = Math.min(4, genes.scan() + 1);
         if (!player.isCreative() && !WorldNative.spend(tool, 60 + step * 30)) {
-            WorldNative.reply(player, Component.translatable("ic2.world.empty_charge"));
+            WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
             return genes;
         }
-        var name = Component.translatable("block.ic2." + crop.path());
+        var name = Component.translatable("block.mhera." + crop.path());
         if (advance) {
             genes = genes.scanMore();
             WorldNative.reply(
-                    player, Component.translatable("ic2.world.scan_stage", name, genes.scan()));
+                    player, Component.translatable("mhera.world.scan_stage", name, genes.scan()));
         }
         if (!advance || genes.scan() >= 4) {
             WorldNative.reply(
                     player,
                     Component.translatable(
-                            "ic2.world.genes",
+                            "mhera.world.genes",
                             name,
                             genes.growth(),
                             genes.gain(),

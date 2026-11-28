@@ -22,18 +22,18 @@ final class CompatHost {
 
     static Item item(String path) {
         return BuiltInRegistries.ITEM.get(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ic2", path));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mhera", path));
     }
 
     static Block block(String path) {
         return BuiltInRegistries.BLOCK.get(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ic2", path));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mhera", path));
     }
 
     static Entity boat(ServerLevel level) {
         String path = "electric_boat";
         return BuiltInRegistries.ENTITY_TYPE
-                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("ic2", path))
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mhera", path))
                 .create(level);
     }
 

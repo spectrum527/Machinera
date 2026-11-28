@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 final class WorkshopMatter {
     static final int FIRST_PATTERN = 14;
     private static final int END_PATTERNS = FIRST_PATTERN + 12;
-    private static final String UU = "ic2:uu_matter";
+    private static final String UU = "mhera:uu_matter";
     private static final int UU_ENERGY = 1_000_000;
 
     private WorkshopMatter() {}
@@ -36,7 +36,7 @@ final class WorkshopMatter {
     private static boolean classicElectrolyzer(
             WorkshopNode node, ServerLevel level, Direction direction) {
         var pos = node.getBlockPos().relative(direction);
-        String inputId = node.mode == 0 ? "ic2:water_cell" : "ic2:electrolyzed_water_cell";
+        String inputId = node.mode == 0 ? "mhera:water_cell" : "mhera:electrolyzed_water_cell";
         var input = node.inventory.getItem(0);
         if (!WorkshopPlatform.itemId(input).equals(inputId)) {
             if (node.progress != 0) {
@@ -47,7 +47,7 @@ final class WorkshopMatter {
         }
         var result =
                 WorkshopPlatform.stack(
-                        node.mode == 0 ? "ic2:electrolyzed_water_cell" : "ic2:water_cell", 1);
+                        node.mode == 0 ? "mhera:electrolyzed_water_cell" : "mhera:water_cell", 1);
         if (!node.canOutputTo(0, result)
                 || !level.hasChunkAt(pos)
                 || !(level.getBlockEntity(pos) instanceof WorldPowerStorage storage)) {
@@ -69,8 +69,8 @@ final class WorkshopMatter {
 
     static int scrap(String id) {
         return switch (id) {
-            case "ic2:scrap" -> 150000;
-            case "ic2:scrap_box" -> 1350000;
+            case "mhera:scrap" -> 150000;
+            case "mhera:scrap_box" -> 1350000;
             default -> 0;
         };
     }

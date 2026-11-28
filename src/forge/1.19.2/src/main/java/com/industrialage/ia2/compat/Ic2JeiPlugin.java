@@ -32,13 +32,13 @@ import net.minecraft.world.item.ItemStack;
 @JeiPlugin
 public final class Ic2JeiPlugin implements IModPlugin {
     private static final ResourceLocation UID =
-            ResourceLocation.fromNamespaceAndPath("ic2", "jei_plugin");
+            ResourceLocation.fromNamespaceAndPath("mhera", "jei_plugin");
     private static final Map<String, RecipeType<MachineRecipe>> TYPES = createTypes();
 
     private static Map<String, RecipeType<MachineRecipe>> createTypes() {
         var map = new LinkedHashMap<String, RecipeType<MachineRecipe>>();
         for (var spec : Ic2RecipeCatalog.CATEGORIES) {
-            map.put(spec.id(), RecipeType.create("ic2", spec.id(), MachineRecipe.class));
+            map.put(spec.id(), RecipeType.create("mhera", spec.id(), MachineRecipe.class));
         }
         return Map.copyOf(map);
     }
@@ -74,7 +74,7 @@ public final class Ic2JeiPlugin implements IModPlugin {
         }
         for (String furnace :
                 new String[] {
-                    "ic2:iron_furnace", "ic2:electric_furnace", "ic2:induction_furnace"
+                    "mhera:iron_furnace", "mhera:electric_furnace", "mhera:induction_furnace"
                 }) {
             var stack = WorkshopPlatform.itemStack(furnace, 1);
             if (!stack.isEmpty()) {

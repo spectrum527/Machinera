@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Exercises the actual registered factories, block tickers, inventories, and recipes. */
-@Mod("ic2_native_gameplay")
+@Mod("mhera_native_gameplay")
 public final class NativeGameplayFixture {
     private static final BlockPos GENERATOR = new BlockPos(19, 95, 19);
     private static final BlockPos SUPPLY = GENERATOR.east();
@@ -91,7 +91,7 @@ public final class NativeGameplayFixture {
         try {
             var jar =
                     ModList.get()
-                            .getModContainerById("ic2")
+                            .getModContainerById("mhera")
                             .orElseThrow()
                             .getModInfo()
                             .getOwningFile()
@@ -154,11 +154,11 @@ public final class NativeGameplayFixture {
                 com.industrialage.ia2.worldtest.FoodPaintChecks.registry(
                         BuiltInRegistries.BLOCK.stream()
                                 .map(block -> BuiltInRegistries.BLOCK.getKey(block).toString())
-                                .filter(id -> id.startsWith("ic2:"))
+                                .filter(id -> id.startsWith("mhera:"))
                                 .toList(),
                         BuiltInRegistries.ITEM.stream()
                                 .map(item -> BuiltInRegistries.ITEM.getKey(item).toString())
-                                .filter(id -> id.startsWith("ic2:"))
+                                .filter(id -> id.startsWith("mhera:"))
                                 .toList());
                 worldDetails.setup(level, FakePlayerFactory.getMinecraft(level));
             } else if (phase.equals("worldProgram") || phase.equals("worldCold")) {
@@ -586,7 +586,7 @@ public final class NativeGameplayFixture {
             checks.setProperty("trace", trace.toString());
         }
         try (var writer = Files.newBufferedWriter(Path.of(phase + ".properties"))) {
-            checks.store(writer, "IndustrialCraft 2 native gameplay " + phase);
+            checks.store(writer, "Machinera native gameplay " + phase);
         } catch (IOException error) {
             throw new IllegalStateException("Could not write native gameplay evidence", error);
         } finally {
@@ -617,7 +617,7 @@ public final class NativeGameplayFixture {
                         .consumesAction()
                 || !stack.isEmpty()
                 || !level.getBlockState(pos).is(block)) {
-            throw new AssertionError("Could not use the survival placement path for ic2:" + path);
+            throw new AssertionError("Could not use the survival placement path for mhera:" + path);
         }
     }
 
@@ -655,7 +655,7 @@ public final class NativeGameplayFixture {
                                 BuiltInRegistries.BLOCK
                                         .getKey(block)
                                         .toString()
-                                        .equals("ic2:" + path))
+                                        .equals("mhera:" + path))
                 .findFirst()
                 .orElseThrow();
     }
@@ -667,7 +667,7 @@ public final class NativeGameplayFixture {
                                 BuiltInRegistries.ITEM
                                         .getKey(item)
                                         .toString()
-                                        .equals("ic2:" + path))
+                                        .equals("mhera:" + path))
                 .findFirst()
                 .orElseThrow();
     }

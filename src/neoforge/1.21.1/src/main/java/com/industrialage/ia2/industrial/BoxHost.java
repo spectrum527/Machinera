@@ -59,7 +59,7 @@ abstract class BoxHost extends BlockEntity {
             builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(list()));
         if (node.kind == BoxKind.PERSONAL_CHEST && node.owner != null) {
             var tag = new CompoundTag();
-            tag.putString("ic2_box_owner", node.owner.toString());
+            tag.putString("mhera_box_owner", node.owner.toString());
             builder.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
     }
@@ -79,7 +79,7 @@ abstract class BoxHost extends BlockEntity {
                     try {
                         n.owner =
                                 java.util.UUID.fromString(
-                                        data.copyTag().getString("ic2_box_owner"));
+                                        data.copyTag().getString("mhera_box_owner"));
                     } catch (IllegalArgumentException ignored) {
                         // An item without a valid owner remains unclaimed.
                     }

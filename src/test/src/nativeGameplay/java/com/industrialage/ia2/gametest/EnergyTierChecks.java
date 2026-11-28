@@ -125,7 +125,7 @@ final class EnergyTierChecks {
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(type)
                                                 .toString()
-                                                .equals("ic2:eu"))
+                                                .equals("mhera:eu"))
                         .findFirst()
                         .orElseThrow();
     }

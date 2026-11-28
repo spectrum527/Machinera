@@ -202,7 +202,7 @@ public final class MachineMenu extends DeviceAccessMenu {
             return null;
         }
         return Component.translatable(
-                "gui.ic2.slot."
+                "gui.mhera.slot."
                         + inventory.kind.slots.get(menuIndex).name().toLowerCase(Locale.ROOT));
     }
 

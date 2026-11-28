@@ -339,7 +339,7 @@ final class PlayerMachines {
             for (Direction side : Direction.values()) {
                 var state = level.getBlockState(userPos.relative(side));
                 String name = PowerPlatform.blockId(state);
-                if (name.equals("ic2:iron_fence")) {
+                if (name.equals("mhera:iron_fence")) {
                     onPost = true;
                     break;
                 }
@@ -371,15 +371,15 @@ final class PlayerMachines {
     private static boolean isMetalBoots(ItemStack boots) {
         if (boots.isEmpty()) return false;
         String id = WorkshopPlatform.itemId(boots);
-        if (id.equals("minecraft:leather_boots") || id.equals("ic2:rubber_boots")) return false;
+        if (id.equals("minecraft:leather_boots") || id.equals("mhera:rubber_boots")) return false;
         return id.equals("minecraft:iron_boots")
                 || id.equals("minecraft:chainmail_boots")
                 || id.equals("minecraft:golden_boots")
                 || id.equals("minecraft:netherite_boots")
-                || id.equals("ic2:bronze_boots")
-                || id.equals("ic2:nano_boots")
-                || id.equals("ic2:quantum_boots")
-                || id.equals("ic2:static_boots")
+                || id.equals("mhera:bronze_boots")
+                || id.equals("mhera:nano_boots")
+                || id.equals("mhera:quantum_boots")
+                || id.equals("mhera:static_boots")
                 || id.contains("iron")
                 || id.contains("steel")
                 || id.contains("bronze")

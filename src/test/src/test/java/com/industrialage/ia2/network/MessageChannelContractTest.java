@@ -14,8 +14,8 @@ import java.util.OptionalLong;
 import org.junit.jupiter.api.Test;
 
 class MessageChannelContractTest {
-    private static final String REQUEST = "ic2:echo_request";
-    private static final String REPLY = "ic2:echo_reply";
+    private static final String REQUEST = "mhera:echo_request";
+    private static final String REPLY = "mhera:echo_reply";
 
     private record Transmission(String id, byte[] body, Peer recipient) {}
 
@@ -100,7 +100,7 @@ class MessageChannelContractTest {
                 () -> channel.receive(REPLY, CLIENT_TO_SERVER, body, first));
         assertThrows(
                 IllegalArgumentException.class,
-                () -> channel.receive("ic2:absent", CLIENT_TO_SERVER, body, first));
+                () -> channel.receive("mhera:absent", CLIENT_TO_SERVER, body, first));
         assertTrue(sent.isEmpty());
         assertTrue(echo.lastReply().isEmpty());
     }
@@ -119,7 +119,7 @@ class MessageChannelContractTest {
                         return frame.get();
                     }
                 };
-        var type = new MessageType<>("ic2:fixture", codec, 2, CLIENT_TO_SERVER);
+        var type = new MessageType<>("mhera:fixture", codec, 2, CLIENT_TO_SERVER);
         var copy = new MessageType<>(type.id(), codec, 2, CLIENT_TO_SERVER);
         var received = new ArrayList<Byte>();
         assertThrows(IllegalArgumentException.class, () -> channel.sendToServer(type, (byte) 4));

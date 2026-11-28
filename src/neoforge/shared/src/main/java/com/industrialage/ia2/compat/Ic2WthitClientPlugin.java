@@ -44,7 +44,7 @@ public final class Ic2WthitClientPlugin implements IWailaClientPlugin {
 
         @Override
         public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-            tooltip.addLine(Component.translatable("top.ic2.conductor"));
+            tooltip.addLine(Component.translatable("top.mhera.conductor"));
         }
     }
 

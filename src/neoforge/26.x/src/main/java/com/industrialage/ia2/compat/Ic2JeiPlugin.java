@@ -30,13 +30,13 @@ import net.minecraft.world.item.ItemStack;
 /** NeoForge 26.x JEI plugin exposing all 18 IC2 machine recipe categories and furnace catalysts. */
 @JeiPlugin
 public final class Ic2JeiPlugin implements IModPlugin {
-    private static final Identifier UID = Identifier.fromNamespaceAndPath("ic2", "jei_plugin");
+    private static final Identifier UID = Identifier.fromNamespaceAndPath("mhera", "jei_plugin");
     private static final Map<String, IRecipeType<MachineRecipe>> TYPES = createTypes();
 
     private static Map<String, IRecipeType<MachineRecipe>> createTypes() {
         var map = new LinkedHashMap<String, IRecipeType<MachineRecipe>>();
         for (var spec : Ic2RecipeCatalog.CATEGORIES) {
-            map.put(spec.id(), IRecipeType.create("ic2", spec.id(), MachineRecipe.class));
+            map.put(spec.id(), IRecipeType.create("mhera", spec.id(), MachineRecipe.class));
         }
         return Map.copyOf(map);
     }
@@ -72,7 +72,7 @@ public final class Ic2JeiPlugin implements IModPlugin {
         }
         for (String furnace :
                 new String[] {
-                    "ic2:iron_furnace", "ic2:electric_furnace", "ic2:induction_furnace"
+                    "mhera:iron_furnace", "mhera:electric_furnace", "mhera:induction_furnace"
                 }) {
             var stack = WorkshopPlatform.itemStack(furnace, 1);
             if (!stack.isEmpty()) {

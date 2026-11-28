@@ -120,19 +120,19 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
             String id) {
         Nozzle mode =
                 switch (id) {
-                    case "ic2:pipe_extraction_nozzle" -> Nozzle.EXTRACTION;
-                    case "ic2:pipe_injection_nozzle" -> Nozzle.INJECTION;
+                    case "mhera:pipe_extraction_nozzle" -> Nozzle.EXTRACTION;
+                    case "mhera:pipe_injection_nozzle" -> Nozzle.INJECTION;
                     default -> Nozzle.NONE;
                 };
         int pumpRate =
                 spec.kind() == Kind.FLUID_PIPE
                         ? switch (id) {
-                            case "ic2:pump_cover_lv" -> 32;
-                            case "ic2:pump_cover_mv" -> 128;
+                            case "mhera:pump_cover_lv" -> 32;
+                            case "mhera:pump_cover_mv" -> 128;
                             default -> 0;
                         }
                         : 0;
-        boolean crowbar = id.equals("ic2:crowbar");
+        boolean crowbar = id.equals("mhera:crowbar");
         if (mode == Nozzle.NONE && pumpRate == 0 && !crowbar) return false;
         if (!player.mayBuild()
                 || !world.mayInteract(player, pos)

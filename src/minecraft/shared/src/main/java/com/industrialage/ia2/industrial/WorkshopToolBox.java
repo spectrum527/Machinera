@@ -27,8 +27,9 @@ final class WorkshopToolBox {
 
         boolean accepts(ItemStack stack) {
             String id = WorkshopPlatform.itemId(stack);
-            if (stack.isEmpty() || id.equals("ic2:tool_box") || id.equals("ic2:containment_box"))
-                return false;
+            if (stack.isEmpty()
+                    || id.equals("mhera:tool_box")
+                    || id.equals("mhera:containment_box")) return false;
             return this == CONTAINMENT
                     ? RadiationRules.isRadioactive(id)
                     : stack.getMaxStackSize() == 1;
@@ -41,7 +42,7 @@ final class WorkshopToolBox {
         owner.openMenu(
                 new SimpleMenuProvider(
                         (id, inventory, player) -> createMenu(id, inventory, owner, hand, kind),
-                        Component.translatable("item.ic2." + kind.path)));
+                        Component.translatable("item.mhera." + kind.path)));
     }
 
     static ToolBoxMenu createMenu(

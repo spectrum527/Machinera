@@ -41,7 +41,7 @@ public final class MiningLaserModes {
 
     /** Translatable HUD label for the same persisted index and energy profile. */
     public static String translationKey(int index) {
-        return "item.ic2.mining_laser.mode." + setting(index).name();
+        return "item.mhera.mining_laser.mode." + setting(index).name();
     }
 
     private static Setting setting(int index) {

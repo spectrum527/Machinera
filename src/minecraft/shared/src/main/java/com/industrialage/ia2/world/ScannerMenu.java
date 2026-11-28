@@ -73,7 +73,7 @@ final class ScannerMenu extends AbstractContainerMenu {
                         (id, inventory, opener) ->
                                 new ScannerMenu(WorldMenus.scanner(), id, inventory, ores),
                         Component.translatable(
-                                advanced ? "item.ic2.advanced_scanner" : "item.ic2.scanner")));
+                                advanced ? "item.mhera.advanced_scanner" : "item.mhera.scanner")));
     }
 
     static int x(int index) {

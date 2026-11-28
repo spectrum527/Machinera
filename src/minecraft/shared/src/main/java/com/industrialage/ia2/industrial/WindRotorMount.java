@@ -27,7 +27,7 @@ final class WindRotorMount {
         Map<String, Material> byPath = new HashMap<>();
         for (var material : Material.values()) {
             BY_TYPE[material.type] = material;
-            byItem.put("ic2:" + material.path + "_rotor", material);
+            byItem.put("mhera:" + material.path + "_rotor", material);
             byPath.put(material.path, material);
         }
         BY_ITEM = Map.copyOf(byItem);
@@ -105,24 +105,24 @@ final class WindRotorMount {
         double remainingHours = remaining / 3600.0;
         tooltip.add(
                 Component.translatable(
-                                "tooltip.ic2.rotor.durability",
+                                "tooltip.mhera.rotor.durability",
                                 remaining,
                                 max,
                                 String.format(Locale.ROOT, "%.1f", percent))
                         .withStyle(percent > 25.0 ? ChatFormatting.GRAY : ChatFormatting.RED));
         tooltip.add(
                 Component.translatable(
-                                "tooltip.ic2.rotor.remaining_hours",
+                                "tooltip.mhera.rotor.remaining_hours",
                                 String.format(Locale.ROOT, "%.1f", remainingHours))
                         .withStyle(ChatFormatting.AQUA));
         tooltip.add(
-                Component.translatable("tooltip.ic2.rotor.max_safe_wind", material.maxSafeWind)
+                Component.translatable("tooltip.mhera.rotor.max_safe_wind", material.maxSafeWind)
                         .withStyle(ChatFormatting.DARK_AQUA));
         tooltip.add(
                 Component.translatable(
                                 material.waterAllowed
-                                        ? "tooltip.ic2.rotor.water_allowed"
-                                        : "tooltip.ic2.rotor.wind_only")
+                                        ? "tooltip.mhera.rotor.water_allowed"
+                                        : "tooltip.mhera.rotor.wind_only")
                         .withStyle(ChatFormatting.DARK_GRAY));
     }
 

@@ -328,7 +328,7 @@
       ]
     ],
     "setup": [
-      "item replace entity {player} hotbar.1 with ic2:uranium_235 3"
+      "item replace entity {player} hotbar.1 with mhera:uranium_235 3"
     ],
     "clicks": [
       {
@@ -347,7 +347,7 @@
             53,
             19
           ],
-          "item": "ic2:uranium_235",
+          "item": "mhera:uranium_235",
           "count": 3
         }
       }
@@ -357,7 +357,7 @@
         53,
         19
       ],
-      "item": "ic2:uranium_235",
+      "item": "mhera:uranium_235",
       "count": 3
     }
   },
@@ -381,9 +381,9 @@
       ]
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with ic2:cropnalyzer[ic2:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:cropnalyzer[mhera:eu=1000.0d]",
       "item replace entity {player} weapon.offhand with minecraft:air",
-      "item replace entity {player} hotbar.1 with ic2:crop_seed_bag[ic2:crop_genome=\"potato,1,1,1,0\"]"
+      "item replace entity {player} hotbar.1 with mhera:crop_seed_bag[mhera:crop_genome=\"potato,1,1,1,0\"]"
     ],
     "clicks": [
       {
@@ -408,15 +408,15 @@
             41,
             7
           ],
-          "item": "ic2:crop_seed_bag",
-          "ic2:crop_genome": "potato,1,1,1,1"
+          "item": "mhera:crop_seed_bag",
+          "mhera:crop_genome": "potato,1,1,1,1"
         },
         "snapshot": "cropnalyzer_scanned"
       }
     ],
     "returnItem": {
-      "item": "ic2:crop_seed_bag",
-      "ic2:crop_genome": "potato,1,1,1,1"
+      "item": "mhera:crop_seed_bag",
+      "mhera:crop_genome": "potato,1,1,1,1"
     }
   },
   {
@@ -449,7 +449,7 @@
       }
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with ic2:scanner[ic2:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:scanner[mhera:eu=1000.0d]",
       "setblock 2 100 1 minecraft:diamond_ore",
       "setblock 5 100 0 minecraft:emerald_ore"
     ]
@@ -491,7 +491,7 @@
       }
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with ic2:advanced_scanner[ic2:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:advanced_scanner[mhera:eu=1000.0d]",
       "setblock 2 100 1 minecraft:diamond_ore",
       "setblock 5 100 0 minecraft:emerald_ore"
     ]

@@ -25,11 +25,11 @@ import net.minecraftforge.registries.RegistryObject;
 /** Registers the electrical generating devices and the parts fitted by players. */
 public final class PowerPlatform {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final List<RegistryObject<PowerBlock>> DEVICES = new ArrayList<>();
     private static final RegistryObject<BlockEntityType<PowerNode>> TYPE =
             TYPES.register(
@@ -183,12 +183,12 @@ public final class PowerPlatform {
     }
 
     static String link(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getString("ic2_frequency_link") : "";
+        return stack.hasTag() ? stack.getTag().getString("mhera_frequency_link") : "";
     }
 
     static void link(ItemStack stack, String value) {
-        if (value.isEmpty()) stack.removeTagKey("ic2_frequency_link");
-        else stack.getOrCreateTag().putString("ic2_frequency_link", value);
+        if (value.isEmpty()) stack.removeTagKey("mhera_frequency_link");
+        else stack.getOrCreateTag().putString("mhera_frequency_link", value);
     }
 
     static boolean vehicle(net.minecraft.world.entity.Entity entity) {
@@ -204,19 +204,19 @@ public final class PowerPlatform {
 
     static String path(ItemStack stack) {
         String id = WorkshopPlatform.itemId(stack);
-        return id.startsWith("ic2:") ? id.substring(4) : "";
+        return id.startsWith("mhera:") ? id.substring("mhera:".length()) : "";
     }
 
     static ItemStack item(String path) {
-        return WorkshopPlatform.stack("ic2:" + path, 1);
+        return WorkshopPlatform.stack("mhera:" + path, 1);
     }
 
     static int use(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getInt("ic2_reactor_use") : 0;
+        return stack.hasTag() ? stack.getTag().getInt("mhera_reactor_use") : 0;
     }
 
     static void setUse(ItemStack stack, int value) {
-        stack.getOrCreateTag().putInt("ic2_reactor_use", value);
+        stack.getOrCreateTag().putInt("mhera_reactor_use", value);
     }
 
     static BlockEntityType<PowerNode> type() {

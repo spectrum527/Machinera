@@ -19,13 +19,13 @@ final class FluidAppearance {
                                     @Override
                                     public ResourceLocation getStillTexture() {
                                         return ResourceLocation.fromNamespaceAndPath(
-                                                "ic2", family.spec.still());
+                                                "mhera", family.spec.still());
                                     }
 
                                     @Override
                                     public ResourceLocation getFlowingTexture() {
                                         return ResourceLocation.fromNamespaceAndPath(
-                                                "ic2", family.spec.flow());
+                                                "mhera", family.spec.flow());
                                     }
 
                                     @Override

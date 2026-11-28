@@ -81,41 +81,41 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
             case CROPMATRON ->
                     switch (slot) {
                         case 0 -> isFertilizer(stack);
-                        case 1 -> isWaterBucket(stack) || id.equals("ic2:water_cell");
-                        case 2 -> isWeedExBucket(stack) || id.equals("ic2:weed_ex_cell");
-                        case 9, 10, 11, 12 -> id.equals("ic2:fluid_pulling_upgrade");
+                        case 1 -> isWaterBucket(stack) || id.equals("mhera:water_cell");
+                        case 2 -> isWeedExBucket(stack) || id.equals("mhera:weed_ex_cell");
+                        case 9, 10, 11, 12 -> id.equals("mhera:fluid_pulling_upgrade");
                         default -> false;
                     };
             case CLASSIC_CROPMATRON ->
                     switch (slot) {
                         case 0 -> isFertilizer(stack);
-                        case 1 -> id.equals("ic2:hydration_cell");
-                        case 2 -> id.equals("ic2:weed_ex_cell");
+                        case 1 -> id.equals("mhera:hydration_cell");
+                        case 2 -> id.equals("mhera:weed_ex_cell");
                         default -> false;
                     };
             case TERRAFORMER -> slot == 0 && Terraforming.blueprint(id);
             case MINER ->
                     switch (slot) {
                         case 0 ->
-                                id.equals("ic2:drill")
-                                        || id.equals("ic2:diamond_drill")
-                                        || id.equals("ic2:iridium_drill");
-                        case 1 -> id.equals("ic2:scanner") || id.equals("ic2:advanced_scanner");
-                        case 2 -> id.equals("ic2:mining_pipe");
+                                id.equals("mhera:drill")
+                                        || id.equals("mhera:diamond_drill")
+                                        || id.equals("mhera:iridium_drill");
+                        case 1 -> id.equals("mhera:scanner") || id.equals("mhera:advanced_scanner");
+                        case 2 -> id.equals("mhera:mining_pipe");
                         default -> false;
                     };
             case ADVANCED_MINER ->
                     switch (slot) {
-                        case 0 -> id.equals("ic2:scanner") || id.equals("ic2:advanced_scanner");
+                        case 0 -> id.equals("mhera:scanner") || id.equals("mhera:advanced_scanner");
                         case 1, 2, 3 -> true;
-                        case 9 -> id.equals("ic2:redstone_inverter_upgrade");
+                        case 9 -> id.equals("mhera:redstone_inverter_upgrade");
                         default -> false;
                     };
             case BATCH_CRAFTER -> slot < 9 || slot >= 18;
-            case ITEM_BUFFER -> slot < 26 || id.equals("ic2:ejector_upgrade");
+            case ITEM_BUFFER -> slot < 26 || id.equals("mhera:ejector_upgrade");
             case SORTING_MACHINE -> slot < 24;
             case WEIGHTED_DISTRIBUTOR ->
-                    slot < 24 || slot == 25 && id.equals("ic2:pulling_upgrade");
+                    slot < 24 || slot == 25 && id.equals("mhera:pulling_upgrade");
             default -> false;
         };
     }
@@ -133,7 +133,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
 
     static boolean isFertilizer(ItemStack stack) {
         return !stack.isEmpty()
-                && (WorldNative.itemId(stack).equals("ic2:fertilizer")
+                && (WorldNative.itemId(stack).equals("mhera:fertilizer")
                         || WorkshopPlatform.tagged(stack, "c:fertilizers"));
     }
 
@@ -145,7 +145,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
 
     static boolean isWeedExBucket(ItemStack stack) {
         return !stack.isEmpty()
-                && (WorldNative.itemId(stack).equals("ic2:weed_ex_bucket")
+                && (WorldNative.itemId(stack).equals("mhera:weed_ex_bucket")
                         || WorkshopPlatform.tagged(stack, "c:buckets/weed_ex"));
     }
 

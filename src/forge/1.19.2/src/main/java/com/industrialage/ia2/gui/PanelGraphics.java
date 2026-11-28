@@ -15,7 +15,7 @@ public final class PanelGraphics {
 
     private static ResourceLocation texture(String path) {
         return TEXTURES.computeIfAbsent(
-                path, name -> new ResourceLocation("ic2", "textures/gui/" + name + ".png"));
+                path, name -> new ResourceLocation("mhera", "textures/gui/" + name + ".png"));
     }
 
     /** Bind an IC2 panel to a translated origin in a live native screen. */

@@ -206,7 +206,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         var product = job.product();
         return energy >= operatingEu
                 && (required.amount() == 0 || inlet.has(required.id(), required.amount()))
-                && (job.airPerTick() == 0 || inlet.has("ic2:air", job.airPerTick()))
+                && (job.airPerTick() == 0 || inlet.has("mhera:air", job.airPerTick()))
                 && (product.amount() == 0
                         || WorkshopPlatform.fluidExists(product.id())
                                 && outlet.fill(product.id(), product.amount(), true)
@@ -346,9 +346,9 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     int bladeHardness() {
         return switch (WorkshopPlatform.itemId(inventory.getItem(WorkshopInventory.AUX_SLOT))) {
-            case "ic2:iron_cutting_blade" -> 3;
-            case "ic2:steel_cutting_blade" -> 6;
-            case "ic2:diamond_cutting_blade" -> 9;
+            case "mhera:iron_cutting_blade" -> 3;
+            case "mhera:steel_cutting_blade" -> 6;
+            case "mhera:diamond_cutting_blade" -> 9;
             default -> 0;
         };
     }
@@ -420,7 +420,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     String modeKey() {
-        return "gui.ic2.workshop." + kind.path + "." + mode;
+        return "gui.mhera.workshop." + kind.path + "." + mode;
     }
 
     /** Finds a loaded pump with one complete liter for a neighboring compressor. */
@@ -541,7 +541,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                 return 0;
             }
         }
-        int coils = inventory.installedComponents("ic2:coil");
+        int coils = inventory.installedComponents("mhera:coil");
         if (coils == 0) return 0;
         if (generatedHeatAt != level.getGameTime()) {
             deliveredHeat = 0;
@@ -563,7 +563,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         if (heatFuelTicks > 0) {
             heat = Math.min(SOLID_HEAT_BUFFER, heat + 20);
             if (--heatFuelTicks == 0 && solidProducesAsh) {
-                var ash = WorkshopPlatform.stack("ic2:ashes", 1);
+                var ash = WorkshopPlatform.stack("mhera:ashes", 1);
                 var output = packed(List.of(ash));
                 if (output == null) {
                     net.minecraft.world.level.block.Block.popResource(level, getBlockPos(), ash);
@@ -620,7 +620,7 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.ic2." + kind.path);
+        return Component.translatable("block.mhera." + kind.path);
     }
 
     /** Stable renderer type: 0 none, 1 wood, 2 bronze, 3 iron, 4 steel, 5 carbon. */

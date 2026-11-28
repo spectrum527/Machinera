@@ -128,7 +128,7 @@ public final class MachineMenu extends DeviceAccessMenu {
     /** Translated slot label shown to the player. */
     public Component slotLabel(int slot) {
         return slot >= 0 && slot < machineSlots()
-                ? Component.translatable("container.ic2." + kind.slots.get(slot).label)
+                ? Component.translatable("container.mhera." + kind.slots.get(slot).label)
                 : null;
     }
 

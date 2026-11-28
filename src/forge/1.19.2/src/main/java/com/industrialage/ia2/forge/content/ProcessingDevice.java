@@ -55,7 +55,7 @@ final class ProcessingDevice extends InventoryDevice {
                 pump == null
                         ? work(input)
                         : new Work(
-                                new Recipe("ic2:pumped_water", 1, "minecraft:snowball", 1),
+                                new Recipe("mhera:pumped_water", 1, "minecraft:snowball", 1),
                                 new ItemStack(Items.SNOWBALL));
         int room = work == null ? 0 : room(output, work.result);
 
@@ -278,33 +278,34 @@ final class ProcessingDevice extends InventoryDevice {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         if (machine == null) {
-            tag.putInt("ic2_heat", heat);
-            tag.putInt("ic2_fuel_capacity", heat == 0 ? 0 : fuelCapacity);
-            tag.putString("ic2_smelting", smeltingItem);
+            tag.putInt("mhera_heat", heat);
+            tag.putInt("mhera_fuel_capacity", heat == 0 ? 0 : fuelCapacity);
+            tag.putString("mhera_smelting", smeltingItem);
         } else {
-            tag.putDouble("ic2_energy", machine.energy());
-            tag.putString("ic2_recipe", machine.recipeKey());
-            tag.putInt("ic2_duration", machine.duration());
+            tag.putDouble("mhera_energy", machine.energy());
+            tag.putString("mhera_recipe", machine.recipeKey());
+            tag.putInt("mhera_duration", machine.duration());
         }
-        tag.putInt("ic2_progress", progress());
+        tag.putInt("mhera_progress", progress());
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         if (machine == null) {
-            heat = Math.max(0, tag.getInt("ic2_heat"));
-            fuelCapacity = Math.max(heat, tag.getInt("ic2_fuel_capacity"));
-            smeltingItem = tag.getString("ic2_smelting");
-            cooking = Math.max(0, Math.min(IRON_FURNACE_DURATION - 1, tag.getInt("ic2_progress")));
+            heat = Math.max(0, tag.getInt("mhera_heat"));
+            fuelCapacity = Math.max(heat, tag.getInt("mhera_fuel_capacity"));
+            smeltingItem = tag.getString("mhera_smelting");
+            cooking =
+                    Math.max(0, Math.min(IRON_FURNACE_DURATION - 1, tag.getInt("mhera_progress")));
         } else {
             refreshUpgrades();
-            double savedEnergy = tag.getDouble("ic2_energy");
+            double savedEnergy = tag.getDouble("mhera_energy");
             double safeEnergy = Double.isFinite(savedEnergy) ? Math.max(0, savedEnergy) : 0;
-            String safeRecipe = tag.getString("ic2_recipe");
-            int savedDuration = Math.max(0, tag.getInt("ic2_duration"));
+            String safeRecipe = tag.getString("mhera_recipe");
+            int savedDuration = Math.max(0, tag.getInt("mhera_duration"));
             int effectiveDuration = savedDuration > 0 ? savedDuration : machine.duration();
-            int safeProgress = Math.max(0, tag.getInt("ic2_progress"));
+            int safeProgress = Math.max(0, tag.getInt("mhera_progress"));
             int clampedProgress =
                     safeRecipe.isEmpty() || effectiveDuration <= 1
                             ? 0

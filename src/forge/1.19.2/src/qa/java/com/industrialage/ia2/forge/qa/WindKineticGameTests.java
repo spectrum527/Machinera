@@ -11,7 +11,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Runs the real player-assembled wind to kinetic generator to storage line. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class WindKineticGameTests {
     private WindKineticGameTests() {}
@@ -25,10 +25,10 @@ public final class WindKineticGameTests {
                 new WindKineticChecks(
                         id ->
                                 ForgeRegistries.BLOCKS.getValue(
-                                        ResourceLocation.fromNamespaceAndPath("ic2", id)),
+                                        ResourceLocation.fromNamespaceAndPath("mhera", id)),
                         id ->
                                 ForgeRegistries.ITEMS.getValue(
-                                        ResourceLocation.fromNamespaceAndPath("ic2", id)),
+                                        ResourceLocation.fromNamespaceAndPath("mhera", id)),
                         (name, ok) -> {
                             if (!ok) helper.fail(name);
                         },

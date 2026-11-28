@@ -35,11 +35,11 @@ import net.minecraftforge.registries.RegistryObject;
 /** Wires the shared transport devices to Forge registration, item handlers and fluid handlers. */
 public final class TransportPlatform {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final List<RegistryObject<TransportBlock>> DEVICES = new ArrayList<>();
     private static final RegistryObject<BlockEntityType<TransportNode>> NODE =
             ENTITIES.register(
@@ -115,7 +115,7 @@ public final class TransportPlatform {
     }
 
     static ItemStack nozzleItem(TransportNode.Nozzle nozzle) {
-        var id = ResourceLocation.fromNamespaceAndPath("ic2", nozzle.path());
+        var id = ResourceLocation.fromNamespaceAndPath("mhera", nozzle.path());
         var item = ForgeRegistries.ITEMS.getValue(id);
         return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }

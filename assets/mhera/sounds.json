@@ -1,0 +1,356 @@
+{
+  "block.nuke.explode": {
+    "sounds": [
+      "mhera:block/nuke/explode"
+    ],
+    "subtitle": "subtitles.mhera.block.nuke.explode"
+  },
+  "generator.generator.loop": {
+    "sounds": [
+      "mhera:generator/generator/loop"
+    ],
+    "subtitle": "subtitles.mhera.generator.generator.loop"
+  },
+  "generator.geothermal.loop": {
+    "sounds": [
+      "mhera:generator/geothermal/loop"
+    ],
+    "subtitle": "subtitles.mhera.generator.geothermal.loop"
+  },
+  "generator.nuclear.loop": {
+    "sounds": [
+      "mhera:generator/nuclear/loop"
+    ],
+    "subtitle": "subtitles.mhera.generator.nuclear.loop"
+  },
+  "generator.nuclear.power.high": {
+    "sounds": [
+      "mhera:generator/nuclear/power/high"
+    ],
+    "subtitle": "subtitles.mhera.generator.nuclear.power.high"
+  },
+  "generator.nuclear.power.low": {
+    "sounds": [
+      "mhera:generator/nuclear/power/low"
+    ],
+    "subtitle": "subtitles.mhera.generator.nuclear.power.low"
+  },
+  "generator.nuclear.power.medium": {
+    "sounds": [
+      "mhera:generator/nuclear/power/medium"
+    ],
+    "subtitle": "subtitles.mhera.generator.nuclear.power.medium"
+  },
+  "generator.water.loop": {
+    "sounds": [
+      "mhera:generator/water/loop"
+    ],
+    "subtitle": "subtitles.mhera.generator.water.loop"
+  },
+  "generator.wind.loop": {
+    "sounds": [
+      "mhera:generator/wind/loop"
+    ],
+    "subtitle": "subtitles.mhera.generator.wind.loop"
+  },
+  "item.battery.use": {
+    "sounds": [
+      "mhera:item/battery/use"
+    ],
+    "subtitle": "subtitles.mhera.item.battery.use"
+  },
+  "item.chainsaw.idle": {
+    "sounds": [
+      "mhera:item/chainsaw/idle"
+    ],
+    "subtitle": "subtitles.mhera.item.chainsaw.idle"
+  },
+  "item.chainsaw.stop": {
+    "sounds": [
+      "mhera:item/chainsaw/stop"
+    ],
+    "subtitle": "subtitles.mhera.item.chainsaw.stop"
+  },
+  "item.chainsaw.use1": {
+    "sounds": [
+      "mhera:item/chainsaw/use1"
+    ],
+    "subtitle": "subtitles.mhera.item.chainsaw.use1"
+  },
+  "item.chainsaw.use2": {
+    "sounds": [
+      "mhera:item/chainsaw/use2"
+    ],
+    "subtitle": "subtitles.mhera.item.chainsaw.use2"
+  },
+  "item.crowbar.use": {
+    "sounds": [
+      "mhera:item/crowbar/use"
+    ],
+    "subtitle": "subtitles.mhera.item.crowbar.use"
+  },
+  "item.cutter.use": {
+    "sounds": [
+      "mhera:item/cutter/use"
+    ],
+    "subtitle": "subtitles.mhera.item.cutter.use"
+  },
+  "item.drill.hard": {
+    "sounds": [
+      "mhera:item/drill/hard"
+    ],
+    "subtitle": "subtitles.mhera.item.drill.hard"
+  },
+  "item.drill.idle": {
+    "sounds": [
+      "mhera:item/drill/idle"
+    ],
+    "subtitle": "subtitles.mhera.item.drill.idle"
+  },
+  "item.drill.soft": {
+    "sounds": [
+      "mhera:item/drill/soft"
+    ],
+    "subtitle": "subtitles.mhera.item.drill.soft"
+  },
+  "item.electric.shutdown": {
+    "sounds": [
+      "mhera:item/electric/shutdown"
+    ],
+    "subtitle": "subtitles.mhera.item.electric.shutdown"
+  },
+  "item.laser.explosive": {
+    "sounds": [
+      "mhera:item/laser/explosive"
+    ],
+    "subtitle": "subtitles.mhera.item.laser.explosive"
+  },
+  "item.laser.long_range": {
+    "sounds": [
+      "mhera:item/laser/long_range"
+    ],
+    "subtitle": "subtitles.mhera.item.laser.long_range"
+  },
+  "item.laser.low_focus": {
+    "sounds": [
+      "mhera:item/laser/low_focus"
+    ],
+    "subtitle": "subtitles.mhera.item.laser.low_focus"
+  },
+  "item.laser.scatter": {
+    "sounds": [
+      "mhera:item/laser/scatter"
+    ],
+    "subtitle": "subtitles.mhera.item.laser.scatter"
+  },
+  "item.laser.shoot": {
+    "sounds": [
+      "mhera:item/laser/shoot"
+    ],
+    "subtitle": "subtitles.mhera.item.laser.shoot"
+  },
+  "item.nanosaber.idle": {
+    "sounds": [
+      "mhera:item/nanosaber/idle"
+    ],
+    "subtitle": "subtitles.mhera.item.nanosaber.idle"
+  },
+  "item.nanosaber.power_up": {
+    "sounds": [
+      "mhera:item/nanosaber/power_up"
+    ],
+    "subtitle": "subtitles.mhera.item.nanosaber.power_up"
+  },
+  "item.nanosaber.swing1": {
+    "sounds": [
+      "mhera:item/nanosaber/swing1"
+    ],
+    "subtitle": "subtitles.mhera.item.nanosaber.swing1"
+  },
+  "item.nanosaber.swing2": {
+    "sounds": [
+      "mhera:item/nanosaber/swing2"
+    ],
+    "subtitle": "subtitles.mhera.item.nanosaber.swing2"
+  },
+  "item.nanosaber.swing3": {
+    "sounds": [
+      "mhera:item/nanosaber/swing3"
+    ],
+    "subtitle": "subtitles.mhera.item.nanosaber.swing3"
+  },
+  "item.painter.use": {
+    "sounds": [
+      "mhera:item/painter/use"
+    ],
+    "subtitle": "subtitles.mhera.item.painter.use"
+  },
+  "item.scanner.use": {
+    "sounds": [
+      "mhera:item/scanner/use"
+    ],
+    "subtitle": "subtitles.mhera.item.scanner.use"
+  },
+  "item.treetap.electric.use": {
+    "sounds": [
+      "mhera:item/treetap/electric/use"
+    ],
+    "subtitle": "subtitles.mhera.item.treetap.electric.use"
+  },
+  "item.treetap.use": {
+    "sounds": [
+      "mhera:item/treetap/use"
+    ],
+    "subtitle": "subtitles.mhera.item.treetap.use"
+  },
+  "item.wrench.use": {
+    "sounds": [
+      "mhera:item/wrench/use"
+    ],
+    "subtitle": "subtitles.mhera.item.wrench.use"
+  },
+  "machine.canner.operate": {
+    "sounds": [
+      "mhera:machine/canner/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.canner.operate"
+  },
+  "machine.canner.reverse": {
+    "sounds": [
+      "mhera:machine/canner/reverse"
+    ],
+    "subtitle": "subtitles.mhera.machine.canner.reverse"
+  },
+  "machine.compressor.operate": {
+    "sounds": [
+      "mhera:machine/compressor/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.compressor.operate"
+  },
+  "machine.electrolyzer.loop": {
+    "sounds": [
+      "mhera:machine/electrolyzer/loop"
+    ],
+    "subtitle": "subtitles.mhera.machine.electrolyzer.loop"
+  },
+  "machine.extractor.operate": {
+    "sounds": [
+      "mhera:machine/extractor/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.extractor.operate"
+  },
+  "machine.fabricator.loop": {
+    "sounds": [
+      "mhera:machine/fabricator/loop"
+    ],
+    "subtitle": "subtitles.mhera.machine.fabricator.loop"
+  },
+  "machine.fabricator.scrap": {
+    "sounds": [
+      "mhera:machine/fabricator/scrap"
+    ],
+    "subtitle": "subtitles.mhera.machine.fabricator.scrap"
+  },
+  "machine.furnace.electric.loop": {
+    "sounds": [
+      "mhera:machine/furnace/electric/loop"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.electric.loop"
+  },
+  "machine.furnace.electric.start": {
+    "sounds": [
+      "mhera:machine/furnace/electric/start"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.electric.start"
+  },
+  "machine.furnace.electric.stop": {
+    "sounds": [
+      "mhera:machine/furnace/electric/stop"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.electric.stop"
+  },
+  "machine.furnace.induction.loop": {
+    "sounds": [
+      "mhera:machine/furnace/induction/loop"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.induction.loop"
+  },
+  "machine.furnace.induction.start": {
+    "sounds": [
+      "mhera:machine/furnace/induction/start"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.induction.start"
+  },
+  "machine.furnace.induction.stop": {
+    "sounds": [
+      "mhera:machine/furnace/induction/stop"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.induction.stop"
+  },
+  "machine.furnace.iron.operate": {
+    "sounds": [
+      "mhera:machine/furnace/iron/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.furnace.iron.operate"
+  },
+  "machine.interrupt1": {
+    "sounds": [
+      "mhera:machine/interrupt1"
+    ],
+    "subtitle": "subtitles.mhera.machine.interrupt1"
+  },
+  "machine.macerator.operate": {
+    "sounds": [
+      "mhera:machine/macerator/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.macerator.operate"
+  },
+  "machine.miner.operate": {
+    "sounds": [
+      "mhera:machine/miner/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.miner.operate"
+  },
+  "machine.o_mat.operate": {
+    "sounds": [
+      "mhera:machine/o_mat/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.o_mat.operate"
+  },
+  "machine.overload": {
+    "sounds": [
+      "mhera:machine/overload"
+    ],
+    "subtitle": "subtitles.mhera.machine.overload"
+  },
+  "machine.pump.operate": {
+    "sounds": [
+      "mhera:machine/pump/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.pump.operate"
+  },
+  "machine.recycler.operate": {
+    "sounds": [
+      "mhera:machine/recycler/operate"
+    ],
+    "subtitle": "subtitles.mhera.machine.recycler.operate"
+  },
+  "machine.teleporter.charge": {
+    "sounds": [
+      "mhera:machine/teleporter/charge"
+    ],
+    "subtitle": "subtitles.mhera.machine.teleporter.charge"
+  },
+  "machine.teleporter.use": {
+    "sounds": [
+      "mhera:machine/teleporter/use"
+    ],
+    "subtitle": "subtitles.mhera.machine.teleporter.use"
+  },
+  "machine.terraformer.loop": {
+    "sounds": [
+      "mhera:machine/terraformer/loop"
+    ],
+    "subtitle": "subtitles.mhera.machine.terraformer.loop"
+  }
+}

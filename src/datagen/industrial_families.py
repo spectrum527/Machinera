@@ -11,7 +11,7 @@ def generate(repo, out, target, write):
     source = Path(__file__).resolve().parent
     forge = target.startswith("forge-")
     modern = target.startswith("neoforge-26.")
-    assets = repo / "assets/ic2/textures"
+    assets = repo / "assets/mhera/textures"
     with (repo / "assets/REGISTRY-ART-CATALOG.csv").open(encoding="utf-8") as stream:
         art = {row["registry_id"].split(":")[1]: row for row in csv.DictReader(stream)}
     with (source / "machine-surfaces.tsv").open(encoding="utf-8") as stream:
@@ -26,14 +26,14 @@ def generate(repo, out, target, write):
     def checked(path):
         if not (assets / (path + ".png")).is_file():
             raise ValueError(f"Missing registered item or face sprite: {path}")
-        return "ic2:" + path
+        return "mhera:" + path
 
     def model(name, data):
-        write("assets/ic2/models/" + name, data)
+        write("assets/mhera/models/" + name, data)
 
     def item_definition(name):
         if modern:
-            write("assets/ic2/items/" + name, {"model": {"type": "minecraft:model", "model": "ic2:item/" + name}})
+            write("assets/mhera/items/" + name, {"model": {"type": "minecraft:model", "model": "mhera:item/" + name}})
 
     for name, entry in items.items():
         if entry.get("customModel"):
@@ -50,28 +50,28 @@ def generate(repo, out, target, write):
         parent = "minecraft:item/handheld" if entry.get("handheld") else "minecraft:item/generated"
         item_model = {"parent": parent, "textures": {"layer0": checked(sprite)}}
         if name in ("quantum_helmet", "quantum_chestplate", "quantum_leggings", "quantum_boots"):
-            charged = "ic2:item/" + name + "_charged"
+            charged = "mhera:item/" + name + "_charged"
             model("item/" + name + "_charged", {"parent": parent, "textures": {
                 "layer0": checked(sprite), "layer1": checked(sprite + "_overlay")}})
             if modern:
-                write("assets/ic2/items/" + name, {"model": {
-                    "type": "minecraft:condition", "property": "ic2:quantum_charged",
+                write("assets/mhera/items/" + name, {"model": {
+                    "type": "minecraft:condition", "property": "mhera:quantum_charged",
                     "on_true": {"type": "minecraft:model", "model": charged},
-                    "on_false": {"type": "minecraft:model", "model": "ic2:item/" + name}}})
+                    "on_false": {"type": "minecraft:model", "model": "mhera:item/" + name}}})
             else:
-                item_model["overrides"] = [{"predicate": {"ic2:quantum_charged": 1}, "model": charged}]
+                item_model["overrides"] = [{"predicate": {"mhera:quantum_charged": 1}, "model": charged}]
         elif name == "nano_saber":
-            active = "ic2:item/nano_saber_active"
+            active = "mhera:item/nano_saber_active"
             model("item/nano_saber_active", {"parent": parent, "textures": {
                 "layer0": checked("items/tool/electric/nano_saber/active_1")}})
             if modern:
-                write("assets/ic2/items/nano_saber", {"model": {
+                write("assets/mhera/items/nano_saber", {"model": {
                     "type": "minecraft:condition", "property": "minecraft:has_component",
-                    "component": "ic2:saber_active",
+                    "component": "mhera:saber_active",
                     "on_true": {"type": "minecraft:model", "model": active},
-                    "on_false": {"type": "minecraft:model", "model": "ic2:item/nano_saber"}}})
+                    "on_false": {"type": "minecraft:model", "model": "mhera:item/nano_saber"}}})
             else:
-                item_model["overrides"] = [{"predicate": {"ic2:saber_active": 1}, "model": active}]
+                item_model["overrides"] = [{"predicate": {"mhera:saber_active": 1}, "model": active}]
         else:
             item_definition(name)
         model("item/" + name, item_model)
@@ -80,12 +80,12 @@ def generate(repo, out, target, write):
            "up": {"x": 270}, "down": {"x": 90}}
     if "jetpack_attachment_plate" in items:
         path = "recipes" if forge else "recipe"
-        write("data/ic2/" + path + "/jetpack_attachment",
-              {"type": "ic2:jetpack_attachment", "category": "equipment"})
+        write("data/mhera/" + path + "/jetpack_attachment",
+              {"type": "mhera:jetpack_attachment", "category": "equipment"})
     if "scrap_box" in items:
         path = "loot_tables" if forge else "loot_table"
         table = json.loads((source / "scrap-box-loot.json").read_text())
-        write("data/ic2/" + path + "/gameplay/scrap_box", table)
+        write("data/mhera/" + path + "/gameplay/scrap_box", table)
     for name, entry in blocks.items():
         if entry.get("customModel"):
             continue
@@ -106,23 +106,23 @@ def generate(repo, out, target, write):
             model("block/" + model_name, {"parent":"minecraft:block/cube", "textures":faces})
             for side, rotation in (directions.items() if facing != "none" else [("", {})]):
                 props = (["facing=" + side] if side else []) + (["active=" + str(active).lower()] if entry.get("active") else [])
-                variants[",".join(props)] = {"model": "ic2:block/" + model_name, **rotation}
+                variants[",".join(props)] = {"model": "mhera:block/" + model_name, **rotation}
         if name == "coke_kiln":
             pieces = [{"when": dict(term.split("=") for term in state.split(",")), "apply": part}
                       for state, part in variants.items()]
             for side, rotation in directions.items():
                 pieces.append({"when": {"facing": side, "formed": "true"},
-                               "apply": {"model": "ic2:block/coke_kiln_frame", **rotation}})
-            write("assets/ic2/blockstates/" + name, {"multipart": pieces})
+                               "apply": {"model": "mhera:block/coke_kiln_frame", **rotation}})
+            write("assets/mhera/blockstates/" + name, {"multipart": pieces})
         else:
-            write("assets/ic2/blockstates/" + name, {"variants": variants})
+            write("assets/mhera/blockstates/" + name, {"variants": variants})
         if entry.get("worldBlockOnly"):
             continue
-        model("item/" + name, {"parent": "ic2:block/" + name})
+        model("item/" + name, {"parent": "mhera:block/" + name})
         item_definition(name)
         path = "loot_tables" if forge else "loot_table"
         drop = entry.get("drop", name)
-        loot = {"type":"minecraft:item","name":"ic2:" + drop}
+        loot = {"type":"minecraft:item","name":"mhera:" + drop}
         if entry.get("portable"):
             if forge:
                 ops = [{"source":"Items","target":"BlockEntityTag.Items","op":"replace"}]
@@ -135,7 +135,7 @@ def generate(repo, out, target, write):
                     components.append("minecraft:custom_data")
                 loot["functions"] = [{"function":"minecraft:copy_components","source":"block_entity",
                                       "include":components}]
-        write("data/ic2/" + path + "/blocks/" + name, {"type":"minecraft:block",
+        write("data/mhera/" + path + "/blocks/" + name, {"type":"minecraft:block",
               "pools":[{"rolls":1, "conditions":[{"condition":"minecraft:survives_explosion"}],
                         "entries":[loot]}]})
 
@@ -144,7 +144,7 @@ def generate(repo, out, target, write):
     for fluid in fluids:
         name = fluid["path"]
         still = checked(fluid["still_texture"])
-        write("assets/ic2/blockstates/" + name, {"variants":{"":{"model":"ic2:block/" + name}}})
+        write("assets/mhera/blockstates/" + name, {"variants":{"":{"model":"mhera:block/" + name}}})
         model("block/" + name, {"parent":"minecraft:block/block", "textures":{"particle":still}})
         bucket = name + "_bucket"
         sprite = "items/bucket/" + name
@@ -155,18 +155,18 @@ def generate(repo, out, target, write):
         model("item/" + bucket, {"parent":"minecraft:item/generated","textures":layers})
         item_definition(bucket)
 
-    registered = {file.stem for file in (out / "assets/ic2/models/item").glob("*.json")}
+    registered = {file.stem for file in (out / "assets/mhera/models/item").glob("*.json")}
     eligible = set(items) | {name for name, entry in blocks.items() if not entry.get("worldBlockOnly")}
     # Base registrars provide their own models and some recipes. Include observed routes for
     # registered base outputs that have no recipe at all, while preserving existing routes.
-    directory = out / "data/ic2" / ("recipes" if forge else "recipe")
+    directory = out / "data/mhera" / ("recipes" if forge else "recipe")
     existing_outputs = set()
     for file in directory.rglob("*.json"):
         value = json.loads(file.read_text()).get("result")
         if isinstance(value, dict):
             value = value.get("id", value.get("item"))
-        if isinstance(value, str) and value.startswith("ic2:"):
-            existing_outputs.add(value.removeprefix("ic2:"))
+        if isinstance(value, str) and value.startswith("mhera:"):
+            existing_outputs.add(value.removeprefix("mhera:"))
     eligible.update(registered - existing_outputs)
     if eligible:
         _crafting(repo, registered, eligible, forge, modern, write)
@@ -181,16 +181,16 @@ def _crafting(repo, registered, eligible, forge, modern, write):
     root = "recipes" if forge else "recipe"
     tags = "items" if forge else "item"
     for key, (kind, width, height, result, count, indices) in book["recipes"].items():
-        if key == "ic2:shaped/heat_exchanger_from_gold":
+        if key == "mhera:shaped/heat_exchanger_from_gold":
             continue
-        if not result.startswith("ic2:") or result[4:] not in eligible:
+        if not result.startswith("mhera:") or result.removeprefix("mhera:") not in eligible:
             continue
         options = [expand_liquid_choices(book["ingredientSets"][i]) for i in indices]
         if kind == "smelting" and len(options) == 1 and options[0] in (
-            ["ic2:deepslate_tin_ore"], ["ic2:deepslate_lead_ore"], ["ic2:deepslate_uranium_ore"]
+            ["mhera:deepslate_tin_ore"], ["mhera:deepslate_lead_ore"], ["mhera:deepslate_uranium_ore"]
         ):
             continue
-        if result == "ic2:fluid_cell":
+        if result == "mhera:fluid_cell":
             # The reference aliases both cell recipes to the same pane. A full glass center
             # leaves both manufacturing routes reachable in the same native recipe book.
             options = [["minecraft:glass"] if choices == ["minecraft:glass_pane"] else choices
@@ -200,7 +200,7 @@ def _crafting(repo, registered, eligible, forge, modern, write):
         ingredients = []
         valid = True
         for i, choices in zip(indices, options):
-            available = [id for id in choices if id.startswith("minecraft:") or id[4:] in registered]
+            available = [id for id in choices if id.startswith("minecraft:") or id.removeprefix("mhera:") in registered]
             if choices and not available:
                 valid = False
                 break
@@ -214,16 +214,16 @@ def _crafting(repo, registered, eligible, forge, modern, write):
                 else:
                     tag = "book/ingredient_" + str(i)
                     mapped_values = list(dict.fromkeys(common_tag_for(item_id, forge) for item_id in available))
-                    write("data/ic2/tags/" + tags + "/" + tag, {"replace": False,
+                    write("data/mhera/tags/" + tags + "/" + tag, {"replace": False,
                           "values": [{"id": entry, "required": False} for entry in mapped_values]})
-                    ingredient = "#ic2:" + tag if modern else {"tag": "ic2:" + tag}
+                    ingredient = "#mhera:" + tag if modern else {"tag": "mhera:" + tag}
             else:
                 id = available[0]
                 if not forge:
                     id = {"minecraft:grass": "minecraft:short_grass", "minecraft:scute": "minecraft:turtle_scute"}.get(id, id)
-                if result == "ic2:rubber_boots" and id == "minecraft:white_wool":
+                if result == "mhera:rubber_boots" and id == "minecraft:white_wool":
                     mapped = "#minecraft:wool"
-                elif result == "ic2:batch_crafter" and id == "ic2:wrench":
+                elif result == "mhera:batch_crafter" and id == "mhera:wrench":
                     mapped = "#forge:tools/wrench" if forge else "#c:tools/wrench"
                 else:
                     mapped = common_tag_for(id, forge)
@@ -262,4 +262,4 @@ def _crafting(repo, registered, eligible, forge, modern, write):
                     "result":result_value}
         else:
             data = {"type":"minecraft:crafting_shapeless", "ingredients":ingredients, "result":result_value}
-        write("data/ic2/" + root + "/industry/" + key.split(":")[1], data)
+        write("data/mhera/" + root + "/industry/" + key.split(":")[1], data)

@@ -18,7 +18,7 @@ public final class PanelGraphics {
                 path,
                 name ->
                         ResourceLocation.fromNamespaceAndPath(
-                                "ic2", "textures/gui/" + name + ".png"));
+                                "mhera", "textures/gui/" + name + ".png"));
     }
 
     /** Bind an IC2 panel to a translated origin in a live native screen. */

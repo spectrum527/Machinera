@@ -72,7 +72,7 @@ final class NativeHeldCellHost {
             check.accept(
                     "craft-book-sync-displays-real-full-coolant-cell",
                     stack.is(NativeGameplayFixture.item("fluid_cell"))
-                            && contents.id().equals("ic2:coolant")
+                            && contents.id().equals("mhera:coolant")
                             && contents.amount() == 1000);
         } finally {
             buffer.release();

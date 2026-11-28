@@ -55,9 +55,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Portable electrical equipment and ordinary bronze tools on Forge 1.19.2. */
 public final class ForgeGear {
-    private static final String ENERGY = "ic2_energy";
+    private static final String ENERGY = "mhera_energy";
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
 
     private ForgeGear() {}
 
@@ -114,7 +114,7 @@ public final class ForgeGear {
                         return Ingredient.of(
                                 TagKey.create(
                                         Registry.ITEM_REGISTRY,
-                                        new ResourceLocation("ic2", "bronze_ingots")));
+                                        new ResourceLocation("mhera", "bronze_ingots")));
                     }
                 };
         ITEMS.register(

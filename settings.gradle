@@ -9,7 +9,7 @@ pluginManagement {
         id 'net.neoforged.moddev.legacyforge' version providers.gradleProperty('moddev_version').get()
     }
 }
-rootProject.name = 'industrialcraft-2'
+rootProject.name = 'machinera'
 def minecraftTargets = ['1.21.1', '26.1.2', '26.2']
 include 'common', 'datagen', 'test', 'forge:1.19.2'
 minecraftTargets.each { include "neoforge:$it" }

@@ -9,12 +9,12 @@
     "slots": 90,
     "anchors": [[26, 25], [170, 25], [170, 115], [26, 161]],
     "setup": [
-      "setblock 3 100 0 ic2:nuclear_reactor",
-      "setblock 4 100 0 ic2:reactor_chamber",
-      "setblock 3 99 0 ic2:reactor_chamber",
-      "setblock 3 101 0 ic2:reactor_chamber",
-      "setblock 3 100 -1 ic2:reactor_chamber",
-      "setblock 3 100 1 ic2:reactor_chamber"
+      "setblock 3 100 0 mhera:nuclear_reactor",
+      "setblock 4 100 0 mhera:reactor_chamber",
+      "setblock 3 99 0 mhera:reactor_chamber",
+      "setblock 3 101 0 mhera:reactor_chamber",
+      "setblock 3 100 -1 mhera:reactor_chamber",
+      "setblock 3 100 1 mhera:reactor_chamber"
     ]
   },
   {

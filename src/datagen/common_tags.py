@@ -29,113 +29,113 @@ _SHARED_COMMON_ITEM_TAGS = {
     "minecraft:iron_ingot": "ingots/iron",
     "minecraft:gold_ingot": "ingots/gold",
     "minecraft:copper_ingot": "ingots/copper",
-    "ic2:tin_ingot": "ingots/tin",
-    "ic2:bronze_ingot": "ingots/bronze",
-    "ic2:steel_ingot": "ingots/steel",
-    "ic2:refined_iron_ingot": "ingots/refined_iron",
-    "ic2:lead_ingot": "ingots/lead",
-    "ic2:silver_ingot": "ingots/silver",
-    "ic2:uranium_ingot": "ingots/uranium",
-    "ic2:mixed_metal_ingot": "ingots/mixed_metal",
+    "mhera:tin_ingot": "ingots/tin",
+    "mhera:bronze_ingot": "ingots/bronze",
+    "mhera:steel_ingot": "ingots/steel",
+    "mhera:refined_iron_ingot": "ingots/refined_iron",
+    "mhera:lead_ingot": "ingots/lead",
+    "mhera:silver_ingot": "ingots/silver",
+    "mhera:uranium_ingot": "ingots/uranium",
+    "mhera:mixed_metal_ingot": "ingots/mixed_metal",
     # Plates & Dense Plates
-    "ic2:alloy": "plates/advanced_alloy",
-    "ic2:bronze_plate": "plates/bronze",
-    "ic2:carbon_plate": "plates/carbon",
-    "ic2:copper_plate": "plates/copper",
-    "ic2:gold_plate": "plates/gold",
-    "ic2:iron_plate": "plates/iron",
-    "ic2:lapis_plate": "plates/lapis",
-    "ic2:lead_plate": "plates/lead",
-    "ic2:obsidian_plate": "plates/obsidian",
-    "ic2:steel_plate": "plates/steel",
-    "ic2:tin_plate": "plates/tin",
-    "ic2:dense_bronze_plate": "dense_plates/bronze",
-    "ic2:dense_copper_plate": "dense_plates/copper",
-    "ic2:dense_gold_plate": "dense_plates/gold",
-    "ic2:dense_iron_plate": "dense_plates/iron",
-    "ic2:dense_lapis_plate": "dense_plates/lapis",
-    "ic2:dense_lead_plate": "dense_plates/lead",
-    "ic2:dense_obsidian_plate": "dense_plates/obsidian",
-    "ic2:dense_steel_plate": "dense_plates/steel",
-    "ic2:dense_tin_plate": "dense_plates/tin",
+    "mhera:alloy": "plates/advanced_alloy",
+    "mhera:bronze_plate": "plates/bronze",
+    "mhera:carbon_plate": "plates/carbon",
+    "mhera:copper_plate": "plates/copper",
+    "mhera:gold_plate": "plates/gold",
+    "mhera:iron_plate": "plates/iron",
+    "mhera:lapis_plate": "plates/lapis",
+    "mhera:lead_plate": "plates/lead",
+    "mhera:obsidian_plate": "plates/obsidian",
+    "mhera:steel_plate": "plates/steel",
+    "mhera:tin_plate": "plates/tin",
+    "mhera:dense_bronze_plate": "dense_plates/bronze",
+    "mhera:dense_copper_plate": "dense_plates/copper",
+    "mhera:dense_gold_plate": "dense_plates/gold",
+    "mhera:dense_iron_plate": "dense_plates/iron",
+    "mhera:dense_lapis_plate": "dense_plates/lapis",
+    "mhera:dense_lead_plate": "dense_plates/lead",
+    "mhera:dense_obsidian_plate": "dense_plates/obsidian",
+    "mhera:dense_steel_plate": "dense_plates/steel",
+    "mhera:dense_tin_plate": "dense_plates/tin",
     # Item Casings
-    "ic2:bronze_casing": "item_casings/bronze",
-    "ic2:copper_casing": "item_casings/copper",
-    "ic2:gold_casing": "item_casings/gold",
-    "ic2:iron_casing": "item_casings/iron",
-    "ic2:lead_casing": "item_casings/lead",
-    "ic2:steel_casing": "item_casings/steel",
-    "ic2:tin_casing": "item_casings/tin",
+    "mhera:bronze_casing": "item_casings/bronze",
+    "mhera:copper_casing": "item_casings/copper",
+    "mhera:gold_casing": "item_casings/gold",
+    "mhera:iron_casing": "item_casings/iron",
+    "mhera:lead_casing": "item_casings/lead",
+    "mhera:steel_casing": "item_casings/steel",
+    "mhera:tin_casing": "item_casings/tin",
     # Circuits
-    "ic2:circuit": "circuits/basic",
-    "ic2:advanced_circuit": "circuits/advanced",
+    "mhera:circuit": "circuits/basic",
+    "mhera:advanced_circuit": "circuits/advanced",
     # Dusts
     "minecraft:redstone": "dusts/redstone",
     "minecraft:glowstone_dust": "dusts/glowstone",
-    "ic2:ashes": "dusts/ash",
-    "ic2:bronze_dust": "dusts/bronze",
-    "ic2:clay_dust": "dusts/clay",
-    "ic2:coal_dust": "dusts/coal",
-    "ic2:coal_fuel_dust": "dusts/coal_fuel",
-    "ic2:copper_dust": "dusts/copper",
-    "ic2:diamond_dust": "dusts/diamond",
-    "ic2:emerald_dust": "dusts/emerald",
-    "ic2:ender_pearl_dust": "dusts/ender_pearl",
-    "ic2:energium_dust": "dusts/energium",
-    "ic2:gold_dust": "dusts/gold",
-    "ic2:hydrated_tin_dust": "dusts/hydrated_tin",
-    "ic2:iron_dust": "dusts/iron",
-    "ic2:lapis_dust": "dusts/lapis",
-    "ic2:lead_dust": "dusts/lead",
-    "ic2:lithium_dust": "dusts/lithium",
-    "ic2:netherrack_dust": "dusts/netherrack",
-    "ic2:obsidian_dust": "dusts/obsidian",
-    "ic2:silicon_dioxide_dust": "dusts/silicon_dioxide",
-    "ic2:silver_dust": "dusts/silver",
-    "ic2:stone_dust": "dusts/stone",
-    "ic2:sulfur_dust": "dusts/sulfur",
-    "ic2:tin_dust": "dusts/tin",
+    "mhera:ashes": "dusts/ash",
+    "mhera:bronze_dust": "dusts/bronze",
+    "mhera:clay_dust": "dusts/clay",
+    "mhera:coal_dust": "dusts/coal",
+    "mhera:coal_fuel_dust": "dusts/coal_fuel",
+    "mhera:copper_dust": "dusts/copper",
+    "mhera:diamond_dust": "dusts/diamond",
+    "mhera:emerald_dust": "dusts/emerald",
+    "mhera:ender_pearl_dust": "dusts/ender_pearl",
+    "mhera:energium_dust": "dusts/energium",
+    "mhera:gold_dust": "dusts/gold",
+    "mhera:hydrated_tin_dust": "dusts/hydrated_tin",
+    "mhera:iron_dust": "dusts/iron",
+    "mhera:lapis_dust": "dusts/lapis",
+    "mhera:lead_dust": "dusts/lead",
+    "mhera:lithium_dust": "dusts/lithium",
+    "mhera:netherrack_dust": "dusts/netherrack",
+    "mhera:obsidian_dust": "dusts/obsidian",
+    "mhera:silicon_dioxide_dust": "dusts/silicon_dioxide",
+    "mhera:silver_dust": "dusts/silver",
+    "mhera:stone_dust": "dusts/stone",
+    "mhera:sulfur_dust": "dusts/sulfur",
+    "mhera:tin_dust": "dusts/tin",
     # Small / Tiny Dusts (small_dusts/* also includes #tiny_dusts/*)
-    "ic2:small_bronze_dust": "small_dusts/bronze",
-    "ic2:small_copper_dust": "small_dusts/copper",
-    "ic2:small_diamond_dust": "small_dusts/diamond",
-    "ic2:small_emerald_dust": "small_dusts/emerald",
-    "ic2:small_gold_dust": "small_dusts/gold",
-    "ic2:small_iron_dust": "small_dusts/iron",
-    "ic2:small_lapis_dust": "small_dusts/lapis",
-    "ic2:small_lead_dust": "small_dusts/lead",
-    "ic2:small_lithium_dust": "small_dusts/lithium",
-    "ic2:small_obsidian_dust": "small_dusts/obsidian",
-    "ic2:small_silver_dust": "small_dusts/silver",
-    "ic2:small_sulfur_dust": "small_dusts/sulfur",
-    "ic2:small_tin_dust": "small_dusts/tin",
+    "mhera:small_bronze_dust": "small_dusts/bronze",
+    "mhera:small_copper_dust": "small_dusts/copper",
+    "mhera:small_diamond_dust": "small_dusts/diamond",
+    "mhera:small_emerald_dust": "small_dusts/emerald",
+    "mhera:small_gold_dust": "small_dusts/gold",
+    "mhera:small_iron_dust": "small_dusts/iron",
+    "mhera:small_lapis_dust": "small_dusts/lapis",
+    "mhera:small_lead_dust": "small_dusts/lead",
+    "mhera:small_lithium_dust": "small_dusts/lithium",
+    "mhera:small_obsidian_dust": "small_dusts/obsidian",
+    "mhera:small_silver_dust": "small_dusts/silver",
+    "mhera:small_sulfur_dust": "small_dusts/sulfur",
+    "mhera:small_tin_dust": "small_dusts/tin",
     # Raw Materials (raw_materials/* also includes #raw_ores/* for IC2 metals)
     "minecraft:raw_copper": "raw_materials/copper",
     "minecraft:raw_gold": "raw_materials/gold",
     "minecraft:raw_iron": "raw_materials/iron",
-    "ic2:raw_tin": "raw_materials/tin",
-    "ic2:raw_lead": "raw_materials/lead",
-    "ic2:raw_uranium": "raw_materials/uranium",
+    "mhera:raw_tin": "raw_materials/tin",
+    "mhera:raw_lead": "raw_materials/lead",
+    "mhera:raw_uranium": "raw_materials/uranium",
     # Crushed & Purified Ores
-    "ic2:crushed_copper": "crushed_raw_materials/copper",
-    "ic2:crushed_gold": "crushed_raw_materials/gold",
-    "ic2:crushed_iron": "crushed_raw_materials/iron",
-    "ic2:crushed_lead": "crushed_raw_materials/lead",
-    "ic2:crushed_silver": "crushed_raw_materials/silver",
-    "ic2:crushed_tin": "crushed_raw_materials/tin",
-    "ic2:crushed_uranium": "crushed_raw_materials/uranium",
-    "ic2:purified_copper": "purified_ores/copper",
-    "ic2:purified_gold": "purified_ores/gold",
-    "ic2:purified_iron": "purified_ores/iron",
-    "ic2:purified_lead": "purified_ores/lead",
-    "ic2:purified_silver": "purified_ores/silver",
-    "ic2:purified_tin": "purified_ores/tin",
-    "ic2:purified_uranium": "purified_ores/uranium",
+    "mhera:crushed_copper": "crushed_raw_materials/copper",
+    "mhera:crushed_gold": "crushed_raw_materials/gold",
+    "mhera:crushed_iron": "crushed_raw_materials/iron",
+    "mhera:crushed_lead": "crushed_raw_materials/lead",
+    "mhera:crushed_silver": "crushed_raw_materials/silver",
+    "mhera:crushed_tin": "crushed_raw_materials/tin",
+    "mhera:crushed_uranium": "crushed_raw_materials/uranium",
+    "mhera:purified_copper": "purified_ores/copper",
+    "mhera:purified_gold": "purified_ores/gold",
+    "mhera:purified_iron": "purified_ores/iron",
+    "mhera:purified_lead": "purified_ores/lead",
+    "mhera:purified_silver": "purified_ores/silver",
+    "mhera:purified_tin": "purified_ores/tin",
+    "mhera:purified_uranium": "purified_ores/uranium",
     # Ores
-    "ic2:tin_ore": "ores/tin",
-    "ic2:lead_ore": "ores/lead",
-    "ic2:uranium_ore": "ores/uranium",
-    "ic2:iridium_ore": "ores/iridium",
+    "mhera:tin_ore": "ores/tin",
+    "mhera:lead_ore": "ores/lead",
+    "mhera:uranium_ore": "ores/uranium",
+    "mhera:iridium_ore": "ores/iridium",
     # Storage Blocks (Forge storage_blocks/* also includes #blocks/* for IC2 blocks)
     "minecraft:iron_block": "storage_blocks/iron",
     "minecraft:gold_block": "storage_blocks/gold",
@@ -143,24 +143,24 @@ _SHARED_COMMON_ITEM_TAGS = {
     "minecraft:coal_block": "storage_blocks/coal",
     "minecraft:lapis_block": "storage_blocks/lapis",
     "minecraft:redstone_block": "storage_blocks/redstone",
-    "ic2:tin_block": "storage_blocks/tin",
-    "ic2:bronze_block": "storage_blocks/bronze",
-    "ic2:lead_block": "storage_blocks/lead",
-    "ic2:silver_block": "storage_blocks/silver",
-    "ic2:steel_block": "storage_blocks/steel",
-    "ic2:uranium_block": "storage_blocks/uranium",
-    "ic2:raw_tin_block": "storage_blocks/raw_tin",
-    "ic2:raw_lead_block": "storage_blocks/raw_lead",
-    "ic2:raw_uranium_block": "storage_blocks/raw_uranium",
+    "mhera:tin_block": "storage_blocks/tin",
+    "mhera:bronze_block": "storage_blocks/bronze",
+    "mhera:lead_block": "storage_blocks/lead",
+    "mhera:silver_block": "storage_blocks/silver",
+    "mhera:steel_block": "storage_blocks/steel",
+    "mhera:uranium_block": "storage_blocks/uranium",
+    "mhera:raw_tin_block": "storage_blocks/raw_tin",
+    "mhera:raw_lead_block": "storage_blocks/raw_lead",
+    "mhera:raw_uranium_block": "storage_blocks/raw_uranium",
     # Gems, Nuggets, Rubber, Coke, Slag, Buckets, Crops & Vanilla Commons
     "minecraft:diamond": "gems/diamond",
     "minecraft:emerald": "gems/emerald",
     "minecraft:lapis_lazuli": "gems/lapis",
     "minecraft:quartz": "gems/quartz",
-    "ic2:iridium_shard": "nuggets/iridium",
-    "ic2:rubber": "rubbers",
-    "ic2:coke": "coal_coke",
-    "ic2:slag": "slag",
+    "mhera:iridium_shard": "nuggets/iridium",
+    "mhera:rubber": "rubbers",
+    "mhera:coke": "coal_coke",
+    "mhera:slag": "slag",
     "minecraft:stick": "rods/wooden",
     "minecraft:chest": "chests/wooden",
     "minecraft:glass_pane": "glass_panes",
@@ -168,7 +168,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "minecraft:wheat": "crops/wheat",
     "minecraft:wheat_seeds": "seeds/wheat",
     "minecraft:brown_mushroom": "mushrooms",
-    **{f"ic2:{fluid}_bucket": f"buckets/{fluid}" for fluid in _FLUID_NAMES},
+    **{f"mhera:{fluid}_bucket": f"buckets/{fluid}" for fluid in _FLUID_NAMES},
     **{f"minecraft:{color}_dye": f"dyes/{color}" for color in _DYE_COLORS},
 }
 
@@ -267,12 +267,12 @@ def common_tag_for_set(choices, forge):
     """Map known multi-item recipe-book ingredient sets to standard vanilla or common tags."""
     items = set(choices)
     ns = "forge" if forge else "c"
-    if items == {"ic2:industrial_diamond", "minecraft:diamond"}:
+    if items == {"mhera:industrial_diamond", "minecraft:diamond"}:
         return f"#{ns}:gems/diamond"
     if items == {"minecraft:chest", "minecraft:trapped_chest"}:
         return f"#{ns}:chests/wooden"
-    if items == {"ic2:rubber_log", "ic2:rubber_wood", "ic2:stripped_rubber_log", "ic2:stripped_rubber_wood"}:
-        return "#ic2:rubber_logs"
+    if items == {"mhera:rubber_log", "mhera:rubber_wood", "mhera:stripped_rubber_log", "mhera:stripped_rubber_wood"}:
+        return "#mhera:rubber_logs"
     if "minecraft:oak_planks" in items and "minecraft:spruce_planks" in items:
         return "#minecraft:planks"
     if "minecraft:oak_log" in items and "minecraft:spruce_log" in items:
@@ -293,18 +293,18 @@ def generate(repo, out, forge, modern, write):
     fluid_dir = "tags/fluids" if forge else "tags/fluid"
 
     registered_items = {
-        file.stem for file in (out / "assets/ic2/models/item").glob("*.json")
+        file.stem for file in (out / "assets/mhera/models/item").glob("*.json")
     } - _AUX_ITEM_MODELS
     registered_blocks = {
-        file.stem for file in (out / "assets/ic2/blockstates").glob("*.json")
+        file.stem for file in (out / "assets/mhera/blockstates").glob("*.json")
     }
 
     def available_entry(kind_dir, entry):
         target = entry["id"] if isinstance(entry, dict) else entry
         required = entry.get("required", True) if isinstance(entry, dict) else True
-        if not required or target.startswith("#") or not target.startswith("ic2:"):
+        if not required or target.startswith("#") or not target.startswith("mhera:"):
             return True
-        path = target[4:]
+        path = target.removeprefix("mhera:")
         if kind_dir == item_dir:
             return path in registered_items
         if kind_dir == block_dir:
@@ -343,41 +343,41 @@ def generate(repo, out, forge, modern, write):
 
     # ---- Ingots ----
     emit_group(item_dir, "ingots", {
-        "tin": ["ic2:tin_ingot"],
-        "bronze": ["ic2:bronze_ingot"],
-        "steel": ["ic2:steel_ingot"],
-        "refined_iron": ["ic2:refined_iron_ingot"],
-        "lead": ["ic2:lead_ingot"],
-        "silver": ["ic2:silver_ingot"],
-        "uranium": ["ic2:uranium_ingot"],
-        "mixed_metal": ["ic2:mixed_metal_ingot"],
+        "tin": ["mhera:tin_ingot"],
+        "bronze": ["mhera:bronze_ingot"],
+        "steel": ["mhera:steel_ingot"],
+        "refined_iron": ["mhera:refined_iron_ingot"],
+        "lead": ["mhera:lead_ingot"],
+        "silver": ["mhera:silver_ingot"],
+        "uranium": ["mhera:uranium_ingot"],
+        "mixed_metal": ["mhera:mixed_metal_ingot"],
     })
 
     # ---- Dusts ----
     emit_group(item_dir, "dusts", {
-        "ash": ["ic2:ashes"],
-        "bronze": ["ic2:bronze_dust"],
-        "clay": ["ic2:clay_dust"],
-        "coal": ["ic2:coal_dust"],
-        "coal_fuel": ["ic2:coal_fuel_dust"],
-        "copper": ["ic2:copper_dust"],
-        "diamond": ["ic2:diamond_dust"],
-        "emerald": ["ic2:emerald_dust"],
-        "ender_pearl": ["ic2:ender_pearl_dust"],
-        "energium": ["ic2:energium_dust"],
-        "gold": ["ic2:gold_dust"],
-        "hydrated_tin": ["ic2:hydrated_tin_dust"],
-        "iron": ["ic2:iron_dust"],
-        "lapis": ["ic2:lapis_dust"],
-        "lead": ["ic2:lead_dust"],
-        "lithium": ["ic2:lithium_dust"],
-        "netherrack": ["ic2:netherrack_dust"],
-        "obsidian": ["ic2:obsidian_dust"],
-        "silicon_dioxide": ["ic2:silicon_dioxide_dust"],
-        "silver": ["ic2:silver_dust"],
-        "stone": ["ic2:stone_dust"],
-        "sulfur": ["ic2:sulfur_dust"],
-        "tin": ["ic2:tin_dust"],
+        "ash": ["mhera:ashes"],
+        "bronze": ["mhera:bronze_dust"],
+        "clay": ["mhera:clay_dust"],
+        "coal": ["mhera:coal_dust"],
+        "coal_fuel": ["mhera:coal_fuel_dust"],
+        "copper": ["mhera:copper_dust"],
+        "diamond": ["mhera:diamond_dust"],
+        "emerald": ["mhera:emerald_dust"],
+        "ender_pearl": ["mhera:ender_pearl_dust"],
+        "energium": ["mhera:energium_dust"],
+        "gold": ["mhera:gold_dust"],
+        "hydrated_tin": ["mhera:hydrated_tin_dust"],
+        "iron": ["mhera:iron_dust"],
+        "lapis": ["mhera:lapis_dust"],
+        "lead": ["mhera:lead_dust"],
+        "lithium": ["mhera:lithium_dust"],
+        "netherrack": ["mhera:netherrack_dust"],
+        "obsidian": ["mhera:obsidian_dust"],
+        "silicon_dioxide": ["mhera:silicon_dioxide_dust"],
+        "silver": ["mhera:silver_dust"],
+        "stone": ["mhera:stone_dust"],
+        "sulfur": ["mhera:sulfur_dust"],
+        "tin": ["mhera:tin_dust"],
     })
 
     # ---- Small / Tiny Dusts ----
@@ -387,7 +387,7 @@ def generate(repo, out, forge, modern, write):
     ]
     emitted_tiny, emitted_small = [], []
     for name in small_dusts:
-        item_id = f"ic2:small_{name}_dust"
+        item_id = f"mhera:small_{name}_dust"
         if emit(item_dir, f"tiny_dusts/{name}", [item_id]):
             emitted_tiny.append(f"#{ns}:tiny_dusts/{name}")
             if emit(item_dir, f"small_dusts/{name}", [item_id, {"id": f"#{ns}:tiny_dusts/{name}", "required": False}]):
@@ -399,50 +399,50 @@ def generate(repo, out, forge, modern, write):
 
     # ---- Plates & Dense Plates ----
     emit_group(item_dir, "plates", {
-        "advanced_alloy": ["ic2:alloy"],
-        "bronze": ["ic2:bronze_plate"],
-        "carbon": ["ic2:carbon_plate"],
-        "copper": ["ic2:copper_plate"],
-        "gold": ["ic2:gold_plate"],
-        "iron": ["ic2:iron_plate"],
-        "lapis": ["ic2:lapis_plate"],
-        "lead": ["ic2:lead_plate"],
-        "obsidian": ["ic2:obsidian_plate"],
-        "steel": ["ic2:steel_plate"],
-        "tin": ["ic2:tin_plate"],
+        "advanced_alloy": ["mhera:alloy"],
+        "bronze": ["mhera:bronze_plate"],
+        "carbon": ["mhera:carbon_plate"],
+        "copper": ["mhera:copper_plate"],
+        "gold": ["mhera:gold_plate"],
+        "iron": ["mhera:iron_plate"],
+        "lapis": ["mhera:lapis_plate"],
+        "lead": ["mhera:lead_plate"],
+        "obsidian": ["mhera:obsidian_plate"],
+        "steel": ["mhera:steel_plate"],
+        "tin": ["mhera:tin_plate"],
     })
 
     dense_plates = ["bronze", "copper", "gold", "iron", "lapis", "lead", "obsidian", "steel", "tin"]
-    emit_group(item_dir, "dense_plates", {name: [f"ic2:dense_{name}_plate"] for name in dense_plates})
+    emit_group(item_dir, "dense_plates", {name: [f"mhera:dense_{name}_plate"] for name in dense_plates})
 
     # ---- Item Casings ----
     casings = ["bronze", "copper", "gold", "iron", "lead", "steel", "tin"]
-    emit_group(item_dir, "item_casings", {name: [f"ic2:{name}_casing"] for name in casings})
+    emit_group(item_dir, "item_casings", {name: [f"mhera:{name}_casing"] for name in casings})
 
     # ---- Circuits & Batteries ----
     emit_group(item_dir, "circuits", {
-        "basic": ["ic2:circuit"],
-        "advanced": ["ic2:advanced_circuit"],
+        "basic": ["mhera:circuit"],
+        "advanced": ["mhera:advanced_circuit"],
     })
     emit(item_dir, "batteries", [
-        "ic2:re_battery", "ic2:advanced_re_battery", "ic2:single_use_battery",
-        "ic2:energy_crystal", "ic2:lapotron_crystal",
-        "ic2:charging_re_battery", "ic2:advanced_charging_re_battery",
-        "ic2:charging_energy_crystal", "ic2:charging_lapotron_crystal",
+        "mhera:re_battery", "mhera:advanced_re_battery", "mhera:single_use_battery",
+        "mhera:energy_crystal", "mhera:lapotron_crystal",
+        "mhera:charging_re_battery", "mhera:advanced_charging_re_battery",
+        "mhera:charging_energy_crystal", "mhera:charging_lapotron_crystal",
     ])
 
     # ---- Cables (strictly cables/*; never wires/copper per A37) ----
     cables = {
-        "copper": ["ic2:copper_cable", "ic2:insulated_copper_cable"],
-        "tin": ["ic2:tin_cable", "ic2:insulated_tin_cable"],
-        "gold": ["ic2:gold_cable", "ic2:insulated_gold_cable", "ic2:double_insulated_gold_cable"],
+        "copper": ["mhera:copper_cable", "mhera:insulated_copper_cable"],
+        "tin": ["mhera:tin_cable", "mhera:insulated_tin_cable"],
+        "gold": ["mhera:gold_cable", "mhera:insulated_gold_cable", "mhera:double_insulated_gold_cable"],
         "iron": [
-            "ic2:iron_cable", "ic2:insulated_iron_cable",
-            "ic2:double_insulated_iron_cable", "ic2:triple_insulated_iron_cable",
+            "mhera:iron_cable", "mhera:insulated_iron_cable",
+            "mhera:double_insulated_iron_cable", "mhera:triple_insulated_iron_cable",
         ],
-        "glass_fibre": ["ic2:glass_fibre_cable"],
-        "detector": ["ic2:detector_cable"],
-        "splitter": ["ic2:splitter_cable"],
+        "glass_fibre": ["mhera:glass_fibre_cable"],
+        "detector": ["mhera:detector_cable"],
+        "splitter": ["mhera:splitter_cable"],
     }
     emit_group(item_dir, "cables", cables)
     emit_group(block_dir, "cables", cables)
@@ -451,7 +451,7 @@ def generate(repo, out, forge, modern, write):
     raw_metals = ["tin", "lead", "uranium"]
     emitted_raw_ores, emitted_raw_mats = [], []
     for name in raw_metals:
-        item_id = f"ic2:raw_{name}"
+        item_id = f"mhera:raw_{name}"
         if emit(item_dir, f"raw_ores/{name}", [item_id]):
             emitted_raw_ores.append(f"#{ns}:raw_ores/{name}")
             if emit(item_dir, f"raw_materials/{name}", [item_id, {"id": f"#{ns}:raw_ores/{name}", "required": False}]):
@@ -462,23 +462,23 @@ def generate(repo, out, forge, modern, write):
         emit(item_dir, "raw_ores", emitted_raw_ores)
 
     processed_metals = ["copper", "gold", "iron", "lead", "silver", "tin", "uranium"]
-    emit_group(item_dir, "crushed_raw_materials", {name: [f"ic2:crushed_{name}"] for name in processed_metals})
-    emit_group(item_dir, "purified_ores", {name: [f"ic2:purified_{name}"] for name in processed_metals})
+    emit_group(item_dir, "crushed_raw_materials", {name: [f"mhera:crushed_{name}"] for name in processed_metals})
+    emit_group(item_dir, "purified_ores", {name: [f"mhera:purified_{name}"] for name in processed_metals})
 
     # ---- Ores (Blocks & Items) ----
     ores = {
-        "tin": ["ic2:tin_ore", "ic2:deepslate_tin_ore"],
-        "lead": ["ic2:lead_ore", "ic2:deepslate_lead_ore"],
-        "uranium": ["ic2:uranium_ore", "ic2:deepslate_uranium_ore"],
+        "tin": ["mhera:tin_ore", "mhera:deepslate_tin_ore"],
+        "lead": ["mhera:lead_ore", "mhera:deepslate_lead_ore"],
+        "uranium": ["mhera:uranium_ore", "mhera:deepslate_uranium_ore"],
     }
-    stone_ores = [f"ic2:{m}_ore" for m in ores]
-    deepslate_ores = [f"ic2:deepslate_{m}_ore" for m in ores]
+    stone_ores = [f"mhera:{m}_ore" for m in ores]
+    deepslate_ores = [f"mhera:deepslate_{m}_ore" for m in ores]
     emitted_block_ores = emit_group(block_dir, "ores", ores)
     emitted_item_ores = []
     for name, blocks in ores.items():
         if emit(item_dir, f"ores/{name}", blocks):
             emitted_item_ores.append(f"#{ns}:ores/{name}")
-    if emit(item_dir, "ores/iridium", ["ic2:iridium_ore"]):
+    if emit(item_dir, "ores/iridium", ["mhera:iridium_ore"]):
         emitted_item_ores.append(f"#{ns}:ores/iridium")
     if emitted_item_ores:
         emit(item_dir, "ores", emitted_item_ores)
@@ -493,15 +493,15 @@ def generate(repo, out, forge, modern, write):
 
     # ---- Storage Blocks (Blocks & Items) ----
     storage_blocks = {
-        "tin": ["ic2:tin_block"],
-        "bronze": ["ic2:bronze_block"],
-        "lead": ["ic2:lead_block"],
-        "silver": ["ic2:silver_block"],
-        "steel": ["ic2:steel_block"],
-        "uranium": ["ic2:uranium_block"],
-        "raw_tin": ["ic2:raw_tin_block"],
-        "raw_lead": ["ic2:raw_lead_block"],
-        "raw_uranium": ["ic2:raw_uranium_block"],
+        "tin": ["mhera:tin_block"],
+        "bronze": ["mhera:bronze_block"],
+        "lead": ["mhera:lead_block"],
+        "silver": ["mhera:silver_block"],
+        "steel": ["mhera:steel_block"],
+        "uranium": ["mhera:uranium_block"],
+        "raw_tin": ["mhera:raw_tin_block"],
+        "raw_lead": ["mhera:raw_lead_block"],
+        "raw_uranium": ["mhera:raw_uranium_block"],
     }
     emitted_forge_blk, emitted_forge_itm = [], []
     emitted_sb_blk, emitted_sb_itm = [], []
@@ -531,62 +531,62 @@ def generate(repo, out, forge, modern, write):
         emit(item_dir, "storage_blocks", emitted_sb_itm)
 
     # ---- Misc Materials, Fuels, Crops, Drinks, Foods ----
-    if emit(item_dir, "fuels/coal_coke", ["ic2:coke"]):
+    if emit(item_dir, "fuels/coal_coke", ["mhera:coke"]):
         emit(item_dir, "fuels", [f"#{ns}:fuels/coal_coke"])
-        emit(item_dir, "coal_coke", ["ic2:coke", {"id": f"#{ns}:fuels/coal_coke", "required": False}])
-    if emit(item_dir, "rubber", ["ic2:rubber"]):
-        emit(item_dir, "rubbers", ["ic2:rubber", {"id": f"#{ns}:rubber", "required": False}])
-    emit_group(item_dir, "gems", {"diamond": ["ic2:industrial_diamond"]})
-    emit_group(item_dir, "nuggets", {"iridium": ["ic2:iridium_shard"]})
-    emit(item_dir, "slag", ["ic2:slag"])
-    emit(item_dir, "fertilizers", ["ic2:fertilizer"])
+        emit(item_dir, "coal_coke", ["mhera:coke", {"id": f"#{ns}:fuels/coal_coke", "required": False}])
+    if emit(item_dir, "rubber", ["mhera:rubber"]):
+        emit(item_dir, "rubbers", ["mhera:rubber", {"id": f"#{ns}:rubber", "required": False}])
+    emit_group(item_dir, "gems", {"diamond": ["mhera:industrial_diamond"]})
+    emit_group(item_dir, "nuggets", {"iridium": ["mhera:iridium_shard"]})
+    emit(item_dir, "slag", ["mhera:slag"])
+    emit(item_dir, "fertilizers", ["mhera:fertilizer"])
 
     emit_group(item_dir, "crops", {
-        "hops": ["ic2:hops"],
-        "coffee": ["ic2:coffee_beans"],
-        "terra_wart": ["ic2:terra_wart"],
-        "milk_wart": ["ic2:milk_wart"],
-        "oil_berry": ["ic2:oil_berry"],
-        "bobs_yer_uncle_ranks_berry": ["ic2:bobs_yer_uncle_ranks_berry"],
+        "hops": ["mhera:hops"],
+        "coffee": ["mhera:coffee_beans"],
+        "terra_wart": ["mhera:terra_wart"],
+        "milk_wart": ["mhera:milk_wart"],
+        "oil_berry": ["mhera:oil_berry"],
+        "bobs_yer_uncle_ranks_berry": ["mhera:bobs_yer_uncle_ranks_berry"],
     })
     emit_group(item_dir, "drinks", {
-        "coffee": ["ic2:coffee_mug", "ic2:cold_coffee_mug", "ic2:dark_coffee_mug"],
+        "coffee": ["mhera:coffee_mug", "mhera:cold_coffee_mug", "mhera:dark_coffee_mug"],
     })
-    foods_values = ["ic2:filled_tin_can"]
-    if emit(item_dir, "foods/berry", ["ic2:bobs_yer_uncle_ranks_berry"]):
+    foods_values = ["mhera:filled_tin_can"]
+    if emit(item_dir, "foods/berry", ["mhera:bobs_yer_uncle_ranks_berry"]):
         foods_values.append(f"#{ns}:foods/berry")
     emit(item_dir, "foods", foods_values)
 
     # ---- Tools, Armors & Vanilla Tool / Armor / Enchantable Tags ----
-    pickaxes = ["ic2:bronze_pickaxe", "ic2:drill", "ic2:diamond_drill", "ic2:iridium_drill"]
-    axes = ["ic2:bronze_axe", "ic2:chainsaw"]
-    shovels = ["ic2:bronze_shovel"]
-    hoes = ["ic2:bronze_hoe"]
-    swords = ["ic2:bronze_sword", "ic2:nano_saber"]
-    wrenches = ["ic2:wrench", "ic2:electric_wrench"]
+    pickaxes = ["mhera:bronze_pickaxe", "mhera:drill", "mhera:diamond_drill", "mhera:iridium_drill"]
+    axes = ["mhera:bronze_axe", "mhera:chainsaw"]
+    shovels = ["mhera:bronze_shovel"]
+    hoes = ["mhera:bronze_hoe"]
+    swords = ["mhera:bronze_sword", "mhera:nano_saber"]
+    wrenches = ["mhera:wrench", "mhera:electric_wrench"]
     other_tools = [
-        "ic2:mining_laser", "ic2:forge_hammer", "ic2:cutter", "ic2:crowbar",
-        "ic2:treetap", "ic2:electric_treetap", "ic2:meter", "ic2:wind_meter",
-        "ic2:scanner", "ic2:advanced_scanner", "ic2:cropnalyzer", "ic2:obscurator", "ic2:foam_sprayer",
+        "mhera:mining_laser", "mhera:forge_hammer", "mhera:cutter", "mhera:crowbar",
+        "mhera:treetap", "mhera:electric_treetap", "mhera:meter", "mhera:wind_meter",
+        "mhera:scanner", "mhera:advanced_scanner", "mhera:cropnalyzer", "mhera:obscurator", "mhera:foam_sprayer",
     ]
     mining_tools = pickaxes + axes + shovels + hoes
     melee_weapons = swords + axes
 
     head_armor = [
-        "ic2:bronze_helmet", "ic2:hazmat_helmet", "ic2:solar_helmet",
-        "ic2:night_vision_goggles", "ic2:nano_helmet", "ic2:quantum_helmet",
+        "mhera:bronze_helmet", "mhera:hazmat_helmet", "mhera:solar_helmet",
+        "mhera:night_vision_goggles", "mhera:nano_helmet", "mhera:quantum_helmet",
     ]
     chest_armor = [
-        "ic2:bronze_chestplate", "ic2:hazmat_chestplate", "ic2:alloy_chestplate",
-        "ic2:nano_chestplate", "ic2:quantum_chestplate",
-        "ic2:batpack", "ic2:advanced_batpack", "ic2:energy_pack",
-        "ic2:jetpack", "ic2:electric_jetpack", "ic2:cf_pack",
+        "mhera:bronze_chestplate", "mhera:hazmat_chestplate", "mhera:alloy_chestplate",
+        "mhera:nano_chestplate", "mhera:quantum_chestplate",
+        "mhera:batpack", "mhera:advanced_batpack", "mhera:energy_pack",
+        "mhera:jetpack", "mhera:electric_jetpack", "mhera:cf_pack",
     ]
     leg_armor = [
-        "ic2:bronze_leggings", "ic2:hazmat_leggings", "ic2:nano_leggings", "ic2:quantum_leggings",
+        "mhera:bronze_leggings", "mhera:hazmat_leggings", "mhera:nano_leggings", "mhera:quantum_leggings",
     ]
     foot_armor = [
-        "ic2:bronze_boots", "ic2:rubber_boots", "ic2:static_boots", "ic2:nano_boots", "ic2:quantum_boots",
+        "mhera:bronze_boots", "mhera:rubber_boots", "mhera:static_boots", "mhera:nano_boots", "mhera:quantum_boots",
     ]
     all_armors = head_armor + chest_armor + leg_armor + foot_armor
     all_tools = mining_tools + swords + wrenches + other_tools
@@ -605,11 +605,11 @@ def generate(repo, out, forge, modern, write):
     # Vanilla 1.21+/26.x enchantable tags (never emitted on 1.19.2)
     if not forge:
         durability_items = [
-            "ic2:bronze_pickaxe", "ic2:bronze_axe", "ic2:bronze_shovel", "ic2:bronze_hoe", "ic2:bronze_sword",
-            "ic2:bronze_helmet", "ic2:bronze_chestplate", "ic2:bronze_leggings", "ic2:bronze_boots",
-            "ic2:hazmat_helmet", "ic2:hazmat_chestplate", "ic2:hazmat_leggings", "ic2:rubber_boots",
-            "ic2:solar_helmet", "ic2:static_boots", "ic2:alloy_chestplate",
-            "ic2:forge_hammer", "ic2:cutter", "ic2:wrench", "ic2:crowbar", "ic2:treetap",
+            "mhera:bronze_pickaxe", "mhera:bronze_axe", "mhera:bronze_shovel", "mhera:bronze_hoe", "mhera:bronze_sword",
+            "mhera:bronze_helmet", "mhera:bronze_chestplate", "mhera:bronze_leggings", "mhera:bronze_boots",
+            "mhera:hazmat_helmet", "mhera:hazmat_chestplate", "mhera:hazmat_leggings", "mhera:rubber_boots",
+            "mhera:solar_helmet", "mhera:static_boots", "mhera:alloy_chestplate",
+            "mhera:forge_hammer", "mhera:cutter", "mhera:wrench", "mhera:crowbar", "mhera:treetap",
         ]
         emit(item_dir, "enchantable/mining", mining_tools, namespace="minecraft")
         emit(item_dir, "enchantable/mining_loot", mining_tools, namespace="minecraft")
@@ -658,42 +658,42 @@ def generate(repo, out, forge, modern, write):
         emit(item_dir, "armors", all_armors)
 
     # ---- Rubber Wood Common Tags & Boat Tag ----
-    emit_group(block_dir, "fences", {"wooden": ["ic2:rubber_fence"]})
-    emit_group(item_dir, "fences", {"wooden": ["ic2:rubber_fence"]})
-    emit_group(block_dir, "fence_gates", {"wooden": ["ic2:rubber_fence_gate"]})
-    emit_group(item_dir, "fence_gates", {"wooden": ["ic2:rubber_fence_gate"]})
+    emit_group(block_dir, "fences", {"wooden": ["mhera:rubber_fence"]})
+    emit_group(item_dir, "fences", {"wooden": ["mhera:rubber_fence"]})
+    emit_group(block_dir, "fence_gates", {"wooden": ["mhera:rubber_fence_gate"]})
+    emit_group(item_dir, "fence_gates", {"wooden": ["mhera:rubber_fence_gate"]})
     if not forge:
-        emit(block_dir, "stripped_logs", ["ic2:stripped_rubber_log"])
-        emit(item_dir, "stripped_logs", ["ic2:stripped_rubber_log"])
-        emit(block_dir, "stripped_woods", ["ic2:stripped_rubber_wood"])
-        emit(item_dir, "stripped_woods", ["ic2:stripped_rubber_wood"])
-    emit(item_dir, "boats", ["ic2:rubber_boat"], namespace="minecraft")
+        emit(block_dir, "stripped_logs", ["mhera:stripped_rubber_log"])
+        emit(item_dir, "stripped_logs", ["mhera:stripped_rubber_log"])
+        emit(block_dir, "stripped_woods", ["mhera:stripped_rubber_wood"])
+        emit(item_dir, "stripped_woods", ["mhera:stripped_rubber_wood"])
+    emit(item_dir, "boats", ["mhera:rubber_boat"], namespace="minecraft")
 
     # ---- Relocation Protection (Blocks) ----
-    emit(block_dir, "relocation_not_supported", [f"ic2:{b}" for b in _RELOCATION_NOT_SUPPORTED_BLOCKS])
+    emit(block_dir, "relocation_not_supported", [f"mhera:{b}" for b in _RELOCATION_NOT_SUPPORTED_BLOCKS])
 
-    # ---- IC2 Own Semantic Tags ----
-    rubber_logs = ["ic2:rubber_log", "ic2:rubber_wood", "ic2:stripped_rubber_log", "ic2:stripped_rubber_wood"]
-    emit(block_dir, "rubber_logs", rubber_logs, namespace="ic2")
-    emit(item_dir, "rubber_logs", rubber_logs, namespace="ic2")
+    # ---- Machinera Own Semantic Tags ----
+    rubber_logs = ["mhera:rubber_log", "mhera:rubber_wood", "mhera:stripped_rubber_log", "mhera:stripped_rubber_wood"]
+    emit(block_dir, "rubber_logs", rubber_logs, namespace="mhera")
+    emit(item_dir, "rubber_logs", rubber_logs, namespace="mhera")
     emit(item_dir, "bronze_ingots", [
-        "ic2:bronze_ingot", {"id": f"#{ns}:ingots/bronze", "required": False},
-    ], namespace="ic2")
+        "mhera:bronze_ingot", {"id": f"#{ns}:ingots/bronze", "required": False},
+    ], namespace="mhera")
     emit(item_dir, "alloys", [
-        "ic2:alloy", {"id": f"#{ns}:plates/advanced_alloy", "required": False},
-    ], namespace="ic2", allow_empty=True)
-    emit(item_dir, "recycler_blacklist", [], namespace="ic2", allow_empty=True)
+        "mhera:alloy", {"id": f"#{ns}:plates/advanced_alloy", "required": False},
+    ], namespace="mhera", allow_empty=True)
+    emit(item_dir, "recycler_blacklist", [], namespace="mhera", allow_empty=True)
 
     # ---- Fluids (including dual-published c:/forge: interop fluids) & Fluid Buckets ----
     emitted_buckets = []
     with (repo / "spec/registry/industrial-fluids.tsv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             fluid = row["path"]
-            emit(fluid_dir, fluid, [f"ic2:{fluid}", f"ic2:flowing_{fluid}"])
+            emit(fluid_dir, fluid, [f"mhera:{fluid}", f"mhera:flowing_{fluid}"])
             if fluid in ("steam", "superheated_steam", "biogas", "creosote"):
                 other_ns = "c" if forge else "forge"
-                emit(fluid_dir, fluid, [f"ic2:{fluid}", f"ic2:flowing_{fluid}"], namespace=other_ns)
-            if emit(item_dir, f"buckets/{fluid}", [f"ic2:{fluid}_bucket"]):
+                emit(fluid_dir, fluid, [f"mhera:{fluid}", f"mhera:flowing_{fluid}"], namespace=other_ns)
+            if emit(item_dir, f"buckets/{fluid}", [f"mhera:{fluid}_bucket"]):
                 emitted_buckets.append(f"#{ns}:buckets/{fluid}")
     if emitted_buckets:
         emit(item_dir, "buckets", emitted_buckets)

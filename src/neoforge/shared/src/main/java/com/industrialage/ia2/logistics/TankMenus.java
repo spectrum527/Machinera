@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** The four material tanks share the same authored fluid display. */
 public final class TankMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "mhera");
     static final Supplier<MenuType<TankMenu>> TYPE =
             TYPES.register(
                     "material_tank",

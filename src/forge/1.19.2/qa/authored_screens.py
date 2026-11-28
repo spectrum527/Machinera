@@ -15,25 +15,25 @@ from physical_play import exercise, logs, until
 from verify import MODULE, ROOT, write_json
 
 POSITION = "29 90 25"
-WORKSHOP_LAYOUTS = ROOT / "assets/ic2/gui/workshop-layouts.json"
-TEXTURES = ROOT / "assets/ic2/textures/gui"
-POWER_LAYOUTS = ROOT / "assets/ic2/gui/power-layouts.json"
+WORKSHOP_LAYOUTS = ROOT / "assets/mhera/gui/workshop-layouts.json"
+TEXTURES = ROOT / "assets/mhera/textures/gui"
+POWER_LAYOUTS = ROOT / "assets/mhera/gui/power-layouts.json"
 ELECTROLYZER_WELLS = ((78, 16), (36, 61), (57, 61), (78, 61), (99, 61), (120, 61))
 
 
 def initial_state(path):
     if path == "metal_former":
-        return ('{ic2_energy:3500.0d,ic2_mode:1,Items:['
+        return ('{mhera_energy:3500.0d,mhera_mode:1,Items:['
                 '{Slot:0b,id:"minecraft:copper_ingot",Count:2b},'
-                '{Slot:18b,id:"ic2:overclocker_upgrade",Count:1b}]}')
+                '{Slot:18b,id:"mhera:overclocker_upgrade",Count:1b}]}')
     if path == "ore_washing_plant":
-        return ('{ic2_energy:16000.0d,'
-                'Items:[{Slot:0b,id:"ic2:crushed_tin",Count:2b},'
+        return ('{mhera_energy:16000.0d,'
+                'Items:[{Slot:0b,id:"mhera:crushed_tin",Count:2b},'
                 '{Slot:6b,id:"minecraft:water_bucket",Count:1b}]}')
     if path == "semifluid_generator":
-        return '{ic2_energy:350.0d}'
+        return '{mhera_energy:350.0d}'
     if path == "pump":
-        return '{ic2_input_fluid:{FluidName:"minecraft:water",Amount:1000}}'
+        return '{mhera_input_fluid:{FluidName:"minecraft:water",Amount:1000}}'
     return None
 
 
@@ -198,18 +198,18 @@ def owner_clicks(client, item, corner):
 
 def energize_workshop(client, path, layout):
     item, initial, final, delta = {
-        "metal_former": ("ic2:re_battery", 300, 0, 300),
-        "induction_furnace": ("ic2:advanced_re_battery", 250, 0, 250),
-        "semifluid_generator": ("ic2:re_battery", 9980, 10000, -20),
+        "metal_former": ("mhera:re_battery", 300, 0, 300),
+        "induction_furnace": ("mhera:advanced_re_battery", 250, 0, 250),
+        "semifluid_generator": ("mhera:re_battery", 9980, 10000, -20),
     }[path]
     corner = layout["slots"]["26"]
     before = client.act("state")["workshopEnergy"]
-    owner_clicks(client, f"{item}{{ic2_energy:{initial}.0d}}", corner)
+    owner_clicks(client, f"{item}{{mhera_energy:{initial}.0d}}", corner)
 
     def matches(state):
         slots = state.get("uiPanel", {}).get("slots", [])
         battery = next((slot for slot in slots if slot["index"] == 26), {})
-        charge = re.search(r"ic2_energy:([0-9.]+)d", battery.get("tag", ""))
+        charge = re.search(r"mhera_energy:([0-9.]+)d", battery.get("tag", ""))
         return (state.get("workshopEnergy") == before + delta
                 and item_matches(battery, {"item": item})
                 and (float(charge[1]) if charge else 0) == final)
@@ -259,7 +259,7 @@ def click_steps(client, name, steps):
 
 def prepare_block(client, path, key, device):
     session = client.run
-    target = "ic2:" + device.get("target", path).removeprefix("ic2:")
+    target = "mhera:" + device.get("target", path).removeprefix("mhera:")
     session.command(f"setblock {POSITION} minecraft:air")
     session.command("kill @e[type=minecraft:item,x=29,y=90,z=25,distance=..5]")
     session.command("clear P2Tester")
@@ -288,7 +288,7 @@ def prepare_block(client, path, key, device):
         client.act("ui:" + path)
         client.check("tank-native-bucket-emptied",
                      lambda state: state.get("uiHeld") == "minecraft:bucket", timeout=12)
-        session.command(f'execute if data block {POSITION} {{ic2_fluid:{{FluidName:"minecraft:water",Amount:1000}}}}'
+        session.command(f'execute if data block {POSITION} {{mhera_fluid:{{FluidName:"minecraft:water",Amount:1000}}}}'
                         ' run say IC2_AUTHORED_TANK_1000_MB')
         until(lambda: "IC2_AUTHORED_TANK_1000_MB" in logs(session.directory, "server"),
               "1000 mB from the real bucket persisted in the native tank", session.server, timeout=12)
@@ -363,8 +363,8 @@ def check_chunk_grid(client):
 
 def inspect(client, device, layouts):
     session = client.run
-    path = device["id"].removeprefix("ic2:")
-    key = "ic2:" + path
+    path = device["id"].removeprefix("mhera:")
+    key = "mhera:" + path
     if device.get("kind", "block") == "block" or "target" in device:
         prepare_block(client, path, key, device)
     else:
@@ -434,12 +434,12 @@ def inspect(client, device, layouts):
     if path == "metal_former":
         client.act("click-ui:74,63")
         language = os.environ.get("IC2_QA_LANGUAGE", "en_us")
-        locale = json.loads((ROOT / "assets/ic2/lang" / f"{language}.json").read_text(encoding="utf-8"))
-        cutting = locale["gui.ic2.workshop.metal_former.2"]
+        locale = json.loads((ROOT / "assets/mhera/lang" / f"{language}.json").read_text(encoding="utf-8"))
+        cutting = locale["gui.mhera.workshop.metal_former.2"]
         client.check("authored-metal-mode-hotspot-works",
                      lambda state: state.get("workshopMode") == cutting, timeout=8)
         client.act("click-ui:160,16")
-        captured = {"item": "ic2:overclocker_upgrade", "count": 1}
+        captured = {"item": "mhera:overclocker_upgrade", "count": 1}
         client.check("authored-metal-upgrade-first-slot-can-pick-up",
                      lambda state: item_matches(state.get("uiPanel", {}).get("carried", {}), captured),
                      timeout=8)
@@ -479,7 +479,7 @@ def audit(client, devices, layouts):
     results = {}
     errors = {}
     for device in devices:
-        path = device["id"].removeprefix("ic2:")
+        path = device["id"].removeprefix("mhera:")
         # Preserve case isolation after temporarily equipping radioactive cargo.
         session.command("effect clear P2Tester")
         try:
@@ -517,10 +517,10 @@ def load_devices(file):
     content = json.loads(file.read_text())
     if isinstance(content, list):
         for row in content:
-            path = row["id"].removeprefix("ic2:")
+            path = row["id"].removeprefix("mhera:")
             if path in ("scanner", "advanced_scanner"):
                 row["setup"] = [
-                    f"item replace entity P2Tester weapon.mainhand with ic2:{path}{{ic2_energy:1000.0d}}",
+                    f"item replace entity P2Tester weapon.mainhand with mhera:{path}{{mhera_energy:1000.0d}}",
                     "setblock 31 90 24 minecraft:diamond_ore",
                     "setblock 34 90 23 minecraft:emerald_ore",
                 ]
@@ -532,28 +532,28 @@ def load_devices(file):
                 "screen": "PowerScreen", "atlas": "guinuclearreactor", "size": [212,242], "slots": 90,
                 "anchors": [[26,25], [170,25], [170,115], [26,161]],
                 "setup": [
-                    "setblock 29 90 26 ic2:nuclear_reactor",
-                    "setblock 28 90 26 ic2:reactor_chamber",
-                    "setblock 30 90 26 ic2:reactor_chamber",
-                    "setblock 29 89 26 ic2:reactor_chamber",
-                    "setblock 29 91 26 ic2:reactor_chamber",
-                    "setblock 29 90 27 ic2:reactor_chamber",
-                    "item replace entity P2Tester hotbar.1 with ic2:heat_vent",
+                    "setblock 29 90 26 mhera:nuclear_reactor",
+                    "setblock 28 90 26 mhera:reactor_chamber",
+                    "setblock 30 90 26 mhera:reactor_chamber",
+                    "setblock 29 89 26 mhera:reactor_chamber",
+                    "setblock 29 91 26 mhera:reactor_chamber",
+                    "setblock 29 90 27 mhera:reactor_chamber",
+                    "item replace entity P2Tester hotbar.1 with mhera:heat_vent",
                 ],
                 "steps": [{"name": "last_chamber_accepted", "clicks": [[52,227],[178,123]],
-                           "items": [{"at":[170,115],"item":"ic2:heat_vent"}]}],
+                           "items": [{"at":[170,115],"item":"mhera:heat_vent"}]}],
             })
         return content
     results = []
     for raw in content["panels"]:
-        path = raw["id"].removeprefix("ic2:")
+        path = raw["id"].removeprefix("mhera:")
         x, y = raw["playerInventoryOrigin"]
         hotbar_y = raw["hotbarOrigin"][1]
         row = {"id": path, "kind": raw["kind"], "atlas": Path(raw["texture"]).stem,
                "size": raw["nativeBounds"][2:], "inventory": [x, y, hotbar_y],
                "anchors": [[x, y], [x, hotbar_y]], "textureSha256": raw["textureSha256"]}
         if path in ("tool_box", "containment_box"):
-            item = "minecraft:iron_pickaxe" if path == "tool_box" else "ic2:uranium_235"
+            item = "minecraft:iron_pickaxe" if path == "tool_box" else "mhera:uranium_235"
             count = 1 if path == "tool_box" else 3
             corner = [8, 41] if path == "tool_box" else [53, 19]
             expected = {"at": corner, "item": item, "count": count}
@@ -564,7 +564,7 @@ def load_devices(file):
         if path in ("advanced_ejector_upgrade", "advanced_pulling_upgrade"):
             sample = {"at":[98, 21], "item":"minecraft:diamond"}
             gemstone = {"item":"minecraft:diamond"}
-            persisted = {"item": "ic2:" + path, "tag":"v2;down;true;true;true;"}
+            persisted = {"item": "mhera:" + path, "tag":"v2;down;true;true;true;"}
             row["setup"] = ["item replace entity P2Tester hotbar.1 with minecraft:diamond"]
             row["steps"] = [
                 {"name": "filter", "clicks":[[34, 150], [106, 29], [34, 150]],
@@ -574,11 +574,11 @@ def load_devices(file):
                 {"name": "reopened", "reopen": True, "items": [sample], "retained":[gemstone, persisted]},
             ]
         if path == "cropnalyzer":
-            seed = 'ic2:crop_seed_bag{ic2_crop_genome:"potato,1,1,1,0"}'
-            row["setup"] = ["item replace entity P2Tester weapon.mainhand with ic2:cropnalyzer{ic2_energy:1000.0d}",
+            seed = 'mhera:crop_seed_bag{mhera_crop_genome:"potato,1,1,1,0"}'
+            row["setup"] = ["item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer{mhera_energy:1000.0d}",
                             f"item replace entity P2Tester hotbar.1 with {seed}"]
             row["retainedMainHand"] = True
-            expected = {"at": [41, 7], "item": "ic2:crop_seed_bag", "tag": "potato,1,1,1,1"}
+            expected = {"at": [41, 7], "item": "mhera:crop_seed_bag", "tag": "potato,1,1,1,1"}
             row["steps"] = [{"name": "analyzed", "clicks": [[34, 207], [16, 15], [32, 15]],
                              "items": [expected]}]
             row["onCloseItem"] = expected
@@ -612,12 +612,12 @@ def main():
         devices.extend(load_devices(spec))
     by_id = {}
     for device in devices:
-        current = by_id.setdefault(device["id"].removeprefix("ic2:"), {})
+        current = by_id.setdefault(device["id"].removeprefix("mhera:"), {})
         for key, value in device.items():
             current.setdefault(key, value)
     devices = list(by_id.values())
     if args.only:
-        devices = [device for device in devices if device["id"].removeprefix("ic2:") in args.only]
+        devices = [device for device in devices if device["id"].removeprefix("mhera:") in args.only]
     if not devices:
         parser.error("Select at least one authored screen")
     launch = json.loads((MODULE / "build/qa-play/launch.json").read_text())

@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 /** Sided queries against loaded blocks and Forge's block-entity capability providers. */
 public final class ForgeCapabilities implements CapabilityFacade {
     private static final ResourceLocation ATTACHMENT =
-            new ResourceLocation("ic2", "block_capabilities");
+            new ResourceLocation("mhera", "block_capabilities");
     private final Map<String, Declaration> declarations = new HashMap<>();
     private final Map<Block, Map<Capability<?>, Declaration>> attachments = new IdentityHashMap<>();
     private final List<Runnable> pending = new ArrayList<>();

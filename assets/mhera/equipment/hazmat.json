@@ -2,12 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "ic2:hazmat"
+        "texture": "mhera:hazmat"
       }
     ],
     "humanoid_leggings": [
       {
-        "texture": "ic2:hazmat"
+        "texture": "mhera:hazmat"
       }
     ]
   }

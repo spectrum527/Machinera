@@ -98,7 +98,7 @@ def boot(directory, command, phase):
         if process.returncode != 0:
             raise RuntimeError(f"{phase} exited with {process.returncode}. See {server.log}")
         text = server.log.read_text(encoding="utf-8", errors="replace")
-        parse_errors = [line for line in text.splitlines() if ("ic2:" in line or "ic2/" in line)
+        parse_errors = [line for line in text.splitlines() if ("mhera:" in line or "ic2/" in line)
                         and ("Parsing error" in line or "Couldn't parse" in line or "Failed to parse" in line)]
         if parse_errors:
             raise AssertionError("\n".join(parse_errors))
@@ -128,7 +128,7 @@ def feed(pos, item, count):
 
 
 def energy(pos, value):
-    return f"if data block {pos} {{ic2_energy:{value}.0d}}"
+    return f"if data block {pos} {{mhera_energy:{value}.0d}}"
 
 
 def generator(pos, ticks, eu):
@@ -143,20 +143,20 @@ def setup(server):
     server.send(
         "forceload add -16 -16 16 16",
         "fill -1 149 -2 8 149 14 minecraft:stone",
-        block(MAIN[0], "ic2:generator"),
-        block(MAIN[1], "ic2:insulated_copper_cable"),
-        block(MAIN[2], "ic2:batbox[facing=east]"),
-        block(MAIN[3], "ic2:insulated_tin_cable"),
-        block(MAIN[4], "ic2:macerator"),
-        block(SIDECAR, "ic2:batbox[facing=east]"),
+        block(MAIN[0], "mhera:generator"),
+        block(MAIN[1], "mhera:insulated_copper_cable"),
+        block(MAIN[2], "mhera:batbox[facing=east]"),
+        block(MAIN[3], "mhera:insulated_tin_cable"),
+        block(MAIN[4], "mhera:macerator"),
+        block(SIDECAR, "mhera:batbox[facing=east]"),
         block(FIRST_CHEST, "minecraft:chest"),
         block("4 149 0", "minecraft:hopper[facing=east]"),
-        block(GAP[0], "ic2:generator"), block(GAP[2], "ic2:batbox"),
-        block(LOSS[0], "ic2:generator"),
-        *(block(pos, "ic2:copper_cable") for pos in LOSS[1:6]),
-        block(LOSS[6], "ic2:batbox"),
-        block(RESTART[0], "ic2:generator"), block(RESTART[2], "ic2:macerator"),
-        f"data merge block {RESTART[2]} {{ic2_energy:200.0d}}",
+        block(GAP[0], "mhera:generator"), block(GAP[2], "mhera:batbox"),
+        block(LOSS[0], "mhera:generator"),
+        *(block(pos, "mhera:copper_cable") for pos in LOSS[1:6]),
+        block(LOSS[6], "mhera:batbox"),
+        block(RESTART[0], "mhera:generator"), block(RESTART[2], "mhera:macerator"),
+        f"data merge block {RESTART[2]} {{mhera_energy:200.0d}}",
         *feed(MAIN[0], "minecraft:coal", 1),
         *feed(MAIN[4], "minecraft:coal", 2),
         *feed(GAP[0], "minecraft:coal", 1),
@@ -166,11 +166,11 @@ def setup(server):
     )
     server.require("native_hopper_to_machine", f'if data block {MAIN[4]} Items[{{id:"minecraft:coal"}}]')
     server.require("saved_partial_job", energy(RESTART[2], 0),
-                   f"if data block {RESTART[2]} {{ic2_progress:100}}",
+                   f"if data block {RESTART[2]} {{mhera_progress:100}}",
                    items(RESTART[2], "minecraft:raw_copper", 1))
     server.require("disconnected_generator_retained_4000_eu", generator(GAP[0], 0, 4000), energy(GAP[2], 0))
     server.require("five_cable_loss_3600_eu", generator(LOSS[0], 0, 0), energy(LOSS[6], 3600))
-    server.require("two_coal_dust_delivered_to_chest", items(FIRST_CHEST, "ic2:coal_dust", 2))
+    server.require("two_coal_dust_delivered_to_chest", items(FIRST_CHEST, "mhera:coal_dust", 2))
     server.require("chain_eu_conserved", generator(MAIN[0], 0, 0), energy(MAIN[2], 1600),
                    energy(MAIN[4], 1200), energy(SIDECAR, 0))
     server.state(MAIN[0], MAIN[2], MAIN[4], FIRST_CHEST, RESTART[2], GAP[0], GAP[2], LOSS[6])
@@ -181,19 +181,19 @@ def setup(server):
 
 def restart(server):
     server.require("persisted_balances_and_product", energy(MAIN[2], 1600),
-                   energy(MAIN[4], 1200), items(FIRST_CHEST, "ic2:coal_dust", 2), energy(LOSS[6], 3600))
+                   energy(MAIN[4], 1200), items(FIRST_CHEST, "mhera:coal_dust", 2), energy(LOSS[6], 3600))
     server.require("persisted_partial_job", energy(RESTART[2], 0),
-                   f"if data block {RESTART[2]} {{ic2_progress:100}}",
+                   f"if data block {RESTART[2]} {{mhera_progress:100}}",
                    items(RESTART[2], "minecraft:raw_copper", 1))
     server.require("persisted_disconnected_source", generator(GAP[0], 0, 4000), energy(GAP[2], 0))
-    server.send(block(GAP[1], "ic2:tin_cable"),
-                block(RESTART[1], "ic2:insulated_copper_cable"))
+    server.send(block(GAP[1], "mhera:tin_cable"),
+                block(RESTART[1], "mhera:insulated_copper_cable"))
     server.require("reconnected_4000_eu", generator(GAP[0], 0, 0), energy(GAP[2], 4000))
-    server.require("resumed_copper_job", items(RESTART[2], "ic2:crushed_copper", 2, 2))
+    server.require("resumed_copper_job", items(RESTART[2], "mhera:crushed_copper", 2, 2))
     server.send(f"setblock {RESTART[2]} minecraft:air destroy")
     server.require("destroy_dropped_inventory",
                    'if entity @e[type=minecraft:item,x=2,y=150,z=13,distance=..4,'
-                   'nbt={Item:{id:"ic2:crushed_copper",Count:2b}}]')
+                   'nbt={Item:{id:"mhera:crushed_copper",Count:2b}}]')
     server.state(MAIN[2], MAIN[4], FIRST_CHEST, GAP[2], LOSS[6])
     restart_logistics(server)
 
@@ -213,11 +213,11 @@ def merge(pos, value):
 
 
 def seed_eu(pos, value):
-    return merge(pos, f"{{ic2_energy:{value}.0d}}")
+    return merge(pos, f"{{mhera_energy:{value}.0d}}")
 
 
 def water(amount):
-    return f'ic2_fluid:{{FluidName:"minecraft:water",Amount:{amount}}}'
+    return f'mhera_fluid:{{FluidName:"minecraft:water",Amount:{amount}}}'
 
 
 def verify_water(pos, amount):
@@ -231,15 +231,15 @@ def setup_energy_devices(server):
         z = 20 + index * 2
         source, conductor, sink = (f"{x} 150 {z}" for x in (20, 21, 22))
         routes.append((cable, source, conductor, sink))
-        server.send(block(source, "ic2:batbox[facing=east]"), block(conductor, f"ic2:{cable}"),
-                    block(sink, "ic2:batbox"), seed_eu(source, 3200))
+        server.send(block(source, "mhera:batbox[facing=east]"), block(conductor, f"mhera:{cable}"),
+                    block(sink, "mhera:batbox"), seed_eu(source, 3200))
     server.send(block("21 149 43", "minecraft:stone"), block("21 150 43", "minecraft:redstone_wire"))
     _, src, cable, sink = routes[-1]
     server.require("unpowered_splitter_is_open", energy(src, 3200), energy(sink, 0))
     server.require("detector_output_fifteen", "if block 21 150 43 minecraft:redstone_wire[power=15]")
     server.send(block(above(cable), "minecraft:redstone_block"))
     for name, source, conductor, receiver in routes:
-        server.require("conducts_" + name, f"if block {conductor} ic2:{name}",
+        server.require("conducts_" + name, f"if block {conductor} mhera:{name}",
                        energy(source, 0), energy(receiver, 3200))
     server.require("detector_output_idle", "if block 21 150 43 minecraft:redstone_wire[power=0]")
     for offset, (kind, cable_name, total) in enumerate(
@@ -250,51 +250,51 @@ def setup_energy_devices(server):
         source = f"{x} 150 20"
         cable_pos = f"{x} 151 20"
         sink = f"{x} 152 20"
-        server.send(block(source, f"ic2:{kind}[facing=up]"), block(cable_pos, f"ic2:{cable_name}"),
-                    block(sink, f"ic2:{kind}"), seed_eu(source, total))
+        server.send(block(source, f"mhera:{kind}[facing=up]"), block(cable_pos, f"mhera:{cable_name}"),
+                    block(sink, f"mhera:{kind}"), seed_eu(source, total))
         server.require("vertical_" + kind + "_tier_transfer", energy(source, 0), energy(sink, total))
 
 
 def setup_logistics(server):
     server.send(
         block(ITEM_SRC, "minecraft:chest"), block(ITEM_DEST, "minecraft:chest"),
-        block(ITEM_PIPE, "ic2:bronze_item_pipe_tiny[facing=east]"),
-        block("26 150 2", "ic2:bronze_item_pipe_small[facing=south]"),
+        block(ITEM_PIPE, "mhera:bronze_item_pipe_tiny[facing=east]"),
+        block("26 150 2", "mhera:bronze_item_pipe_small[facing=south]"),
         f'item replace block {ITEM_SRC} container.0 with minecraft:diamond{{cargo_marker:9}} 12',
         block(ITEM_COLD_SRC, "minecraft:chest"),
-        block(ITEM_COLD_PIPE, "ic2:steel_item_pipe_small[facing=east]"),
+        block(ITEM_COLD_PIPE, "mhera:steel_item_pipe_small[facing=east]"),
         f'item replace block {ITEM_COLD_SRC} container.0 with minecraft:diamond{{cargo_marker:42}} 10',
-        block(WATER_SRC, "ic2:bronze_tank"), block(WATER_PIPE, "ic2:bronze_fluid_pipe_medium"),
-        block(WATER_DEST, "ic2:iron_tank"),
-        merge(WATER_PIPE, "{ic2_pump_lv:16}"), merge(WATER_SRC, f"{{{water(257)}}}"),
-        block(WATER_COLD_PIPE, "ic2:bronze_fluid_pipe_medium"),
-        block(WATER_COLD_DEST, "ic2:steel_tank"),
-        merge(WATER_COLD_PIPE, f"{{{water(717)},ic2_pump_lv:16,ic2_closed:32}}"),
+        block(WATER_SRC, "mhera:bronze_tank"), block(WATER_PIPE, "mhera:bronze_fluid_pipe_medium"),
+        block(WATER_DEST, "mhera:iron_tank"),
+        merge(WATER_PIPE, "{mhera_pump_lv:16}"), merge(WATER_SRC, f"{{{water(257)}}}"),
+        block(WATER_COLD_PIPE, "mhera:bronze_fluid_pipe_medium"),
+        block(WATER_COLD_DEST, "mhera:steel_tank"),
+        merge(WATER_COLD_PIPE, f"{{{water(717)},mhera_pump_lv:16,mhera_closed:32}}"),
     )
     server.require("item_pipe_turn_preserved_tags",
                    f'if data block {ITEM_DEST} Items[{{id:"minecraft:diamond",Count:12b,tag:{{cargo_marker:9}}}}]')
     server.require("blocked_steel_pipe_kept_four",
-                   f'if data block {ITEM_COLD_PIPE} {{ic2_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
+                   f'if data block {ITEM_COLD_PIPE} {{mhera_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
                    items(ITEM_COLD_SRC, "minecraft:diamond", 6))
     server.require("lv_pumped_257_mb_to_steel_path", verify_water(WATER_DEST, 257),
-                   f"unless data block {WATER_SRC} ic2_fluid", f"unless data block {WATER_PIPE} ic2_fluid")
+                   f"unless data block {WATER_SRC} mhera_fluid", f"unless data block {WATER_PIPE} mhera_fluid")
     server.require("closed_pipe_retained_717_mb", verify_water(WATER_COLD_PIPE, 717),
-                   f"unless data block {WATER_COLD_DEST} ic2_fluid")
+                   f"unless data block {WATER_COLD_DEST} mhera_fluid")
 
 
 def restart_logistics(server):
     server.require("saved_items_tags_pipe",
-                   f'if data block {ITEM_COLD_PIPE} {{ic2_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
-                   f"if block {ITEM_COLD_PIPE} ic2:steel_item_pipe_small[facing=east]",
+                   f'if data block {ITEM_COLD_PIPE} {{mhera_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
+                   f"if block {ITEM_COLD_PIPE} mhera:steel_item_pipe_small[facing=east]",
                    items(ITEM_COLD_SRC, "minecraft:diamond", 6))
     server.require("saved_fluid_covers_and_valve", verify_water(WATER_COLD_PIPE, 717),
-                   f"if data block {WATER_COLD_PIPE} {{ic2_pump_lv:16,ic2_closed:32}}",
-                   f"unless data block {WATER_COLD_DEST} ic2_fluid")
-    server.send(block(ITEM_COLD_DEST, "minecraft:chest"), merge(WATER_COLD_PIPE, "{ic2_closed:0}"))
+                   f"if data block {WATER_COLD_PIPE} {{mhera_pump_lv:16,mhera_closed:32}}",
+                   f"unless data block {WATER_COLD_DEST} mhera_fluid")
+    server.send(block(ITEM_COLD_DEST, "minecraft:chest"), merge(WATER_COLD_PIPE, "{mhera_closed:0}"))
     server.require("reopened_item_route_delivered_ten",
                    f'if data block {ITEM_COLD_DEST} Items[{{id:"minecraft:diamond",Count:10b,tag:{{cargo_marker:42}}}}]')
     server.require("reopened_valve_drained_717_mb", verify_water(WATER_COLD_DEST, 717),
-                   f"unless data block {WATER_COLD_PIPE} ic2_fluid")
+                   f"unless data block {WATER_COLD_PIPE} mhera_fluid")
 
 
 FOREST = re.compile(r"The nearest minecraft:forest is at \[(-?\d+), [^,]+, (-?\d+)\]")
@@ -312,7 +312,7 @@ def discover_forest(server):
 
 def generated_resources(directory):
     counts = Counter()
-    names = {"ic2:tin_ore", "ic2:deepslate_tin_ore", "ic2:rubber_log", "ic2:rubber_leaves"}
+    names = {"mhera:tin_ore", "mhera:deepslate_tin_ore", "mhera:rubber_log", "mhera:rubber_leaves"}
     for path in (directory / "world/region").glob("*.mca"):
         with path.open("rb") as stream:
             offsets = struct.unpack(">1024I", stream.read(4096))
@@ -320,7 +320,7 @@ def generated_resources(directory):
                 stream.seek((offset >> 8) * 4096)
                 length, compression = struct.unpack(">IB", stream.read(5))
                 data = {1: gzip.decompress, 2: zlib.decompress, 3: bytes}[compression](stream.read(length - 1))
-                if b"ic2:" not in data:
+                if b"mhera:" not in data:
                     continue
                 chunk = nbt(data)
                 for section in chunk["sections"][1]:
@@ -350,8 +350,8 @@ def main():
         entries = set(archive.namelist())
         if any("/forge/qa/" in path for path in entries):
             parser.error("Provide the reobfuscated production JAR without QA fixtures")
-        required = {"data/ic2/recipes/generator.json", "data/ic2/recipes/macerator.json",
-                    "assets/ic2/blockstates/macerator.json", "assets/ic2/blockstates/batbox.json"}
+        required = {"data/mhera/recipes/generator.json", "data/mhera/recipes/macerator.json",
+                    "assets/mhera/blockstates/macerator.json", "assets/mhera/blockstates/batbox.json"}
         if not required.issubset(entries):
             parser.error("The JAR is missing production gameplay resources")
     (target / "libraries").symlink_to(args.libraries.resolve(), target_is_directory=True)

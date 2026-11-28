@@ -2,7 +2,7 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "ic2:alloy"
+        "texture": "mhera:static_boots"
       }
     ]
   }

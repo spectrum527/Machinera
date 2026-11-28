@@ -27,7 +27,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Verifies native cell slots and exact water use in real machine ticks. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class FluidCellGameTests {
     private FluidCellGameTests() {}
@@ -166,14 +166,14 @@ public final class FluidCellGameTests {
 
     private static void configureCanner(WorkshopNode node, int mode) {
         var state = node.saveWithoutMetadata();
-        state.putInt("ic2_mode", mode);
+        state.putInt("mhera_mode", mode);
         node.load(state);
         node.receive(400);
     }
 
     private static void charge(net.minecraft.world.level.block.entity.BlockEntity machine) {
         var tag = machine.saveWithoutMetadata();
-        tag.putDouble("ic2_energy", 600);
+        tag.putDouble("mhera_energy", 600);
         machine.load(tag);
     }
 
@@ -203,20 +203,20 @@ public final class FluidCellGameTests {
                                     && menu.getSlot(6).getItem().getCount() == 1
                                     && menu.getSlot(14).getItem().is(stack("fluid_cell").getItem())
                                     && menu.getSlot(14).getItem().getCount() == 8
-                                    && state.getCompound("ic2_input_fluid").getInt("Amount")
+                                    && state.getCompound("mhera_input_fluid").getInt("Amount")
                                             == 8000,
                             "Idle unpowered washer must fill eight whole cells and retain ninth");
                     menu.getSlot(0).set(stack("crushed_copper"));
                     state = washer.saveWithoutMetadata();
-                    state.putDouble("ic2_energy", 16000);
+                    state.putDouble("mhera_energy", 16000);
                     washer.load(state);
                 });
         helper.runAfterDelay(
                 19,
                 () -> {
                     var state = washer.saveWithoutMetadata();
-                    check(helper, state.getInt("ic2_progress") > 0, "Washer must actually start");
-                    state.putInt("ic2_progress", 499);
+                    check(helper, state.getInt("mhera_progress") > 0, "Washer must actually start");
+                    state.putInt("mhera_progress", 499);
                     washer.load(state);
                 });
         helper.runAfterDelay(
@@ -229,7 +229,7 @@ public final class FluidCellGameTests {
                             "One real job completed");
                     check(
                             helper,
-                            state.getCompound("ic2_input_fluid").getInt("Amount") == 7900,
+                            state.getCompound("mhera_input_fluid").getInt("Amount") == 7900,
                             "One job leaves 7900 mB");
                     check(
                             helper,
@@ -253,7 +253,7 @@ public final class FluidCellGameTests {
         menu.getSlot(0).set(crushed);
         menu.getSlot(6).set(stack("water_cell"));
         var initial = washer.saveWithoutMetadata();
-        initial.putDouble("ic2_energy", 16000);
+        initial.putDouble("mhera_energy", 16000);
         washer.load(initial);
         int[] batches = {0};
         int[] dryTicks = {0};
@@ -269,7 +269,7 @@ public final class FluidCellGameTests {
                                 "Correct product");
                         check(
                                 helper,
-                                state.getCompound("ic2_input_fluid").getInt("Amount")
+                                state.getCompound("mhera_input_fluid").getInt("Amount")
                                         == 1000 - done * 100,
                                 "Each batch consumes exactly 100 mB");
                         check(
@@ -286,15 +286,15 @@ public final class FluidCellGameTests {
                                 "Eleventh input must remain");
                         check(
                                 helper,
-                                state.getInt("ic2_progress") == 0,
+                                state.getInt("mhera_progress") == 0,
                                 "Eleventh batch must wait dry");
                         if (++dryTicks[0] == 8) helper.succeed();
-                    } else if (state.getInt("ic2_progress") > 0) {
+                    } else if (state.getInt("mhera_progress") > 0) {
                         // The separate native water-gate test observes an unshortened 500-tick job.
                         // Here accelerate progress only; every completion is still a native machine
                         // tick.
-                        state.putInt("ic2_progress", 499);
-                        state.putDouble("ic2_energy", 16000);
+                        state.putInt("mhera_progress", 499);
+                        state.putDouble("mhera_energy", 16000);
                         washer.load(state);
                     }
                 });
@@ -311,7 +311,7 @@ public final class FluidCellGameTests {
         menu.getSlot(0).set(stack("crushed_copper"));
         menu.getSlot(6).set(stack("lava_cell"));
         var state = washer.saveWithoutMetadata();
-        state.putDouble("ic2_energy", 16000);
+        state.putDouble("mhera_energy", 16000);
         washer.load(state);
         helper.runAfterDelay(
                 5,
@@ -326,7 +326,7 @@ public final class FluidCellGameTests {
                             "Wrong liquid returned a shell");
                     check(
                             helper,
-                            !washer.saveWithoutMetadata().contains("ic2_input_fluid"),
+                            !washer.saveWithoutMetadata().contains("mhera_input_fluid"),
                             "Wrong liquid filled washer");
                     menu.getSlot(6).set(stack("water_cell"));
                     menu.getSlot(14).set(new ItemStack(Items.STONE, 64));
@@ -340,7 +340,7 @@ public final class FluidCellGameTests {
                             "Blocked return consumed a cell");
                     check(
                             helper,
-                            !washer.saveWithoutMetadata().contains("ic2_input_fluid"),
+                            !washer.saveWithoutMetadata().contains("mhera_input_fluid"),
                             "Blocked return filled water");
                     menu.getSlot(14).set(ItemStack.EMPTY);
                     for (int i = 9; i <= 11; i++)
@@ -360,7 +360,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             washer.saveWithoutMetadata()
-                                            .getCompound("ic2_input_fluid")
+                                            .getCompound("mhera_input_fluid")
                                             .getInt("Amount")
                                     == 1000,
                             "Blocked products still permit prefill");
@@ -526,7 +526,7 @@ public final class FluidCellGameTests {
         place(helper, owner, pos, stack("semifluid_generator"));
         var generator = machine(helper, pos);
         var menu = ((MenuProvider) generator).createMenu(1, owner.getInventory(), owner);
-        var biogas = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("ic2", "biogas"));
+        var biogas = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("mhera", "biogas"));
         var fluid = new FluidStack(biogas, 1000);
         var port =
                 generator
@@ -548,9 +548,11 @@ public final class FluidCellGameTests {
                                             .orElseThrow(AssertionError::new)
                                             .getFluidInTank(0)
                                             .isEmpty()
-                                    && state.getCompound("ic2_input_fluid").getInt("Amount") > 1000
-                                    && state.getCompound("ic2_input_fluid").getInt("Amount") < 2000
-                                    && state.getDouble("ic2_energy") > 0,
+                                    && state.getCompound("mhera_input_fluid").getInt("Amount")
+                                            > 1000
+                                    && state.getCompound("mhera_input_fluid").getInt("Amount")
+                                            < 2000
+                                    && state.getDouble("mhera_energy") > 0,
                             "Both liters were filled and biogas was consumed");
                     helper.succeed();
                 });
@@ -573,20 +575,20 @@ public final class FluidCellGameTests {
                     var state = furnace.saveWithoutMetadata();
                     check(
                             helper,
-                            state.getCompound("ic2_input_fluid").getInt("Amount") == 8000
+                            state.getCompound("mhera_input_fluid").getInt("Amount") == 8000
                                     && menu.getSlot(4).getItem().getCount() == 1
                                     && menu.getSlot(13).getItem().getCount() == 8,
                             "Cold furnace without iron must prefill eight cells");
                     menu.getSlot(0).set(new ItemStack(Items.IRON_INGOT));
                     state = furnace.saveWithoutMetadata();
-                    state.putInt("ic2_heat", 60000);
+                    state.putInt("mhera_heat", 60000);
                     furnace.load(state);
                 });
         helper.runAfterDelay(
                 17,
                 () -> {
                     var current = furnace.saveWithoutMetadata();
-                    int remaining = current.getCompound("ic2_input_fluid").getInt("Amount");
+                    int remaining = current.getCompound("mhera_input_fluid").getInt("Amount");
                     check(
                             helper,
                             menu.getSlot(4).getItem().getCount() == 1
@@ -594,7 +596,7 @@ public final class FluidCellGameTests {
                                     && menu.getSlot(13).getItem().getCount() == 8
                                     && remaining > 7000
                                     && remaining < 8000
-                                    && current.getInt("ic2_progress") > 0,
+                                    && current.getInt("mhera_progress") > 0,
                             "Furnace consumed prefilled air");
                     helper.succeed();
                 });
@@ -624,7 +626,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             washer.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 7751
                                     && held.is(stack("fluid_cell").getItem())
@@ -636,7 +638,7 @@ public final class FluidCellGameTests {
                                     && menu.getSlot(14).getItem().isEmpty(),
                             "249 mB free preserves the entire 250 mB cell");
                     var state = washer.saveWithoutMetadata();
-                    state.getCompound("ic2_input_fluid").putInt("Amount", 7750);
+                    state.getCompound("mhera_input_fluid").putInt("Amount", 7750);
                     washer.load(state);
                 });
         helper.runAfterDelay(
@@ -646,7 +648,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             washer.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 8000
                                     && menu.getSlot(6).getItem().isEmpty()
@@ -679,7 +681,7 @@ public final class FluidCellGameTests {
         menu.getSlot(6).set(stack("water_cell"));
         menu.getSlot(0).set(stack("crushed_copper"));
         var initial = washer.saveWithoutMetadata();
-        initial.putDouble("ic2_energy", 16000);
+        initial.putDouble("mhera_energy", 16000);
         washer.load(initial);
         helper.runAfterDelay(
                 5,
@@ -687,11 +689,11 @@ public final class FluidCellGameTests {
                     var state = washer.saveWithoutMetadata();
                     check(
                             helper,
-                            state.getCompound("ic2_input_fluid").getInt("Amount") == 7100
+                            state.getCompound("mhera_input_fluid").getInt("Amount") == 7100
                                     && menu.getSlot(6).getItem().is(stack("water_cell").getItem())
-                                    && state.getInt("ic2_progress") > 0,
+                                    && state.getInt("mhera_progress") > 0,
                             "Cell waits while 900 mB is free and work is running");
-                    state.putInt("ic2_progress", 499);
+                    state.putInt("mhera_progress", 499);
                     washer.load(state);
                 });
         helper.runAfterDelay(
@@ -700,7 +702,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             washer.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 8000
                                     && menu.getSlot(9)
@@ -731,7 +733,7 @@ public final class FluidCellGameTests {
                 "Bottler starts with 7751 mB");
         menu.getSlot(1).set(filledCell(new FluidStack(Fluids.WATER, 250)));
         var initial = bottler.saveWithoutMetadata();
-        initial.putDouble("ic2_energy", 400);
+        initial.putDouble("mhera_energy", 400);
         bottler.load(initial);
         helper.runAfterDelay(
                 10,
@@ -740,7 +742,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             bottler.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 7751
                                     && held.is(stack("fluid_cell").getItem())
@@ -752,7 +754,7 @@ public final class FluidCellGameTests {
                                     && menu.getSlot(9).getItem().isEmpty(),
                             "Bottler must not partially drain 250 mB into a 249 mB gap");
                     var state = bottler.saveWithoutMetadata();
-                    state.getCompound("ic2_input_fluid").putInt("Amount", 7750);
+                    state.getCompound("mhera_input_fluid").putInt("Amount", 7750);
                     bottler.load(state);
                 });
         helper.runAfterDelay(
@@ -762,7 +764,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             bottler.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 8000
                                     && menu.getSlot(1).getItem().isEmpty()
@@ -794,7 +796,7 @@ public final class FluidCellGameTests {
                     core.relative(face), block("reactor_chamber").defaultBlockState());
         level.setBlockAndUpdate(core.above(2), block("reactor_fluid_port").defaultBlockState());
         var reactor = (com.industrialage.ia2.industrial.PowerNode) machine(helper, core);
-        var coolant = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("ic2", "coolant"));
+        var coolant = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("mhera", "coolant"));
         helper.runAfterDelay(
                 25,
                 () -> {
@@ -886,7 +888,7 @@ public final class FluidCellGameTests {
                     check(
                             helper,
                             heater.saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 10000
                                     && menu.getSlot(0).getItem().is(stack("lava_cell").getItem())
@@ -906,7 +908,7 @@ public final class FluidCellGameTests {
         place(helper, owner, pos, stack("semifluid_generator"));
         var generator = machine(helper, pos);
         var menu = ((MenuProvider) generator).createMenu(1, owner.getInventory(), owner);
-        var biogas = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("ic2", "biogas"));
+        var biogas = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("mhera", "biogas"));
         var port =
                 generator
                         .getCapability(
@@ -917,7 +919,7 @@ public final class FluidCellGameTests {
                 port.fill(new FluidStack(biogas, 9000), FluidAction.EXECUTE) == 9000,
                 "Native pipe filled nine liters of biogas");
         var state = generator.saveWithoutMetadata();
-        state.putDouble("ic2_energy", 16000);
+        state.putDouble("mhera_energy", 16000);
         generator.load(state);
         menu.getSlot(0).set(filledCell(new FluidStack(biogas, 1000)));
         helper.runAfterDelay(
@@ -926,8 +928,8 @@ public final class FluidCellGameTests {
                     var current = generator.saveWithoutMetadata();
                     check(
                             helper,
-                            current.getDouble("ic2_energy") == 16000
-                                    && current.getCompound("ic2_input_fluid").getInt("Amount")
+                            current.getDouble("mhera_energy") == 16000
+                                    && current.getCompound("mhera_input_fluid").getInt("Amount")
                                             == 10000
                                     && menu.getSlot(0).getItem().isEmpty()
                                     && menu.getSlot(9).getItem().is(stack("fluid_cell").getItem())
@@ -943,7 +945,7 @@ public final class FluidCellGameTests {
                             helper,
                             generator
                                                     .saveWithoutMetadata()
-                                                    .getCompound("ic2_input_fluid")
+                                                    .getCompound("mhera_input_fluid")
                                                     .getInt("Amount")
                                             == 10000
                                     && fluidAmount(menu.getSlot(0).getItem()) == 1000

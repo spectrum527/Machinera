@@ -86,7 +86,7 @@ final class NativeArmor {
     }
 
     private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath("ic2", path);
+        return Identifier.fromNamespaceAndPath("mhera", path);
     }
 
     private static final class SuitItem extends Item implements ArmorEffects.Wearable {

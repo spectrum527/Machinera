@@ -15,9 +15,9 @@ import net.minecraftforge.registries.RegistryObject;
 /** Defers IC2 block and item factories to their respective Forge register events. */
 public final class ForgeRegistry implements RegistryFacade {
     private final DeferredRegister<Block> blocks =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private final DeferredRegister<Item> items =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
 
     /** Attaches these two registration queues to this container's mod event bus. */
     public ForgeRegistry(IEventBus modBus) {

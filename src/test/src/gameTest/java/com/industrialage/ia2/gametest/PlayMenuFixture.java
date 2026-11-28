@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Owns a test-only server menu and command for the two-process client acceptance run. */
-@Mod("ic2_gametest")
+@Mod("mhera_gametest")
 public final class PlayMenuFixture implements IExtensionPoint {
     private Supplier<MenuType<SampleMenu>> type;
 
@@ -47,7 +47,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         if (!Boolean.getBoolean("ic2.qa.clientAcceptance")) {
             return;
         }
-        var menus = DeferredRegister.create(Registries.MENU, "ic2_gametest");
+        var menus = DeferredRegister.create(Registries.MENU, "mhera_gametest");
         type =
                 menus.register(
                         "session",
@@ -124,7 +124,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
 
     static MenuType<SampleMenu> menuType() {
         return ModList.get()
-                .getModContainerById("ic2_gametest")
+                .getModContainerById("mhera_gametest")
                 .orElseThrow()
                 .getCustomExtension(PlayMenuFixture.class)
                 .orElseThrow()
@@ -135,7 +135,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
     private static int values(CommandContext<CommandSourceStack> context) {
         var platform =
                 ModList.get()
-                        .getModContainerById("ic2")
+                        .getModContainerById("mhera")
                         .orElseThrow()
                         .getCustomExtension(NeoForgePlatform.class)
                         .orElseThrow()
@@ -160,7 +160,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         var pos = player.blockPosition().east(2);
         var block =
                 BuiltInRegistries.BLOCK
-                        .getOptional(ResourceLocation.parse("ic2:macerator"))
+                        .getOptional(ResourceLocation.parse("mhera:macerator"))
                         .orElseThrow();
         level.setBlockAndUpdate(pos, block.defaultBlockState());
         if (level.getBlockEntity(pos) instanceof IndustrialMachine machine) {
@@ -189,7 +189,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         var player = context.getSource().getPlayerOrException();
         var item =
                 BuiltInRegistries.ITEM
-                        .getOptional(ResourceLocation.parse("ic2:mining_laser"))
+                        .getOptional(ResourceLocation.parse("mhera:mining_laser"))
                         .orElseThrow();
         var stack = new ItemStack(item);
         stack.set(energyComponent(), 2_000.0);
@@ -206,7 +206,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         var source = receiver.north();
         var box =
                 BuiltInRegistries.BLOCK
-                        .getOptional(ResourceLocation.parse("ic2:batbox"))
+                        .getOptional(ResourceLocation.parse("mhera:batbox"))
                         .orElseThrow()
                         .defaultBlockState();
         level.setBlockAndUpdate(source, box.setValue(BlockStateProperties.FACING, Direction.SOUTH));
@@ -260,7 +260,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
     private static ItemStack equipment(String path) {
         return new ItemStack(
                 BuiltInRegistries.ITEM
-                        .getOptional(ResourceLocation.fromNamespaceAndPath("ic2", path))
+                        .getOptional(ResourceLocation.fromNamespaceAndPath("mhera", path))
                         .orElseThrow());
     }
 
@@ -269,7 +269,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         var key =
                 (DataComponentType<Double>)
                         BuiltInRegistries.DATA_COMPONENT_TYPE
-                                .getOptional(ResourceLocation.parse("ic2:eu"))
+                                .getOptional(ResourceLocation.parse("mhera:eu"))
                                 .orElseThrow();
         return key;
     }
@@ -280,7 +280,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         var equipment =
                 new ItemStack(
                         BuiltInRegistries.ITEM
-                                .getOptional(ResourceLocation.parse("ic2:electric_jetpack"))
+                                .getOptional(ResourceLocation.parse("mhera:electric_jetpack"))
                                 .orElseThrow());
         equipment.set(energyComponent(), 1_200.0);
         player.setItemSlot(EquipmentSlot.CHEST, equipment);

@@ -41,7 +41,9 @@ final class LavaInlet extends SnapshotJournal<int[]> implements ResourceHandler<
     private FluidResource resource(int slot) {
         return FluidResource.of(
                 WorkshopPlatform.fluid(
-                        geo() ? "minecraft:lava" : slot == 0 ? "ic2:coolant" : "ic2:hot_coolant",
+                        geo()
+                                ? "minecraft:lava"
+                                : slot == 0 ? "mhera:coolant" : "mhera:hot_coolant",
                         1));
     }
 

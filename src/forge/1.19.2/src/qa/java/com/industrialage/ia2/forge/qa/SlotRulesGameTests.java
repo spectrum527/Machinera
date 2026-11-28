@@ -9,7 +9,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Runs the native inventory regression on the Forge server. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class SlotRulesGameTests {
     private SlotRulesGameTests() {}

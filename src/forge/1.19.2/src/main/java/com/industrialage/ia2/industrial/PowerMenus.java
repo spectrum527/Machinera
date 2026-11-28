@@ -11,7 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 final class PowerMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
             DeferredRegister.create(
-                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "ic2");
+                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "mhera");
     private static final Map<String, Supplier<? extends MenuType<PowerMenu>>> MENUS =
             new HashMap<>();
 

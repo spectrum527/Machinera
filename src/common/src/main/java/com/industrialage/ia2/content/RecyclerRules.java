@@ -29,7 +29,7 @@ public final class RecyclerRules {
                     "minecraft:snowball",
                     "minecraft:snow",
                     "minecraft:snow_block",
-                    "ic2:wooden_scaffold");
+                    "mhera:wooden_scaffold");
 
     private RecyclerRules() {}
 
@@ -56,7 +56,7 @@ public final class RecyclerRules {
             return true;
         }
         return matchesTag != null
-                && (ProcessingMachine.matchesTagAlias("ic2:recycler_blacklist", matchesTag)
+                && (ProcessingMachine.matchesTagAlias("mhera:recycler_blacklist", matchesTag)
                         || ProcessingMachine.matchesTagAlias("c:glass_panes", matchesTag)
                         || ProcessingMachine.matchesTagAlias("c:rods/wooden", matchesTag));
     }
