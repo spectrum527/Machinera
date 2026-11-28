@@ -105,11 +105,11 @@ final class MachineInventory extends SimpleContainer implements ProcessingSlots 
         for (int index = 0; index < items.size(); index++) {
             setItem(index, items.get(index));
         }
-        completedFuel = ItemStack.of(tag.getCompound("ic2_fuel_return"));
+        completedFuel = ItemStack.of(tag.getCompound("mhera_fuel_return"));
         if (completedFuel.isEmpty() && index(Slot.FUEL) >= 0) {
             var fuel = stack(Slot.FUEL);
             if ((kind == MachineKind.IRON_FURNACE && fuel.is(Items.BUCKET))
-                    || "ic2:empty_fuel_can"
+                    || "mhera:empty_fuel_can"
                             .equals(
                                     String.valueOf(
                                             net.minecraftforge.registries.ForgeRegistries.ITEMS
@@ -126,7 +126,7 @@ final class MachineInventory extends SimpleContainer implements ProcessingSlots 
         }
         ContainerHelper.saveAllItems(tag, items);
         if (index(Slot.FUEL) >= 0 && isFuelProduct(stack(Slot.FUEL))) {
-            tag.put("ic2_fuel_return", completedFuel.save(new CompoundTag()));
+            tag.put("mhera_fuel_return", completedFuel.save(new CompoundTag()));
         }
     }
 

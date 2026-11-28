@@ -25,16 +25,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * Jade and WTHIT without linking any optional mod APIs.
  */
 final class Ic2ProbeData {
-    private static final String PRESENT = "ic2_probe";
-    private static final String EU_STORED = "ic2_eu";
-    private static final String EU_CAP = "ic2_eu_cap";
-    private static final String CONDUCTOR = "ic2_cable";
-    private static final String OUTPUT = "ic2_out";
-    private static final String HAS_OUTPUT = "ic2_has_out";
-    private static final String FLUIDS = "ic2_fluids";
-    private static final String ENTITY_BOAT = "ic2_boat";
-    private static final String HAS_BATTERY = "ic2_has_bat";
-    private static final String BATTERY_NAME = "ic2_bat_name";
+    private static final String PRESENT = "mhera_probe";
+    private static final String EU_STORED = "mhera_eu";
+    private static final String EU_CAP = "mhera_eu_cap";
+    private static final String CONDUCTOR = "mhera_cable";
+    private static final String OUTPUT = "mhera_out";
+    private static final String HAS_OUTPUT = "mhera_has_out";
+    private static final String FLUIDS = "mhera_fluids";
+    private static final String ENTITY_BOAT = "mhera_boat";
+    private static final String HAS_BATTERY = "mhera_has_bat";
+    private static final String BATTERY_NAME = "mhera_bat_name";
 
     private Ic2ProbeData() {}
 
@@ -84,22 +84,23 @@ final class Ic2ProbeData {
         if (cap > 0) {
             lines.add(
                     Component.translatable(
-                            "top.ic2.energy", eu(ProbeNbt.getDouble(tag, EU_STORED)), eu(cap)));
+                            "top.mhera.energy", eu(ProbeNbt.getDouble(tag, EU_STORED)), eu(cap)));
         }
         if (ProbeNbt.getBoolean(tag, CONDUCTOR)) {
-            lines.add(Component.translatable("top.ic2.conductor"));
+            lines.add(Component.translatable("top.mhera.conductor"));
         }
         for (var entry : ProbeNbt.getCompounds(tag, FLUIDS)) {
             lines.add(
                     Component.translatable(
-                            "top.ic2.fluid",
+                            "top.mhera.fluid",
                             ProbeNbt.getString(entry, "name"),
                             ProbeNbt.getInt(entry, "amount"),
                             ProbeNbt.getInt(entry, "cap")));
         }
         if (ProbeNbt.getBoolean(tag, HAS_OUTPUT)) {
             lines.add(
-                    Component.translatable("top.ic2.output", eu(ProbeNbt.getDouble(tag, OUTPUT))));
+                    Component.translatable(
+                            "top.mhera.output", eu(ProbeNbt.getDouble(tag, OUTPUT))));
         }
         return lines;
     }
@@ -119,11 +120,11 @@ final class Ic2ProbeData {
     static List<Component> readEntity(CompoundTag tag) {
         if (tag == null || !ProbeNbt.getBoolean(tag, ENTITY_BOAT)) return List.of();
         if (!ProbeNbt.getBoolean(tag, HAS_BATTERY)) {
-            return List.of(Component.translatable("top.ic2.no_rider_battery"));
+            return List.of(Component.translatable("top.mhera.no_rider_battery"));
         }
         return List.of(
                 Component.translatable(
-                        "top.ic2.rider_battery",
+                        "top.mhera.rider_battery",
                         ProbeNbt.getString(tag, BATTERY_NAME),
                         eu(ProbeNbt.getDouble(tag, EU_STORED)),
                         eu(ProbeNbt.getDouble(tag, EU_CAP))));

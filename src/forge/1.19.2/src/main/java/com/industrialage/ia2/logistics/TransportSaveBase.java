@@ -104,17 +104,17 @@ abstract class TransportSaveBase extends BlockEntity {
             return;
         }
         if (!node.cargo.isEmpty()) {
-            tag.put("ic2_cargo", node.cargo.save(new CompoundTag()));
+            tag.put("mhera_cargo", node.cargo.save(new CompoundTag()));
         }
         if (node.liquid != null && node.amount > 0) {
-            tag.put("ic2_fluid", node.liquid.stack(node.amount).writeToNBT(new CompoundTag()));
+            tag.put("mhera_fluid", node.liquid.stack(node.amount).writeToNBT(new CompoundTag()));
         }
         for (int i = 0; i < node.upgrades.getContainerSize(); i++)
             if (!node.upgrades.getItem(i).isEmpty())
                 tag.put("upgrade_" + i, node.upgrades.getItem(i).save(new CompoundTag()));
-        tag.putInt("ic2_closed", node.closed);
-        tag.putInt("ic2_pump_lv", node.lv);
-        tag.putInt("ic2_pump_mv", node.mv);
+        tag.putInt("mhera_closed", node.closed);
+        tag.putInt("mhera_pump_lv", node.lv);
+        tag.putInt("mhera_pump_mv", node.mv);
         if (node.hasNozzles()) {
             tag.putInt("nozzle_extraction", node.extractionNozzles);
             tag.putInt("nozzle_injection", node.injectionNozzles);
@@ -134,12 +134,12 @@ abstract class TransportSaveBase extends BlockEntity {
             node.upgrades.setItem(i, ItemStack.of(tag.getCompound("upgrade_" + i)));
         node.cargo =
                 node.spec.kind() == Kind.ITEM_PIPE
-                        ? ItemStack.of(tag.getCompound("ic2_cargo"))
+                        ? ItemStack.of(tag.getCompound("mhera_cargo"))
                         : ItemStack.EMPTY;
         var fluid =
                 node.spec.kind() == Kind.ITEM_PIPE
                         ? FluidStack.EMPTY
-                        : FluidStack.loadFluidStackFromNBT(tag.getCompound("ic2_fluid"));
+                        : FluidStack.loadFluidStackFromNBT(tag.getCompound("mhera_fluid"));
         if (node.cargo.getCount() > Math.min(node.spec.capacity(), node.cargo.getMaxStackSize())
                 || fluid.getAmount() > node.spec.capacity()) {
             throw new IllegalStateException(
@@ -147,9 +147,9 @@ abstract class TransportSaveBase extends BlockEntity {
         }
         node.liquid = fluid.isEmpty() ? null : new FluidKey(fluid);
         node.amount = fluid.getAmount();
-        node.closed = tag.getInt("ic2_closed") & SIDE_MASK;
-        node.lv = tag.getInt("ic2_pump_lv") & SIDE_MASK;
-        node.mv = tag.getInt("ic2_pump_mv") & SIDE_MASK & ~node.lv;
+        node.closed = tag.getInt("mhera_closed") & SIDE_MASK;
+        node.lv = tag.getInt("mhera_pump_lv") & SIDE_MASK;
+        node.mv = tag.getInt("mhera_pump_mv") & SIDE_MASK & ~node.lv;
         node.restoreNozzles(tag.getInt("nozzle_extraction"), tag.getInt("nozzle_injection"));
         node.externalIntakeFace =
                 node.spec.kind() == Kind.ITEM_PIPE && tag.contains("external_intake")

@@ -2,7 +2,7 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "ic2:night_vision"
+        "texture": "mhera:night_vision"
       }
     ]
   }

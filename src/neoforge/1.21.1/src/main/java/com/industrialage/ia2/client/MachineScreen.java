@@ -49,7 +49,7 @@ final class MachineScreen extends AuthoredScreen<MachineMenu> {
     }
 
     private Component redstoneMode() {
-        return Component.translatable("container.ic2.redstone_mode." + menu.redstoneMode());
+        return Component.translatable("container.mhera.redstone_mode." + menu.redstoneMode());
     }
 
     @Override

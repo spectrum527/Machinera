@@ -17,7 +17,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Tests the ordinary Forge player hand and block interaction paths for the native fluid cells. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class HeldFluidCellGameTests {
     private HeldFluidCellGameTests() {}

@@ -37,25 +37,25 @@ def profile(client):
     cases = [
         ("wooden_storage_box", 27, None),
         ("iron_storage_box", 45, "minecraft:diamond_pickaxe"),
-        ("personal_chest", 54, "ic2:wrench"),
+        ("personal_chest", 54, "mhera:wrench"),
     ]
     results = {}
     for name, size, tool in cases:
         label = name.replace("_storage_box", "").replace("personal_chest", "personal")
         mid, last = size // 2, size - 1
         payload = (f'Items:[{{Slot:0b,id:"minecraft:diamond",Count:2b}},'
-                   f'{{Slot:{mid}b,id:"minecraft:iron_sword",Count:1b,tag:{{Damage:7,ic2_qa_marker:123}}}},'
+                   f'{{Slot:{mid}b,id:"minecraft:iron_sword",Count:1b,tag:{{Damage:7,mhera_qa_marker:123}}}},'
                    f'{{Slot:{last}b,id:"minecraft:redstone",Count:17b}}]')
         session.command("clear P2Tester")
         session.command("tp P2Tester 29.5 90 23.5")
-        session.command(f"setblock {POS} ic2:{name}")
+        session.command(f"setblock {POS} mhera:{name}")
         session.command(f"data merge block {POS} {{{payload}}}")
         if name == "personal_chest":
             session.command(f"data modify block {POS} owner set from entity P2Tester UUID")
         if tool:
             session.command(f"item replace entity P2Tester hotbar.0 with {tool}")
-        require(session, label + "_setup", f"if block {POS} ic2:{name} if data block {POS} {{{payload}}}")
-        client.check(label + "-loaded", lambda state: state.get("storageBlock") == "ic2:" + name)
+        require(session, label + "_setup", f"if block {POS} mhera:{name} if data block {POS} {{{payload}}}")
+        client.check(label + "-loaded", lambda state: state.get("storageBlock") == "mhera:" + name)
         if tool:
             client.check(label + "-tool", lambda state: any(i["item"] == tool for i in state.get("storageHotbar", [])))
             client.act("storage-select:" + tool)
@@ -64,7 +64,7 @@ def profile(client):
         client.act("storage-wrench" if name == "personal_chest" else "storage-mine")
         client.check(label + "-removed-by-client", lambda state: state.get("storageBlock") == "minecraft:air"
                      and not state.get("storageMining"), timeout=100)
-        expected = '{Item:{id:"ic2:' + name + '",Count:1b,tag:{BlockEntityTag:{' + payload + '}}}}'
+        expected = '{Item:{id:"mhera:' + name + '",Count:1b,tag:{BlockEntityTag:{' + payload + '}}}}'
         deadline = time.monotonic() + 30
         marker = "IC2_STORAGE_" + label.upper() + "_DROP"
         while time.monotonic() < deadline:
@@ -76,17 +76,17 @@ def profile(client):
         else:
             raise AssertionError(f"{label}: expected exactly one packed item entity with all NBT")
         session.command("tp P2Tester 29.5 90 25.5")
-        client.check(label + "-picked-up", lambda state: any(item["item"] == "ic2:" + name
+        client.check(label + "-picked-up", lambda state: any(item["item"] == "mhera:" + name
                      and item["count"] == 1 for item in state.get("storageHotbar", [])))
         require(session, label + "_no_scattered_items",
                 f"positioned {POS} unless entity @e[type=minecraft:item,distance=..4]")
         session.command("tp P2Tester 29.5 90 23.5")
-        client.act("storage-select:ic2:" + name)
+        client.act("storage-select:mhera:" + name)
         time.sleep(.5)
         client.act("storage-place")
-        client.check(label + "-replaced", lambda state: state.get("storageBlock") == "ic2:" + name)
+        client.check(label + "-replaced", lambda state: state.get("storageBlock") == "mhera:" + name)
         require(session, label + "_contents",
-                f"if data block {POS} {{{payload}}} unless data entity P2Tester {{Inventory:[{{id:\"ic2:{name}\"}}]}}")
+                f"if data block {POS} {{{payload}}} unless data entity P2Tester {{Inventory:[{{id:\"mhera:{name}\"}}]}}")
         if name == "personal_chest":
             for index in range(4):
                 session.command(f"execute store result score #owner{index} storageqa run data get block {POS} owner[{index}]")

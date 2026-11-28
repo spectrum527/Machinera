@@ -13,12 +13,12 @@ final class ProgressPlatform {
         var server = player.getServer();
         if (server == null) return;
         var item = BuiltInRegistries.ITEM.getKey(tool.getItem());
-        if (item == null || !item.getNamespace().equals("ic2")) return;
+        if (item == null || !item.getNamespace().equals("mhera")) return;
         var advancement =
                 server.getAdvancements()
                         .get(
                                 ResourceLocation.fromNamespaceAndPath(
-                                        "ic2", "industry/tools/powered_hit"));
+                                        "mhera", "industry/tools/powered_hit"));
         if (advancement == null) return;
         String criterion = "hit_" + item.getPath();
         if (advancement.value().criteria().containsKey(criterion)) {

@@ -18,11 +18,11 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class WorldPlatform {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final List<RegistryObject<Block>> PLOTS = new ArrayList<>();
     private static final List<RegistryObject<Block>> DEVICES = new ArrayList<>();
     private static final List<String> SUPPLIES =
@@ -129,7 +129,7 @@ public final class WorldPlatform {
         for (String product :
                 List.of("weed", "hops", "coffee_beans", "oil_berry", "terra_wart", "milk_wart")) {
             net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(
-                    WorldNative.item("ic2:" + product), 0.65F);
+                    WorldNative.item("mhera:" + product), 0.65F);
         }
     }
 

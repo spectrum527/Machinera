@@ -17,7 +17,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Binds the sound registry to the loader and limits playback code to the physical client. */
 public final class SoundPlatform {
     private static final DeferredRegister<SoundEvent> SOUNDS =
-            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, "ic2");
+            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, "mhera");
     private static final Map<String, Supplier<SoundEvent>> EVENTS = new HashMap<>();
 
     private SoundPlatform() {}
@@ -41,7 +41,7 @@ public final class SoundPlatform {
                                                             new SoundEvent(
                                                                     ResourceLocation
                                                                             .fromNamespaceAndPath(
-                                                                                    "ic2",
+                                                                                    "mhera",
                                                                                     path)))));
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException(e);

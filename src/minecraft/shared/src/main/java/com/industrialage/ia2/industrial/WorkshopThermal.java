@@ -6,10 +6,10 @@ import net.minecraft.server.level.ServerLevel;
 /** Thermal fluid processors and canonical fluid-tag equivalence checks shared across loaders. */
 public final class WorkshopThermal {
     static final String WATER = "minecraft:water";
-    static final String DISTILLED = "ic2:distilled_water";
-    static final String STEAM = "ic2:steam";
-    static final String SUPERHEATED = "ic2:superheated_steam";
-    private static final String BIOGAS = "ic2:biogas";
+    static final String DISTILLED = "mhera:distilled_water";
+    static final String STEAM = "mhera:steam";
+    static final String SUPERHEATED = "mhera:superheated_steam";
+    private static final String BIOGAS = "mhera:biogas";
 
     private WorkshopThermal() {}
 
@@ -61,7 +61,7 @@ public final class WorkshopThermal {
     }
 
     static boolean isCreosote(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:creosote", "c:creosote");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:creosote", "c:creosote");
     }
 
     static boolean isLava(String fluid) {
@@ -69,27 +69,27 @@ public final class WorkshopThermal {
     }
 
     static boolean isPahoehoeLava(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:pahoehoe_lava", "c:pahoehoe_lava");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:pahoehoe_lava", "c:pahoehoe_lava");
     }
 
     static boolean isBiomass(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:biomass", "c:biomass");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:biomass", "c:biomass");
     }
 
     static boolean isCoolant(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:coolant", "c:coolant");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:coolant", "c:coolant");
     }
 
     static boolean isHotCoolant(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:hot_coolant", "c:hot_coolant");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:hot_coolant", "c:hot_coolant");
     }
 
     static boolean isAir(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:air", "c:air");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:air", "c:air");
     }
 
     static boolean isUuMatter(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "ic2:uu_matter", "c:uu_matter");
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:uu_matter", "c:uu_matter");
     }
 
     /**
@@ -109,18 +109,19 @@ public final class WorkshopThermal {
             case STEAM -> isSteam(fluid);
             case SUPERHEATED -> isSuperheatedSteam(fluid);
             case BIOGAS -> isBiogas(fluid);
-            case "ic2:creosote" -> isCreosote(fluid);
+            case "mhera:creosote" -> isCreosote(fluid);
             case "minecraft:lava" -> isLava(fluid);
-            case "ic2:pahoehoe_lava" -> isPahoehoeLava(fluid);
-            case "ic2:biomass" -> isBiomass(fluid);
-            case "ic2:coolant" -> isCoolant(fluid);
-            case "ic2:hot_coolant" -> isHotCoolant(fluid);
-            case "ic2:air" -> isAir(fluid);
-            case "ic2:uu_matter" -> isUuMatter(fluid);
-            case "ic2:weed_ex" -> WorkshopPlatform.fluidMatches(fluid, "ic2:weed_ex", "c:weed_ex");
-            case "ic2:construction_foam" ->
+            case "mhera:pahoehoe_lava" -> isPahoehoeLava(fluid);
+            case "mhera:biomass" -> isBiomass(fluid);
+            case "mhera:coolant" -> isCoolant(fluid);
+            case "mhera:hot_coolant" -> isHotCoolant(fluid);
+            case "mhera:air" -> isAir(fluid);
+            case "mhera:uu_matter" -> isUuMatter(fluid);
+            case "mhera:weed_ex" ->
+                    WorkshopPlatform.fluidMatches(fluid, "mhera:weed_ex", "c:weed_ex");
+            case "mhera:construction_foam" ->
                     WorkshopPlatform.fluidMatches(
-                            fluid, "ic2:construction_foam", "c:construction_foam");
+                            fluid, "mhera:construction_foam", "c:construction_foam");
             case WorkshopDevices.HYDROGEN ->
                     WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.HYDROGEN, "c:hydrogen");
             case WorkshopDevices.OXYGEN ->
@@ -150,7 +151,7 @@ public final class WorkshopThermal {
     private static int pellets(WorkshopNode node) {
         int pellets = 0;
         for (int slot = 0; slot < node.kind.inputs(node.mode); slot++) {
-            if (WorkshopPlatform.itemId(node.inventory.getItem(slot)).equals("ic2:rtg_pellet")) {
+            if (WorkshopPlatform.itemId(node.inventory.getItem(slot)).equals("mhera:rtg_pellet")) {
                 pellets++;
             }
         }
@@ -197,7 +198,7 @@ public final class WorkshopThermal {
             return false;
         }
         boolean fertilize = node.cycles == 24;
-        var fertilizer = WorkshopPlatform.stack("ic2:fertilizer", 1);
+        var fertilizer = WorkshopPlatform.stack("mhera:fertilizer", 1);
         if (fertilize && (fertilizer.isEmpty() || !node.canOutputTo(0, fertilizer))) {
             return false;
         }
@@ -255,10 +256,10 @@ public final class WorkshopThermal {
         }
         int able = Math.min(maximum, 100 - node.auxiliaryUnits);
         int required = Math.max(0, (able - node.heat + 9) / 10);
-        int water = Math.min(node.inlet.amount, node.outlet.fill("ic2:coolant", required, true));
+        int water = Math.min(node.inlet.amount, node.outlet.fill("mhera:coolant", required, true));
         if (water > 0) {
             node.inlet.drain(water, false);
-            node.outlet.fill("ic2:coolant", water, false);
+            node.outlet.fill("mhera:coolant", water, false);
             node.heat += water * 10;
         }
         int heat = Math.min(able, node.heat);

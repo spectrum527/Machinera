@@ -17,21 +17,21 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
     /** Reads upgrade counts from a host inventory by qualified item ID. */
     public static ProcessingUpgrades count(ToIntFunction<String> total) {
         return new ProcessingUpgrades(
-                total.applyAsInt("ic2:overclocker_upgrade"),
-                total.applyAsInt("ic2:transformer_upgrade"),
-                total.applyAsInt("ic2:energy_storage_upgrade"));
+                total.applyAsInt("mhera:overclocker_upgrade"),
+                total.applyAsInt("mhera:transformer_upgrade"),
+                total.applyAsInt("mhera:energy_storage_upgrade"));
     }
 
     /** Whether a basic single-item electric processor accepts this upgrade type. */
     public static boolean accepts(String id) {
         return switch (id) {
-            case "ic2:overclocker_upgrade",
-                    "ic2:transformer_upgrade",
-                    "ic2:energy_storage_upgrade",
-                    "ic2:ejector_upgrade",
-                    "ic2:advanced_ejector_upgrade",
-                    "ic2:pulling_upgrade",
-                    "ic2:advanced_pulling_upgrade" ->
+            case "mhera:overclocker_upgrade",
+                    "mhera:transformer_upgrade",
+                    "mhera:energy_storage_upgrade",
+                    "mhera:ejector_upgrade",
+                    "mhera:advanced_ejector_upgrade",
+                    "mhera:pulling_upgrade",
+                    "mhera:advanced_pulling_upgrade" ->
                     true;
             default -> false;
         };

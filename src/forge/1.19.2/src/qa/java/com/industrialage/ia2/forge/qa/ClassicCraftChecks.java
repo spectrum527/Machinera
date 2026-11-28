@@ -17,7 +17,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Submit the observed Classic and survival-access patterns through a vanilla server crafting grid.
  */
-@net.minecraftforge.gametest.GameTestHolder("ic2_qa")
+@net.minecraftforge.gametest.GameTestHolder("mhera_qa")
 @net.minecraftforge.gametest.PrefixGameTestTemplate(false)
 public final class ClassicCraftChecks {
     @net.minecraft.gametest.framework.GameTest(template = "smoke")
@@ -33,7 +33,7 @@ public final class ClassicCraftChecks {
                 level,
                 path ->
                         net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
-                                new net.minecraft.resources.ResourceLocation("ic2", path)));
+                                new net.minecraft.resources.ResourceLocation("mhera", path)));
         check.accept("all-1024-physical-pipe-shapes", true);
         var player = FakePlayerFactory.getMinecraft(level);
         var source =
@@ -73,7 +73,7 @@ public final class ClassicCraftChecks {
                 var actual = grid.getSlot(0).getItem();
                 check.accept(
                         "craft-" + result,
-                        actual.is(sample("ic2:" + result).getItem())
+                        actual.is(sample("mhera:" + result).getItem())
                                 && actual.getCount() == recipe.get("count").getAsInt());
             }
         } catch (java.io.IOException e) {
@@ -83,14 +83,14 @@ public final class ClassicCraftChecks {
 
     private static ItemStack sampleIngredient(String output, String id) {
         // The observed layouts are retained, with the native shell required by this release.
-        if (id.equals("ic2:empty_cell")) {
+        if (id.equals("mhera:empty_cell")) {
             id =
                     switch (output) {
                         case "near_depleted_uranium",
                                 "bio_cell",
                                 "hydrated_coal_cell",
                                 "weed_ex_cell" ->
-                                "ic2:fluid_cell";
+                                "mhera:fluid_cell";
                         default -> id;
                     };
         }

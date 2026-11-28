@@ -72,7 +72,7 @@ final class CraftingTool extends Item {
 
                 @Override
                 public String getName() {
-                    return "ic2:bronze";
+                    return "mhera:bronze";
                 }
 
                 @Override

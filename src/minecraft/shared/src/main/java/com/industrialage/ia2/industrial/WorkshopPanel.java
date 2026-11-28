@@ -165,9 +165,9 @@ final class WorkshopPanel {
         var item =
                 WorkshopPlatform.stack(
                         switch (menu.mode()) {
-                            case 1 -> "ic2:copper_plate";
-                            case 2 -> "ic2:cutter";
-                            default -> "ic2:copper_cable";
+                            case 1 -> "mhera:copper_plate";
+                            case 2 -> "mhera:cutter";
+                            default -> "mhera:copper_cable";
                         },
                         1);
         return new ModePicture(item, area.x() + 3, area.y() + 3);
@@ -333,6 +333,6 @@ final class WorkshopPanel {
     }
 
     private static Component label(String key, Object... args) {
-        return Component.translatable("gui.ic2.workshop." + key, args);
+        return Component.translatable("gui.mhera.workshop." + key, args);
     }
 }

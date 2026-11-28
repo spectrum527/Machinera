@@ -62,25 +62,25 @@ abstract class WorkshopSaveBase extends BlockEntity {
             items.set(slot, node.inventory.getItem(slot));
         }
         ContainerHelper.saveAllItems(tag, items, registries);
-        tag.putDouble("ic2_energy", node.energy);
-        tag.putInt("ic2_heat", node.heat);
-        tag.putInt("ic2_heat_fuel", node.heatFuelTicks);
+        tag.putDouble("mhera_energy", node.energy);
+        tag.putInt("mhera_heat", node.heat);
+        tag.putInt("mhera_heat_fuel", node.heatFuelTicks);
         if (node.inventory.isFuelProduct(node.inventory.getItem(0)))
-            tag.put("ic2_fuel_return", node.completedFuel.saveOptional(registries));
-        tag.putBoolean("ic2_coal_ash", node.solidProducesAsh);
-        tag.putInt("ic2_progress", node.progress);
-        tag.putInt("ic2_work_duration", node.cycleDuration);
-        tag.putInt("ic2_mode", node.mode);
-        tag.putInt("ic2_cycle_count", node.cycles);
-        tag.putInt("ic2_rotor_wear_ticks", node.rotorWearTicks);
-        tag.putInt("ic2_fractional_matter", node.fractionalMatter);
-        tag.putInt("ic2_amplifier", node.amplifier);
-        tag.putString("ic2_recipe", node.lastRecipe);
-        saveTank(tag, "ic2_input_fluid", node.inlet);
+            tag.put("mhera_fuel_return", node.completedFuel.saveOptional(registries));
+        tag.putBoolean("mhera_coal_ash", node.solidProducesAsh);
+        tag.putInt("mhera_progress", node.progress);
+        tag.putInt("mhera_work_duration", node.cycleDuration);
+        tag.putInt("mhera_mode", node.mode);
+        tag.putInt("mhera_cycle_count", node.cycles);
+        tag.putInt("mhera_rotor_wear_ticks", node.rotorWearTicks);
+        tag.putInt("mhera_fractional_matter", node.fractionalMatter);
+        tag.putInt("mhera_amplifier", node.amplifier);
+        tag.putString("mhera_recipe", node.lastRecipe);
+        saveTank(tag, "mhera_input_fluid", node.inlet);
         if (node.outlet != node.inlet) {
-            saveTank(tag, "ic2_output_fluid", node.outlet);
+            saveTank(tag, "mhera_output_fluid", node.outlet);
         }
-        saveTank(tag, "ic2_byproduct_fluid", node.byproduct);
+        saveTank(tag, "mhera_byproduct_fluid", node.byproduct);
     }
 
     private static void saveTank(CompoundTag tag, String field, WorkshopNode.Tank tank) {
@@ -101,30 +101,30 @@ abstract class WorkshopSaveBase extends BlockEntity {
         for (int slot = 0; slot < items.size(); slot++) {
             node.inventory.setItem(slot, items.get(slot));
         }
-        double stored = tag.getDouble("ic2_energy");
+        double stored = tag.getDouble("mhera_energy");
         node.energy = Double.isFinite(stored) ? Math.max(0, stored) : 0;
-        node.heat = Math.max(0, tag.getInt("ic2_heat"));
-        node.heatFuelTicks = Math.max(0, tag.getInt("ic2_heat_fuel"));
+        node.heat = Math.max(0, tag.getInt("mhera_heat"));
+        node.heatFuelTicks = Math.max(0, tag.getInt("mhera_heat_fuel"));
         node.completedFuel =
-                ItemStack.parseOptional(registries, tag.getCompound("ic2_fuel_return"));
+                ItemStack.parseOptional(registries, tag.getCompound("mhera_fuel_return"));
         if (node.completedFuel.isEmpty()
                 && node.kind == WorkshopKind.SOLID_HEAT
                 && node.inventory.getItem(0).is(net.minecraft.world.item.Items.BUCKET))
             node.completedFuel = node.inventory.getItem(0).copy();
-        node.solidProducesAsh = tag.getBoolean("ic2_coal_ash");
-        node.progress = Math.max(0, tag.getInt("ic2_progress"));
-        node.mode = Math.floorMod(tag.getInt("ic2_mode"), node.kind.modes());
-        node.cycles = Math.max(0, tag.getInt("ic2_cycle_count"));
-        node.rotorWearTicks = Math.floorMod(Math.max(0, tag.getInt("ic2_rotor_wear_ticks")), 20);
-        node.amplifier = Math.max(0, tag.getInt("ic2_amplifier"));
-        node.fractionalMatter = Math.max(0, tag.getInt("ic2_fractional_matter"));
-        node.cycleDuration = Math.max(0, tag.getInt("ic2_work_duration"));
-        node.lastRecipe = tag.getString("ic2_recipe");
-        loadTank(tag, "ic2_input_fluid", node.inlet);
+        node.solidProducesAsh = tag.getBoolean("mhera_coal_ash");
+        node.progress = Math.max(0, tag.getInt("mhera_progress"));
+        node.mode = Math.floorMod(tag.getInt("mhera_mode"), node.kind.modes());
+        node.cycles = Math.max(0, tag.getInt("mhera_cycle_count"));
+        node.rotorWearTicks = Math.floorMod(Math.max(0, tag.getInt("mhera_rotor_wear_ticks")), 20);
+        node.amplifier = Math.max(0, tag.getInt("mhera_amplifier"));
+        node.fractionalMatter = Math.max(0, tag.getInt("mhera_fractional_matter"));
+        node.cycleDuration = Math.max(0, tag.getInt("mhera_work_duration"));
+        node.lastRecipe = tag.getString("mhera_recipe");
+        loadTank(tag, "mhera_input_fluid", node.inlet);
         if (node.outlet != node.inlet) {
-            loadTank(tag, "ic2_output_fluid", node.outlet);
+            loadTank(tag, "mhera_output_fluid", node.outlet);
         }
-        loadTank(tag, "ic2_byproduct_fluid", node.byproduct);
+        loadTank(tag, "mhera_byproduct_fluid", node.byproduct);
     }
 
     private static void loadTank(CompoundTag root, String field, WorkshopNode.Tank tank) {

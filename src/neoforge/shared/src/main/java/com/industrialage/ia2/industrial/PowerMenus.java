@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Each native menu type carries its physical layout to both sides of the connection. */
 final class PowerMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, "mhera");
     private static final Map<String, Supplier<? extends MenuType<PowerMenu>>> MENUS =
             new HashMap<>();
 

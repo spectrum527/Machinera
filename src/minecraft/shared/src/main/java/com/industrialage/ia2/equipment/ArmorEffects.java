@@ -44,7 +44,7 @@ public final class ArmorEffects {
         if (rating != null) {
             tooltip.add(
                     Component.translatable(
-                            "item.ic2.armor.charge",
+                            "item.mhera.armor.charge",
                             (long) ArmorPlatform.energy(stack),
                             rating.capacity,
                             rating.tier));

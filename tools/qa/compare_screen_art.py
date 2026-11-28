@@ -51,8 +51,8 @@ def audit(root, record, source):
     atlas = record.get('atlas') or geometry.get('atlas')
     if not atlas:
         raise ValueError(f'{image}: missing atlas')
-    atlas = atlas.removeprefix('ic2:').removeprefix('textures/gui/').removesuffix('.png')
-    texture = root / 'assets/ic2/textures/gui' / (atlas + '.png')
+    atlas = atlas.removeprefix('mhera:').removeprefix('textures/gui/').removesuffix('.png')
+    texture = root / 'assets/mhera/textures/gui' / (atlas + '.png')
     sheet = Image.open(texture).convert('RGBA')
     screenshot = Image.open(image).convert('RGB')
     w, h = record.get('authoredSize') or (geometry['width'], geometry['height'])

@@ -83,18 +83,19 @@ public final class ForgeClient {
                                 () -> {
                                     ItemProperties.register(
                                             ForgeContent.battery(),
-                                            ResourceLocation.fromNamespaceAndPath("ic2", "charge"),
+                                            ResourceLocation.fromNamespaceAndPath(
+                                                    "mhera", "charge"),
                                             (stack, world, holder, seed) ->
                                                     ForgeContent.batteryCharge(stack));
                                     var charged =
                                             ResourceLocation.fromNamespaceAndPath(
-                                                    "ic2", "quantum_charged");
+                                                    "mhera", "quantum_charged");
                                     for (var piece : PortableEquipment.CATALOG) {
                                         if (!piece.path.startsWith("quantum_")) continue;
                                         var item =
                                                 ForgeRegistries.ITEMS.getValue(
                                                         ResourceLocation.fromNamespaceAndPath(
-                                                                "ic2", piece.path));
+                                                                "mhera", piece.path));
                                         ItemProperties.register(
                                                 item,
                                                 charged,
@@ -118,7 +119,7 @@ public final class ForgeClient {
     private void registerKey(RegisterKeyMappingsEvent event) {
         statusKey =
                 new KeyMapping(
-                        "key.ic2.open_status",
+                        "key.mhera.open_status",
                         KeyConflictContext.IN_GAME,
                         InputConstants.UNKNOWN,
                         KeyMapping.CATEGORY_MISC);

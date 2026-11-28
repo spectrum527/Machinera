@@ -27,7 +27,7 @@ final class PlayMenuFixture {
 
     /** Installs this fixture only in the explicitly selected development profile. */
     PlayMenuFixture(IEventBus bus) {
-        var menus = DeferredRegister.create(ForgeRegistries.MENU_TYPES, "ic2_qa");
+        var menus = DeferredRegister.create(ForgeRegistries.MENU_TYPES, "mhera_qa");
         type =
                 menus.register(
                         "session",
@@ -64,7 +64,7 @@ final class PlayMenuFixture {
     private static int values(CommandContext<CommandSourceStack> context) {
         var platform =
                 ModList.get()
-                        .getModContainerById("ic2")
+                        .getModContainerById("mhera")
                         .orElseThrow()
                         .getCustomExtension(ForgePlatform.class)
                         .orElseThrow()

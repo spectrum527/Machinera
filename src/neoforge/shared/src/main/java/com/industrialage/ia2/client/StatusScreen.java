@@ -22,7 +22,7 @@ public final class StatusScreen extends Screen {
     private boolean sendRejected;
 
     StatusScreen(StatusResources resources, EchoProtocol echo) {
-        super(Component.translatable("screen.ic2.status"));
+        super(Component.translatable("screen.mhera.status"));
         this.resources = resources;
         this.echo = echo;
     }
@@ -37,7 +37,7 @@ public final class StatusScreen extends Screen {
         testConnection =
                 layout.addChild(
                         Button.builder(
-                                        Component.translatable("screen.ic2.test_connection"),
+                                        Component.translatable("screen.mhera.test_connection"),
                                         button -> requestEcho())
                                 .build());
         testConnection.active = connected();
@@ -94,17 +94,17 @@ public final class StatusScreen extends Screen {
         return resources
                 .message()
                 .<Component>map(Component::literal)
-                .orElseGet(() -> Component.translatable("screen.ic2.resource_unavailable"));
+                .orElseGet(() -> Component.translatable("screen.mhera.resource_unavailable"));
     }
 
     private Component echoMessage() {
         if (sendRejected || !connected()) {
-            return Component.translatable("screen.ic2.echo_unavailable");
+            return Component.translatable("screen.mhera.echo_unavailable");
         }
         var reply = echo.lastReply();
         return reply.isPresent()
-                ? Component.translatable("screen.ic2.echo_reply", reply.getAsLong())
-                : Component.translatable("screen.ic2.echo_none");
+                ? Component.translatable("screen.mhera.echo_reply", reply.getAsLong())
+                : Component.translatable("screen.mhera.echo_none");
     }
 
     private void requestEcho() {

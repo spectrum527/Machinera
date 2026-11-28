@@ -59,15 +59,15 @@
     ],
     "slots": 94,
     "setup": [
-      "fill 2 98 -2 6 102 2 ic2:reactor_vessel hollow",
-      "setblock 4 100 0 ic2:nuclear_reactor",
-      "setblock 3 100 0 ic2:reactor_chamber",
-      "setblock 5 100 0 ic2:reactor_chamber",
-      "setblock 4 99 0 ic2:reactor_chamber",
-      "setblock 4 101 0 ic2:reactor_chamber",
-      "setblock 4 100 -1 ic2:reactor_chamber",
-      "setblock 4 100 1 ic2:reactor_chamber",
-      "setblock {target} ic2:reactor_access_hatch"
+      "fill 2 98 -2 6 102 2 mhera:reactor_vessel hollow",
+      "setblock 4 100 0 mhera:nuclear_reactor",
+      "setblock 3 100 0 mhera:reactor_chamber",
+      "setblock 5 100 0 mhera:reactor_chamber",
+      "setblock 4 99 0 mhera:reactor_chamber",
+      "setblock 4 101 0 mhera:reactor_chamber",
+      "setblock 4 100 -1 mhera:reactor_chamber",
+      "setblock 4 100 1 mhera:reactor_chamber",
+      "setblock {target} mhera:reactor_access_hatch"
     ]
   },
   {

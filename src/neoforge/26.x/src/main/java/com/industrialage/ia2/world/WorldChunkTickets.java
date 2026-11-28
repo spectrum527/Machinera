@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 final class WorldChunkTickets {
     private static final DeferredRegister<TicketType> TYPES =
-            DeferredRegister.create(Registries.TICKET_TYPE, "ic2");
+            DeferredRegister.create(Registries.TICKET_TYPE, "mhera");
     private static final java.util.function.Supplier<TicketType> LEASE =
             TYPES.register(
                     "world_loader",

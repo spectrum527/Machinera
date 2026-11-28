@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 
 /** Screen coordinates shared by the native container and the four clients. */
 final class WorkshopLayout {
-    private static final String RESOURCE = "/assets/ic2/gui/workshop-layouts.json";
+    private static final String RESOURCE = "/assets/mhera/gui/workshop-layouts.json";
     private static final Map<WorkshopKind, WorkshopLayout> LAYOUTS = load();
 
     final String atlas;
@@ -211,7 +211,7 @@ final class WorkshopLayout {
         }
 
         private static Component workshop(String key) {
-            return Component.translatable("gui.ic2.workshop." + key);
+            return Component.translatable("gui.mhera.workshop." + key);
         }
     }
 }

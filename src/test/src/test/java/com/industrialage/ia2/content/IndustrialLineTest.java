@@ -29,7 +29,7 @@ class IndustrialLineTest {
         for (int index = -1; index <= 8; index++) {
             int expected = Math.floorMod(index, names.size());
             assertEquals(
-                    "item.ic2.mining_laser.mode." + names.get(expected),
+                    "item.mhera.mining_laser.mode." + names.get(expected),
                     MiningLaserModes.translationKey(index));
             assertEquals(energy.get(expected).intValue(), MiningLaserModes.get(index).cost());
             assertEquals((expected + 1) % names.size(), MiningLaserModes.next(index));
@@ -118,7 +118,7 @@ class IndustrialLineTest {
             var machine = new ProcessingMachine(path);
             var r =
                     ProcessingMachine.recipe(
-                            path, path.equals("extractor") ? "ic2:resin" : "minecraft:snowball");
+                            path, path.equals("extractor") ? "mhera:resin" : "minecraft:snowball");
             assertEquals(1200, machine.receive(2000));
             assertFalse(machine.tick(r, r.inputCount() - 1, 64));
             assertFalse(machine.tick(r, r.inputCount(), r.outputCount() - 1));

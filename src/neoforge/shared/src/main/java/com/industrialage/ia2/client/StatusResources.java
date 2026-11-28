@@ -12,7 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 final class StatusResources extends SimplePreparableReloadListener<Optional<String>> {
-    static final String ID = "ic2:status/client.json";
+    static final String ID = "mhera:status/client.json";
     private static final Logger LOG = LoggerFactory.getLogger(StatusResources.class);
 
     @FunctionalInterface
@@ -55,7 +55,7 @@ final class StatusResources extends SimplePreparableReloadListener<Optional<Stri
             }
             return Optional.of(value);
         } catch (IOException | IllegalStateException failure) {
-            LOG.warn("Failed to load IC2 client status resource {}", ID, failure);
+            LOG.warn("Failed to load Machinera client status resource {}", ID, failure);
             return Optional.empty();
         }
     }
@@ -65,7 +65,10 @@ final class StatusResources extends SimplePreparableReloadListener<Optional<Stri
             Optional<String> prepared, ResourceManager manager, ProfilerFiller profiler) {
         if (prepared.isPresent()) {
             message = prepared;
-            LOG.info("Applied IC2 client status resource {} with message {}", ID, prepared.get());
+            LOG.info(
+                    "Applied Machinera client status resource {} with message {}",
+                    ID,
+                    prepared.get());
         }
     }
 }

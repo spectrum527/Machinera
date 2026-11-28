@@ -30,7 +30,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Wraps normal shaped and shapeless recipes with native cell-content checks and remainders. */
 final class CellRecipes {
     private static final DeferredRegister<RecipeSerializer<?>> REGISTRY =
-            DeferredRegister.create(Registries.RECIPE_SERIALIZER, "ic2");
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mhera");
     private static final RecipeSerializer<CellRecipe> SHAPED =
             serializer(ShapedRecipe.class, ShapedRecipe.MAP_CODEC, ShapedRecipe.STREAM_CODEC);
     private static final RecipeSerializer<CellRecipe> SHAPELESS =

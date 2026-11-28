@@ -94,12 +94,12 @@ class RotorWearContractTest {
 
     @Test
     void workshopKnownTagMembersSupportCommonAndForgeAliases() {
-        assertTrue(WorkshopRecipes.knownMember("forge:ingots/tin", "ic2:tin_ingot"));
-        assertTrue(WorkshopRecipes.knownMember("c:ingots/tin", "ic2:tin_ingot"));
-        assertTrue(WorkshopRecipes.knownMember("forge:raw_ores/tin", "ic2:raw_tin"));
-        assertTrue(WorkshopRecipes.knownMember("c:raw_materials/tin", "ic2:raw_tin"));
-        assertTrue(WorkshopRecipes.knownMember("forge:blocks/bronze", "ic2:bronze_block"));
-        assertTrue(WorkshopRecipes.knownMember("c:storage_blocks/bronze", "ic2:bronze_block"));
+        assertTrue(WorkshopRecipes.knownMember("forge:ingots/tin", "mhera:tin_ingot"));
+        assertTrue(WorkshopRecipes.knownMember("c:ingots/tin", "mhera:tin_ingot"));
+        assertTrue(WorkshopRecipes.knownMember("forge:raw_ores/tin", "mhera:raw_tin"));
+        assertTrue(WorkshopRecipes.knownMember("c:raw_materials/tin", "mhera:raw_tin"));
+        assertTrue(WorkshopRecipes.knownMember("forge:blocks/bronze", "mhera:bronze_block"));
+        assertTrue(WorkshopRecipes.knownMember("c:storage_blocks/bronze", "mhera:bronze_block"));
         assertFalse(WorkshopRecipes.knownMember("c:ingots/tin", "minecraft:copper_ingot"));
     }
 }

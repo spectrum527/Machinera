@@ -62,7 +62,7 @@ final class WorkshopNative {
     }
 
     static String crystalPattern(CompoundTag data) {
-        return data.getString("ic2_pattern");
+        return data.getString("mhera_pattern");
     }
 
     static int fuelCanValue(CompoundTag data) {
@@ -87,7 +87,7 @@ final class WorkshopNative {
     static ResourceKey<LootTable> scrapLootKey() {
         return ResourceKey.create(
                 Registries.LOOT_TABLE,
-                ResourceLocation.fromNamespaceAndPath("ic2", "gameplay/scrap_box"));
+                ResourceLocation.fromNamespaceAndPath("mhera", "gameplay/scrap_box"));
     }
 
     static Item scrapBox(Item.Properties properties) {

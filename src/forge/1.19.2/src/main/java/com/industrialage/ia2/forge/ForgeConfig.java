@@ -77,7 +77,7 @@ public final class ForgeConfig {
     private void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher()
                 .register(
-                        Commands.literal("ic2")
+                        Commands.literal("mhera")
                                 .then(
                                         Commands.literal("config")
                                                 .requires(source -> source.hasPermission(2))
@@ -90,15 +90,17 @@ public final class ForgeConfig {
         var source = context.getSource();
         var session = active.get();
         if (session == null || session.server() != source.getServer()) {
-            source.sendFailure(Component.literal("No IC2 configuration is active for this world."));
+            source.sendFailure(
+                    Component.literal("No Machinera configuration is active for this world."));
             return 0;
         }
         var error = load(session, false);
         if (error.isPresent()) {
-            source.sendFailure(Component.literal("IC2 configuration rejected. " + error.get()));
+            source.sendFailure(
+                    Component.literal("Machinera configuration rejected. " + error.get()));
             return 0;
         }
-        source.sendSuccess(Component.literal("Reloaded IC2 configuration."), true);
+        source.sendSuccess(Component.literal("Reloaded Machinera configuration."), true);
         return 1;
     }
 
@@ -107,7 +109,7 @@ public final class ForgeConfig {
             format.allowFallback(createIfMissing);
             session.file().load(createIfMissing);
             LOGGER.info(
-                    "Loaded {} IC2 configuration values from {}",
+                    "Loaded {} Machinera configuration values from {}",
                     ActiveConfig.entries().size(),
                     session.file().path());
             return Optional.empty();
@@ -119,7 +121,9 @@ public final class ForgeConfig {
                     Optional.ofNullable(failure.getMessage())
                             .orElse(failure.getClass().getSimpleName());
             LOGGER.warn(
-                    "Rejected IC2 configuration at {} because {}", session.file().path(), reason);
+                    "Rejected Machinera configuration at {} because {}",
+                    session.file().path(),
+                    reason);
             return Optional.of(reason);
         } finally {
             format.allowFallback(false);
@@ -156,7 +160,9 @@ public final class ForgeConfig {
                         if (!fallback) {
                             throw new IllegalArgumentException(detail);
                         }
-                        LOGGER.warn("IC2 configuration: {} (using default for this entry)", detail);
+                        LOGGER.warn(
+                                "Machinera configuration: {} (using default for this entry)",
+                                detail);
                     });
             return candidate::get;
         }

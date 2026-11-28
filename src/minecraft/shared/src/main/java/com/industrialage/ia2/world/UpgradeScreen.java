@@ -25,8 +25,8 @@ final class UpgradeScreen extends AuthoredScreen<UpgradeMenu> {
         c.frame(0, 0, 176, 166);
         c.inventory(8, 84, 142);
         c.text(name, 88, 7, 0xff303030, true);
-        button(c, 10, 18, 50, 20, Component.translatable("ic2.upgrades.meta"));
-        button(c, 10, 40, 50, 20, Component.translatable("ic2.upgrades.energy"));
+        button(c, 10, 18, 50, 20, Component.translatable("mhera.upgrades.meta"));
+        button(c, 10, 40, 50, 20, Component.translatable("mhera.upgrades.energy"));
         button(
                 c,
                 10,
@@ -34,7 +34,7 @@ final class UpgradeScreen extends AuthoredScreen<UpgradeMenu> {
                 50,
                 16,
                 Component.translatable(
-                        menu.data.get(2) == 0 ? "ic2.upgrades.allow" : "ic2.upgrades.deny"));
+                        menu.data.get(2) == 0 ? "mhera.upgrades.allow" : "mhera.upgrades.deny"));
         for (int i = 0; i < 3; i++)
             c.blit(
                     "common",

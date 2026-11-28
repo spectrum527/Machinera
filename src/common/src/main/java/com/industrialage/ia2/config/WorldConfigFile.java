@@ -65,7 +65,7 @@ public final class WorldConfigFile implements ConfigFacade {
 
     private void createDefaults() throws IOException {
         Files.createDirectories(file.getParent());
-        var temporary = Files.createTempFile(file.getParent(), "ic2-config-", ".toml");
+        var temporary = Files.createTempFile(file.getParent(), "mhera-config-", ".toml");
         try {
             try (var writer = Files.newBufferedWriter(temporary)) {
                 format.writeDefaults(writer);

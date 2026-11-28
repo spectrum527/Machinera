@@ -183,7 +183,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         if (index < 0 || index >= MACHINE_SLOTS) {
             return Component.empty();
         }
-        return Component.translatable("gui.ic2.workshop.slot." + role(index).key);
+        return Component.translatable("gui.mhera.workshop.slot." + role(index).key);
     }
 
     private Role role(int slot) {
@@ -352,7 +352,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                 return inventory.getItem(slot).getHoverName();
             }
         }
-        return Component.translatable("gui.ic2.workshop.empty");
+        return Component.translatable("gui.mhera.workshop.empty");
     }
 
     /** Returns a translated live recipe product or idle state. */
@@ -360,10 +360,10 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         int result = get(Metric.PRODUCT);
         if (result != 0) {
             return Component.translatable(
-                    "gui.ic2.workshop.job", WorkshopPlatform.previewItem(result).getHoverName());
+                    "gui.mhera.workshop.job", WorkshopPlatform.previewItem(result).getHoverName());
         }
         return Component.translatable(
-                active() ? "gui.ic2.workshop.running" : "gui.ic2.workshop.waiting");
+                active() ? "gui.mhera.workshop.running" : "gui.mhera.workshop.waiting");
     }
 
     /** Number and contents of the visibly distinct tanks in this machine. */
@@ -426,7 +426,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                     case PATTERN_STORAGE -> "next_pattern";
                     default -> kind.path + "." + get(Metric.MODE);
                 };
-        return Component.translatable("gui.ic2.workshop." + action);
+        return Component.translatable("gui.mhera.workshop." + action);
     }
 
     @Override

@@ -43,7 +43,7 @@ public final class Ic2EmiPlugin implements EmiPlugin {
         }
         for (String furnace :
                 new String[] {
-                    "ic2:iron_furnace", "ic2:electric_furnace", "ic2:induction_furnace"
+                    "mhera:iron_furnace", "mhera:electric_furnace", "mhera:induction_furnace"
                 }) {
             var stack = WorkshopPlatform.itemStack(furnace, 1);
             if (!stack.isEmpty()) {
@@ -53,7 +53,7 @@ public final class Ic2EmiPlugin implements EmiPlugin {
     }
 
     private static EmiRecipeCategory createCategory(CategorySpec spec) {
-        var id = ResourceLocation.fromNamespaceAndPath("ic2", spec.id());
+        var id = ResourceLocation.fromNamespaceAndPath("mhera", spec.id());
         var icon = EmiStack.of(Ic2RecipeCatalog.icon(spec));
         if (!spec.blockTitle()) {
             return new EmiRecipeCategory(id, icon);
@@ -106,7 +106,7 @@ public final class Ic2EmiPlugin implements EmiPlugin {
             super(
                     category,
                     ResourceLocation.fromNamespaceAndPath(
-                            "ic2", "/" + recipe.id().replaceAll("[^a-z0-9/._-]", "_")),
+                            "mhera", "/" + recipe.id().replaceAll("[^a-z0-9/._-]", "_")),
                     Math.max(154, 38 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
                     recipe.note().isEmpty() ? 34 : 42);
             this.note = recipe.note();

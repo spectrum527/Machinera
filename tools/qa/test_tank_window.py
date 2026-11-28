@@ -5,7 +5,7 @@ import unittest
 
 class AuthoredTankWindowTest(unittest.TestCase):
     def test_vertical_fill_covers_the_glass_inside_the_painted_frame(self):
-        resource = Path(__file__).resolve().parents[2] / 'assets/ic2/gui/workshop-layouts.json'
+        resource = Path(__file__).resolve().parents[2] / 'assets/mhera/gui/workshop-layouts.json'
         machines = json.loads(resource.read_text(encoding='utf-8'))['machines']
         # The four redrawn tanks have a 20 x 55 frame with a three-pixel bevel on each side.
         frames = {

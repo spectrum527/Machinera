@@ -52,8 +52,8 @@ public final class JetpackMount {
         for (var stack : inputs) {
             if (stack.isEmpty()) continue;
             String id = MountPlatform.itemId(stack);
-            if (id.equals("ic2:electric_jetpack") && jetpack.isEmpty()) jetpack = stack;
-            else if (id.equals("ic2:jetpack_attachment_plate") && !plate) plate = true;
+            if (id.equals("mhera:electric_jetpack") && jetpack.isEmpty()) jetpack = stack;
+            else if (id.equals("mhera:jetpack_attachment_plate") && !plate) plate = true;
             else if (chest.isEmpty() && MountPlatform.chestArmor(stack) && !installed(stack))
                 chest = stack;
             else return ItemStack.EMPTY;

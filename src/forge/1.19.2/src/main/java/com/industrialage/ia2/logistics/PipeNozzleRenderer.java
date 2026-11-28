@@ -27,7 +27,7 @@ import net.minecraftforge.fml.common.Mod;
  * Draws installed pipe sockets, smoothly gliding items, and animated flowing fluids on Forge 1.19.2
  * clients.
  */
-@Mod.EventBusSubscriber(modid = "ic2", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = "mhera", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNode> {
     private static final ResourceLocation BRONZE = sprite("bronze");
     private static final ResourceLocation STEEL = sprite("steel");
@@ -37,7 +37,7 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
     private final float[] quadUv = new float[8];
 
     private static ResourceLocation sprite(String alloy) {
-        return ResourceLocation.parse("ic2:blocks/transport/" + alloy + "/nozzle");
+        return ResourceLocation.parse("mhera:blocks/transport/" + alloy + "/nozzle");
     }
 
     /** Adds both independently painted metal sleeves to the block atlas. */

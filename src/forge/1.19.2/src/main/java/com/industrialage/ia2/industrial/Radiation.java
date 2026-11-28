@@ -18,11 +18,11 @@ import net.minecraftforge.registries.RegistryObject;
 /** Native IC2 radiation effect, shielding and single-tablet player interaction. */
 public final class Radiation {
     private static final DeferredRegister<MobEffect> EFFECTS =
-            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "ic2");
+            DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, "mhera");
     private static final RegistryObject<MobEffect> EFFECT =
             EFFECTS.register("radiation", NativeRadiation::new);
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
 
     private Radiation() {}
 

@@ -83,7 +83,7 @@ final class WorldNative {
     }
 
     static ResourceLocation own(String name) {
-        return new ResourceLocation("ic2", name);
+        return new ResourceLocation("mhera", name);
     }
 
     static Block block(String id) {
@@ -272,35 +272,35 @@ final class WorldNative {
     }
 
     static String genome(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getString("ic2_crop_genome") : "";
+        return stack.hasTag() ? stack.getTag().getString("mhera_crop_genome") : "";
     }
 
     static void setGenome(ItemStack stack, String genome) {
-        stack.getOrCreateTag().putString("ic2_crop_genome", genome);
+        stack.getOrCreateTag().putString("mhera_crop_genome", genome);
     }
 
     static String upgradeConfig(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getString("ic2_upgrade_settings") : "";
+        return stack.hasTag() ? stack.getTag().getString("mhera_upgrade_settings") : "";
     }
 
     static void setUpgradeConfig(ItemStack stack, String config) {
-        stack.getOrCreateTag().putString("ic2_upgrade_settings", config);
+        stack.getOrCreateTag().putString("mhera_upgrade_settings", config);
     }
 
     static String sample(ItemStack stack) {
-        return stack.hasTag() ? stack.getTag().getString("ic2_wall_sample") : "";
+        return stack.hasTag() ? stack.getTag().getString("mhera_wall_sample") : "";
     }
 
     static void setSample(ItemStack stack, String sample) {
-        stack.getOrCreateTag().putString("ic2_wall_sample", sample);
+        stack.getOrCreateTag().putString("mhera_wall_sample", sample);
     }
 
     static int foam(ItemStack stack) {
-        return stack.hasTag() ? Math.max(0, stack.getTag().getInt("ic2_foam_mb")) : 0;
+        return stack.hasTag() ? Math.max(0, stack.getTag().getInt("mhera_foam_mb")) : 0;
     }
 
     static void setFoam(ItemStack stack, int amount) {
-        stack.getOrCreateTag().putInt("ic2_foam_mb", amount);
+        stack.getOrCreateTag().putInt("mhera_foam_mb", amount);
     }
 
     static List<ItemStack> drops(

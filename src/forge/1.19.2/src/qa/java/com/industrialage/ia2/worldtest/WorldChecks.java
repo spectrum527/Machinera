@@ -438,7 +438,7 @@ public final class WorldChecks {
                 bag.getHoverName().getContents()
                                 instanceof
                                 net.minecraft.network.chat.contents.TranslatableContents name
-                        && name.getKey().equals("item.ic2.crop_seed_bag.identified"));
+                        && name.getKey().equals("item.mhera.crop_seed_bag.identified"));
         placeStick(level, player, POTATO);
         click(level, player, POTATO, Direction.UP, bag);
         verify("genetic-seed-replanted", level.getBlockState(POTATO).is(block("potato_crop")));

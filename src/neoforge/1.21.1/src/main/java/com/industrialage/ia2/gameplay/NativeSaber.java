@@ -19,7 +19,7 @@ final class NativeSaber {
     private NativeSaber() {}
 
     private static ResourceLocation id(String name) {
-        return ResourceLocation.fromNamespaceAndPath("ic2", name);
+        return ResourceLocation.fromNamespaceAndPath("mhera", name);
     }
 
     static final class Client {

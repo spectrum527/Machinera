@@ -41,13 +41,13 @@ import net.neoforged.neoforge.network.payload.RecipeContentPayload;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Isolated 26.x server fixture; all machine behavior under test is production code. */
-@Mod("ic2_modern_smoke")
+@Mod("mhera_modern_smoke")
 public final class ModernServerSmoke {
     private static final BlockPos POS = new BlockPos(16, 90, 16);
     private static final DeferredRegister.Blocks BLOCKS =
-            DeferredRegister.createBlocks("ic2_modern_smoke");
+            DeferredRegister.createBlocks("mhera_modern_smoke");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2_modern_smoke");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera_modern_smoke");
     private static final Supplier<GeneratorBlock> BLOCK =
             BLOCKS.registerBlock("generator", GeneratorBlock::new);
     private static final Supplier<BlockEntityType<Generator>> TYPE =
@@ -79,14 +79,14 @@ public final class ModernServerSmoke {
             if (stage == 0) {
                 minecraft = SharedConstants.getCurrentVersion().name();
                 neoforge = version("neoforge");
-                ic2Version = version("ic2");
+                ic2Version = version("mhera");
                 require(
                         minecraft.equals(System.getProperty("ic2.smoke.minecraft")),
                         "Minecraft version");
                 require(
                         neoforge.equals(System.getProperty("ic2.smoke.neoforge")),
                         "NeoForge version");
-                require(ModList.get().isLoaded("ic2"), "IC2 mod loaded");
+                require(ModList.get().isLoaded("mhera"), "IC2 mod loaded");
                 checkRecipeSync(world);
                 world.setChunkForced(POS.getX() >> 4, POS.getZ() >> 4, true);
                 require(
@@ -168,7 +168,8 @@ public final class ModernServerSmoke {
     }
 
     private static void checkRecipeSync(ServerLevel level) {
-        var key = ResourceKey.create(Registries.RECIPE, Identifier.parse("ic2:jetpack_attachment"));
+        var key =
+                ResourceKey.create(Registries.RECIPE, Identifier.parse("mhera:jetpack_attachment"));
         var recipes = level.getServer().getRecipeManager().recipeMap();
         var payload = RecipeContentPayload.create(Set.of(RecipeType.CRAFTING), recipes);
         var buffer =

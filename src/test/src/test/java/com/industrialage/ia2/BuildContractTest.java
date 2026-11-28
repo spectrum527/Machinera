@@ -53,18 +53,17 @@ class BuildContractTest {
                 try (var stream = jar.getInputStream(metadata)) {
                     text = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
                 }
-                assertTrue(text.contains("modId=\"ic2\""), platform.target());
+                assertTrue(text.contains("modId=\"mhera\""), platform.target());
                 assertTrue(
                         text.contains("version=\"" + requiredProperty("ic2.modVersion") + "\""),
                         platform.target());
-                assertTrue(
-                        text.contains("displayName=\"IndustrialCraft²: The New Era\""),
-                        platform.target());
+                assertTrue(text.contains("displayName=\"Machinera\""), platform.target());
                 assertTrue(
                         text.contains(
                                 "displayURL=\"https://github.com/spectrum527/IndustrialCraft2-The-New-Era\""),
                         platform.target());
-                assertTrue(text.contains("[[dependencies.ic2]]"), platform.target());
+                assertTrue(text.contains("[[dependencies.mhera]]"), platform.target());
+                assertFalse(text.contains("modId=\"ic2\""), platform.target());
                 assertFalse(text.contains("modId=\"ia2\""), platform.target());
                 assertFalse(text.contains("${"), platform.target());
 
@@ -86,14 +85,14 @@ class BuildContractTest {
                     var manifest = jar.getManifest();
                     assertNotNull(manifest, platform.target() + ": MANIFEST.MF");
                     assertEquals(
-                            "ic2.mixins.json",
+                            "mhera.mixins.json",
                             manifest.getMainAttributes().getValue("MixinConfigs"),
                             platform.target() + ": MixinConfigs manifest attribute");
                     assertNotNull(
                             jar.getJarEntry("com/industrialage/ia2/config/active-keys.tsv"),
                             platform.target());
                     assertNotNull(
-                            jar.getJarEntry("assets/ic2/status/client.json"), platform.target());
+                            jar.getJarEntry("assets/mhera/status/client.json"), platform.target());
                     for (String type :
                             Set.of(
                                     "energy/graph/EnergyGraph",
@@ -115,15 +114,16 @@ class BuildContractTest {
                             false);
                 }
 
-                var mixins = jar.getJarEntry("ic2.mixins.json");
-                assertNotNull(mixins, platform.target() + ": ic2.mixins.json");
+                var mixins = jar.getJarEntry("mhera.mixins.json");
+                assertNotNull(mixins, platform.target() + ": mhera.mixins.json");
                 try (var stream = jar.getInputStream(mixins)) {
                     var mixinText = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
                     assertTrue(
                             mixinText.contains("\"minVersion\""),
-                            platform.target() + ": ic2.mixins.json must declare minVersion");
+                            platform.target() + ": mhera.mixins.json must declare minVersion");
                 }
-                String recipeDir = platform.isForge() ? "data/ic2/recipes/" : "data/ic2/recipe/";
+                String recipeDir =
+                        platform.isForge() ? "data/mhera/recipes/" : "data/mhera/recipe/";
                 assertNull(
                         jar.getJarEntry(
                                 recipeDir + "industry/shaped/heat_exchanger_from_gold.json"),
@@ -136,18 +136,18 @@ class BuildContractTest {
                 assertNotNull(jar.getJarEntry("COPYING"));
                 assertNotNull(jar.getJarEntry("LICENSE-ASSETS"));
                 for (var language : List.of("en_us", "zh_cn")) {
-                    var translation = jar.getJarEntry("assets/ic2/lang/" + language + ".json");
+                    var translation = jar.getJarEntry("assets/mhera/lang/" + language + ".json");
                     assertNotNull(translation, platform.target() + ": " + language);
                     try (var stream = jar.getInputStream(translation)) {
                         var locale = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                        String brandName = language.equals("zh_cn") ? "机电纪元" : "Machinera";
                         assertTrue(
-                                locale.contains(
-                                        "\"itemGroup.ic2\": \"IndustrialCraft²: The New Era\""),
+                                locale.contains("\"itemGroup.mhera\": \"" + brandName + "\""),
                                 platform.target() + ": " + language);
                         String accessName = language.equals("zh_cn") ? "六面权限" : "Side access";
                         assertTrue(
                                 locale.contains(
-                                        "\"gui.ic2.access.button\": \"" + accessName + "\""),
+                                        "\"gui.mhera.access.button\": \"" + accessName + "\""),
                                 language);
                     }
                 }
@@ -167,7 +167,7 @@ class BuildContractTest {
     void sideAccessGearHasATransparentOutlineAndCenter() throws IOException {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {
-                var entry = jar.getJarEntry("assets/ic2/textures/gui/icons/side_access_gear.png");
+                var entry = jar.getJarEntry("assets/mhera/textures/gui/icons/side_access_gear.png");
                 assertNotNull(entry);
                 try (var stream = jar.getInputStream(entry)) {
                     var icon = ImageIO.read(stream);
@@ -196,10 +196,12 @@ class BuildContractTest {
                                                 name.startsWith("com/industrialage/ia2/gametest/")
                                                         || name.startsWith(
                                                                 "com/industrialage/ia2/forge/qa/")
-                                                        || name.startsWith("data/ic2_qa/")
-                                                        || name.startsWith("assets/ic2_qa/")
-                                                        || name.startsWith("data/ic2_gametest/")
+                                                        || name.startsWith("data/mhera_qa/")
+                                                        || name.startsWith("assets/mhera_qa/")
+                                                        || name.startsWith("data/mhera_gametest/")
                                                         || name.startsWith("data/ia2_gametest/")
+                                                        || name.startsWith("assets/ic2/")
+                                                        || name.startsWith("data/ic2/")
                                                         || name.startsWith("assets/ia2/")
                                                         || name.startsWith("assets/brand/")
                                                         || name.startsWith("data/ia2/")
@@ -210,9 +212,9 @@ class BuildContractTest {
                                                         || name.startsWith("org/apiguardian/")
                                                         || (platform.isForge()
                                                                 && (name.startsWith(
-                                                                                "assets/ic2/equipment/")
+                                                                                "assets/mhera/equipment/")
                                                                         || name.startsWith(
-                                                                                "assets/ic2/textures/entity/equipment/"))))
+                                                                                "assets/mhera/textures/entity/equipment/"))))
                                 .toList();
                 assertTrue(
                         unexpectedEntries.isEmpty(),
@@ -227,7 +229,7 @@ class BuildContractTest {
                 try (var stream = jar.getInputStream(metadata)) {
                     var content = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
                     assertFalse(
-                            content.contains(platform.isForge() ? "ic2_qa" : "ic2_gametest"),
+                            content.contains(platform.isForge() ? "mhera_qa" : "mhera_gametest"),
                             platform.path().toString());
                 }
             }
@@ -292,7 +294,7 @@ class BuildContractTest {
                 if (current != null) {
                     result.add(current);
                 }
-                current = trimmed.equals("[[dependencies.ic2]]") ? new HashMap<>() : null;
+                current = trimmed.equals("[[dependencies.mhera]]") ? new HashMap<>() : null;
             } else if (current != null) {
                 var field = DEPENDENCY_FIELD.matcher(line);
                 if (field.matches()) {

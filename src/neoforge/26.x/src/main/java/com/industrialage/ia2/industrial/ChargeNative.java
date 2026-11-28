@@ -25,7 +25,7 @@ final class ChargeNative {
                         net.minecraft.resources.ResourceKey.create(
                                 net.minecraft.core.registries.Registries.ENTITY_TYPE,
                                 net.minecraft.resources.Identifier.fromNamespaceAndPath(
-                                        "ic2", name)));
+                                        "mhera", name)));
     }
 
     static Charge actor(ServerLevel level, boolean nuclear, BlockState block, float power) {
@@ -78,13 +78,13 @@ final class ChargeNative {
         @Override
         protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
             super.addAdditionalSaveData(tag);
-            tag.putFloat("ic2_power", power);
+            tag.putFloat("mhera_power", power);
         }
 
         @Override
         protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
             super.readAdditionalSaveData(tag);
-            power = tag.getFloatOr("ic2_power", power);
+            power = tag.getFloatOr("mhera_power", power);
         }
     }
 

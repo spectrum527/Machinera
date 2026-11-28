@@ -49,7 +49,7 @@ final class SlotRoleHost {
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(key)
                                                 .toString()
-                                                .equals("ic2:reactor_use"))
+                                                .equals("mhera:reactor_use"))
                         .findFirst()
                         .orElseThrow();
         stack.set((DataComponentType<Integer>) type, value);

@@ -125,7 +125,7 @@ final class WorkshopChecks {
                                         BuiltInRegistries.FLUID
                                                 .getKey(fluid)
                                                 .toString()
-                                                .equals("ic2:air"))
+                                                .equals("mhera:air"))
                         .findFirst()
                         .orElseThrow();
         check.accept(
@@ -207,7 +207,7 @@ final class WorkshopChecks {
                                         BuiltInRegistries.FLUID
                                                 .getKey(fluid)
                                                 .toString()
-                                                .equals("ic2:biomass"))
+                                                .equals("mhera:biomass"))
                         .findFirst()
                         .orElseThrow();
         check.accept(
@@ -427,7 +427,7 @@ final class WorkshopChecks {
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(type)
                                                 .toString()
-                                                .equals("ic2:eu"))
+                                                .equals("mhera:eu"))
                         .findFirst()
                         .orElseThrow();
     }

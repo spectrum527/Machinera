@@ -33,7 +33,7 @@ final class NativeBoats {
                         (type, level) -> new Craft(type, level, kind), MobCategory.MISC)
                 .sized(1.375F, 0.5625F)
                 .clientTrackingRange(10)
-                .build("ic2:" + kind.path);
+                .build("mhera:" + kind.path);
     }
 
     static Item item(
@@ -114,7 +114,8 @@ final class NativeBoats {
                         for (var kind : BoatFleet.Kind.values()) {
                             var texture =
                                     ResourceLocation.fromNamespaceAndPath(
-                                            "ic2", "textures/entity/boat/" + kind.texture + ".png");
+                                            "mhera",
+                                            "textures/entity/boat/" + kind.texture + ".png");
                             event.registerEntityRenderer(
                                     BoatFleet.type(kind),
                                     context ->

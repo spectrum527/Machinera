@@ -1,5 +1,5 @@
 {
-  "ic2:devices": {
+  "mhera:devices": {
     "entrypoints": {
       "common": "com.industrialage.ia2.compat.Ic2WthitCommonPlugin",
       "client": "com.industrialage.ia2.compat.Ic2WthitClientPlugin"

@@ -33,7 +33,7 @@ final class NativeBoats {
                 .build(
                         ResourceKey.create(
                                 Registries.ENTITY_TYPE,
-                                Identifier.fromNamespaceAndPath("ic2", kind.path)));
+                                Identifier.fromNamespaceAndPath("mhera", kind.path)));
     }
 
     static Item item(
@@ -100,7 +100,7 @@ final class NativeBoats {
 
         private static ModelLayerLocation layer(BoatFleet.Kind kind) {
             return new ModelLayerLocation(
-                    Identifier.fromNamespaceAndPath("ic2", "boat/" + kind.texture), "main");
+                    Identifier.fromNamespaceAndPath("mhera", "boat/" + kind.texture), "main");
         }
     }
 }

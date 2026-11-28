@@ -74,7 +74,7 @@ final class WorldNative {
     }
 
     static ResourceLocation own(String name) {
-        return ResourceLocation.fromNamespaceAndPath("ic2", name);
+        return ResourceLocation.fromNamespaceAndPath("mhera", name);
     }
 
     static Block block(String id) {

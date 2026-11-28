@@ -29,9 +29,9 @@ import snownee.jade.api.config.IPluginConfig;
 /** NeoForge 26.x Jade plugin displaying IC2 EU, fluid, reactor, and electric boat telemetry. */
 @WailaPlugin
 public final class Ic2JadePlugin implements IWailaPlugin {
-    private static final Identifier DEVICE_UID = Identifier.fromNamespaceAndPath("ic2", "device");
+    private static final Identifier DEVICE_UID = Identifier.fromNamespaceAndPath("mhera", "device");
     private static final Identifier ENTITY_UID =
-            Identifier.fromNamespaceAndPath("ic2", "electric_entity");
+            Identifier.fromNamespaceAndPath("mhera", "electric_entity");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -96,7 +96,7 @@ public final class Ic2JadePlugin implements IWailaPlugin {
 
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-            tooltip.add(Component.translatable("top.ic2.conductor"));
+            tooltip.add(Component.translatable("top.mhera.conductor"));
         }
     }
 

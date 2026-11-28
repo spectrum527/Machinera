@@ -81,7 +81,7 @@ final class NeoTransport {
 
     static ItemStack nozzleItem(TransportNode.Nozzle nozzle) {
         return BuiltInRegistries.ITEM
-                .getOptional(Identifier.fromNamespaceAndPath("ic2", nozzle.path()))
+                .getOptional(Identifier.fromNamespaceAndPath("mhera", nozzle.path()))
                 .map(ItemStack::new)
                 .orElse(ItemStack.EMPTY);
     }

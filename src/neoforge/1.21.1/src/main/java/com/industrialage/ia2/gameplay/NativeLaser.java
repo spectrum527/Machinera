@@ -26,7 +26,7 @@ final class NativeLaser {
                 .clientTrackingRange(8)
                 .updateInterval(1)
                 .noSave()
-                .build("ic2:laser_bullet");
+                .build("mhera:laser_bullet");
     }
 
     static final class Bolt extends Arrow {
@@ -95,7 +95,7 @@ final class NativeLaser {
                                                 public ResourceLocation getTextureLocation(
                                                         Arrow arrow) {
                                                     return ResourceLocation.fromNamespaceAndPath(
-                                                            "ic2", "textures/models/beam.png");
+                                                            "mhera", "textures/models/beam.png");
                                                 }
                                             }));
         }

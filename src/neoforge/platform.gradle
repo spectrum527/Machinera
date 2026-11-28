@@ -1,5 +1,5 @@
 java.toolchain.languageVersion = JavaLanguageVersion.of(platformJava)
-base.archivesName = "ic2-neoforge-$minecraftVersion"
+base.archivesName = "mhera-neoforge-$minecraftVersion"
 sourceSets.main.java.srcDir('../shared/src/main/java')
 sourceSets.main.java.srcDir('../../minecraft/shared/src/main/java')
 dependencies { implementation project(':common') }
@@ -17,17 +17,18 @@ neoForge {
         }
         data {
             if (platformJava == 21) { data() } else { clientData() }
-            programArguments.addAll '--mod', 'ic2', '--all', '--output', file('src/generated/resources').absolutePath
+            programArguments.addAll '--mod', 'mhera', '--all', '--output', file('src/generated/resources').absolutePath
         }
     }
     mods {
-        ic2 {
+        mhera {
             sourceSet sourceSets.main
             sourceSet project(':common').sourceSets.main
         }
     }
 }
-def legacy = providers.gradleProperty('ic2.legacyAssetsDir')
+def legacy = providers.gradleProperty('mhera.legacyAssetsDir')
+        .orElse(providers.gradleProperty('ic2.legacyAssetsDir'))
         .orElse(providers.gradleProperty('ia2.legacyAssetsDir')).map { rootProject.file(it) }
 if (legacy.isPresent() && (!legacy.get().isDirectory()
         || legacy.get().canonicalFile == rootProject.projectDir.canonicalFile
@@ -46,7 +47,7 @@ def generateIc2Resources = tasks.register('generateIc2Resources', Exec) {
     inputs.files(rootProject.fileTree('src/datagen') { include '*.py', '*.tsv', '*.json', 'families/*.json' })
     inputs.files(rootProject.fileTree('spec/registry') { include '*.tsv', 'repair-recipe-book.json', 'classic-playable-recipes.json', 'gameplay-advancements.json' })
     inputs.file(rootProject.file('assets/REGISTRY-ART-CATALOG.csv'))
-    inputs.files(rootProject.file('assets/ic2/lang/en_us.json'), rootProject.file('assets/ic2/lang/zh_cn.json'))
+    inputs.files(rootProject.file('assets/mhera/lang/en_us.json'), rootProject.file('assets/mhera/lang/zh_cn.json'))
     inputs.files(rootProject.file('src/datagen/material-assets.tsv'), rootProject.file('src/datagen/observed-material-recipes.json'))
     inputs.property('minecraftTarget', minecraftVersion)
     inputs.property('includeLogistics', includeLogistics)
@@ -71,7 +72,7 @@ tasks.named('processResources') {
         into 'assets'
         exclude '**/*.md', '**/*.csv', '**/.git*', '**/.DS_Store'
     }
-    from(generatedIc2Resources) { exclude '.ic2-generated-output' }
+    from(generatedIc2Resources) { exclude '.mhera-generated-output', '.ic2-generated-output' }
     if (legacy.isPresent()) {
         from(legacy) {
             exclude '**/.git*/**', '**/*.md', '**/.DS_Store'

@@ -33,16 +33,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registers playable IC2 items, blocks, block entities, and their native menu. */
 public final class IndustrialContent {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(Registries.MENU, "ic2");
+            DeferredRegister.create(Registries.MENU, "mhera");
     private static final DeferredRegister<CreativeModeTab> TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "ic2");
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "mhera");
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
-            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "ic2");
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mhera");
     private static final ConfigFacade.Key<Double> RETAINED_EU =
             ActiveConfig.scalarKey("balance/energyRetainedInStorageBlockDrops", Double.class);
     private static ConfigFacade settings;
@@ -185,12 +185,13 @@ public final class IndustrialContent {
                     () ->
                             CreativeModeTab.builder()
                                     .title(Component.translatable("itemGroup." + group.label()))
-                                    .icon(() -> NativeGameplay.stack("ic2:" + group.icon(), 1))
+                                    .icon(() -> NativeGameplay.stack("mhera:" + group.icon(), 1))
                                     .displayItems(
                                             (parameters, output) -> {
                                                 for (var path : group.entries()) {
                                                     var stack =
-                                                            NativeGameplay.stack("ic2:" + path, 1);
+                                                            NativeGameplay.stack(
+                                                                    "mhera:" + path, 1);
                                                     if (stack.isEmpty()) continue;
                                                     output.accept(stack);
                                                     var device = PortableGear.type(stack);

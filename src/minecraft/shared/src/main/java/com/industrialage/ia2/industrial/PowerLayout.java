@@ -22,7 +22,7 @@ record PowerLayout(
         try (var stream =
                         Objects.requireNonNull(
                                 PowerLayout.class.getResourceAsStream(
-                                        "/assets/ic2/gui/power-layouts.json"));
+                                        "/assets/mhera/gui/power-layouts.json"));
                 var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
             var rows = new HashMap<String, PowerLayout>();
             for (var row : JsonParser.parseReader(reader).getAsJsonObject().entrySet()) {

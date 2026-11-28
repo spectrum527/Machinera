@@ -11,9 +11,9 @@
         "TTT"
       ],
       "key": {
-        "T": "ic2:tin_ingot",
-        "C": "ic2:circuit",
-        "M": "ic2:machine"
+        "T": "mhera:tin_ingot",
+        "C": "mhera:circuit",
+        "M": "mhera:machine"
       },
       "source": "bundled-classic-profile"
     },
@@ -28,14 +28,14 @@
           "EME"
         ],
         "key": {
-          "c": "ic2:insulated_copper_cable",
-          "C": "ic2:circuit",
-          "E": "ic2:empty_cell",
-          "M": "ic2:machine"
+          "c": "mhera:insulated_copper_cable",
+          "C": "mhera:circuit",
+          "E": "mhera:empty_cell",
+          "M": "mhera:machine"
         }
       },
       "ingredients": [
-        "ic2:electrolyzer"
+        "mhera:electrolyzer"
       ]
     },
     {
@@ -50,13 +50,13 @@
         ],
         "key": {
           "G": "minecraft:glowstone_dust",
-          "C": "ic2:advanced_circuit",
-          "A": "ic2:advanced_machine",
-          "L": "ic2:lapotron_crystal"
+          "C": "mhera:advanced_circuit",
+          "A": "mhera:advanced_machine",
+          "L": "mhera:lapotron_crystal"
         }
       },
       "ingredients": [
-        "ic2:matter_generator"
+        "mhera:matter_generator"
       ]
     },
     {
@@ -70,13 +70,13 @@
           "cCc"
         ],
         "key": {
-          "c": "ic2:double_insulated_gold_cable",
-          "C": "ic2:energy_crystal",
-          "M": "ic2:machine"
+          "c": "mhera:double_insulated_gold_cable",
+          "C": "mhera:energy_crystal",
+          "M": "mhera:machine"
         }
       },
       "ingredients": [
-        "ic2:mfe"
+        "mhera:mfe"
       ]
     },
     {
@@ -88,10 +88,10 @@
         "LAL"
       ],
       "key": {
-        "L": "ic2:lapotron_crystal",
-        "C": "ic2:advanced_circuit",
-        "M": "ic2:classic_mfe",
-        "A": "ic2:advanced_machine"
+        "L": "mhera:lapotron_crystal",
+        "C": "mhera:advanced_circuit",
+        "M": "mhera:classic_mfe",
+        "A": "mhera:advanced_machine"
       },
       "source": "bundled-classic-profile"
     },
@@ -104,10 +104,10 @@
         "CCC"
       ],
       "key": {
-        "c": "ic2:circuit",
+        "c": "mhera:circuit",
         "B": "minecraft:chest",
-        "C": "ic2:crop_stick",
-        "M": "ic2:machine"
+        "C": "mhera:crop_stick",
+        "M": "mhera:machine"
       },
       "source": "bundled-classic-profile"
     },
@@ -120,10 +120,10 @@
         "RCR"
       ],
       "key": {
-        "R": "ic2:re_enriched_uranium",
-        "C": "ic2:advanced_circuit",
-        "U": "ic2:uranium_block",
-        "M": "ic2:advanced_machine"
+        "R": "mhera:re_enriched_uranium",
+        "C": "mhera:advanced_circuit",
+        "U": "mhera:uranium_block",
+        "M": "mhera:advanced_machine"
       },
       "source": "bundled-classic-profile"
     },
@@ -136,9 +136,9 @@
         "RCR"
       ],
       "key": {
-        "R": "ic2:thick_neutron_reflector",
-        "C": "ic2:advanced_circuit",
-        "M": "ic2:advanced_machine"
+        "R": "mhera:thick_neutron_reflector",
+        "C": "mhera:advanced_circuit",
+        "M": "mhera:advanced_machine"
       },
       "source": "repaired-shipped-recipe-1.2.4"
     },
@@ -151,8 +151,8 @@
         "CCC"
       ],
       "key": {
-        "C": "ic2:empty_cell",
-        "U": "ic2:uranium_ingot"
+        "C": "mhera:empty_cell",
+        "U": "mhera:uranium_ingot"
       },
       "source": "bundled-classic-profile"
     },
@@ -160,8 +160,8 @@
       "output": "depleted_isotope_fuel_rod",
       "count": 1,
       "ingredients": [
-        "ic2:near_depleted_uranium",
-        "ic2:coal_dust"
+        "mhera:near_depleted_uranium",
+        "mhera:coal_dust"
       ],
       "source": "bundled-classic-profile"
     },
@@ -169,8 +169,8 @@
       "output": "uranium_fuel_rod",
       "count": 1,
       "ingredients": [
-        "ic2:re_enriched_uranium",
-        "ic2:coal_dust"
+        "mhera:re_enriched_uranium",
+        "mhera:coal_dust"
       ],
       "source": "bundled-classic-profile"
     },
@@ -183,7 +183,7 @@
         "TTT"
       ],
       "key": {
-        "T": "ic2:tin_ingot"
+        "T": "mhera:tin_ingot"
       },
       "source": "bundled-classic-profile"
     },
@@ -196,9 +196,9 @@
         "P"
       ],
       "key": {
-        "C": "ic2:circuit",
-        "L": "ic2:lava_cell",
-        "P": "ic2:dense_copper_plate"
+        "C": "mhera:circuit",
+        "L": "mhera:lava_cell",
+        "P": "mhera:dense_copper_plate"
       },
       "source": "bundled-classic-profile"
     },
@@ -206,8 +206,8 @@
       "output": "bio_cell",
       "count": 1,
       "ingredients": [
-        "ic2:empty_cell",
-        "ic2:compressed_plants"
+        "mhera:empty_cell",
+        "mhera:compressed_plants"
       ],
       "source": "bundled-classic-profile"
     },
@@ -215,8 +215,8 @@
       "output": "hydrated_coal_cell",
       "count": 1,
       "ingredients": [
-        "ic2:empty_cell",
-        "ic2:compressed_hydrated_coal"
+        "mhera:empty_cell",
+        "mhera:compressed_hydrated_coal"
       ],
       "source": "bundled-classic-profile"
     },
@@ -230,7 +230,7 @@
       ],
       "key": {
         "S": "minecraft:stone",
-        "A": "ic2:alloy"
+        "A": "mhera:alloy"
       },
       "source": "bundled-classic-profile"
     },
@@ -238,7 +238,7 @@
       "output": "refined_iron_ingot",
       "count": 8,
       "ingredients": [
-        "ic2:machine"
+        "mhera:machine"
       ],
       "source": "bundled-classic-profile"
     },
@@ -246,8 +246,8 @@
       "output": "tank",
       "count": 1,
       "ingredients": [
-        "ic2:iron_tank",
-        "ic2:tin_casing",
+        "mhera:iron_tank",
+        "mhera:tin_casing",
         "minecraft:glass_pane"
       ],
       "source": "survival-access"
@@ -256,9 +256,9 @@
       "output": "uu_assembly_bench",
       "count": 1,
       "ingredients": [
-        "ic2:industrial_workbench",
-        "ic2:advanced_circuit",
-        "ic2:uu_matter"
+        "mhera:industrial_workbench",
+        "mhera:advanced_circuit",
+        "mhera:uu_matter"
       ],
       "source": "survival-access"
     },
@@ -266,8 +266,8 @@
       "output": "advanced_ejector_upgrade",
       "count": 1,
       "ingredients": [
-        "ic2:ejector_upgrade",
-        "ic2:advanced_circuit",
+        "mhera:ejector_upgrade",
+        "mhera:advanced_circuit",
         "minecraft:comparator"
       ],
       "source": "survival-access"
@@ -276,8 +276,8 @@
       "output": "advanced_pulling_upgrade",
       "count": 1,
       "ingredients": [
-        "ic2:pulling_upgrade",
-        "ic2:advanced_circuit",
+        "mhera:pulling_upgrade",
+        "mhera:advanced_circuit",
         "minecraft:comparator"
       ],
       "source": "survival-access"
@@ -286,7 +286,7 @@
       "output": "small_bronze_dust",
       "count": 9,
       "ingredients": [
-        "ic2:bronze_dust"
+        "mhera:bronze_dust"
       ],
       "source": "survival-access: inverse of nine-small unit conversion"
     },
@@ -294,7 +294,7 @@
       "output": "small_lapis_dust",
       "count": 9,
       "ingredients": [
-        "ic2:lapis_dust"
+        "mhera:lapis_dust"
       ],
       "source": "survival-access: inverse of nine-small unit conversion"
     },
@@ -302,7 +302,7 @@
       "output": "small_diamond_dust",
       "count": 9,
       "ingredients": [
-        "ic2:diamond_dust"
+        "mhera:diamond_dust"
       ],
       "source": "survival-access: inverse of nine-small unit conversion"
     },
@@ -310,7 +310,7 @@
       "output": "small_obsidian_dust",
       "count": 9,
       "ingredients": [
-        "ic2:obsidian_dust"
+        "mhera:obsidian_dust"
       ],
       "source": "survival-access: inverse of nine-small unit conversion"
     },
@@ -318,7 +318,7 @@
       "output": "small_uranium_238",
       "count": 9,
       "ingredients": [
-        "ic2:uranium_238"
+        "mhera:uranium_238"
       ],
       "source": "survival-access: inverse of nine-small unit conversion"
     },
@@ -326,8 +326,8 @@
       "output": "lithium_fuel_rod",
       "count": 1,
       "ingredients": [
-        "ic2:fuel_rod",
-        "ic2:lithium_dust"
+        "mhera:fuel_rod",
+        "mhera:lithium_dust"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
     },
@@ -335,7 +335,7 @@
       "output": "mox_pellet",
       "count": 1,
       "ingredients": [
-        "ic2:mox"
+        "mhera:mox"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
     },
@@ -343,7 +343,7 @@
       "output": "uranium_pellet",
       "count": 1,
       "ingredients": [
-        "ic2:uranium"
+        "mhera:uranium"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
     },
@@ -351,7 +351,7 @@
       "output": "pellet",
       "count": 1,
       "ingredients": [
-        "ic2:cf_powder"
+        "mhera:cf_powder"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
     },
@@ -359,8 +359,8 @@
       "output": "heavy_water_bucket",
       "count": 1,
       "ingredients": [
-        "ic2:uu_matter",
-        "ic2:water_cell",
+        "mhera:uu_matter",
+        "mhera:water_cell",
         "minecraft:bucket"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
@@ -369,7 +369,7 @@
       "output": "weed_ex_bucket",
       "count": 1,
       "ingredients": [
-        "ic2:weed_ex_cell",
+        "mhera:weed_ex_cell",
         "minecraft:bucket"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
@@ -378,8 +378,8 @@
       "output": "crushed_silver",
       "count": 1,
       "ingredients": [
-        "ic2:uu_matter",
-        "ic2:silver_dust"
+        "mhera:uu_matter",
+        "mhera:silver_dust"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"
     },
@@ -387,7 +387,7 @@
       "output": "mox",
       "count": 1,
       "ingredients": [
-        "ic2:mox_pellet"
+        "mhera:mox_pellet"
       ],
       "source": "survival-access: restore one original material from a pressed specimen"
     },
@@ -395,7 +395,7 @@
       "output": "uranium",
       "count": 1,
       "ingredients": [
-        "ic2:uranium_pellet"
+        "mhera:uranium_pellet"
       ],
       "source": "survival-access: restore one original material from a pressed specimen"
     },
@@ -403,7 +403,7 @@
       "output": "cf_powder",
       "count": 1,
       "ingredients": [
-        "ic2:pellet"
+        "mhera:pellet"
       ],
       "source": "survival-access: restore one original material from a pressed specimen"
     }

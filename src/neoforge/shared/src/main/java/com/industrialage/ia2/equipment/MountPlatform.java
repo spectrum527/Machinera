@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class MountPlatform {
     private static Supplier<DataComponentType<Double>> mounted;
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
-            DeferredRegister.create(Registries.RECIPE_SERIALIZER, "ic2");
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mhera");
     private static final Supplier<RecipeSerializer<?>> ATTACHMENT =
             RECIPES.register("jetpack_attachment", NativeMount::recipe);
 
@@ -61,7 +61,7 @@ public final class MountPlatform {
                         event.getToolTip()
                                 .add(
                                         Component.translatable(
-                                                "item.ic2.jetpack.mounted",
+                                                "item.mhera.jetpack.mounted",
                                                 Math.round(
                                                         JetpackMount.energy(
                                                                 event.getItemStack()))));

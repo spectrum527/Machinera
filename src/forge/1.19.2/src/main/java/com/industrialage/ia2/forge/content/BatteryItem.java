@@ -25,6 +25,7 @@ final class BatteryItem extends ForgeGear.PoweredItem {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("gui.ic2.energy", (int) energy(stack), (int) CAPACITY));
+        tooltip.add(
+                Component.translatable("gui.mhera.energy", (int) energy(stack), (int) CAPACITY));
     }
 }

@@ -46,7 +46,7 @@ final class PowerPanel {
                 gauge(g, 191, 53, 12, 48, menu.data.get(11), 10000, 0xffb45339);
             }
         } else if (menu.kind.lowTier() > 0) {
-            g.text(Component.translatable("ic2.panel.transform." + status), 95, 29, LIGHT, true);
+            g.text(Component.translatable("mhera.panel.transform." + status), 95, 29, LIGHT, true);
             g.text(Component.literal(energy + " EU"), 95, 45, LIGHT, true);
         } else if (menu.kind.storage()) {
             g.text(Component.literal(Integer.toString(status)), 162, 9, INK, true);
@@ -60,8 +60,8 @@ final class PowerPanel {
                 g.text(
                         Component.translatable(
                                 menu.kind == PowerKind.ENERGY_O_MAT
-                                        ? "ic2.panel.credit"
-                                        : "ic2.panel.trades",
+                                        ? "mhera.panel.credit"
+                                        : "mhera.panel.trades",
                                 status),
                         10,
                         34,
@@ -70,7 +70,7 @@ final class PowerPanel {
             } else if (menu.kind == PowerKind.ENERGY_O_MAT) {
                 g.text(Component.literal(menu.data.get(16) + " EU"), 133, 25, INK, true);
                 g.text(Component.literal("−       +"), 133, 43, INK, true);
-            } else g.text(Component.translatable("ic2.panel.trades", status), 116, 39, INK, true);
+            } else g.text(Component.translatable("mhera.panel.trades", status), 116, 39, INK, true);
         } else if (menu.kind == PowerKind.MAGNETIZER) {
             g.text(Component.literal(energy + " / " + capacity + " EU"), 80, 66, LIGHT, true);
         } else if (menu.kind == PowerKind.REACTOR_FLUID_PORT) {
@@ -94,7 +94,7 @@ final class PowerPanel {
                         28,
                         14);
             } else if (menu.kind == PowerKind.TELEPORTER) {
-                g.text(Component.translatable("ic2.panel.teleporter"), width / 2, 40, INK, true);
+                g.text(Component.translatable("mhera.panel.teleporter"), width / 2, 40, INK, true);
             } else g.text(Component.literal(energy + " EU"), 44, 39, INK, true);
         }
     }

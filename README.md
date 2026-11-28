@@ -1,21 +1,21 @@
-<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> IndustrialCraft²: The New Era</h1>
+<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> 机电纪元 (Machinera)</h1>
 
 **简体中文** · [English](README.en.md)
 
-![IndustrialCraft²: The New Era 项目封面](assets/brand/cover.jpg)
+![机电纪元 (Machinera) 项目封面](assets/brand/cover.jpg)
 
-**IndustrialCraft²: The New Era (工业时代2:新纪元）** 是对 IC2 Experimental 玩法的独立社区重建。
+**机电纪元 (Machinera / `mhera`)** 是一款独立社区洁净室实现的机电工业 Minecraft 模组，涵盖 EU 电网、加工机器、管道物流与核工业体系。
 
 ## 下载与安装
 
-**当前正式版为 1.0.10。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/`。联机时客户端和专服安装同一份文件。原作、旧修复版与本项目共用 `ic2` 标识，请分别使用独立实例。 [发行说明](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/tag/v1.0.10) · [SHA-256 校验](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/SHA256SUMS.txt) · [本版源码审查](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/SELF-REVIEW-1.0.10.md)
+**当前正式版为 2.0.0（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/`。联机时客户端和专服安装同一份文件。
 
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | [Forge 1.19.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-forge-1.19.2-1.0.10.jar) |
-| 1.21.1 | NeoForge 21.1.265 | 21 | [NeoForge 1.21.1 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-1.21.1-1.0.10.jar) |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | [NeoForge 26.1.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-26.1.2-1.0.10.jar) |
-| 26.2 | NeoForge 26.2.0.95 | 25 | [NeoForge 26.2 JAR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/releases/download/v1.0.10/ic2-neoforge-26.2-1.0.10.jar) |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.0.jar` |
 
 游玩的整体思路从第一台机器和火力发电机开始，如果需要取得橡胶，应该寻找一种特有的名为橡胶树的树木。玩家指南如下，也可去MC百科（链接见下方公开资料鸣谢）获取更多指引。 [玩家指南与接线示例](docs/first-playable.md)
 
@@ -33,9 +33,9 @@ The One Probe 和 Curios 均可按需安装。前者显示机器的实际电量�
 
 ## 参与开发
 
-维护团队承诺项目保持**开源、非营利**，官方构建免费下载。欢迎提交 PR，也欢迎就移植、美术、文档或测试申请共创。报告问题时请附上 Minecraft 和加载器版本、复现步骤及实际结果。 [提交问题](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/issues/new/choose) · [提交 PR](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/compare) · [申请共创](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/issues/new?template=co-creation.yml)
+维护团队承诺项目保持**开源、非营利**，官方构建免费下载。欢迎提交 PR，也欢迎就移植、美术、文档或测试申请共创。报告问题时请附上 Minecraft 和加载器版本、复现步骤及实际结果。 [提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 PR](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
 
-NeoForge 三版从 `main` 构建，Forge 1.19.2 使用独立的 `1.19.2` 分支。下列命令在对应分支的仓库根目录运行。Windows 使用 `gradlew.bat`。 [NeoForge 发行源码](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/tree/v1.0.10) · [Forge 发行源码](https://github.com/spectrum527/IndustrialCraft2-The-New-Era/tree/v1.0.10-forge-1.19.2)
+NeoForge 三版从 `main` 构建，Forge 1.19.2 使用独立的 `1.19.2` 分支。下列命令在对应分支的仓库根目录运行。Windows 使用 `gradlew.bat`。 [NeoForge 发行源码](https://github.com/spectrum527/Machinera/tree/v1.0.10) · [Forge 发行源码](https://github.com/spectrum527/Machinera/tree/v1.0.10-forge-1.19.2)
 
 ```sh
 # main，构建 NeoForge 三版

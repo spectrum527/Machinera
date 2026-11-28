@@ -95,7 +95,7 @@ final class PlayClientFixture {
             var mc = Minecraft.getInstance();
             var bindings =
                     Arrays.stream(mc.options.keyMappings)
-                            .filter(key -> key.getName().equals("key.ic2.open_status"))
+                            .filter(key -> key.getName().equals("key.mhera.open_status"))
                             .toList();
             result.addProperty("bindings", bindings.size());
             KeyMapping key = bindings.get(0);
@@ -133,7 +133,7 @@ final class PlayClientFixture {
             if (mc.getSingleplayerServer() != null && mc.level != null) {
                 var services =
                         ModList.get()
-                                .getModContainerById("ic2")
+                                .getModContainerById("mhera")
                                 .orElseThrow()
                                 .getCustomExtension(ForgePlatform.class)
                                 .orElseThrow()
@@ -231,7 +231,7 @@ final class PlayClientFixture {
             }
             result.add("uiInventory", stored);
             if (held.hasTag()) {
-                result.addProperty("uiHeldEu", held.getTag().getDouble("ic2_energy"));
+                result.addProperty("uiHeldEu", held.getTag().getDouble("mhera_energy"));
             }
         }
         if (!(minecraft.screen instanceof AbstractContainerScreen<?> screen)) return;
@@ -399,7 +399,7 @@ final class PlayClientFixture {
                                                     .getString()
                                                     .equals(
                                                             Component.translatable(
-                                                                            "screen.ic2.test_connection")
+                                                                            "screen.mhera.test_connection")
                                                                     .getString()))
                             .findFirst()
                             .orElseThrow()

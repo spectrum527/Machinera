@@ -23,13 +23,13 @@ import net.minecraftforge.registries.RegistryObject;
 /** Registers the native 1.19.2 fluid families with their world blocks, buckets and artwork. */
 public final class FluidContent {
     private static final DeferredRegister<FluidType> TYPES =
-            DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, "mhera");
     private static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(ForgeRegistries.FLUIDS, "ic2");
+            DeferredRegister.create(ForgeRegistries.FLUIDS, "mhera");
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
 
     private FluidContent() {}
 
@@ -59,7 +59,7 @@ public final class FluidContent {
                             () ->
                                     new FluidType(
                                             FluidType.Properties.create()
-                                                    .descriptionId("fluid.ic2." + path)
+                                                    .descriptionId("fluid.mhera." + path)
                                                     .density(spec.density())
                                                     .viscosity(spec.viscosity())
                                                     .temperature(spec.temperature())
@@ -72,14 +72,14 @@ public final class FluidContent {
                                                         @Override
                                                         public ResourceLocation getStillTexture() {
                                                             return new ResourceLocation(
-                                                                    "ic2", spec.still());
+                                                                    "mhera", spec.still());
                                                         }
 
                                                         @Override
                                                         public ResourceLocation
                                                                 getFlowingTexture() {
                                                             return new ResourceLocation(
-                                                                    "ic2", spec.flow());
+                                                                    "mhera", spec.flow());
                                                         }
 
                                                         @Override

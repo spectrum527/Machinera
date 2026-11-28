@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/block",
-  "textures": {"band":"ic2:blocks/resource/steel_block","particle":"#band"},
+  "textures": {"band":"mhera:blocks/resource/steel_block","particle":"#band"},
   "elements": [
     {
       "from": [-15, -15, -0.6], "to": [-12, 31, 0],

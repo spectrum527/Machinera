@@ -38,17 +38,17 @@ final class WorkshopAutomation {
             return acceptsElectrolyzerUpgrade(item);
         }
         return switch (WorkshopPlatform.itemId(item)) {
-            case "ic2:fluid_pulling_upgrade" ->
+            case "mhera:fluid_pulling_upgrade" ->
                     node.kind != WorkshopKind.PUMP && node.inlet.capacity > 0;
-            case "ic2:fluid_ejector_upgrade" -> node.outlet.capacity > 0;
-            case "ic2:redstone_inverter_upgrade" -> node.kind == WorkshopKind.INDUCTION;
-            case "ic2:overclocker_upgrade" -> node.kind != WorkshopKind.INDUCTION;
+            case "mhera:fluid_ejector_upgrade" -> node.outlet.capacity > 0;
+            case "mhera:redstone_inverter_upgrade" -> node.kind == WorkshopKind.INDUCTION;
+            case "mhera:overclocker_upgrade" -> node.kind != WorkshopKind.INDUCTION;
             default -> MachineAutomation.isProcessingUpgrade(item);
         };
     }
 
     static boolean acceptsElectrolyzerUpgrade(ItemStack item) {
-        return WorkshopPlatform.itemId(item).equals("ic2:fluid_pulling_upgrade");
+        return WorkshopPlatform.itemId(item).equals("mhera:fluid_pulling_upgrade");
     }
 
     static ProcessingUpgrades basic(WorkshopNode node) {
@@ -100,10 +100,10 @@ final class WorkshopAutomation {
 
         for (var upgrade : installed) {
             String path = WorkshopPlatform.itemId(upgrade);
-            if (path.equals("ic2:fluid_pulling_upgrade")) {
+            if (path.equals("mhera:fluid_pulling_upgrade")) {
                 fluid(node, level, upgrade, false);
             } else if (node.kind != WorkshopKind.ELECTROLYZER
-                    && path.equals("ic2:fluid_ejector_upgrade")) {
+                    && path.equals("mhera:fluid_ejector_upgrade")) {
                 fluid(node, level, upgrade, true);
             }
         }
@@ -126,7 +126,7 @@ final class WorkshopAutomation {
                         .anyMatch(
                                 stack ->
                                         WorkshopPlatform.itemId(stack)
-                                                .equals("ic2:redstone_inverter_upgrade"))) {
+                                                .equals("mhera:redstone_inverter_upgrade"))) {
             return !signal;
         }
         return signal;

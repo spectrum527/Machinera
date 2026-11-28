@@ -9,7 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 final class WorldMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "mhera");
     private static final EnumMap<WorldMachineBlock.Kind, Supplier<? extends MenuType<WorldMenu>>>
             MENUS = new EnumMap<>(WorldMachineBlock.Kind.class);
     private static final Supplier<? extends MenuType<AnalyzerMenu>> ANALYZER =

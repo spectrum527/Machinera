@@ -15,7 +15,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class ContainmentGameTests {
     private ContainmentGameTests() {}
@@ -30,7 +30,7 @@ public final class ContainmentGameTests {
         box.getItem().use(helper.getLevel(), owner, InteractionHand.MAIN_HAND);
         var menu = owner.containerMenu;
         require(
-                new ResourceLocation("ic2", "containment_box")
+                new ResourceLocation("mhera", "containment_box")
                                 .equals(ForgeRegistries.MENU_TYPES.getKey(menu.getType()))
                         && menu.slots.size() == 12 + 36,
                 "Opened the registered portable box menu");

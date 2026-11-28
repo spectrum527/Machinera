@@ -9,7 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public final class ToolMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "mhera");
     private static final EnumMap<WorkshopToolBox.Kind, Supplier<? extends MenuType<ToolBoxMenu>>>
             MENUS = new EnumMap<>(WorkshopToolBox.Kind.class);
 

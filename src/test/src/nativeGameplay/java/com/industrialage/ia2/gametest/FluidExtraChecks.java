@@ -64,7 +64,7 @@ final class FluidExtraChecks {
                                         net.minecraft.core.registries.BuiltInRegistries.FLUID
                                                 .getKey(f)
                                                 .toString()
-                                                .equals("ic2:biogas"))
+                                                .equals("mhera:biogas"))
                         .findFirst()
                         .orElseThrow();
         biogas = new FluidStack(gas, 1000);
@@ -75,7 +75,7 @@ final class FluidExtraChecks {
                 .getCommands()
                 .performPrefixedCommand(
                         world.getServer().createCommandSourceStack().withSuppressedOutput(),
-                        "data merge block 21 145 25 {ic2_energy:16000.0d}");
+                        "data merge block 21 145 25 {mhera_energy:16000.0d}");
         fullSemiMenu
                 .getSlot(0)
                 .set(

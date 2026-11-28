@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "advancements": [
     {
-      "id": "ic2:industry/root",
+      "id": "mhera:industry/root",
       "parent": null,
-      "icon": "ic2:treetap",
+      "icon": "mhera:treetap",
       "frame": "task",
       "xp": 0,
       "trigger": {
         "kind": "inventory",
         "require": "any",
         "items": [
-          "ic2:resin",
-          "ic2:raw_tin",
-          "ic2:treetap"
+          "mhera:resin",
+          "mhera:raw_tin",
+          "mhera:treetap"
         ]
       },
       "title": {
@@ -26,16 +26,16 @@
       }
     },
     {
-      "id": "ic2:industry/materials/rubber",
-      "parent": "ic2:industry/root",
-      "icon": "ic2:rubber",
+      "id": "mhera:industry/materials/rubber",
+      "parent": "mhera:industry/root",
+      "icon": "mhera:rubber",
       "frame": "task",
       "xp": 5,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:rubber"
+          "mhera:rubber"
         ]
       },
       "title": {
@@ -48,16 +48,16 @@
       }
     },
     {
-      "id": "ic2:industry/power/insulation",
-      "parent": "ic2:industry/materials/rubber",
-      "icon": "ic2:insulated_copper_cable",
+      "id": "mhera:industry/power/insulation",
+      "parent": "mhera:industry/materials/rubber",
+      "icon": "mhera:insulated_copper_cable",
       "frame": "task",
       "xp": 5,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:insulated_copper_cable"
+          "mhera:insulated_copper_cable"
         ]
       },
       "title": {
@@ -70,15 +70,15 @@
       }
     },
     {
-      "id": "ic2:industry/power/generator",
-      "parent": "ic2:industry/power/insulation",
-      "icon": "ic2:generator",
+      "id": "mhera:industry/power/generator",
+      "parent": "mhera:industry/power/insulation",
+      "icon": "mhera:generator",
       "frame": "task",
       "xp": 10,
       "trigger": {
         "kind": "placed",
         "blocks": [
-          "ic2:generator"
+          "mhera:generator"
         ]
       },
       "title": {
@@ -91,15 +91,15 @@
       }
     },
     {
-      "id": "ic2:industry/power/local_storage",
-      "parent": "ic2:industry/power/generator",
-      "icon": "ic2:batbox",
+      "id": "mhera:industry/power/local_storage",
+      "parent": "mhera:industry/power/generator",
+      "icon": "mhera:batbox",
       "frame": "task",
       "xp": 10,
       "trigger": {
         "kind": "placed",
         "blocks": [
-          "ic2:batbox"
+          "mhera:batbox"
         ]
       },
       "title": {
@@ -112,17 +112,17 @@
       }
     },
     {
-      "id": "ic2:industry/power/renewable_pair",
-      "parent": "ic2:industry/power/local_storage",
-      "icon": "ic2:water_kinetic_generator",
+      "id": "mhera:industry/power/renewable_pair",
+      "parent": "mhera:industry/power/local_storage",
+      "icon": "mhera:water_kinetic_generator",
       "frame": "goal",
       "xp": 30,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:water_kinetic_generator",
-          "ic2:kinetic_generator"
+          "mhera:water_kinetic_generator",
+          "mhera:kinetic_generator"
         ]
       },
       "title": {
@@ -135,16 +135,16 @@
       }
     },
     {
-      "id": "ic2:industry/power/high_storage",
-      "parent": "ic2:industry/power/local_storage",
-      "icon": "ic2:mfsu",
+      "id": "mhera:industry/power/high_storage",
+      "parent": "mhera:industry/power/local_storage",
+      "icon": "mhera:mfsu",
       "frame": "goal",
       "xp": 40,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:mfsu"
+          "mhera:mfsu"
         ]
       },
       "title": {
@@ -157,15 +157,15 @@
       }
     },
     {
-      "id": "ic2:industry/machines/first_macerator",
-      "parent": "ic2:industry/power/generator",
-      "icon": "ic2:macerator",
+      "id": "mhera:industry/machines/first_macerator",
+      "parent": "mhera:industry/power/generator",
+      "icon": "mhera:macerator",
       "frame": "task",
       "xp": 10,
       "trigger": {
         "kind": "placed",
         "blocks": [
-          "ic2:macerator"
+          "mhera:macerator"
         ]
       },
       "title": {
@@ -178,17 +178,17 @@
       }
     },
     {
-      "id": "ic2:industry/machines/processing_pair",
-      "parent": "ic2:industry/machines/first_macerator",
-      "icon": "ic2:compressor",
+      "id": "mhera:industry/machines/processing_pair",
+      "parent": "mhera:industry/machines/first_macerator",
+      "icon": "mhera:compressor",
       "frame": "goal",
       "xp": 20,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:extractor",
-          "ic2:compressor"
+          "mhera:extractor",
+          "mhera:compressor"
         ]
       },
       "title": {
@@ -201,16 +201,16 @@
       }
     },
     {
-      "id": "ic2:industry/machines/washed_tin",
-      "parent": "ic2:industry/machines/first_macerator",
-      "icon": "ic2:purified_tin",
+      "id": "mhera:industry/machines/washed_tin",
+      "parent": "mhera:industry/machines/first_macerator",
+      "icon": "mhera:purified_tin",
       "frame": "goal",
       "xp": 20,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:purified_tin"
+          "mhera:purified_tin"
         ]
       },
       "title": {
@@ -223,17 +223,17 @@
       }
     },
     {
-      "id": "ic2:industry/machines/coke_byproducts",
-      "parent": "ic2:industry/machines/processing_pair",
-      "icon": "ic2:coke",
+      "id": "mhera:industry/machines/coke_byproducts",
+      "parent": "mhera:industry/machines/processing_pair",
+      "icon": "mhera:coke",
       "frame": "goal",
       "xp": 30,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:coke",
-          "ic2:creosote_bucket"
+          "mhera:coke",
+          "mhera:creosote_bucket"
         ]
       },
       "title": {
@@ -246,16 +246,16 @@
       }
     },
     {
-      "id": "ic2:industry/materials/steel",
-      "parent": "ic2:industry/machines/processing_pair",
-      "icon": "ic2:steel_ingot",
+      "id": "mhera:industry/materials/steel",
+      "parent": "mhera:industry/machines/processing_pair",
+      "icon": "mhera:steel_ingot",
       "frame": "goal",
       "xp": 25,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:steel_ingot"
+          "mhera:steel_ingot"
         ]
       },
       "title": {
@@ -268,16 +268,16 @@
       }
     },
     {
-      "id": "ic2:industry/logistics/filled_cell",
-      "parent": "ic2:industry/root",
-      "icon": "ic2:basic_water_cell",
+      "id": "mhera:industry/logistics/filled_cell",
+      "parent": "mhera:industry/root",
+      "icon": "mhera:basic_water_cell",
       "frame": "task",
       "xp": 5,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:basic_water_cell"
+          "mhera:basic_water_cell"
         ]
       },
       "title": {
@@ -290,18 +290,18 @@
       }
     },
     {
-      "id": "ic2:industry/logistics/pipework",
-      "parent": "ic2:industry/logistics/filled_cell",
-      "icon": "ic2:bronze_fluid_pipe_small",
+      "id": "mhera:industry/logistics/pipework",
+      "parent": "mhera:industry/logistics/filled_cell",
+      "icon": "mhera:bronze_fluid_pipe_small",
       "frame": "goal",
       "xp": 20,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:bronze_fluid_pipe_small",
-          "ic2:bronze_item_pipe_small",
-          "ic2:bronze_storage_box"
+          "mhera:bronze_fluid_pipe_small",
+          "mhera:bronze_item_pipe_small",
+          "mhera:bronze_storage_box"
         ]
       },
       "title": {
@@ -314,16 +314,16 @@
       }
     },
     {
-      "id": "ic2:industry/tools/drill",
-      "parent": "ic2:industry/power/local_storage",
-      "icon": "ic2:drill",
+      "id": "mhera:industry/tools/drill",
+      "parent": "mhera:industry/power/local_storage",
+      "icon": "mhera:drill",
       "frame": "task",
       "xp": 10,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:drill"
+          "mhera:drill"
         ]
       },
       "title": {
@@ -336,19 +336,19 @@
       }
     },
     {
-      "id": "ic2:industry/tools/powered_hit",
-      "parent": "ic2:industry/power/local_storage",
-      "icon": "ic2:chainsaw",
+      "id": "mhera:industry/tools/powered_hit",
+      "parent": "mhera:industry/power/local_storage",
+      "icon": "mhera:chainsaw",
       "frame": "goal",
       "xp": 25,
       "trigger": {
         "kind": "action",
         "event": "powered_tool_hit",
         "items": [
-          "ic2:chainsaw",
-          "ic2:drill",
-          "ic2:diamond_drill",
-          "ic2:iridium_drill"
+          "mhera:chainsaw",
+          "mhera:drill",
+          "mhera:diamond_drill",
+          "mhera:iridium_drill"
         ]
       },
       "title": {
@@ -361,16 +361,16 @@
       }
     },
     {
-      "id": "ic2:industry/tools/diamond_drill",
-      "parent": "ic2:industry/tools/drill",
-      "icon": "ic2:diamond_drill",
+      "id": "mhera:industry/tools/diamond_drill",
+      "parent": "mhera:industry/tools/drill",
+      "icon": "mhera:diamond_drill",
       "frame": "goal",
       "xp": 25,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:diamond_drill"
+          "mhera:diamond_drill"
         ]
       },
       "title": {
@@ -383,16 +383,16 @@
       }
     },
     {
-      "id": "ic2:industry/tools/iridium_drill",
-      "parent": "ic2:industry/tools/diamond_drill",
-      "icon": "ic2:iridium_drill",
+      "id": "mhera:industry/tools/iridium_drill",
+      "parent": "mhera:industry/tools/diamond_drill",
+      "icon": "mhera:iridium_drill",
       "frame": "challenge",
       "xp": 85,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:iridium_drill"
+          "mhera:iridium_drill"
         ]
       },
       "title": {
@@ -405,16 +405,16 @@
       }
     },
     {
-      "id": "ic2:industry/tools/mining_laser",
-      "parent": "ic2:industry/tools/diamond_drill",
-      "icon": "ic2:mining_laser",
+      "id": "mhera:industry/tools/mining_laser",
+      "parent": "mhera:industry/tools/diamond_drill",
+      "icon": "mhera:mining_laser",
       "frame": "goal",
       "xp": 35,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:mining_laser"
+          "mhera:mining_laser"
         ]
       },
       "title": {
@@ -427,16 +427,16 @@
       }
     },
     {
-      "id": "ic2:industry/tools/nano_saber",
-      "parent": "ic2:industry/power/high_storage",
-      "icon": "ic2:nano_saber",
+      "id": "mhera:industry/tools/nano_saber",
+      "parent": "mhera:industry/power/high_storage",
+      "icon": "mhera:nano_saber",
       "frame": "goal",
       "xp": 35,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:nano_saber"
+          "mhera:nano_saber"
         ]
       },
       "title": {
@@ -449,18 +449,18 @@
       }
     },
     {
-      "id": "ic2:industry/armor/nano_suit",
-      "parent": "ic2:industry/power/high_storage",
-      "icon": "ic2:nano_chestplate",
+      "id": "mhera:industry/armor/nano_suit",
+      "parent": "mhera:industry/power/high_storage",
+      "icon": "mhera:nano_chestplate",
       "frame": "challenge",
       "xp": 70,
       "trigger": {
         "kind": "equipped",
         "slots": {
-          "head": "ic2:nano_helmet",
-          "chest": "ic2:nano_chestplate",
-          "legs": "ic2:nano_leggings",
-          "feet": "ic2:nano_boots"
+          "head": "mhera:nano_helmet",
+          "chest": "mhera:nano_chestplate",
+          "legs": "mhera:nano_leggings",
+          "feet": "mhera:nano_boots"
         }
       },
       "title": {
@@ -473,18 +473,18 @@
       }
     },
     {
-      "id": "ic2:industry/armor/quantum_suit",
-      "parent": "ic2:industry/armor/nano_suit",
-      "icon": "ic2:quantum_chestplate",
+      "id": "mhera:industry/armor/quantum_suit",
+      "parent": "mhera:industry/armor/nano_suit",
+      "icon": "mhera:quantum_chestplate",
       "frame": "challenge",
       "xp": 150,
       "trigger": {
         "kind": "equipped",
         "slots": {
-          "head": "ic2:quantum_helmet",
-          "chest": "ic2:quantum_chestplate",
-          "legs": "ic2:quantum_leggings",
-          "feet": "ic2:quantum_boots"
+          "head": "mhera:quantum_helmet",
+          "chest": "mhera:quantum_chestplate",
+          "legs": "mhera:quantum_leggings",
+          "feet": "mhera:quantum_boots"
         }
       },
       "title": {
@@ -497,16 +497,16 @@
       }
     },
     {
-      "id": "ic2:industry/world/crop_sticks",
-      "parent": "ic2:industry/root",
-      "icon": "ic2:crop_stick",
+      "id": "mhera:industry/world/crop_sticks",
+      "parent": "mhera:industry/root",
+      "icon": "mhera:crop_stick",
       "frame": "task",
       "xp": 5,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:crop_stick"
+          "mhera:crop_stick"
         ]
       },
       "title": {
@@ -519,17 +519,17 @@
       }
     },
     {
-      "id": "ic2:industry/world/teleporter",
-      "parent": "ic2:industry/power/high_storage",
-      "icon": "ic2:teleporter",
+      "id": "mhera:industry/world/teleporter",
+      "parent": "mhera:industry/power/high_storage",
+      "icon": "mhera:teleporter",
       "frame": "goal",
       "xp": 40,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:teleporter",
-          "ic2:frequency_transmitter"
+          "mhera:teleporter",
+          "mhera:frequency_transmitter"
         ]
       },
       "title": {
@@ -542,17 +542,17 @@
       }
     },
     {
-      "id": "ic2:industry/reactor/fuel_and_core",
-      "parent": "ic2:industry/machines/processing_pair",
-      "icon": "ic2:nuclear_reactor",
+      "id": "mhera:industry/reactor/fuel_and_core",
+      "parent": "mhera:industry/machines/processing_pair",
+      "icon": "mhera:nuclear_reactor",
       "frame": "goal",
       "xp": 40,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:nuclear_reactor",
-          "ic2:uranium_fuel_rod"
+          "mhera:nuclear_reactor",
+          "mhera:uranium_fuel_rod"
         ]
       },
       "title": {
@@ -565,18 +565,18 @@
       }
     },
     {
-      "id": "ic2:industry/reactor/pressure_system",
-      "parent": "ic2:industry/reactor/fuel_and_core",
-      "icon": "ic2:reactor_vessel",
+      "id": "mhera:industry/reactor/pressure_system",
+      "parent": "mhera:industry/reactor/fuel_and_core",
+      "icon": "mhera:reactor_vessel",
       "frame": "challenge",
       "xp": 100,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:reactor_vessel",
-          "ic2:reactor_access_hatch",
-          "ic2:reactor_fluid_port"
+          "mhera:reactor_vessel",
+          "mhera:reactor_access_hatch",
+          "mhera:reactor_fluid_port"
         ]
       },
       "title": {
@@ -589,16 +589,16 @@
       }
     },
     {
-      "id": "ic2:industry/matter/uu_bucket",
-      "parent": "ic2:industry/power/high_storage",
-      "icon": "ic2:uu_matter_bucket",
+      "id": "mhera:industry/matter/uu_bucket",
+      "parent": "mhera:industry/power/high_storage",
+      "icon": "mhera:uu_matter_bucket",
       "frame": "goal",
       "xp": 50,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:uu_matter_bucket"
+          "mhera:uu_matter_bucket"
         ]
       },
       "title": {
@@ -611,18 +611,18 @@
       }
     },
     {
-      "id": "ic2:industry/matter/replicator_kit",
-      "parent": "ic2:industry/matter/uu_bucket",
-      "icon": "ic2:replicator",
+      "id": "mhera:industry/matter/replicator_kit",
+      "parent": "mhera:industry/matter/uu_bucket",
+      "icon": "mhera:replicator",
       "frame": "challenge",
       "xp": 120,
       "trigger": {
         "kind": "inventory",
         "require": "all",
         "items": [
-          "ic2:replicator",
-          "ic2:pattern_storage",
-          "ic2:scanner"
+          "mhera:replicator",
+          "mhera:pattern_storage",
+          "mhera:scanner"
         ]
       },
       "title": {

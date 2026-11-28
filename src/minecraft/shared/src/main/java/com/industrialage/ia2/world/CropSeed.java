@@ -11,7 +11,7 @@ final class CropSeed extends Item {
     }
 
     static ItemStack forCrop(CropSpecies crop, CropGenes genes) {
-        var item = new ItemStack(WorldNative.item("ic2:crop_seed_bag"));
+        var item = new ItemStack(WorldNative.item("mhera:crop_seed_bag"));
         write(item, crop, genes);
         return item;
     }
@@ -51,11 +51,11 @@ final class CropSeed extends Item {
     public Component getName(ItemStack stack) {
         var seed = read(stack);
         if (seed == null || seed.genes.scan() == 0) {
-            return Component.translatable("item.ic2.crop_seed_bag.unidentified");
+            return Component.translatable("item.mhera.crop_seed_bag.unidentified");
         }
         return Component.translatable(
-                "item.ic2.crop_seed_bag.identified",
-                Component.translatable("block.ic2." + seed.crop.path()));
+                "item.mhera.crop_seed_bag.identified",
+                Component.translatable("block.mhera." + seed.crop.path()));
     }
 
     record SeedData(CropSpecies crop, CropGenes genes) {}

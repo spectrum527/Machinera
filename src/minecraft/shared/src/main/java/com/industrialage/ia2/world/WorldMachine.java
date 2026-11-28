@@ -73,16 +73,16 @@ public final class WorldMachine extends WorldSaveBase
             setChanged();
             String state =
                     switch (kind) {
-                        case MINER -> withdrawing ? "ic2.world.withdraw" : "ic2.world.mine";
+                        case MINER -> withdrawing ? "mhera.world.withdraw" : "mhera.world.mine";
                         case ADVANCED_MINER ->
-                                blacklist ? "ic2.world.blacklist" : "ic2.world.whitelist";
-                        default -> "ic2.world.no_mode";
+                                blacklist ? "mhera.world.blacklist" : "mhera.world.whitelist";
+                        default -> "mhera.world.no_mode";
                     };
             WorldNative.reply(
                     player,
                     Component.translatable(
-                            "ic2.world.status",
-                            Component.translatable("block.ic2." + kind.path),
+                            "mhera.world.status",
+                            Component.translatable("block.mhera." + kind.path),
                             (int) energy,
                             Component.translatable(state)));
         } else {
@@ -94,15 +94,15 @@ public final class WorldMachine extends WorldSaveBase
     public Component getDisplayName() {
         String name =
                 switch (kind) {
-                    case CROPMATRON, CLASSIC_CROPMATRON -> "ic2.world.menu.care";
-                    case TERRAFORMER -> "ic2.world.menu.blueprint";
-                    case MINER -> "ic2.world.menu.miner";
-                    case ADVANCED_MINER -> "ic2.world.menu.advanced_miner";
-                    case BATCH_CRAFTER -> "ic2.world.menu.batch";
-                    case ITEM_BUFFER -> "ic2.world.menu.buffer";
-                    case SORTING_MACHINE -> "ic2.world.menu.sort";
-                    case WEIGHTED_DISTRIBUTOR -> "ic2.world.menu.distribute";
-                    default -> "block.ic2." + kind.path;
+                    case CROPMATRON, CLASSIC_CROPMATRON -> "mhera.world.menu.care";
+                    case TERRAFORMER -> "mhera.world.menu.blueprint";
+                    case MINER -> "mhera.world.menu.miner";
+                    case ADVANCED_MINER -> "mhera.world.menu.advanced_miner";
+                    case BATCH_CRAFTER -> "mhera.world.menu.batch";
+                    case ITEM_BUFFER -> "mhera.world.menu.buffer";
+                    case SORTING_MACHINE -> "mhera.world.menu.sort";
+                    case WEIGHTED_DISTRIBUTOR -> "mhera.world.menu.distribute";
+                    default -> "block.mhera." + kind.path;
                 };
         return Component.translatable(name);
     }
@@ -169,7 +169,7 @@ public final class WorldMachine extends WorldSaveBase
         WorldNative.reply(
                 player,
                 Component.translatable(
-                        chunkEnabled ? "ic2.world.chunk_selected" : "ic2.world.chunk_off",
+                        chunkEnabled ? "mhera.world.chunk_selected" : "mhera.world.chunk_off",
                         (worldPosition.getX() >> 4) + ticketX,
                         (worldPosition.getZ() >> 4) + ticketZ));
         setChanged();
@@ -267,7 +267,7 @@ public final class WorldMachine extends WorldSaveBase
             setChanged();
             return true;
         }
-        String supply = weed ? "ic2:weed_ex_cell" : "ic2:hydration_cell";
+        String supply = weed ? "mhera:weed_ex_cell" : "mhera:hydration_cell";
         return replaceContainer(
                 inputSlot,
                 supply,
@@ -277,7 +277,7 @@ public final class WorldMachine extends WorldSaveBase
     private void drawMatronFluids(ServerLevel level) {
         for (int slot = 9; slot < 13; slot++) {
             var upgrade = inventory.getItem(slot);
-            if (!inventory.has(slot, "ic2:fluid_pulling_upgrade")) continue;
+            if (!inventory.has(slot, "mhera:fluid_pulling_upgrade")) continue;
             int limit =
                     100
                             * com.industrialage.ia2.content.ProcessingUpgrades.transferLimit(
@@ -301,7 +301,7 @@ public final class WorldMachine extends WorldSaveBase
                                 level,
                                 source,
                                 face.getOpposite(),
-                                "ic2:weed_ex",
+                                "mhera:weed_ex",
                                 Math.min(limit, 4000 - weedEx)),
                         true);
             }
@@ -313,7 +313,7 @@ public final class WorldMachine extends WorldSaveBase
             if (replaceMatching(1, WorldInventory::isWaterBucket, new ItemStack(Items.BUCKET))
                     || replaceContainer(
                             1,
-                            "ic2:water_cell",
+                            "mhera:water_cell",
                             TransportPlatform.emptyUniversalCell(inventory.getItem(1)))) {
                 water += 1000;
                 setChanged();
@@ -323,7 +323,7 @@ public final class WorldMachine extends WorldSaveBase
             if (replaceMatching(2, WorldInventory::isWeedExBucket, new ItemStack(Items.BUCKET))
                     || replaceContainer(
                             2,
-                            "ic2:weed_ex_cell",
+                            "mhera:weed_ex_cell",
                             TransportPlatform.emptyUniversalCell(inventory.getItem(2)))) {
                 weedEx += 1000;
                 setChanged();

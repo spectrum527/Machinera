@@ -109,7 +109,7 @@ def run_cases(client, command, player, session, cases, capture, escape, clear):
         screenshots.append({'id': name, 'screen': state['screen'], 'title': state['title'],
                             'panel': state.get('panel'), 'atlas': case.get('atlas'),
                             'authoredSize': case.get('size'),
-                            'atlasSha256': stamp['entries'].get('assets/ic2/textures/gui/' + str(case.get('atlas')) + '.png'),
+                            'atlasSha256': stamp['entries'].get('assets/mhera/textures/gui/' + str(case.get('atlas')) + '.png'),
                             'productionJarSha256': stamp['jarSha256'],
                             'measurements': {key: state[key] for key in ('machineEnergy', 'machineProgress',
                                              'fuelFraction', 'redstoneMode', 'meterMode', 'meterSamples') if key in state},
@@ -121,7 +121,7 @@ def run_cases(client, command, player, session, cases, capture, escape, clear):
         name = case['id']
         item = case.get('kind') == 'item'
         target = case.get('target', 'stone' if item else name)
-        target_id = target if ':' in target else 'ic2:' + target
+        target_id = target if ':' in target else 'mhera:' + target
         if target == 'stone':
             target_id = 'minecraft:stone'
         command('fill 1 97 -3 8 103 3 minecraft:air')
@@ -132,7 +132,7 @@ def run_cases(client, command, player, session, cases, capture, escape, clear):
         command(f'effect give {player} minecraft:instant_health 1 4 true')
         command('fill 1 99 -3 8 99 3 minecraft:stone')
         command(f'setblock {TARGET} {target_id}{case.get("state", "")}')
-        held = 'ic2:' + name if item else case.get('held', 'minecraft:air')
+        held = 'mhera:' + name if item else case.get('held', 'minecraft:air')
         command(f'item replace entity {player} weapon.mainhand with {held}')
         for setup in case.get('setup', []):
             command(setup.replace('{target}', TARGET).replace('{player}', player))

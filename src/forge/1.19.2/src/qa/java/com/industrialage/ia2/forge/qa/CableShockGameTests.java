@@ -10,7 +10,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Runs the live-wire matrix in the Forge dedicated GameTest server. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class CableShockGameTests {
     private CableShockGameTests() {}
@@ -30,14 +30,14 @@ public final class CableShockGameTests {
                                 (pos, eu) -> {
                                     var block = PlayableGameTests.machine(helper, pos);
                                     var saved = block.saveWithoutMetadata();
-                                    saved.putDouble("ic2_energy", eu);
+                                    saved.putDouble("mhera_energy", eu);
                                     block.load(saved);
                                     block.setChanged();
                                 },
                                 pos ->
                                         PlayableGameTests.machine(helper, pos)
                                                 .saveWithoutMetadata()
-                                                .getDouble("ic2_energy"),
+                                                .getDouble("mhera_energy"),
                                 EntityType.IRON_GOLEM::create,
                                 damage -> damage == DamageSource.MAGIC));
         checks.arrange();

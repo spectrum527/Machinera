@@ -47,7 +47,7 @@ interface ForgeDevice
 
     @Override
     default Component getDisplayName() {
-        return Component.translatable("block.ic2." + inventory().kind.path);
+        return Component.translatable("block.mhera." + inventory().kind.path);
     }
 
     @Override

@@ -38,7 +38,7 @@ final class ObscuredWall extends Block {
                 WorldNative.reply(
                         player,
                         Component.translatable(
-                                "ic2.world.camouflage_sample",
+                                "mhera.world.camouflage_sample",
                                 WorldNative.block(CropSpecies.qualify(sample.id)).getName()));
             }
             return true;
@@ -52,12 +52,12 @@ final class ObscuredWall extends Block {
             return false;
         if (!(level instanceof ServerLevel)) return true;
         if (!player.isCreative() && !WorldNative.spend(tool, 1000)) {
-            WorldNative.reply(player, Component.translatable("ic2.world.empty_charge"));
+            WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
             return true;
         }
         return level.setBlockAndUpdate(
                 pos,
-                WorldNative.block("ic2:obscured_wall")
+                WorldNative.block("mhera:obscured_wall")
                         .defaultBlockState()
                         .setValue(MATERIAL, material));
     }
@@ -76,7 +76,7 @@ final class ObscuredWall extends Block {
         if (level instanceof ServerLevel
                 && level.setBlockAndUpdate(
                         pos,
-                        WorldNative.block("ic2:obscured_wall")
+                        WorldNative.block("mhera:obscured_wall")
                                 .defaultBlockState()
                                 .setValue(MATERIAL, appearance))
                 && !player.isCreative()) sheet.shrink(1);
@@ -107,9 +107,9 @@ final class ObscuredWall extends Block {
         OBSIDIAN,
         WATER,
         LAVA,
-        BASALT("ic2:basalt"),
-        RUBBER_PLANKS("ic2:rubber_planks"),
-        REINFORCED_STONE("ic2:reinforced_stone");
+        BASALT("mhera:basalt"),
+        RUBBER_PLANKS("mhera:rubber_planks"),
+        REINFORCED_STONE("mhera:reinforced_stone");
 
         final String id;
 

@@ -37,7 +37,7 @@ public record ForgePlatform(
                         network.channel(),
                         (direction, sequence) ->
                                 LOG.debug(
-                                        "IC2 echo completed on {} sequence {}",
+                                        "Machinera echo completed on {} sequence {}",
                                         direction,
                                         sequence));
         var config = new ForgeConfig(container, gameBus);

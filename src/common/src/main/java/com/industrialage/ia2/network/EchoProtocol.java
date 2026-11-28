@@ -32,13 +32,13 @@ public final class EchoProtocol {
 
     private static final NetworkFacade.MessageType<Long> REQUEST =
             new NetworkFacade.MessageType<>(
-                    "ic2:echo_request",
+                    "mhera:echo_request",
                     SEQUENCE,
                     Long.BYTES,
                     NetworkFacade.Direction.CLIENT_TO_SERVER);
     private static final NetworkFacade.MessageType<Long> REPLY =
             new NetworkFacade.MessageType<>(
-                    "ic2:echo_reply",
+                    "mhera:echo_reply",
                     SEQUENCE,
                     Long.BYTES,
                     NetworkFacade.Direction.SERVER_TO_CLIENT);

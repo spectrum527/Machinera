@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets/ic2"
+ASSETS = Path(__file__).resolve().parents[2] / "assets/mhera"
 
 
 class KineticPanelTest(unittest.TestCase):
@@ -23,4 +23,4 @@ class KineticPanelTest(unittest.TestCase):
         for language in ("zh_cn", "en_us"):
             translations = json.loads((ASSETS / f"lang/{language}.json").read_text())
             for key in ("kinetic_available", "kinetic_input"):
-                self.assertIn("%s KU/t", translations[f"gui.ic2.workshop.{key}"])
+                self.assertIn("%s KU/t", translations[f"gui.mhera.workshop.{key}"])

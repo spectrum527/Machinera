@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 /** Retains the most recent successful status message across client resource reloads. */
 final class StatusResources extends SimplePreparableReloadListener<Optional<String>> {
     private static final ResourceLocation ID =
-            ResourceLocation.fromNamespaceAndPath("ic2", "status/client.json");
+            ResourceLocation.fromNamespaceAndPath("mhera", "status/client.json");
     private static final Logger LOG = LoggerFactory.getLogger(StatusResources.class);
     private Optional<String> current = Optional.empty();
 
@@ -46,7 +46,7 @@ final class StatusResources extends SimplePreparableReloadListener<Optional<Stri
             }
             return Optional.of(message);
         } catch (IOException | IllegalStateException failure) {
-            LOG.warn("Failed to load IC2 client status resource {}", ID, failure);
+            LOG.warn("Failed to load Machinera client status resource {}", ID, failure);
             return Optional.empty();
         }
     }
@@ -57,7 +57,10 @@ final class StatusResources extends SimplePreparableReloadListener<Optional<Stri
         candidate.ifPresent(
                 message -> {
                     current = candidate;
-                    LOG.info("Applied IC2 client status resource {} with message {}", ID, message);
+                    LOG.info(
+                            "Applied Machinera client status resource {} with message {}",
+                            ID,
+                            message);
                 });
     }
 }

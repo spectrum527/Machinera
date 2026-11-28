@@ -47,7 +47,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
 /** Operates the real 1.21.1 client from its isolated acceptance directory. */
-@Mod(value = "ic2_gametest", dist = Dist.CLIENT)
+@Mod(value = "mhera_gametest", dist = Dist.CLIENT)
 public final class PlayClientFixture {
     private final Path input = Path.of("qa-input.txt");
     private final Path output = Path.of("qa-output.json");
@@ -77,7 +77,7 @@ public final class PlayClientFixture {
                 PlaySoundSourceEvent.class,
                 event -> {
                     var sound = event.getSound();
-                    if (sound.getLocation().getNamespace().equals("ic2")) {
+                    if (sound.getLocation().getNamespace().equals("mhera")) {
                         played.put(event.getName(), sound);
                         starts.merge(event.getName(), 1, Integer::sum);
                     }
@@ -96,7 +96,7 @@ public final class PlayClientFixture {
             var mc = Minecraft.getInstance();
             var bindings =
                     Arrays.stream(mc.options.keyMappings)
-                            .filter(key -> key.getName().equals("key.ic2.open_status"))
+                            .filter(key -> key.getName().equals("key.mhera.open_status"))
                             .toList();
             result.addProperty("bindings", bindings.size());
             KeyMapping key = bindings.getFirst();
@@ -124,13 +124,13 @@ public final class PlayClientFixture {
                     "maceratorPlaying", looping != null && mc.getSoundManager().isActive(looping));
             result.addProperty("laserStarts", starts.getOrDefault("item.laser.shoot", 0));
             if (mc.level != null && mc.getOverlay() == null) {
-                result.addProperty("iconsBaked", sprite(mc, "ic2:items/battery/re_battery_0"));
+                result.addProperty("iconsBaked", sprite(mc, "mhera:items/battery/re_battery_0"));
                 result.addProperty(
                         "machineFacesBaked",
-                        sprite(mc, "ic2:blocks/machine/processing/basic/macerator_front")
+                        sprite(mc, "mhera:blocks/machine/processing/basic/macerator_front")
                                 && sprite(
                                         mc,
-                                        "ic2:blocks/machine/processing/basic/macerator_front_active"));
+                                        "mhera:blocks/machine/processing/basic/macerator_front_active"));
                 result.addProperty("vanillaStoneBaked", sprite(mc, "minecraft:block/stone"));
             }
             if (mc.player != null && mc.level != null && !boatKind.isEmpty()) {
@@ -153,7 +153,7 @@ public final class PlayClientFixture {
             if (mc.getSingleplayerServer() != null && mc.level != null) {
                 var services =
                         ModList.get()
-                                .getModContainerById("ic2")
+                                .getModContainerById("mhera")
                                 .orElseThrow()
                                 .getCustomExtension(NeoForgePlatform.class)
                                 .orElseThrow()
@@ -253,7 +253,7 @@ public final class PlayClientFixture {
                                                     .getString()
                                                     .equals(
                                                             Component.translatable(
-                                                                            "screen.ic2.test_connection")
+                                                                            "screen.mhera.test_connection")
                                                                     .getString()))
                             .findFirst()
                             .orElseThrow()
@@ -279,7 +279,7 @@ public final class PlayClientFixture {
                         Arrays.stream(mc.options.keyMappings)
                                 .filter(
                                         binding ->
-                                                binding.getName().equals("key.ic2.quantum_boost"))
+                                                binding.getName().equals("key.mhera.quantum_boost"))
                                 .findFirst()
                                 .orElseThrow();
                 mc.options.setKey(boost, InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_F7));
@@ -307,7 +307,7 @@ public final class PlayClientFixture {
             }
             case "first-person-camera" -> mc.options.setCameraType(CameraType.FIRST_PERSON);
             case "shot-rubber_boat", "shot-carbon_boat", "shot-electric_boat" ->
-                    shot(mc, "ic2-" + action.substring(5) + ".png");
+                    shot(mc, "mhera-" + action.substring(5) + ".png");
             case "hide-chat" -> {
                 mc.gui.getChat().clearMessages(false);
                 mc.getToasts().clear();
@@ -321,7 +321,7 @@ public final class PlayClientFixture {
                         Arrays.stream(mc.options.keyMappings)
                                 .filter(
                                         binding ->
-                                                binding.getName().equals("key.ic2.jetpack_hover"))
+                                                binding.getName().equals("key.mhera.jetpack_hover"))
                                 .findFirst()
                                 .orElseThrow();
                 mc.options.setKey(hover, InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_F8));
@@ -382,7 +382,7 @@ public final class PlayClientFixture {
     }
 
     private Boat nearbyBoat(Minecraft mc) {
-        String entityId = "ic2:" + boatKind;
+        String entityId = "mhera:" + boatKind;
         var boats =
                 mc.level.getEntitiesOfClass(
                         Boat.class,

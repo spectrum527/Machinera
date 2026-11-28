@@ -220,7 +220,8 @@ public class MachineBlock extends BaseEntityBlock implements WrenchTarget {
             double capacity =
                     com.industrialage.ia2.content.PowerGrid.storage(kind.storagePath()).capacity();
             if (stored > 0) {
-                tooltip.add(Component.translatable("gui.ic2.energy", (int) stored, (int) capacity));
+                tooltip.add(
+                        Component.translatable("gui.mhera.energy", (int) stored, (int) capacity));
             }
         }
     }

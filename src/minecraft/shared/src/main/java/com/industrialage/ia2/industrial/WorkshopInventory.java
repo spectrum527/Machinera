@@ -77,7 +77,8 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
             return acceptsPowerItem(node.kind, stack, node.energyTier());
         }
         if (componentBay(node.kind, slot)) {
-            String id = node.kind == WorkshopKind.ELECTRIC_HEAT ? "ic2:coil" : "ic2:electric_motor";
+            String id =
+                    node.kind == WorkshopKind.ELECTRIC_HEAT ? "mhera:coil" : "mhera:electric_motor";
             return WorkshopPlatform.itemId(stack).equals(id);
         }
         if (node.kind == WorkshopKind.ORE_WASHER) {
@@ -94,10 +95,10 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
             String id = WorkshopPlatform.itemId(stack);
             return switch (node.kind) {
                 case BLOCK_CUTTER ->
-                        id.equals("ic2:iron_cutting_blade")
-                                || id.equals("ic2:steel_cutting_blade")
-                                || id.equals("ic2:diamond_cutting_blade");
-                case ELECTRIC_HEAT -> id.equals("ic2:coil");
+                        id.equals("mhera:iron_cutting_blade")
+                                || id.equals("mhera:steel_cutting_blade")
+                                || id.equals("mhera:diamond_cutting_blade");
+                case ELECTRIC_HEAT -> id.equals("mhera:coil");
                 case BLAST_FURNACE -> acceptsBlastAir(stack);
                 default -> false;
             };
@@ -120,17 +121,17 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                 case UU_ASSEMBLY -> {
                     return slot == 0
                             ? WorkshopPlans.acceptsUuTemplate(stack)
-                            : id.equals("ic2:uu_matter");
+                            : id.equals("mhera:uu_matter");
                 }
                 case RADIOISOTOPE_HEAT -> {
-                    return id.equals("ic2:rtg_pellet");
+                    return id.equals("mhera:rtg_pellet");
                 }
                 case FLUID_HEAT, SEMIFLUID -> {
                     return acceptsFluidFuel(node.kind, stack);
                 }
                 case CLASSIC_ELECTROLYZER -> {
                     return id.equals(
-                            node.mode == 0 ? "ic2:water_cell" : "ic2:electrolyzed_water_cell");
+                            node.mode == 0 ? "mhera:water_cell" : "mhera:electrolyzed_water_cell");
                 }
                 case MASS_FABRICATOR, CLASSIC_MASS, MATTER_GENERATOR -> {
                     return WorkshopMatter.scrap(id) > 0;
@@ -139,10 +140,10 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                     return WorkshopMatter.scannable(stack);
                 }
                 case ELECTRIC_KINETIC -> {
-                    return id.equals("ic2:electric_motor");
+                    return id.equals("mhera:electric_motor");
                 }
                 case STEAM_TURBINE -> {
-                    return id.equals("ic2:steam_turbine");
+                    return id.equals("mhera:steam_turbine");
                 }
                 case WIND_KINETIC -> {
                     return WorkshopKinetic.ROTOR_RATINGS.containsKey(id);

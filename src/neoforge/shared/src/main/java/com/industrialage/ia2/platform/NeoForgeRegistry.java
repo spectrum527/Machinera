@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Block and item registrations deferred to the mod event bus. */
 public final class NeoForgeRegistry implements RegistryFacade {
-    private static final String MOD_ID = "ic2";
+    private static final String MOD_ID = "mhera";
 
     private final DeferredRegister<Block> blocks = DeferredRegister.createBlocks(MOD_ID);
     private final DeferredRegister<Item> items = DeferredRegister.createItems(MOD_ID);

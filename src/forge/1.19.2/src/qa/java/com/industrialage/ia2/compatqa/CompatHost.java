@@ -22,18 +22,18 @@ final class CompatHost {
 
     static Item item(String path) {
         return ForgeRegistries.ITEMS.getValue(
-                new net.minecraft.resources.ResourceLocation("ic2", path));
+                new net.minecraft.resources.ResourceLocation("mhera", path));
     }
 
     static Block block(String path) {
         return ForgeRegistries.BLOCKS.getValue(
-                new net.minecraft.resources.ResourceLocation("ic2", path));
+                new net.minecraft.resources.ResourceLocation("mhera", path));
     }
 
     static Entity boat(ServerLevel level) {
         String path = "electric_boat";
         return ForgeRegistries.ENTITY_TYPES
-                .getValue(new net.minecraft.resources.ResourceLocation("ic2", path))
+                .getValue(new net.minecraft.resources.ResourceLocation("mhera", path))
                 .create(level);
     }
 

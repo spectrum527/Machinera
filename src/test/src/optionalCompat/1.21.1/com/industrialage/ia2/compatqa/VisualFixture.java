@@ -24,7 +24,7 @@ import top.theillusivec4.curios.common.inventory.CurioSlot;
 import top.theillusivec4.curios.common.network.client.CPacketOpenCurios;
 
 /** Drives the normal TOP HUD and Curios inventory screen on an isolated Minecraft client. */
-@Mod(value = "ic2_compat_qa", dist = Dist.CLIENT)
+@Mod(value = "mhera_compat_qa", dist = Dist.CLIENT)
 public final class VisualFixture {
     private static final BlockPos TANK = new BlockPos(12, 70, 8);
     private final Minecraft mc = Minecraft.getInstance();
@@ -93,12 +93,12 @@ public final class VisualFixture {
         if (phase == 1) {
             var item =
                     screen.getMenu().slots.stream()
-                            .filter(s -> id(s.getItem()).equals("ic2:batpack"))
+                            .filter(s -> id(s.getItem()).equals("mhera:batpack"))
                             .findFirst()
                             .orElseThrow();
             click(screen, item);
-            if (id(screen.getMenu().getCarried()).equals("ic2:batpack")) phase = 2;
-        } else if (id(screen.getMenu().getCarried()).equals("ic2:batpack")) {
+            if (id(screen.getMenu().getCarried()).equals("mhera:batpack")) phase = 2;
+        } else if (id(screen.getMenu().getCarried()).equals("mhera:batpack")) {
             click(screen, back);
             phase = 3;
         }
@@ -107,7 +107,7 @@ public final class VisualFixture {
     private void inspectBackSlot() throws IOException {
         var slots = CuriosBack.slots(mc.player);
         if (slots.size() != 1
-                || !id(slots.getFirst()).equals("ic2:batpack")
+                || !id(slots.getFirst()).equals("mhera:batpack")
                 || !mc.player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()) return;
         capture("curios-live-back-slot.png");
         Files.writeString(

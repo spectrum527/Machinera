@@ -70,7 +70,7 @@ final class WorldAutomation {
     }
 
     private static boolean buffer(WorldMachine node, ServerLevel server) {
-        if (!node.inventory.has(EJECTOR_SLOT, "ic2:ejector_upgrade")
+        if (!node.inventory.has(EJECTOR_SLOT, "mhera:ejector_upgrade")
                 || !MachineAccess.allowsUpgrade(node, front(node), true, false)) return false;
         return push(node, server, firstInput(node, 26), front(node), 16) > 0;
     }
@@ -105,7 +105,8 @@ final class WorldAutomation {
     private static boolean distribute(WorldMachine node, ServerLevel server) {
         Direction inlet = front(node);
         boolean pulled =
-                node.inventory.has(PULLER_SLOT, "ic2:pulling_upgrade") && pull(node, server, inlet);
+                node.inventory.has(PULLER_SLOT, "mhera:pulling_upgrade")
+                        && pull(node, server, inlet);
         int input = firstInput(node, ROUTER_INPUT);
         if (input < 0) return pulled;
         int max = Math.min(16, node.inventory.getItem(input).getCount());

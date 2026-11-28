@@ -25,7 +25,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 /**
  * Persistence contracts exercise the actual Forge block entity's public load and save entry points.
  */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class GeneratorNbtTests {
     private static final BlockPos POS = new BlockPos(19, 72, -11);

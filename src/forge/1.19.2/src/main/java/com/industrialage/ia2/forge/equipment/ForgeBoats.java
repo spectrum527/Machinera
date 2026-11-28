@@ -34,9 +34,9 @@ import net.minecraftforge.registries.RegistryObject;
 /** The three IC2 boats available to Forge survival players. */
 public final class ForgeBoats {
     private static final DeferredRegister<EntityType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final RegistryObject<Item> DAMAGED =
             ITEMS.register(
                     "broken_rubber_boat",
@@ -60,7 +60,7 @@ public final class ForgeBoats {
                                                     MobCategory.MISC)
                                             .sized(1.375F, 0.5625F)
                                             .clientTrackingRange(10)
-                                            .build("ic2:" + kind.path)));
+                                            .build("mhera:" + kind.path)));
             LAUNCHERS.put(kind, ITEMS.register(kind.path, () -> new BoatItem(kind)));
         }
         TYPES.register(bus);
@@ -170,7 +170,8 @@ public final class ForgeBoats {
                         for (var kind : Kind.values()) {
                             var texture =
                                     new ResourceLocation(
-                                            "ic2", "textures/entity/boat/" + kind.texture + ".png");
+                                            "mhera",
+                                            "textures/entity/boat/" + kind.texture + ".png");
                             event.registerEntityRenderer(
                                     CRAFT.get(kind).get(),
                                     context ->

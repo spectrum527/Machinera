@@ -123,7 +123,7 @@ public class WorkshopBlock extends WorkshopBlockBase implements EntityBlock, Wre
                 WorkshopPlatform.announceRoute(player, side, priority);
             }
         } else if ((kind == WorkshopKind.UU_SCANNER || kind == WorkshopKind.PATTERN_STORAGE)
-                && WorkshopPlatform.itemId(held).equals("ic2:crystal_memory")) {
+                && WorkshopPlatform.itemId(held).equals("mhera:crystal_memory")) {
             if (world instanceof ServerLevel) {
                 WorkshopMatter.useMemory(node, player, held);
             }

@@ -967,14 +967,14 @@ public final class TransportNode extends TransportSaveBase
 
     static boolean isFluidUpgrade(ItemStack item) {
         String id = TransportPlatform.itemId(item);
-        return id.equals("ic2:fluid_ejector_upgrade") || id.equals("ic2:fluid_pulling_upgrade");
+        return id.equals("mhera:fluid_ejector_upgrade") || id.equals("mhera:fluid_pulling_upgrade");
     }
 
     private void runUpgrades(ServerLevel level) {
         for (int i = 0; i < upgrades.getContainerSize(); i++) {
             var upgrade = upgrades.getItem(i);
             if (!isFluidUpgrade(upgrade)) continue;
-            boolean eject = TransportPlatform.itemId(upgrade).equals("ic2:fluid_ejector_upgrade");
+            boolean eject = TransportPlatform.itemId(upgrade).equals("mhera:fluid_ejector_upgrade");
             int remaining =
                     Math.min(
                             1000,

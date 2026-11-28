@@ -20,7 +20,7 @@ class RuntimeJarTests(unittest.TestCase):
         self.entry.write_bytes(b"one")
         metadata = self.roots[1] / "META-INF/neoforge.mods.toml"
         metadata.parent.mkdir()
-        metadata.write_text('modId="ic2"')
+        metadata.write_text('modId="mhera"')
 
     def package(self, extras=None):
         with ZipFile(self.jar, "w") as archive:
@@ -55,8 +55,8 @@ class RuntimeJarTests(unittest.TestCase):
         helper = self.roots[0] / name
         helper.parent.mkdir(parents=True)
         helper.write_bytes(b"test")
-        self.entry.write_bytes(b"ic2:qa_platform_pillar")
-        (self.roots[1] / "machine.json").write_bytes(b'{"block":"ic2:qa_fuel_generator"}')
+        self.entry.write_bytes(b"mhera:qa_platform_pillar")
+        (self.roots[1] / "machine.json").write_bytes(b'{"block":"mhera:qa_fuel_generator"}')
         self.package()
         problems = verify(self.jar, self.roots)["problems"]
         self.assertIn("Test-only content in production JAR: " + name, problems)

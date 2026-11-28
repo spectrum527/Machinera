@@ -29,7 +29,7 @@ final class TopHost {
                 net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(
                         entity.getType());
         return id != null
-                && id.getNamespace().equals("ic2")
+                && id.getNamespace().equals("mhera")
                 && id.getPath().equals("electric_boat");
     }
 

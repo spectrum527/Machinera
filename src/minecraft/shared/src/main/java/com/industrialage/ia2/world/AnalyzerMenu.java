@@ -31,7 +31,7 @@ final class AnalyzerMenu extends AbstractContainerMenu {
                                         owner,
                                         hand,
                                         owner.getItemInHand(hand)),
-                        Component.translatable("item.ic2.cropnalyzer")));
+                        Component.translatable("item.mhera.cropnalyzer")));
     }
 
     AnalyzerMenu(
@@ -64,7 +64,7 @@ final class AnalyzerMenu extends AbstractContainerMenu {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         String id = WorldNative.itemId(stack);
-                        return id.startsWith("ic2:")
+                        return id.startsWith("mhera:")
                                 && (id.contains("battery")
                                         || id.endsWith("energy_crystal")
                                         || id.endsWith("lapotron_crystal"));

@@ -120,7 +120,7 @@ final class WorkshopKinetic {
     }
 
     private static int motor(WorkshopNode node, int maximum) {
-        int motors = node.inventory.installedComponents("ic2:electric_motor");
+        int motors = node.inventory.installedComponents("mhera:electric_motor");
         int provided = Math.min(maximum, Math.min((int) (node.energy * 4), motors * 100));
         node.energy -= provided * 0.25;
         return provided;
@@ -225,7 +225,7 @@ final class WorkshopKinetic {
     }
 
     private static int stirling(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
-        String hotWater = "ic2:hot_water";
+        String hotWater = "mhera:hot_water";
         if (maximum < 12 || node.inlet.amount <= 0 || node.outlet.fill(hotWater, 1, true) != 1) {
             return 0;
         }
@@ -241,7 +241,7 @@ final class WorkshopKinetic {
     private static int turbine(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
         if (node.inlet.amount < 100
                 || !WorkshopPlatform.itemId(node.inventory.getItem(0))
-                        .equals("ic2:steam_turbine")) {
+                        .equals("mhera:steam_turbine")) {
             return 0;
         }
         boolean superheated = WorkshopThermal.isSuperheatedSteam(node.inlet.id);

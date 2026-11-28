@@ -81,7 +81,7 @@ def until(predicate, label, process, timeout=120):
 
 def resource_checks(client):
     pack = client.directory / "resourcepacks/qa-status"
-    asset = pack / "assets/ic2/status/client.json"
+    asset = pack / "assets/mhera/status/client.json"
     asset.parent.mkdir(parents=True)
     write_json(pack / "pack.mcmeta", {"pack": {"pack_format": 9, "description": "Forge 1.19.2 QA"}})
     for action, message, expected, label in [
@@ -98,18 +98,18 @@ def resource_checks(client):
         if label == "invalid-resource-retains-old":
             with (client.run.directory / "client.log").open("rb") as log:
                 log.seek(offset)
-                if b"Failed to load IC2 client status resource ic2:status/client.json" not in log.read():
+                if b"Failed to load Machinera client status resource mhera:status/client.json" not in log.read():
                     raise AssertionError("The invalid resource produced no rejection evidence")
 
 
 def machine_menu(client):
     session = client.run
     for command in ("forceload add 25 25", "fill 24 89 22 27 89 27 minecraft:stone",
-                    "setblock 25 90 25 ic2:batbox[facing=north]",
-                    "data merge block 25 90 25 {ic2_energy:35000.0d}",
+                    "setblock 25 90 25 mhera:batbox[facing=north]",
+                    "data merge block 25 90 25 {mhera_energy:35000.0d}",
                     "tp P2Tester 25.5 90 23.5"):
         session.command(command)
-    client.check("native-batbox-arrived", lambda state: state.get("nativeMachine") == "ic2:batbox")
+    client.check("native-batbox-arrived", lambda state: state.get("nativeMachine") == "mhera:batbox")
     client.act("use-native-machine")
     client.check("native-batbox-screen", lambda state: state["screen"] == "MachineScreen"
                  and state.get("machineEnergy") == 35000 and state.get("machineCapacity") == 40000)
@@ -126,13 +126,13 @@ def workshop_menu(client):
     session = client.run
     for command in ("forceload add 29 25",
                     "fill 28 89 22 30 89 26 minecraft:stone",
-                    "setblock 29 90 25 ic2:metal_former[facing=north]",
-                    'data merge block 29 90 25 {ic2_energy:3500.0d,ic2_mode:1,'
+                    "setblock 29 90 25 mhera:metal_former[facing=north]",
+                    'data merge block 29 90 25 {mhera_energy:3500.0d,mhera_mode:1,'
                     'Items:[{Slot:0b,id:"minecraft:copper_ingot",Count:2b},'
-                    '{Slot:18b,id:"ic2:overclocker_upgrade",Count:1b}]}',
+                    '{Slot:18b,id:"mhera:overclocker_upgrade",Count:1b}]}',
                     "tp P2Tester 29.5 90 23.5"):
         session.command(command)
-    client.check("native-former-arrived", lambda state: state.get("nativeWorkshop") == "ic2:metal_former")
+    client.check("native-former-arrived", lambda state: state.get("nativeWorkshop") == "mhera:metal_former")
     client.act("use-native-workshop")
     before = client.check("native-former-live-upgrade-and-recipe",
                           lambda state: state["screen"] == "WorkshopScreen"
@@ -153,11 +153,11 @@ def workshop_menu(client):
     client.act("esc")
     client.check("native-former-closed", lambda state: not state["screen"])
 
-    session.command("setblock 29 90 25 ic2:ore_washing_plant[facing=north]")
-    session.command('data merge block 29 90 25 {ic2_energy:16000.0d,'
-                    'ic2_input_fluid:{FluidName:"minecraft:water",Amount:2000},'
-                    'Items:[{Slot:0b,id:"ic2:crushed_tin",Count:2b}]}')
-    client.check("native-washer-arrived", lambda state: state.get("nativeWorkshop") == "ic2:ore_washing_plant")
+    session.command("setblock 29 90 25 mhera:ore_washing_plant[facing=north]")
+    session.command('data merge block 29 90 25 {mhera_energy:16000.0d,'
+                    'mhera_input_fluid:{FluidName:"minecraft:water",Amount:2000},'
+                    'Items:[{Slot:0b,id:"mhera:crushed_tin",Count:2b}]}')
+    client.check("native-washer-arrived", lambda state: state.get("nativeWorkshop") == "mhera:ore_washing_plant")
     client.act("use-native-workshop")
     client.check("native-washer-tank-and-recipe-live",
                  lambda state: state.get("workshopFluid") == 2000
@@ -191,7 +191,7 @@ def normal(client):
     echo = client.check("echo-reply", lambda s: re.search(r"Last echo reply -?\d+", s["text"]))
     number = re.search(r"Last echo reply (-?\d+)", echo["text"])[1]
     for side, flow in [("server", "CLIENT_TO_SERVER"), ("client", "SERVER_TO_CLIENT")]:
-        observed = re.findall(rf"IC2 echo completed on {flow} sequence (-?\d+)", (session.directory / side / "logs/debug.log").read_text(errors="replace"))
+        observed = re.findall(rf"Machinera echo completed on {flow} sequence (-?\d+)", (session.directory / side / "logs/debug.log").read_text(errors="replace"))
         if observed != [number]:
             raise AssertionError(f"{side} handled {observed}, expected exactly one {number}")
     resource_checks(client)
@@ -204,9 +204,9 @@ def normal(client):
     session.command("op P2Tester")
     client.chat_result("values", "denial-kept-current-values", lambda msg: "0.8/4000" in msg)
     for ratio, heat, expected, message, label in [
-        (0.25, 5000, "0.25/5000", "Reloaded IC2", "operator-reload"),
+        (0.25, 5000, "0.25/5000", "Reloaded Machinera", "operator-reload"),
         (1.5, 6000, "0.25/5000", "rejected", "invalid-config"),
-        (0.5, 6000, "0.5/6000", "Reloaded IC2", "corrected-reload"),
+        (0.5, 6000, "0.5/6000", "Reloaded Machinera", "corrected-reload"),
     ]:
         change_config(file, ratio, heat)
         client.chat_result("reload-config", label, lambda msg: message in msg)
@@ -243,7 +243,7 @@ def mismatch(client, manifest, rejecting):
     incoming = "1" if peer == "server" else "2"
     debug = {side: (session.directory / side / "logs/debug.log").read_text(errors="replace")
              for side in ("server", "client")}
-    channels = ("ic2:echo_request", "ic2:echo_reply")
+    channels = ("mhera:echo_request", "mhera:echo_reply")
     lines = debug[rejecting].splitlines()
     rejection = [line for line in lines if f"rejected their {peer} side version number" in line
                  and "during listping" not in line and all(channel in line for channel in channels)]
@@ -253,7 +253,7 @@ def mismatch(client, manifest, rejecting):
         if f"Channel '{channel}' : Version test of '{incoming}' from {peer} : REJECTED" not in debug[rejecting]:
             raise AssertionError(f"Missing incoming protocol {incoming} for {channel} on {rejecting}")
     if (re.search(r"logged in with entity id|joined the game", debug["server"])
-            or any("IC2 echo completed" in content for content in debug.values())):
+            or any("Machinera echo completed" in content for content in debug.values())):
         raise AssertionError("Incompatible client entered play or delivered an echo")
     return {"serverProtocol": "1", "clientProtocol": "2", "rejectingPeer": rejecting,
             "rejectedRemoteVersion": incoming, "variant": variant, "serverJoins": 0,

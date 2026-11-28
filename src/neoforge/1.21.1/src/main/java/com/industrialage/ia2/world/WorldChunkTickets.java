@@ -10,7 +10,7 @@ import net.minecraft.world.level.ChunkPos;
 
 final class WorldChunkTickets {
     private static final TicketType<ChunkPos> LEASE =
-            TicketType.create("ic2_world_loader", Comparator.comparingLong(ChunkPos::toLong));
+            TicketType.create("mhera_world_loader", Comparator.comparingLong(ChunkPos::toLong));
     private static final Map<ServerLevel, Map<ChunkPos, Integer>> HOLDERS = new WeakHashMap<>();
 
     private WorldChunkTickets() {}

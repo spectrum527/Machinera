@@ -19,11 +19,11 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 /** Native source, flowing state, world block and bucket for each industrial fluid. */
 public final class FluidContent {
     private static final DeferredRegister<FluidType> TYPES =
-            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, "ic2");
+            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, "mhera");
     private static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(Registries.FLUID, "ic2");
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+            DeferredRegister.create(Registries.FLUID, "mhera");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     static final List<Family> FAMILIES = new ArrayList<>();
 
     private FluidContent() {}
@@ -55,7 +55,7 @@ public final class FluidContent {
                             () ->
                                     new FluidType(
                                             FluidType.Properties.create()
-                                                    .descriptionId("fluid.ic2." + path)
+                                                    .descriptionId("fluid.mhera." + path)
                                                     .density(spec.density())
                                                     .viscosity(spec.viscosity())
                                                     .temperature(spec.temperature())

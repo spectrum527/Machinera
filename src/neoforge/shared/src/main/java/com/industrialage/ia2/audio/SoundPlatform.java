@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Binds the sound registry to the loader and limits playback code to the physical client. */
 public final class SoundPlatform {
     private static final DeferredRegister<SoundEvent> SOUNDS =
-            DeferredRegister.create(Registries.SOUND_EVENT, "ic2");
+            DeferredRegister.create(Registries.SOUND_EVENT, "mhera");
     private static final Map<String, Supplier<SoundEvent>> EVENTS = new HashMap<>();
 
     private SoundPlatform() {}

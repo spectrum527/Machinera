@@ -44,7 +44,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Exercises native tool and container interaction and the Forge-sided transport API. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class LogisticsGameTests {
     private LogisticsGameTests() {}
@@ -76,7 +76,7 @@ public final class LogisticsGameTests {
                 entity.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.EAST)
                         .orElseThrow(() -> new AssertionError("Missing output handler"));
         var tagged = new ItemStack(Items.DIAMOND, 64);
-        tagged.getOrCreateTag().putInt("ic2_qa_marker", 9);
+        tagged.getOrCreateTag().putInt("mhera_qa_marker", 9);
         check(
                 helper,
                 west.insertItem(0, tagged, true).getCount() == 60
@@ -98,7 +98,7 @@ public final class LogisticsGameTests {
         var extracted = east.extractItem(0, 3, false);
         check(
                 helper,
-                extracted.getCount() == 3 && extracted.getTag().getInt("ic2_qa_marker") == 9,
+                extracted.getCount() == 3 && extracted.getTag().getInt("mhera_qa_marker") == 9,
                 "Partial extraction conserved tagged diamonds");
         helper.getLevel().destroyBlock(pos, true, player);
         int dropped =
@@ -292,7 +292,7 @@ public final class LogisticsGameTests {
         var tankPos = bench.east(2);
         place(helper, owner, tankPos, stack("bronze_tank"));
         var tank = fluid(helper, tankPos, Direction.NORTH);
-        var coolant = ForgeRegistries.FLUIDS.getValue(ResourceLocation.parse("ic2:coolant"));
+        var coolant = ForgeRegistries.FLUIDS.getValue(ResourceLocation.parse("mhera:coolant"));
         check(
                 helper,
                 tank.fill(new FluidStack(coolant, 257), FluidAction.EXECUTE) == 257,
@@ -379,7 +379,7 @@ public final class LogisticsGameTests {
         level.setBlockAndUpdate(isolatedPos, Blocks.CHEST.defaultBlockState());
         var pipeBlock =
                 ForgeRegistries.BLOCKS.getValue(
-                        ResourceLocation.fromNamespaceAndPath("ic2", "bronze_item_pipe_small"));
+                        ResourceLocation.fromNamespaceAndPath("mhera", "bronze_item_pipe_small"));
         level.setBlockAndUpdate(
                 pipe1,
                 pipeBlock
@@ -434,7 +434,7 @@ public final class LogisticsGameTests {
         var player = player(helper, helper.absolutePos(new BlockPos(2, 2, 2)));
         var pipeBlock =
                 ForgeRegistries.BLOCKS.getValue(
-                        ResourceLocation.fromNamespaceAndPath("ic2", "bronze_item_pipe_small"));
+                        ResourceLocation.fromNamespaceAndPath("mhera", "bronze_item_pipe_small"));
 
         var straightPipe = helper.absolutePos(new BlockPos(1, 2, 1));
         level.setBlockAndUpdate(straightPipe.west(), Blocks.BARREL.defaultBlockState());
@@ -539,13 +539,13 @@ public final class LogisticsGameTests {
         check(
                 helper,
                 ForgeRegistries.ITEMS.containsKey(
-                        ResourceLocation.fromNamespaceAndPath("ic2", "biogas_cell")),
-                "ic2:biogas_cell is registered");
+                        ResourceLocation.fromNamespaceAndPath("mhera", "biogas_cell")),
+                "mhera:biogas_cell is registered");
         check(
                 helper,
                 !ForgeRegistries.ITEMS.containsKey(
-                        ResourceLocation.fromNamespaceAndPath("ic2", "copper_ingot")),
-                "ic2:copper_ingot is removed");
+                        ResourceLocation.fromNamespaceAndPath("mhera", "copper_ingot")),
+                "mhera:copper_ingot is removed");
 
         var tin = stack("tin_ingot");
         var rawTin = stack("raw_tin");

@@ -32,7 +32,7 @@ final class NativeArmor {
     private NativeArmor() {}
 
     static void register(DeferredRegister.Items items, IEventBus bus) {
-        var materials = DeferredRegister.create(Registries.ARMOR_MATERIAL, "ic2");
+        var materials = DeferredRegister.create(Registries.ARMOR_MATERIAL, "mhera");
         Map<String, Supplier<? extends Holder<ArmorMaterial>>> registered = new HashMap<>();
         for (var piece : ArmorEffects.PIECES) {
             var material =
@@ -92,7 +92,7 @@ final class NativeArmor {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("ic2", path);
+        return ResourceLocation.fromNamespaceAndPath("mhera", path);
     }
 
     private static ArmorItem.Type type(Piece piece) {

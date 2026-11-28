@@ -7,8 +7,8 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURE = ROOT / "assets/ic2/build/p0-t4-fixture"
-PREFIX = "assets/ic2/build/p0-t4-fixture/"
+FIXTURE = ROOT / "assets/mhera/build/p0-t4-fixture"
+PREFIX = "assets/mhera/build/p0-t4-fixture/"
 FILES = ["overlap.txt", "new-only.txt", "external-only.txt", "authored.png"]
 OLD_MODEL = "assets/ia2/models/block/build/p0-test.json"
 PRIVATE_TEXTURES = [
@@ -43,13 +43,13 @@ def gradle(*arguments):
 def verify(expected):
     for loader, target in TARGETS:
         path = (ROOT / "src" / loader / target / "build/libs"
-                / f"ic2-{loader}-{target}-{MOD_VERSION}.jar")
+                / f"mhera-{loader}-{target}-{MOD_VERSION}.jar")
         assert path.is_file(), f"Missing JAR for {loader}-{target}: {path}"
         with zipfile.ZipFile(path) as jar:
             names = set(jar.namelist())
             assert OLD_MODEL not in names, path
             for resource in PRIVATE_TEXTURES:
-                assert "assets/ic2/textures/" + resource not in names, (path, resource)
+                assert "assets/mhera/textures/" + resource not in names, (path, resource)
             for name, text in expected.items():
                 if text is None:
                     assert PREFIX + name not in names, (path, name)
@@ -72,7 +72,7 @@ try:
         old_model.parent.mkdir(parents=True)
         old_model.write_text("{}")
         for resource in PRIVATE_TEXTURES:
-            sample = external / "assets/ic2/textures" / resource
+            sample = external / "assets/mhera/textures" / resource
             sample.parent.mkdir(parents=True, exist_ok=True)
             sample.write_text("authored private filter fixture")
         old = external / PREFIX

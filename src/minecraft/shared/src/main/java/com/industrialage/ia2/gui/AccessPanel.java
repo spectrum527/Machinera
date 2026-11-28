@@ -18,7 +18,7 @@ final class AccessPanel {
     private static final int ROW_HEIGHT = 22;
     private static final int FIRST_ROW = 38;
     private static final int TEXT = 0xff263340;
-    private static final String KEY = "gui.ic2.access.";
+    private static final String KEY = "gui.mhera.access.";
     private static final String[] FACES = {"up", "down", "left", "right", "front", "back"};
     private static final String[] MODES = {"full", "blocked", "output", "input"};
 

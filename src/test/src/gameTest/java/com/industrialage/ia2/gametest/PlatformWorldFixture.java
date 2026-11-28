@@ -37,7 +37,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 final class PlatformWorldFixture {
-    private static final RegistryFacade.Id ID = new RegistryFacade.Id("ic2:qa_platform_pillar");
+    private static final RegistryFacade.Id ID = new RegistryFacade.Id("mhera:qa_platform_pillar");
     private static final BlockPos REMOVED = new BlockPos(24, 90, 24);
     private static final BlockPos SURVIVOR = new BlockPos(28, 90, 24);
     private final String phase;
@@ -56,7 +56,7 @@ final class PlatformWorldFixture {
         this.phase = phase;
         var host =
                 ModList.get()
-                        .getModContainerById("ic2")
+                        .getModContainerById("mhera")
                         .orElseThrow()
                         .getCustomExtension(NeoForgePlatform.class)
                         .orElseThrow();
@@ -134,14 +134,14 @@ final class PlatformWorldFixture {
                             .is(
                                     TagKey.create(
                                             Registries.BLOCK,
-                                            ResourceLocation.parse("ic2_qa:platform_blocks"))));
+                                            ResourceLocation.parse("mhera_qa:platform_blocks"))));
             check(
                     "external-item-tag",
                     new ItemStack(item.get())
                             .is(
                                     TagKey.create(
                                             Registries.ITEM,
-                                            ResourceLocation.parse("ic2_qa:platform_items"))));
+                                            ResourceLocation.parse("mhera_qa:platform_items"))));
             var first = world.getBlockState(REMOVED);
             var second = world.getBlockState(SURVIVOR);
             check("removed-is-air", first.isAir());
@@ -177,7 +177,7 @@ final class PlatformWorldFixture {
             report.setProperty("failedChecks", "0");
             report.setProperty("status", "passed");
             try (var writer = Files.newBufferedWriter(Path.of(phase + ".properties"))) {
-                report.store(writer, "IndustrialCraft 2 dedicated server assertions");
+                report.store(writer, "Machinera dedicated server assertions");
             }
         } catch (IOException e) {
             ran = true;

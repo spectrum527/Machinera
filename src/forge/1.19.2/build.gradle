@@ -8,7 +8,7 @@ ext.minecraftVersion = mcVersion
 ext.forgeVersion = forgeVer
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-base.archivesName = "ic2-forge-${mcVersion}"
+base.archivesName = "mhera-forge-${mcVersion}"
 
 sourceSets {
     main {
@@ -33,11 +33,11 @@ legacyForge {
     addModdingDependenciesTo(sourceSets.qa)
     addModdingDependenciesTo(sourceSets.test)
     mods {
-        ic2 {
+        mhera {
             sourceSet sourceSets.main
             sourceSet project(':common').sourceSets.main
         }
-        ic2_qa {
+        mhera_qa {
             sourceSet sourceSets.qa
         }
     }
@@ -46,7 +46,7 @@ legacyForge {
             gameDirectory = providers.gradleProperty('qaDir').map { layout.projectDirectory.dir(it) }
                     .orElse(layout.buildDirectory.dir("run/$name"))
             systemProperty 'forge.logging.console.level', 'info'
-            loadedMods = [mods.ic2]
+            loadedMods = [mods.mhera]
         }
         client {
             client()
@@ -61,14 +61,14 @@ legacyForge {
         qaWorld {
             server()
             sourceSet = sourceSets.qa
-            loadedMods = [mods.ic2, mods.ic2_qa]
+            loadedMods = [mods.mhera, mods.mhera_qa]
             programArgument '--nogui'
             systemProperty 'ic2.qa.worldPhase', providers.gradleProperty('qaPhase').getOrElse('write')
         }
         qaPlayServer {
             server()
             sourceSet = sourceSets.qa
-            loadedMods = [mods.ic2, mods.ic2_qa]
+            loadedMods = [mods.mhera, mods.mhera_qa]
             logLevel = org.slf4j.event.Level.DEBUG
             programArgument '--nogui'
             systemProperty 'ic2.qa.clientAcceptance', 'true'
@@ -76,7 +76,7 @@ legacyForge {
         qaPlayClient {
             client()
             sourceSet = sourceSets.qa
-            loadedMods = [mods.ic2, mods.ic2_qa]
+            loadedMods = [mods.mhera, mods.mhera_qa]
             logLevel = org.slf4j.event.Level.DEBUG
             systemProperty 'ic2.qa.clientAcceptance', 'true'
             systemProperty 'ic2.qa.clientPort', providers.gradleProperty('qaPort').getOrElse('25565')
@@ -85,15 +85,15 @@ legacyForge {
         qaGameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.qa
-            loadedMods = [mods.ic2, mods.ic2_qa]
+            loadedMods = [mods.mhera, mods.mhera_qa]
             systemProperty 'forge.enabledGameTestNamespaces',
-                    providers.gradleProperty('qaGameTestNamespaces').getOrElse('ic2_qa,ic2_storage')
+                    providers.gradleProperty('qaGameTestNamespaces').getOrElse('mhera_qa,mhera_storage')
         }
     }
 }
 
 mixin {
-    config 'ic2.mixins.json'
+    config 'mhera.mixins.json'
 }
 
 dependencies {
@@ -117,14 +117,15 @@ def generateResources = tasks.register('generatePlayableResources', Exec) {
     inputs.files(rootProject.fileTree('src/datagen') { include '*.py', '*.tsv', '*.json', 'families/*.json' })
     inputs.files(rootProject.fileTree('spec/registry') { include '*.tsv', 'repair-recipe-book.json', 'classic-playable-recipes.json', 'gameplay-advancements.json' })
     inputs.file(rootProject.file('assets/REGISTRY-ART-CATALOG.csv'))
-    inputs.dir(rootProject.file('assets/ic2'))
+    inputs.dir(rootProject.file('assets/mhera'))
     outputs.dir(generatedResources)
     commandLine providers.gradleProperty('ic2.python').getOrElse('python3'), generator,
             '--target', 'forge-1.19.2', '--logistics', '--output',
             generatedResources.get().asFile
 }
 
-def legacy = providers.gradleProperty('ic2.legacyAssetsDir')
+def legacy = providers.gradleProperty('mhera.legacyAssetsDir')
+        .orElse(providers.gradleProperty('ic2.legacyAssetsDir'))
         .orElse(providers.gradleProperty('ia2.legacyAssetsDir')).map { rootProject.file(it) }
 if (legacy.isPresent() && (!legacy.get().isDirectory()
         || legacy.get().canonicalFile == rootProject.projectDir.canonicalFile
@@ -140,12 +141,12 @@ tasks.named('processResources') {
     doFirst { delete destinationDir }
     dependsOn generateResources
     from(rootProject.file('assets')) {
-        exclude 'qa/**', 'brand/**', 'ic2/equipment/**', 'ic2/textures/entity/equipment/**'
+        exclude 'qa/**', 'brand/**', 'mhera/equipment/**', 'mhera/textures/entity/equipment/**'
         into 'assets'
         exclude '**/*.md', '**/*.csv', '**/.git*', '**/.DS_Store'
         includeEmptyDirs = false
     }
-    from(generatedResources) { exclude '.ic2-generated-output' }
+    from(generatedResources) { exclude '.mhera-generated-output', '.ic2-generated-output' }
     if (legacy.isPresent()) {
         from(legacy) {
             exclude '**/.git*/**', '**/*.md', '**/.DS_Store'
@@ -162,7 +163,7 @@ tasks.named('processResources') {
 
 tasks.named('jar', Jar) {
     from project(':common').sourceSets.main.output
-    manifest { attributes 'MixinConfigs': 'ic2.mixins.json' }
+    manifest { attributes 'MixinConfigs': 'mhera.mixins.json' }
     inputs.file(rootProject.file('NOTICE.md'))
     from rootProject.files('LICENSE', 'COPYING', 'LICENSE-ASSETS', 'NOTICE.md')
 }

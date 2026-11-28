@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Six machine-relative automation settings. Player interaction and EU use their original paths. */
 public final class MachineAccess {
-    static final String SAVE_KEY = "ic2_machine_sides";
+    static final String SAVE_KEY = "mhera_machine_sides";
     private static final int SIDE_COUNT = 6;
 
     /** Protocol and save values in stable order. Zero makes existing worlds fully accessible. */

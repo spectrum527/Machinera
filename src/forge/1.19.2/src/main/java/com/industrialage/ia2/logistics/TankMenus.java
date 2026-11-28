@@ -9,7 +9,7 @@ import net.minecraftforge.registries.DeferredRegister;
 public final class TankMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
             DeferredRegister.create(
-                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "ic2");
+                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "mhera");
     static final Supplier<MenuType<TankMenu>> TYPE =
             TYPES.register(
                     "material_tank",

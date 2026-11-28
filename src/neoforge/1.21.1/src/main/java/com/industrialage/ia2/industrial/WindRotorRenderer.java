@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Draws the shaft and installed wind or water rotor in the world. */
-@EventBusSubscriber(modid = "ic2", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = "mhera", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode> {
     private final WindRotorModel model = new WindRotorModel();
     private final EnumMap<WindRotorMount.Material, RenderType> layers =
@@ -24,7 +24,7 @@ public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode
 
     private WindRotorRenderer() {
         for (var material : WindRotorMount.Material.values()) {
-            var texture = ResourceLocation.fromNamespaceAndPath("ic2", material.texture);
+            var texture = ResourceLocation.fromNamespaceAndPath("mhera", material.texture);
             layers.put(material, RenderType.entityCutout(texture));
         }
     }

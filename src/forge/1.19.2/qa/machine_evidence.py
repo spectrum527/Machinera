@@ -79,7 +79,7 @@ def region_generator(directory, phase):
     for key in ("id", "x", "y", "z", "qa_slot", "generator"):
         if actual[key] != compare[key]:
             raise AssertionError(f"{phase} native block data differs from the saved generator at {key}")
-    if (actual["id"] != (8, "ic2_qa:fuel_generator") or actual["generator"][1]["fuel_ticks"] != (3, 363)
+    if (actual["id"] != (8, "mhera_qa:fuel_generator") or actual["generator"][1]["fuel_ticks"] != (3, 363)
             or actual["generator"][1]["stored_energy"] != (6, 370.0)
             or actual["qa_slot"][1]["id"] != (8, "minecraft:coal") or actual["qa_slot"][1]["Count"] != (1, 1)):
         raise AssertionError("Persisted generator fields have unexpected types or values")

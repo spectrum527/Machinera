@@ -67,7 +67,7 @@ final class UtilityChecks {
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(type)
                                                 .toString()
-                                                .equals("ic2:reactor_use"))
+                                                .equals("mhera:reactor_use"))
                         .findFirst()
                         .orElseThrow();
         stack.set((DataComponentType<Integer>) prop, wear);

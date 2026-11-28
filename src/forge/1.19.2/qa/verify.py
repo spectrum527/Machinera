@@ -58,9 +58,9 @@ def world(directory, launch=None):
     pack.mkdir(parents=True)
     write_json(pack / "pack.mcmeta", {"pack": {"pack_format": 10, "description": "External Forge QA tags"}})
     for kind in ("blocks", "items"):
-        tags = pack / "data/ic2_qa/tags" / kind
+        tags = pack / "data/mhera_qa/tags" / kind
         tags.mkdir(parents=True)
-        write_json(tags / f"platform_{kind}.json", {"values": ["ic2:qa_platform_pillar"]})
+        write_json(tags / f"platform_{kind}.json", {"values": ["mhera:qa_platform_pillar"]})
     report = {}
     for phase in ("write", "read"):
         exit_code = launch.run(phase, directory, directory / f"{phase}-launch.log")

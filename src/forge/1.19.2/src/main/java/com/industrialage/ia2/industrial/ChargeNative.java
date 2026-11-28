@@ -21,7 +21,7 @@ final class ChargeNative {
         return EntityType.Builder.<Charge>of(Charge::new, MobCategory.MISC)
                 .sized(0.98F, 0.98F)
                 .clientTrackingRange(10)
-                .build("ic2:" + name);
+                .build("mhera:" + name);
     }
 
     static Charge actor(ServerLevel level, boolean nuclear, BlockState block, float power) {
@@ -68,13 +68,13 @@ final class ChargeNative {
         @Override
         protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
             super.addAdditionalSaveData(tag);
-            tag.putFloat("ic2_power", power);
+            tag.putFloat("mhera_power", power);
         }
 
         @Override
         protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
             super.readAdditionalSaveData(tag);
-            if (tag.contains("ic2_power")) power = tag.getFloat("ic2_power");
+            if (tag.contains("mhera_power")) power = tag.getFloat("mhera_power");
         }
     }
 

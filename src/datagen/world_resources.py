@@ -29,12 +29,12 @@ def generate(repo, out, target, write):
     def texture(sprite):
         if sprite.startswith("minecraft:"):
             return sprite
-        if not (repo / "assets/ic2/textures" / (sprite + ".png")).is_file():
+        if not (repo / "assets/mhera/textures" / (sprite + ".png")).is_file():
             raise ValueError(f"Missing world sprite {sprite}")
-        return "ic2:" + sprite
+        return "mhera:" + sprite
 
     def model(kind, part, value):
-        write(f"assets/ic2/models/{kind}/{part}", value)
+        write(f"assets/mhera/models/{kind}/{part}", value)
 
     def block_model(part, value):
         model("block", part, value)
@@ -46,21 +46,21 @@ def generate(repo, out, target, write):
         block_model(part, data)
 
     def file_model(name, **params):
-        return {"model": f"ic2:block/{name}", **params}
+        return {"model": f"mhera:block/{name}", **params}
 
     def variant(name, options=None):
-        write("assets/ic2/blockstates/" + name, {"variants": options or {"": file_model(name)}})
+        write("assets/mhera/blockstates/" + name, {"variants": options or {"": file_model(name)}})
 
     def multipart(name, parts):
-        write("assets/ic2/blockstates/" + name, {"multipart": parts})
+        write("assets/mhera/blockstates/" + name, {"multipart": parts})
 
     def item_model(name, parent=None, sprite=None):
-        content = {"parent": "ic2:block/" + (parent or name)}
+        content = {"parent": "mhera:block/" + (parent or name)}
         if sprite:
             content = {"parent": "minecraft:item/generated", "textures": {"layer0": texture(sprite)}}
         model("item", name, content)
         if modern:
-            write("assets/ic2/items/" + name, {"model": {"type": "minecraft:model", "model": f"ic2:item/{name}"}})
+            write("assets/mhera/items/" + name, {"model": {"type": "minecraft:model", "model": f"mhera:item/{name}"}})
 
     survives = {"condition": "minecraft:survives_explosion"}
     silk_predicate = {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}         if forge else {"predicates": {"minecraft:enchantments":
@@ -68,11 +68,11 @@ def generate(repo, out, target, write):
     silk = {"condition": "minecraft:match_tool", "predicate": silk_predicate}
 
     def drop(name, item=None, conditions=None, functions=None):
-        entry = {"type": "minecraft:item", "name": item or f"ic2:{name}"}
+        entry = {"type": "minecraft:item", "name": item or f"mhera:{name}"}
         pools = {"rolls": 1, "conditions": conditions if conditions is not None else [survives], "entries": [entry]}
         if functions:
             entry["functions"] = functions
-        write(f"data/ic2/{loot}/blocks/{name}", {"type": "minecraft:block", "pools": [pools]})
+        write(f"data/mhera/{loot}/blocks/{name}", {"type": "minecraft:block", "pools": [pools]})
 
     def merge_tag(namespace, kind, name, values):
         path = f"data/{namespace}/tags/{kind}/{name}"
@@ -96,7 +96,7 @@ def generate(repo, out, target, write):
     for row in catalog:
         if row["categories"] != "作物":
             continue
-        name = row["registry_id"][4:]
+        name = row["registry_id"].removeprefix("mhera:")
         sprites = [p.split("/textures/")[1][:-4] for p in row["user_redraw_png_paths"].split(" | ")]
         parts = stick_parts.copy()
         for age, sprite in enumerate(sprites):
@@ -119,7 +119,7 @@ def generate(repo, out, target, write):
         cube(name, "blocks/cf/foam")
         cube(hardened, "blocks/cf/wall_white")
         variant(name, {"hardened=false": file_model(name), "hardened=true": file_model(hardened)})
-        drop(name, f"ic2:{cable}_cable")
+        drop(name, f"mhera:{cable}_cable")
     for color in COLORS:
         name = color + "_wall"
         cube(name, "blocks/cf/wall_" + color)
@@ -147,7 +147,7 @@ def generate(repo, out, target, write):
         else:
             camouflage["material=" + name] = {"model": "minecraft:block/" + name}
     variant("obscured_wall", camouflage)
-    drop("obscured_wall", "ic2:white_wall")
+    drop("obscured_wall", "mhera:white_wall")
 
     for metal, vein, count, minimum, maximum in (("lead", 7, 8, -48, 48), ("uranium", 4, 4, -56, 24)):
         targets = []
@@ -158,17 +158,17 @@ def generate(repo, out, target, write):
             item_model(name)
             table = {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
                 {"type": "minecraft:alternatives", "children": [
-                    {"type": "minecraft:item", "name": f"ic2:{name}", "conditions": [silk]},
-                    {"type": "minecraft:item", "name": f"ic2:raw_{metal}", "functions": [
+                    {"type": "minecraft:item", "name": f"mhera:{name}", "conditions": [silk]},
+                    {"type": "minecraft:item", "name": f"mhera:raw_{metal}", "functions": [
                         {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
                         {"function": "minecraft:explosion_decay"}]}]}]}]}
-            write(f"data/ic2/{loot}/blocks/{name}", table)
+            write(f"data/mhera/{loot}/blocks/{name}", table)
             targets.append({"target": {"predicate_type": "minecraft:tag_match",
-                            "tag": f"minecraft:{replacement}_ore_replaceables"}, "state": {"Name": f"ic2:{name}"}})
+                            "tag": f"minecraft:{replacement}_ore_replaceables"}, "state": {"Name": f"mhera:{name}"}})
         generate_vein(write, loader, metal + "_ore", vein, count, minimum, maximum, targets)
     generate_vein(write, loader, "basalt", 24, 3, -54, 8, [
         {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
-         "state": {"Name": "ic2:basalt"}}])
+         "state": {"Name": "mhera:basalt"}}])
 
     def geom(name, parts, side, end=None, cutout=False):
         art = {"side": texture(side), "end": texture(end or side), "particle": texture(side)}
@@ -184,7 +184,7 @@ def generate(repo, out, target, write):
         variant(path, {"waterlogged=false": file_model(path), "waterlogged=true": file_model(path)})
         if path == "mining_pipe":
             item_model(path)
-        drop(path, "ic2:mining_pipe")
+        drop(path, "mhera:mining_pipe")
     for name in ("wooden_scaffold", "reinforced_wooden_scaffold", "iron_scaffold", "reinforced_iron_scaffold"):
         material = "iron" if "iron" in name else "wood"
         prefix = "reinforced_" if name.startswith("reinforced_") else ""
@@ -225,7 +225,7 @@ def generate(repo, out, target, write):
                    "type=double": file_model("rubber_planks")})
     item_model(name)
     drop(name, functions=[{"function": "minecraft:set_count", "count": 2, "conditions": [
-        {"condition": "minecraft:block_state_property", "block": "ic2:rubber_slab", "properties": {"type": "double"}}]}])
+        {"condition": "minecraft:block_state_property", "block": "mhera:rubber_slab", "properties": {"type": "double"}}]}])
 
     name = "rubber_stairs"
     for suffix, parent in (("", "stairs"), ("_outer", "outer_stairs"), ("_inner", "inner_stairs")):
@@ -298,7 +298,7 @@ def generate(repo, out, target, write):
             variant(sign)
     item_model("rubber_sign", sprite="items/rubber_sign")
     drop("rubber_sign")
-    drop("rubber_wall_sign", "ic2:rubber_sign")
+    drop("rubber_wall_sign", "mhera:rubber_sign")
 
     name = "rubber_pressure_plate"
     vanilla(name, "pressure_plate_up", {"texture": wood})
@@ -320,7 +320,7 @@ def generate(repo, out, target, write):
                         doors[f"facing={direction},half={'upper' if top else 'lower'},hinge={hinge},open={str(opened).lower()}"] =                             file_model(name + suffix, y=i*90)
         variant(name, doors)
         item_model(name, sprite="items/" + name)
-        drop(name, conditions=[survives, {"condition": "minecraft:block_state_property", "block": "ic2:" + name,
+        drop(name, conditions=[survives, {"condition": "minecraft:block_state_property", "block": "mhera:" + name,
                                          "properties": {"half": "lower"}}])
 
     name = "rubber_trapdoor"
@@ -370,7 +370,7 @@ def generate(repo, out, target, write):
                 "standing_signs": ["rubber_sign"], "wall_signs": ["rubber_wall_sign"],
                 "signs": ["rubber_sign", "rubber_wall_sign"]}
     for tag, blocks in tag_data.items():
-        merge_tag("minecraft", blocktags, tag, [f"ic2:{p}" for p in blocks])
+        merge_tag("minecraft", blocktags, tag, [f"mhera:{p}" for p in blocks])
     item_tag_data = {
         "logs": roots, "logs_that_burn": roots, "planks": ["rubber_planks"],
         "saplings": ["rubber_sapling"], "leaves": ["rubber_leaves"],
@@ -384,8 +384,8 @@ def generate(repo, out, target, write):
         "signs": ["rubber_sign"],
     }
     for tag, blocks in item_tag_data.items():
-        merge_tag("minecraft", itemtags, tag, [f"ic2:{p}" for p in blocks])
-    merge_tag("ic2", blocktags, "ores", [f"ic2:{p}" for p in ore_names])
+        merge_tag("minecraft", itemtags, tag, [f"mhera:{p}" for p in blocks])
+    merge_tag("mhera", blocktags, "ores", [f"mhera:{p}" for p in ore_names])
 
     def craft(name, pattern, key, ingredients, result, count=1):
         output = {"item" if forge else "id": result, "count": count}
@@ -397,19 +397,19 @@ def generate(repo, out, target, write):
             data.update({"pattern": pattern, "key": {symbol: ingredient(id) for symbol, id in key.items()}})
         else:
             data["ingredients"] = [ingredient(id) for id in ingredients]
-        write(f"data/ic2/{recipe}/world/{name}", data)
+        write(f"data/mhera/{recipe}/world/{name}", data)
 
-    craft("iron_fence", ["PPP", "PPP"], {"P": "ic2:iron_plate"}, [], "ic2:iron_fence", 12)
-    craft("foam_sprayer", [" PT", "PCP", " P "], {"P": "ic2:iron_casing", "T": "ic2:treetap",
-           "C": "ic2:empty_cell"}, [], "ic2:foam_sprayer")
+    craft("iron_fence", ["PPP", "PPP"], {"P": "mhera:iron_plate"}, [], "mhera:iron_fence", 12)
+    craft("foam_sprayer", [" PT", "PCP", " P "], {"P": "mhera:iron_casing", "T": "mhera:treetap",
+           "C": "mhera:empty_cell"}, [], "mhera:foam_sprayer")
     for fluid in ("water", "lava"):
-        craft(fluid + "_sheet", None, {}, ["ic2:resin_sheet", "minecraft:" + fluid + "_bucket"], "ic2:" + fluid + "_sheet")
-    craft("hydration_cell", None, {}, ["ic2:water_cell", "minecraft:clay_ball"], "ic2:hydration_cell")
-    craft("classic_cropmatron", ["CBC", "HMH", "SSS"], {"C": "ic2:circuit", "B": "minecraft:chest",
-           "H": "ic2:hydration_cell", "M": "ic2:machine", "S": "ic2:crop_stick"}, [], "ic2:classic_cropmatron")
-    craft("empty_mug", ["S S", " S "], {"S": "minecraft:stone"}, [], "ic2:empty_mug")
-    craft("reinforced_wooden_scaffold", None, {}, ["ic2:wooden_scaffold", "ic2:iron_fence"], "ic2:reinforced_wooden_scaffold")
-    craft("reinforced_iron_scaffold", None, {}, ["ic2:iron_scaffold", "ic2:iron_fence"], "ic2:reinforced_iron_scaffold")
+        craft(fluid + "_sheet", None, {}, ["mhera:resin_sheet", "minecraft:" + fluid + "_bucket"], "mhera:" + fluid + "_sheet")
+    craft("hydration_cell", None, {}, ["mhera:water_cell", "minecraft:clay_ball"], "mhera:hydration_cell")
+    craft("classic_cropmatron", ["CBC", "HMH", "SSS"], {"C": "mhera:circuit", "B": "minecraft:chest",
+           "H": "mhera:hydration_cell", "M": "mhera:machine", "S": "mhera:crop_stick"}, [], "mhera:classic_cropmatron")
+    craft("empty_mug", ["S S", " S "], {"S": "minecraft:stone"}, [], "mhera:empty_mug")
+    craft("reinforced_wooden_scaffold", None, {}, ["mhera:wooden_scaffold", "mhera:iron_fence"], "mhera:reinforced_wooden_scaffold")
+    craft("reinforced_iron_scaffold", None, {}, ["mhera:iron_scaffold", "mhera:iron_fence"], "mhera:reinforced_iron_scaffold")
 
 
 def iridium_chests(target, write):
@@ -436,19 +436,19 @@ def iridium_chests(target, write):
             rolls, chance, low, high = parameters
             count = low if low == high else {"type": "minecraft:uniform", "min": low, "max": high}
             additions.append({"name": "iridium_" + suffix, "rolls": rolls, "entries": [{
-                "type": "minecraft:item", "name": "ic2:iridium_" + suffix,
+                "type": "minecraft:item", "name": "mhera:iridium_" + suffix,
                 "conditions": [{"condition": "minecraft:random_chance", "chance": chance}],
                 "functions": [{"function": "minecraft:set_count", "count": count}],
             }]})
         name = "iridium_" + chest
-        entries.append("ic2:" + name)
-        write(f"data/ic2/{loot}/chests/{name}", {"type": "minecraft:chest", "pools": additions})
+        entries.append("mhera:" + name)
+        write(f"data/mhera/{loot}/chests/{name}", {"type": "minecraft:chest", "pools": additions})
         if forge:
             continue
-        write(f"data/ic2/loot_modifiers/{name}", {
+        write(f"data/mhera/loot_modifiers/{name}", {
             "type": "neoforge:add_table",
             "conditions": [{"condition": loader + ":loot_table_id", "loot_table_id": "minecraft:chests/" + chest}],
-            "table": "ic2:chests/" + name,
+            "table": "mhera:chests/" + name,
         })
     # 26.x discovers typed modifiers by registry folder. Only the 1.21.1 loader reads an index.
     if target == "neoforge-1.21.1":
@@ -456,12 +456,12 @@ def iridium_chests(target, write):
 
 
 def generate_vein(write, loader, name, size, count, minimum, maximum, targets):
-    write("data/ic2/worldgen/configured_feature/" + name, {"type": "minecraft:ore", "config": {
+    write("data/mhera/worldgen/configured_feature/" + name, {"type": "minecraft:ore", "config": {
         "size": size, "discard_chance_on_air_exposure": 0.0, "targets": targets}})
-    write("data/ic2/worldgen/placed_feature/" + name, {"feature": "ic2:" + name, "placement": [
+    write("data/mhera/worldgen/placed_feature/" + name, {"feature": "mhera:" + name, "placement": [
         {"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"}, {"type": "minecraft:height_range",
          "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": minimum},
                     "max_inclusive": {"absolute": maximum}}}, {"type": "minecraft:biome"}]})
-    write(f"data/ic2/{loader}/biome_modifier/add_" + name,
-          {"type": loader + ":add_features", "biomes": "#minecraft:is_overworld", "features": "ic2:" + name,
+    write(f"data/mhera/{loader}/biome_modifier/add_" + name,
+          {"type": loader + ":add_features", "biomes": "#minecraft:is_overworld", "features": "mhera:" + name,
            "step": "underground_ores"})

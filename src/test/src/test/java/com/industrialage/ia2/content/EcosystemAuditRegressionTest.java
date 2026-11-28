@@ -20,11 +20,11 @@ class EcosystemAuditRegressionTest {
     void copperIngotRemovedAndBiogasCellRegisteredInMaterialsAndCreativeCatalog() {
         assertFalse(
                 IndustrialMaterials.ADDITIONAL.contains("copper_ingot"),
-                "ic2:copper_ingot must be removed from industrial-materials.tsv");
+                "mhera:copper_ingot must be removed from industrial-materials.tsv");
         assertThrows(
                 IllegalArgumentException.class,
                 () -> CreativeCategory.forItem("copper_ingot"),
-                "ic2:copper_ingot must not belong to any creative category");
+                "mhera:copper_ingot must not belong to any creative category");
         for (var category : CreativeCategory.values()) {
             assertFalse(
                     category.entries().contains("copper_ingot"),
@@ -33,7 +33,7 @@ class EcosystemAuditRegressionTest {
         assertEquals(
                 CreativeCategory.FLUIDS,
                 CreativeCategory.forItem("biogas_cell"),
-                "ic2:biogas_cell must be listed under FLUIDS");
+                "mhera:biogas_cell must be listed under FLUIDS");
         assertTrue(CreativeCategory.FLUIDS.entries().contains("biogas_cell"));
     }
 
@@ -116,13 +116,13 @@ class EcosystemAuditRegressionTest {
                         "macerator", "othermod:raw_tin", "c:raw_materials/tin"::equals);
         assertNotNull(maceratedRawTin);
         assertEquals("othermod:raw_tin", maceratedRawTin.input());
-        assertEquals("ic2:crushed_tin", maceratedRawTin.output());
+        assertEquals("mhera:crushed_tin", maceratedRawTin.output());
         assertEquals(2, maceratedRawTin.outputCount());
 
         var maceratedTinIngot =
                 ProcessingMachine.recipe("macerator", "othermod:tin_ingot", "c:ingots/tin"::equals);
         assertNotNull(maceratedTinIngot);
-        assertEquals("ic2:tin_dust", maceratedTinIngot.output());
+        assertEquals("mhera:tin_dust", maceratedTinIngot.output());
         assertEquals(1, maceratedTinIngot.outputCount());
 
         var compressedBronze =
@@ -130,7 +130,7 @@ class EcosystemAuditRegressionTest {
                         "compressor", "othermod:bronze_ingot", "c:ingots/bronze"::equals);
         assertNotNull(compressedBronze);
         assertEquals(9, compressedBronze.inputCount());
-        assertEquals("ic2:bronze_block", compressedBronze.output());
+        assertEquals("mhera:bronze_block", compressedBronze.output());
 
         var extrudedSteelShaft =
                 ProcessingMachine.recipe(
@@ -138,13 +138,13 @@ class EcosystemAuditRegressionTest {
                         "othermod:steel_block",
                         "c:storage_blocks/steel"::equals);
         assertNotNull(extrudedSteelShaft);
-        assertEquals("ic2:steel_shaft", extrudedSteelShaft.output());
+        assertEquals("mhera:steel_shaft", extrudedSteelShaft.output());
         assertEquals(1, extrudedSteelShaft.outputCount());
 
         // Built-in reference fallback remains active even if the live tag predicate returns false.
-        var fallback = ProcessingMachine.recipe("macerator", "ic2:raw_tin", tag -> false);
+        var fallback = ProcessingMachine.recipe("macerator", "mhera:raw_tin", tag -> false);
         assertNotNull(fallback);
-        assertEquals("ic2:crushed_tin", fallback.output());
+        assertEquals("mhera:crushed_tin", fallback.output());
         assertEquals(2, fallback.outputCount());
 
         assertNull(ProcessingMachine.recipe("macerator", "othermod:unknown", tag -> false));
@@ -164,9 +164,9 @@ class EcosystemAuditRegressionTest {
         assertTrue(allMacerator.stream().anyMatch(r -> r.input().equals("#minecraft:copper_ores")));
 
         // Weighted ore-block maceration resolves both built-in ores and third-party c:/forge: ores.
-        var maceratedTinOre = ProcessingMachine.recipe("macerator", "ic2:tin_ore", tag -> false);
+        var maceratedTinOre = ProcessingMachine.recipe("macerator", "mhera:tin_ore", tag -> false);
         assertNotNull(maceratedTinOre);
-        assertEquals("ic2:raw_tin", maceratedTinOre.output());
+        assertEquals("mhera:raw_tin", maceratedTinOre.output());
         assertEquals(2, maceratedTinOre.outputCount());
         assertEquals(4, maceratedTinOre.maxOutputCount());
         assertEquals(2, maceratedTinOre.rollOutputCount(1, bound -> 0));
@@ -176,7 +176,7 @@ class EcosystemAuditRegressionTest {
         var externalTinOre =
                 ProcessingMachine.recipe("macerator", "othermod:tin_ore", "c:ores/tin"::equals);
         assertNotNull(externalTinOre);
-        assertEquals("ic2:raw_tin", externalTinOre.output());
+        assertEquals("mhera:raw_tin", externalTinOre.output());
 
         var externalCopperOre =
                 ProcessingMachine.recipe(
@@ -189,13 +189,13 @@ class EcosystemAuditRegressionTest {
                 ProcessingMachine.recipe(
                         "macerator", "othermod:copper_ingot", "c:ingots/copper"::equals);
         assertNotNull(externalCopperIngot);
-        assertEquals("ic2:copper_dust", externalCopperIngot.output());
+        assertEquals("mhera:copper_dust", externalCopperIngot.output());
 
         var compressedTinyTin =
                 ProcessingMachine.recipe(
                         "compressor", "othermod:tiny_tin_dust", "c:tiny_dusts/tin"::equals);
         assertNotNull(compressedTinyTin);
-        assertEquals("ic2:tin_dust", compressedTinyTin.output());
+        assertEquals("mhera:tin_dust", compressedTinyTin.output());
         assertEquals(9, compressedTinyTin.inputCount());
     }
 
@@ -294,7 +294,7 @@ class EcosystemAuditRegressionTest {
                         "othermod:cobbled_silver_ore",
                         tag -> tag.equals("c:cobblestones") || tag.equals("c:ores/silver"));
         assertNotNull(silverCobbleOre);
-        assertEquals("ic2:crushed_silver", silverCobbleOre.output());
+        assertEquals("mhera:crushed_silver", silverCobbleOre.output());
         assertEquals(2, silverCobbleOre.outputCount());
 
         var tinStoneOre =
@@ -303,7 +303,7 @@ class EcosystemAuditRegressionTest {
                         "othermod:stone_tin_ore",
                         tag -> tag.equals("c:stones") || tag.equals("c:ores/tin"));
         assertNotNull(tinStoneOre);
-        assertEquals("ic2:raw_tin", tinStoneOre.output());
+        assertEquals("mhera:raw_tin", tinStoneOre.output());
 
         var plainCobble =
                 ProcessingMachine.recipe(
@@ -327,7 +327,7 @@ class EcosystemAuditRegressionTest {
                 ProcessingMachine.recipe(
                         "macerator", "othermod:netherrack", "c:netherracks"::equals);
         assertNotNull(netherrack);
-        assertEquals("ic2:netherrack_dust", netherrack.output());
+        assertEquals("mhera:netherrack_dust", netherrack.output());
 
         var sandstone =
                 ProcessingMachine.recipe(
@@ -343,28 +343,28 @@ class EcosystemAuditRegressionTest {
         var carrot =
                 ProcessingMachine.recipe("macerator", "othermod:carrot", "c:crops/carrot"::equals);
         assertNotNull(carrot);
-        assertEquals("ic2:bio_chaff", carrot.output());
+        assertEquals("mhera:bio_chaff", carrot.output());
         assertEquals(8, carrot.inputCount());
 
         var beetroot =
                 ProcessingMachine.recipe(
                         "macerator", "othermod:beetroot", "c:crops/beetroot"::equals);
         assertNotNull(beetroot);
-        assertEquals("ic2:bio_chaff", beetroot.output());
+        assertEquals("mhera:bio_chaff", beetroot.output());
         assertEquals(8, beetroot.inputCount());
 
         var beetrootSeeds =
                 ProcessingMachine.recipe(
                         "macerator", "othermod:beetroot_seeds", "c:seeds/beetroot"::equals);
         assertNotNull(beetrootSeeds);
-        assertEquals("ic2:bio_chaff", beetrootSeeds.output());
+        assertEquals("mhera:bio_chaff", beetrootSeeds.output());
         assertEquals(16, beetrootSeeds.inputCount());
 
         var rawSilver =
                 ProcessingMachine.recipe(
                         "macerator", "othermod:raw_silver", "c:raw_materials/silver"::equals);
         assertNotNull(rawSilver);
-        assertEquals("ic2:crushed_silver", rawSilver.output());
+        assertEquals("mhera:crushed_silver", rawSilver.output());
         assertEquals(2, rawSilver.outputCount());
 
         var coalOre =
@@ -409,12 +409,12 @@ class EcosystemAuditRegressionTest {
 
         var expectedBlocks =
                 java.util.Map.of(
-                        "bronze", "ic2:bronze_ingot",
+                        "bronze", "mhera:bronze_ingot",
                         "copper", "minecraft:copper_ingot",
                         "gold", "minecraft:gold_ingot",
                         "iron", "minecraft:iron_ingot",
-                        "silver", "ic2:silver_ingot",
-                        "steel", "ic2:steel_ingot");
+                        "silver", "mhera:silver_ingot",
+                        "steel", "mhera:steel_ingot");
         for (var entry : expectedBlocks.entrySet()) {
             var block =
                     ProcessingMachine.recipe(
@@ -429,13 +429,13 @@ class EcosystemAuditRegressionTest {
         var gunpowder =
                 ProcessingMachine.recipe("extractor", "othermod:gunpowder", "c:gunpowders"::equals);
         assertNotNull(gunpowder);
-        assertEquals("ic2:sulfur_dust", gunpowder.output());
+        assertEquals("mhera:sulfur_dust", gunpowder.output());
 
         var extNetherrack =
                 ProcessingMachine.recipe(
                         "extractor", "othermod:netherrack", "c:netherracks"::equals);
         assertNotNull(extNetherrack);
-        assertEquals("ic2:small_sulfur_dust", extNetherrack.output());
+        assertEquals("mhera:small_sulfur_dust", extNetherrack.output());
     }
 
     @Test
@@ -468,7 +468,7 @@ class EcosystemAuditRegressionTest {
                         "othermod:oak_rod", "c:rods/wooden"::equals, List.of(), List.of()));
         assertTrue(
                 RecyclerRules.isExcluded(
-                        "othermod:junk", "ic2:recycler_blacklist"::equals, List.of(), List.of()));
+                        "othermod:junk", "mhera:recycler_blacklist"::equals, List.of(), List.of()));
 
         // Configured Tag: entries expand across c:/forge: aliases; Fluid: entries do not match.
         assertTrue(
@@ -506,8 +506,8 @@ class EcosystemAuditRegressionTest {
     @Test
     void uuValuesResolveExactAndCommonTagEquivalentsForScannerAndAssemblyBench() {
         assertEquals(40_000, UuValues.scanCostMicroliters("minecraft:diamond", tag -> false));
-        assertEquals(2_000, UuValues.scanCostMicroliters("ic2:tin_ore", tag -> false));
-        assertEquals(120_000, UuValues.scanCostMicroliters("ic2:iridium_ore", tag -> false));
+        assertEquals(2_000, UuValues.scanCostMicroliters("mhera:tin_ore", tag -> false));
+        assertEquals(120_000, UuValues.scanCostMicroliters("mhera:iridium_ore", tag -> false));
 
         assertEquals(2_000, UuValues.scanCostMicroliters("othermod:tin_ore", "c:ores/tin"::equals));
         assertEquals(
@@ -526,7 +526,7 @@ class EcosystemAuditRegressionTest {
                         tag -> tag.equals("c:stones") || tag.equals("c:ores/gold")));
         assertEquals(0, UuValues.scanCostMicroliters("othermod:unknown", tag -> false));
 
-        var canonical = UuValues.assemblyRecipe("ic2:uu_matter", tag -> false);
+        var canonical = UuValues.assemblyRecipe("mhera:uu_matter", tag -> false);
         assertNotNull(canonical);
         assertEquals(1, canonical.uuCost());
         assertEquals("minecraft:oak_log", canonical.outputId());
@@ -582,8 +582,8 @@ class EcosystemAuditRegressionTest {
                         "data/c/tags/item/nuggets.json",
                         "data/c/tags/item/raw_ores.json",
                         "data/c/tags/item/wrenches.json",
-                        "data/ic2/tags/item/alloys.json",
-                        "data/ic2/tags/item/recycler_blacklist.json");
+                        "data/mhera/tags/item/alloys.json",
+                        "data/mhera/tags/item/recycler_blacklist.json");
         var forgeCommonTags =
                 List.of(
                         "data/forge/tags/items/ingots/tin.json",
@@ -600,8 +600,8 @@ class EcosystemAuditRegressionTest {
                         "data/forge/tags/items/gems.json",
                         "data/forge/tags/items/nuggets.json",
                         "data/forge/tags/items/wrenches.json",
-                        "data/ic2/tags/items/alloys.json",
-                        "data/ic2/tags/items/recycler_blacklist.json",
+                        "data/mhera/tags/items/alloys.json",
+                        "data/mhera/tags/items/recycler_blacklist.json",
                         "data/forge/tags/fluids/steam.json",
                         "data/forge/tags/fluids/biogas.json",
                         "data/forge/tags/fluids/creosote.json",
@@ -623,51 +623,54 @@ class EcosystemAuditRegressionTest {
 
         for (String target : targets) {
             boolean forge = target.equals("1.19.2");
-            String recipeDir = forge ? "data/ic2/recipes/" : "data/ic2/recipe/";
+            String recipeDir = forge ? "data/mhera/recipes/" : "data/mhera/recipe/";
             Path jarPath = Path.of(requiredProperty("ia2.target." + target + ".jar"));
             try (var jar = new JarFile(jarPath.toFile())) {
                 // ic2:copper_ingot removed
-                assertNull(jar.getJarEntry("assets/ic2/models/item/copper_ingot.json"), target);
-                assertNull(jar.getJarEntry("assets/ic2/items/copper_ingot.json"), target);
+                assertNull(jar.getJarEntry("assets/mhera/models/item/copper_ingot.json"), target);
+                assertNull(jar.getJarEntry("assets/mhera/items/copper_ingot.json"), target);
                 assertNull(jar.getJarEntry(recipeDir + "classic/copper_ingot.json"), target);
 
                 // ic2:biogas_cell present
-                assertNotNull(jar.getJarEntry("assets/ic2/models/item/biogas_cell.json"), target);
+                assertNotNull(jar.getJarEntry("assets/mhera/models/item/biogas_cell.json"), target);
                 assertNotNull(
-                        jar.getJarEntry("assets/ic2/textures/items/cell/biogas_cell.png"), target);
+                        jar.getJarEntry("assets/mhera/textures/items/cell/biogas_cell.png"),
+                        target);
                 if (!forge && !target.equals("1.21.1")) {
-                    assertNotNull(jar.getJarEntry("assets/ic2/items/biogas_cell.json"), target);
+                    assertNotNull(jar.getJarEntry("assets/mhera/items/biogas_cell.json"), target);
                 }
                 String fillBiogas = readEntry(jar, recipeDir + "cells/fill_biogas.json");
-                assertTrue(fillBiogas.contains("\"ic2:biogas_cell\""), target + ": fill_biogas");
+                assertTrue(fillBiogas.contains("\"mhera:biogas_cell\""), target + ": fill_biogas");
                 String recoverBiogas = readEntry(jar, recipeDir + "cells/recover_biogas_cell.json");
                 assertTrue(
-                        recoverBiogas.contains("\"ic2:fluid_cell\""), target + ": recover_biogas");
+                        recoverBiogas.contains("\"mhera:fluid_cell\""),
+                        target + ": recover_biogas");
 
                 // Bilingual lang keys
                 for (String lang : Set.of("en_us", "zh_cn")) {
-                    String text = readEntry(jar, "assets/ic2/lang/" + lang + ".json");
+                    String text = readEntry(jar, "assets/mhera/lang/" + lang + ".json");
                     assertFalse(
-                            text.contains("\"item.ic2.copper_ingot\""),
-                            target + " " + lang + " must not contain item.ic2.copper_ingot");
+                            text.contains("\"item.mhera.copper_ingot\""),
+                            target + " " + lang + " must not contain item.mhera.copper_ingot");
                     assertTrue(
-                            text.contains("\"item.ic2.biogas_cell\""),
-                            target + " " + lang + " must contain item.ic2.biogas_cell");
-                    assertTrue(text.contains("\"tooltip.ic2.rotor.durability\""), target + lang);
-                    assertTrue(text.contains("\"tooltip.ic2.rotor.max_safe_wind\""), target + lang);
-                    assertTrue(text.contains("\"jei.ic2.category.macerator\""), target + lang);
-                    assertTrue(text.contains("\"emi.category.ic2.macerator\""), target + lang);
-                    assertTrue(text.contains("\"config.jade.plugin_ic2.device\""), target + lang);
-                    assertTrue(text.contains("\"config.waila.plugin_ic2\""), target + lang);
+                            text.contains("\"item.mhera.biogas_cell\""),
+                            target + " " + lang + " must contain item.mhera.biogas_cell");
+                    assertTrue(text.contains("\"tooltip.mhera.rotor.durability\""), target + lang);
+                    assertTrue(
+                            text.contains("\"tooltip.mhera.rotor.max_safe_wind\""), target + lang);
+                    assertTrue(text.contains("\"jei.mhera.category.macerator\""), target + lang);
+                    assertTrue(text.contains("\"emi.category.mhera.macerator\""), target + lang);
+                    assertTrue(text.contains("\"config.jade.plugin_mhera.device\""), target + lang);
+                    assertTrue(text.contains("\"config.waila.plugin_mhera\""), target + lang);
                     String sortLabel = lang.equals("zh_cn") ? "自动整理" : "Sort";
                     assertTrue(
-                            text.contains("\"gui.ic2.box.sort\": \"" + sortLabel + "\""),
+                            text.contains("\"gui.mhera.box.sort\": \"" + sortLabel + "\""),
                             target + " " + lang);
                 }
 
                 // 14 transparent cutout pipe textures + culled cutout pipe models
                 for (String rel : pipeTextures) {
-                    var entry = jar.getJarEntry("assets/ic2/textures/blocks/transport/" + rel);
+                    var entry = jar.getJarEntry("assets/mhera/textures/blocks/transport/" + rel);
                     assertNotNull(entry, target + ": missing " + rel);
                     try (var stream = jar.getInputStream(entry)) {
                         var image = ImageIO.read(stream);
@@ -678,12 +681,12 @@ class EcosystemAuditRegressionTest {
                 String pipeModel =
                         readEntry(
                                 jar,
-                                "assets/ic2/models/block/transport/bronze_item_small_east.json");
+                                "assets/mhera/models/block/transport/bronze_item_small_east.json");
                 assertTrue(pipeModel.contains("\"minecraft:cutout\""), target + ": cutout model");
                 String northArmModel =
                         readEntry(
                                 jar,
-                                "assets/ic2/models/block/transport/bronze_item_small_north.json");
+                                "assets/mhera/models/block/transport/bronze_item_small_north.json");
                 assertTrue(
                         northArmModel.contains("\"minecraft:cutout\""),
                         target + ": north arm cutout");
@@ -693,13 +696,13 @@ class EcosystemAuditRegressionTest {
                 String coreModel =
                         readEntry(
                                 jar,
-                                "assets/ic2/models/block/transport/bronze_item_small_core_north.json");
+                                "assets/mhera/models/block/transport/bronze_item_small_core_north.json");
                 assertTrue(coreModel.contains("\"minecraft:cutout\""), target + ": core cutout");
 
                 // Waterlogged mining pipe blockstates
                 for (String miningPipe : List.of("mining_pipe", "mining_pipe_tip")) {
                     String stateJson =
-                            readEntry(jar, "assets/ic2/blockstates/" + miningPipe + ".json");
+                            readEntry(jar, "assets/mhera/blockstates/" + miningPipe + ".json");
                     assertTrue(
                             stateJson.contains("\"waterlogged=false\""),
                             target + ": " + miningPipe + " missing waterlogged=false");

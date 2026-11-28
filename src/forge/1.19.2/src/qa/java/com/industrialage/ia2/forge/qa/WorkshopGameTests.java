@@ -35,7 +35,7 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 /** Exercises advanced recipes with actual Forge world inputs. */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class WorkshopGameTests {
     private WorkshopGameTests() {}
@@ -123,7 +123,7 @@ public final class WorkshopGameTests {
                             sourceTag.getDouble("stored_energy") == 0
                                     && machine(helper, former)
                                                     .saveWithoutMetadata()
-                                                    .getDouble("ic2_energy")
+                                                    .getDouble("mhera_energy")
                                             == 2000,
                             "One 4000-EU coal paid exactly 2000 EU for the 200-tick metal former job");
                 });
@@ -136,7 +136,7 @@ public final class WorkshopGameTests {
         place(helper, player(helper, pos), pos, stack("ore_washing_plant"));
         var washer = machine(helper, pos);
         var loaded = washer.saveWithoutMetadata();
-        loaded.putDouble("ic2_energy", 20000);
+        loaded.putDouble("mhera_energy", 20000);
         washer.load(loaded);
         check(
                 helper,
@@ -150,8 +150,8 @@ public final class WorkshopGameTests {
                     var dry = washer.saveWithoutMetadata();
                     check(
                             helper,
-                            dry.getInt("ic2_progress") == 0
-                                    && dry.getDouble("ic2_energy") == 20_000,
+                            dry.getInt("mhera_progress") == 0
+                                    && dry.getDouble("mhera_energy") == 20_000,
                             "Dry washer preserved energy and input");
                     var port =
                             washer.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.NORTH)
@@ -188,7 +188,7 @@ public final class WorkshopGameTests {
                     check(
                             helper,
                             washer.saveWithoutMetadata()
-                                            .getCompound("ic2_input_fluid")
+                                            .getCompound("mhera_input_fluid")
                                             .getInt("Amount")
                                     == 900,
                             "Job consumed 100 mB and left 900 mB");
@@ -202,8 +202,8 @@ public final class WorkshopGameTests {
         place(helper, player(helper, pos), pos, stack("centrifuge"));
         var centrifuge = machine(helper, pos);
         var state = centrifuge.saveWithoutMetadata();
-        state.putDouble("ic2_energy", 48000);
-        state.putInt("ic2_heat", 1000);
+        state.putDouble("mhera_energy", 48000);
+        state.putInt("mhera_heat", 1000);
         centrifuge.load(state);
         check(
                 helper,
@@ -229,8 +229,8 @@ public final class WorkshopGameTests {
                     var saved = centrifuge.saveWithoutMetadata();
                     check(
                             helper,
-                            saved.getDouble("ic2_energy") == 23501
-                                    && saved.getInt("ic2_heat") == 1001,
+                            saved.getDouble("mhera_energy") == 23501
+                                    && saved.getInt("mhera_heat") == 1001,
                             "500 native job ticks used exactly 24499 EU including heat support");
                 });
     }
@@ -243,7 +243,7 @@ public final class WorkshopGameTests {
         place(helper, owner, pos, stack("metal_former"));
         var former = machine(helper, pos);
         var saved = former.saveWithoutMetadata();
-        saved.putDouble("ic2_energy", 4000);
+        saved.putDouble("mhera_energy", 4000);
         former.load(saved);
         var menu = ((MenuProvider) former).createMenu(4, owner.getInventory(), owner);
         var upgrade = stack("overclocker_upgrade");
@@ -271,7 +271,7 @@ public final class WorkshopGameTests {
                             "One overclocker yields the actual job before tick 165");
                     check(
                             helper,
-                            former.saveWithoutMetadata().getDouble("ic2_energy") == 1760,
+                            former.saveWithoutMetadata().getDouble("mhera_energy") == 1760,
                             "Paid exactly 140 ticks at 16 EU");
                 });
     }
@@ -296,8 +296,8 @@ public final class WorkshopGameTests {
                     var ash = items(helper, pos, Direction.DOWN).getStackInSlot(0);
                     check(
                             helper,
-                            saved.getInt("ic2_heat") == 8000
-                                    && saved.getInt("ic2_heat_fuel") == 0
+                            saved.getInt("mhera_heat") == 8000
+                                    && saved.getInt("mhera_heat_fuel") == 0
                                     && ash.is(stack("ashes").getItem())
                                     && ash.getCount() == 1,
                             "One coal supplied 400 work ticks and 8000 buffered heat");
@@ -416,13 +416,13 @@ public final class WorkshopGameTests {
     private static void setEnergy(GameTestHelper helper, BlockPos pos, int amount) {
         var node = machine(helper, pos);
         var nbt = node.saveWithoutMetadata();
-        nbt.putDouble("ic2_energy", amount);
+        nbt.putDouble("mhera_energy", amount);
         node.load(nbt);
     }
 
     private static ItemStack battery(String item, int charge) {
         var battery = stack(item);
-        battery.getOrCreateTag().putDouble("ic2_energy", charge);
+        battery.getOrCreateTag().putDouble("mhera_energy", charge);
         return battery;
     }
 

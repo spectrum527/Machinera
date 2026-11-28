@@ -70,7 +70,7 @@ abstract class BoxHost extends BlockEntity {
             builder.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(list()));
         if (node.kind == BoxKind.PERSONAL_CHEST && node.owner != null) {
             var tag = new CompoundTag();
-            tag.putString("ic2_box_owner", node.owner.toString());
+            tag.putString("mhera_box_owner", node.owner.toString());
             builder.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
     }
@@ -87,7 +87,7 @@ abstract class BoxHost extends BlockEntity {
 
         if (n.kind != BoxKind.PERSONAL_CHEST) return;
         var data = input.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        var owner = data.copyTag().getString("ic2_box_owner");
+        var owner = data.copyTag().getString("mhera_box_owner");
         if (owner.isEmpty()) return;
         try {
             n.owner = UUID.fromString(owner.get());

@@ -234,7 +234,7 @@
       ]
     ],
     "setup": [
-      "item replace block {target} container.0 with ic2:resin 8",
+      "item replace block {target} container.0 with mhera:resin 8",
       "data merge block {target} {machine:{eu:900.0}}"
     ],
     "atLeast": {
@@ -667,7 +667,7 @@
   {
     "id": "meter",
     "kind": "item",
-    "target": "ic2:batbox",
+    "target": "mhera:batbox",
     "screen": "MeterScreen",
     "atlas": "guitooleumeter",
     "size": [

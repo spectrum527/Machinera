@@ -30,7 +30,7 @@ final class InstalledWorldProgram {
     private void start(ServerStartedEvent event) {
         var server = event.getServer();
         try {
-            var candidate = ModList.get().getModFileById("ic2").getFile().getFilePath();
+            var candidate = ModList.get().getModFileById("mhera").getFile().getFilePath();
             check(
                     "installed-jar",
                     Files.isSameFile(
@@ -49,11 +49,11 @@ final class InstalledWorldProgram {
                 }
                 FoodPaintChecks.registry(
                         ForgeRegistries.BLOCKS.getKeys().stream()
-                                .filter(id -> id.getNamespace().equals("ic2"))
+                                .filter(id -> id.getNamespace().equals("mhera"))
                                 .map(Object::toString)
                                 .toList(),
                         ForgeRegistries.ITEMS.getKeys().stream()
-                                .filter(id -> id.getNamespace().equals("ic2"))
+                                .filter(id -> id.getNamespace().equals("mhera"))
                                 .map(Object::toString)
                                 .toList());
                 details.setup(
@@ -76,7 +76,7 @@ final class InstalledWorldProgram {
                             },
                             1,
                             2,
-                            "ic2_duration");
+                            "mhera_duration");
             if (Boolean.getBoolean("ic2.qa.worldCold")) {
                 world.cold(server.overworld(), FakePlayerFactory.getMinecraft(server.overworld()));
                 complete(server, null);

@@ -78,7 +78,9 @@ final class JetpackControls {
             NativeGameplay.overlay(
                     player,
                     net.minecraft.network.chat.Component.translatable(
-                            hover ? "item.ic2.jetpack.hover_on" : "item.ic2.jetpack.hover_off"));
+                            hover
+                                    ? "item.mhera.jetpack.hover_on"
+                                    : "item.mhera.jetpack.hover_off"));
     }
 
     private void tick(ServerPlayer player) {
@@ -139,9 +141,9 @@ final class JetpackControls {
 
     private static final class Client {
         private final net.minecraft.client.KeyMapping hover =
-                NeoForgeVersion.Client.gameplayKey("key.ic2.jetpack_hover");
+                NeoForgeVersion.Client.gameplayKey("key.mhera.jetpack_hover");
         private final net.minecraft.client.KeyMapping boost =
-                NeoForgeVersion.Client.gameplayKey("key.ic2.quantum_boost");
+                NeoForgeVersion.Client.gameplayKey("key.mhera.quantum_boost");
         private boolean sent;
         private boolean boostSent;
         private int interval;

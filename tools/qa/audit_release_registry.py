@@ -63,7 +63,7 @@ def csv_table(archive, path):
 def unpack(archive, registry, observed_checks=frozenset()):
     entries = set(archive.namelist())
     tags = {}
-    fluids = {'ic2:' + row['path'] for row in csv_table(archive, 'industrial-fluids.tsv')}
+    fluids = {'mhera:' + row['path'] for row in csv_table(archive, 'industrial-fluids.tsv')}
     for filename in sorted(entries):
         parts = filename.split('/', 4)
         if len(parts) == 5 and parts[0] == 'data' and parts[2] == 'tags' and parts[3] in ('item', 'items') and filename.endswith('.json'):
@@ -75,26 +75,26 @@ def unpack(archive, registry, observed_checks=frozenset()):
 
     routes = []
     for filename in sorted(entries):
-        if not filename.endswith('.json') or not filename.startswith('data/ic2/'):
+        if not filename.endswith('.json') or not filename.startswith('data/mhera/'):
             continue
         path = filename.split('/', 3)
         data = json.loads(archive.read(filename))
         if path[2] in ('recipe', 'recipes'):
             output = stack_id(data.get('result'))
-            if output.startswith('ic2:'):
+            if output.startswith('mhera:'):
                 ingredients = list(data.get('key', {}).values()) + data.get('ingredients', [])
                 if 'ingredient' in data:
                     ingredients.append(data['ingredient'])
                 routes.append(Route('recipe', path[3][:-5], ('item', output),
                                     tuple(options(ingredient, tags) for ingredient in ingredients)))
         elif path[2] in ('loot_table', 'loot_tables') and path[3].startswith('blocks/'):
-            origin = ('block', 'ic2:' + path[3].removeprefix('blocks/')[:-5])
+            origin = ('block', 'mhera:' + path[3].removeprefix('blocks/')[:-5])
             for pool in data.get('pools', []):
                 for name in values(pool, 'name'):
                     if isinstance(name, str) and ('item', name) in registry:
                         routes.append(Route('loot', origin[1], ('item', name), ((origin,),)))
         elif path[2] in ('loot_table', 'loot_tables') and path[3].startswith('chests/iridium_'):
-            modifier = 'data/ic2/loot_modifiers/' + path[3].removeprefix('chests/')
+            modifier = 'data/mhera/loot_modifiers/' + path[3].removeprefix('chests/')
             if modifier in entries:
                 conditions = json.loads(archive.read(modifier))['conditions']
                 for origin in values(conditions, 'loot_table_id'):
@@ -118,7 +118,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
     if 'com/industrialage/ia2/content/classic-processing.tsv' in entries:
         single_recipes.extend(csv_table(archive, 'classic-processing.tsv'))
     for row in single_recipes:
-        machine = ('block', 'ic2:' + row['machine'])
+        machine = ('block', 'mhera:' + row['machine'])
         if machine in registry and ('item', row['output']) in registry:
             routes.append(Route('device', row['recipe'], ('item', row['output']),
                                 ((machine,), options(row['input'], tags))))
@@ -126,7 +126,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
         kind = workshop.get(row['machine'])
         if not kind:
             continue
-        machine = ('block', 'ic2:' + kind)
+        machine = ('block', 'mhera:' + kind)
         ingredients = []
         for raw in row['inputs'].split(','):
             item = raw.split('@')[0]
@@ -143,8 +143,8 @@ def unpack(archive, registry, observed_checks=frozenset()):
     def add(category, reason, results, requirements=()):
         for key in results:
             kind, name = key.split('/', 1)
-            target = (kind, 'ic2:' + name)
-            inputs = tuple(((role, 'ic2:' + part),) for role, part in (req.split('/', 1) for req in requirements))
+            target = (kind, 'mhera:' + name)
+            inputs = tuple(((role, 'mhera:' + part),) for role, part in (req.split('/', 1) for req in requirements))
             if target in registry:
                 routes.append(Route(category, reason, target, inputs))
 
@@ -161,7 +161,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
     add('world-use', 'recover wrecked rubber dinghy', items('broken_rubber_boat'), items('rubber_boat'))
     add('world-use', 'breeding and mature crop break', items('crop_seed_bag'), blocks('crop_stick'))
     for group, ident in registry:
-        path = ident.removeprefix('ic2:')
+        path = ident.removeprefix('mhera:')
         if group == 'block' and path.endswith('_crop'):
             add('world-use', 'plant, grow or cross crop sticks', blocks(path), items('crop_stick'))
         if group == 'block' and path.endswith('_foam_cable'):
@@ -169,7 +169,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
                 items('foam_sprayer', path.removesuffix('_foam_cable') + '_cable') + blocks('construction_foam'))
         if group == 'block' and path.endswith('_wall') and ('item', ident) in registry:
             dye = path.removesuffix('_wall')
-            if ('item', 'ic2:' + dye + '_painter') in registry:
+            if ('item', 'mhera:' + dye + '_painter') in registry:
                 add('world-use', 'paint hardened foam', blocks(path), items(dye + '_painter') + blocks('foam'))
     crops = {'bobs_yer_uncle_ranks_berry':'bobs_yer_uncle_ranks_berries_crop', 'coffee_beans':'coffee_crop',
              'grin_powder':'venomilia_crop', 'hops':'hops_crop', 'milk_wart':'milk_wart_crop',
@@ -210,7 +210,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
     for machine, products in fluid_producers.items():
         add('device', 'fluid output of ' + machine, blocks(*products), blocks(machine))
     for liquid in sorted(fluids):
-        path = liquid.removeprefix('ic2:')
+        path = liquid.removeprefix('mhera:')
         add('world-use', 'fill bucket from produced fluid', items(path + '_bucket'), blocks(path))
         add('world-use', 'place registered source from its filled bucket', blocks(path), items(path + '_bucket'))
     for cell in ('water', 'lava', 'air'):
@@ -248,7 +248,7 @@ def closure(routes):
 
 
 def find_production_jar(directory):
-    jars = sorted(item for prefix in ('ic2-forge-', 'ic2-neoforge-')
+    jars = sorted(item for prefix in ('mhera-forge-', 'mhera-neoforge-')
                   for item in (directory / 'mods').glob(prefix + '*.jar')
                   if item.is_file() and not item.name.endswith(('-qa.jar', '-sources.jar', '-javadoc.jar')))
     if len(jars) != 1:
@@ -268,8 +268,8 @@ def read_instance(directory):
         missing_art = []
         members = set(archive.namelist())
         for kind, ident in registry:
-            name = ident.removeprefix('ic2:')
-            asset = f'assets/ic2/{"blockstates" if kind == "block" else "models/item"}/{name}.json'
+            name = ident.removeprefix('mhera:')
+            asset = f'assets/mhera/{"blockstates" if kind == "block" else "models/item"}/{name}.json'
             if asset not in members:
                 missing_art.append(ident)
     return registry, routes, {'artifact': jar.name, 'sha256': sha256(jar.read_bytes()).hexdigest(),
@@ -295,10 +295,10 @@ def main():
 
     args.output.mkdir(parents=True, exist_ok=True)
     summaries = {}
-    manual = {('item', 'ic2:remote_interface_upgrade'): 'creative-only',
-              ('item', 'ic2:debug_item'): 'internal',
-              ('item', 'ic2:creative_generator'): 'creative-only',
-              ('block', 'ic2:creative_generator'): 'creative-only'}
+    manual = {('item', 'mhera:remote_interface_upgrade'): 'creative-only',
+              ('item', 'mhera:debug_item'): 'internal',
+              ('item', 'mhera:creative_generator'): 'creative-only',
+              ('block', 'mhera:creative_generator'): 'creative-only'}
 
     def classify(key, registry, routes):
         if key not in registry:

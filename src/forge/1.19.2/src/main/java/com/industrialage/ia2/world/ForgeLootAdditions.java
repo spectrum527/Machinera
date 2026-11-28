@@ -10,14 +10,16 @@ import net.minecraftforge.event.LootTableLoadEvent;
 
 /** Adds a named pool when one of the measured vanilla chest tables is constructed on Forge 43. */
 final class ForgeLootAdditions {
-    private static final String POOL_NAME = "ic2_exploration_bonus";
+    private static final String POOL_NAME = "mhera_exploration_bonus";
     private static final Map<ResourceLocation, ResourceLocation> CHESTS =
             IndustrialMaterials.rows("chest-supplements.tsv").stream()
                     .map(row -> row.substring(0, row.indexOf('\t')))
                     .collect(
                             Collectors.toUnmodifiableMap(
                                     name -> new ResourceLocation("minecraft", "chests/" + name),
-                                    name -> new ResourceLocation("ic2", "chests/iridium_" + name)));
+                                    name ->
+                                            new ResourceLocation(
+                                                    "mhera", "chests/iridium_" + name)));
 
     private ForgeLootAdditions() {}
 

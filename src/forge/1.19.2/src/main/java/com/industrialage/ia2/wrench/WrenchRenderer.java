@@ -40,7 +40,7 @@ public final class WrenchRenderer {
     private abstract static class Marks extends RenderType {
         private static final RenderType TYPE =
                 create(
-                        "ic2_wrench_marks",
+                        "mhera_wrench_marks",
                         DefaultVertexFormat.POSITION_COLOR,
                         VertexFormat.Mode.QUADS,
                         256,
@@ -55,7 +55,7 @@ public final class WrenchRenderer {
 
         private Marks() {
             super(
-                    "ic2_wrench_marks",
+                    "mhera_wrench_marks",
                     DefaultVertexFormat.POSITION_COLOR,
                     VertexFormat.Mode.QUADS,
                     256,

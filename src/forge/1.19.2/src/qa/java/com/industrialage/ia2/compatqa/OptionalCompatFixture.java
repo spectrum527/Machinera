@@ -45,7 +45,7 @@ public final class OptionalCompatFixture {
             var mode = System.getProperty("ic2.compat.mode");
             boolean top = mode.equals("both") || mode.equals("top");
             boolean curios = mode.equals("both") || mode.equals("curios");
-            verifyMod("ic2", true, report);
+            verifyMod("mhera", true, report);
             verifyMod("theoneprobe", top, report);
             verifyMod("curios", curios, report);
             level.getChunkAt(PAD);
@@ -86,7 +86,7 @@ public final class OptionalCompatFixture {
             var boat = CompatHost.boat(level);
             boat.setPos(8.5, 70, 12.5);
             level.addFreshEntity(boat);
-            if (top) TopReply.entity(level, player, boat, "top.ic2.no_rider_battery");
+            if (top) TopReply.entity(level, player, boat, "top.mhera.no_rider_battery");
             require(player.startRiding(boat), "mount electric boat");
             require(boat.getControllingPassenger() == player, "native controlling rider");
             require(ForgeGear.boatPack(player) == pack, "boat uses live equipped battery");
@@ -95,48 +95,48 @@ public final class OptionalCompatFixture {
                         level,
                         player,
                         boat,
-                        "top.ic2.rider_battery",
+                        "top.mhera.rider_battery",
                         pack.getHoverName(),
                         "100",
                         "60000");
                 report.add("TOP boat rider battery 100 / 60000 EU");
                 place(level, CABLE, "copper_cable");
-                TopReply.block(level, player, CABLE, "top.ic2.conductor");
+                TopReply.block(level, player, CABLE, "top.mhera.conductor");
                 report.add("TOP conductor reports 0 EU local buffer");
                 place(level, BATBOX, "batbox");
                 var box = (WorldPowerStorage) level.getBlockEntity(BATBOX);
                 require(box.exchangeStoredEnergy(723, false), "seed box");
-                TopReply.block(level, player, BATBOX, "top.ic2.energy", "723", "40000");
+                TopReply.block(level, player, BATBOX, "top.mhera.energy", "723", "40000");
                 require(box.exchangeStoredEnergy(-128, false), "discharge box");
-                TopReply.block(level, player, BATBOX, "top.ic2.energy", "595", "40000");
+                TopReply.block(level, player, BATBOX, "top.mhera.energy", "595", "40000");
                 report.add("TOP BatBox 723 -> 595 / 40000 EU");
                 place(level, TANK, "tank");
                 TopReply.block(
                         level,
                         player,
                         TANK,
-                        "top.ic2.fluid",
-                        net.minecraft.network.chat.Component.translatable("top.ic2.empty"),
+                        "top.mhera.fluid",
+                        net.minecraft.network.chat.Component.translatable("top.mhera.empty"),
                         0,
                         24000);
                 require(CompatHost.water(level, TANK, 1234) == 1234, "fill water tank");
-                TopReply.block(level, player, TANK, "top.ic2.fluid", "Water", 1234, 24000);
+                TopReply.block(level, player, TANK, "top.mhera.fluid", "Water", 1234, 24000);
                 report.add("TOP tank empty -> Water 1234 / 24000 mB");
                 place(level, WASHER, "ore_washing_plant");
                 var washer = (WorkshopNode) level.getBlockEntity(WASHER);
                 require(washer.receive(567.25) == 567.25, "seed washer");
                 require(CompatHost.water(level, WASHER, 321) == 321, "fill washer");
-                TopReply.block(level, player, WASHER, "top.ic2.energy", "567.25", "16000");
-                TopReply.block(level, player, WASHER, "top.ic2.fluid", "Water", 321, 8000);
+                TopReply.block(level, player, WASHER, "top.mhera.energy", "567.25", "16000");
+                TopReply.block(level, player, WASHER, "top.mhera.fluid", "Water", 321, 8000);
                 report.add("TOP washer 567.25 / 16000 EU and Water 321 / 8000 mB");
                 washer.receive(0.0045);
-                TopReply.block(level, player, WASHER, "top.ic2.energy", "567.255", "16000");
+                TopReply.block(level, player, WASHER, "top.mhera.energy", "567.255", "16000");
                 report.add("TOP fractional EU rounded to three decimal places");
                 place(level, GEO, "geo_generator");
                 var geo = (PowerNode) level.getBlockEntity(GEO);
                 require(geo.fillLava(765, false) == 765, "seed geothermal lava");
-                TopReply.block(level, player, GEO, "top.ic2.fluid", "Lava", 765, 8000);
-                TopReply.block(level, player, GEO, "top.ic2.energy", "0", "2400");
+                TopReply.block(level, player, GEO, "top.mhera.fluid", "Lava", 765, 8000);
+                TopReply.block(level, player, GEO, "top.mhera.energy", "0", "2400");
                 report.add("TOP geothermal Lava 765 / 8000 mB and 0 / 2400 EU");
             }
             if (curios) {
@@ -236,7 +236,7 @@ public final class OptionalCompatFixture {
     private static void verifyCreativeCatalog(List<String> report) {
         var registered = new java.util.HashSet<String>();
         for (var id : net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys()) {
-            if (id.getNamespace().equals("ic2")) registered.add(id.getPath());
+            if (id.getNamespace().equals("mhera")) registered.add(id.getPath());
         }
         var catalog = new java.util.HashSet<String>();
         for (var category : CreativeCategory.values()) {

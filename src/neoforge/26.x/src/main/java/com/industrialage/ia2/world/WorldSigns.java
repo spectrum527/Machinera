@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 final class WorldSigns {
     private static final WoodType RUBBER =
-            WoodType.register(new WoodType("ic2:rubber", BlockSetType.OAK));
+            WoodType.register(new WoodType("mhera:rubber", BlockSetType.OAK));
 
     private WorldSigns() {}
 

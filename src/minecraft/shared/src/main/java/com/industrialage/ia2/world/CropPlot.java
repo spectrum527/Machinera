@@ -117,7 +117,7 @@ final class CropPlot extends WorldSaveBase {
     }
 
     void plant(ServerLevel level, CropSpecies crop, CropGenes genome) {
-        var cropBlock = WorldNative.block("ic2:" + crop.path());
+        var cropBlock = WorldNative.block("mhera:" + crop.path());
         boolean hasTwoSticks = getBlockState().getValue(CropBlock.CROSSED);
         if (level.setBlockAndUpdate(
                         worldPosition,
@@ -138,7 +138,7 @@ final class CropPlot extends WorldSaveBase {
         int savedProtection = protection;
         if (!level.setBlockAndUpdate(
                 worldPosition,
-                WorldNative.block("ic2:crop_stick")
+                WorldNative.block("mhera:crop_stick")
                         .defaultBlockState()
                         .setValue(CropBlock.CROSSED, getBlockState().getValue(CropBlock.CROSSED))))
             return false;
@@ -170,7 +170,7 @@ final class CropPlot extends WorldSaveBase {
         if (!(state.getBlock() instanceof CropBlock crop)) return List.of();
         int sticks = state.getValue(CropBlock.CROSSED) ? 2 : 1;
         var drops = new ArrayList<ItemStack>();
-        drops.add(new ItemStack(WorldNative.item("ic2:crop_stick"), sticks));
+        drops.add(new ItemStack(WorldNative.item("mhera:crop_stick"), sticks));
         if (plot != null
                 && crop.species != null
                 && crop.species != CropSpecies.WEED

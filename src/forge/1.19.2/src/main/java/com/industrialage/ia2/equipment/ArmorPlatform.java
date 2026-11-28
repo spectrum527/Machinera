@@ -75,7 +75,7 @@ public final class ArmorPlatform {
     private static void protectiveAttributes(ItemAttributeModifierEvent event) {
         var defense = ArmorEffects.protection(event.getItemStack());
         if (defense == null || event.getSlotType() != defense.slot()) return;
-        String id = "ic2:powered_armor_" + defense.slot().getName();
+        String id = "mhera:powered_armor_" + defense.slot().getName();
         UUID uuid = UUID.nameUUIDFromBytes(id.getBytes(StandardCharsets.UTF_8));
         if (defense.armor() > 0)
             event.addModifier(
@@ -180,7 +180,7 @@ public final class ArmorPlatform {
     }
 
     private static ResourceLocation id(String name) {
-        return new ResourceLocation("ic2", name);
+        return new ResourceLocation("mhera", name);
     }
 
     private static Item item(String path) {

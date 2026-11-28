@@ -64,7 +64,8 @@ enum MachineKind {
         return Arrays.stream(values())
                 .filter(kind -> kind.path.equals(path))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown IC2 machine: " + path));
+                .orElseThrow(
+                        () -> new IllegalArgumentException("Unknown Machinera machine: " + path));
     }
 
     boolean electricProcessor() {

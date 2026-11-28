@@ -10,7 +10,7 @@ import net.minecraftforge.registries.DeferredRegister;
 final class BoxMenus {
     private static final DeferredRegister<MenuType<?>> TYPES =
             DeferredRegister.create(
-                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "ic2");
+                    net.minecraftforge.registries.ForgeRegistries.MENU_TYPES, "mhera");
     private static final EnumMap<BoxKind, Supplier<? extends MenuType<BoxMenu>>> ALL =
             new EnumMap<>(BoxKind.class);
 

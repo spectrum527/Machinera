@@ -9,7 +9,7 @@ import net.minecraftforge.registries.DeferredRegister;
 public final class ChargeTypes {
     private static final DeferredRegister<EntityType<?>> TYPES =
             DeferredRegister.create(
-                    net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES, "ic2");
+                    net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES, "mhera");
     static final Supplier<EntityType<ChargeNative.Charge>> INDUSTRIAL =
             TYPES.register("itnt", () -> ChargeNative.type(false));
     static final Supplier<EntityType<ChargeNative.Charge>> NUCLEAR =

@@ -35,13 +35,13 @@ import net.minecraftforge.registries.RegistryObject;
 /** Registers the native blocks, items, block entities and menu for the early industrial route. */
 public final class ForgeContent {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "mhera");
     private static final Map<MachineKind, RegistryObject<Block>> MACHINES =
             new EnumMap<>(MachineKind.class);
 
@@ -246,6 +246,6 @@ public final class ForgeContent {
     }
 
     static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("ic2", path);
+        return ResourceLocation.fromNamespaceAndPath("mhera", path);
     }
 }

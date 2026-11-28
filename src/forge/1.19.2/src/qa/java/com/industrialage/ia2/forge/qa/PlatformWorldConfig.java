@@ -81,7 +81,10 @@ final class PlatformWorldConfig {
                                     "list-element", set(candidate, "recyclerWhitelist", "[15]")),
                             new Invalid(
                                     "list-prefix",
-                                    set(candidate, "recyclerWhitelist", "[\"Other:ic2:test\"]")))) {
+                                    set(
+                                            candidate,
+                                            "recyclerWhitelist",
+                                            "[\"Other:mhera:test\"]")))) {
                 Files.writeString(file, invalid.toml());
                 expectCommand(server, 2, false);
                 reading(

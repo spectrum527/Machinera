@@ -50,13 +50,13 @@ final class TopProbe {
                 if (reading.capacity() > 0) {
                     info.text(
                             Component.translatable(
-                                    "top.ic2.energy",
+                                    "top.mhera.energy",
                                     eu(reading.stored()),
                                     eu(reading.capacity())));
                 }
             }
             if (TopHost.isCable(state)) {
-                info.text(Component.translatable("top.ic2.conductor"));
+                info.text(Component.translatable("top.mhera.conductor"));
             }
             if (device instanceof TransportNode transport) {
                 transport.fluidContents().ifPresent(contents -> fluid(info, contents));
@@ -69,7 +69,7 @@ final class TopProbe {
                                 output ->
                                         info.text(
                                                 Component.translatable(
-                                                        "top.ic2.output", eu(output))));
+                                                        "top.mhera.output", eu(output))));
             }
         }
     }
@@ -77,7 +77,10 @@ final class TopProbe {
     private static void fluid(IProbeInfo info, FluidContents contents) {
         info.text(
                 Component.translatable(
-                        "top.ic2.fluid", contents.name(), contents.amount(), contents.capacity()));
+                        "top.mhera.fluid",
+                        contents.name(),
+                        contents.amount(),
+                        contents.capacity()));
     }
 
     private static String eu(double amount) {
@@ -91,7 +94,7 @@ final class TopProbe {
     private static final class Entities implements IProbeInfoEntityProvider {
         @Override
         public String getID() {
-            return "ic2:electric_entity";
+            return "mhera:electric_entity";
         }
 
         @Override
@@ -106,9 +109,9 @@ final class TopProbe {
             var pack = TopHost.riderBattery(entity);
             info.text(
                     pack.isEmpty()
-                            ? Component.translatable("top.ic2.no_rider_battery")
+                            ? Component.translatable("top.mhera.no_rider_battery")
                             : Component.translatable(
-                                    "top.ic2.rider_battery",
+                                    "top.mhera.rider_battery",
                                     pack.getHoverName(),
                                     eu(TopHost.stored(pack)),
                                     eu(TopHost.capacity(pack))));

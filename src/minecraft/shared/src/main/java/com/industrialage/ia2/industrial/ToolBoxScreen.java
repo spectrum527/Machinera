@@ -16,6 +16,7 @@ final class ToolBoxScreen extends AuthoredScreen<ToolBoxMenu> {
                 menu.kind == WorkshopToolBox.Kind.TOOLS ? "guitoolbox" : "guicontainmentbox",
                 176,
                 166);
-        canvas.text(Component.translatable("item.ic2." + menu.kind.path), 8, 6, 0xff303030, false);
+        canvas.text(
+                Component.translatable("item.mhera." + menu.kind.path), 8, 6, 0xff303030, false);
     }
 }

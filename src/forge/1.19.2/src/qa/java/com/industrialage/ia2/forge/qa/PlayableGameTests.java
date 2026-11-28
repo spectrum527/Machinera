@@ -36,7 +36,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Independently applies native workbench, block placement, storage, and random-tick interactions.
  */
-@GameTestHolder("ic2_qa")
+@GameTestHolder("mhera_qa")
 @PrefixGameTestTemplate(false)
 public final class PlayableGameTests {
     private PlayableGameTests() {}
@@ -117,7 +117,7 @@ public final class PlayableGameTests {
         place(helper, player(helper, pos), pos, stack("macerator"));
         var entity = machine(helper, pos);
         CompoundTag initial = entity.saveWithoutMetadata();
-        initial.putDouble("ic2_energy", 1200);
+        initial.putDouble("mhera_energy", 1200);
         entity.load(initial);
         entity.setChanged();
         var in =
@@ -143,7 +143,7 @@ public final class PlayableGameTests {
                 () -> {
                     var saved = entity.saveWithoutMetadata();
                     int powder = out.getStackInSlot(0).getCount();
-                    int next = powder * 300 + saved.getInt("ic2_progress");
+                    int next = powder * 300 + saved.getInt("mhera_progress");
                     if (next == 0 && paid[0] == 0) {
                         return;
                     }
@@ -151,7 +151,7 @@ public final class PlayableGameTests {
                             helper,
                             next == paid[0] + 1,
                             "Expected one paid tick at " + (paid[0] + 1));
-                    double energy = saved.getDouble("ic2_energy");
+                    double energy = saved.getDouble("mhera_energy");
                     check(
                             helper,
                             energy == 1200 - next * 2,
@@ -253,11 +253,13 @@ public final class PlayableGameTests {
 
     static ItemStack stack(String path) {
         return new ItemStack(
-                ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath("ic2", path)));
+                ForgeRegistries.ITEMS.getValue(
+                        ResourceLocation.fromNamespaceAndPath("mhera", path)));
     }
 
     static Block block(String path) {
-        return ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("ic2", path));
+        return ForgeRegistries.BLOCKS.getValue(
+                ResourceLocation.fromNamespaceAndPath("mhera", path));
     }
 
     static BlockEntity machine(GameTestHelper helper, BlockPos pos) {

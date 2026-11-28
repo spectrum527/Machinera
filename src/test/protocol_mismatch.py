@@ -7,7 +7,7 @@ import re
 import time
 
 MISMATCH = re.compile(
-    r"Channel \[(ic2:echo_(?:request|reply))\] failed to connect: .*"
+    r"Channel \[(mhera:echo_(?:request|reply))\] failed to connect: .*"
     r"wants the payload to be version: (\d+), but the server wants it to be version: (\d+)!"
 )
 
@@ -53,7 +53,7 @@ def await_incompatible(run, timeout):
                     "reportedClientVersion": reported_client,
                     "reportedServerVersion": reported_server,
                 }
-        if set(evidence) == {"ic2:echo_request", "ic2:echo_reply"}:
+        if set(evidence) == {"mhera:echo_request", "mhera:echo_reply"}:
             return evidence
         if run.client.poll() is not None or run.server.poll() is not None:
             raise RuntimeError("A process exited before establishing the incompatible-handshake result")
@@ -65,7 +65,7 @@ def verify_incompatible(run, evidence):
     server_log = (run.directory / "server.log").read_text(errors="replace")
     joins = server_log.count("joined the game")
     logins = server_log.count("logged in with entity id")
-    echoes = (server_log + (run.directory / "client.log").read_text(errors="replace")).count("IC2 echo completed on")
+    echoes = (server_log + (run.directory / "client.log").read_text(errors="replace")).count("Machinera echo completed on")
     server_rejections = [
         line for line in server_log.splitlines()
         if "ServerConfigurationPacketListenerImpl" in line and "lost connection: Incompatible client" in line

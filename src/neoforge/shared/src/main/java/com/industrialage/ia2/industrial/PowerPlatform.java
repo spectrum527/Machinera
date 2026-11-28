@@ -23,12 +23,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registers the electrical generating devices and the parts fitted by players. */
 public final class PowerPlatform {
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("ic2");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("ic2");
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("mhera");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mhera");
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "ic2");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mhera");
     private static final DeferredRegister<DataComponentType<?>> DATA =
-            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "ic2");
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mhera");
     private static final java.util.function.Supplier<DataComponentType<Integer>> USE =
             DATA.register(
                     "reactor_use",
@@ -161,11 +161,11 @@ public final class PowerPlatform {
 
     static String path(ItemStack stack) {
         String id = WorkshopPlatform.itemId(stack);
-        return id.startsWith("ic2:") ? id.substring(4) : "";
+        return id.startsWith("mhera:") ? id.substring("mhera:".length()) : "";
     }
 
     static ItemStack item(String path) {
-        return WorkshopPlatform.stack("ic2:" + path, 1);
+        return WorkshopPlatform.stack("mhera:" + path, 1);
     }
 
     static int use(ItemStack stack) {

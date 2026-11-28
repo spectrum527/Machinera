@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mhera:quantum"
+      },
+      {
+        "texture": "mhera:quantum_overlay"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mhera:quantum"
+      },
+      {
+        "texture": "mhera:quantum_overlay"
+      }
+    ]
+  }
+}

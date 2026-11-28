@@ -1,4 +1,4 @@
-# 重建决策表（更新至 2026-11-27）
+# 重建决策表（更新至 2026-11-28）
 
 本表是 `docs/IC2-2.9.40-实现拆解与续更指南.md` §11（40 项烂尾清单）与工作区根基决策的最终结论。任务与任务卡必须与本表一致；如需推翻某项，先改本表再改任务。
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | A1 | 原作授权状态 | 截至 2026-11-21，项目尚未获得 IndustrialCraft² 原作权利方书面授权。名称、对照版本与本项目作品的许可分别见 A3、A23、A11 与 A21。 |
 | A2 | 重建策略 | 净室独立实现。Spec 从可观察的输入、输出、数值和失败场景整理规格；实现/QA 依据规格分别写代码和断言。原版和修复版的 Java、补丁、反编译片段、参考测试实现与原图均不移入生产工程。既有双基线检查保留，首发私有核查追加修复版生产源码。 |
-| A3 | 项目命名与兼容 | 正式名称为 **IndustrialCraft²: The New Era**。游戏 mod id 和资源命名空间为 `ic2`，既有注册路径、内部 Java 包与 Maven group `com.industrialage.ia2` 延续使用。 |
+| A3 | 项目命名与兼容 | 正式名称为 **Machinera（机电纪元）**。游戏 `modId` 和资源/数据命名空间为 `mhera`，大版本号升至 `2.0.0`；内部 Java 包与 Maven group `com.industrialage.ia2` 延续使用以保持生态编译与反射兼容，能量单位 `EU` 与 58 个活跃配置键内部路径不变。 |
 | A4 | 工作区 | `IC2/rebuild/` 子目录（本目录），与 analysis/、docs/ 并列互引用 |
 | A5 | 目标平台 | 四个目标在同一 `main` 分支统一维护、分别编译打包与运行验收：**Minecraft 1.19.2 / Forge**（Java 17）、**Minecraft 1.21.1 / NeoForge**（主基线，Java 21，MVP/G5 在此验收）、**Minecraft 26.1.2 与 26.2 / NeoForge**（同步移植目标，Java 25）。`:common` 与 `src/minecraft/shared/` 保持 Java 17 兼容，宿主差异由各自版本适配层承接；修复版 1.19.2 仍另起独立实例作行为对照。 |
 | A6 | 首发加载器 | 1.0.0 支持 Forge 1.19.2 和 NeoForge 1.21.1、26.1.2、26.2。Fabric 后续按社区需求评估。 |
@@ -20,10 +20,10 @@
 | A12 | 仓库可见性 | 负责人批准主仓库及其可达提交历史和既有预发布公开。独立素材、原作/修复版参考、工程分析与计划仓库保持私有。历史目录索引只记录项目自编路径和指纹。 |
 | A13 | 公开发行 | 1.0.0 为首个正式 GitHub Release。此前的 0.1.0 作为预发布保留。维护方承诺开源、非营利运营并免费提供官方构建。 |
 | A14 | 授权声明 | 负责人于 2026-11-21 确认尚未取得原作权利方的书面授权。`docs/01-legal.md` 和随包 `NOTICE.md` 记录此项事实。原作权利与本项目作者对原创贡献的许可分别记录。 |
-| A15 | 项目表述 | README 和模组列表使用正式名称 IndustrialCraft²: The New Era，说明这是独立社区的洁净室重建。项目标识依 `docs/branding.md` 使用。 |
+| A15 | 项目表述 | README、模组列表与仓库表述统一使用 **Machinera（机电纪元）**，说明这是独立社区的洁净室机电工业模组实现，不再使用原版名称或上标 `²`。项目标识依 `docs/branding.md` 使用。 |
 | A16 | 工作安排 | 负责人已于 2026-11-19 指示直接准备 IC2 工作区和重绘计划。已定范围内的命名、资源规则、任务拆分、实现准备和本地验证由 Orchestrator 推进，无须逐项请示。代码评审、质量门禁及发布流程继续执行。 |
 | A17 | 文档约定 | 新文档放 `rebuild/docs/`；任务卡中 `common/` `neoforge/` `datagen/` `test/` 等路径一律相对 `rebuild/src/`；文件所有权以 `AGENTS.md` 为准；计划文档里的 `ic2-reforged/` 即 `rebuild/` |
-| A18 | 托管与流程 | 公开主仓库为 [spectrum527/IndustrialCraft2-The-New-Era](https://github.com/spectrum527/IndustrialCraft2-The-New-Era)。独立参考素材与计划仓库继续私有。主仓库接受 Issues、PR 和共创申请。 |
+| A18 | 托管与流程 | 公开主仓库承载 **Machinera（机电纪元 / `mhera`）** 源码与发行物（原公开仓库 URL 延续迁移过渡），独立参考素材与计划仓库继续私有。主仓库接受 Issues、PR 和共创申请。 |
 | A19 | 构建插件 | **ModDevGradle**（`2.0.148`），在单一 Gradle `9.2.1` 多模块工程内以 `net.neoforged.moddev` 构建 NeoForge 1.21.1 / 26.1.2 / 26.2，以 `net.neoforged.moddev.legacyforge`（显式 `disableRecompilation = false`）构建并重混淆 Forge 1.19.2，满足 A5 四目标统一构建。 |
 | A20 | 内部切片与参考实例 | G0 确认的 39 项（原上限 40）仍作基础切片与历史采样分母。G5 另验首发物流，不以 39 项限制整版范围。原版与修复版的 1.19.2 参考样本按发行包、存档分开保存，首发边界见 A27。 |
 | A21 | 游戏美术与标识 | 作者于 2026-11-21 确认重绘游戏美术采用 **CC BY-SA 4.0**。其他原创素材按来源表登记。图标与封面仅供标识本项目，见 `docs/branding.md`。文档游戏截图保留画面中各作品原有权利。 |
@@ -43,6 +43,7 @@
 | A35 | 1.0.6 机器物品槽的自动化规则（2026-11-22） | 维护者要求按设备实际用途分槽。物品管、管嘴、原版漏斗及原生接口只向兼容电池位或真正原料位存入物品，只能取出产物。专用充电工作位中已充满的电池、同格已转化的耗尽燃料棒等可识别成品可取出。普通加工机供电电池、原料、未识别的旧存货、模板和升级留给玩家手动处理。分面权限仍与槽位规则同时生效。详见[机器自动化槽位](spec/logistics/nozzles-and-side-access.md#automation-slots)。 |
 | A36 | 1.0.6 机器槽位接口专项复核（2026-11-22） | 维护者按确切文件指纹签核共享接口 `src/minecraft/shared/src/main/java/com/industrialage/ia2/access/ProcessingSlots.java`（SHA-256 `8543682d11b7c84aa4bcb814c1eef80b21f136fdae7f0d4ca690ab4028c318e1`），并要求公开完整分数。原始 5-gram 为 67.7419%，只去 import 后为 57.6923%，去包声明及 import 后为 44.4444%。该接口只声明一个抽象方法，可执行词元为 0，仅执行体为 0.0000%，连续八行命中为 0。A34 的 15 个既有指纹继续分别登记。[两阶段复核](parity/evidence/originality/pipe-access-1.0.6.md) |
 | A37 | 跨模组生态通用物品标签规范（2026-11-27） | 负责人拍板全生态（IC2 / EcC2 / LC2 / TyC2 / CoC2）全面兼容 Forge 1.19.2 (`forge:*`、`tags/items`) 与 NeoForge 1.21.1 / 26.1.2 / 26.2 (`c:*`、`tags/item`) 通用物品/方块/流体标签：1）IC2 1.0.11 补齐矿/锭/粉/板/桶/工具/护甲/26.x 附魔/电路/电池/线缆(`cables/*`)/外壳/粉碎纯净矿/防搬运与父标签，同步修复运行时通用扳手(`tools/wrench`)、流体罐标签一致性、回收机配置黑白名单(`Tag:`)与 JEI/EMI 展示；2）CoC2 铜导线独立发布并消费 `c:wires/copper`，与 IC2 线缆 `cables/*` 隔离防套利；3）EcC2 / LC2 / TyC2 同步升级 `ic2` 最低依赖至 `1.0.11+` 直切通用标签，不写旧版兜底；4）不得改动既有 A26–A36 签核冻结文件。 |
+| A38 | 2.0.0 品牌与 `mhera` 命名空间切换专项签核（2026-11-28） | 负责人批准 `ic2 -> mhera` 2.0.0 品牌与命名空间迁移中，仅对 8 个含运行时 `"ic2"` 字面量的历史签核源码文件执行最小字面量替换（其余 17 个零命中冻结文件保持 SHA-256 零变动）。8 个授权修改文件的新 SHA-256 登记如下：`src/forge/1.19.2/src/main/java/com/industrialage/ia2/industrial/WindRotorRenderer.java` (`9d4e6602aba450e55dfb367859e60e3c1d691c6d9f5db588d5ed6fa4b9288e44`)、`src/neoforge/1.21.1/src/main/java/com/industrialage/ia2/industrial/WindRotorRenderer.java` (`959d487c6c9570d88faf0c2682b58d548c6407bc4162bbbe8e9126af141e31a4`)、`src/forge/1.19.2/src/main/java/com/industrialage/ia2/forge/content/BatteryItem.java` (`32381d093f76785ac5c12a43eaad753c020d73cb4a2547c44ad98c97df52975a`)、`src/forge/1.19.2/src/main/java/com/industrialage/ia2/logistics/CellRecipes.java` (`1c693e276f01281110a5f48b70f0dbaeac7831432e90454d925f3ced97eadf10`)、`src/forge/1.19.2/src/main/java/com/industrialage/ia2/forge/content/MachineBlock.java` (`5c3cccc4ec5bf250bd9f03ad5d2f5d4aeed2710397b846e76e709aae6bfb4200`)、`src/forge/1.19.2/src/main/java/com/industrialage/ia2/logistics/CellItem.java` (`4751c87a054e1e0845c1c60447869973dd02fbb4336f7852d5823b6c906f0109`)、`src/forge/1.19.2/src/main/java/com/industrialage/ia2/logistics/PipeNozzleRenderer.java` (`8b2113a0063962ac5244f50140967cc0fd03a4001af6134f18d350ed9b4563ee`)、`src/neoforge/1.21.1/src/main/java/com/industrialage/ia2/logistics/PipeNozzleRenderer.java` (`1384e38018aa7ef2d478f39ec9a10679b6d7438519ad99d82ef539433da2cd76`)。 |
 
 ## B. 烂尾内容处置（原清单 #21–#40，后续修复项顺延）
 

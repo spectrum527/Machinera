@@ -261,12 +261,12 @@ class ItemPipeRouterContractTest {
 
     @Test
     void biogasCellBelongsToUniversalCellFamily() {
-        assertEquals("ic2:biogas", CellFamily.UNIVERSAL.namedLiquids().get("biogas_cell"));
+        assertEquals("mhera:biogas", CellFamily.UNIVERSAL.namedLiquids().get("biogas_cell"));
         assertSame(CellFamily.UNIVERSAL, CellFamily.of("biogas_cell"));
-        assertTrue(CellFamily.UNIVERSAL.admits("ic2:biogas"));
-        assertFalse(CellFamily.BASIC.admits("ic2:biogas"));
-        assertEquals("biogas_cell", CellFamily.UNIVERSAL.resultingPath("ic2:biogas", 1000));
-        assertEquals("fluid_cell", CellFamily.UNIVERSAL.resultingPath("ic2:biogas", 500));
+        assertTrue(CellFamily.UNIVERSAL.admits("mhera:biogas"));
+        assertFalse(CellFamily.BASIC.admits("mhera:biogas"));
+        assertEquals("biogas_cell", CellFamily.UNIVERSAL.resultingPath("mhera:biogas", 1000));
+        assertEquals("fluid_cell", CellFamily.UNIVERSAL.resultingPath("mhera:biogas", 500));
         assertFalse(CellFamily.BASIC.namedLiquids().containsKey("biogas_cell"));
     }
 

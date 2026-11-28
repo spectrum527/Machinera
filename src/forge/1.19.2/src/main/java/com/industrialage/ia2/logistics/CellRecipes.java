@@ -23,7 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Adds cell rules to the normal Forge crafting, recipe book and network paths. */
 final class CellRecipes {
     private static final DeferredRegister<RecipeSerializer<?>> REGISTRY =
-            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "ic2");
+            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "mhera");
     private static final Serializer<ShapedRecipe> SHAPED =
             new Serializer<>(RecipeSerializer.SHAPED_RECIPE, ShapedRecipe.class);
     private static final Serializer<net.minecraft.world.item.crafting.ShapelessRecipe> SHAPELESS =

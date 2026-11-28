@@ -58,13 +58,13 @@ import net.minecraftforge.registries.RegistryObject;
 /** Forge 1.19.2 registry, menu, recipe, and fluid adapter for shared industrial processors. */
 public final class WorkshopPlatform {
     private static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCKS, "mhera");
     private static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, "ic2");
+            DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "ic2");
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, "mhera");
     private static final RegistryObject<MenuType<WorkshopMenu>> MENU =
             MENUS.register("workshop", () -> IForgeMenuType.create(WorkshopMenu::fromNetwork));
     private static final List<RegistryObject<WorkshopBlock>> MACHINES = new ArrayList<>();
@@ -212,7 +212,7 @@ public final class WorkshopPlatform {
     }
 
     static void scrapRewards(ServerLevel level, Consumer<ItemStack> reward) {
-        var key = ResourceLocation.fromNamespaceAndPath("ic2", "gameplay/scrap_box");
+        var key = ResourceLocation.fromNamespaceAndPath("mhera", "gameplay/scrap_box");
         var context = new LootContext.Builder(level).create(LootContextParamSets.EMPTY);
         level.getServer().getLootTables().get(key).getRandomItems(context, reward);
     }
@@ -240,7 +240,7 @@ public final class WorkshopPlatform {
     }
 
     static ItemStack classicFuelCan(int value) {
-        var result = stack("ic2:filled_fuel_can", 1);
+        var result = stack("mhera:filled_fuel_can", 1);
         var data = result.getOrCreateTag();
         data.putInt("value", value);
         return result;
@@ -248,7 +248,7 @@ public final class WorkshopPlatform {
 
     /** Returns the verified fuel time stored in a classic filled fuel can. */
     public static int classicFuelValue(ItemStack stack) {
-        return itemId(stack).equals("ic2:filled_fuel_can") && stack.hasTag()
+        return itemId(stack).equals("mhera:filled_fuel_can") && stack.hasTag()
                 ? Math.max(0, stack.getTag().getInt("value"))
                 : 0;
     }
@@ -256,13 +256,13 @@ public final class WorkshopPlatform {
     /** Returns the reusable unfilled can after its fuel is consumed. */
     public static ItemStack classicFuelRemainder(ItemStack stack) {
         return classicFuelValue(stack) > 0
-                ? WorkshopPlatform.stack("ic2:empty_fuel_can", 1)
+                ? WorkshopPlatform.stack("mhera:empty_fuel_can", 1)
                 : ItemStack.EMPTY;
     }
 
     static ItemStack[] loadToolBox(ItemStack stack, int size) {
         var contents = NonNullList.withSize(size, ItemStack.EMPTY);
-        var tag = stack.getTagElement("ic2_tool_box");
+        var tag = stack.getTagElement("mhera_tool_box");
         if (tag != null) {
             ContainerHelper.loadAllItems(tag, contents);
         }
@@ -276,9 +276,9 @@ public final class WorkshopPlatform {
         }
         var saved = ContainerHelper.saveAllItems(new CompoundTag(), contents, false);
         if (saved.isEmpty()) {
-            stack.removeTagKey("ic2_tool_box");
+            stack.removeTagKey("mhera_tool_box");
         } else {
-            stack.getOrCreateTag().put("ic2_tool_box", saved);
+            stack.getOrCreateTag().put("mhera_tool_box", saved);
         }
     }
 
@@ -328,7 +328,7 @@ public final class WorkshopPlatform {
                 return fluid.getFluidType().getDescription();
             }
         }
-        return Component.translatable("gui.ic2.workshop.empty");
+        return Component.translatable("gui.mhera.workshop.empty");
     }
 
     static BlockEntityType<WorkshopNode> type() {
@@ -656,22 +656,23 @@ public final class WorkshopPlatform {
     static void announceRoute(Player player, Direction face, int priority) {
         var message =
                 Component.translatable(
-                        "gui.ic2.workshop.fluid_priority", face.getSerializedName(), priority);
+                        "gui.mhera.workshop.fluid_priority", face.getSerializedName(), priority);
         player.displayClientMessage(message, true);
     }
 
     static String readCrystalPattern(ItemStack memory) {
         var data = memory.getTag();
-        return data == null ? "" : data.getString("ic2_pattern");
+        return data == null ? "" : data.getString("mhera_pattern");
     }
 
     static void writeCrystalPattern(ItemStack memory, String value) {
-        memory.getOrCreateTag().putString("ic2_pattern", value);
+        memory.getOrCreateTag().putString("mhera_pattern", value);
     }
 
     static void announcePattern(Player player, ItemStack pattern) {
         var text =
-                Component.translatable("gui.ic2.workshop.recorded_pattern", pattern.getHoverName());
+                Component.translatable(
+                        "gui.mhera.workshop.recorded_pattern", pattern.getHoverName());
         player.displayClientMessage(text, true);
     }
 

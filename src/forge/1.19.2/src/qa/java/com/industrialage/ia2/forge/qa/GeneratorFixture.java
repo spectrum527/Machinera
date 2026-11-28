@@ -46,7 +46,7 @@ final class GeneratorFixture {
     private int elapsed;
 
     GeneratorFixture(RegistryFacade registry, IEventBus bus) {
-        var id = new RegistryFacade.Id("ic2:qa_fuel_generator");
+        var id = new RegistryFacade.Id("mhera:qa_fuel_generator");
         var block =
                 registry.register(
                         new RegistryFacade.Kind<>("block", Block.class), id, GeneratorBlock::new);
@@ -55,7 +55,7 @@ final class GeneratorFixture {
                         new RegistryFacade.Kind<>("item", BlockItem.class),
                         id,
                         () -> new BlockItem(block.get(), new Item.Properties()));
-        var entities = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "ic2_qa");
+        var entities = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera_qa");
         type =
                 entities.register(
                         "fuel_generator",
@@ -127,7 +127,7 @@ final class GeneratorFixture {
                             && generator.ticksAtLoad == 0
                             && generator.stateAtLoad.equals(new FuelGenerator.Snapshot(363, 370))
                             && oneCoal(generator.slotAtLoad)
-                            && "ic2_qa:fuel_generator".equals(saved.getString("id"))
+                            && "mhera_qa:fuel_generator".equals(saved.getString("id"))
                             && saved.getInt("x") == POS.getX()
                             && saved.getInt("y") == POS.getY()
                             && saved.getInt("z") == POS.getZ()
@@ -195,7 +195,7 @@ final class GeneratorFixture {
     void evidence(Properties report) {
         report.putAll(evidence);
         report.setProperty("generator.position", POS.toShortString());
-        for (String id : new String[] {"ic2", "ic2_qa"}) {
+        for (String id : new String[] {"mhera", "mhera_qa"}) {
             var file = ModList.get().getModFileById(id).getFile().getFilePath();
             report.setProperty("generator.modFile." + id, file.toAbsolutePath().toString());
         }

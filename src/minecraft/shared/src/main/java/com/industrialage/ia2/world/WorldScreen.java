@@ -19,7 +19,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             c.inventory(8, l.playerY, l.hotbarY);
             c.slot(l.x[0], l.y[0]);
             c.slot(l.x[8], l.y[8]);
-            c.text(Component.translatable("ic2.world.blueprint"), 53, 23, 0xff303030, false);
+            c.text(Component.translatable("mhera.world.blueprint"), 53, 23, 0xff303030, false);
         } else c.background(l.texture, l.width, l.height);
         if (menu.kind == WorldMachineBlock.Kind.CLASSIC_CROPMATRON
                 || menu.kind == WorldMachineBlock.Kind.CROPMATRON) c.slot(l.x[8], l.y[8]);
@@ -45,7 +45,9 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             c.fill(x + 14, y, x + 15, y + 15, color);
             c.text(
                     Component.translatable(
-                            menu.data.get(7) == 0 ? "ic2.world.toggle.off" : "ic2.world.toggle.on"),
+                            menu.data.get(7) == 0
+                                    ? "mhera.world.toggle.off"
+                                    : "mhera.world.toggle.on"),
                     14,
                     121,
                     color,
@@ -55,7 +57,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             c.fill(111, 4, 169, 17, 0xff536a7a);
             c.text(
                     Component.translatable(
-                            menu.data.get(4) != 0 ? "ic2.world.withdraw" : "ic2.world.mine"),
+                            menu.data.get(4) != 0 ? "mhera.world.withdraw" : "mhera.world.mine"),
                     140,
                     6,
                     0xffffffff,
@@ -64,7 +66,9 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
         if (menu.kind == WorldMachineBlock.Kind.ADVANCED_MINER) {
             c.text(
                     Component.translatable(
-                            menu.data.get(4) != 0 ? "ic2.world.blacklist" : "ic2.world.whitelist"),
+                            menu.data.get(4) != 0
+                                    ? "mhera.world.blacklist"
+                                    : "mhera.world.whitelist"),
                     87,
                     29,
                     0xffc8e9ed,
@@ -79,11 +83,16 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             String role =
                     menu.kind == WorldMachineBlock.Kind.WEIGHTED_DISTRIBUTOR
                                     && menu.data.get(0) == 2
-                            ? "ic2.world.page.weights"
-                            : "ic2.world.page.buffer";
+                            ? "mhera.world.page.weights"
+                            : "mhera.world.page.buffer";
             c.text(Component.translatable(role, menu.data.get(0) + 1), 52, 6, 0xff303030, false);
         } else if (menu.kind != WorldMachineBlock.Kind.CHUNK_LOADER) {
-            c.text(Component.translatable("block.ic2." + menu.kind.path), 8, 6, 0xff303030, false);
+            c.text(
+                    Component.translatable("block.mhera." + menu.kind.path),
+                    8,
+                    6,
+                    0xff303030,
+                    false);
         }
     }
 

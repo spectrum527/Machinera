@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Registers and tracks the two IC2 primed game entities. */
 public final class ChargeTypes {
     private static final DeferredRegister<EntityType<?>> TYPES =
-            DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, "ic2");
+            DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, "mhera");
     static final Supplier<EntityType<ChargeNative.Charge>> INDUSTRIAL =
             TYPES.register("itnt", () -> ChargeNative.type(false));
     static final Supplier<EntityType<ChargeNative.Charge>> NUCLEAR =

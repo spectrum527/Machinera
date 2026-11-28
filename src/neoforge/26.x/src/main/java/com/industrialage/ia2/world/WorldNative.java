@@ -75,7 +75,7 @@ final class WorldNative {
     }
 
     static Identifier own(String name) {
-        return Identifier.fromNamespaceAndPath("ic2", name);
+        return Identifier.fromNamespaceAndPath("mhera", name);
     }
 
     static Block block(String id) {

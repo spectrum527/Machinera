@@ -23,7 +23,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Queues snapshots of the installed wind or water rotor for the 26.x render pipeline. */
-@EventBusSubscriber(modid = "ic2", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "mhera", value = Dist.CLIENT)
 public final class WindRotorRenderer
         implements BlockEntityRenderer<WorkshopNode, WindRotorRenderer.State> {
     private final WindRotorModel model = new WindRotorModel();
@@ -32,7 +32,7 @@ public final class WindRotorRenderer
 
     private WindRotorRenderer() {
         for (var material : WindRotorMount.Material.values()) {
-            var texture = Identifier.fromNamespaceAndPath("ic2", material.texture);
+            var texture = Identifier.fromNamespaceAndPath("mhera", material.texture);
             layers.put(material, RenderTypes.entityCutoutCull(texture));
         }
     }

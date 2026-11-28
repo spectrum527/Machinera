@@ -8,7 +8,7 @@ import java.util.Map;
 public enum CreativeCategory {
     MACHINES(
             "machines",
-            "industrialcraft",
+            "machines",
             "macerator",
             """
             macerator extractor compressor iron_furnace electric_furnace induction_furnace metal_former
@@ -173,7 +173,7 @@ public enum CreativeCategory {
 
     /** Forge 1.19 tab label, translated via the native itemGroup prefix. */
     public String label() {
-        return "ic2." + group;
+        return "mhera." + group;
     }
 
     /** Native tab registration path on platforms with a creative-tab registry. */
@@ -195,7 +195,7 @@ public enum CreativeCategory {
     public static CreativeCategory forItem(String path) {
         var group = BY_ITEM.get(path);
         if (group == null)
-            throw new IllegalArgumentException("No IC2 creative category for " + path);
+            throw new IllegalArgumentException("No Machinera creative category for " + path);
         return group;
     }
 
@@ -204,7 +204,7 @@ public enum CreativeCategory {
         for (var category : values()) {
             for (var path : category.entries) {
                 if (groups.putIfAbsent(path, category) != null) {
-                    throw new IllegalStateException("Duplicate IC2 creative entry " + path);
+                    throw new IllegalStateException("Duplicate Machinera creative entry " + path);
                 }
             }
         }

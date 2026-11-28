@@ -32,7 +32,7 @@ final class FoamEquip extends Item {
     @Override
     public Component getName(ItemStack stack) {
         return Component.translatable(
-                "ic2.world.foam_tool", super.getName(stack), amount(stack), capacity);
+                "mhera.world.foam_tool", super.getName(stack), amount(stack), capacity);
     }
 
     int room(ItemStack stack) {
@@ -53,7 +53,8 @@ final class FoamEquip extends Item {
                         ? InteractionHand.OFF_HAND
                         : InteractionHand.MAIN_HAND;
         var other = player.getItemInHand(otherHand);
-        if (room(stack) < 1000 || !WorldNative.itemId(other).equals("ic2:construction_foam_bucket"))
+        if (room(stack) < 1000
+                || !WorldNative.itemId(other).equals("mhera:construction_foam_bucket"))
             return false;
         if (server) {
             add(stack, 1000);
@@ -95,13 +96,13 @@ final class FoamEquip extends Item {
             BlockState result =
                     onCable
                             ? cableFoam(old)
-                            : WorldNative.block("ic2:foam")
+                            : WorldNative.block("mhera:foam")
                                     .defaultBlockState()
                                     .setValue(
                                             WorldBlocks.WetFoam.REINFORCED,
                                             onScaffold
                                                     && WorldNative.blockId(old.getBlock())
-                                                            .startsWith("ic2:reinforced_"));
+                                                            .startsWith("mhera:reinforced_"));
             if (result == null || !server.setBlockAndUpdate(pos, result)) continue;
             placed++;
             for (Direction direction : Direction.values()) {
@@ -132,7 +133,7 @@ final class FoamEquip extends Item {
 
     private static BlockState cableFoam(BlockState state) {
         String old = WorldNative.blockId(state.getBlock());
-        if (!old.startsWith("ic2:") || !old.endsWith("_cable") || old.endsWith("_foam_cable"))
+        if (!old.startsWith("mhera:") || !old.endsWith("_cable") || old.endsWith("_foam_cable"))
             return null;
         var foam =
                 WorldNative.block(
