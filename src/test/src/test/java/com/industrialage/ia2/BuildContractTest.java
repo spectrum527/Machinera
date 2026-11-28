@@ -59,8 +59,7 @@ class BuildContractTest {
                         platform.target());
                 assertTrue(text.contains("displayName=\"Machinera\""), platform.target());
                 assertTrue(
-                        text.contains(
-                                "displayURL=\"https://github.com/spectrum527/IndustrialCraft2-The-New-Era\""),
+                        text.contains("displayURL=\"https://github.com/spectrum527/Machinera\""),
                         platform.target());
                 assertTrue(text.contains("[[dependencies.mhera]]"), platform.target());
                 assertFalse(text.contains("modId=\"ic2\""), platform.target());

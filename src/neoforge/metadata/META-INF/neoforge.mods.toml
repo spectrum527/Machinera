@@ -4,7 +4,7 @@ license="LGPL-3.0-only"
 modId="mhera"
 version="${version}"
 displayName="Machinera"
-displayURL="https://github.com/spectrum527/IndustrialCraft2-The-New-Era"
+displayURL="https://github.com/spectrum527/Machinera"
 description="Machinera (机电纪元) — a clean-room electromechanical industrial mod featuring EU power networks, machines, logistics, and nuclear technology."
 [[dependencies.mhera]]
 modId="neoforge"
