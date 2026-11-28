@@ -110,7 +110,7 @@ def live_checks(client):
     client.act("esc")
     client.check("chat-key-not-replayed", lambda s: not s["screen"])
     client.act("press")
-    client.check("status-screen", lambda s: s["screen"] == "StatusScreen" and s["title"] == "IC2 Status"
+    client.check("status-screen", lambda s: s["screen"] == "StatusScreen" and s["title"] == "Machinera Status"
                  and "Default client resources" in s["text"] and "No echo reply" in s["text"])
     client.act("ping")
     echo = client.check("remote-echo", lambda s: re.search(r"Last echo reply -?\d+", s["text"]))
