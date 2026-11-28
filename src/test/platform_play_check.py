@@ -123,7 +123,7 @@ def live_checks(client):
     resource_checks(client)
     client.act("esc")
     client.check("status-esc", lambda s: not s["screen"])
-    config = run.directory / "server/world/serverconfig/ic2-server.toml"
+    config = run.directory / "server/world/serverconfig/mhera-server.toml"
     change_config(config, 0.25, 5000)
     client.chat_result("reload-config", "non-operator-rejected",
                        lambda msg: "Unknown" in msg or "permission" in msg.lower() or "HERE" in msg)
@@ -236,7 +236,7 @@ def integrated_checks(client, accept_experimental=False):
     for name, ratio, heat in [("single-a", 0.5, 6000), ("single-b", 0.8, 4000)]:
         destination = client.directory / "saves" / name
         shutil.copytree(world, destination, ignore=shutil.ignore_patterns("session.lock"))
-        change_config(destination / "serverconfig/ic2-server.toml", ratio, heat)
+        change_config(destination / "serverconfig/mhera-server.toml", ratio, heat)
         if accept_experimental:
             client.act(name)
             state = client.check(name + "-world-open", lambda s: (s["world"] and not s["screen"])

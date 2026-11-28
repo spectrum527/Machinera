@@ -258,7 +258,7 @@ public final class PlayClientFixture {
                             .findFirst()
                             .orElseThrow()
                             .onPress();
-            case "reload-config" -> mc.getConnection().sendCommand("ic2 config reload");
+            case "reload-config" -> mc.getConnection().sendCommand("mhera config reload");
             case "values" -> mc.getConnection().sendCommand("ic2accept values");
             case "menu" -> mc.getConnection().sendCommand("ic2accept menu");
             case "macerator" -> mc.getConnection().sendCommand("ic2accept macerator");
