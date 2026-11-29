@@ -1,0 +1,101 @@
+{
+  "id": "generators",
+  "category": "power",
+  "order": 20,
+  "title": "Power Generation: Coal, Geothermal & Renewables",
+  "summary": "Compare coal, geothermal, solar, wind, water, and kinetic generators to scale your factory power cleanly.",
+  "icon": "mhera:generator",
+  "tags": ["generator", "geothermal", "solar", "wind", "water", "kinetic", "rtg", "power"],
+  "item_bindings": [
+    "mhera:generator",
+    "mhera:geo_generator",
+    "mhera:solar_generator",
+    "mhera:wind_generator",
+    "mhera:water_generator",
+    "mhera:wind_kinetic_generator",
+    "mhera:water_kinetic_generator",
+    "mhera:kinetic_generator",
+    "mhera:semifluid_generator",
+    "mhera:rt_generator",
+    "mhera:wind_meter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Power Generation Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Coal generators quickly fall behind mid-game demand. Combine multiple power sources suited to your terrain and byproducts, and buffer output through §<link;mhera:power_grid#storage_transformers;Energy Storage Blocks>."
+        },
+        {
+          "type": "table",
+          "headers": ["Generator", "Typical Output", "Tier", "Fuel / Requirements"],
+          "rows": [
+            ["Generator", "10 EU/t", "LV (32)", "Burnable solids (1 coal = 4,000 EU)"],
+            ["Geothermal Generator", "20 EU/t", "LV (32)", "Lava (1,000 mB = 10,000 EU)"],
+            ["Semifluid Generator", "8–16 EU/t", "LV (32)", "Creosote 8 EU/t · Biogas 16 EU/t"],
+            ["Solar Panel", "1 EU/t", "LV (32)", "Daylight & clear sky, zero upkeep"],
+            ["Wind / Water Mill", "1–4+ EU/t", "LV (32)", "High open air / surrounding water or buckets"],
+            ["Wind / Water Turbine + Kinetic Gen", "Up to 100 EU/t", "LV–MV", "Rotor outputs KU; 4 KU = 1 EU"],
+            ["RTG Generator", "1–32 EU/t", "LV (32)", "RTG Pellets, continuous fuel-free output"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thermal_geo",
+      "title": "Coal, Geothermal & Semifluid Power",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<item;mhera:generator> §lGenerator§r: outputs on all six faces with a 4,000 EU internal buffer; rejects lava and is ideal for early startup.",
+            "§<item;mhera:geo_generator> §lGeothermal Generator§r: accepts lava cells, buckets, or piped lava for a steady §b20 EU/t§r—highly effective once you tap Nether lava.",
+            "§<item;mhera:semifluid_generator> §lSemifluid Generator§r: burns Coke Kiln Creosote (8 EU/t) or Biogas (16 EU/t) and can also charge items in its battery slot."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:geo_generator",
+          "title": "Geothermal Generator Recipe"
+        },
+        {
+          "type": "callout",
+          "style": "tip",
+          "title": "Save Fuel with Storage Redstone Control",
+          "text": "Set your storage block to emit redstone when full and gate your fuel feed so coal and lava generators do not waste fuel into a full grid."
+        }
+      ]
+    },
+    {
+      "id": "renewables",
+      "title": "Solar, Wind & Water Kinetic Systems",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beyond starter Solar Panels and Mills, mid-game factories benefit from §bKinetic Power§r: align the back face of a §<item;mhera:wind_kinetic_generator> Wind Turbine or §<item;mhera:water_kinetic_generator> Water Turbine directly against a §<item;mhera:kinetic_generator> Kinetic Generator's input face to convert §e4 KU into 1 EU§r."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§lWind Turbine§r: fit a rotor with clear blade space at high altitude; scout wind strength first with a §<item;mhera:wind_meter> Windmeter.",
+            "§lWater Turbine§r: submerge the entire rotor. An isolated pool yields 4 KU/t, while channels connected to a natural §bRiver / Ocean / Deep Ocean§r reach §e150 / 300 / 400 KU/t§r (37.5 EU/t in a river). Leave clear radius 2/2/3/4 blocks for bronze/iron/steel/carbon rotors.",
+            "With Ecolera installed, you can further scale with §<link;ecera:solar_panels#panel_comparison;Advanced Solar Panels> and §<link;ecera:advanced_kinetic#generator_tiers;Precision Kinetic Generators>."
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Renewable & Kinetic Generators",
+          "items": [
+            { "item": "mhera:solar_generator", "label": "Solar Panel" },
+            { "item": "mhera:wind_kinetic_generator", "label": "Wind Turbine" },
+            { "item": "mhera:water_kinetic_generator", "label": "Water Turbine" },
+            { "item": "mhera:kinetic_generator", "label": "Kinetic Generator" },
+            { "item": "mhera:rt_generator", "label": "RTG Generator" }
+          ]
+        }
+      ]
+    }
+  ]
+}

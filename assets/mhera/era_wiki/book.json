@@ -1,0 +1,16 @@
+{
+  "id": "mhera",
+  "required_mod": "mhera",
+  "order": 10,
+  "icon": "mhera:wrench",
+  "accent_color": "#38BDF8",
+  "title": {
+    "zh_cn": "机电纪元",
+    "en_us": "Machinera"
+  },
+  "subtitle": {
+    "zh_cn": "EU 电网、工业机器、管道物流与核工业指南",
+    "en_us": "EU Power, Industrial Machines, Logistics & Nuclear Guide"
+  },
+  "landing_entry": "mhera:getting_started"
+}

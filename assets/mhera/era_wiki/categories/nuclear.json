@@ -1,0 +1,10 @@
+{
+  "id": "nuclear",
+  "parent": "",
+  "order": 50,
+  "icon": "mhera:nuclear_reactor",
+  "title": {
+    "zh_cn": "核工业概览",
+    "en_us": "Nuclear Engineering"
+  }
+}
