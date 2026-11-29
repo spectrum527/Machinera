@@ -1,0 +1,10 @@
+{
+  "id": "getting_started",
+  "parent": "",
+  "order": 10,
+  "icon": "mhera:treetap",
+  "title": {
+    "zh_cn": "起步入门",
+    "en_us": "Getting Started"
+  }
+}

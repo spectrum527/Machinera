@@ -1,0 +1,148 @@
+{
+  "id": "power_grid",
+  "category": "power",
+  "order": 10,
+  "title": "EU Power Grid: Voltage Tiers, Cables & Transformers",
+  "summary": "Master LV–IV voltage tiers, cable loss and insulation, four tiers of energy storage, and transformer step-down/step-up rules.",
+  "icon": "mhera:glass_fibre_cable",
+  "tags": ["eu", "voltage", "cable", "batbox", "cesu", "mfe", "mfsu", "transformer", "power", "grid"],
+  "item_bindings": [
+    "mhera:batbox",
+    "mhera:cesu",
+    "mhera:mfe",
+    "mhera:mfsu",
+    "mhera:lv_transformer",
+    "mhera:mv_transformer",
+    "mhera:hv_transformer",
+    "mhera:ev_transformer",
+    "mhera:tin_cable",
+    "mhera:insulated_tin_cable",
+    "mhera:copper_cable",
+    "mhera:insulated_copper_cable",
+    "mhera:gold_cable",
+    "mhera:insulated_gold_cable",
+    "mhera:double_insulated_gold_cable",
+    "mhera:iron_cable",
+    "mhera:insulated_iron_cable",
+    "mhera:double_insulated_iron_cable",
+    "mhera:triple_insulated_iron_cable",
+    "mhera:glass_fibre_cable",
+    "mhera:detector_cable",
+    "mhera:splitter_cable",
+    "mhera:meter",
+    "mhera:painter",
+    "mhera:single_use_battery",
+    "mhera:energy_crystal",
+    "mhera:lapotron_crystal"
+  ],
+  "sections": [
+    {
+      "id": "voltage_tiers",
+      "title": "Voltage Tiers & Overvoltage Mechanics",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Machinera EU grid tracks §btotal energy (EU)§r and §bpacket size (EU/packet)§r separately. A machine's safety limit depends on the size of a single incoming packet, not total throughput: multiple LV generators feeding one Macerator are safe, but a single oversized packet destroys it."
+        },
+        {
+          "type": "table",
+          "headers": ["Tier", "Code", "Packet Limit (EU/p)", "Representative Equipment"],
+          "rows": [
+            ["Tier 1 (Low)", "LV", "32", "BatBox, Macerator, Extractor, Electric Furnace"],
+            ["Tier 2 (Medium)", "MV", "128", "CESU, Ore Washing Plant, Metal Former"],
+            ["Tier 3 (High)", "HV", "512", "MFE, Thermal Centrifuge, NanoSuit"],
+            ["Tier 4 (Extreme)", "EV", "2,048", "MFSU, Matter Fabricator, QuantumSuit"],
+            ["Tier 5 (Insane)", "IV", "8,192", "Glass Fibre trunks, nuclear & advanced solar grids"]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "danger",
+          "title": "Overvoltage Explosion Warning",
+          "text": "Never wire a higher-tier storage block (such as a 128 EU/p CESU) directly into a lower-tier machine (such as a 32 EU/p Macerator), or the machine will explode under default settings! Always step power down with a Transformer or install Transformer Upgrades."
+        },
+        {
+          "type": "image",
+          "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
+          "width": 240,
+          "height": 84,
+          "caption": "Standard EU grid topology: Generation → Cable → Storage → Transformer → Machines"
+        }
+      ]
+    },
+    {
+      "id": "cables",
+      "title": "Cable Loss, Insulation & Color Isolation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each cable carries a distinct packet rating and per-block energy loss; exceeding its packet limit melts the wire. By default, total path loss is summed and rounded down once: 4 blocks of Copper Cable total 0.802 EU loss and round to §a0 EU§r (losing 1 EU on the 5th block), while Glass Fibre Cable travels §a40 blocks§r per 1 EU lost."
+        },
+        {
+          "type": "table",
+          "headers": ["Cable Type", "Rating (EU/p)", "Loss (EU/block)", "Full Insulation"],
+          "rows": [
+            ["Tin Cable", "32", "0.2", "1 layer of Rubber"],
+            ["Copper Cable", "128", "0.2", "1 layer of Rubber"],
+            ["Gold Cable", "512", "0.4", "2 layers of Rubber"],
+            ["HV Cable (Iron)", "2,048", "0.8", "3 layers of Rubber"],
+            ["Glass Fibre Cable", "8,192", "0.025", "No insulation needed, shock-free"],
+            ["EU-Detector / Splitter", "8,192", "0.5", "No insulation needed, shock-free"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Dye adjacent cable runs different colors with a §<item;mhera:painter> Painter to isolate them electrically; black dye reconnects colored branches.",
+            "Right-click live cables or machines with an §<item;mhera:meter> EU-Reader to inspect average EU/t and packet size.",
+            "Cables can be waterlogged safely without washing away."
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Common Insulated Cables & Diagnostics",
+          "items": [
+            { "item": "mhera:insulated_tin_cable", "label": "Ins. Tin Cable (LV)" },
+            { "item": "mhera:insulated_copper_cable", "label": "Ins. Copper Cable (MV)" },
+            { "item": "mhera:double_insulated_gold_cable", "label": "2x Ins. Gold (HV)" },
+            { "item": "mhera:glass_fibre_cable", "label": "Glass Fibre (IV)" },
+            { "item": "mhera:meter", "label": "EU-Reader" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage_transformers",
+      "title": "Energy Storage & Transformers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "All four storage tiers output strictly through their §edotted front face§r and accept EU on the other five sides. Each supports 7 redstone modes (cycled via GUI or sneak-right-click with an empty hand) and retains 80% of stored EU when wrenched."
+        },
+        {
+          "type": "table",
+          "headers": ["Storage Block", "Tier", "Packet Limit", "Capacity (EU)"],
+          "rows": [
+            ["BatBox", "LV (1)", "32 EU/p", "40,000"],
+            ["CESU", "MV (2)", "128 EU/p", "300,000"],
+            ["MFE", "HV (3)", "512 EU/p", "4,000,000"],
+            ["MFSU", "EV (4)", "2,048 EU/p", "40,000,000"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "On all four Transformers (LV, MV, HV, EV), the §emarked front face is always the high-voltage side§r and the other five faces are low-voltage.",
+            "§bNo Redstone (Step-Down)§r: accepts HV on the front face and splits each packet into up to 4 LV packets per tick out the remaining faces (e.g., 128 EU → 4×32 EU with zero power loss).",
+            "§cRedstone Active (Step-Up)§r: combines LV inputs into a single HV packet out the front face for low-loss long-distance transmission. Fixed Step-Down and Fixed Step-Up modes can also be selected in the GUI."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lv_transformer",
+          "title": "LV-Transformer Recipe"
+        }
+      ]
+    }
+  ]
+}

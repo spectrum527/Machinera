@@ -1,0 +1,122 @@
+{
+  "id": "pipes_automation",
+  "category": "logistics_upgrades",
+  "order": 10,
+  "title": "Pipes, Nozzles & 6-Side Access Control",
+  "summary": "Build clog-free, backflow-proof factories using Bronze/Steel item and fluid pipes, Extraction/Injection Nozzles, and per-face machine permissions.",
+  "icon": "mhera:bronze_item_pipe_medium",
+  "tags": ["pipes", "logistics", "nozzle", "pump", "side_access", "automation", "crowbar"],
+  "item_bindings": [
+    "mhera:pipe_extraction_nozzle",
+    "mhera:pipe_injection_nozzle",
+    "mhera:pump_cover_lv",
+    "mhera:pump_cover_mv",
+    "mhera:crowbar",
+    "mhera:bronze_item_pipe_tiny",
+    "mhera:bronze_item_pipe_small",
+    "mhera:bronze_item_pipe_medium",
+    "mhera:bronze_item_pipe_large",
+    "mhera:steel_item_pipe_tiny",
+    "mhera:steel_item_pipe_small",
+    "mhera:steel_item_pipe_medium",
+    "mhera:steel_item_pipe_large",
+    "mhera:bronze_fluid_pipe_tiny",
+    "mhera:bronze_fluid_pipe_small",
+    "mhera:bronze_fluid_pipe_medium",
+    "mhera:bronze_fluid_pipe_large",
+    "mhera:steel_fluid_pipe_tiny",
+    "mhera:steel_fluid_pipe_small",
+    "mhera:steel_fluid_pipe_medium",
+    "mhera:steel_fluid_pipe_large",
+    "mhera:sorting_machine",
+    "mhera:weighted_item_distributor",
+    "mhera:weighted_fluid_distributor",
+    "mhera:tank",
+    "mhera:iridium_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "pipes_overview",
+      "title": "Bronze & Steel Item / Fluid Pipe Specs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Machinera provides §bBronze§r and §bSteel§r pipes in four diameters (Tiny, Small, Medium, Large). Combine any fluid pipe with a vanilla Hopper in any grid slot to craft the matching item pipe."
+        },
+        {
+          "type": "table",
+          "headers": ["Diameter", "Bronze Fluid (Cap / Rate)", "Steel Fluid (Cap / Rate)", "Item Pipe Rate"],
+          "rows": [
+            ["Tiny", "400 mB / 20 mB/t", "800 mB / 40 mB/t", "1 item/tick"],
+            ["Small", "800 mB / 40 mB/t", "1,600 mB / 80 mB/t", "4 items/tick"],
+            ["Medium", "2,400 mB / 120 mB/t", "4,800 mB / 240 mB/t", "16 items/tick"],
+            ["Large", "4,800 mB / 240 mB/t", "9,600 mB / 480 mB/t", "64 items/tick"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Click a blue edge with a §<item;mhera:wrench> Wrench to aim an item pipe's output or toggle a fluid pipe's side connection.",
+            "All five Storage Boxes (Wooden, Iron, Bronze, Steel, and 126-slot Iridium) retain their inventory when broken for easy relocation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nozzles_pumps",
+      "title": "Extraction & Injection Nozzles and Pump Attachments",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pipe_extraction_nozzle> §lPipe Extraction Nozzles§r and §<item;mhera:pipe_injection_nozzle> §lPipe Injection Nozzles§r fit all four diameters of both Bronze and Steel item/fluid pipes. Right-click the pipe face touching a machine to mount one, and pry it off cleanly with a §<item;mhera:crowbar> §lCrowbar§r."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§bExtraction Nozzle§r: pulls accessible products or fluids from the adjacent machine into the pipe and blocks matching Pulling Upgrades on that face to prevent backflow.",
+            "§bInjection Nozzle§r: pushes pipe contents into valid machine inputs and blocks matching Ejector Upgrades on that face.",
+            "§bPump Attachments (LV 32 mB/t / MV 128 mB/t)§r: actively pump fluids out of tanks or machines; they share the same mounting slot as nozzles and cannot be stacked."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_extraction_nozzle",
+          "title": "Pipe Extraction Nozzle Recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_injection_nozzle",
+          "title": "Pipe Injection Nozzle Recipe"
+        }
+      ]
+    },
+    {
+      "id": "side_access",
+      "title": "6-Side Access & Smart Slot Routing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Open any supported machine and click the §egear icon§r outside the panel to open Side Access. Each face shows both its machine-relative name and world direction, cycling between §bFull, Input Only, Output Only, and Blocked§r."
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "Scope of Side Access",
+          "text": "Blocking a face disconnects item and fluid pipes, while EU cables, manual GUI access, and held buckets/cells remain unaffected. Automation routes ingredients only into valid input/battery slots and extracts only finished outputs, fully charged batteries, or depleted fuel rods."
+        },
+        {
+          "type": "item_showcase",
+          "title": "Key Pipe & Sorting Components",
+          "items": [
+            { "item": "mhera:bronze_item_pipe_medium", "label": "Medium Bronze Item Pipe" },
+            { "item": "mhera:steel_fluid_pipe_medium", "label": "Medium Steel Fluid Pipe" },
+            { "item": "mhera:pipe_extraction_nozzle", "label": "Extraction Nozzle" },
+            { "item": "mhera:pipe_injection_nozzle", "label": "Injection Nozzle" },
+            { "item": "mhera:crowbar", "label": "Crowbar" },
+            { "item": "mhera:sorting_machine", "label": "Electric Sorting Machine" }
+          ]
+        }
+      ]
+    }
+  ]
+}

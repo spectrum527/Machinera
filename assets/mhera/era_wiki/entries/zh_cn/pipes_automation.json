@@ -1,0 +1,122 @@
+{
+  "id": "pipes_automation",
+  "category": "logistics_upgrades",
+  "order": 10,
+  "title": "管道物流、管嘴与六面权限配置",
+  "summary": "使用青铜/钢制物品管与流体管、抽吸嘴/注入嘴及机器六面权限搭建不堵车、不回流的自动化产线。",
+  "icon": "mhera:bronze_item_pipe_medium",
+  "tags": ["pipes", "logistics", "nozzle", "pump", "side_access", "automation", "管道", "抽吸嘴", "注入嘴", "六面权限", "物流"],
+  "item_bindings": [
+    "mhera:pipe_extraction_nozzle",
+    "mhera:pipe_injection_nozzle",
+    "mhera:pump_cover_lv",
+    "mhera:pump_cover_mv",
+    "mhera:crowbar",
+    "mhera:bronze_item_pipe_tiny",
+    "mhera:bronze_item_pipe_small",
+    "mhera:bronze_item_pipe_medium",
+    "mhera:bronze_item_pipe_large",
+    "mhera:steel_item_pipe_tiny",
+    "mhera:steel_item_pipe_small",
+    "mhera:steel_item_pipe_medium",
+    "mhera:steel_item_pipe_large",
+    "mhera:bronze_fluid_pipe_tiny",
+    "mhera:bronze_fluid_pipe_small",
+    "mhera:bronze_fluid_pipe_medium",
+    "mhera:bronze_fluid_pipe_large",
+    "mhera:steel_fluid_pipe_tiny",
+    "mhera:steel_fluid_pipe_small",
+    "mhera:steel_fluid_pipe_medium",
+    "mhera:steel_fluid_pipe_large",
+    "mhera:sorting_machine",
+    "mhera:weighted_item_distributor",
+    "mhera:weighted_fluid_distributor",
+    "mhera:tank",
+    "mhera:iridium_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "pipes_overview",
+      "title": "青铜与钢制物品管 / 流体管规格",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "模组提供§b青铜§r与§b钢§r两套材质、四种管径（微型/小型/中型/大型）的流体管与物品管。任意一根流体管与 1 个原版漏斗无序合成即可得到同规格物品管。"
+        },
+        {
+          "type": "table",
+          "headers": ["管径规格", "青铜流体管 (容量 / 流速)", "钢流体管 (容量 / 流速)", "物品管速率"],
+          "rows": [
+            ["微型（tiny）", "400 mB / 20 mB/t", "800 mB / 40 mB/t", "1 件/刻"],
+            ["小型（small）", "800 mB / 40 mB/t", "1,600 mB / 80 mB/t", "4 件/刻"],
+            ["中型（medium）", "2,400 mB / 120 mB/t", "4,800 mB / 240 mB/t", "16 件/刻"],
+            ["大型（large）", "4,800 mB / 240 mB/t", "9,600 mB / 480 mB/t", "64 件/刻"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "使用 §<item;mhera:wrench> 扳手点击物品管对应方向的蓝色边区可转向输出面，点击流体管蓝区可开关该面连接。",
+            "五种可搬运储物箱（木/铁/青铜/钢/铱，铱箱 126 格）挖掘后原样保留库存，适合工厂搬迁与缓存。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nozzles_pumps",
+      "title": "抽吸嘴、注入嘴与泵覆盖板",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pipe_extraction_nozzle> §l管道抽吸嘴§r 与 §<item;mhera:pipe_injection_nozzle> §l管道注入嘴§r 同时兼容青铜与钢制全部四种管径的物品管与流体管，手持管嘴右键管段朝向机器的接口即可安装，用 §<item;mhera:crowbar> §l撬棍§r 可完整拆下。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§b管道抽吸嘴§r：从相邻机器允许取出的槽位/液罐主动抽取资源进管，同时挡住该面同类资源的抽入升级，防止拉锯回流。",
+            "§b管道注入嘴§r：将管内资源送入相邻机器可接收的位置，同时挡住该面同类资源的弹出升级。",
+            "§b泵覆盖板（LV 32 mB/t / MV 128 mB/t）§r：专为流体管从储罐或机器主动抽液使用，与管嘴共用同一安装位，不可叠装。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_extraction_nozzle",
+          "title": "管道抽吸嘴合成"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_injection_nozzle",
+          "title": "管道注入嘴合成"
+        }
+      ]
+    },
+    {
+      "id": "side_access",
+      "title": "六面权限配置与智能槽位路由",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "打开任意支持自动化的机器界面，点击面板外侧的§e齿轮图标§r即可打开「六面权限」。弹窗同时标注机器相对面（前/后/左/右/上/下）与世界方向，可逐面设为§b双通 / 仅入 / 仅出 / 禁用§r。"
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "权限作用边界",
+          "text": "将某一面设为「禁用」会断开物品管与流体管连接；EU 导线供电、玩家手动打开界面以及手持桶/流体单元交互仍按原规则生效。自动化输入只进入合法原料格或电池格，抽取只取出成品、充满的电池或枯竭燃料棒。"
+        },
+        {
+          "type": "item_showcase",
+          "title": "常用管道与分拣组件",
+          "items": [
+            { "item": "mhera:bronze_item_pipe_medium", "label": "中型青铜物品管" },
+            { "item": "mhera:steel_fluid_pipe_medium", "label": "中型钢流体管" },
+            { "item": "mhera:pipe_extraction_nozzle", "label": "管道抽吸嘴" },
+            { "item": "mhera:pipe_injection_nozzle", "label": "管道注入嘴" },
+            { "item": "mhera:crowbar", "label": "撬棍" },
+            { "item": "mhera:sorting_machine", "label": "电动分拣机" }
+          ]
+        }
+      ]
+    }
+  ]
+}

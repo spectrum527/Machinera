@@ -1,0 +1,10 @@
+{
+  "id": "machines",
+  "parent": "",
+  "order": 30,
+  "icon": "mhera:macerator",
+  "title": {
+    "zh_cn": "工业机器",
+    "en_us": "Industrial Machines"
+  }
+}
