@@ -1836,3 +1836,30 @@
 | `assets/mhera/textures/blocks/transport/steel/item_pipe_core.png` | new | IC2 项目 | CC BY-SA 4.0 | 1.0.7 手工绘制钢制物品管道镂空管核 | 2026-11-26 |
 | `assets/mhera/textures/blocks/transport/steel/item_pipe_end.png` | new | IC2 项目 | CC BY-SA 4.0 | 1.0.7 手工绘制钢制物品管道端面 | 2026-11-26 |
 | `assets/mhera/textures/blocks/transport/steel/item_pipe_outlet.png` | new | IC2 项目 | CC BY-SA 4.0 | 1.0.7 手工绘制钢制物品管道出口环 | 2026-11-26 |
+
+## 2.0.1 百科纪元（Wikiera）双语指南资源包
+
+以下中英双语游戏内百科词条与目录 JSON 为本次独立编写，用于接入百科纪元（Wikiera）系统。
+
+| resource_path | status | author | license | source | date |
+|---|---|---|---|---|---|
+| `assets/mhera/era_wiki/book.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分区元数据 | 2026-11-30 |
+| `assets/mhera/era_wiki/categories/getting_started.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分类定义 | 2026-11-30 |
+| `assets/mhera/era_wiki/categories/logistics_upgrades.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分类定义 | 2026-11-30 |
+| `assets/mhera/era_wiki/categories/machines.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分类定义 | 2026-11-30 |
+| `assets/mhera/era_wiki/categories/nuclear.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分类定义 | 2026-11-30 |
+| `assets/mhera/era_wiki/categories/power.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写百科分类定义 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/basic_machines.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/generators.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/getting_started.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/nuclear_reactor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/pipes_automation.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/power_grid.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/en_us/upgrades.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写英文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/basic_machines.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/generators.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/getting_started.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/nuclear_reactor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/pipes_automation.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/power_grid.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+| `assets/mhera/era_wiki/entries/zh_cn/upgrades.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
