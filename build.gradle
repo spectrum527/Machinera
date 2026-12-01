@@ -5,7 +5,7 @@ plugins {
     id 'com.diffplug.spotless' version '8.0.0'
 }
 allprojects {
-    group = 'com.industrialage.ia2'
+    group = 'com.machinera.mhera'
     version = rootProject.property('mod_version')
     repositories { mavenCentral() }
 }

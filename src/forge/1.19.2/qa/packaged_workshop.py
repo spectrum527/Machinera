@@ -82,7 +82,7 @@ WATER_TANK = "320 158 323"
 STORAGE = "320 158 317"
 GENERATOR = "320 158 315"
 AUTOMATION_CHUNKS = "304 304 336 336"
-UNLOAD_MARKER = re.compile(r"IC2_END_UNLOAD_QUERY|not loaded")
+UNLOAD_MARKER = re.compile(r"MHERA_END_UNLOAD_QUERY|not loaded")
 
 
 def bottled_plant(server):
@@ -119,9 +119,9 @@ def bottled_plant(server):
     pending = {BOTTLER, INPUT_BARREL}
     while pending and time.monotonic() < deadline:
         for pos in tuple(pending):
-            server.send(f"data get block {pos}", "say IC2_END_UNLOAD_QUERY")
+            server.send(f"data get block {pos}", "say MHERA_END_UNLOAD_QUERY")
             unloaded = False
-            while (line := server.wait(UNLOAD_MARKER, 1)) and "IC2_END_UNLOAD_QUERY" not in line:
+            while (line := server.wait(UNLOAD_MARKER, 1)) and "MHERA_END_UNLOAD_QUERY" not in line:
                 unloaded |= "not loaded" in line
             if unloaded:
                 pending.remove(pos)

@@ -1058,6 +1058,8 @@
   "itemGroup.mhera.fluids": "Machinera: Fluids & Containers",
   "itemGroup.mhera.logistics": "Machinera: Transport & Storage",
   "itemGroup.mhera.world": "Machinera: Agriculture & Building",
+  "key.categories.mhera": "Machinera",
+  "key.category.mhera.general": "Machinera",
   "key.mhera.jetpack_hover": "Toggle Jetpack Hover",
   "key.mhera.open_status": "Open Machinera Status",
   "key.mhera.quantum_boost": "Quantum Jump Boost",

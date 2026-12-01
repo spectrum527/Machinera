@@ -1,0 +1,360 @@
+package com.machinera.mhera;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+import java.util.regex.Pattern;
+import javax.imageio.ImageIO;
+import org.junit.jupiter.api.Test;
+
+class BuildContractTest {
+    private static final Pattern DEPENDENCY_FIELD =
+            Pattern.compile(
+                    "\\s*(modId|versionRange|type|mandatory)\\s*=\\s*(?:\"([^\"]*)\"|(true|false))\\s*(?:#.*)?");
+
+    @Test
+    void jarsContainEntrypointMetadataAndCorrectBytecode() throws Exception {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                assertBytecodeVersion(
+                        jar,
+                        "com/machinera/mhera/Machinera.class",
+                        platform.bytecodeVersion(),
+                        platform.target());
+                assertBytecodeVersion(
+                        jar,
+                        "com/machinera/mhera/energy/graph/EnergyGraph.class",
+                        61,
+                        platform.target() + " (common)");
+
+                var metadataPath =
+                        platform.isForge() ? "META-INF/mods.toml" : "META-INF/neoforge.mods.toml";
+                var metadata = jar.getJarEntry(metadataPath);
+                assertNotNull(metadata, platform.target() + ": " + metadataPath);
+                String text;
+                try (var stream = jar.getInputStream(metadata)) {
+                    text = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                }
+                assertTrue(text.contains("modId=\"mhera\""), platform.target());
+                assertTrue(
+                        text.contains("version=\"" + requiredProperty("mhera.modVersion") + "\""),
+                        platform.target());
+                assertTrue(text.contains("displayName=\"Machinera\""), platform.target());
+                assertTrue(
+                        text.contains("displayURL=\"https://github.com/spectrum527/Machinera\""),
+                        platform.target());
+                assertTrue(text.contains("[[dependencies.mhera]]"), platform.target());
+                assertFalse(text.contains("modId=\"ic2\""), platform.target());
+                assertFalse(text.contains("modId=\"ia2\""), platform.target());
+                assertFalse(text.contains("${"), platform.target());
+
+                var dependencies = dependencies(text, platform.target());
+                assertDependency(
+                        dependencies,
+                        "minecraft",
+                        "[" + platform.target() + "]",
+                        platform.target(),
+                        platform.isForge());
+                if (platform.isForge()) {
+                    assertTrue(text.contains("modLoader=\"javafml\""), platform.target());
+                    assertDependency(
+                            dependencies,
+                            "forge",
+                            "[" + platform.loaderVersion() + ",44)",
+                            platform.target(),
+                            true);
+                    var manifest = jar.getManifest();
+                    assertNotNull(manifest, platform.target() + ": MANIFEST.MF");
+                    assertEquals(
+                            "mhera.mixins.json",
+                            manifest.getMainAttributes().getValue("MixinConfigs"),
+                            platform.target() + ": MixinConfigs manifest attribute");
+                    assertNotNull(
+                            jar.getJarEntry("com/machinera/mhera/config/active-keys.tsv"),
+                            platform.target());
+                    assertNotNull(
+                            jar.getJarEntry("assets/mhera/status/client.json"), platform.target());
+                    for (String type :
+                            Set.of(
+                                    "energy/graph/EnergyGraph",
+                                    "energy/graph/PacketBudget",
+                                    "machine/BlockEntityBase",
+                                    "machine/FuelGenerator",
+                                    "machine/ForgeMachineBlockEntity",
+                                    "machine/FuelGeneratorBlockEntity")) {
+                        assertNotNull(
+                                jar.getJarEntry("com/machinera/mhera/" + type + ".class"),
+                                platform.target() + ": " + type);
+                    }
+                } else {
+                    assertDependency(
+                            dependencies,
+                            "neoforge",
+                            "[" + platform.loaderVersion() + ",)",
+                            platform.target(),
+                            false);
+                }
+
+                var mixins = jar.getJarEntry("mhera.mixins.json");
+                assertNotNull(mixins, platform.target() + ": mhera.mixins.json");
+                try (var stream = jar.getInputStream(mixins)) {
+                    var mixinText = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                    assertTrue(
+                            mixinText.contains("\"minVersion\""),
+                            platform.target() + ": mhera.mixins.json must declare minVersion");
+                }
+                String recipeDir =
+                        platform.isForge() ? "data/mhera/recipes/" : "data/mhera/recipe/";
+                assertNull(
+                        jar.getJarEntry(
+                                recipeDir + "industry/shaped/heat_exchanger_from_gold.json"),
+                        platform.target() + ": conflicting heat_exchanger_from_gold recipe");
+                assertNotNull(
+                        jar.getJarEntry(
+                                recipeDir + "industry/shaped/component_heat_exchanger.json"),
+                        platform.target() + ": component_heat_exchanger recipe");
+                assertNotNull(jar.getJarEntry("LICENSE"));
+                assertNotNull(jar.getJarEntry("COPYING"));
+                assertNotNull(jar.getJarEntry("LICENSE-ASSETS"));
+                for (var language : List.of("en_us", "zh_cn")) {
+                    var translation = jar.getJarEntry("assets/mhera/lang/" + language + ".json");
+                    assertNotNull(translation, platform.target() + ": " + language);
+                    try (var stream = jar.getInputStream(translation)) {
+                        var locale = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                        String brandName = language.equals("zh_cn") ? "机电纪元" : "Machinera";
+                        assertTrue(
+                                locale.contains("\"itemGroup.mhera\": \"" + brandName + "\""),
+                                platform.target() + ": " + language);
+                        String accessName = language.equals("zh_cn") ? "六面权限" : "Side access";
+                        assertTrue(
+                                locale.contains(
+                                        "\"gui.mhera.access.button\": \"" + accessName + "\""),
+                                language);
+                    }
+                }
+                var notice = jar.getJarEntry("NOTICE.md");
+                assertNotNull(notice);
+                try (var stream = jar.getInputStream(notice)) {
+                    assertArrayEquals(
+                            Files.readAllBytes(Path.of(requiredProperty("mhera.notice"))),
+                            stream.readAllBytes(),
+                            platform.target());
+                }
+            }
+        }
+    }
+
+    @Test
+    void sideAccessGearHasATransparentOutlineAndCenter() throws IOException {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                var entry = jar.getJarEntry("assets/mhera/textures/gui/icons/side_access_gear.png");
+                assertNotNull(entry);
+                try (var stream = jar.getInputStream(entry)) {
+                    var icon = ImageIO.read(stream);
+                    assertNotNull(icon);
+                    assertEquals(16, icon.getWidth());
+                    assertEquals(16, icon.getHeight());
+                    assertTrue(icon.getColorModel().hasAlpha());
+                    assertEquals(0, icon.getRGB(0, 0) >>> 24, "transparent margin");
+                    assertEquals(0, icon.getRGB(8, 8) >>> 24, "open center");
+                    assertTrue((icon.getRGB(8, 2) >>> 24) > 0, "visible upper tooth");
+                }
+            }
+        }
+    }
+
+    @Test
+    void productionJarsExcludeFixturesAndOldResources() throws Exception {
+        var compiledTests = compiledTestEntries();
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                var unexpectedEntries =
+                        jar.stream()
+                                .map(JarEntry::getName)
+                                .filter(
+                                        name ->
+                                                name.startsWith("com/machinera/mhera/gametest/")
+                                                        || name.startsWith(
+                                                                "com/machinera/mhera/forge/qa/")
+                                                        || name.startsWith("data/mhera_qa/")
+                                                        || name.startsWith("assets/mhera_qa/")
+                                                        || name.startsWith("data/mhera_gametest/")
+                                                        || name.startsWith("data/ia2_gametest/")
+                                                        || name.startsWith("assets/ic2/")
+                                                        || name.startsWith("data/ic2/")
+                                                        || name.startsWith("assets/ia2/")
+                                                        || name.startsWith("assets/brand/")
+                                                        || name.startsWith("data/ia2/")
+                                                        || compiledTests.contains(name)
+                                                        || name.startsWith("org/junit/")
+                                                        || name.startsWith("org/opentest4j/")
+                                                        || name.endsWith(".csv")
+                                                        || name.startsWith("org/apiguardian/")
+                                                        || (platform.isForge()
+                                                                && (name.startsWith(
+                                                                                "assets/mhera/equipment/")
+                                                                        || name.startsWith(
+                                                                                "assets/mhera/textures/entity/equipment/"))))
+                                .toList();
+                assertTrue(
+                        unexpectedEntries.isEmpty(),
+                        () ->
+                                platform.path()
+                                        + " contains unexpected entries: "
+                                        + unexpectedEntries);
+                var metadataPath =
+                        platform.isForge() ? "META-INF/mods.toml" : "META-INF/neoforge.mods.toml";
+                var metadata = jar.getJarEntry(metadataPath);
+                assertNotNull(metadata);
+                try (var stream = jar.getInputStream(metadata)) {
+                    var content = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                    assertFalse(
+                            content.contains(platform.isForge() ? "mhera_qa" : "mhera_gametest"),
+                            platform.path().toString());
+                }
+            }
+        }
+    }
+
+    private static void assertBytecodeVersion(
+            JarFile jar, String classEntry, int expectedMajor, String label) throws IOException {
+        var entry = jar.getJarEntry(classEntry);
+        assertNotNull(entry, label + ": " + classEntry);
+        try (var bytes = new DataInputStream(jar.getInputStream(entry))) {
+            assertEquals(0xCAFEBABE, bytes.readInt(), label);
+            bytes.readUnsignedShort();
+            assertEquals(expectedMajor, bytes.readUnsignedShort(), label + ": " + classEntry);
+        }
+    }
+
+    private static List<PlatformJar> platformJars() {
+        var names = List.of(requiredProperty("mhera.targets").split(",", -1));
+        assertEquals(names.size(), new HashSet<>(names).size(), "Duplicate test targets");
+        return names.stream()
+                .map(
+                        name -> {
+                            var bytecodeVersion =
+                                    switch (name) {
+                                        case "1.19.2" -> 61;
+                                        case "1.21.1" -> 65;
+                                        case "26.1.2", "26.2" -> 69;
+                                        default ->
+                                                throw new AssertionError(
+                                                        "Unexpected target: " + name);
+                                    };
+                            var prefix = "mhera.target." + name + ".";
+                            var loader = System.getProperty(prefix + "loader", "neoforge");
+                            var loaderVersion = System.getProperty(prefix + "loaderVersion");
+                            if (loaderVersion == null || loaderVersion.isBlank()) {
+                                loaderVersion = requiredProperty(prefix + "neoForgeVersion");
+                            }
+                            return new PlatformJar(
+                                    name,
+                                    loader,
+                                    Path.of(requiredProperty(prefix + "jar")),
+                                    loaderVersion,
+                                    bytecodeVersion);
+                        })
+                .toList();
+    }
+
+    private static String requiredProperty(String key) {
+        var value = System.getProperty(key);
+        assertNotNull(value, "Gradle did not provide " + key);
+        assertFalse(value.isBlank(), "Gradle provided an empty " + key);
+        return value;
+    }
+
+    private static List<Map<String, String>> dependencies(String text, String target) {
+        var result = new ArrayList<Map<String, String>>();
+        Map<String, String> current = null;
+        for (var line : text.split("\\R")) {
+            var trimmed = line.strip();
+            if (trimmed.startsWith("[")) {
+                if (current != null) {
+                    result.add(current);
+                }
+                current = trimmed.equals("[[dependencies.mhera]]") ? new HashMap<>() : null;
+            } else if (current != null) {
+                var field = DEPENDENCY_FIELD.matcher(line);
+                if (field.matches()) {
+                    var value = field.group(2) != null ? field.group(2) : field.group(3);
+                    assertNull(
+                            current.put(field.group(1), value),
+                            target + ": duplicate dependency field");
+                }
+            }
+        }
+        if (current != null) {
+            result.add(current);
+        }
+        assertTrue(result.stream().allMatch(entry -> entry.containsKey("modId")), target);
+        return result;
+    }
+
+    private static void assertDependency(
+            List<Map<String, String>> dependencies,
+            String modId,
+            String expectedRange,
+            String target,
+            boolean forge) {
+        var matches =
+                dependencies.stream().filter(entry -> modId.equals(entry.get("modId"))).toList();
+        assertEquals(1, matches.size(), target + ": expected exactly one " + modId + " dependency");
+        var matched = matches.get(0);
+        if (forge) {
+            assertEquals("true", matched.get("mandatory"), target + ": " + modId);
+        } else {
+            assertEquals("required", matched.get("type"), target + ": " + modId);
+        }
+        assertEquals(expectedRange, matched.get("versionRange"), target + ": " + modId);
+    }
+
+    private record PlatformJar(
+            String target, String loader, Path path, String loaderVersion, int bytecodeVersion) {
+        boolean isForge() {
+            return "forge".equals(loader);
+        }
+    }
+
+    private static Set<String> compiledTestEntries() throws IOException {
+        var classDirectories = System.getProperty("mhera.testClassesDirs");
+        assertNotNull(classDirectories, "Gradle did not provide the JUnit class directories");
+        var entries = new HashSet<String>();
+        for (String directory : classDirectories.split(File.pathSeparator)) {
+            var root = Path.of(directory);
+            if (!Files.isDirectory(root)) {
+                continue;
+            }
+            try (var paths = Files.walk(root)) {
+                paths.filter(Files::isRegularFile)
+                        .filter(path -> path.getFileName().toString().endsWith(".class"))
+                        .map(root::relativize)
+                        .map(path -> path.toString().replace(File.separatorChar, '/'))
+                        .forEach(entries::add);
+            }
+        }
+        assertFalse(
+                entries.isEmpty(), "No compiled JUnit classes were available for isolation checks");
+        return entries;
+    }
+}

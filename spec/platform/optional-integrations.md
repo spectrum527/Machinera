@@ -1,8 +1,8 @@
-# 探针读数与背饰装备
+# 探针读数、背饰装备与配方查看器联动
 
 ## §1 安装组合
 
-IC2 的客户端和专服均可独立运行。安装 The One Probe 后，玩家可在探针界面查看 IC2 设备读数。安装 Curios 后，玩家可在背饰栏装备 IC2 背包。两项功能分别按对应模组的安装情况启用。
+机电纪元 (**Machinera / `mhera`**) 的客户端和专服均可独立运行。安装 The One Probe（或 Jade / WTHIT）后，玩家可在探针界面查看机电纪元设备读数。安装 Curios 后，玩家可在背饰栏装备机电纪元电池背包与喷气背包。各项联动分别按对应模组的安装情况自动启用。
 
 ## §2 The One Probe
 
@@ -18,7 +18,7 @@ IC2 的客户端和专服均可独立运行。安装 The One Probe 后，玩家�
 
 ## §4 JEI 与 EMI 配方查看器
 
-安装 JEI 或 EMI 后，IC2 通过统一配方目录向配方查看器注册全部 18 类机器分类：
+安装 JEI 或 EMI 后，Machinera 通过统一配方目录（`MheraRecipeCatalog`）向配方查看器注册全部 18 类机器分类：
 
 - 基础加工（4 类）：打粉机（`macerator`）、压缩机（`compressor`）、提取机（`extractor`）、金属成型机三模式（`metal_former_rolling`、`metal_former_cutting`、`metal_former_extruding`）。
 - 车间与装罐（6 类）：洗矿机（`ore_washer`，含水流体输入）、热力离心机（`centrifuge`）、高炉（`blast_furnace`，含压缩空气流体输入）、切块机（`block_cutter`）、装罐机灌装（`canner_bottle`）与流体浓缩（`canner_enrich`，含输入流体、固相添加物与输出流体）。
@@ -28,4 +28,4 @@ IC2 的客户端和专服均可独立运行。安装 The One Probe 后，玩家�
 
 ## §5 实测
 
-在各目标加载器分别运行 IC2 单独安装、仅加 The One Probe、仅加 Curios 和两者同装四种组合，以及附带 JEI / EMI 的客户端启动校验。探针读取有液与空罐、有电与用电后的设备及电动船。背饰测试从实际装备栈读取充电前后电量，并核对充电座的差额。配方查看器核对 18 类分类注册、流体槽显示、标签提示与堆叠数保真。
+在各目标加载器分别运行 Machinera 单独安装、仅加 The One Probe、仅加 Curios 和两者同装四种组合，以及附带 JEI / EMI 的客户端启动校验。探针读取有液与空罐、有电与用电后的设备及电动船。背饰测试从实际装备栈读取充电前后电量，并核对充电座的差额。配方查看器核对 18 类分类注册、流体槽显示、标签提示与堆叠数保真。

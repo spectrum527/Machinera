@@ -27,21 +27,19 @@ neoForge {
         }
     }
 }
-def legacy = providers.gradleProperty('mhera.legacyAssetsDir')
-        .orElse(providers.gradleProperty('ic2.legacyAssetsDir'))
-        .orElse(providers.gradleProperty('ia2.legacyAssetsDir')).map { rootProject.file(it) }
+def legacy = providers.gradleProperty('mhera.legacyAssetsDir').map { rootProject.file(it) }
 if (legacy.isPresent() && (!legacy.get().isDirectory()
         || legacy.get().canonicalFile == rootProject.projectDir.canonicalFile
         || legacy.get().canonicalPath.startsWith(rootProject.projectDir.canonicalPath + File.separator))) {
-    throw new GradleException('ic2.legacyAssetsDir must name an existing directory outside this repository')
+    throw new GradleException('mhera.legacyAssetsDir must name an existing directory outside this repository')
 }
 // Resource and data formats differ between 1.21.1 and 26.x. Keep one authored
 // source and generate only the pack appropriate for this target.
-def generatedIc2Resources = layout.buildDirectory.dir('generated/ic2-resources')
-def includeLogistics = providers.gradleProperty('ic2.logistics').map { it.toBoolean() }.getOrElse(true)
-def includeExtendedEnergy = providers.gradleProperty('ic2.extendedEnergy').map { it.toBoolean() }.getOrElse(false)
-def includeMaterials = providers.gradleProperty('ic2.materials').map { it.toBoolean() }.getOrElse(false)
-def generateIc2Resources = tasks.register('generateIc2Resources', Exec) {
+def generatedMheraResources = layout.buildDirectory.dir('generated/mhera-resources')
+def includeLogistics = providers.gradleProperty('mhera.logistics').map { it.toBoolean() }.getOrElse(true)
+def includeExtendedEnergy = providers.gradleProperty('mhera.extendedEnergy').map { it.toBoolean() }.getOrElse(false)
+def includeMaterials = providers.gradleProperty('mhera.materials').map { it.toBoolean() }.getOrElse(false)
+def generateMheraResources = tasks.register('generateMheraResources', Exec) {
     def generator = rootProject.file('src/datagen/generate_resources.py')
     inputs.file(generator)
     inputs.files(rootProject.fileTree('src/datagen') { include '*.py', '*.tsv', '*.json', 'families/*.json' })
@@ -53,15 +51,15 @@ def generateIc2Resources = tasks.register('generateIc2Resources', Exec) {
     inputs.property('includeLogistics', includeLogistics)
     inputs.property('includeExtendedEnergy', includeExtendedEnergy)
     inputs.property('includeMaterials', includeMaterials)
-    outputs.dir(generatedIc2Resources)
-    commandLine providers.gradleProperty('ic2.python').getOrElse('python3'), generator,
-            '--target', "neoforge-$minecraftVersion", '--output', generatedIc2Resources.get().asFile
+    outputs.dir(generatedMheraResources)
+    commandLine providers.gradleProperty('mhera.python').getOrElse('python3'), generator,
+            '--target', "neoforge-$minecraftVersion", '--output', generatedMheraResources.get().asFile
     if (includeLogistics) { args '--logistics' }
     if (includeExtendedEnergy) { args '--extended-energy' }
     if (includeMaterials) { args '--materials' }
 }
 tasks.named('processResources') {
-    dependsOn generateIc2Resources
+    dependsOn generateMheraResources
     filteringCharset = 'UTF-8'
     inputs.properties(version: project.version, neoForgeVersion: neoForgeVersion, minecraftVersion: minecraftVersion)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
@@ -72,11 +70,11 @@ tasks.named('processResources') {
         into 'assets'
         exclude '**/*.md', '**/*.csv', '**/.git*', '**/.DS_Store'
     }
-    from(generatedIc2Resources) { exclude '.mhera-generated-output', '.ic2-generated-output' }
+    from(generatedMheraResources) { exclude '.mhera-generated-output' }
     if (legacy.isPresent()) {
         from(legacy) {
+            include 'assets/mhera/**', 'data/mhera/**'
             exclude '**/.git*/**', '**/*.md', '**/.DS_Store'
-            exclude 'assets/ia2/**', 'data/ia2/**'
             // Private models and sounds can still be previewed; package only newly authored sprites.
             exclude '**/*.png', '**/*.png.mcmeta'
         }

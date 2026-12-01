@@ -53,11 +53,11 @@ def boot(directory, command, phase):
         if phase == "write":
             send(["forceload add 0 0", "setblock 0 80 0 minecraft:emerald_block",
                   "scoreboard objectives add mhera_p2 dummy"])
-        send(["execute if block 0 80 0 minecraft:emerald_block run say IC2_P2_WORLD_OK"])
-        wait_for("[Server] IC2_P2_WORLD_OK")
+        send(["execute if block 0 80 0 minecraft:emerald_block run say MHERA_P2_WORLD_OK"])
+        wait_for("[Server] MHERA_P2_WORLD_OK")
         send(["execute store success score reload mhera_p2 run mhera config reload",
-              "execute if score reload mhera_p2 matches 1 run say IC2_P2_RELOAD_OK"])
-        wait_for("[Server] IC2_P2_RELOAD_OK")
+              "execute if score reload mhera_p2 matches 1 run say MHERA_P2_RELOAD_OK"])
+        wait_for("[Server] MHERA_P2_RELOAD_OK")
         send(["save-all flush", "stop"])
         if process.wait(timeout=90) != 0:
             raise RuntimeError(f"{phase}: unclean shutdown")
@@ -106,7 +106,7 @@ def main():
             raise RuntimeError("Installed JAR changed between runs")
         pids.append(boot(args.directory, command, phase))
         if not (args.directory / "world/serverconfig/mhera-server.toml").is_file():
-            raise RuntimeError("Missing per-world IC2 server configuration")
+            raise RuntimeError("Missing per-world Machinera server configuration")
     result = {"minecraft": "1.19.2", "forge": "43.5.0", "sha256": fingerprint,
               "pids": pids, "server_exits": [0, 0], "config_reloads": 2,
               "persisted_block": "minecraft:emerald_block", "position": [0, 80, 0]}

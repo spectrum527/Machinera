@@ -4,43 +4,60 @@
 
 ![机电纪元 (Machinera) 项目封面](assets/brand/cover.jpg)
 
-**机电纪元 (Machinera / `mhera`)** 是一款独立社区洁净室实现的机电工业 Minecraft 模组，涵盖 EU 电网、加工机器、管道物流与核工业体系。
+**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心工业模组，既包含对部分经典 IC2 核心玩法的基本还原，也融合了大量自创机制与体系化科技玩法，涵盖 EU 电网、加工机器、管道物流与核工业体系。
 
 ## 下载与安装
 
-**当前正式版为 2.0.0（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/`。联机时客户端和专服安装同一份文件。
+**当前正式版为 2.0.1（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
 
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.1.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.1.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.1.jar` |
 
-游玩的整体思路从第一台机器和火力发电机开始，如果需要取得橡胶，应该寻找一种特有的名为橡胶树的树木。玩家指南如下，也可去MC百科（链接见下方公开资料鸣谢）获取更多指引。 [玩家指南与接线示例](docs/first-playable.md)
+游玩的整体思路从寻找橡胶树、搭建第一台火力发电机与基础机器开始。详细起步路线、接线示例与进阶产线请参阅 [玩家指南与入门教程](docs/first-playable.md)；搭配同生态的 **百科纪元 (Wikiera)** 还可在游戏内直接浏览全套图文词条与合成配方。
 
-物品管和流体管都能安装抽吸嘴、注入嘴。打开机器界面，可从面板外侧的齿轮按钮分别设置六面的自动化权限。漏斗和管道可以给机器供料、装入合适的电池，并从产物格或已加工完成的工作格收货。 [管嘴合成与面权限](spec/logistics/nozzles-and-side-access.md)
+物品管和流体管都能安装抽吸嘴、注入嘴。打开机器界面，可从面板外侧的齿轮按钮分别设置六面的自动化权限。漏斗和管道可以给机器供料、装入合适的电池，并从产物格或已加工完成的工作格收货。详见 [管嘴合成与面权限](spec/logistics/nozzles-and-side-access.md)。
 
-The One Probe 和 Curios 均可按需安装。前者显示机器的实际电量和储罐液量，后者提供背饰栏，安装之后能把电池背包或电动喷气背包装在背饰位，也能站上对应等级的充电座为其充电。 [联动与实测](spec/platform/optional-integrations.md)
+The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息提示模组会显示机器的实际电量和储罐液量；Curios 提供背饰栏，安装后可把电池背包或电动喷气背包装在背饰位，并站上对应等级的充电座为其充电。详见 [联动与实测](spec/platform/optional-integrations.md)。
 
-## 源码、美术与授权
+## 纪元（Era）模组生态
 
-本项目的实现完全按洁净室原则重写。规格人员记录可观察的输入、输出与边界，开发和测试人员据此独立编写实现和断言。对发布源码和三套参照的比对与逐项复核，未发现抄录原作或修复版实现代码的情形。项目的游戏美术由作者重绘，并以重绘稿制作染色、装备图层及其他游戏内变体。 [ChatGPT 署名的首发自审查报告](docs/self-review-1.0.0.md) · [逐项素材来源](assets/SOURCES.md)
+机电纪元 (`mhera`) 作为底层能源与工业核心，可与同生态模组联动游玩：
 
-机器公式和配方的公开资料来源为 **MC 百科（mcmod.cn）**。感谢百科编辑者整理机器参数、加工条件和投入产出。项目根据这些玩法资料独立实现，并用对应版本的运行结果复核具体数值。 [MC 百科 · 工业时代 2](https://www.mcmod.cn/class/2.html) · [打粉机配方条目](https://www.mcmod.cn/item/241.html)
+- **环保纪元 (Ecolera / `ecera`)**：新能源与巨型工业扩展
+- **物流纪元 (Transitera / `trera`)**：远洋智能航运与电动货运无人机物流
+- **经贸纪元 (Monetera / `mnera`)**：工业铸币、商业银行与动态宏观经济
+- **计算纪元 (Computera / `cpera`)**：工业计算与自动化控制
+- **百科纪元 (Wikiera / `wikiera`)**：游戏内交互式百科与工程手册引擎
 
-**本项目尚未获得 IndustrialCraft² 原作权利方的书面授权。** 本项目代码采用 LGPL-3.0-only，作者重绘的游戏美术采用 CC BY-SA 4.0。作者提供的图标与封面仅供标识本项目。 [授权声明](NOTICE.md) · [代码许可](LICENSE) · [美术许可](LICENSE-ASSETS) · [品牌标识条款](docs/branding.md)
+## 开源协议与声明
 
-## 参与开发
+本项目由社区独立创作与维护，**与 IndustrialCraft² 原作权利方无商业或官方隶属关系**。
 
-维护团队承诺项目保持**开源、非营利**，官方构建免费下载。欢迎提交 PR，也欢迎就移植、美术、文档或测试申请共创。报告问题时请附上 Minecraft 和加载器版本、复现步骤及实际结果。 [提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 PR](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+- **源代码**：采用 **LGPL-3.0-only** 开源（[LICENSE](LICENSE) · [COPYING](COPYING)）。
+- **原创游戏美术与资源**：采用 **CC BY-SA 4.0**（[LICENSE-ASSETS](LICENSE-ASSETS) · [逐项素材来源](assets/SOURCES.md)）。
+- **项目图标与封面**：仅供标识本项目使用（[品牌标识条款](docs/branding.md)）。
+- **权利与署名声明**：详见随发行包分发的 [NOTICE.md](NOTICE.md)。
 
-NeoForge 三版从 `main` 构建，Forge 1.19.2 使用独立的 `1.19.2` 分支。下列命令在对应分支的仓库根目录运行。Windows 使用 `gradlew.bat`。 [NeoForge 发行源码](https://github.com/spectrum527/Machinera/tree/v1.0.10) · [Forge 发行源码](https://github.com/spectrum527/Machinera/tree/v1.0.10-forge-1.19.2)
+## 参与开发与源码构建
+
+维护团队承诺项目保持**开源、非营利**，官方构建免费下载。欢迎提交 PR，也欢迎就玩法开发、多版本维护、原创美术、文档或测试申请共创。报告问题时请附上 Minecraft 和加载器版本、复现步骤及实际结果。
+
+[提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 PR](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+
+四个平台（Forge 1.19.2、NeoForge 1.21.1、NeoForge 26.1.2、NeoForge 26.2）均在同一 `main` 分支的单一 Gradle 工程下统一维护。在仓库根目录运行以下命令（Windows 使用 `gradlew.bat`）：
 
 ```sh
-# main，构建 NeoForge 三版
-./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
+# 格式化与静态门禁检查 + 单元测试
+./gradlew spotlessApply check
 
-# 1.19.2，构建 Forge 重混淆发行包
+# 统一构建全部四端发行包（NeoForge 三端 + Forge 1.19.2 SRG 重混淆）
+./gradlew build :forge:1.19.2:reobfJar
+
+# 按需单独构建 NeoForge 三端或 Forge 1.19.2
+./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
 ./gradlew :forge:1.19.2:reobfJar
 ```

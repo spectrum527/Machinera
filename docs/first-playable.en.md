@@ -1,25 +1,25 @@
-# Machinera (机电纪元) 1.0.6 player guide
+# Machinera (机电纪元) 2.0.1 player guide
 
 [简体中文](first-playable.md) · **English**
 
 ## Installing the mod
 
-Pick the loader build that matches your Minecraft version, put the same JAR into `mods/` on both the client and the dedicated server, and start a new world. Single-player only needs the client JAR. The original IC2, the older repair project, and this rebuild all use the `mhera` mod ID, so give each one its own instance and save folder.
+Pick the loader build that matches your Minecraft version, put the same JAR into `mods/` on both the client and the dedicated server, and start a new world. Single-player only needs the client JAR. Machinera uses its own dedicated mod ID (`mhera`) and works standalone or alongside other mods in the Era ecosystem (such as **Wikiera**, **Ecolera**, **Transitera**, **Monetera**, and **Computera**).
 
 | Minecraft | Tested loader | Java | File |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-1.0.6.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-1.0.6.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-1.0.6.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-1.0.6.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.1.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.1.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.1.jar` |
 
 Creative mode has eight tabs covering machines, power and wiring, nuclear engineering, tools and armor, materials and components, fluids and containers, transport and storage, and agriculture and building. The vanilla search tab also lists these items.
 
-Two optional mods fit well alongside IC2. The One Probe displays a machine's stored EU and tank fluid levels when you look at it, which makes wiring and pipe checks faster. Curios adds a back slot where you can wear a battery pack or electric jetpack without giving up your chestplate, and those packs still charge when you stand on a matching-tier charge pad.
+Several optional mods fit well alongside Machinera. **Wikiera** opens Machinera's built-in interactive handbook directly in game. **The One Probe / Jade / WTHIT** display a machine's stored EU and tank fluid levels when you look at it, making wiring and pipe checks much faster. **Curios** adds a back slot where you can wear a battery pack or electric jetpack without giving up your chestplate, and those packs still charge when you stand on a matching-tier charge pad.
 
-You can check individual crafting grids in the in-game recipe book or on MC百科. Machine parameters, formulas, and recipes here follow public MC百科 documentation and were checked against running builds for each version. [MC百科 IndustrialCraft² page](https://www.mcmod.cn/class/2.html) · [Macerator recipes](https://www.mcmod.cn/item/241.html)
+You can check individual crafting grids in the in-game recipe book, with JEI / EMI, or by installing **Wikiera** for illustrated entries and machine recipes.
 
-The vanilla Advancements screen has an IndustrialCraft tab. Resin, raw tin or a Treetap opens the root. There are 28 entries. Placing equipment, landing a powered tool hit and wearing complete armor sets count as actions. Each completed entry awards its XP once.
+The vanilla Advancements screen has a dedicated Machinera tab. Resin, raw tin or a Treetap opens the root. There are 28 entries. Placing equipment, landing a powered tool hit and wearing complete armor sets count as actions. Each completed entry awards its XP once.
 
 All machine timers run in server game ticks. On an unlagged server, 20 ticks equal 1 second; server lag stretches real wait times.
 
@@ -37,7 +37,7 @@ When you go mining, gather iron, copper, coal, redstone, and flint along with th
 
 ### Hand tools and insulated cables
 
-Early IC2 parts rely on two hand tools in a crafting grid. Each craft uses 1 durability.
+Early Machinera parts rely on two hand tools in a crafting grid. Each craft uses 1 durability.
 
 The Forge Hammer (5 iron ingots and 2 sticks) hammers metal ingots into plates (1 ingot gives 1 plate) and plates into item casings (1 plate gives 2 casings, such as 1 Tin Plate into 2 Tin Item Casings). The Cutter (3 iron plates and 2 iron ingots) cuts 1 Copper Plate into 2 Copper Cables or 1 Tin Plate into 3 Tin Cables.
 
@@ -71,7 +71,7 @@ If power cuts out mid-job, the Macerator, Electric Furnace, Extractor, and Compr
 
 ### Craft a Wrench first, then finish the starter quartet
 
-Make a Wrench before you move any machine. Breaking a basic IC2 machine with a pickaxe drops only a Basic Machine Casing, so you lose the circuit and the rest of the machine.
+Make a Wrench before you move any machine. Breaking a basic Machinera machine with a pickaxe drops only a Basic Machine Casing, so you lose the circuit and the rest of the machine.
 
 A Wrench takes 6 Bronze Ingots. Run raw copper and raw tin through your new Macerator, then combine 3 Crushed Copper Ore with 1 Crushed Tin Ore in any crafting grid to make 4 Bronze Dust. Smelt the dust into Bronze Ingots.
 
@@ -85,7 +85,7 @@ Once the Macerator and Wrench are ready, add the other three starter LV machines
 
 ## Understanding EU: voltage tiers, cables, and explosions
 
-IC2 power tracks two separate things: total energy (EU) and packet size (voltage tier, measured in EU per packet). A machine blows up when a single incoming packet exceeds its tier rating. Under default settings, hooking a 128 EU CESU straight to a 32 EU Macerator destroys the Macerator, while feeding that same Macerator from several LV generators at once is safe because each packet stays at or below 32 EU.
+Machinera's EU power system tracks two separate things: total energy (EU) and packet size (voltage tier, measured in EU per packet). A machine blows up when a single incoming packet exceeds its tier rating. Under default settings, hooking a 128 EU CESU straight to a 32 EU Macerator destroys the Macerator, while feeding that same Macerator from several LV generators at once is safe because each packet stays at or below 32 EU.
 
 ### Storage tiers and redstone modes
 
@@ -255,7 +255,7 @@ Feed steady heat and water into a Steam Boiler. Once it warms up to 20,000 heat 
 
 ### Crop breeding and farm automation
 
-Place Crop Sticks on hydrated farmland to plant vanilla and IC2 crops. Place double Crop Sticks on an empty tilled block between two mature crops to crossbreed new varieties (such as coffee, stickreed, or metal-bearing crops) and improve stats.
+Place Crop Sticks on hydrated farmland to plant vanilla and Machinera crops. Place double Crop Sticks on an empty tilled block between two mature crops to crossbreed new varieties (such as coffee, stickreed, or metal-bearing crops) and improve stats.
 
 Scan unknown seed bags in a Cropnalyzer to read their species along with Growth, Gain, and Resistance stats. Place a Crop-Matron (supplied with water, Fertilizer, and Weed-EX) alongside a Crop Harvester to water, fertilize, weed, and harvest your plots automatically.
 
@@ -325,13 +325,13 @@ Late in a world, you can spend high-voltage EU to synthesize materials across fo
 
 You can also find Iridium Shards and whole Iridium Ore in dungeon and structure loot chests (compress 9 shards into 1 Iridium Ore) for QuantumSuit armor and late-game recipes.
 
-## Classic machines and rebuild survival recipes
+## Classic machines and supplemental survival recipes
 
 Several Classic-style machines coexist alongside the Experimental lineup: Classic Canner, Classic Electrolyzer, Classic Mass Fabricator, Classic MFE, Classic MFSU, Classic Crop-Matron, and Classic Nuke.
 
 Electrolyzer, Matter Fabricator, and MFE share identical original crafting layouts between Experimental and Classic. To craft the Classic version of those three, make the Experimental machine first and place it alone in a crafting grid. The other Classic devices use their own layouts from the Classic recipe profile. Both Classic fuel lines (Plantball and Hydrated Coal Dust) work through the Compressor, cell recipes, Extractor, and Classic Canner.
 
-This rebuild also adds several survival crafting recipes.
+Machinera also provides several convenient survival crafting recipes.
 
 - Tank, UU Assembly Bench, Advanced Ejector Upgrade, and Advanced Pulling Upgrade each have a standalone survival recipe.
 - Bronze Dust, Lapis Dust, Diamond Dust, Obsidian Dust, and Uranium 238 split 1-to-9 into tiny piles on the crafting table.
@@ -342,16 +342,16 @@ See the full list in [Classic and supplemental recipes](../spec/registry/classic
 
 ### Survival recipes for compatibility materials
 
-A small set of legacy and cross-mod materials remains registered. The rebuild adds crafting-table entries for them while keeping normal machine recipes working.
+A small set of auxiliary and cross-mod materials is also available through crafting-table recipes while keeping normal machine recipes working.
 
 | Item | How to obtain |
 | --- | --- |
-| IC2 Copper Ingot | Place a vanilla Copper Ingot in a crafting grid. |
+| Copper Ingot (`mhera:copper_ingot`) | Place a vanilla Copper Ingot in a crafting grid. |
 | Lithium Fuel Rod | Combine an empty Fuel Rod with Lithium Dust in a crafting grid. |
 | Uranium pellets, MOX pellets, CF pellets | Place Enriched Uranium Nuclear Fuel, MOX, or CF Powder in a crafting grid to press pellets, or place pellets back to recover the original material. |
 | Weed-EX Bucket | Combine a Weed-EX cell with an empty bucket; buckets can fill a Crop-Matron directly. |
 | Heavy Water Bucket, Crushed Silver Ore | Craft Heavy Water Bucket from solid UU-Matter, a Water Cell, and an empty bucket. Craft Crushed Silver Ore from solid UU-Matter and Silver Dust (collected as a byproduct from centrifuging gold ore); Crushed Silver Ore then washes normally in an Ore Washing Plant. |
 
-## Specifications and test references
+## Specifications and further reference
 
-Machine recipes, energy networking, and in-game radiation are independent implementations. For tick-by-tick measurements and edge cases, see [Advanced processing and Blast Furnace reference](../spec/machines/advanced-processing.md), [Nuclear reactor reference readings](../parity/evidence/reference-1.2.4/README.md), and [World, agriculture, and upgrade tests](../parity/evidence/world-program/README.md).
+For detailed machine formulas, energy network rules, and edge cases, see [Advanced processing and Blast Furnace](../spec/machines/advanced-processing.md), [Nuclear reactor and cooling](../spec/reactor/cold-electric.md), and [Pipe nozzles and side access](../spec/logistics/nozzles-and-side-access.md).

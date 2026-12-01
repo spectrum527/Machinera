@@ -105,7 +105,7 @@
           "type": "callout",
           "style": "info",
           "title": "Advanced: 5×5×5 Fluid Nuclear Reactor",
-          "text": "Surround a 6-chamber reactor with a hollow 5×5×5 Reactor Pressure Vessel shell (leaving a 3×3×3 interior) fitted with Access, Fluid, and Redstone Ports. Heat transfers into IC2 Coolant to produce Hot Coolant for a Liquid Heat Exchanger and closed-loop Steam Turbine plant."
+          "text": "Surround a 6-chamber reactor with a hollow 5×5×5 Reactor Pressure Vessel shell (leaving a 3×3×3 interior) fitted with Access, Fluid, and Redstone Ports. Heat transfers into Coolant to produce Hot Coolant for a Liquid Heat Exchanger and closed-loop Steam Turbine plant."
         },
         {
           "type": "item_showcase",

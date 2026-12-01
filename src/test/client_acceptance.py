@@ -54,10 +54,10 @@ def _write_json(path, data):
 
 def _mod_folders(value, original, replacement):
     entries = value.split(os.pathsep)
-    target = "ic2%%" + original
+    target = "mhera%%" + original
     if entries.count(target) != 1:
-        raise RuntimeError("ModDevGradle did not provide exactly one IC2 main classes folder")
-    return os.pathsep.join("ic2%%" + replacement if entry == target else entry for entry in entries)
+        raise RuntimeError("ModDevGradle did not provide exactly one Machinera main classes folder")
+    return os.pathsep.join("mhera%%" + replacement if entry == target else entry for entry in entries)
 
 
 def _verify_jar(manifest, role, report, match):
@@ -67,13 +67,13 @@ def _verify_jar(manifest, role, report, match):
     if "MOD_CLASSES" in launch["environment"]:
         declared.append(launch["environment"]["MOD_CLASSES"])
     if not declared:
-        raise AssertionError(f"Missing IC2 mod folders for {role}")
+        raise AssertionError(f"Missing Machinera mod folders for {role}")
     expected = {Path(folder).resolve() for folder in manifest["productionOutputs"]}
     for folders in declared:
-        actual = [Path(entry[len("ic2%%"):]).resolve() for entry in folders.split(os.pathsep)
-                  if entry.startswith("ic2%%")]
+        actual = [Path(entry[len("mhera%%"):]).resolve() for entry in folders.split(os.pathsep)
+                  if entry.startswith("mhera%%")]
         if set(actual) != expected or len(actual) != len(expected):
-            raise AssertionError(f"The {role} launch does not use the verified IC2 production outputs")
+            raise AssertionError(f"The {role} launch does not use the verified Machinera production outputs")
     arguments = [
         sys.executable, str(JAR_VERIFIER), "--jar", manifest["productionJar"],
         "--report", str(report), "--match", str(match),
@@ -106,8 +106,8 @@ def _start(role, directory, port, manifest, mode):
     command = [
         launch["java"],
         *jvm,
-        f"-Dic2.qa.clientHost={HOST}",
-        f"-Dic2.qa.clientPort={port}",
+        f"-Dmhera.qa.clientHost={HOST}",
+        f"-Dmhera.qa.clientPort={port}",
         "-cp",
         launch["classpath"],
         launch["mainClass"],
@@ -247,7 +247,7 @@ def launch(directory=None, mode="normal", prepared=False, startup_timeout=120, l
                 "protocols": protocols, "variant": variant,
             },
         )
-        print(f"IC2 QA {mode} {HOST}:{port} in {directory}", flush=True)
+        print(f"Machinera QA {mode} {HOST}:{port} in {directory}", flush=True)
         yield AcceptanceRun(directory, port, server, client, protocols, variant)
     finally:
         if handles_term:

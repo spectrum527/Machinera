@@ -49,11 +49,11 @@ def main():
                        '"biome":"minecraft:plains","structure_overrides":[]}\n')
     (args.instance / "server.properties").write_text(properties)
     options = "win_args.txt" if os.name == "nt" else "unix_args.txt"
-    vm = [args.java, "-Xmx1400M", "-Dic2.qa.worldProgram=true",
-          f"-Dic2.qa.worldDetails={str(args.details).lower()}"]
+    vm = [args.java, "-Xmx1400M", "-Dmhera.qa.worldProgram=true",
+          f"-Dmhera.qa.worldDetails={str(args.details).lower()}"]
     server = [f"@libraries/net/minecraftforge/forge/1.19.2-43.5.0/{options}", "nogui"]
     with (args.instance / "console.log").open("wb") as log:
-        subprocess.run(vm + [f"-Dic2.qa.worldNatural={str(args.natural).lower()}"] + server,
+        subprocess.run(vm + [f"-Dmhera.qa.worldNatural={str(args.natural).lower()}"] + server,
                        cwd=args.instance, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
     properties = args.instance / ("world-details.properties" if args.details else "world-program.properties")
     results = properties.read_text() if properties.exists() else ""
@@ -61,7 +61,7 @@ def main():
         raise SystemExit(f"Installed world program failed: {results}\n{args.instance / 'console.log'}")
     if args.cold and not args.natural:
         with (args.instance / "console-cold.log").open("wb") as log:
-            subprocess.run(vm + ["-Dic2.qa.worldCold=true"] + server,
+            subprocess.run(vm + ["-Dmhera.qa.worldCold=true"] + server,
                            cwd=args.instance, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
         state = args.instance / ("world-details-cold.properties" if args.details else "world-cold.properties")
         cold = state.read_text() if state.exists() else ""

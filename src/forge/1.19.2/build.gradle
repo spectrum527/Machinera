@@ -22,7 +22,7 @@ sourceSets {
 
 // Explicit false overrides MDG's CI=true default: with disableRecompilation=true, NFRT retains
 // META-INF/FORGE.{SF,RSA} on the remapped Forge 1.19.2 jar, breaking JUnit with SecurityException.
-def disableRecomp = providers.gradleProperty('ic2.legacyforge.disableRecompilation')
+def disableRecomp = providers.gradleProperty('mhera.legacyforge.disableRecompilation')
         .map { it.toBoolean() }.getOrElse(false)
 
 legacyForge {
@@ -63,7 +63,7 @@ legacyForge {
             sourceSet = sourceSets.qa
             loadedMods = [mods.mhera, mods.mhera_qa]
             programArgument '--nogui'
-            systemProperty 'ic2.qa.worldPhase', providers.gradleProperty('qaPhase').getOrElse('write')
+            systemProperty 'mhera.qa.worldPhase', providers.gradleProperty('qaPhase').getOrElse('write')
         }
         qaPlayServer {
             server()
@@ -71,15 +71,15 @@ legacyForge {
             loadedMods = [mods.mhera, mods.mhera_qa]
             logLevel = org.slf4j.event.Level.DEBUG
             programArgument '--nogui'
-            systemProperty 'ic2.qa.clientAcceptance', 'true'
+            systemProperty 'mhera.qa.clientAcceptance', 'true'
         }
         qaPlayClient {
             client()
             sourceSet = sourceSets.qa
             loadedMods = [mods.mhera, mods.mhera_qa]
             logLevel = org.slf4j.event.Level.DEBUG
-            systemProperty 'ic2.qa.clientAcceptance', 'true'
-            systemProperty 'ic2.qa.clientPort', providers.gradleProperty('qaPort').getOrElse('25565')
+            systemProperty 'mhera.qa.clientAcceptance', 'true'
+            systemProperty 'mhera.qa.clientPort', providers.gradleProperty('qaPort').getOrElse('25565')
             programArguments.addAll '--username', 'P2Tester'
         }
         qaGameTestServer {
@@ -111,7 +111,7 @@ tasks.named('processQaResources') {
     from(rootProject.file('spec/registry/classic-playable-recipes.json')) { rename { 'classic-recipes.json' } }
 }
 
-def generatedResources = layout.buildDirectory.dir('generated/ic2-resources')
+def generatedResources = layout.buildDirectory.dir('generated/mhera-resources')
 def generateResources = tasks.register('generatePlayableResources', Exec) {
     def generator = rootProject.file('src/datagen/generate_resources.py')
     inputs.files(rootProject.fileTree('src/datagen') { include '*.py', '*.tsv', '*.json', 'families/*.json' })
@@ -119,18 +119,16 @@ def generateResources = tasks.register('generatePlayableResources', Exec) {
     inputs.file(rootProject.file('assets/REGISTRY-ART-CATALOG.csv'))
     inputs.dir(rootProject.file('assets/mhera'))
     outputs.dir(generatedResources)
-    commandLine providers.gradleProperty('ic2.python').getOrElse('python3'), generator,
+    commandLine providers.gradleProperty('mhera.python').getOrElse('python3'), generator,
             '--target', 'forge-1.19.2', '--logistics', '--output',
             generatedResources.get().asFile
 }
 
-def legacy = providers.gradleProperty('mhera.legacyAssetsDir')
-        .orElse(providers.gradleProperty('ic2.legacyAssetsDir'))
-        .orElse(providers.gradleProperty('ia2.legacyAssetsDir')).map { rootProject.file(it) }
+def legacy = providers.gradleProperty('mhera.legacyAssetsDir').map { rootProject.file(it) }
 if (legacy.isPresent() && (!legacy.get().isDirectory()
         || legacy.get().canonicalFile == rootProject.projectDir.canonicalFile
         || legacy.get().canonicalPath.startsWith(rootProject.projectDir.canonicalPath + File.separator))) {
-    throw new GradleException('ic2.legacyAssetsDir must name an existing directory outside this repository')
+    throw new GradleException('mhera.legacyAssetsDir must name an existing directory outside this repository')
 }
 
 tasks.named('processResources') {
@@ -146,11 +144,11 @@ tasks.named('processResources') {
         exclude '**/*.md', '**/*.csv', '**/.git*', '**/.DS_Store'
         includeEmptyDirs = false
     }
-    from(generatedResources) { exclude '.mhera-generated-output', '.ic2-generated-output' }
+    from(generatedResources) { exclude '.mhera-generated-output' }
     if (legacy.isPresent()) {
         from(legacy) {
+            include 'assets/mhera/**', 'data/mhera/**'
             exclude '**/.git*/**', '**/*.md', '**/.DS_Store'
-            exclude 'assets/ia2/**', 'data/ia2/**'
             // Private models and sounds can still be previewed; package only newly authored sprites.
             exclude '**/*.png', '**/*.png.mcmeta'
         }

@@ -3,7 +3,7 @@ license="LGPL-3.0-only"
 [[mods]]
 modId="mhera_compat_qa"
 version="1"
-displayName="IC2 Optional Integration Checks"
+displayName="Machinera Optional Integration Checks"
 [[dependencies.mhera_compat_qa]]
 modId="mhera"
 type="required"

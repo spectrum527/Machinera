@@ -289,8 +289,8 @@ def prepare_block(client, path, key, device):
         client.check("tank-native-bucket-emptied",
                      lambda state: state.get("uiHeld") == "minecraft:bucket", timeout=12)
         session.command(f'execute if data block {POSITION} {{mhera_fluid:{{FluidName:"minecraft:water",Amount:1000}}}}'
-                        ' run say IC2_AUTHORED_TANK_1000_MB')
-        until(lambda: "IC2_AUTHORED_TANK_1000_MB" in logs(session.directory, "server"),
+                        ' run say MHERA_AUTHORED_TANK_1000_MB')
+        until(lambda: "MHERA_AUTHORED_TANK_1000_MB" in logs(session.directory, "server"),
               "1000 mB from the real bucket persisted in the native tank", session.server, timeout=12)
         session.command("item replace entity P2Tester weapon.mainhand with minecraft:air")
         client.check("tank-native-now-open-empty-hand",
@@ -346,7 +346,7 @@ def check_chunk_grid(client):
     selected = []
     for cell in (27, 28, 80):
         row, column = divmod(cell, 9)
-        marker = f"IC2_CHUNK_SELECTED_{cell}"
+        marker = f"MHERA_CHUNK_SELECTED_{cell}"
         query = f"{{chunk_x:{column + 1}.0d,chunk_z:{row + 1}.0d}}"
         client.act(f"click-ui:{32 + column * 16},{23 + row * 16}")
         with log.open("r", encoding="utf-8", errors="replace") as stream:
@@ -433,7 +433,7 @@ def inspect(client, device, layouts):
         result["steps"] = click_steps(client, path, actions)
     if path == "metal_former":
         client.act("click-ui:74,63")
-        language = os.environ.get("IC2_QA_LANGUAGE", "en_us")
+        language = os.environ.get("MHERA_QA_LANGUAGE", "en_us")
         locale = json.loads((ROOT / "assets/mhera/lang" / f"{language}.json").read_text(encoding="utf-8"))
         cutting = locale["gui.mhera.workshop.metal_former.2"]
         client.check("authored-metal-mode-hotspot-works",

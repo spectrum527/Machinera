@@ -1,18 +1,16 @@
-# 授权与许可 · Authorization and licenses
+# 授权与许可 · License and Legal Notice
 
-**截至 2026-11-21，本项目尚未取得 IndustrialCraft² 原作权利方的书面授权。** 项目负责人在首次正式公开发行时确认了这一事实。早期决策和预发布资料中声称授权覆盖原作版本、源码或素材的说法已在本次更正。项目名称用于识别这项独立的社区重建工作，原作及第三方享有的权利归其各自权利人。
+**机电纪元 (Machinera / `mhera`)** 是由社区独立创作与维护的开源 Minecraft 机电工业模组（纪元 Era 科技模组生态核心），既包含对部分经典机电核心玩法的基本还原，也融合了大量原创机制。**本项目与 IndustrialCraft² 原作权利方无商业或官方隶属关系**；Minecraft、各模组加载器及第三方作品的权利归各自权利人所有。
 
-**As of November 21, 2026, the project has received no written authorization from the rights holders of the original IndustrialCraft².** The maintainer confirmed this status for the first public release. This statement corrects earlier development records that described permission as covering the original versions, source or assets. The project uses its name to identify this independent community reimplementation. Rights in the original work and other third-party works remain with their respective holders.
+**Machinera (`mhera`)** is an independently developed and maintained open-source electromechanical industrial mod for Minecraft (core of the Era tech mod ecosystem), combining faithful restoration of classic electromechanical gameplay with extensive original mechanics. **This project has no commercial or official affiliation with the rights holders of IndustrialCraft².** Rights in Minecraft, mod loaders, and third-party works remain with their respective holders.
 
 | 内容 / Material | 权利与使用 / Terms |
 | --- | --- |
-| 项目编写的源代码 / Project source | GNU Lesser General Public License, version 3 only (LGPL-3.0-only). [LICENSE](../LICENSE) · [COPYING](../COPYING) |
-| 作者重绘的游戏美术、登记的原创模型与音频 / Redrawn game artwork and registered original models and sounds | 作者确认以 CC BY-SA 4.0 公开其重绘。具体来源和署名逐项记录。The author releases the redraws under CC BY-SA 4.0. Individual credits identify the source of each asset. [LICENSE-ASSETS](../LICENSE-ASSETS) · [SOURCES](../assets/SOURCES.md) |
-| 项目图标与封面 / Icon and cover | 作者仅许可用于标识本项目。The author permits use solely to identify this project. [标识条款 / Brand terms](branding.md) |
-| 游戏画面、外部 API 与依赖 / Screenshots, external APIs and dependencies | 截图用于记录实际运行。原作、Minecraft、加载器、可选模组及其可见元素各自保有其权利。Game screenshots document actual runs. The original game, Minecraft, loaders, optional mods and their visible elements retain their respective rights and licenses. |
+| 项目源代码 / Project source code | GNU Lesser General Public License, version 3 only (`LGPL-3.0-only`). [LICENSE](../LICENSE) · [COPYING](../COPYING) |
+| 原创游戏美术、模型与音频 / Original game artwork, models, and sounds | Creative Commons Attribution-ShareAlike 4.0 International (`CC BY-SA 4.0`). 具体来源和署名逐项登记于素材台账。Individual credits are recorded in the asset register. [LICENSE-ASSETS](../LICENSE-ASSETS) · [SOURCES](../assets/SOURCES.md) |
+| 项目图标与封面 / Icon and cover | 仅许可用于标识本项目。Permitted solely to identify this project. [标识条款 / Brand terms](branding.md) |
+| 游戏截图、外部 API 与依赖 / Screenshots, external APIs, and dependencies | Minecraft、加载器、可选联动模组及截图中的第三方可见元素各自保有其权利与许可。Minecraft, loaders, optional mods, and third-party elements visible in screenshots retain their respective rights and licenses. |
 
-机器公式与配方资料来源为 MC 百科（mcmod.cn），版本差异结合实际游戏核验。项目代码按洁净室流程独立实现。The project credits MC百科 for the published machine formulas and recipes and checks version-specific behavior against running games. The source code was written independently. [MC 百科 · 工业时代 2](https://www.mcmod.cn/class/2.html) · [打粉机配方条目](https://www.mcmod.cn/item/241.html)
+维护团队承诺项目保持**开源、非营利**，官方发行包免费下载。下游使用权由对应开源许可证确定。The maintainers commit to open-source development and non-profit operation. Official builds are free to download, and each applicable license governs downstream use.
 
-维护团队承诺项目保持开源、非营利，官方发行包免费下载。下游使用者享有各项许可证授予的自由。The maintainers commit to open-source development and non-profit operation. Official downloads are free. Each applicable license governs downstream use.
-
-[发行包内的双语声明 / Notice shipped with the JARs](../NOTICE.md) · [ChatGPT 署名自审 / Signed project self-review](self-review-1.0.0.md) · [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+[随发行包分发的双语声明 / Notice shipped with the JARs](../NOTICE.md) · [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

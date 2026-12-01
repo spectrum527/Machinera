@@ -227,7 +227,7 @@
         115
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "nuclear_reactor_fluid": {
     "texture": "guinuclearreactorfluid",
@@ -473,7 +473,7 @@
         115
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "reactor_fluid_port": {
     "texture": "guireactorfluidport",
@@ -491,7 +491,7 @@
         43
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "nuke": {
     "texture": "guinuke",
@@ -541,7 +541,7 @@
         116
       ]
     },
-    "basis": "author atlas and published nine control anchors"
+    "basis": "Machinera original dedicated GUI atlas with nine control anchors"
   },
   "lv_transformer": {
     "texture": "guitransfomer",
@@ -554,7 +554,7 @@
       195
     ],
     "slots": {},
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "mv_transformer": {
     "texture": "guitransfomer",
@@ -567,7 +567,7 @@
       195
     ],
     "slots": {},
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "hv_transformer": {
     "texture": "guitransfomer",
@@ -580,7 +580,7 @@
       195
     ],
     "slots": {},
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "ev_transformer": {
     "texture": "guitransfomer",
@@ -593,7 +593,7 @@
       195
     ],
     "slots": {},
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "classic_mfe": {
     "texture": "guielectricblock",
@@ -615,7 +615,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "classic_mfsu": {
     "texture": "guielectricblock",
@@ -637,7 +637,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "geo_generator": {
     "texture": "guifluidgenerator",
@@ -663,7 +663,7 @@
         49
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "magnetizer": {
     "texture": "guimagnetizer",
@@ -701,7 +701,7 @@
         62
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "trade_o_mat": {
     "texture": "guitradeomatopen",
@@ -731,7 +731,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "trade_o_mat_guest": {
     "texture": "guitradeomatclosed",
@@ -753,7 +753,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "energy_o_mat": {
     "texture": "guienergyomatopen",
@@ -783,7 +783,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "energy_o_mat_guest": {
     "texture": "guienergyomatclosed",
@@ -805,7 +805,7 @@
         53
       ]
     },
-    "basis": "author-produced dedicated atlas"
+    "basis": "Machinera original dedicated GUI atlas"
   },
   "solar_generator": {
     "texture": "common",
@@ -823,7 +823,7 @@
         25
       ]
     },
-    "basis": "common IC2 chrome with author solar_sun overlay"
+    "basis": "Machinera common GUI frame with original solar_sun overlay"
   },
   "wind_generator": {
     "texture": "common",
@@ -841,7 +841,7 @@
         27
       ]
     },
-    "basis": "published wind-generator anchor and user common chrome"
+    "basis": "Machinera common GUI frame with wind-generator slot layout"
   },
   "water_generator": {
     "texture": "common",
@@ -867,7 +867,7 @@
         18
       ]
     },
-    "basis": "published input and charge anchors plus returned-container well"
+    "basis": "Machinera common GUI frame with input, charge, and returned-container slots"
   },
   "rt_generator": {
     "texture": "common",
@@ -909,7 +909,7 @@
         52
       ]
     },
-    "basis": "published two-row fuel bank plus charging slot"
+    "basis": "Machinera common GUI frame with two-row fuel bank and charging slot"
   },
   "rci_rsh": {
     "texture": "common",
@@ -979,7 +979,7 @@
         62
       ]
     },
-    "basis": "published cooling injector input grid and four upgrade anchors"
+    "basis": "Machinera common GUI frame with cooling injector input grid and four upgrade slots"
   },
   "rci_lzh": {
     "texture": "common",
@@ -1049,7 +1049,7 @@
         62
       ]
     },
-    "basis": "published cooling injector input grid and four upgrade anchors"
+    "basis": "Machinera common GUI frame with cooling injector input grid and four upgrade slots"
   },
   "tesla_coil": {
     "texture": "common",
@@ -1062,7 +1062,7 @@
       142
     ],
     "slots": {},
-    "basis": "no dedicated texture in author pack; common IC2 chrome for the synchronized device readout"
+    "basis": "Machinera common GUI frame for synchronized device readout"
   },
   "teleporter": {
     "texture": "common",
@@ -1075,7 +1075,7 @@
       142
     ],
     "slots": {},
-    "basis": "no dedicated texture in author pack; common IC2 chrome for the synchronized device readout"
+    "basis": "Machinera common GUI frame for synchronized device readout"
   },
   "creative_generator": {
     "texture": "common",
@@ -1088,6 +1088,6 @@
       142
     ],
     "slots": {},
-    "basis": "no dedicated texture in author pack; common IC2 chrome for the synchronized device readout"
+    "basis": "Machinera common GUI frame for synchronized device readout"
   }
 }

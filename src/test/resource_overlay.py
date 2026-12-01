@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "assets/mhera/build/p0-t4-fixture"
 PREFIX = "assets/mhera/build/p0-t4-fixture/"
 FILES = ["overlap.txt", "new-only.txt", "external-only.txt", "authored.png"]
-OLD_MODEL = "assets/ia2/models/block/build/p0-test.json"
+OLD_MODEL = "assets/legacy/models/block/build/p0-test.json"
 PRIVATE_TEXTURES = [
     "blocks/machine/build/p0-test.png", "items/build/p0-test.png",
     "blocks/wiring/cable/build/p0-test.png", "items/build/p0-test.png.mcmeta",
@@ -63,9 +63,9 @@ absent = dict.fromkeys(FILES)
 try:
     gradle("build")
     verify(absent)
-    with tempfile.TemporaryDirectory(prefix="ic2-p0-assets-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="mhera-p0-assets-") as temporary:
         external = Path(temporary)
-        argument = "-Pic2.legacyAssetsDir=" + str(external)
+        argument = "-Pmhera.legacyAssetsDir=" + str(external)
         gradle("build", argument)
         verify(absent)
         old_model = external / OLD_MODEL

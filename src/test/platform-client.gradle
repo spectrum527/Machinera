@@ -11,7 +11,7 @@ def runs = [:]
         sourceSet.set(sourceSets.gameTest)
         loadedMods.set([neoForge.mods.named('mhera').get(), neoForge.mods.named('mhera_gametest').get()])
         gameDirectory.set(directory)
-        systemProperty 'ic2.qa.clientAcceptance', 'true'
+        systemProperty 'mhera.qa.clientAcceptance', 'true'
         logLevel.set(Level.DEBUG)
         if (side == 'client') {
             programArguments.addAll '--username', 'P2Tester', '--width', '960', '--height', '600'
@@ -34,14 +34,14 @@ def runs = [:]
     runs[side] = task
 }
 
-def registrarSource = file('src/main/java/com/industrialage/ia2/platform/NeoForgeVersion.java')
+def registrarSource = file('src/main/java/com/machinera/mhera/platform/NeoForgeVersion.java')
 def protocolSource = rootProject.file(
-        'src/common/src/main/java/com/industrialage/ia2/network/EchoProtocol.java')
+        'src/common/src/main/java/com/machinera/mhera/network/EchoProtocol.java')
 def mismatchProtocol = '2'
 def productionProtocol = {
     def declaration = protocolSource.getText('UTF-8') =~ /public static final String VERSION\s*=\s*"([^"]+)";/
     if (!declaration.find()) {
-        throw new GradleException('Could not read the production IC2 protocol version')
+        throw new GradleException('Could not read the production Machinera protocol version')
     }
     declaration.group(1)
 }
@@ -54,7 +54,7 @@ def generateMismatch = tasks.register('generatePlatformPlayMismatch') {
         def source = registrarSource.getText('UTF-8')
         def declaration = 'event.registrar(EchoProtocol.VERSION)'
         if (source.count(declaration) != 1) {
-            throw new GradleException('Expected one IC2 payload registrar in the test input')
+            throw new GradleException('Expected one Machinera payload registrar in the test input')
         }
         def generated = mismatchSource.get().asFile
         generated.parentFile.mkdirs()
@@ -107,7 +107,7 @@ tasks.register('preparePlatformPlay') {
                 .collect { it.absolutePath }
         launch.verifiedJar = layout.buildDirectory.file('reports/platform-jar/result.json').get().asFile.absolutePath
         launch.mismatchClasses = stageMismatch.get().destinationDir.absolutePath
-        launch.registrarClass = 'com/industrialage/ia2/platform/NeoForgeVersion.class'
+        launch.registrarClass = 'com/machinera/mhera/platform/NeoForgeVersion.class'
         launch.protocols = [production: productionProtocol(), mismatch: mismatchProtocol]
         manifest.get().asFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(launch)) + '\n', 'UTF-8')
     }

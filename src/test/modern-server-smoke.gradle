@@ -24,8 +24,8 @@ neoForge.runs.create('modernServerSmoke') {
     sourceSet.set(sourceSets.modernSmoke)
     loadedMods.set([productionMod, fixtureMod])
     gameDirectory.set(directory)
-    systemProperty 'ic2.smoke.minecraft', project.ext.minecraftVersion
-    systemProperty 'ic2.smoke.neoforge', project.ext.neoForgeVersion
+    systemProperty 'mhera.smoke.minecraft', project.ext.minecraftVersion
+    systemProperty 'mhera.smoke.neoforge', project.ext.neoForgeVersion
 }
 def serverRun = tasks.named('runModernServerSmoke', JavaExec)
 def report = tasks.register('reportModernServerSmoke') {
@@ -93,7 +93,7 @@ serverRun.configure {
         new File(dir, 'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=world\nview-distance=2\nsimulation-distance=2\n'
         def runId = UUID.randomUUID().toString()
         new File(dir, 'run-id').text = runId
-        systemProperty 'ic2.smoke.runId', runId
+        systemProperty 'mhera.smoke.runId', runId
         def declared = allJvmArgs.findAll { it.startsWith('-Dfml.modFolders=') }
                 .collect { it.substring('-Dfml.modFolders='.length()) }
         if (environmentProperty.get().containsKey('MOD_CLASSES')) {

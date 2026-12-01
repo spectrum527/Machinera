@@ -57,7 +57,7 @@ class Server:
         self.process.stdin.flush()
 
     def require(self, name, *conditions, seconds=45):
-        marker = f"IC2_PLAYABLE_{name}"
+        marker = f"MHERA_PLAYABLE_{name}"
         command = f"execute {' '.join(conditions)} run say {marker}"
         timeout = time.monotonic() + seconds
         while time.monotonic() < timeout:
@@ -98,7 +98,7 @@ def boot(directory, command, phase):
         if process.returncode != 0:
             raise RuntimeError(f"{phase} exited with {process.returncode}. See {server.log}")
         text = server.log.read_text(encoding="utf-8", errors="replace")
-        parse_errors = [line for line in text.splitlines() if ("mhera:" in line or "ic2/" in line)
+        parse_errors = [line for line in text.splitlines() if ("mhera:" in line or "mhera/" in line)
                         and ("Parsing error" in line or "Couldn't parse" in line or "Failed to parse" in line)]
         if parse_errors:
             raise AssertionError("\n".join(parse_errors))

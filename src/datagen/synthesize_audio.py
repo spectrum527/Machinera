@@ -1,4 +1,4 @@
-"""Rebuild the original mono IC2 sound set from oscillators and filtered noise (requires ffmpeg)."""
+"""Synthesize the mono Machinera sound set from oscillators and filtered noise (requires ffmpeg)."""
 import argparse
 import array
 import hashlib

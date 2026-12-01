@@ -1,9 +1,13 @@
-# 注册对象与重绘纹理目录
+# 机电纪元 / Machinera 注册对象与纹理目录
 
-`REGISTRY-ART-CATALOG.csv` 将用户回交素材清单与修复版 1.2.4 实际注册表对照；每个命名空间 ID 只列一行。注册表记录于 2026-11-20，快照 SHA-256 为 `ebe12ca90ccc89216c94332390ecac41a8d7731081aae1d0cbcaac4462460370`。292 个方块 ID 与 552 个物品 ID 合并为 637 个不同 ID，其中 207 个同时具有方块和物品；与素材清单的 ID 集合完全一致。流体、实体和声音属于各自注册表，不因纹理文件增加方块或物品计数。
+`REGISTRY-ART-CATALOG.csv` 汇总了 `mhera:` 命名空间下的规划与已实现方块/物品对象及其对应纹理路径，每个命名空间 ID 占一行（记录于 2026-11-20，涵盖 292 个方块条目与 552 个物品条目，合并为 637 个独立 ID，其中 207 个同时具有方块与物品形态）。流体、实体与声音属于各自独立注册表，不计入方块或物品总数。
 
-`runtime_block_1_2_4` / `runtime_item_1_2_4` 记录参考发行包中的实际注册类型；`user_redraw_png_paths` 是用户回交 ZIP 中对应的资源，不是新增注册对象。多个面、不同朝向、工作态、作物阶段、电池图标和颜色共用同一行；多个 ID 也可共用一张纹理。`external_reference_only` 表示素材清单里记载的外部依赖，并非项目已采用或再分发的素材。回交 ZIP 不包含独立橡胶树叶纹理，该项另从空白画布新绘。
+CSV 字段说明（沿用历史表头列名以保持工具兼容）：
 
-`first_playable_target` 标记本轮目标的 39 项与额外的煤粉、铁粉；`energy_target`、`logistics_target` 和 `material_target` 分别标记扩展储电线缆、运输储罐和被动材料批次。其余行只是参考版已注册对象，不意味着本项目已实现、可造或可玩。静态 PNG 交付来源、作者许可和逐文件哈希见 [SOURCES.md](SOURCES.md) 与 [PRODUCTION-TEXTURES.csv](PRODUCTION-TEXTURES.csv)。
+- `registry_id`：`mhera:` 命名空间对象 ID。
+- `runtime_block_1_2_4` / `runtime_item_1_2_4`：该 ID 是否对应方块或物品形态。
+- `user_redraw_png_paths`：该对象在 `assets/mhera/textures/` 中对应的原创纹理路径列表；多朝向、工作态、作物阶段、电量档位与配色可归属同一行，多个 ID 亦可共享同一张纹理。
+- `external_reference_only`：仅记录外部可选联动标记，不代表项目包含或再分发外部资源。
+- `scope`：分批开发与资产交付范围标记，包括 `first_playable_target`、`energy_target`、`logistics_target`、`material_target` 等；标为 `observed_reference_only` 的条目属于规划储备列表，不代表当前版本已全部开放获取。
 
-当前版本的实际注册覆盖、生存配方与渠道由安装包验收单独登记。[0.1.0 注册与获取途径](../parity/evidence/world-program/registry/README.md)
+所有投产 PNG、GUI 布局、音效与百科资源的作者、许可与逐文件哈希见 [SOURCES.md](SOURCES.md) 与 [PRODUCTION-TEXTURES.csv](PRODUCTION-TEXTURES.csv)。

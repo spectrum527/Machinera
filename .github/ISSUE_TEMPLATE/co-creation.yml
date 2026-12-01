@@ -6,7 +6,7 @@ body:
     id: contribution
     attributes:
       label: 想参与的方向 / What would you like to work on?
-      description: 例如机器玩法、移植、重绘、文档或测试。 / For example, gameplay, ports, artwork, documentation or testing.
+      description: 例如机器玩法、多版本维护、原创美术、文档或测试。 / For example, gameplay, multi-version maintenance, original artwork, documentation or testing.
     validations:
       required: true
   - type: textarea

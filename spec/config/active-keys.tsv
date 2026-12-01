@@ -9,7 +9,7 @@ balance/energyRetainedInStorageBlockDrops	Float64	0.8	SERVER	0..1	符合条件�
 balance/massFabricatorTier	Int32	3	SERVER	int32	质量制造机的用电档位
 balance/matterFabricatorTier	Int32	3	SERVER	int32	物质制造机的用电档位
 balance/uuEnergyFactor	Float32	1.0	SERVER	finite32	UU 生产能耗倍率
-balance/recyclerBlacklist	List<String>	["minecraft:glass_pane","minecraft:stick","minecraft:snowball","minecraft:snow","minecraft:snow_block","ic2:wooden_scaffold"]	SERVER	recipe_inputs	回收排除项，白名单为空时使用
+balance/recyclerBlacklist	List<String>	["minecraft:glass_pane","minecraft:stick","minecraft:snowball","minecraft:snow","minecraft:snow_block","mhera:wooden_scaffold"]	SERVER	recipe_inputs	回收排除项，白名单为空时使用
 balance/recyclerWhitelist	List<String>	[]	SERVER	recipe_inputs	回收允许项，非空时只接受匹配项
 balance/watermillAutomation	Bool	false	SERVER	bool	水力发电机水槽可由自动化操作
 balance/euPerChunk	Float32	1.0	SERVER	finite32	区块加载器维持每个区块的 EU/t
@@ -36,14 +36,14 @@ balance/energy/fluidconversion/heatExchangerLava	Float32	1.0	SERVER	finite32	熔
 balance/energy/fluidconversion/heatExchangerHotCoolant	Float32	1.0	SERVER	finite32	冷却液换热的 HU/mB 相对倍率
 balance/energy/fluidconversion/heatExchangerWater	Float32	1.0	SERVER	finite32	水换热的 HU/mB 相对倍率
 balance/energy/FluidReactor/outputModifier	Float32	1.0	SERVER	finite32	流体反应堆热输出倍率
-balance/steamRepressurizer/steamPerSteam	Int32	16	SERVER	int32	消耗 10 mB 普通 IC2 蒸汽的标准蒸汽产量（mB）
-balance/steamRepressurizer/steamPerSuperSteam	Int32	32	SERVER	int32	消耗 10 mB 过热 IC2 蒸汽的标准蒸汽产量（mB）
+balance/steamRepressurizer/steamPerSteam	Int32	16	SERVER	int32	消耗 10 mB 普通蒸汽的标准蒸汽产量（mB）
+balance/steamRepressurizer/steamPerSuperSteam	Int32	32	SERVER	int32	消耗 10 mB 过热蒸汽的标准蒸汽产量（mB）
 balance/fermenter/need_amount_biomass_per_run	Int32	20	SERVER	int32	每轮发酵消耗的生物质（mB）
 balance/fermenter/output_amount_biogas_per_run	Int32	400	SERVER	int32	每轮发酵产出的沼气（mB）
 balance/fermenter/hU_per_run	Int32	4000	SERVER	int32	每轮发酵消耗的热量（HU）
 balance/fermenter/biomass_per_fertilizier	Int32	500	SERVER	int32	累计产出一份肥料所需处理的生物质（mB）
-balance/uu-values/predefined/ic2:iridium_ore	Float64	12000.0	SERVER	finite64	每件铱矿的初始相对 UU 价值（圆石为 1）
-balance/uu-values/predefined/ic2:iridium_shard	Float64	1333.0	SERVER	finite64	每件铱碎片的初始相对 UU 价值（圆石为 1）
+balance/uu-values/predefined/mhera:iridium_ore	Float64	12000.0	SERVER	finite64	每件铱矿的初始相对 UU 价值（圆石为 1）
+balance/uu-values/predefined/mhera:iridium_shard	Float64	1333.0	SERVER	finite64	每件铱碎片的初始相对 UU 价值（圆石为 1）
 recipes/ignoreInvalidRecipes	Bool	false	SERVER	bool	处理不合法配方时允许跳过
 misc/hideSecretRecipes	Bool	true	SERVER	bool	隐藏带保密标记的配方
 misc/allowBurningScrap	Bool	true	SERVER	bool	废料可以用作燃料
