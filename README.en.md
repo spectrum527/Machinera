@@ -25,13 +25,19 @@ The One Probe, JEI / EMI, Jade / WTHIT, and Curios are optional. Information mod
 
 ## Era Mod Ecosystem
 
-Machinera (`mhera`) serves as the industrial and EU energy foundation for the Era ecosystem:
+Machinera (`mhera`) provides the industrial and EU energy foundation for these add-on mods:
 
-- **Ecolera (`ecera`)**: Renewable energy and large-scale industrial expansion
-- **Transitera (`trera`)**: Ocean smart shipping and electric cargo drone logistics
-- **Monetera (`mnera`)**: Industrial minting, banking, and dynamic macroeconomics
-- **Computera (`cpera`)**: Industrial computing and automation
-- **Wikiera (`wikiera`)**: Interactive in-game encyclopedia and engineering handbook engine
+| Add-on mod | Gameplay and integration | Current progress |
+| --- | --- | --- |
+| [Monetera (`mnera`)](https://github.com/Alexme9125/Monetera) | Original business management and strategy gameplay, including industrial minting, banking, and a dynamic economy | Basically playable |
+| [Transitera (`trera`)](https://github.com/spectrum527/Transitera) | Original entity-based logistics, including automated cargo ships and electric cargo drones | Basically playable |
+| 农厨纪元 (farming and kitchen) | Central-kitchen production lines for prepared dishes, with Farmer's Delight integration | In development |
+| [Ecolera (`ecera`)](https://github.com/Alexme9125/Ecolera) | Advanced solar gameplay inspired by the classic IndustrialCraft² add-on, plus original advanced clean-energy systems | Actively maintained |
+| 动力纪元 (power) | Integration with the Create mod | Planned |
+| 冒险纪元 (adventure) | Integrates industry into progression through adventure mods | Planned |
+| [Wikiera (`wikiera`)](https://github.com/spectrum527/Wikiera) | An in-game encyclopedia for Machinera and all existing add-ons | Actively maintained |
+
+**Note:** “Basically playable” indicates an earlier stage than “actively maintained”: balancing or some mechanics are still incomplete, and gameplay may not yet be smooth.
 
 ## License and notice
 
