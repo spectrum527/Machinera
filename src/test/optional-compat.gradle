@@ -27,7 +27,7 @@ neoForge.runs.create('optionalCompat') {
     sourceSet.set(sourceSets.optionalCompat)
     loadedMods.set([fixtureMod])
     gameDirectory.set(directory)
-    systemProperty 'ic2.compat.mode', compatMode
+    systemProperty 'mhera.compat.mode', compatMode
 }
 tasks.named('runOptionalCompat', JavaExec) {
     timeout.set(Duration.ofMinutes(3))

@@ -1,4 +1,4 @@
-"""Install the exact IC2 and fixture JARs into a fresh, loopback-only Forge test instance."""
+"""Install the exact Machinera and fixture JARs into a fresh, loopback-only Forge test instance."""
 
 import argparse
 from pathlib import Path
@@ -43,7 +43,7 @@ def main():
     log = run / "run.log"
     with log.open("wb") as output:
         subprocess.run(
-            [str(args.java), "-Xmx2G", f"-Dic2.compat.mode={args.mode}", f"@{launcher}", "nogui"],
+            [str(args.java), "-Xmx2G", f"-Dmhera.compat.mode={args.mode}", f"@{launcher}", "nogui"],
             cwd=run,
             stdout=output,
             stderr=subprocess.STDOUT,

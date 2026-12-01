@@ -18,8 +18,7 @@ def targetEntries = [:]
         }
     }
 }
-def requestedTarget = providers.gradleProperty('ic2.testTarget')
-        .orElse(providers.gradleProperty('ia2.testTarget'))
+def requestedTarget = providers.gradleProperty('mhera.testTarget')
 def targets = requestedTarget.isPresent() ? [requestedTarget.get()] : targetEntries.keySet().sort()
 if (targets.isEmpty() || targets.any { !targetEntries.containsKey(it) }) {
     throw new GradleException("Unknown or empty test targets: ${targets}")
@@ -38,28 +37,28 @@ def junit = tasks.named('test', Test) {
     outputs.doNotCacheIf('JUnit evidence must come from the current run') { true }
     doFirst {
         delete reports.junitXml.outputLocation
-        systemProperty 'ia2.targets', targets.join(',')
+        systemProperty 'mhera.targets', targets.join(',')
         targets.each { target ->
             def entry = targetEntries[target]
             def platform = entry.project
             def loaderVersion = entry.loader == 'forge'
                     ? platform.ext.forgeVersion
                     : platform.ext.neoForgeVersion
-            systemProperty "ia2.target.${target}.jar", targetJarTask(entry).get()
+            systemProperty "mhera.target.${target}.jar", targetJarTask(entry).get()
                     .archiveFile.get().asFile.absolutePath
-            systemProperty "ia2.target.${target}.loader", entry.loader
-            systemProperty "ia2.target.${target}.loaderVersion", loaderVersion
+            systemProperty "mhera.target.${target}.loader", entry.loader
+            systemProperty "mhera.target.${target}.loaderVersion", loaderVersion
             if (entry.loader == 'neoforge') {
-                systemProperty "ia2.target.${target}.neoForgeVersion", platform.ext.neoForgeVersion
+                systemProperty "mhera.target.${target}.neoForgeVersion", platform.ext.neoForgeVersion
             }
         }
     }
     finalizedBy 'requireJUnitExecution'
     dependsOn targetVerifyDeps
-    systemProperty 'ia2.testClassesDirs', testClassesDirs.asPath
-    systemProperty 'ic2.activeKeysTable', rootProject.file('spec/config/active-keys.tsv').absolutePath
-    systemProperty 'ic2.modVersion', rootProject.version.toString()
-    systemProperty 'ic2.notice', rootProject.file('NOTICE.md').absolutePath
+    systemProperty 'mhera.testClassesDirs', testClassesDirs.asPath
+    systemProperty 'mhera.activeKeysTable', rootProject.file('spec/config/active-keys.tsv').absolutePath
+    systemProperty 'mhera.modVersion', rootProject.version.toString()
+    systemProperty 'mhera.notice', rootProject.file('NOTICE.md').absolutePath
 }
 def advancementResources = tasks.register('verifyAdvancementResources', Exec) {
     group = 'verification'

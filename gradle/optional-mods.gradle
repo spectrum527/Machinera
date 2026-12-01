@@ -1,5 +1,5 @@
 // Pin the publishers' Modrinth version IDs. Both APIs are compile-only; no third-party
-// JAR goes into the production runtime classpath or the IC2 distribution.
+// JAR goes into the production runtime classpath or the Machinera distribution.
 def versions = [
         '1.19.2': [top: 'KCnKC3d7', curios: 'uUAY30IE', jade: 'kp0HjPre', wthit: 'FuMynGus', jei: 'yr59GtS6', emiSlug: 'emi', emi: 'lvh62wOB'],
         '1.21.1': [top: 'kxB9y8zd', curios: 'KJsZIQrT', jade: 'eYz2YBGT', wthit: 'xmRpwbgr', jei: 'lDv3cHMp', emiSlug: 'emi', emi: '5sIPA1To'],
@@ -36,13 +36,13 @@ dependencies {
     compileOnly("maven.modrinth:${versions.emiSlug}:${versions.emi}") { transitive = false }
 }
 
-ext.compatMode = providers.gradleProperty('ic2.compat.mode').getOrElse('both')
+ext.compatMode = providers.gradleProperty('mhera.compat.mode').getOrElse('both')
 ext.compatModFiles = { String target ->
     def prefixes = [none: [], top: ['theoneprobe', 'the-one-probe'], curios: ['curios'],
                     both: ['theoneprobe', 'the-one-probe', 'curios']][compatMode]
     if (prefixes == null) throw new GradleException("Unknown compat mode ${compatMode}")
     if (prefixes.empty) return []
-    def vendor = providers.gradleProperty('ic2.compat.mods')
+    def vendor = providers.gradleProperty('mhera.compat.mods')
     def files = vendor.isPresent()
             ? fileTree(rootProject.file(vendor.get())).matching { include "${target}/*.jar" }.files
             : configurations.compatTestMods.files

@@ -28,9 +28,9 @@ class Development:
 
     def run(self, phase, directory, log):
         settings = self.config["smoke" if phase == "smoke" else "world"]
-        jvm = [arg for arg in settings["jvm"] if not arg.startswith("-Dic2.qa.worldPhase=")]
+        jvm = [arg for arg in settings["jvm"] if not arg.startswith("-Dmhera.qa.worldPhase=")]
         if phase != "smoke":
-            jvm.append("-Dic2.qa.worldPhase=" + phase)
+            jvm.append("-Dmhera.qa.worldPhase=" + phase)
         args = [settings["java"], *jvm, "-cp", settings["classpath"], settings["main"], *settings["args"]]
         return java_process(args, directory, log, {**os.environ, **settings["env"]})
 

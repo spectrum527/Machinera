@@ -54,7 +54,7 @@ def world(directory, launch=None):
     server_setup(directory, 0)
     run = str(uuid.uuid4())
     (directory / "run-id").write_text(run)
-    pack = directory / "world/datapacks/ic2-platform-qa"
+    pack = directory / "world/datapacks/mhera-platform-qa"
     pack.mkdir(parents=True)
     write_json(pack / "pack.mcmeta", {"pack": {"pack_format": 10, "description": "External Forge QA tags"}})
     for kind in ("blocks", "items"):

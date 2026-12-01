@@ -32,7 +32,7 @@ def spawn(directory, side, port, manifest, rejecting=None):
     env = {key: value for key, value in os.environ.items() if key in keep or key.startswith(("LC_", "MESA_"))}
     env.update(launch["env"])
     classpath = launch["classpath"]
-    jvm = [arg for arg in launch["jvm"] if not arg.startswith("-Dic2.qa.clientPort=")]
+    jvm = [arg for arg in launch["jvm"] if not arg.startswith("-Dmhera.qa.clientPort=")]
     if rejecting:
         original, variant = (manifest[key] for key in ("productionClasses", "mismatchClasses"))
         ids = env["MOD_CLASSES"].split(os.pathsep)
@@ -49,8 +49,8 @@ def spawn(directory, side, port, manifest, rejecting=None):
         classpath = os.pathsep.join(variant if entry == original else entry
                                      for entry in classpath.split(os.pathsep))
     if rejecting == "server":
-        jvm.append("-Dic2.qa.acceptOlderServer=true")
-    args = [launch["java"], *jvm, f"-Dic2.qa.clientPort={port}", "-cp", classpath,
+        jvm.append("-Dmhera.qa.acceptOlderServer=true")
+    args = [launch["java"], *jvm, f"-Dmhera.qa.clientPort={port}", "-cp", classpath,
             launch["main"], *launch["args"]]
     with (directory / f"{side}.log").open("wb") as log:
         return subprocess.Popen(args, cwd=directory / side, env=env, stdin=subprocess.PIPE,
@@ -248,7 +248,7 @@ def mismatch(client, manifest, rejecting):
     rejection = [line for line in lines if f"rejected their {peer} side version number" in line
                  and "during listping" not in line and all(channel in line for channel in channels)]
     if not rejection or not any(f"Terminating connection with {peer}, mismatched mod list" in line for line in lines):
-        raise AssertionError(f"The {rejecting} did not reject both IC2 channels during the handshake")
+        raise AssertionError(f"The {rejecting} did not reject both Machinera channels during the handshake")
     for channel in channels:
         if f"Channel '{channel}' : Version test of '{incoming}' from {peer} : REJECTED" not in debug[rejecting]:
             raise AssertionError(f"Missing incoming protocol {incoming} for {channel} on {rejecting}")

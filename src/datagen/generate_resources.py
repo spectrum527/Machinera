@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the first playable IC2 resource/data pack for a specific game version.
+"""Generate the first playable Machinera resource/data pack for a specific game version.
 
 Models reference the authored textures in assets/. Machine families, the measured
 repair recipe book, Classic crafting layouts and loot data are versioned inputs.
@@ -651,7 +651,7 @@ for name,biomes,step in [('tin_ore','#minecraft:is_overworld','underground_ores'
     data(loader + '/biome_modifier/add_' + name, {'type':loader + ':add_features','biomes':biomes,'features':mod(name),'step':step})
 
 repo = Path(__file__).resolve().parents[2]
-# The game stitches legacy IC2 sprite names only when its atlas definition explicitly includes them.
+# The game stitches Machinera sprite names only when its atlas definition explicitly includes them.
 # Since Minecraft 26 the item atlas is separate; block models used in inventories keep block sprites.
 if not forge:
     blocks = {"type":"minecraft:directory", "source":"blocks", "prefix":"blocks/"}

@@ -14,7 +14,7 @@
 
 ## §2 注册阶段、句柄与目标端验收
 
-三个目标均识别 `block` 和 `item`，分别对应 `minecraft:block` 和 `minecraft:item`。版本层把完整的 `RegistryFacade.Id` 映射到对应表的键，核对 `Kind` 的类型令牌，并将 `DeferredRegister` 接到 mod 事件总线，由它承接匹配该表的 `RegisterEvent`。宿主类型与句柄留在版本层及其开发夹具。登记队列、订阅和中立句柄归实例持有，不以静态可变表共享。测试可用同一 `ic2:` ID 登记方块与放置它的 `BlockItem`。
+三个目标均识别 `block` 和 `item`，分别对应 `minecraft:block` 和 `minecraft:item`。版本层把完整的 `RegistryFacade.Id` 映射到对应表的键，核对 `Kind` 的类型令牌，并将 `DeferredRegister` 接到 mod 事件总线，由它承接匹配该表的 `RegisterEvent`。宿主类型与句柄留在版本层及其开发夹具。登记队列、订阅和中立句柄归实例持有，不以静态可变表共享。测试可用同一 `mhera:` ID 登记方块与放置它的 `BlockItem`。
 
 | 可观察阶段 | 调用与结果 |
 | --- | --- |

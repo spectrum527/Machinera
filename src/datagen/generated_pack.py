@@ -42,7 +42,7 @@ def publish(staged, destination):
         elif any(destination.iterdir()):
             # Gradle can prune tracked outputs at the start of another task, including our marker.
             # Only the conventional generated build folder may recover by adopting its JSON files.
-            if not (destination.name in ("mhera-resources", "ic2-resources") and destination.parent.name == "generated"):
+            if not (destination.name == "mhera-resources" and destination.parent.name == "generated"):
                 raise SystemExit("Choose an empty directory for the generated pack")
             previous = set()
         else:

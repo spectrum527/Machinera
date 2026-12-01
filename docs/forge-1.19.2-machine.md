@@ -1,6 +1,6 @@
 # Forge 1.19.2 首台机器与能量图验收
 
-Forge 43.5.0 / Java 17 已对齐现代分支的首台机器节点。四个通用生产文件、三个契约测试文件和组件规格在本分支、1.21.1 机器提交 `741f773`、26.1.2 的 `b496f51` 和 26.2 的 `5e7687c` 具有相同的 Git blob。Forge 使用自己的原生方块实体、熔炉燃料查询和 NBT 读写。[现代机器交接](https://github.com/spectrum527/ic2/blob/741f773/docs/machine-foundation.md) · [Forge 宿主契约](../spec/machines/forge-1.19.2.md)
+Forge 43.5.0 / Java 17 已对齐现代分支的首台机器节点。四个通用生产文件、三个契约测试文件和组件规格在本分支、1.21.1 机器提交 `741f773`、26.1.2 的 `b496f51` 和 26.2 的 `5e7687c` 具有相同的 Git blob。Forge 使用自己的原生方块实体、熔炉燃料查询和 NBT 读写。[现代机器交接](https://github.com/spectrum527/Machinera/blob/741f773/docs/machine-foundation.md) · [Forge 宿主契约](../spec/machines/forge-1.19.2.md)
 
 | 已交付任务 | 验收范围 |
 |---|---|

@@ -74,7 +74,7 @@ def resource_checks(client):
     asset = pack / "assets/mhera/status/client.json"
     asset.parent.mkdir(parents=True)
     (pack / "pack.mcmeta").write_text(json.dumps(
-        {"pack": {"pack_format": 34, "description": "IC2 P2 acceptance"}}))
+        {"pack": {"pack_format": 34, "description": "Machinera P2 acceptance"}}))
     for action, data, expected, label in [
         ("pack-on", '{"message":"Copper resource"}', "Copper resource", "external-pack"),
         ("pack-refresh", '{"message":42}', "Copper resource", "invalid-resource-retains-old"),

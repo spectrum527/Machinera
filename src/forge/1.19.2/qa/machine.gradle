@@ -58,16 +58,16 @@ tasks.register('runPackagedWater', Exec) {
     group = 'verification'
     description = 'Checks turbine output, natural water connections and a saved world in installed Forge.'
     dependsOn 'reobfJar', 'reobfQaFixtureJar'
-    def server = providers.gradleProperty('ic2.compat.forgeServer')
+    def server = providers.gradleProperty('mhera.compat.forgeServer')
     def runRoot = layout.buildDirectory.dir('run/packaged-water')
     def production = tasks.named('reobfJar', Jar).flatMap { it.archiveFile }
     def fixture = tasks.named('reobfQaFixtureJar', Jar).flatMap { it.archiveFile }
     def java = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
     doFirst {
         if (!server.isPresent()) {
-            throw new GradleException('Set -Pic2.compat.forgeServer to your installed Forge 43.5.0 server.')
+            throw new GradleException('Set -Pmhera.compat.forgeServer to your installed Forge 43.5.0 server.')
         }
-        commandLine providers.gradleProperty('ic2.python').getOrElse('python3'),
+        commandLine providers.gradleProperty('mhera.python').getOrElse('python3'),
                 rootProject.file('src/forge/1.19.2/qa/packaged_water.py'),
                 '--server', rootProject.file(server.get()), '--output', runRoot.get().asFile,
                 '--java', java.get().executablePath.asFile,

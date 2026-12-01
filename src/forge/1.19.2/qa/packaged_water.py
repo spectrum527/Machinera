@@ -49,7 +49,7 @@ def test_world(args, root, launcher, label, phases, biome=None):
         log = world / (phase + ".log")
         with log.open("wb") as output:
             subprocess.run(
-                [args.java, "-Xmx1400M", "-XX:ActiveProcessorCount=3", "-Dic2.qa.waterPhase=" + phase,
+                [args.java, "-Xmx1400M", "-XX:ActiveProcessorCount=3", "-Dmhera.qa.waterPhase=" + phase,
                  "@" + str(launcher), "nogui"],
                 cwd=world, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
                 check=True, timeout=240,

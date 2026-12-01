@@ -1,0 +1,48 @@
+package com.machinera.mhera.forge.qa;
+
+import com.machinera.mhera.windtest.WindKineticChecks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/** Runs the real player-assembled wind to kinetic generator to storage line. */
+@GameTestHolder("mhera_qa")
+@PrefixGameTestTemplate(false)
+public final class WindKineticGameTests {
+    private WindKineticGameTests() {}
+
+    /** Checks both available and delivered KU, swept clearance, orientation and recovery. */
+    @GameTest(template = "smoke", batch = "wind", timeoutTicks = 250)
+    public static void playerAssembledWindLine(GameTestHelper helper) {
+        var near = helper.absolutePos(BlockPos.ZERO);
+        var pos = new BlockPos((near.getX() & ~15) + 167, 200, (near.getZ() & ~15) + 167);
+        var checks =
+                new WindKineticChecks(
+                        id ->
+                                ForgeRegistries.BLOCKS.getValue(
+                                        ResourceLocation.fromNamespaceAndPath("mhera", id)),
+                        id ->
+                                ForgeRegistries.ITEMS.getValue(
+                                        ResourceLocation.fromNamespaceAndPath("mhera", id)),
+                        (name, ok) -> {
+                            if (!ok) helper.fail(name);
+                        },
+                        pos);
+        checks.start(helper.getLevel(), FakePlayerFactory.getMinecraft(helper.getLevel()), false);
+        tick(helper, checks);
+    }
+
+    private static void tick(GameTestHelper helper, WindKineticChecks checks) {
+        helper.runAfterDelay(
+                1,
+                () -> {
+                    if (checks.tick(helper.getLevel())) helper.succeed();
+                    else tick(helper, checks);
+                });
+    }
+}

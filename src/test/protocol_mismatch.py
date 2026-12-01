@@ -58,7 +58,7 @@ def await_incompatible(run, timeout):
         if run.client.poll() is not None or run.server.poll() is not None:
             raise RuntimeError("A process exited before establishing the incompatible-handshake result")
         time.sleep(0.25)
-    raise TimeoutError("The client did not report both IC2 protocol mismatches")
+    raise TimeoutError("The client did not report both Machinera protocol mismatches")
 
 
 def verify_incompatible(run, evidence):

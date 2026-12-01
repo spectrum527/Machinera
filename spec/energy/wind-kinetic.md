@@ -2,9 +2,9 @@
 
 ## §1 装配、朝向与能量
 
-风力动能发生机（`ic2:wind_kinetic_generator`）的转子槽接受一枚合格转子。转子安装、换下或取出后，服务器的装配状态、界面中的库存和客户端所见的转子应一致。转子种类、数量与已有物品数据随存档恢复，机器朝向也应保留。装好转子后，叶片在轮面一侧，唯一的 KU 输出面在机器背对转子的一侧。换向后两面随机器一起转向。
+风力动能发生机（`mhera:wind_kinetic_generator`）的转子槽接受一枚合格转子。转子安装、换下或取出后，服务器的装配状态、界面中的库存和客户端所见的转子应一致。转子种类、数量与已有物品数据随存档恢复，机器朝向也应保留。装好转子后，叶片在轮面一侧，唯一的 KU 输出面在机器背对转子的一侧。换向后两面随机器一起转向。
 
-把动能发电机（`ic2:kinetic_generator`）的动能输入面对准风力动能发生机的输出面，再在发电机的电力输出侧接有余量且电压匹配的 EU 接收器。动能发电机以 4 KU 换算 1 EU。旧式风力发电机（`ic2:wind_generator`）是直接输出 EU 的独立设备，已有独立的高度、障碍和储量样本。[动能发电机](https://www.mcmod.cn/item/8501.html) · [连接面实例](https://www.mcmod.cn/post/992.html) · [直接 EU 风机样本](../registry/wind-and-travel.json)
+把动能发电机（`mhera:kinetic_generator`）的动能输入面对准风力动能发生机的输出面，再在发电机的电力输出侧接有余量且电压匹配的 EU 接收器。动能发电机以 4 KU 换算 1 EU。旧式风力发电机（`mhera:wind_generator`）是直接输出 EU 的独立设备，已有独立的高度、障碍和储量样本。[动能发电机](https://www.mcmod.cn/item/8501.html) · [连接面实例](https://www.mcmod.cn/post/992.html) · [直接 EU 风机样本](../registry/wind-and-travel.json)
 
 ## §2 转子与风况
 

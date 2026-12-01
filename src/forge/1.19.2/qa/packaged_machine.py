@@ -31,15 +31,15 @@ class Installed:
         for mod, path in self.inputs.items():
             with zipfile.ZipFile(path) as jar:
                 files = set(jar.namelist())
-                is_fixture = any(name.startswith("com/industrialage/ia2/forge/qa/") for name in files)
-                machine = "com/industrialage/ia2/machine/FuelGeneratorBlockEntity.class" in files
+                is_fixture = any(name.startswith("com/machinera/mhera/forge/qa/") for name in files)
+                machine = "com/machinera/mhera/machine/FuelGeneratorBlockEntity.class" in files
                 if is_fixture != (mod == "mhera_qa") or machine != (mod == "mhera"):
                     raise AssertionError(f"Mixed or incomplete JAR {path.name}")
             shutil.copyfile(path, self.files[mod])
 
     def run(self, phase, directory, log):
         shutil.copyfile(self.eula, directory / "eula.txt")
-        return java_process([self.java, "-Xmx1400M", "-Dic2.qa.worldPhase=" + phase,
+        return java_process([self.java, "-Xmx1400M", "-Dmhera.qa.worldPhase=" + phase,
                              "@" + str(self.args), "nogui"], directory, log)
 
     def verify(self, observation):

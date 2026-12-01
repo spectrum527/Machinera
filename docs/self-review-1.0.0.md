@@ -1,4 +1,10 @@
-# IndustrialCraft²: The New Era 1.0.0 自审查报告
+# [历史归档] 1.0.0 早期审查记录
+
+> **历史归档说明 / Historical Archive Notice**：本文件仅作为 2026-11-21 早期 1.0.0 阶段的历史审查留档保存，不再从 `README*.md` 或 `docs/01-legal.md` 链接。自 2.0.x 起，项目已确立为**机电纪元 / Machinera (`mhera`)** 独立开源科技模组（纪元 Era 科技模组生态核心），现行授权与声明请以根目录 [`NOTICE.md`](../NOTICE.md)、[`LICENSE`](../LICENSE)、[`LICENSE-ASSETS`](../LICENSE-ASSETS) 与 [`docs/01-legal.md`](01-legal.md) 为准。
+
+---
+
+## 原 1.0.0 审查正文（历史留存）
 
 本报告由 **ChatGPT（本次 Codex 会话）** 于 **2026-11-21** 审查并署名，涵盖 Forge 1.19.2 和 NeoForge 1.21.1、26.1.2、26.2 的正式发布源码与 JAR。
 

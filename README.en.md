@@ -4,43 +4,60 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-**Machinera (`mhera`)** is an independent community clean-room electromechanical industrial mod for Minecraft featuring EU power networks, machines, logistics, and nuclear technology.
+**Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod that combines faithful restoration of classic IC2 core gameplay with extensive original mechanics, covering EU power networks, processing machines, pipe logistics, and nuclear technology.
 
 ## Download and install
 
-**The current stable release is 2.0.0 (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance’s `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
+**The current stable release is 2.0.1 (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.0.1.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.0.1.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.0.1.jar` |
 
-Gameplay starts with your first machine and a coal-fired generator. To get rubber, look for rubber trees, a distinct tree added by the mod. See the player guide linked here, or check MC百科 (linked in the credits below) for more guidance. [Player guide and wiring examples](docs/first-playable.en.md)
+Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
-Fit an extraction or injection nozzle to any item or fluid pipe. Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md)
+Fit an extraction or injection nozzle to any item or fluid pipe. Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. See [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md).
 
-The One Probe and Curios are optional. The One Probe shows the energy held in a machine and the contents of its tanks. Curios adds a back slot so you can wear a battery pack or electric jetpack on your back and charge it by standing on a charge pad of the matching tier. [Integration behavior and tests](spec/platform/optional-integrations.md)
+The One Probe, JEI / EMI, Jade / WTHIT, and Curios are optional. Information mods display a machine's stored EU and tank fluid levels. Curios adds a back slot so you can wear a battery pack or electric jetpack on your back and charge it by standing on a charge pad of the matching tier. See [Integration behavior and tests](spec/platform/optional-integrations.md).
 
-## Source, artwork and authorization
+## Era Mod Ecosystem
 
-The project implementation was rewritten entirely under clean-room principles. The specification team recorded observable inputs, outputs and edge cases. Developers and testers independently wrote the implementation and assertions from those specifications. Comparison with three reference codebases and review of the matches found no evidence of copied implementation code from the original mod or the repair project. The author redrew the game artwork. In-game variants include tints and equipment layers derived from those redraws. [First-release self-review signed by ChatGPT](docs/self-review-1.0.0.md) · [Asset credits](assets/SOURCES.md)
+Machinera (`mhera`) serves as the industrial and EU energy foundation for the Era ecosystem:
 
-The project credits **MC百科 (mcmod.cn)** as the public reference for machine formulas and recipes. Its editors document machine parameters, processing conditions, ingredients and outputs. We wrote the implementation independently and checked version-specific behavior in running game instances. [MC百科’s IndustrialCraft² entry](https://www.mcmod.cn/class/2.html) · [Macerator recipes](https://www.mcmod.cn/item/241.html)
+- **Ecolera (`ecera`)**: Renewable energy and large-scale industrial expansion
+- **Transitera (`trera`)**: Ocean smart shipping and electric cargo drone logistics
+- **Monetera (`mnera`)**: Industrial minting, banking, and dynamic macroeconomics
+- **Computera (`cpera`)**: Industrial computing and automation
+- **Wikiera (`wikiera`)**: Interactive in-game encyclopedia and engineering handbook engine
 
-**The project has received no written authorization from the rights holders of the original IndustrialCraft².** Project source code is licensed under LGPL-3.0-only. The author’s redrawn game artwork is licensed under CC BY-SA 4.0. The author permits the icon and cover to be used solely to identify this project. [Rights notice](NOTICE.md) · [Code license](LICENSE) · [Game asset license](LICENSE-ASSETS) · [Brand terms](docs/branding.md)
+## License and notice
 
-## Contribute
+Machinera is independently developed and maintained by its community and has **no commercial or official affiliation with the rights holders of IndustrialCraft²**.
 
-The maintainers are committed to keeping the project **open source and non-profit**. Official builds are free to download. Pull requests are welcome. If you would like to maintain a port, contribute artwork, write documentation or help test the mod, you can apply to collaborate. When reporting a bug, include your Minecraft and loader versions, the steps to reproduce it and what happened. [Report an issue](https://github.com/spectrum527/Machinera/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/Machinera/compare) · [Apply to collaborate](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+- **Source code**: Licensed under **LGPL-3.0-only** ([LICENSE](LICENSE) · [COPYING](COPYING)).
+- **Original game artwork and resources**: Licensed under **CC BY-SA 4.0** ([LICENSE-ASSETS](LICENSE-ASSETS) · [Asset credits](assets/SOURCES.md)).
+- **Project icon and cover**: Permitted solely to identify this project ([Brand terms](docs/branding.md)).
+- **Rights and attribution notice**: See [NOTICE.md](NOTICE.md) (bundled in every release JAR).
 
-The three NeoForge targets build from `main`. Forge 1.19.2 lives on the separate `1.19.2` branch. Run the matching command from the root of that branch. On Windows, use `gradlew.bat`. [NeoForge release source](https://github.com/spectrum527/Machinera/tree/v1.0.10) · [Forge release source](https://github.com/spectrum527/Machinera/tree/v1.0.10-forge-1.19.2)
+## Contribute and build from source
+
+The maintainers are committed to keeping the project **open source and non-profit**. Official builds are free to download. Pull requests are welcome. If you would like to contribute gameplay, multi-version maintenance, original artwork, documentation, or testing, you can apply to collaborate. When reporting a bug, include your Minecraft and loader versions, the steps to reproduce it, and what happened.
+
+[Report an issue](https://github.com/spectrum527/Machinera/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/Machinera/compare) · [Apply to collaborate](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+
+All four targets (Forge 1.19.2, NeoForge 1.21.1, NeoForge 26.1.2, and NeoForge 26.2) are maintained in a single unified Gradle build on the `main` branch. Run the following commands from the repository root (on Windows, use `gradlew.bat`):
 
 ```sh
-# main — build the three NeoForge JARs
-./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
+# Format, run static gates, and execute unit tests
+./gradlew spotlessApply check
 
-# 1.19.2 — build the reobfuscated Forge JAR
+# Build all four release JARs (three NeoForge targets + reobfuscated Forge 1.19.2)
+./gradlew build :forge:1.19.2:reobfJar
+
+# Or build NeoForge targets / Forge 1.19.2 separately
+./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
 ./gradlew :forge:1.19.2:reobfJar
 ```

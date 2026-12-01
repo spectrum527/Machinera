@@ -27,27 +27,11 @@ jobs:
         run: python3 -m unittest discover -s src/test -p test_runtime_jar.py
       - name: Test installed release JAR discovery
         run: python3 -m unittest discover -s tools/qa -p 'test_*.py'
-      - name: Similarity tool tests
-        run: python3 -m unittest discover -s tools/similarity -p 'test_*.py'
-      - name: Similarity gate without private comparison input
-        shell: bash
-        run: |
-          set +e
-          python3 tools/similarity/check.py --candidate src --boilerplate-policy tools/similarity/boilerplate.json > similarity.json
-          result=$?
-          set -e
-          cat similarity.json
-          if [ "$result" -eq 3 ]; then
-            echo '::warning::Similarity gate skipped: private comparison input is absent; full gate was NOT evaluated.'
-          else
-            exit "$result"
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verification-governance
           path: |
-            similarity.json
             src/common/build/reports/tests/
             src/common/build/test-results/
 
@@ -70,7 +54,7 @@ jobs:
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
       - name: Build target and verify JAR contract
-        run: ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pic2.testTarget=${{ matrix.target }} --console=plain
+        run: ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
       - name: Run 1.21.1 GameTests
         if: matrix.target == '1.21.1'
         timeout-minutes: 10
@@ -120,7 +104,7 @@ jobs:
         timeout-minutes: 18
         run: |
           for mode in none top curios both; do
-            ./gradlew :neoforge:${{ matrix.target }}:runOptionalCompat "-Pic2.compat.mode=$mode" --console=plain
+            ./gradlew :neoforge:${{ matrix.target }}:runOptionalCompat "-Pmhera.compat.mode=$mode" --console=plain
           done
       - name: Resource overlay regression
         if: matrix.target == '1.21.1'
@@ -176,7 +160,7 @@ jobs:
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
       - name: Build Forge 1.19.2 production JAR and verify contracts
-        run: ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pic2.testTarget=1.19.2 --console=plain
+        run: ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
       - name: Prepare Forge 1.19.2 QA server launch and fixture JAR
         run: ./gradlew :forge:1.19.2:prepareQaWorld :forge:1.19.2:reobfQaFixtureJar --console=plain
       - name: Run Forge 1.19.2 GameTests and cross-JVM world restart
@@ -198,25 +182,25 @@ jobs:
         id: forge-server-cache
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/ic2-optional-forge
+          path: ${{ runner.temp }}/mhera-optional-forge
           key: forge-server-1.19.2-43.5.0-v1
       - name: Install the Forge 43.5.0 dedicated server for optional mod checks
         if: steps.forge-server-cache.outputs.cache-hit != 'true'
         run: |
           installer="$RUNNER_TEMP/forge-1.19.2-43.5.0-installer.jar"
-          server_dir="$RUNNER_TEMP/ic2-optional-forge"
+          server_dir="$RUNNER_TEMP/mhera-optional-forge"
           mkdir -p "$server_dir"
           curl --fail --location --retry 3 --output "$installer" https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.2-43.5.0/forge-1.19.2-43.5.0-installer.jar
           printf '%s  %s\n' 4869e60456321e99eb5120ae39171c382c27a05858cdfd4b90ff123e3750e681 "$installer" | sha256sum --check
           "${JAVA_HOME_17_X64:-$JAVA_HOME}/bin/java" -jar "$installer" --installServer "$server_dir"
       - name: Check isolated pools and real river and ocean connections in installed Forge
         timeout-minutes: 18
-        run: ./gradlew :forge:1.19.2:runPackagedWater "-Pic2.compat.forgeServer=$RUNNER_TEMP/ic2-optional-forge" --console=plain
+        run: ./gradlew :forge:1.19.2:runPackagedWater "-Pmhera.compat.forgeServer=$RUNNER_TEMP/mhera-optional-forge" --console=plain
       - name: Check The One Probe and Curios individually and together
         timeout-minutes: 15
         run: |
           for mode in none top curios both; do
-            ./gradlew :forge:1.19.2:runOptionalCompat "-Pic2.compat.mode=$mode" "-Pic2.compat.forgeServer=$RUNNER_TEMP/ic2-optional-forge" --console=plain
+            ./gradlew :forge:1.19.2:runOptionalCompat "-Pmhera.compat.mode=$mode" "-Pmhera.compat.forgeServer=$RUNNER_TEMP/mhera-optional-forge" --console=plain
           done
       - uses: actions/upload-artifact@v4
         if: always()

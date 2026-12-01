@@ -1,4 +1,4 @@
-"""Open native authored IC2 screens against a dedicated NeoForge server."""
+"""Open native authored Machinera screens against a dedicated NeoForge server."""
 import argparse
 import hashlib
 import json

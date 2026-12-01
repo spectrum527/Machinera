@@ -38,7 +38,7 @@ phases.each { phase ->
         sourceSet.set(sourceSets.gameTest)
         loadedMods.set([neoForge.mods.named('mhera').get(), neoForge.mods.named('mhera_gametest').get()])
         gameDirectory.set(runDirectory)
-        systemProperty 'ic2.qa.worldPhase', phase
+        systemProperty 'mhera.qa.worldPhase', phase
     }
     def runTask = tasks.named("run${name.capitalize()}", JavaExec)
     def capture = tasks.register("record${name.capitalize()}Exit") {
@@ -69,7 +69,7 @@ phases.each { phase ->
                 delete dir
                 dir.mkdirs()
                 new File(dir, 'run-id').text = UUID.randomUUID().toString()
-                def pack = new File(dir, 'world/datapacks/ic2-platform-qa')
+                def pack = new File(dir, 'world/datapacks/mhera-platform-qa')
                 pack.mkdirs()
                 new File(pack, 'pack.mcmeta').text = '{"pack":{"pack_format":48,"description":"External platform registry check"}}'
                 [block: 'platform_blocks', item: 'platform_items'].each { type, tag ->

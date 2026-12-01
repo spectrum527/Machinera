@@ -15,7 +15,7 @@ FIXTURE_MARKERS = (b"ic2_gametest", b"ic2_modern_smoke", b"ic2:qa_platform_pilla
                    b"mce_qa:platform_blocks", b"mce_qa:platform_items", b"mceaccept",
                    b"mhera_gametest", b"mhera_modern_smoke", b"mhera:qa_platform_pillar", b"mhera:qa_fuel_generator", b"mhera:qa_side",
                    b"mhera_qa:platform_blocks", b"mhera_qa:platform_items", b"mheraaccept")
-TEST_PREFIXES = ("com/industrialage/ia2/gametest/", "com/industrialage/ia2/modernsmoke/",
+TEST_PREFIXES = ("com/machinera/mhera/gametest/", "com/machinera/mhera/modernsmoke/",
                  "data/ic2_gametest/", "assets/ic2_modern_smoke/", "data/ic2_modern_smoke/", "assets/ic2_qa/",
                  "data/ic2_qa/", "data/mce_gametest/", "assets/mce_modern_smoke/", "data/mce_modern_smoke/",
                  "assets/mce_qa/", "data/mce_qa/", "data/mhera_gametest/", "assets/mhera_modern_smoke/",

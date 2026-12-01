@@ -89,16 +89,16 @@ def main():
             f'setblock {full_semi} mhera:semifluid_generator',
             f'data merge block {full_semi} {{mhera_energy:16000.0d,mhera_input_fluid:{{FluidName:"mhera:biogas",Amount:9000}},'
             'Items:[{Slot:0b,id:"mhera:fluid_cell",Count:1b,tag:{Fluid:{FluidName:"mhera:biogas",Amount:1000}}}]}',
-            'scoreboard objectives add ic2fluid dummy', 'say IC2_FLUID_FIXTURE_READY')
-        if not server.wait('[Server] IC2_FLUID_FIXTURE_READY', 20):
+            'scoreboard objectives add mherafluid dummy', 'say MHERA_FLUID_FIXTURE_READY')
+        if not server.wait('[Server] MHERA_FLUID_FIXTURE_READY', 20):
             raise AssertionError('World setup did not finish')
         time.sleep(3)
-        server.send(f'execute store result score #geo250 ic2fluid run data get block {partial} millibuckets',
-                    f'execute store result score #geoEU ic2fluid run data get block {partial} eu',
-                    f'execute store result score #semi ic2fluid run data get block {semi} mhera_input_fluid.Amount',
-                    f'execute store result score #semiEU ic2fluid run data get block {semi} mhera_energy',
-                    f'execute store result score #air ic2fluid run data get block {furnace} mhera_input_fluid.Amount',
-                    f'execute store result score #heat ic2fluid run data get block {heater} mhera_input_fluid.Amount')
+        server.send(f'execute store result score #geo250 mherafluid run data get block {partial} millibuckets',
+                    f'execute store result score #geoEU mherafluid run data get block {partial} eu',
+                    f'execute store result score #semi mherafluid run data get block {semi} mhera_input_fluid.Amount',
+                    f'execute store result score #semiEU mherafluid run data get block {semi} mhera_energy',
+                    f'execute store result score #air mherafluid run data get block {furnace} mhera_input_fluid.Amount',
+                    f'execute store result score #heat mherafluid run data get block {heater} mhera_input_fluid.Amount')
         server.require('idle_unpowered_washer_prefills_eight_of_nine', items(queued, 'mhera:water_cell', 1, 6),
                        items(queued, 'mhera:fluid_cell', 8, 14),
                        f'if data block {queued} {{mhera_input_fluid:{{Amount:8000}}}}',
@@ -112,15 +112,15 @@ def main():
                        f'if data block {geo7000} {{millibuckets:8000}}', items(geo7001, 'mhera:lava_cell', 1),
                        f'if data block {geo7001} {{millibuckets:7001}}', f'unless data block {geo7001} Items[{{Slot:1b}}]')
         server.require('partial_lava_cell_returns_and_generates', f'unless data block {partial} Items[{{Slot:0b}}]',
-                       items(partial, 'mhera:fluid_cell', 1, 1), 'if score #geo250 ic2fluid matches 1..249',
-                       'if score #geoEU ic2fluid matches 1..')
+                       items(partial, 'mhera:fluid_cell', 1, 1), 'if score #geo250 mherafluid matches 1..249',
+                       'if score #geoEU mherafluid matches 1..')
         server.require('semifluid_prefills_queued_cell_and_generates', f'unless data block {semi} Items[{{Slot:0b}}]',
-                       items(semi, 'mhera:fluid_cell', 1, 9), 'if score #semi ic2fluid matches 1001..1999',
-                       'if score #semiEU ic2fluid matches 1..')
+                       items(semi, 'mhera:fluid_cell', 1, 9), 'if score #semi mherafluid matches 1001..1999',
+                       'if score #semiEU mherafluid matches 1..')
         server.require('heated_furnace_and_heater_prefill_both_cells', f'unless data block {furnace} Items[{{Slot:4b}}]',
-                       items(furnace, 'mhera:fluid_cell', 2, 13), 'if score #air ic2fluid matches 1001..1999',
+                       items(furnace, 'mhera:fluid_cell', 2, 13), 'if score #air mherafluid matches 1001..1999',
                        f'unless data block {heater} Items[{{Slot:0b}}]', items(heater, 'mhera:fluid_cell', 2, 9),
-                       'if score #heat ic2fluid matches 1001..1999')
+                       'if score #heat mherafluid matches 1001..1999')
         server.require('unconnected_heater_fills_10000_and_keeps_eleventh',
                        f'if data block {idle_heater} {{mhera_input_fluid:{{Amount:10000}}}}',
                        items(idle_heater, 'mhera:lava_cell', 1, 0), items(idle_heater, 'mhera:fluid_cell', 10, 9))

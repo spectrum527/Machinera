@@ -1,4 +1,4 @@
-"""Emit standard ecosystem common tags (c: on NeoForge, forge: on Forge 1.19.2) for IC2 items, blocks, and fluids."""
+"""Emit standard ecosystem common tags (c: on NeoForge, forge: on Forge 1.19.2) for Machinera items, blocks, and fluids."""
 
 import csv
 
@@ -109,7 +109,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:small_silver_dust": "small_dusts/silver",
     "mhera:small_sulfur_dust": "small_dusts/sulfur",
     "mhera:small_tin_dust": "small_dusts/tin",
-    # Raw Materials (raw_materials/* also includes #raw_ores/* for IC2 metals)
+    # Raw Materials (raw_materials/* also includes #raw_ores/* for Machinera metals)
     "minecraft:raw_copper": "raw_materials/copper",
     "minecraft:raw_gold": "raw_materials/gold",
     "minecraft:raw_iron": "raw_materials/iron",
@@ -136,7 +136,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:lead_ore": "ores/lead",
     "mhera:uranium_ore": "ores/uranium",
     "mhera:iridium_ore": "ores/iridium",
-    # Storage Blocks (Forge storage_blocks/* also includes #blocks/* for IC2 blocks)
+    # Storage Blocks (Forge storage_blocks/* also includes #blocks/* for Machinera blocks)
     "minecraft:iron_block": "storage_blocks/iron",
     "minecraft:gold_block": "storage_blocks/gold",
     "minecraft:copper_block": "storage_blocks/copper",

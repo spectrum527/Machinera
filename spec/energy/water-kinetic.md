@@ -2,9 +2,9 @@
 
 ## §1 装配、朝向与能量
 
-水力动能发生机（`ic2:water_kinetic_generator`）的转子槽接受一枚青铜、铁、钢或碳转子。常规插入和快捷转移均拒绝木转子与普通物品。旧存档已装的木转子可取回，其间机器保持停机。换下或取走转子时，库存、运行状态与客户端所见一同更新。重载恢复转子种类、数量、已有物品数据和机器朝向。[IC² 官方 Wiki · 水力动能发生机](https://wiki.industrial-craft.net/index.php?title=Kinetic_Water_Generator) · [MC 百科 · 水力动能发生机](https://www.mcmod.cn/item/9872.html) · [青铜转子实例](https://www.mcmod.cn/post/992.html)
+水力动能发生机（`mhera:water_kinetic_generator`）的转子槽接受一枚青铜、铁、钢或碳转子。常规插入和快捷转移均拒绝木转子与普通物品。旧存档已装的木转子可取回，其间机器保持停机。换下或取走转子时，库存、运行状态与客户端所见一同更新。重载恢复转子种类、数量、已有物品数据和机器朝向。[IC² 官方 Wiki · 水力动能发生机](https://wiki.industrial-craft.net/index.php?title=Kinetic_Water_Generator) · [MC 百科 · 水力动能发生机](https://www.mcmod.cn/item/9872.html) · [青铜转子实例](https://www.mcmod.cn/post/992.html)
 
-转子安装在机身的轮面，KU 从机身的对面输出。轮面可朝六个方位，装成竖轴时轮盘水平，背面可直接在机身上方或下方连接接收机。把动能发电机（`ic2:kinetic_generator`）的动能输入面对准该输出面，并在其电力输出侧接有余量且电压匹配的 EU 接收器。动能发电机按 4 KU 换算 1 EU。旧式水力发电机（`ic2:water_generator`）利用水桶或附近水体直接产生 EU，使用自己的运行条件。[动能发电机](https://www.mcmod.cn/item/8501.html) · [IC² 官方 Wiki · 旧水力发电机](https://wiki.industrial-craft.net/index.php?title=Water_Mill)
+转子安装在机身的轮面，KU 从机身的对面输出。轮面可朝六个方位，装成竖轴时轮盘水平，背面可直接在机身上方或下方连接接收机。把动能发电机（`mhera:kinetic_generator`）的动能输入面对准该输出面，并在其电力输出侧接有余量且电压匹配的 EU 接收器。动能发电机按 4 KU 换算 1 EU。旧式水力发电机（`mhera:water_generator`）利用水桶或附近水体直接产生 EU，使用自己的运行条件。[动能发电机](https://www.mcmod.cn/item/8501.html) · [IC² 官方 Wiki · 旧水力发电机](https://wiki.industrial-craft.net/index.php?title=Water_Mill)
 
 ## §2 水况与叶片净空
 

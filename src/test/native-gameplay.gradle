@@ -28,10 +28,10 @@ def loadChecks = { File file ->
     file.withReader('UTF-8') { checks.load(it) }
     checks
 }
-['storage', 'write', 'read', 'natural', 'workshop', 'cableShock', 'heldFluidCell', 'windWrite', 'windRead', 'waterWrite', 'waterRead', 'waterOcean', 'waterDeep', 'waterPlains', 'waterNaturalRiver', 'waterNaturalOcean', 'waterNaturalDeep', 'waterCanal', 'waterSeabed', 'waterFrozenRiver', 'waterFrozenOcean', 'powerWrite', 'powerRead', 'worldProgram', 'worldCold', 'worldDetails', 'worldDetailsCold'].each { phase ->
-    def target = [storage: 'run/native-storage', natural: 'run/native-worldgen', workshop: 'run/native-workshop', cableShock: 'run/native-cable-shock', heldFluidCell: 'run/native-held-cell', windWrite: 'run/native-wind', windRead: 'run/native-wind', waterWrite: 'run/native-water', waterRead: 'run/native-water', waterOcean: 'run/native-water-ocean', waterDeep: 'run/native-water-deep', waterPlains: 'run/native-water-plains', waterNaturalRiver: 'run/native-water-natural-river', waterNaturalOcean: 'run/native-water-natural-ocean', waterNaturalDeep: 'run/native-water-natural-deep', waterCanal: 'run/native-water-canal', waterSeabed: 'run/native-water-seabed', waterFrozenRiver: 'run/native-water-frozen-river', waterFrozenOcean: 'run/native-water-frozen-ocean', powerWrite: 'run/native-power', powerRead: 'run/native-power', worldProgram: 'run/native-world-program', worldCold: 'run/native-world-program', worldDetails: 'run/native-world-details', worldDetailsCold: 'run/native-world-details']
+['storage', 'write', 'read', 'natural', 'workshop', 'cableShock', 'heldFluidCell', 'windWrite', 'windRead', 'waterWrite', 'waterRead', 'waterOcean', 'waterDeep', 'waterPlains', 'waterNaturalRiver', 'waterNaturalOcean', 'waterNaturalDeep', 'waterCanal', 'waterSeabed', 'waterFrozenRiver', 'waterFrozenOcean', 'powerWrite', 'powerRead', 'soloLineWrite', 'soloLineRead', 'worldProgram', 'worldCold', 'worldDetails', 'worldDetailsCold'].each { phase ->
+    def target = [storage: 'run/native-storage', natural: 'run/native-worldgen', workshop: 'run/native-workshop', cableShock: 'run/native-cable-shock', heldFluidCell: 'run/native-held-cell', windWrite: 'run/native-wind', windRead: 'run/native-wind', waterWrite: 'run/native-water', waterRead: 'run/native-water', waterOcean: 'run/native-water-ocean', waterDeep: 'run/native-water-deep', waterPlains: 'run/native-water-plains', waterNaturalRiver: 'run/native-water-natural-river', waterNaturalOcean: 'run/native-water-natural-ocean', waterNaturalDeep: 'run/native-water-natural-deep', waterCanal: 'run/native-water-canal', waterSeabed: 'run/native-water-seabed', waterFrozenRiver: 'run/native-water-frozen-river', waterFrozenOcean: 'run/native-water-frozen-ocean', powerWrite: 'run/native-power', powerRead: 'run/native-power', soloLineWrite: 'run/native-solo-line', soloLineRead: 'run/native-solo-line', worldProgram: 'run/native-world-program', worldCold: 'run/native-world-program', worldDetails: 'run/native-world-details', worldDetailsCold: 'run/native-world-details']
     def path = target.getOrDefault(phase, 'run/native-gameplay')
-    def alternate = providers.gradleProperty('ic2.native.runRoot').map {
+    def alternate = providers.gradleProperty('mhera.native.runRoot').map {
         rootProject.file(it).toPath().resolve(minecraftVersion).resolve(path).toFile()
     }
     def directory = layout.dir(alternate).orElse(layout.buildDirectory.dir(path))
@@ -42,13 +42,14 @@ def loadChecks = { File file ->
         sourceSet.set(sourceSets.nativeGameplay)
         loadedMods.set([verification])
         gameDirectory.set(directory)
-        systemProperty 'ic2.native.phase', phase
+        systemProperty 'mhera.native.phase', phase
     }
     tasks.named("run${runName.capitalize()}", JavaExec) {
         timeout.set(Duration.ofMinutes(5))
         dependsOn 'jar'
         if (phase == 'read') { dependsOn 'runNativeGameplayWrite' }
         if (phase == 'powerRead') { dependsOn 'runNativeGameplayPowerWrite' }
+        if (phase == 'soloLineRead') { dependsOn 'runNativeGameplaySoloLineWrite' }
         if (phase == 'windRead') { dependsOn 'runNativeGameplayWindWrite' }
         if (phase == 'waterRead') { dependsOn 'runNativeGameplayWaterWrite' }
         if (phase == 'worldCold') { dependsOn 'runNativeGameplayWorldProgram' }
@@ -56,7 +57,7 @@ def loadChecks = { File file ->
         doFirst {
             def dir = directory.get().asFile
             def artifact = productionJar.get().asFile
-            if (!(phase in ['read','powerRead','windRead','waterRead','worldCold','worldDetailsCold'])) {
+            if (!(phase in ['read','powerRead','soloLineRead','windRead','waterRead','worldCold','worldDetailsCold'])) {
                 delete dir
                 dir.mkdirs()
                 copy { from artifact; into new File(dir, 'mods') }
@@ -109,15 +110,23 @@ simulation-distance=2
             if (phase == 'worldCold' && result.pid == loadChecks(new File(dir, 'worldProgram.properties')).pid) {
                 throw new GradleException('Native world upgrade restart reused its process')
             }
+            if (phase == 'soloLineRead' && result.pid == loadChecks(new File(dir, 'soloLineWrite.properties')).pid) {
+                throw new GradleException('Native solo production line restart reused its process')
+            }
             if (phase == 'worldDetailsCold' && result.pid == loadChecks(new File(dir, 'worldDetails.properties')).pid) {
                 throw new GradleException('Native cable dye restart reused its process')
             }
-            logger.lifecycle("IC2 ${minecraftVersion} native gameplay ${phase}: ${result}")
+            logger.lifecycle("Machinera ${minecraftVersion} native gameplay ${phase}: ${result}")
         }
     }
 }
+tasks.register('soloProductionLineTest') {
+    group = 'verification'
+    description = 'Runs the end-to-end solo multi-stage production line and full-category check across save and cold reload.'
+    dependsOn 'runNativeGameplaySoloLineRead'
+}
 tasks.register('nativeGameplayTest') {
     group = 'verification'
-    description = 'Runs the production IC2 supply chain on a dedicated server across a real save and restart.'
+    description = 'Runs the production Machinera supply chain on a dedicated server across a real save and restart.'
     dependsOn 'runNativeGameplayStorage', 'runNativeGameplayRead', 'runNativeGameplayNatural', 'runNativeGameplayWorkshop', 'runNativeGameplayCableShock', 'runNativeGameplayHeldFluidCell', 'runNativeGameplayWindRead', 'runNativeGameplayWaterRead', 'runNativeGameplayWaterOcean', 'runNativeGameplayWaterDeep', 'runNativeGameplayWaterPlains', 'runNativeGameplayWaterNaturalRiver', 'runNativeGameplayWaterNaturalOcean', 'runNativeGameplayWaterNaturalDeep', 'runNativeGameplayWaterCanal', 'runNativeGameplayWaterSeabed', 'runNativeGameplayWaterFrozenRiver', 'runNativeGameplayWaterFrozenOcean', 'runNativeGameplayPowerRead', 'runNativeGameplayWorldCold', 'runNativeGameplayWorldDetailsCold'
 }

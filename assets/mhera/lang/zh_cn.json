@@ -1058,6 +1058,8 @@
   "itemGroup.mhera.fluids": "机电纪元：流体与容器",
   "itemGroup.mhera.logistics": "机电纪元：运输与储存",
   "itemGroup.mhera.world": "机电纪元：农业与建筑",
+  "key.categories.mhera": "机电纪元",
+  "key.category.mhera.general": "机电纪元",
   "key.mhera.jetpack_hover": "切换喷气背包悬停",
   "key.mhera.open_status": "打开 机电纪元 状态",
   "key.mhera.quantum_boost": "量子跳跃助推",

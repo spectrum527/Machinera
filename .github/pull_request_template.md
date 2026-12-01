@@ -1,19 +1,31 @@
-## 任务卡
+## 变更摘要 / Summary
 
-## 依据的 spec 章节
+简要说明本次改动的目的与主要内容。
 
-- `spec/<path>.md §<n>`；无行为规格的任务说明其他依据。
+## 变更类型 / Type of Change
 
-## 做了什么
+- [ ] Bug 修复 / Bug fix
+- [ ] 新功能或玩法扩展 / Feature or gameplay addition
+- [ ] 重构或性能优化 / Refactor or performance improvement
+- [ ] 文档、本地化或美术资源 / Docs, localization, or assets
+- [ ] 构建、测试或 CI / Build, tests, or CI
 
-## 没做什么 / 已知缺口
+## 关联 Issue / Related Issues
 
-## 怎么验证（命令与输出）
+- Closes #
 
-## decisions.md 关联修复项
+## 验证方式 / Verification
 
-## 下游依赖 / 交接
+列出本地运行的命令及关键结果（例如）：
 
-## 任务板状态
+```sh
+./gradlew spotlessApply check
+./gradlew build :forge:1.19.2:reobfJar
+```
 
-合并需负责人审批（A16）。
+## 自查清单 / Checklist
+
+- [ ] 代码已通过 `./gradlew spotlessApply check`（含 `checkCommonImports`、`checkAssetIsolation`、`spotlessCheck`）
+- [ ] 改动已兼容四端目标（Forge 1.19.2 / NeoForge 1.21.1 / 26.1.2 / 26.2）
+- [ ] 新增资源已在 `assets/SOURCES.md` 中正确登记
+- [ ] 必要时已同步更新单元测试、文档或双语本地化

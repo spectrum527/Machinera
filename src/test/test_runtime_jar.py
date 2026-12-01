@@ -51,7 +51,7 @@ class RuntimeJarTests(unittest.TestCase):
         self.assertIn("Missing from production JAR: Current.class", problems)
 
     def test_test_content_in_both_outputs_cannot_pass_by_matching_itself(self):
-        name = "com/industrialage/ia2/platform/NeoForgeEventContractTest$1.class"
+        name = "com/machinera/mhera/platform/NeoForgeEventContractTest$1.class"
         helper = self.roots[0] / name
         helper.parent.mkdir(parents=True)
         helper.write_bytes(b"test")

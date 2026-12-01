@@ -15,7 +15,7 @@ POS = "29 90 25"
 
 
 def require(session, label, condition, timeout=30):
-    marker = "IC2_STORAGE_" + label.upper()
+    marker = "MHERA_STORAGE_" + label.upper()
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         session.command(f"execute {condition} run say {marker}")
@@ -66,7 +66,7 @@ def profile(client):
                      and not state.get("storageMining"), timeout=100)
         expected = '{Item:{id:"mhera:' + name + '",Count:1b,tag:{BlockEntityTag:{' + payload + '}}}}'
         deadline = time.monotonic() + 30
-        marker = "IC2_STORAGE_" + label.upper() + "_DROP"
+        marker = "MHERA_STORAGE_" + label.upper() + "_DROP"
         while time.monotonic() < deadline:
             session.command(f"execute store result score #drops storageqa run execute positioned {POS} if entity @e[type=minecraft:item,distance=..4]")
             session.command(f"execute positioned {POS} if score #drops storageqa matches 1 if entity @e[type=minecraft:item,distance=..4,nbt={expected}] run say {marker}")
