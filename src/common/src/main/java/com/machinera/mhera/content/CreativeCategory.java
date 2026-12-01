@@ -114,7 +114,10 @@ public enum CreativeCategory {
             "fluid_cell",
             """
             empty_cell basic_water_cell basic_lava_cell fluid_cell water_cell lava_cell air_cell
-            biogas_cell electrolyzed_water_cell tin_can filled_tin_can empty_fuel_can filled_fuel_can air_bucket
+            biogas_cell biomass_cell construction_foam_cell coolant_cell creosote_cell
+            distilled_water_cell heavy_water_cell hot_coolant_cell hot_water_cell hydrogen_cell
+            oxygen_cell pahoehoe_lava_cell steam_cell superheated_steam_cell uu_matter_cell
+            electrolyzed_water_cell tin_can filled_tin_can empty_fuel_can filled_fuel_can air_bucket
             bio_cell biofuel_cell biogas_bucket biomass_bucket coalfuel_cell construction_foam_bucket
             coolant_bucket creosote_bucket distilled_water_bucket heavy_water_bucket hot_coolant_bucket
             hot_water_bucket hydrated_coal_cell hydration_cell hydrogen_bucket oxygen_bucket

@@ -64,20 +64,20 @@ class CellAndRubberDataTest(unittest.TestCase):
                     self.assertEqual(fill["cell_use"], "fill")
                     self.assertIn("mhera:fluid_cell", [item(i) for i in fill["ingredients"]])
                     self.assertIn(ns + ":buckets/" + fluid, [tag(i) for i in fill["ingredients"]])
-                    if fluid in ("weed_ex", "air", "biogas"):
-                        self.assertEqual(fill["result"][field], "mhera:"+fluid+"_cell")
-                        recovered = read(recipes, "cells/recover_"+fluid+"_cell")
-                        self.assertEqual(recovered["cell_use"], "recover")
-                        self.assertEqual(recovered["result"][field], "mhera:fluid_cell")
-                    elif target.startswith("neoforge-26"):
-                        self.assertEqual(fill["cell_preview_fluid"], "mhera:"+fluid)
-                    elif forge:
-                        self.assertEqual(fill["result"]["nbt"]["Fluid"]["FluidName"], "mhera:"+fluid)
-                    else:
-                        self.assertEqual(fill["result"]["components"]["mhera:cell_fluid"]["id"], "mhera:"+fluid)
+                    self.assertEqual(fill["result"][field], "mhera:"+fluid+"_cell")
+                    self.assertNotIn("cell_preview_fluid", fill)
+                    recovered = read(recipes, "cells/recover_"+fluid+"_cell")
+                    self.assertEqual(recovered["cell_use"], "recover")
+                    self.assertEqual(recovered["result"][field], "mhera:fluid_cell")
+                    self.assertTrue((output / f"assets/mhera/models/item/{fluid}_cell.json").exists())
                 self.assertFalse((output / "assets/mhera/models/item/copper_ingot.json").exists())
                 self.assertFalse((recipes / "classic/copper_ingot.json").exists())
-                self.assertTrue((output / "assets/mhera/models/item/biogas_cell.json").exists())
+                coolant_recipe = read(recipes, "industry/shaped/reactor_coolant_cell")
+                coolant_tag_name = tag(coolant_recipe["key"]["B"])
+                self.assertIsNotNone(coolant_tag_name)
+                coolant_tag = read(data, ("tags/items/" if forge else "tags/item/") + coolant_tag_name.removeprefix("mhera:"))
+                coolant_ids = [entry if isinstance(entry, str) else entry["id"] for entry in coolant_tag["values"]]
+                self.assertIn("mhera:coolant_cell", coolant_ids)
                 for recipe, consumed in [("classic/bio_cell", "empty"), ("world/hydration_cell", "bind_water"), ("classic/heavy_water_bucket", "water"), ("classic/weed_ex_bucket", "weed_ex")]:
                     self.assertEqual(read(recipes, recipe)["cell_use"], consumed)
                 tag = read(data, "tags/worldgen/biome/has_rubber_trees")

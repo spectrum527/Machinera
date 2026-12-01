@@ -1435,12 +1435,17 @@
 | `assets/mhera/textures/items/cell/cf_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/coal_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/coolant_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/cell/creosote_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 杂酚油液面 | 2026-12-01 |
 | `assets/mhera/textures/items/cell/distilled_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/electrolyzed_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/fluid_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/fluid_cell_window.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/cell/heavy_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 重水液面 | 2026-12-01 |
 | `assets/mhera/textures/items/cell/hot_coolant_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/cell/hot_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 热水液面 | 2026-12-01 |
+| `assets/mhera/textures/items/cell/hydrogen_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 氢气气体纹样 | 2026-12-01 |
 | `assets/mhera/textures/items/cell/lava_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/cell/oxygen_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 氧气气体纹样 | 2026-12-01 |
 | `assets/mhera/textures/items/cell/pahoehoelava_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/ref_bio_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/ref_coal_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
