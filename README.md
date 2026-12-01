@@ -35,7 +35,7 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 | [环保纪元 (Ecolera](https://github.com/Alexme9125/Ecolera) | 承接经典工业 2 高级太阳能附属的玩法，并加入自创的高级清洁能源玩法 | 正常维护 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
 | 冒险纪元 | 与各大冒险模组联动，让工业参与冒险模组的发展过程 | 已出计划 |
-| [百科纪元 (Wikiera / `wikiera`)](https://github.com/spectrum527/Wikiera) | 为机电纪元及所有现有附属模组提供游戏内百科全书 | 正常维护 |
+| [百科纪元 (Wikiera)](https://github.com/spectrum527/Wikiera) | 为机电纪元及所有现有附属模组提供游戏内百科全书 | 正常维护 |
 
 **注：**“基本可玩”的进度落后于“正常维护”，意味着数值平衡或部分机制尚不完善，游玩时可能遇到流程不够流畅等问题。
 
