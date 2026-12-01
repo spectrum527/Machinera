@@ -7,7 +7,7 @@ The output pack is specific to the selected game and loader.
 """
 from cell_recipes import cell_recipe, generate_cell_recipes
 from common_tags import common_tag_for, generate as generate_common_tags
-from industrial_families import generate as generate_families
+from industrial_families import generate as generate_families, sprite_model
 
 from world_resources import generate as generate_world
 from gameplay_advancements import generate as generate_advancements
@@ -102,7 +102,7 @@ def item_definition(name):
         asset('items/' + name, {'model': {'type': 'minecraft:model', 'model': mod('item/' + name)}})
 
 def item_sprite(name, texture, tool=False):
-    item_model(name, {'parent': 'minecraft:item/handheld' if tool else 'minecraft:item/generated', 'textures': {'layer0': tex(texture)}})
+    item_model(name, sprite_model(name, tex(texture), tool))
     item_definition(name)
 
 def block_item(name, model=None):

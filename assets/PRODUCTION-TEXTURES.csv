@@ -1521,7 +1521,7 @@ assets/mhera/textures/items/tool/electric/diamond_drill.png,75ddc877acd88cda2836
 assets/mhera/textures/items/tool/electric/drill.png,8040cb746d1d0d222147831c1346b1ad77af5800daa711dccdef1c873581c206,assets/ic2/textures/items/tool/electric/drill.png
 assets/mhera/textures/items/tool/electric/electric_hoe.png,12f9e9c8659556c36dca61b0a96537714dc9b24e0c029f8d533974622b551069,assets/ic2/textures/items/tool/electric/electric_hoe.png
 assets/mhera/textures/items/tool/electric/electric_treetap.png,6c0f28232333d7b065ccdcc94753420d75049048ede7d0e55231b7af9dfceaff,assets/ic2/textures/items/tool/electric/electric_treetap.png
-assets/mhera/textures/items/tool/electric/electric_wrench.png,bc616d1a4afec3f2c5a4288d5396388d20d52c3e29f899f1671f301198477d93,assets/ic2/textures/items/tool/electric/electric_wrench.png
+assets/mhera/textures/items/tool/electric/electric_wrench.png,970fc7c06696d7db1fca1e574e7e70b6f66135e55850b2d5b5d6a27bce5804a2,原创 32×32 电动扳手，钢制开口、橙色电机外壳及嵌入式开关
 assets/mhera/textures/items/tool/electric/iridium_drill.png,3b70a5d9c9fbaca08f64e98d1b2a7b648a8043711c0dbcf35ea798476981d0b6,assets/ic2/textures/items/tool/electric/iridium_drill.png
 assets/mhera/textures/items/tool/electric/mining_laser.png,bc82a50746c3d5dcfbbabe2676dc4ea58dd1a3d83e84fbbfd08971527a0079c5,assets/ic2/textures/items/tool/electric/mining_laser.png
 assets/mhera/textures/items/tool/electric/nano_saber.png,236e6f045938e84b9677aa31561b2dc0ec0b8404cd30d3e6cb52653e4bb196a1,assets/ic2/textures/items/tool/electric/nano_saber.png
@@ -1542,7 +1542,7 @@ assets/mhera/textures/items/tool/electric/plasma_launcher.png,57f4e8dc2016cd93fd
 assets/mhera/textures/items/tool/electric/scanner.png,35eb792e10ef551d94b279041fadbdf23af2e9400f61498231598d60fd867d5a,assets/ic2/textures/items/tool/electric/scanner.png
 assets/mhera/textures/items/tool/electric/wind_meter.png,f6245fb5b36f1983f7d953816a093ffc90d9025b20a1f87692935278ce29c96f,assets/ic2/textures/items/tool/electric/wind_meter.png
 assets/mhera/textures/items/tool/foam_sprayer.png,6860b87a53f4218cc1e373ea3a07464c0fee799d2a0e80bc140ef150b08c9454,assets/ic2/textures/items/tool/foam_sprayer.png
-assets/mhera/textures/items/tool/forge_hammer.png,cc6982af97d9dd922977e5407b83adcc587ddd2061889e7b77b2af956302f04c,1.0.5 手工绘制 16×16 木柄和金属锤头
+assets/mhera/textures/items/tool/forge_hammer.png,dc6c83c03ca79d62fb49921f797ecabf5cf1c6e125f4bf4ed51c92c3fe7a9def,原创 32×32 双平面锻造锤，横向钢锤头、柄箍与直木柄
 assets/mhera/textures/items/tool/frequency_transmitter.png,4d1e73d047d6aeb13d679ccc19ef68c3f4f18a9615087c5cfd0cc83b4f9bdce2,assets/ic2/textures/items/tool/frequency_transmitter.png
 assets/mhera/textures/items/tool/meter.png,44dc9c4fc0e48b53836435f9e5de56537adf7d3377139a7c57b13f7284f07de2,assets/ic2/textures/items/tool/meter.png
 assets/mhera/textures/items/tool/painter/painter.png,7feace002f8cd968c9b78a79dd128f664f6bed650d23b9bc1c04f4b6e1826745,assets/ic2/textures/items/tool/painter/painter.png
@@ -1566,7 +1566,7 @@ assets/mhera/textures/items/tool/remote.png,b416343b7681292afcf2cdeb48cf40d6106e
 assets/mhera/textures/items/tool/tool_box.png,b04f244e24233fabd220295e30e9b5351571b0edddffe0b4c8cd25296ebf5116,assets/ic2/textures/items/tool/tool_box.png
 assets/mhera/textures/items/tool/tool_box_open.png,417e0286ade7453135be4d405945424d0f8582cc1b801245c81c799077617361,assets/ic2/textures/items/tool/tool_box_open.png
 assets/mhera/textures/items/tool/treetap.png,c267d510275adcf56e41159aee5f4834d1ee1232259968fda844f51527dc104c,assets/ic2/textures/items/tool/treetap.png
-assets/mhera/textures/items/tool/wrench.png,181ad39bd6b432ad7441f4ffbfea9f8f03ee9448a102a997cd213725c2781474,assets/ic2/textures/items/tool/wrench.png
+assets/mhera/textures/items/tool/wrench.png,243cc6240ee378985d9b4c9b2d88b6665b98c3c1916edd14ef289cc2aac2d96d,原创 32×32 青铜直柄开口扳手，窄柄脊线及柄尾挂孔
 assets/mhera/textures/items/upgrade/advanced_ejector.png,f3945eb5c3122982d6ec8dc64c54f2bc2ff441bb3a8b9ce11822c20deaf5e0f0,assets/ic2/textures/items/upgrade/advanced_ejector.png
 assets/mhera/textures/items/upgrade/advanced_ejector_down.png,371eebfa0765d15d233ac354c0305c1886d92d629ed9ac8c2dd03d1a01eb9c03,assets/ic2/textures/items/upgrade/advanced_ejector_down.png
 assets/mhera/textures/items/upgrade/advanced_ejector_east.png,30e7dc800751f8a6890be10da3248397b7e0f2ccfd95016fb69bd81925a00efd,assets/ic2/textures/items/upgrade/advanced_ejector_east.png

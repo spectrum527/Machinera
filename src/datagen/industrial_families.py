@@ -7,6 +7,26 @@ import json
 from pathlib import Path
 
 
+def sprite_model(name, texture, handheld):
+    parent = "minecraft:item/handheld" if handheld else "minecraft:item/generated"
+    result = {"parent": parent, "textures": {"layer0": texture}}
+    if name in ("wrench", "electric_wrench", "forge_hammer"):
+        # The grips run down the middle of these sprites. Bring both jaws or
+        # striking faces inside the viewport and seat the straight grip in hand.
+        display = {}
+        for hand, sign in (("righthand", 1), ("lefthand", -1)):
+            display["firstperson_" + hand] = {
+                "rotation": [0, -85 * sign, 12 * sign],
+                "translation": [-1.75, 4.5, -0.75], "scale": [0.52, 0.52, 0.52],
+            }
+            display["thirdperson_" + hand] = {
+                "rotation": [0, -90 * sign, 10 * sign],
+                "translation": [0, 4, 0.5], "scale": [0.8, 0.8, 0.8],
+            }
+        result["display"] = display
+    return result
+
+
 def generate(repo, out, target, write):
     source = Path(__file__).resolve().parent
     forge = target.startswith("forge-")
@@ -47,8 +67,8 @@ def generate(repo, out, target, write):
                 sprite = icons[0]
         if not sprite:
             raise ValueError(f"Choose an artwork path for {name}")
-        parent = "minecraft:item/handheld" if entry.get("handheld") else "minecraft:item/generated"
-        item_model = {"parent": parent, "textures": {"layer0": checked(sprite)}}
+        item_model = sprite_model(name, checked(sprite), entry.get("handheld"))
+        parent = item_model["parent"]
         if name in ("quantum_helmet", "quantum_chestplate", "quantum_leggings", "quantum_boots"):
             charged = "mhera:item/" + name + "_charged"
             model("item/" + name + "_charged", {"parent": parent, "textures": {

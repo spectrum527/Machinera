@@ -143,7 +143,7 @@
 | `assets/mhera/textures/items/resource/resin.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/resin.png` | 2026-11-20 |
 | `assets/mhera/textures/items/tool/bronze_pickaxe.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/tool/bronze_pickaxe.png` | 2026-11-20 |
 | `assets/mhera/textures/items/tool/cutter.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/tool/cutter.png` | 2026-11-20 |
-| `assets/mhera/textures/items/tool/forge_hammer.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 1.0.5 手工绘制 16×16 木柄和金属锤头 | 2026-11-22 |
+| `assets/mhera/textures/items/tool/forge_hammer.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 原创 32×32 双平面锻造锤，横向钢锤头、柄箍与直木柄 | 2026-12-01 |
 | `assets/mhera/textures/items/tool/treetap.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/tool/treetap.png` | 2026-11-20 |
 | `assets/mhera/textures/models/armor/bronze_layer_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创装备纹理包（bronze_layer_1.png） | 2026-11-20 |
 | `assets/mhera/textures/models/armor/bronze_layer_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创装备纹理包（bronze_layer_2.png） | 2026-11-20 |
@@ -186,7 +186,7 @@
 | `assets/mhera/textures/items/resource/plate/gold.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/items/resource/plate/gold.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/plate/steel.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/items/resource/plate/steel.png` | 2026-11-20 |
 | `assets/mhera/textures/items/tool/crowbar.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/items/tool/crowbar.png` | 2026-11-20 |
-| `assets/mhera/textures/items/tool/wrench.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/items/tool/wrench.png` | 2026-11-20 |
+| `assets/mhera/textures/items/tool/wrench.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 原创 32×32 青铜直柄开口扳手，窄柄脊线及柄尾挂孔 | 2026-12-01 |
 
 ## 扩展储电和电缆批次（2026-11-20）
 
@@ -1577,7 +1577,7 @@
 | `assets/mhera/textures/items/tool/electric/drill.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tool/electric/electric_hoe.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tool/electric/electric_treetap.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/tool/electric/electric_wrench.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/tool/electric/electric_wrench.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 原创 32×32 电动扳手，钢制开口、橙色电机外壳及嵌入式开关 | 2026-12-01 |
 | `assets/mhera/textures/items/tool/electric/iridium_drill.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tool/electric/mining_laser.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tool/electric/nano_saber.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
