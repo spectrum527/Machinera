@@ -29,10 +29,10 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 
 | 附属模组 | 玩法方向与联动 | 当前进度 |
 | --- | --- | --- |
-| [经贸纪元 (Monetera / `mnera`)](https://github.com/Alexme9125/Monetera) | 自创的经营策略玩法，包括工业铸币、商业银行与动态经济 | 基本可玩 |
-| [物流纪元 (Transitera / `trera`)](https://github.com/spectrum527/Transitera) | 自创的实体物流玩法，包括自动运输船与电动货运无人机 | 基本可玩 |
+| [经贸纪元 (Monetera)](https://github.com/Alexme9125/Monetera) | 自创的经营策略玩法，包括工业铸币、商业银行与动态经济 | 基本可玩 |
+| [物流纪元 (Transitera)](https://github.com/spectrum527/Transitera) | 自创的实体物流玩法，包括自动运输船与电动货运无人机 | 基本可玩 |
 | 农厨纪元 | 中央厨房流水线预制菜玩法，与农夫乐事联动 | 正在开发 |
-| [环保纪元 (Ecolera / `ecera`)](https://github.com/Alexme9125/Ecolera) | 承接经典工业 2 高级太阳能附属的玩法，并加入自创的高级清洁能源玩法 | 正常维护 |
+| [环保纪元 (Ecolera](https://github.com/Alexme9125/Ecolera) | 承接经典工业 2 高级太阳能附属的玩法，并加入自创的高级清洁能源玩法 | 正常维护 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
 | 冒险纪元 | 与各大冒险模组联动，让工业参与冒险模组的发展过程 | 已出计划 |
 | [百科纪元 (Wikiera / `wikiera`)](https://github.com/spectrum527/Wikiera) | 为机电纪元及所有现有附属模组提供游戏内百科全书 | 正常维护 |
