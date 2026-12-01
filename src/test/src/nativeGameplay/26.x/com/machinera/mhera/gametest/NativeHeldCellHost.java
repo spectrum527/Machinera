@@ -71,7 +71,7 @@ final class NativeHeldCellHost {
             var contents = TransportPlatform.cellContents(stack);
             check.accept(
                     "craft-book-sync-displays-real-full-coolant-cell",
-                    stack.is(NativeGameplayFixture.item("fluid_cell"))
+                    stack.is(NativeGameplayFixture.item("coolant_cell"))
                             && contents.id().equals("mhera:coolant")
                             && contents.amount() == 1000);
         } finally {

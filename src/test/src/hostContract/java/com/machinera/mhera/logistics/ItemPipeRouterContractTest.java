@@ -271,6 +271,24 @@ class ItemPipeRouterContractTest {
     }
 
     @Test
+    void allIndustrialFluidsMapToNamedUniversalCellsAtFullVolume() {
+        for (var fluid : com.machinera.mhera.content.IndustrialFluid.ALL) {
+            String cellPath = fluid.path() + "_cell";
+            String fluidId = "mhera:" + fluid.path();
+            assertEquals(fluidId, CellFamily.UNIVERSAL.namedLiquids().get(cellPath), cellPath);
+            assertSame(CellFamily.UNIVERSAL, CellFamily.of(cellPath), cellPath);
+            assertTrue(CellFamily.UNIVERSAL.admits(fluidId), fluidId);
+            assertFalse(CellFamily.BASIC.admits(fluidId), fluidId);
+            assertEquals(
+                    cellPath,
+                    CellFamily.UNIVERSAL.resultingPath(fluidId, CellFamily.CAPACITY),
+                    fluidId);
+            assertEquals("fluid_cell", CellFamily.UNIVERSAL.resultingPath(fluidId, 500), fluidId);
+            assertFalse(CellFamily.BASIC.namedLiquids().containsKey(cellPath), cellPath);
+        }
+    }
+
+    @Test
     void verticalUpwardAndCornerTopologiesRouteAcrossImplicitTerminalSinks() {
         // 1. Straight UP
         var straightUp = new MockPipeGraph();

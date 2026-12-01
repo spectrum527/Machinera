@@ -169,7 +169,7 @@ public final class HeldCellChecks {
             var fullCoolant = menu.getCarried().copy();
             check.accept(
                     "craft-universal-coolant-and-bucket-return",
-                    fluidItem(fullCoolant, "fluid_cell", coolant, 1, 1000)
+                    fluidItem(fullCoolant, "coolant_cell", coolant, 1, 1000)
                             && menu.getSlot(2).getItem().is(Items.BUCKET));
             var partial = host.legacyCell().apply(stack("fluid_cell", 1), new Liquid(coolant, 999));
             coolantGrid(menu, partial);
@@ -329,8 +329,8 @@ public final class HeldCellChecks {
         useOn(pos, stack("fluid_cell", 1));
         check.accept(
                 "bottler-keeps-custom-fluids-without-named-cells",
-                fluidItem(held(), "fluid_cell", coolant, 1, 1000)
-                        && held().getMaxStackSize() == 1
+                fluidItem(held(), "coolant_cell", coolant, 1, 1000)
+                        && held().getMaxStackSize() == 64
                         && host.tankLiquid().apply(pos).amount() == 0);
         var legacy = host.legacyCell().apply(stack("empty_cell", 1), new Liquid(coolant, 250));
         host.nameCell().accept(legacy, mark);

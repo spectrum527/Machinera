@@ -30,11 +30,14 @@ class EcosystemAuditRegressionTest {
                     category.entries().contains("copper_ingot"),
                     "copper_ingot must be absent from " + category);
         }
-        assertEquals(
-                CreativeCategory.FLUIDS,
-                CreativeCategory.forItem("biogas_cell"),
-                "mhera:biogas_cell must be listed under FLUIDS");
-        assertTrue(CreativeCategory.FLUIDS.entries().contains("biogas_cell"));
+        for (var fluid : IndustrialFluid.ALL) {
+            String cellPath = fluid.path() + "_cell";
+            assertEquals(
+                    CreativeCategory.FLUIDS,
+                    CreativeCategory.forItem(cellPath),
+                    "mhera:" + cellPath + " must be listed under FLUIDS");
+            assertTrue(CreativeCategory.FLUIDS.entries().contains(cellPath), cellPath);
+        }
     }
 
     @Test
@@ -632,20 +635,31 @@ class EcosystemAuditRegressionTest {
                 assertNull(jar.getJarEntry("assets/mhera/items/copper_ingot.json"), target);
                 assertNull(jar.getJarEntry(recipeDir + "classic/copper_ingot.json"), target);
 
-                // mhera:biogas_cell present
-                assertNotNull(jar.getJarEntry("assets/mhera/models/item/biogas_cell.json"), target);
+                // All 17 industrial fluid cells present with fill + recover recipes
+                for (var fluid : IndustrialFluid.ALL) {
+                    String cellPath = fluid.path() + "_cell";
+                    assertNotNull(
+                            jar.getJarEntry("assets/mhera/models/item/" + cellPath + ".json"),
+                            target + ": " + cellPath);
+                    if (!forge && !target.equals("1.21.1")) {
+                        assertNotNull(
+                                jar.getJarEntry("assets/mhera/items/" + cellPath + ".json"),
+                                target + ": " + cellPath);
+                    }
+                    String fillRecipe =
+                            readEntry(jar, recipeDir + "cells/fill_" + fluid.path() + ".json");
+                    assertTrue(
+                            fillRecipe.contains("\"mhera:" + cellPath + "\""),
+                            target + ": fill_" + fluid.path());
+                    String recoverRecipe =
+                            readEntry(jar, recipeDir + "cells/recover_" + cellPath + ".json");
+                    assertTrue(
+                            recoverRecipe.contains("\"mhera:fluid_cell\""),
+                            target + ": recover_" + cellPath);
+                }
                 assertNotNull(
                         jar.getJarEntry("assets/mhera/textures/items/cell/biogas_cell.png"),
                         target);
-                if (!forge && !target.equals("1.21.1")) {
-                    assertNotNull(jar.getJarEntry("assets/mhera/items/biogas_cell.json"), target);
-                }
-                String fillBiogas = readEntry(jar, recipeDir + "cells/fill_biogas.json");
-                assertTrue(fillBiogas.contains("\"mhera:biogas_cell\""), target + ": fill_biogas");
-                String recoverBiogas = readEntry(jar, recipeDir + "cells/recover_biogas_cell.json");
-                assertTrue(
-                        recoverBiogas.contains("\"mhera:fluid_cell\""),
-                        target + ": recover_biogas");
 
                 // Bilingual lang keys
                 for (String lang : Set.of("en_us", "zh_cn")) {
@@ -653,9 +667,12 @@ class EcosystemAuditRegressionTest {
                     assertFalse(
                             text.contains("\"item.mhera.copper_ingot\""),
                             target + " " + lang + " must not contain item.mhera.copper_ingot");
-                    assertTrue(
-                            text.contains("\"item.mhera.biogas_cell\""),
-                            target + " " + lang + " must contain item.mhera.biogas_cell");
+                    for (var fluid : IndustrialFluid.ALL) {
+                        String langKey = "\"item.mhera." + fluid.path() + "_cell\"";
+                        assertTrue(
+                                text.contains(langKey),
+                                target + " " + lang + " must contain " + langKey);
+                    }
                     assertTrue(text.contains("\"tooltip.mhera.rotor.durability\""), target + lang);
                     assertTrue(
                             text.contains("\"tooltip.mhera.rotor.max_safe_wind\""), target + lang);
