@@ -2,6 +2,7 @@ package com.machinera.mhera.forge.content;
 
 import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.industrial.CableShock;
+import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.world.CableColors;
@@ -153,6 +154,7 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
                 || neighbor.getBlock() instanceof PowerBlock power && power.acceptsPower()
                 || neighbor.getBlock() instanceof WorldMachineBlock world && world.acceptsPower()
                 || neighbor.getBlock() instanceof WorkshopBlock workshop && workshop.acceptsPower()
+                || neighbor.getBlock() instanceof ChemicalPoolBlock pool && pool.acceptsPower()
                 || neighbor.getBlock() instanceof MachineBlock machine
                         && machine.kind != MachineKind.IRON_FURNACE;
     }

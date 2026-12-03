@@ -1,6 +1,7 @@
 package com.machinera.mhera.compat;
 
 import com.machinera.mhera.gameplay.IndustrialMachine;
+import com.machinera.mhera.industrial.ChemicalPoolNode;
 import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.TransportNode;
@@ -22,6 +23,7 @@ public final class MheraWthitCommonPlugin implements IWailaCommonPlugin {
     public void register(ICommonRegistrar registrar) {
         registrar.blockData(BlockData.INSTANCE, IndustrialMachine.class);
         registrar.blockData(BlockData.INSTANCE, WorkshopNode.class);
+        registrar.blockData(BlockData.INSTANCE, ChemicalPoolNode.class);
         registrar.blockData(BlockData.INSTANCE, PowerNode.class);
         registrar.blockData(BlockData.INSTANCE, TransportNode.class);
         registrar.entityData(EntityData.INSTANCE, Entity.class);

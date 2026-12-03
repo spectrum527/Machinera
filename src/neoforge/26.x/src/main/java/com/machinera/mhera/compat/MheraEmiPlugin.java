@@ -101,6 +101,7 @@ public final class MheraEmiPlugin implements EmiPlugin {
         private final List<FluidSlot> fluidInputSlots = new ArrayList<>();
         private final List<EmiStack> itemOutputSlots = new ArrayList<>();
         private final List<FluidSlot> fluidOutputSlots = new ArrayList<>();
+        private final boolean chemicalGrid;
         private final String note;
 
         MheraMachineEmiRecipe(EmiRecipeCategory category, MachineRecipe recipe) {
@@ -108,8 +109,14 @@ public final class MheraEmiPlugin implements EmiPlugin {
                     category,
                     Identifier.fromNamespaceAndPath(
                             "mhera", "/" + recipe.id().replaceAll("[^a-z0-9/._-]", "_")),
-                    Math.max(154, 38 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
-                    recipe.note().isEmpty() ? 34 : 42);
+                    recipe.id().startsWith("chemical_reaction_pool_")
+                            ? 166
+                            : Math.max(
+                                    154, 38 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
+                    recipe.id().startsWith("chemical_reaction_pool_")
+                            ? 72
+                            : recipe.note().isEmpty() ? 34 : 42);
+            this.chemicalGrid = recipe.id().startsWith("chemical_reaction_pool_");
             this.note = recipe.note();
             for (var fluidIn : recipe.fluidInputs()) {
                 var slot = toFluidSlot(fluidIn);
@@ -139,6 +146,48 @@ public final class MheraEmiPlugin implements EmiPlugin {
 
         @Override
         public void addWidgets(WidgetHolder widgets) {
+            if (chemicalGrid) {
+                int col = 0;
+                for (var fluidIn : fluidInputSlots) {
+                    widgets.addTank(fluidIn.stack(), 4 + col * 19, 4, 18, 18, fluidIn.capacity());
+                    col++;
+                }
+                int idx = 0;
+                for (var in : itemSlots) {
+                    var widget =
+                            widgets.addSlot(
+                                    in.ingredient(), 4 + (idx % 3) * 19, 24 + (idx / 3) * 19);
+                    if (in.fallbackTag() != null) {
+                        widget.appendTooltip(
+                                Component.literal("#" + in.fallbackTag())
+                                        .withStyle(ChatFormatting.GRAY));
+                    }
+                    idx++;
+                }
+                widgets.addFillingArrow(68, 22, 3000);
+                if (!note.isEmpty()) {
+                    widgets.addText(Component.literal(note), 4, 62, 0xFF606060, false);
+                }
+                int outCol = 0;
+                for (var fluidOut : fluidOutputSlots) {
+                    widgets.addTank(
+                                    fluidOut.stack(),
+                                    104 + outCol * 19,
+                                    4,
+                                    18,
+                                    18,
+                                    fluidOut.capacity())
+                            .recipeContext(this);
+                    outCol++;
+                }
+                int outIdx = 0;
+                for (var out : itemOutputSlots) {
+                    widgets.addSlot(out, 104 + (outIdx % 3) * 19, 24 + (outIdx / 3) * 19)
+                            .recipeContext(this);
+                    outIdx++;
+                }
+                return;
+            }
             int x = 6;
             for (var fluidIn : fluidInputSlots) {
                 widgets.addTank(fluidIn.stack(), x, 8, 18, 18, fluidIn.capacity());

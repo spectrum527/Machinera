@@ -1868,3 +1868,19 @@
 | `assets/mhera/era_wiki/entries/zh_cn/pipes_automation.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
 | `assets/mhera/era_wiki/entries/zh_cn/power_grid.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
 | `assets/mhera/era_wiki/entries/zh_cn/upgrades.json` | new | Machinera 项目 | LGPL-3.0-only | 2.0.1 独立编写中文百科词条 | 2026-11-30 |
+
+## 2.2.0 化学反应池（Chemical Reaction Pool）原创资源与百科
+
+| resource_path | status | author | license | source | date |
+|---|---|---|---|---|---|
+| `assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制化学反应池正面待机贴图 | 2026-12-03 |
+| `assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制化学反应池正面工作贴图 | 2026-12-03 |
+| `assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制化学反应池顶面贴图 | 2026-12-03 |
+| `assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制化学反应池底面磁耦合环贴图 | 2026-12-03 |
+| `assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制化学反应池侧面接口贴图 | 2026-12-03 |
+| `assets/mhera/textures/items/upgrade/fluid_tank_expansion.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制流体罐扩展升级贴图 | 2026-12-03 |
+| `assets/mhera/textures/items/upgrade/item_tray.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制物体托盘升级贴图 | 2026-12-03 |
+| `assets/mhera/textures/items/upgrade/rapid_reaction.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制快速反应升级贴图 | 2026-12-03 |
+| `assets/mhera/textures/items/upgrade/magnetic_stirring.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制磁力搅拌升级贴图 | 2026-12-03 |
+| `assets/mhera/era_wiki/entries/zh_cn/chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写化学反应池中文百科词条 | 2026-12-03 |
+| `assets/mhera/era_wiki/entries/en_us/chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写化学反应池英文百科词条 | 2026-12-03 |

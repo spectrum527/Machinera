@@ -174,6 +174,11 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
             if (!access.isOpen()) setFocused(access.entry());
             return true;
         }
+        return panelKeyPressed(event);
+    }
+
+    /** Handles keyboard input on the original screen when the side-access dialog is closed. */
+    protected boolean panelKeyPressed(KeyEvent event) {
         return super.keyPressed(event);
     }
 

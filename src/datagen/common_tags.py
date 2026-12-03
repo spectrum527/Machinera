@@ -231,7 +231,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "iridium_storage_box", "personal_chest", "industrial_workbench",
     # Workshop processing, fluid, kinetic, UU & coke kiln multiblock
     "metal_former", "ore_washing_plant", "centrifuge", "blast_furnace", "induction_furnace",
-    "recycler", "block_cutter", "canner", "electric_heat_generator", "solid_heat_generator",
+    "recycler", "block_cutter", "canner", "chemical_reaction_pool", "electric_heat_generator", "solid_heat_generator",
     "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_regulator", "pump",
     "stirling_generator", "electrolyzer", "fluid_heat_generator", "rt_heat_generator",
     "fermenter", "steam_generator", "condenser", "steam_kinetic_generator", "kinetic_generator",

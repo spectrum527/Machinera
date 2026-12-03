@@ -5,7 +5,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 tasks.named('processResources') {
     from(rootProject.file('spec/registry/sounds.txt')) { into 'com/machinera/mhera/audio' }
     from(rootProject.file('spec/registry')) {
-        include 'industrial-materials.tsv', 'chest-supplements.tsv', 'processing-recipes.tsv', 'classic-processing.tsv', 'processing-tags.tsv', 'workshop-recipes.tsv', 'industrial-fluids.tsv', 'wind-height.tsv', 'radioactive-items.tsv'
+        include 'industrial-materials.tsv', 'chest-supplements.tsv', 'processing-recipes.tsv', 'classic-processing.tsv', 'processing-tags.tsv', 'workshop-recipes.tsv', 'industrial-fluids.tsv', 'wind-height.tsv', 'radioactive-items.tsv', 'chemical-reaction-recipes.tsv'
         into 'com/machinera/mhera/content'
     }
     from(rootProject.file('spec/config/active-keys.tsv')) {

@@ -1,0 +1,70 @@
+{
+  "id": "chemical_reaction_pool",
+  "category": "machines",
+  "order": 25,
+  "title": "化学反应池：多相化工与精细路由",
+  "summary": "前中期多流体、多物品化工设备，支持同输入切换不同输出、四大专属扩展升级、磁化机无线磁力搅拌及六面精细出料分流。",
+  "icon": "mhera:chemical_reaction_pool",
+  "tags": ["chemical_reaction_pool", "化学反应池", "流体罐扩展升级", "物体托盘升级", "快速反应升级", "磁力搅拌升级", "磁化机", "化工", "路由"],
+  "item_bindings": [
+    "mhera:chemical_reaction_pool",
+    "mhera:fluid_tank_expansion_upgrade",
+    "mhera:item_tray_upgrade",
+    "mhera:rapid_reaction_upgrade",
+    "mhera:magnetic_stirring_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "定位、槽位与配方切换",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:chemical_reaction_pool> §l化学反应池§r 定位前中期（LV 32 EU/t，缓存 16,000 EU），默认提供 §e2 个流体输入槽、2 个流体输出槽§r（单槽 8,000 mB）以及 §e4 个物品输入槽、4 个物品输出槽§r，并支持通过中间箭头与切换按钮在同一组原料下精准选择不同产物。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chemical_reaction_pool",
+          "title": "化学反应池合成"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "水 + 熔岩同源切换示例：圆石（100mB:2mB）、石头（100mB:4mB）、黑曜石（200mB:200mB）、岩浆块（1 圆石 + 50mB:200mB）、石粉（2mB:2mB）与熔岩急冷产汽（500mB:100mB → 1000mB 蒸汽 + 黑曜石粉）。",
+            "气液与化工合成：氢氧同源切换制蒸馏水或蒸汽、杂酚油硫化橡胶（×4）、液相建筑泡沫混浆、低温冷却液、湿法黏土、农业化肥、除草剂喷雾、湿法火药、重水浓缩与灼热熔岩裂解。",
+            "支持手持桶或通用流体单元在世界内右键存取，或在界面内直接点击流体槽倒灌/舀出（Shift+右键清空）。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upgrades",
+      "title": "分区升级槽与四大专属升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "右侧升级区分为 §b4 个专属升级槽§r（各限装 1 个）与 §74 个通用升级槽§r（兼容超频、高压、储能、物品/流体弹出与抽入升级）："
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<item;mhera:fluid_tank_expansion_upgrade> §l流体罐扩展升级§r：输入与输出流体槽由 2 个扩展为 3 个，解锁三流体生物气化裂解配方。拔出前请先排空第 3 输入/输出流体槽。",
+            "§<item;mhera:item_tray_upgrade> §l物体托盘升级§r：输入与输出物品槽由 4 个扩展为 6 个，解锁复合矿渣湿法浸出配方。拔出时第 5~6 槽残留物品会自动退回背包或掉落地面。",
+            "§<item;mhera:rapid_reaction_upgrade> §l快速反应升级§r：中间变为上下 2 个独立可点击箭头，可同时并行执行 2 组相同或不同反应。左键点击箭头打开配方选择，右键点击箭头开关通道。",
+            "§<item;mhera:magnetic_stirring_upgrade> §l磁力搅拌升级§r：当正下方 1~5 格存在已通电的 §<item;mhera:magnetizer> 磁化机时（可隔方块），化学反应池无需直接通电，由磁化机以固定 2 EU/t 磁场维持费驱动整机与超频运转。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "六面精细输出路由",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "点击界面右上角「§b输出路由§r」按钮，即可按相对面（上/下/左/右/前/后）分别为每一面设置§e允许输出的具体流体白名单§r与§e具体物品白名单§r，以及独立的§a自动输出开关§r。支持点击候选列表或拿着背包中的物品/桶/流体单元一键填入，双通道混跑多种反应时也能精准分拣到对应管道与容器。"
+        }
+      ]
+    }
+  ]
+}

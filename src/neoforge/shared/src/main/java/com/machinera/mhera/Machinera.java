@@ -5,6 +5,7 @@ import com.machinera.mhera.compat.OptionalMods;
 import com.machinera.mhera.fluids.FluidContent;
 import com.machinera.mhera.gameplay.IndustrialContent;
 import com.machinera.mhera.industrial.BoxPlatform;
+import com.machinera.mhera.industrial.ChemicalPoolPlatform;
 import com.machinera.mhera.industrial.PowerPlatform;
 import com.machinera.mhera.industrial.Radiation;
 import com.machinera.mhera.industrial.WorkshopPlatform;
@@ -40,6 +41,7 @@ public final class Machinera {
         com.machinera.mhera.world.WorldPlatform.install(
                 modBus, NeoForge.EVENT_BUS, dist == Dist.CLIENT);
         WorkshopPlatform.install(modBus);
+        ChemicalPoolPlatform.install(modBus, NeoForge.EVENT_BUS);
         FluidContent.register(modBus, dist == Dist.CLIENT);
         PowerPlatform.install(modBus, platform.services().config());
         if (dist == Dist.CLIENT) com.machinera.mhera.industrial.ChargeTypes.installRenderer(modBus);

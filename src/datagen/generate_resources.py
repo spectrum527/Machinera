@@ -680,6 +680,97 @@ for entry in classic["recipes"]:
 if args.logistics:
     generate_cell_recipes(repo, forge, newest, write)
 
+# Chemical Reaction Pool & its four dedicated upgrades (early-to-mid game LV/MV progression)
+chemical_crafting = {
+    'chemical_reaction_pool': (
+        ['GTG', 'CMC', 'PWP'],
+        {'G': 'minecraft:glass', 'T': mod('tank'), 'C': mod('circuit'),
+         'M': mod('machine'), 'P': mod('iron_plate'), 'W': mod('insulated_copper_cable')},
+        1,
+    ),
+    'fluid_tank_expansion_upgrade': (
+        ['PTP', 'ECE', 'PPP'],
+        {'P': mod('tin_plate'), 'T': mod('iron_tank'),
+         'E': mod('empty_cell'), 'C': mod('circuit')},
+        1,
+    ),
+    'item_tray_upgrade': (
+        ['PBP', 'RCR', 'PPP'],
+        {'P': mod('iron_plate'), 'B': mod('iron_storage_box'),
+         'R': 'minecraft:piston', 'C': mod('circuit')},
+        1,
+    ),
+    'rapid_reaction_upgrade': (
+        ['PHP', 'MAM', 'PHP'],
+        {'P': mod('copper_plate'), 'H': mod('heat_conductor'),
+         'M': mod('electric_motor'), 'A': mod('advanced_circuit')},
+        1,
+    ),
+    'magnetic_stirring_upgrade': (
+        ['FLF', 'RCR', 'FLF'],
+        {'F': mod('iron_fence'), 'L': mod('coil'),
+         'R': 'minecraft:redstone', 'C': mod('circuit')},
+        1,
+    ),
+}
+for cname, (pattern, keys, count) in chemical_crafting.items():
+    data(recipe_dir + cname, {
+        'type': 'minecraft:crafting_shaped',
+        'pattern': pattern,
+        'key': {k: ingredient(v) for k, v in keys.items()},
+        'result': result(cname, count),
+    })
+
+# Emit datapack JSON definitions for all Chemical Reaction Pool recipes (data/mhera/chemical_reaction/*.json)
+_CHEM_TAG_NEO = {
+    'forge:cobblestone': 'c:cobblestones',
+    'forge:sand': 'c:sands',
+    'forge:gravel': 'c:gravels',
+}
+with (repo / 'spec/registry/chemical-reaction-recipes.tsv').open(encoding='utf-8') as stream:
+    for row in csv.DictReader(stream, delimiter='\t'):
+        rid = row['id'].strip()
+        stem = rid.split(':', 1)[1].removeprefix('chemical_reaction/')
+        def parse_fluids(cell):
+            if not cell.strip():
+                return []
+            items = []
+            for tok in cell.split(','):
+                fid, amt = tok.strip().rsplit('@', 1)
+                items.append({'fluid': fid.strip(), 'amount': int(amt.strip())})
+            return items
+        def parse_item_in(cell):
+            if not cell.strip():
+                return []
+            items = []
+            for tok in cell.split(','):
+                ref, cnt = tok.strip().rsplit('@', 1)
+                ref = ref.strip()
+                if ref.startswith('#'):
+                    raw_tag = ref[1:]
+                    if not forge:
+                        raw_tag = _CHEM_TAG_NEO.get(raw_tag, 'c:' + raw_tag[6:] if raw_tag.startswith('forge:') else raw_tag)
+                    items.append({'tag': raw_tag, 'count': int(cnt.strip())})
+                else:
+                    items.append({'item': ref, 'count': int(cnt.strip())})
+            return items
+        def parse_item_out(cell):
+            if not cell.strip():
+                return []
+            items = []
+            for tok in cell.split(','):
+                ref, cnt = tok.strip().rsplit('@', 1)
+                items.append({'item': ref.strip(), 'count': int(cnt.strip())})
+            return items
+        data('chemical_reaction/' + stem, {
+            'fluid_inputs': parse_fluids(row['fluid_inputs']),
+            'item_inputs': parse_item_in(row['item_inputs']),
+            'fluid_outputs': parse_fluids(row['fluid_outputs']),
+            'item_outputs': parse_item_out(row['item_outputs']),
+            'duration': int(row['duration'].strip()),
+            'energy_per_tick': int(row['energy_per_tick'].strip()),
+        })
+
 count = sum(1 for _ in out.rglob("*.json"))
 publish(out, destination)
 workspace.cleanup()

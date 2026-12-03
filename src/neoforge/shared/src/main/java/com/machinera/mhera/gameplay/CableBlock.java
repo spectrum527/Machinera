@@ -2,6 +2,7 @@ package com.machinera.mhera.gameplay;
 
 import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.industrial.CableShock;
+import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.world.CableColors;
@@ -171,6 +172,7 @@ public class CableBlock extends NativeGameplay.CableBlockBase
                         || block instanceof PowerBlock power && power.acceptsPower()
                         || block instanceof WorldMachineBlock world && world.acceptsPower()
                         || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
+                        || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()
                         || block instanceof MachineBlock machine
                                 && machine.kind != MachineKind.IRON_FURNACE;
         return state.setValue(CONNECTIONS.get(side), connected);

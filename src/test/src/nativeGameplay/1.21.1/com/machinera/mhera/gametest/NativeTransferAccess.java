@@ -68,4 +68,61 @@ final class NativeTransferAccess {
         var handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
         return handler == null ? 0 : handler.getFluidInTank(0).getAmount();
     }
+
+    static int fillAny(
+            ServerLevel level, BlockPos pos, Direction side, FluidStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (handler == null) return 0;
+        return handler.fill(stack, simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE);
+    }
+
+    static int drainFluid(
+            ServerLevel level, BlockPos pos, Direction side, FluidStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (handler == null) return 0;
+        return handler.drain(stack, simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE)
+                .getAmount();
+    }
+
+    static int fluidAmount(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            net.minecraft.world.level.material.Fluid fluid) {
+        var handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (handler == null) return 0;
+        int total = 0;
+        for (int t = 0; t < handler.getTanks(); t++) {
+            var stored = handler.getFluidInTank(t);
+            if (!stored.isEmpty() && stored.getFluid() == fluid) {
+                total += stored.getAmount();
+            }
+        }
+        return total;
+    }
+
+    static int insertAny(
+            ServerLevel level, BlockPos pos, Direction side, ItemStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        if (handler == null) return 0;
+        var rem = stack.copy();
+        for (int s = 0; s < handler.getSlots() && !rem.isEmpty(); s++) {
+            rem = handler.insertItem(s, rem, simulate);
+        }
+        return stack.getCount() - rem.getCount();
+    }
+
+    static int countItem(
+            ServerLevel level, BlockPos pos, Direction side, net.minecraft.world.item.Item item) {
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        if (handler == null) return 0;
+        int total = 0;
+        for (int s = 0; s < handler.getSlots(); s++) {
+            var stored = handler.getStackInSlot(s);
+            if (!stored.isEmpty() && stored.is(item)) {
+                total += stored.getCount();
+            }
+        }
+        return total;
+    }
 }

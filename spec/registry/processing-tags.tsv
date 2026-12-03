@@ -19,6 +19,7 @@ forge:dense_plates/obsidian	mhera:dense_obsidian_plate
 forge:dense_plates/steel	mhera:dense_steel_plate
 forge:dense_plates/tin	mhera:dense_tin_plate
 forge:dusts/clay	mhera:clay_dust
+forge:dusts/coal	mhera:coal_dust
 forge:dusts/energium	mhera:energium_dust
 forge:dusts/glowstone	minecraft:glowstone_dust
 forge:dusts/hydrated_tin	mhera:hydrated_tin_dust
@@ -27,6 +28,8 @@ forge:dusts/lapis	mhera:lapis_dust
 forge:dusts/netherrack	mhera:netherrack_dust
 forge:dusts/obsidian	mhera:obsidian_dust
 forge:dusts/redstone	minecraft:redstone
+forge:dusts/stone	mhera:stone_dust
+forge:dusts/sulfur	mhera:sulfur_dust
 forge:ender_pearls	minecraft:ender_pearl
 forge:gems/amethyst	minecraft:amethyst_shard
 forge:gems/diamond	minecraft:diamond,mhera:industrial_diamond

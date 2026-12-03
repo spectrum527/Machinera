@@ -28,8 +28,8 @@ def loadChecks = { File file ->
     file.withReader('UTF-8') { checks.load(it) }
     checks
 }
-['storage', 'write', 'read', 'natural', 'workshop', 'cableShock', 'heldFluidCell', 'windWrite', 'windRead', 'waterWrite', 'waterRead', 'waterOcean', 'waterDeep', 'waterPlains', 'waterNaturalRiver', 'waterNaturalOcean', 'waterNaturalDeep', 'waterCanal', 'waterSeabed', 'waterFrozenRiver', 'waterFrozenOcean', 'powerWrite', 'powerRead', 'soloLineWrite', 'soloLineRead', 'worldProgram', 'worldCold', 'worldDetails', 'worldDetailsCold'].each { phase ->
-    def target = [storage: 'run/native-storage', natural: 'run/native-worldgen', workshop: 'run/native-workshop', cableShock: 'run/native-cable-shock', heldFluidCell: 'run/native-held-cell', windWrite: 'run/native-wind', windRead: 'run/native-wind', waterWrite: 'run/native-water', waterRead: 'run/native-water', waterOcean: 'run/native-water-ocean', waterDeep: 'run/native-water-deep', waterPlains: 'run/native-water-plains', waterNaturalRiver: 'run/native-water-natural-river', waterNaturalOcean: 'run/native-water-natural-ocean', waterNaturalDeep: 'run/native-water-natural-deep', waterCanal: 'run/native-water-canal', waterSeabed: 'run/native-water-seabed', waterFrozenRiver: 'run/native-water-frozen-river', waterFrozenOcean: 'run/native-water-frozen-ocean', powerWrite: 'run/native-power', powerRead: 'run/native-power', soloLineWrite: 'run/native-solo-line', soloLineRead: 'run/native-solo-line', worldProgram: 'run/native-world-program', worldCold: 'run/native-world-program', worldDetails: 'run/native-world-details', worldDetailsCold: 'run/native-world-details']
+['storage', 'write', 'read', 'natural', 'workshop', 'chemicalPoolWrite', 'chemicalPoolRead', 'chemicalPoolEcolera', 'cableShock', 'heldFluidCell', 'windWrite', 'windRead', 'waterWrite', 'waterRead', 'waterOcean', 'waterDeep', 'waterPlains', 'waterNaturalRiver', 'waterNaturalOcean', 'waterNaturalDeep', 'waterCanal', 'waterSeabed', 'waterFrozenRiver', 'waterFrozenOcean', 'powerWrite', 'powerRead', 'soloLineWrite', 'soloLineRead', 'worldProgram', 'worldCold', 'worldDetails', 'worldDetailsCold'].each { phase ->
+    def target = [storage: 'run/native-storage', natural: 'run/native-worldgen', workshop: 'run/native-workshop', chemicalPoolWrite: 'run/native-chemical-pool', chemicalPoolRead: 'run/native-chemical-pool', chemicalPoolEcolera: 'run/native-chemical-pool-ecolera', cableShock: 'run/native-cable-shock', heldFluidCell: 'run/native-held-cell', windWrite: 'run/native-wind', windRead: 'run/native-wind', waterWrite: 'run/native-water', waterRead: 'run/native-water', waterOcean: 'run/native-water-ocean', waterDeep: 'run/native-water-deep', waterPlains: 'run/native-water-plains', waterNaturalRiver: 'run/native-water-natural-river', waterNaturalOcean: 'run/native-water-natural-ocean', waterNaturalDeep: 'run/native-water-natural-deep', waterCanal: 'run/native-water-canal', waterSeabed: 'run/native-water-seabed', waterFrozenRiver: 'run/native-water-frozen-river', waterFrozenOcean: 'run/native-water-frozen-ocean', powerWrite: 'run/native-power', powerRead: 'run/native-power', soloLineWrite: 'run/native-solo-line', soloLineRead: 'run/native-solo-line', worldProgram: 'run/native-world-program', worldCold: 'run/native-world-program', worldDetails: 'run/native-world-details', worldDetailsCold: 'run/native-world-details']
     def path = target.getOrDefault(phase, 'run/native-gameplay')
     def alternate = providers.gradleProperty('mhera.native.runRoot').map {
         rootProject.file(it).toPath().resolve(minecraftVersion).resolve(path).toFile()
@@ -48,6 +48,7 @@ def loadChecks = { File file ->
         timeout.set(Duration.ofMinutes(5))
         dependsOn 'jar'
         if (phase == 'read') { dependsOn 'runNativeGameplayWrite' }
+        if (phase == 'chemicalPoolRead') { dependsOn 'runNativeGameplayChemicalPoolWrite' }
         if (phase == 'powerRead') { dependsOn 'runNativeGameplayPowerWrite' }
         if (phase == 'soloLineRead') { dependsOn 'runNativeGameplaySoloLineWrite' }
         if (phase == 'windRead') { dependsOn 'runNativeGameplayWindWrite' }
@@ -57,10 +58,19 @@ def loadChecks = { File file ->
         doFirst {
             def dir = directory.get().asFile
             def artifact = productionJar.get().asFile
-            if (!(phase in ['read','powerRead','soloLineRead','windRead','waterRead','worldCold','worldDetailsCold'])) {
+            if (!(phase in ['read','chemicalPoolRead','powerRead','soloLineRead','windRead','waterRead','worldCold','worldDetailsCold'])) {
                 delete dir
                 dir.mkdirs()
                 copy { from artifact; into new File(dir, 'mods') }
+                if (phase == 'chemicalPoolEcolera') {
+                    def eceraJar = providers.gradleProperty('mhera.ecoleraJar')
+                            .map { rootProject.file(it) }
+                            .getOrElse(rootProject.file("../Ecolera/ecocraft2/src/neoforge/${minecraftVersion}/build/libs/ecera-neoforge-${minecraftVersion}-${rootProject.version}.jar"))
+                    if (!eceraJar.isFile()) {
+                        throw new GradleException("Missing Ecolera production JAR for ${minecraftVersion}: ${eceraJar}")
+                    }
+                    copy { from eceraJar; into new File(dir, 'mods') }
+                }
                 new File(dir, 'eula.txt').text = 'eula=true\n'
                 new File(dir, 'server.properties').text = '''server-ip=127.0.0.1
 server-port=0
@@ -100,6 +110,9 @@ simulation-distance=2
             }
             if (phase == 'read' && result.pid == loadChecks(new File(dir, 'write.properties')).pid) {
                 throw new GradleException('Native gameplay restart reused its process')
+            }
+            if (phase == 'chemicalPoolRead' && result.pid == loadChecks(new File(dir, 'chemicalPoolWrite.properties')).pid) {
+                throw new GradleException('Native chemical pool restart reused its process')
             }
             if (phase == 'waterRead' && result.pid == loadChecks(new File(dir, 'waterWrite.properties')).pid) {
                 throw new GradleException('Native water restart reused its process')

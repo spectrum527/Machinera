@@ -2,6 +2,7 @@ package com.machinera.mhera.compat;
 
 import com.machinera.mhera.gameplay.CableBlock;
 import com.machinera.mhera.gameplay.MachineBlock;
+import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.logistics.TransportBlock;
@@ -24,6 +25,7 @@ public final class MheraWthitClientPlugin implements IWailaClientPlugin {
     public void register(IClientRegistrar registrar) {
         registrar.body(BlockProvider.INSTANCE, MachineBlock.class);
         registrar.body(BlockProvider.INSTANCE, WorkshopBlock.class);
+        registrar.body(BlockProvider.INSTANCE, ChemicalPoolBlock.class);
         registrar.body(BlockProvider.INSTANCE, PowerBlock.class);
         registrar.body(BlockProvider.INSTANCE, TransportBlock.class);
         registrar.body(CableProvider.INSTANCE, CableBlock.class);

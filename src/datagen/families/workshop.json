@@ -53,7 +53,11 @@
     "steel_shaft": {},
     "raw_crystal_memory": {},
     "crystal_memory": {},
-    "fluid_cell": {}
+    "fluid_cell": {},
+    "fluid_tank_expansion_upgrade": {"texture": "items/upgrade/fluid_tank_expansion"},
+    "item_tray_upgrade": {"texture": "items/upgrade/item_tray"},
+    "rapid_reaction_upgrade": {"texture": "items/upgrade/rapid_reaction"},
+    "magnetic_stirring_upgrade": {"texture": "items/upgrade/magnetic_stirring"}
   },
   "blocks": {
     "metal_former": {
@@ -241,6 +245,10 @@
     "coke_kiln_hatch": {
       "facing": "six",
       "active": false
+    },
+    "chemical_reaction_pool": {
+      "facing": "horizontal",
+      "active": true
     }
   }
 }

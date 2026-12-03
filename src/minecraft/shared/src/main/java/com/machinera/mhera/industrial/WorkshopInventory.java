@@ -34,6 +34,8 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         var entity = server.getBlockEntity(pos);
         if (entity instanceof WorkshopNode workshop) {
             Containers.dropContents(server, pos, workshop.inventory);
+        } else if (entity instanceof ChemicalPoolNode pool) {
+            Containers.dropContents(server, pos, pool.inventory);
         } else if (entity instanceof PowerNode power) {
             Containers.dropContents(server, pos, power.inventory);
         } else if (entity instanceof BoxNode box) {

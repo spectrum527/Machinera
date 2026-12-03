@@ -62,6 +62,7 @@ public final class NativeGameplayFixture {
     private final PowerChecks power = new PowerChecks();
     private final SoloProductionLineChecks soloLine = new SoloProductionLineChecks();
     private final WorkshopChecks workshop = new WorkshopChecks();
+    private final ChemicalPoolChecks chemicalPool = new ChemicalPoolChecks();
     private final StorageChecks storage = new StorageChecks();
     private com.machinera.mhera.windtest.WindKineticChecks wind;
     private com.machinera.mhera.watertest.WaterKineticChecks water;
@@ -203,6 +204,12 @@ public final class NativeGameplayFixture {
                 storage.setup(level, this::check);
             } else if ("workshop".equals(phase)) {
                 workshop.setup(level, this::check);
+            } else if (phase.startsWith("chemicalPool")) {
+                chemicalPool.setup(
+                        level,
+                        "chemicalPoolRead".equals(phase),
+                        "chemicalPoolEcolera".equals(phase),
+                        this::check);
             } else if ("write".equals(phase)) {
                 initialize(level);
             } else {
@@ -477,6 +484,12 @@ public final class NativeGameplayFixture {
                         }
                         case "write" -> writeStage(server.overworld());
                         case "workshop" -> workshop.tick(server.overworld(), this::check);
+                        case "chemicalPoolWrite", "chemicalPoolRead", "chemicalPoolEcolera" ->
+                                chemicalPool.tick(
+                                        server.overworld(),
+                                        "chemicalPoolRead".equals(phase),
+                                        "chemicalPoolEcolera".equals(phase),
+                                        this::check);
                         case "windWrite", "windRead" -> wind.tick(server.overworld());
                         case "waterWrite", "waterRead", "waterOcean", "waterDeep", "waterPlains" ->
                                 water.tick(server.overworld());
