@@ -90,4 +90,68 @@ final class NativeTransferAccess {
         var handler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
         return handler == null ? 0 : handler.getAmountAsInt(0);
     }
+
+    static int fillAny(
+            ServerLevel level, BlockPos pos, Direction side, FluidStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.Fluid.BLOCK, pos, side);
+        if (handler == null) return 0;
+        try (var transaction = Transaction.openRoot()) {
+            int moved = handler.insert(FluidResource.of(stack), stack.getAmount(), transaction);
+            if (!simulate) transaction.commit();
+            return moved;
+        }
+    }
+
+    static int drainFluid(
+            ServerLevel level, BlockPos pos, Direction side, FluidStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.Fluid.BLOCK, pos, side);
+        if (handler == null) return 0;
+        try (var transaction = Transaction.openRoot()) {
+            int moved = handler.extract(FluidResource.of(stack), stack.getAmount(), transaction);
+            if (!simulate) transaction.commit();
+            return moved;
+        }
+    }
+
+    static int fluidAmount(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            net.minecraft.world.level.material.Fluid fluid) {
+        var handler = level.getCapability(Capabilities.Fluid.BLOCK, pos, side);
+        if (handler == null) return 0;
+        int total = 0;
+        for (int t = 0; t < handler.size(); t++) {
+            var res = handler.getResource(t);
+            if (!res.isEmpty() && res.getFluid() == fluid) {
+                total += handler.getAmountAsInt(t);
+            }
+        }
+        return total;
+    }
+
+    static int insertAny(
+            ServerLevel level, BlockPos pos, Direction side, ItemStack stack, boolean simulate) {
+        var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+        if (handler == null) return 0;
+        try (var transaction = Transaction.openRoot()) {
+            int moved = handler.insert(ItemResource.of(stack), stack.getCount(), transaction);
+            if (!simulate) transaction.commit();
+            return moved;
+        }
+    }
+
+    static int countItem(
+            ServerLevel level, BlockPos pos, Direction side, net.minecraft.world.item.Item item) {
+        var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+        if (handler == null) return 0;
+        int total = 0;
+        for (int s = 0; s < handler.size(); s++) {
+            var res = handler.getResource(s);
+            if (!res.isEmpty() && res.getItem() == item) {
+                total += handler.getAmountAsInt(s);
+            }
+        }
+        return total;
+    }
 }

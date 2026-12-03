@@ -4,6 +4,8 @@ import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.forge.ForgeNetwork;
 import com.machinera.mhera.forge.content.ForgeContent;
 import com.machinera.mhera.forge.equipment.ForgeGear;
+import com.machinera.mhera.industrial.ChemicalPoolPlatform;
+import com.machinera.mhera.industrial.ChemicalPoolScreen;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.industrial.WorkshopScreen;
 import com.machinera.mhera.network.EchoProtocol;
@@ -77,6 +79,7 @@ public final class ForgeClient {
     public static void registerContent(IEventBus modBus) {
         registerMenuScreen(modBus, ForgeContent::machineMenu, MachineScreen::new);
         registerMenuScreen(modBus, WorkshopPlatform::menuType, WorkshopScreen::new);
+        registerMenuScreen(modBus, ChemicalPoolPlatform::menuType, ChemicalPoolScreen::new);
         modBus.addListener(
                 (FMLClientSetupEvent event) ->
                         event.enqueueWork(

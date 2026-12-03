@@ -1,5 +1,6 @@
 package com.machinera.mhera.compat;
 
+import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.RecyclerRules;
 import com.machinera.mhera.content.UuValues;
@@ -29,7 +30,8 @@ final class MheraRecipeCatalog {
         ELECTROLYZER,
         FERMENTER,
         MASS_FABRICATOR,
-        UU_ASSEMBLY
+        UU_ASSEMBLY,
+        CHEMICAL_REACTION_POOL
     }
 
     record CategorySpec(
@@ -155,7 +157,12 @@ final class MheraRecipeCatalog {
                             "uu_assembly",
                             "uu_assembly_bench",
                             List.of("mhera:uu_assembly_bench"),
-                            SourceKind.UU_ASSEMBLY));
+                            SourceKind.UU_ASSEMBLY),
+                    blockCategory(
+                            "chemical_reaction_pool",
+                            "chemical_reaction_pool",
+                            List.of("mhera:chemical_reaction_pool"),
+                            SourceKind.CHEMICAL_REACTION_POOL));
 
     private MheraRecipeCatalog() {}
 
@@ -196,6 +203,7 @@ final class MheraRecipeCatalog {
             case FERMENTER -> fermenterRecipes();
             case MASS_FABRICATOR -> massFabricatorRecipes();
             case UU_ASSEMBLY -> uuAssemblyRecipes();
+            case CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache);
         };
     }
 
@@ -506,6 +514,53 @@ final class MheraRecipeCatalog {
                                 List.of(),
                                 ""));
             }
+        }
+        return result;
+    }
+
+    private static List<MachineRecipe> chemicalPoolRecipes(Map<String, List<Item>> tagCache) {
+        var result = new ArrayList<MachineRecipe>();
+        int idx = 0;
+        for (var recipe : ChemicalReactionRecipes.all()) {
+            var itemInputs = new ArrayList<ItemInput>();
+            boolean valid = true;
+            for (var in : recipe.itemInputs()) {
+                var resolved = resolveInput(in.idOrTag(), in.count(), tagCache);
+                if (resolved == null) {
+                    valid = false;
+                    break;
+                }
+                itemInputs.add(resolved);
+            }
+            if (!valid) continue;
+            var fluidInputs = new ArrayList<FluidAmount>();
+            for (var fl : recipe.fluidInputs()) {
+                addFluidIfRegistered(fluidInputs, fl.fluidId(), fl.amountMb());
+            }
+            var itemOutputs = new ArrayList<ItemStack>();
+            for (var out : recipe.itemOutputs()) {
+                var stack = WorkshopPlatform.itemStack(out.itemId(), out.count());
+                if (!stack.isEmpty()) itemOutputs.add(stack);
+            }
+            var fluidOutputs = new ArrayList<FluidAmount>();
+            for (var fl : recipe.fluidOutputs()) {
+                addFluidIfRegistered(fluidOutputs, fl.fluidId(), fl.amountMb());
+            }
+            if ((itemInputs.isEmpty() && fluidInputs.isEmpty())
+                    || (itemOutputs.isEmpty() && fluidOutputs.isEmpty())) {
+                continue;
+            }
+            String note = recipe.energyPerTick() + " EU/t · " + recipe.duration() + "t";
+            if (recipe.requiresFluidExpansion()) note += " [3L]";
+            if (recipe.requiresItemTray()) note += " [6I]";
+            result.add(
+                    new MachineRecipe(
+                            "chemical_reaction_pool_" + (idx++),
+                            List.copyOf(itemInputs),
+                            List.copyOf(fluidInputs),
+                            List.copyOf(itemOutputs),
+                            List.copyOf(fluidOutputs),
+                            note));
         }
         return result;
     }

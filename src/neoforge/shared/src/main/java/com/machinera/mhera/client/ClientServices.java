@@ -1,6 +1,8 @@
 package com.machinera.mhera.client;
 
 import com.machinera.mhera.gameplay.IndustrialContent;
+import com.machinera.mhera.industrial.ChemicalPoolPlatform;
+import com.machinera.mhera.industrial.ChemicalPoolScreen;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.industrial.WorkshopScreen;
 import com.machinera.mhera.network.EchoProtocol;
@@ -53,6 +55,7 @@ public final class ClientServices {
                 RegisterKeyMappingsEvent.class, event -> event.register(services.binding));
         registerMenuScreen(modBus, IndustrialContent.MACHINE_MENU, MachineScreen::new);
         registerMenuScreen(modBus, WorkshopPlatform::menuType, WorkshopScreen::new);
+        registerMenuScreen(modBus, ChemicalPoolPlatform::menuType, ChemicalPoolScreen::new);
         Client.registerReload(modBus, STATUS_LISTENER, services.resources);
         gameBus.addListener(ScreenEvent.KeyPressed.Pre.class, services::rememberScreenInput);
         gameBus.addListener(InputEvent.Key.class, services::onKey);

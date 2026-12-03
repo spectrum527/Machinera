@@ -33,6 +33,16 @@ public abstract class AuthoredScreen<M extends AbstractContainerMenu> extends De
         return viewport.screenY(y);
     }
 
+    /** Converts a logical screen X coordinate to panel-local authored pixels. */
+    protected final int panelLocalX(double screenX) {
+        return (int) Math.floor(viewport.unscaleX(screenX) - leftPos);
+    }
+
+    /** Converts a logical screen Y coordinate to panel-local authored pixels. */
+    protected final int panelLocalY(double screenY) {
+        return (int) Math.floor(viewport.unscaleY(screenY) - topPos);
+    }
+
     /** Factor from authored coordinates to the current logical screen. */
     public final float panelScale() {
         return viewport.scale();

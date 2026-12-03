@@ -1,0 +1,70 @@
+{
+  "id": "chemical_reaction_pool",
+  "category": "machines",
+  "order": 25,
+  "title": "Chemical Reaction Pool: Multi-Phase Synthesis & Routing",
+  "summary": "Early-to-mid game multi-fluid and multi-item reactor with recipe switching, four dedicated upgrades, wireless Magnetizer stirring, and per-face output whitelisting.",
+  "icon": "mhera:chemical_reaction_pool",
+  "tags": ["chemical_reaction_pool", "fluid_tank_expansion_upgrade", "item_tray_upgrade", "rapid_reaction_upgrade", "magnetic_stirring_upgrade", "magnetizer", "chemistry", "routing"],
+  "item_bindings": [
+    "mhera:chemical_reaction_pool",
+    "mhera:fluid_tank_expansion_upgrade",
+    "mhera:item_tray_upgrade",
+    "mhera:rapid_reaction_upgrade",
+    "mhera:magnetic_stirring_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview, Slots & Recipe Switching",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:chemical_reaction_pool> §lChemical Reaction Pool§r is an early-to-mid game LV processor (32 EU/t, 16,000 EU buffer) featuring §e2 input & 2 output fluid tanks§r (8,000 mB each) and §e4 input & 4 output item slots§r. Use the central arrow and quick-switch buttons to target different outputs from identical inputs."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chemical_reaction_pool",
+          "title": "Chemical Reaction Pool Recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Water + Lava family: Cobblestone (100:2 mB), Stone (100:4 mB), Obsidian (200:200 mB), Magma Block (1 Cobblestone + 50:200 mB), Stone Dust (2:2 mB), and Steam Quench (500:100 mB -> 1000 mB Steam + Obsidian Dust).",
+            "Industrial chemistry: Hydrogen + Oxygen -> Distilled Water or Steam, Creosote vulcanized rubber (x4), liquid Construction Foam slurry, cold Coolant, wet Clay, Fertilizer, Weed-Ex, wet Gunpowder, Heavy Water enrichment, and Pahoehoe Lava cracking.",
+            "Click tanks directly in the GUI with buckets or fluid cells to fill/drain (Shift+Right-click empties a tank), or right-click the placed block in-world."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upgrades",
+      "title": "Partitioned Upgrade Bays & Dedicated Upgrades",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The right-hand bay splits into §b4 Dedicated Slots§r (max 1 of each dedicated upgrade) and §74 General Slots§r (Overclocker, Transformer, Energy Storage, Item/Fluid Ejector and Pulling upgrades):"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<item;mhera:fluid_tank_expansion_upgrade> §lFluid Tank Expansion Upgrade§r: Expands fluid input and output tanks from 2 to 3, unlocking 3-fluid Catalytic Biogas Cracking. Drain the 3rd fluid tanks before removing.",
+            "§<item;mhera:item_tray_upgrade> §lItem Tray Upgrade§r: Expands item input and output slots from 4 to 6, unlocking 6-output Slag Leaching. Removing safely returns overflow items to your inventory or drops them.",
+            "§<item;mhera:rapid_reaction_upgrade> §lRapid Reaction Upgrade§r: Splits the center into 2 independent clickable reaction arrows for dual concurrent recipes. Left-click an arrow to pick a recipe; right-click to toggle the lane on/off.",
+            "§<item;mhera:magnetic_stirring_upgrade> §lMagnetic Stirring Upgrade§r: When a powered §<item;mhera:magnetizer> Magnetizer sits 1 to 5 blocks directly below (through solid blocks), the pool operates without direct wiring while the Magnetizer pays a flat 2 EU/t maintenance fee."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "6-Face Output Routing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Open the §bRouting§r button in the top-right header to assign per-face fluid and item output whitelists and independent Auto-Output toggles for each relative face (Up/Down/Left/Right/Front/Back). Pick from candidate chips or click [+Held] with any carried item, bucket, or fluid cell to separate outputs cleanly even when running two reactions in parallel."
+        }
+      ]
+    }
+  ]
+}

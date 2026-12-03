@@ -6,6 +6,7 @@ import com.machinera.mhera.fluids.FluidContent;
 import com.machinera.mhera.forge.ForgePlatform;
 import com.machinera.mhera.forge.content.ForgeContent;
 import com.machinera.mhera.industrial.BoxPlatform;
+import com.machinera.mhera.industrial.ChemicalPoolPlatform;
 import com.machinera.mhera.industrial.PowerPlatform;
 import com.machinera.mhera.industrial.Radiation;
 import com.machinera.mhera.industrial.WorkshopPlatform;
@@ -43,6 +44,7 @@ public final class Machinera {
         com.machinera.mhera.wrench.WrenchNative.install(gameBus);
         com.machinera.mhera.world.WorldPlatform.install(context.getModEventBus(), gameBus);
         WorkshopPlatform.install(context.getModEventBus());
+        ChemicalPoolPlatform.install(context.getModEventBus(), gameBus);
         FluidContent.register(context.getModEventBus());
         PowerPlatform.install(context.getModEventBus(), platform.services().config());
         BoxPlatform.install(context.getModEventBus());

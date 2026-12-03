@@ -232,6 +232,12 @@ public final class MachineAutomation {
         return candidate != null && !candidate.isEmpty() && settings(upgrade).matches(candidate);
     }
 
+    /** Pushes an item stack into the neighbor inventory at {@code target} through {@code face}. */
+    public static int pushItem(
+            ServerLevel level, BlockPos target, Direction face, ItemStack offer) {
+        return WorldItemAccess.push(level, target, face, offer);
+    }
+
     static Settings settings(ItemStack stack) {
         String raw = WorldNative.upgradeConfig(stack);
         String[] data = raw.split(",", -1);

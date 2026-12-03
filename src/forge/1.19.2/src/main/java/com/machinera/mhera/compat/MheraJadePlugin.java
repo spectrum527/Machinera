@@ -4,6 +4,8 @@ import com.machinera.mhera.forge.content.CableBlock;
 import com.machinera.mhera.forge.content.GeneratorDevice;
 import com.machinera.mhera.forge.content.InventoryDevice;
 import com.machinera.mhera.forge.content.MachineBlock;
+import com.machinera.mhera.industrial.ChemicalPoolBlock;
+import com.machinera.mhera.industrial.ChemicalPoolNode;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopBlock;
@@ -47,6 +49,7 @@ public final class MheraJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, InventoryDevice.class);
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, GeneratorDevice.class);
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, WorkshopNode.class);
+        registration.registerBlockDataProvider(DeviceProvider.INSTANCE, ChemicalPoolNode.class);
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, PowerNode.class);
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, TransportNode.class);
         registration.registerBlockDataProvider(DeviceProvider.INSTANCE, WorldMachine.class);
@@ -57,6 +60,7 @@ public final class MheraJadePlugin implements IWailaPlugin {
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(DeviceProvider.INSTANCE, MachineBlock.class);
         registration.registerBlockComponent(DeviceProvider.INSTANCE, WorkshopBlock.class);
+        registration.registerBlockComponent(DeviceProvider.INSTANCE, ChemicalPoolBlock.class);
         registration.registerBlockComponent(DeviceProvider.INSTANCE, PowerBlock.class);
         registration.registerBlockComponent(DeviceProvider.INSTANCE, TransportBlock.class);
         registration.registerBlockComponent(DeviceProvider.INSTANCE, WorldMachineBlock.class);

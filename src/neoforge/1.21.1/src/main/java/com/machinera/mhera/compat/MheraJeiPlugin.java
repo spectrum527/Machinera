@@ -89,10 +89,15 @@ public final class MheraJeiPlugin implements IModPlugin {
     private static final class MachineCategory implements IRecipeCategory<MachineRecipe> {
         private static final int WIDTH = 166;
         private static final int HEIGHT = 44;
+        private static final int CHEMICAL_HEIGHT = 72;
         private final CategorySpec spec;
         private final RecipeType<MachineRecipe> type;
         private final IDrawable icon;
         private final IDrawableStatic slotBg;
+
+        private boolean isChemicalPool() {
+            return spec.id().equals("chemical_reaction_pool");
+        }
 
         MachineCategory(IGuiHelper gui, CategorySpec spec, RecipeType<MachineRecipe> type) {
             this.spec = spec;
@@ -118,7 +123,7 @@ public final class MheraJeiPlugin implements IModPlugin {
 
         @Override
         public int getHeight() {
-            return HEIGHT;
+            return isChemicalPool() ? CHEMICAL_HEIGHT : HEIGHT;
         }
 
         @Override
@@ -129,6 +134,10 @@ public final class MheraJeiPlugin implements IModPlugin {
         @Override
         public void setRecipe(
                 IRecipeLayoutBuilder builder, MachineRecipe recipe, IFocusGroup focuses) {
+            if (isChemicalPool()) {
+                setChemicalRecipe(builder, recipe);
+                return;
+            }
             int inX = 6;
             for (var fluidIn : recipe.fluidInputs()) {
                 var fluid = WorkshopPlatform.fluid(fluidIn.fluidId(), fluidIn.amountMb());
@@ -175,6 +184,58 @@ public final class MheraJeiPlugin implements IModPlugin {
             }
         }
 
+        private void setChemicalRecipe(IRecipeLayoutBuilder builder, MachineRecipe recipe) {
+            int col = 0;
+            for (var fluidIn : recipe.fluidInputs()) {
+                var fluid = WorkshopPlatform.fluid(fluidIn.fluidId(), fluidIn.amountMb());
+                if (!fluid.isEmpty()) {
+                    builder.addSlot(RecipeIngredientRole.INPUT, 4 + col * 19, 4)
+                            .setBackground(slotBg, -1, -1)
+                            .setFluidRenderer(Math.max(1000L, fluidIn.amountMb()), false, 16, 16)
+                            .addFluidStack(fluid.getFluid(), fluidIn.amountMb());
+                    col++;
+                }
+            }
+            int idx = 0;
+            for (var input : recipe.itemInputs()) {
+                int x = 4 + (idx % 3) * 19;
+                int y = 24 + (idx / 3) * 19;
+                var slot =
+                        builder.addSlot(RecipeIngredientRole.INPUT, x, y)
+                                .setBackground(slotBg, -1, -1)
+                                .addItemStacks(input.stacks());
+                if (input.isTag()) {
+                    String label = "#" + input.tag();
+                    slot.addRichTooltipCallback(
+                            (view, tooltip) ->
+                                    tooltip.add(
+                                            Component.literal(label)
+                                                    .withStyle(ChatFormatting.GRAY)));
+                }
+                idx++;
+            }
+            int outCol = 0;
+            for (var fluidOut : recipe.fluidOutputs()) {
+                var fluid = WorkshopPlatform.fluid(fluidOut.fluidId(), fluidOut.amountMb());
+                if (!fluid.isEmpty()) {
+                    builder.addSlot(RecipeIngredientRole.OUTPUT, 104 + outCol * 19, 4)
+                            .setBackground(slotBg, -1, -1)
+                            .setFluidRenderer(Math.max(1000L, fluidOut.amountMb()), false, 16, 16)
+                            .addFluidStack(fluid.getFluid(), fluidOut.amountMb());
+                    outCol++;
+                }
+            }
+            int outIdx = 0;
+            for (var output : recipe.itemOutputs()) {
+                int x = 104 + (outIdx % 3) * 19;
+                int y = 24 + (outIdx / 3) * 19;
+                builder.addSlot(RecipeIngredientRole.OUTPUT, x, y)
+                        .setBackground(slotBg, -1, -1)
+                        .addItemStack(output);
+                outIdx++;
+            }
+        }
+
         @Override
         public void draw(
                 MachineRecipe recipe,
@@ -182,8 +243,15 @@ public final class MheraJeiPlugin implements IModPlugin {
                 GuiGraphics graphics,
                 double mouseX,
                 double mouseY) {
-            int arrowX = Math.max(46, 6 + recipe.inputSlots() * 20 + 6);
             var font = Minecraft.getInstance().font;
+            if (isChemicalPool()) {
+                graphics.drawString(font, "->", 76, 26, 0xFF404040, false);
+                if (!recipe.note().isEmpty()) {
+                    graphics.drawString(font, recipe.note(), 4, 62, 0xFF606060, false);
+                }
+                return;
+            }
+            int arrowX = Math.max(46, 6 + recipe.inputSlots() * 20 + 6);
             graphics.drawString(font, "->", arrowX, 16, 0xFF404040, false);
             if (!recipe.note().isEmpty()) {
                 graphics.drawString(

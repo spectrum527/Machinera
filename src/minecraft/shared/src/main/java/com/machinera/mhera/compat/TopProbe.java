@@ -1,5 +1,6 @@
 package com.machinera.mhera.compat;
 
+import com.machinera.mhera.industrial.ChemicalPoolNode;
 import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.FluidContents;
@@ -62,6 +63,8 @@ final class TopProbe {
                 transport.fluidContents().ifPresent(contents -> fluid(info, contents));
             } else if (device instanceof WorkshopNode workshop) {
                 workshop.fluidContents().forEach(contents -> fluid(info, contents));
+            } else if (device instanceof ChemicalPoolNode pool) {
+                pool.fluidContents().forEach(contents -> fluid(info, contents));
             } else if (device instanceof PowerNode power) {
                 power.fluidContents().forEach(contents -> fluid(info, contents));
                 power.electricalReactorOutput(server)

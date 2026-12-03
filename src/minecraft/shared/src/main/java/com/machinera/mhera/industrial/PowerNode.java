@@ -90,6 +90,7 @@ public final class PowerNode extends PowerSaveBase
     double credit;
     BlockPos target;
     long cooldownUntil;
+    long magneticStirTick = Long.MIN_VALUE;
     int liquid;
     double energy;
     double waterFraction;
@@ -227,6 +228,9 @@ public final class PowerNode extends PowerSaveBase
                         item -> inventory.acceptsAutomation(slot, item));
             }
             active = PlayerMachines.tick(this, level);
+            if (kind == PowerKind.MAGNETIZER && magneticStirTick >= now - 1) {
+                active = true;
+            }
         } else if (kind != PowerKind.REACTOR_CHAMBER && !kind.storage()) {
             double generated = generate(level, now, first);
             if (generated > 0 && energy < capacity()) {
