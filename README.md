@@ -8,14 +8,14 @@
 
 ## 下载与安装
 
-**当前正式版为 2.1.0（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
+**当前正式版为 2.2.0「化工纪元」（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
 
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.1.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.1.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.1.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.1.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.2.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.2.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.2.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.2.0.jar` |
 
 游玩的整体思路从寻找橡胶树、搭建第一台火力发电机与基础机器开始。详细起步路线、接线示例与进阶产线请参阅 [玩家指南与入门教程](docs/first-playable.md)；搭配同生态的 **百科纪元 (Wikiera)** 还可在游戏内直接浏览全套图文词条与合成配方。
 
