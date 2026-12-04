@@ -1,0 +1,66 @@
+{
+  "id": "mox",
+  "category": "nuclear_materials",
+  "order": 60,
+  "title": "MOX nuclear fuel",
+  "summary": "High-radiation plutonium-uranium mixed oxide fuel charge canned into empty rods to produce MOX Fuel Rods.",
+  "icon": "mhera:mox",
+  "tags": [
+    "nuclear",
+    "mox",
+    "plutonium",
+    "MOX",
+    "钚铀混合氧化物核燃料"
+  ],
+  "item_bindings": [
+    "mhera:mox",
+    "mhera:mox_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and radiation hazard",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mox> combines six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) with three §<item;mhera:plutonium>, and converts 1:1 shapelessly with §<item;mhera:mox_pellet>. Carrying either item without full hazmat protection inflicts a 6,000-tick (5-minute) Radiation effect, the longest exposure duration in Machinera."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Inventory radiation",
+              "6,000 ticks (300 seconds), amplifier 100"
+            ],
+            [
+              "Crafting ratio",
+              "6x Uranium 238 (or Refined Uranium) + 3x Plutonium"
+            ],
+            [
+              "Pellet conversion",
+              "1x MOX Nuclear Fuel converts 1:1 with Pellets of MOX Nuclear Fuel"
+            ],
+            [
+              "Downstream uses",
+              "Canned into Fuel Rod (MOX) or loaded into Nuke inner slot (+2.0 power/item)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mox",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mox_pellet",
+          "title": "Pellet conversion"
+        }
+      ]
+    }
+  ]
+}

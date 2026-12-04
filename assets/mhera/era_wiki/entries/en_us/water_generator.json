@@ -1,0 +1,73 @@
+{
+  "id": "water_generator",
+  "category": "eu_generators",
+  "order": 60,
+  "title": "Water Mill",
+  "summary": "Early LV hydro generator supporting passive 3x3x3 water-block generation or 1 EU/t water-container fuel.",
+  "icon": "mhera:water_generator",
+  "tags": [
+    "water_generator",
+    "water",
+    "renewable",
+    "lv",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:water_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:water_generator> is an early Tier 1 (LV) generator with two operating modes: consuming filled water containers at 1 EU/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 1 (LV), up to 32 EU/p, 4 EU internal buffer"
+            ],
+            [
+              "Container mode",
+              "1 Water Bucket or Water Cell runs for 500 ticks at 1 EU/t (500 EU) and returns the empty container"
+            ],
+            [
+              "Passive water mode",
+              "Scans 3x3x3 area every 64 ticks; adds 0.01 EU/t per water block (up to 0.25 EU/t with 25 water blocks and 1 cable)"
+            ],
+            [
+              "Inventory slots",
+              "1 water container input, 1 empty container output, 1 LV charge slot"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and operation",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:water_generator",
+          "title": "Water Mill crafting recipe (crafts 2)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Passive mode accumulates fractional EU each tick and emits whole EU integers as they cross 1.0.",
+            "For large-scale hydro power in natural rivers or oceans, build a rotor-equipped §<link;mhera:water_kinetic_generator#overview;Water Turbine> coupled to a §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
+          ]
+        }
+      ]
+    }
+  ]
+}

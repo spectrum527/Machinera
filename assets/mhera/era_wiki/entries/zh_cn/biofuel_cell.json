@@ -1,0 +1,50 @@
+{
+  "id": "biofuel_cell",
+  "category": "fluids_cells",
+  "order": 240,
+  "title": "植物能量单元",
+  "summary": "由压缩植物球单元经提取机精制而成的可再生生物液体单元，排空后可回收通用流体单元。",
+  "icon": "mhera:biofuel_cell",
+  "tags": [
+    "植物能量单元",
+    "生物燃料",
+    "提取机"
+  ],
+  "item_bindings": [
+    "mhera:biofuel_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:biofuel_cell>是经典植物球燃料加工链的最终产物，由§<item;mhera:bio_cell>经提取机处理得到；在工作台或提取机中排空后返还 1 枚空§<item;mhera:fluid_cell>。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机产出植物能量单元",
+          "inputs": [
+            {
+              "item": "mhera:bio_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:biofuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

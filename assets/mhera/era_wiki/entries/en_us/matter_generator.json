@@ -1,0 +1,113 @@
+{
+  "id": "matter_generator",
+  "category": "uu_machines",
+  "order": 10,
+  "title": "Matter Fabricator",
+  "summary": "Tier 4 (EV) UU-Matter synthesis machines (fluid and solid variants) requiring 1,000,000 EU per unit, or 166,667 EU when amplified with Scrap.",
+  "icon": "mhera:matter_generator",
+  "tags": [
+    "matter fabricator",
+    "mass fabricator",
+    "uu-matter",
+    "scrap",
+    "ev"
+  ],
+  "item_bindings": [
+    "mhera:matter_generator",
+    "mhera:mass_fabricator",
+    "mhera:classic_mass_fabricator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and three variants",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:matter_generator> and its solid-output counterparts (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) are Tier 4 (EV, 2,048 EU/t packet limit) synthesis machines with a 1,000,000 EU internal buffer. Each unit converts 1,000,000 EU of unamplified energy into §<item;mhera:uu_matter>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Machine variant",
+            "Output per 1,000,000 EU",
+            "Storage and downstream use"
+          ],
+          "rows": [
+            [
+              "Matter Fabricator (mhera:matter_generator)",
+              "1 mB liquid UU-Matter",
+              "16,000 mB outlet tank (auto-pushes up to 1,000 mB/t out front face) for the Replicator"
+            ],
+            [
+              "Mass Fabricator (mhera:mass_fabricator)",
+              "1 solid UU-Matter item",
+              "1 item output slot for crafting or the UU Assembly Bench"
+            ],
+            [
+              "Classic Mass Fabricator (mhera:classic_mass_fabricator)",
+              "1 solid UU-Matter item",
+              "Shapeless conversion of Matter Fabricator with identical stats"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:matter_generator",
+          "title": "Matter Fabricator recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mass_fabricator",
+          "title": "Mass Fabricator recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_mass_fabricator",
+          "title": "Classic Mass Fabricator conversion"
+        }
+      ]
+    },
+    {
+      "id": "amplifier",
+      "title": "Scrap amplification math",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Placing §<item;mhera:scrap> or §<item;mhera:scrap_box> from a §<link;mhera:recycler#overview;Recycler> into slot 0 adds amplifier points. While amplifier points remain, each 1 EU received from the grid grants an extra 5 EU of synthesis progress (6x total rate), lowering grid draw per unit of UU-Matter from 1,000,000 EU to 166,667 EU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Amplifier item",
+            "Amplifier points",
+            "Consumption per UU-Matter"
+          ],
+          "rows": [
+            [
+              "None",
+              "0",
+              "1,000,000 EU from the power grid"
+            ],
+            [
+              "Scrap (mhera:scrap)",
+              "150,000 points",
+              "166,667 EU + 166,667 points (about 1.11 Scrap)"
+            ],
+            [
+              "Scrap Box (mhera:scrap_box)",
+              "1,350,000 points",
+              "Amplifies roughly 8.1 units of UU-Matter per box"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "tip",
+          "title": "Grid load control",
+          "text": "A Matter Fabricator absorbs every available packet up to 2,048 EU/t until its tank or output slot fills. Gate its feed line with an §<link;mhera:splitter_cable#overview;EU-Splitter Cable> so surplus generation runs synthesis without draining essential machines."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "trade_o_mat",
+  "category": "world_machines",
+  "order": 140,
+  "title": "Trade-O-Mat",
+  "summary": "Unpowered owner-locked barter vending machine that atomically swaps customer payments into an adjacent stock container for offered goods.",
+  "icon": "mhera:trade_o_mat",
+  "tags": [
+    "trade-o-mat",
+    "vending",
+    "shop",
+    "multiplayer"
+  ],
+  "item_bindings": [
+    "mhera:trade_o_mat"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:trade_o_mat> is an unpowered automated barter terminal. The first player to open it becomes the owner and configures the Price (slot 0) and Offer (slot 1) templates; all other players see a guest interface where Price and Offer are read-only and only the Pay (slot 2) and Take (slot 3) slots can be used."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power consumption",
+              "0 EU/t (unpowered)"
+            ],
+            [
+              "Owner vs guest access",
+              "Owner edits Price (0) and Offer (1); customers access Pay (2) and Take (3)"
+            ],
+            [
+              "Stock container",
+              "Any adjacent automatable chest or Storage Box on the 6 faces"
+            ],
+            [
+              "Status readout",
+              "Tracks total completed trades in the GUI"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:trade_o_mat",
+          "title": "Trade-O-Mat recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Stock setup and atomic transactions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Place a chest or §<link;mhera:iron_storage_box#overview;Iron Storage Box> touching any face of the Trade-O-Mat (ensure Automation Access allows input and output on that side) and wall off the stock container.",
+            "Each sale is planned atomically: the Trade-O-Mat verifies that the adjacent stock holds the full Offer stack and has room for the full Price stack before moving items, so customers never lose payment when stock runs out or the cash box fills."
+          ]
+        }
+      ]
+    }
+  ]
+}

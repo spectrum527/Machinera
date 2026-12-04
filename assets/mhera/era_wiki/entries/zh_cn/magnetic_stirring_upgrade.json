@@ -1,0 +1,58 @@
+{
+  "id": "magnetic_stirring_upgrade",
+  "category": "upgrades",
+  "order": 150,
+  "title": "磁力搅拌升级",
+  "summary": "化学反应池专属升级（上限 1 枚），正下方 1 至 5 格内存在通电磁化机时，反应池无需连接导线即可运行。",
+  "icon": "mhera:magnetic_stirring_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "magnetizer",
+    "wireless",
+    "磁力搅拌升级",
+    "化学反应池",
+    "磁化机"
+  ],
+  "item_bindings": [
+    "mhera:magnetic_stirring_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与无线磁力驱动规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:magnetic_stirring_upgrade> 由 4 个铁栏杆（mhera:iron_fence）与 2 个线圈，搭配 2 份红石粉和 1 块电路板合成，仅安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 专属升级栏（上限 1 枚）。只要在反应池正下方垂直距离 1 至 5 格范围内放置一台电量充足的 §<link;mhera:magnetizer#overview;磁化机>，反应池本身无需接入任何导线或电池即可推进配方。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用设备与安装上限",
+              "化学反应池专属升级位，最多安装 1 枚"
+            ],
+            [
+              "磁化机检测范围",
+              "反应池正下方 Y-1 至 Y-5 格（取距离最近且有电的一台）"
+            ],
+            [
+              "磁化机维持功耗",
+              "反应进行期间每刻固定从磁化机扣除 2.0 EU/t（不受反应池超频功耗倍率影响）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:magnetic_stirring_upgrade",
+          "title": "磁力搅拌升级合成配方"
+        }
+      ]
+    }
+  ]
+}

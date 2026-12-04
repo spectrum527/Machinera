@@ -1,0 +1,99 @@
+{
+  "id": "block_cutter",
+  "category": "ore_material_machines",
+  "order": 110,
+  "title": "Block Cutting Machine",
+  "summary": "Tier 2 (MV) sawing machine that slices metal blocks and obsidian into 9 plates and logs into 6 planks using tiered cutting blades.",
+  "icon": "mhera:block_cutter",
+  "tags": [
+    "block cutting machine",
+    "cutting blade",
+    "plates",
+    "planks",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:block_cutter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:block_cutter> is a Tier 2 (MV, 128 EU/t packet limit) sawing machine operating at 32 EU/t for 500 ticks (25.0 seconds, 16,000 EU per cut). It requires a cutting blade in its auxiliary slot whose hardness rating meets or exceeds the material's hardness; installed blades do not lose durability."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 2 (MV, 128 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "32 EU/t"
+            ],
+            [
+              "Base duration",
+              "500 ticks (25.0 s, 16,000 EU per cut)"
+            ],
+            [
+              "Internal buffer",
+              "32,000 EU"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 blade aux, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:block_cutter",
+          "title": "Block Cutting Machine recipe"
+        }
+      ]
+    },
+    {
+      "id": "blades",
+      "title": "Blade hardness tiers and yields",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Blade",
+            "Hardness",
+            "Supported blocks and outputs"
+          ],
+          "rows": [
+            [
+              "Block Cutting Blade (Iron)",
+              "3",
+              "Logs and stems (hardness 2) to 6 planks; planks to 3 sticks; Copper, Tin, Bronze, Lead, and Gold Blocks (hardness 2) to 9 plates"
+            ],
+            [
+              "Block Cutting Blade (Steel)",
+              "6",
+              "All Iron Blade recipes plus Iron Block and Lapis Block (hardness 5) to 9 Iron Plates or 9 Lapis Lazuli Plates"
+            ],
+            [
+              "Block Cutting Blade (Diamond)",
+              "9",
+              "All lower recipes plus Steel Block and Obsidian (hardness 8) to 9 Steel Plates or 9 Obsidian Plates"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sawing logs yields 6 planks instead of 4, and slicing storage blocks produces 9 plates in a single cycle, which suits bulk §<item;mhera:steel_plate> and §<item;mhera:obsidian_plate> production with the Diamond blade."
+        }
+      ]
+    }
+  ]
+}

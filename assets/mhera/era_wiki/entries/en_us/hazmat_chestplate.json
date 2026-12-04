@@ -1,0 +1,71 @@
+{
+  "id": "hazmat_chestplate",
+  "category": "armor_vehicles",
+  "order": 70,
+  "title": "Hazmat Suit",
+  "summary": "Hazmat chest piece (64 durability) that blocks radiation, fire, magma floor, and lightning damage when worn with all four Hazmat pieces.",
+  "icon": "mhera:hazmat_chestplate",
+  "tags": [
+    "hazmat suit",
+    "hazmat",
+    "radiation",
+    "fire"
+  ],
+  "item_bindings": [
+    "mhera:hazmat_chestplate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:hazmat_chestplate> is the chest component of the protective Hazmat ensemble. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields the player from radioactive nuclear fuels and cancels fire, hot-floor, and lightning bolt damage."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Chest"
+            ],
+            [
+              "Durability",
+              "64"
+            ],
+            [
+              "Complete ensemble",
+              "Scuba Helmet, Hazmat Suit, Hazmat Suit Leggings, and Rubber Boots"
+            ],
+            [
+              "Full-suit protection",
+              "Blocks nuclear radiation and cancels fire, magma block, and lightning damage"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:hazmat_chestplate",
+          "title": "Hazmat Suit recipe"
+        }
+      ]
+    },
+    {
+      "id": "radiation",
+      "title": "Handling nuclear materials",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "danger",
+          "title": "All four slots must stay equipped",
+          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation immunity immediately."
+        }
+      ]
+    }
+  ]
+}

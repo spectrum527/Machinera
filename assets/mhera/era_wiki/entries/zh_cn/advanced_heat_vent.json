@@ -1,0 +1,69 @@
+{
+  "id": "advanced_heat_vent",
+  "category": "reactor_components",
+  "order": 60,
+  "title": "高级散热片",
+  "summary": "强化型自冷散热片，储热上限 1,000，每周期消除自身 12 点热量且不干扰外壳温度。",
+  "icon": "mhera:advanced_heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "高级散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:advanced_heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与散热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_heat_vent> 由 2 块 §<item;mhera:heat_vent>、6 个铁栏杆与 1 颗 §<item;mhera:industrial_diamond> 合成，自冷能力翻倍至每周期 12 点。由于它完全不从堆壳抽热，适合在预热型 MOX 反应堆中配合元件热交换器与元件散热片使用。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值"
+          ],
+          "rows": [
+            [
+              "自身储热容量",
+              "1,000"
+            ],
+            [
+              "自身散热速率",
+              "12 热/周期"
+            ],
+            [
+              "从堆壳抽热上限",
+              "0（不从堆壳吸热）"
+            ],
+            [
+              "为相邻元件散热",
+              "0（仅散除自身热量）"
+            ],
+            [
+              "流体模式换热比",
+              "每散除 1 点热量转化 2 mB 热冷却液"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "若紧贴 §<item;mhera:component_heat_vent>，单块高级散热片每周期可稳定承接并排空最高 16 点热量（自冷 12 + 元件散热片抽走 4）。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_heat_vent",
+          "title": "高级散热片合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "wooden_scaffold",
+  "category": "crops_construction",
+  "order": 120,
+  "title": "Scaffolds and Iron Fence",
+  "summary": "Climbable construction frames and formwork; reinforcing a scaffold with an Iron Fence extends overhang to 6 blocks and casts Construction Foam into Reinforced Stone.",
+  "icon": "mhera:wooden_scaffold",
+  "tags": [
+    "scaffold",
+    "iron scaffold",
+    "reinforced scaffold",
+    "iron fence"
+  ],
+  "item_bindings": [
+    "mhera:wooden_scaffold",
+    "mhera:reinforced_wooden_scaffold",
+    "mhera:iron_scaffold",
+    "mhera:reinforced_iron_scaffold",
+    "mhera:iron_fence"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Wooden and Iron Scaffolds are climbable construction frames and foam formwork. Right-clicking a placed scaffold with an §<item;mhera:iron_fence> (or combining them in a crafting grid) upgrades it into a reinforced scaffold, extending horizontal overhang from 4 blocks to 6 blocks and causing sprayed Construction Foam to cure directly into §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Block",
+            "Horizontal overhang and foam curing result"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:wooden_scaffold> / §<item;mhera:iron_scaffold>",
+              "Up to 4 blocks overhang; sprayed foam hardens into white Construction Foam Wall"
+            ],
+            [
+              "§<item;mhera:reinforced_wooden_scaffold> / §<item;mhera:reinforced_iron_scaffold>",
+              "Up to 6 blocks overhang; sprayed foam hardens into §<item;mhera:reinforced_stone>"
+            ],
+            [
+              "§<item;mhera:iron_fence>",
+              "6x Iron Plate crafts 12x Iron Fence (or extruded from Iron Item Casing); reinforces scaffolds and pairs with the Magnetizer"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_scaffold",
+          "title": "Scaffold recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_scaffold",
+          "title": "Iron Scaffold recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_fence",
+          "title": "Iron Fence recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Scaffolds and Iron Fence",
+          "items": [
+            {
+              "item": "mhera:wooden_scaffold"
+            },
+            {
+              "item": "mhera:reinforced_wooden_scaffold"
+            },
+            {
+              "item": "mhera:iron_scaffold"
+            },
+            {
+              "item": "mhera:reinforced_iron_scaffold"
+            },
+            {
+              "item": "mhera:iron_fence"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

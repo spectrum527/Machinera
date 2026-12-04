@@ -1,0 +1,10 @@
+{
+  "id": "overview",
+  "parent": "",
+  "order": 10,
+  "icon": "mhera:wrench",
+  "title": {
+    "zh_cn": "总览与起步",
+    "en_us": "Overview and getting started"
+  }
+}

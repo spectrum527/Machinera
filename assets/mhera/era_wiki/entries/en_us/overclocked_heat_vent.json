@@ -1,0 +1,69 @@
+{
+  "id": "overclocked_heat_vent",
+  "category": "reactor_components",
+  "order": 80,
+  "title": "Overclocked heat vent",
+  "summary": "High-throughput vent that pulls up to 36 heat from the hull and dissipates 20 heat per cycle.",
+  "icon": "mhera:overclocked_heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "超频散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:overclocked_heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and cooling specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from a §<item;mhera:reactor_heat_vent> and four Gold Plates, the §<item;mhera:overclocked_heat_vent> is the highest-output single-slot vent. It pulls up to 36 heat per cycle from the hull while dissipating 20 heat from itself, leaving a +16 heat/cycle surplus whenever hull heat is 36 or higher."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "1,000"
+            ],
+            [
+              "Self-venting rate",
+              "20 heat/cycle"
+            ],
+            [
+              "Hull heat draw",
+              "Up to 36 heat/cycle"
+            ],
+            [
+              "Neighbor cooling",
+              "0"
+            ],
+            [
+              "Fluid mode conversion",
+              "2 mB Hot Coolant per 1 heat vented"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Without adjacent §<item;mhera:component_heat_vent> blocks (four neighbors clear the full 16 surplus) or heat exchangers sharing the load, continuous 36-heat hull suction melts the vent in roughly 63 cycles."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:overclocked_heat_vent",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

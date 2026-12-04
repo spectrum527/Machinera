@@ -1,0 +1,66 @@
+{
+  "id": "pulling_upgrade",
+  "category": "upgrades",
+  "order": 60,
+  "title": "Pulling upgrade",
+  "summary": "Automatically pulls valid recipe inputs from adjacent inventories into the host machine, with optional single-face binding.",
+  "icon": "mhera:pulling_upgrade",
+  "tags": [
+    "upgrade",
+    "pulling",
+    "item",
+    "automation",
+    "抽入升级",
+    "自动进料",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:pulling_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and transfer scaling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from a Sticky Piston and four Tin Plates (or four Dense Tin Plates for 9 upgrades), the §<item;mhera:pulling_upgrade> pulls only items valid for the machine's input slot from neighboring inventories. Sneak+Right-clicking a block face locks extraction to that world side."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stack count in slot",
+            "Max items pulled per face"
+          ],
+          "rows": [
+            [
+              "1 upgrade",
+              "1 item"
+            ],
+            [
+              "2 upgrades",
+              "4 items"
+            ],
+            [
+              "3 upgrades",
+              "16 items"
+            ],
+            [
+              "4+ upgrades",
+              "64 items"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Supported in electric processors, the Chemical Reaction Pool, §<link;mhera:rci_rsh#overview;Reactor Coolant Injector (RSH)>, §<link;mhera:rci_lzh#overview;Reactor Coolant Injector (LZH)>, and slot 25 of the §<link;mhera:weighted_item_distributor#overview;Weighted Item Distributor>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pulling_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "weed_ex",
+  "category": "fluids_cells",
+  "order": 190,
+  "title": "除草剂",
+  "summary": "由蛤蛤粉、红石或硫粉调配的农田植保药剂，可清除已长出的杂草并为作物架赋予 100 点防杂草保护值。",
+  "icon": "mhera:weed_ex_cell",
+  "tags": [
+    "除草剂",
+    "除草剂喷雾桶",
+    "作物监管机",
+    "杂草"
+  ],
+  "item_bindings": [
+    "mhera:weed_ex_cell",
+    "mhera:weed_ex_bucket",
+    "mhera:weed_ex"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:weed_ex_cell>可在工作台合成，也可在化学反应池中由 2 份§<item;mhera:grin_powder>、1 份硫粉与 500 mB 水合成 500 mB 除草剂溶液（并可灌装为§<item;mhera:weed_ex_bucket>）。手持右击作物架或交由§<link;mhera:cropmatron#overview;作物监管机>自动喷洒，可立即铲除现有杂草并将该地块的防草保护度补满至 100，用毕返还空容器。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weed_ex_cell",
+          "title": "除草剂合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "除草剂容器",
+          "items": [
+            {
+              "item": "mhera:weed_ex_cell"
+            },
+            {
+              "item": "mhera:weed_ex_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

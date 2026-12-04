@@ -1,0 +1,10 @@
+{
+  "id": "cables",
+  "parent": "power_grid",
+  "order": 30,
+  "icon": "mhera:glass_fibre_cable",
+  "title": {
+    "zh_cn": "导线",
+    "en_us": "Cables"
+  }
+}

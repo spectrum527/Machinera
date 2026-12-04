@@ -1,0 +1,76 @@
+{
+  "id": "industrial_workbench",
+  "category": "world_machines",
+  "order": 110,
+  "title": "工业工作台",
+  "summary": "无需通电的手工装配台，集成 3×3 留存合成网，配有锻造锤和板材切割剪刀两个独立加工位与 18 格材料抽屉。",
+  "icon": "mhera:industrial_workbench",
+  "tags": [
+    "工业工作台",
+    "锻造锤",
+    "板材切割剪刀",
+    "手工合成"
+  ],
+  "item_bindings": [
+    "mhera:industrial_workbench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:industrial_workbench>是面向前期高频工具加工与零件拼装的无源综合工作台。关闭界面后台面与底部材料区的物品均原位保留，省去了反复在工作台摆入§<item;mhera:forge_hammer>与§<item;mhera:cutter>的繁琐步骤。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "供能需求",
+              "无需通电（0 EU/t）"
+            ],
+            [
+              "主合成工位",
+              "9 格（3×3）持久化合成网 + 清空合成网退回背包按钮"
+            ],
+            [
+              "顶部工具专席",
+              "左席放锻造锤与原料制板或外壳；右席放板材切割剪刀与原料剪线"
+            ],
+            [
+              "底部材料暂存区",
+              "18 格（2×9）内置零件抽屉（Shift+点击优先转入抽屉）"
+            ],
+            [
+              "拆卸行为",
+              "非便携容器，破坏方块时内部留存物品会掉落"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:industrial_workbench",
+          "title": "工业工作台合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "工具专席用法与进阶",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "顶部左侧工具位固定放置§<item;mhera:forge_hammer>，右侧工具位固定放置§<item;mhera:cutter>；在旁边原料格放入金属锭或金属板即可直接从对应成品格连点取出板材、外壳或裸导线，扣减耐久后的工具会自动留在原工具位。",
+            "工业工作台同时也是合成电动全自动§<link;mhera:batch_crafter#overview;批量工作台>与§<link;mhera:uu_assembly_bench#overview;UU组装台>的核心前置方块。"
+          ]
+        }
+      ]
+    }
+  ]
+}

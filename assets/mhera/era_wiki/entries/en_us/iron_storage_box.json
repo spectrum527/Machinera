@@ -1,0 +1,62 @@
+{
+  "id": "iron_storage_box",
+  "category": "tanks_boxes",
+  "order": 20,
+  "title": "Iron storage box",
+  "summary": "Portable 45-slot metal storage box (5x9 single page) with built-in inventory sorting and side access controls.",
+  "icon": "mhera:iron_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "铁质储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:iron_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and storage specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Iron Plates and four Iron Casings, the §<item;mhera:iron_storage_box> expands capacity to 45 slots on a single 5x9 page and is also used to craft the §<link;mhera:item_tray_upgrade#overview;Item Tray Upgrade>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot capacity",
+              "45 slots (1 page, 5x9)"
+            ],
+            [
+              "Portability",
+              "Pickaxe or Wrench (retains stored items)"
+            ],
+            [
+              "Inventory sorting",
+              "Top-right Sort button merges partial stacks and sorts the entire box"
+            ],
+            [
+              "Side access panel",
+              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_storage_box",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

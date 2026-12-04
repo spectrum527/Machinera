@@ -1,0 +1,10 @@
+{
+  "id": "heat_steam",
+  "parent": "generators",
+  "order": 30,
+  "icon": "mhera:steam_generator",
+  "title": {
+    "zh_cn": "热源与蒸汽设备",
+    "en_us": "Heat and steam equipment"
+  }
+}

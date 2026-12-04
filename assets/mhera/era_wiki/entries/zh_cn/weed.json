@@ -1,0 +1,50 @@
+{
+  "id": "weed",
+  "category": "crops_construction",
+  "order": 80,
+  "title": "杂草",
+  "summary": "空置作物架或高生长低抗性植株滋生的有害侵染物，32 株杂草可在打粉机粉碎为 1 份糠。",
+  "icon": "mhera:weed",
+  "tags": [
+    "杂草",
+    "除草剂",
+    "糠"
+  ],
+  "item_bindings": [
+    "mhera:weed"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "未及时播种的§<item;mhera:crop_stick>（尤其交叉放置的两根作物架）或生长值过高而缺乏除草剂保护的植株容易长出杂草并侵染邻格作物。空手右击或喷洒§<link;mhera:weed_ex#overview;除草剂>可清除杂草；收集到的§<item;mhera:weed>满 32 份可在打粉机中制成 1 份§<item;mhera:bio_chaff>，也可投入堆肥桶（65% 概率）。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "打粉机回收杂草制糠",
+          "inputs": [
+            {
+              "item": "mhera:weed",
+              "count": 32
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:bio_chaff",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        }
+      ]
+    }
+  ]
+}

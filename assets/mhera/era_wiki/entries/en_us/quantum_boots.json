@@ -1,0 +1,75 @@
+{
+  "id": "quantum_boots",
+  "category": "armor_vehicles",
+  "order": 170,
+  "title": "QuantumSuit Boots",
+  "summary": "Tier 4 electric boots storing 10,000,000 EU that spend 4,000 EU on boosted jumps to launch upward at 0.95 vertical velocity.",
+  "icon": "mhera:quantum_boots",
+  "tags": [
+    "quantumsuit boots",
+    "jump boost",
+    "ev armor"
+  ],
+  "item_bindings": [
+    "mhera:quantum_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:quantum_boots> store 10,000,000 EU at Tier 4 and add powered jump propulsion. Holding the boost control while jumping on land spends 4,000 EU to raise upward velocity to at least 0.95."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "10,000,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 4 (EV) / 12,000 EU/t"
+            ],
+            [
+              "Base armor points",
+              "2"
+            ],
+            [
+              "Boosted jump cost",
+              "4,000 EU per takeoff"
+            ],
+            [
+              "EU cost per hit (per piece)",
+              "max(20,000 EU, incoming damage x 5,000 EU)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_boots",
+          "title": "QuantumSuit Boots recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Landing and suit notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Charged QuantumSuit pieces absorb fall impact using stored EU; keep enough charge in your suit before making high jumps.",
+            "Completing all four charged QuantumSuit pieces enables dark-area visibility and 1.4x mining speed."
+          ]
+        }
+      ]
+    }
+  ]
+}

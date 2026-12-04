@@ -1,0 +1,54 @@
+{
+  "id": "reinforced_glass",
+  "category": "crops_construction",
+  "order": 150,
+  "title": "Reinforced Glass",
+  "summary": "Transparent containment window with 6.0 hardness and 100.0 blast resistance that drops itself without Silk Touch.",
+  "icon": "mhera:reinforced_glass",
+  "tags": [
+    "reinforced glass",
+    "blast resistance",
+    "window"
+  ],
+  "item_bindings": [
+    "mhera:reinforced_glass"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reinforced_glass> reinforces glass with §<item;mhera:alloy> to reach 6.0 hardness and 100.0 blast resistance. It provides safe viewing windows into reactor chambers and drops itself intact when mined."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:reinforced_glass"
+            ],
+            [
+              "Hardness / blast resistance",
+              "6.0 / 100.0"
+            ],
+            [
+              "Drop behavior",
+              "Drops itself without Silk Touch"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reinforced_glass",
+          "title": "Reinforced Glass recipe"
+        }
+      ]
+    }
+  ]
+}

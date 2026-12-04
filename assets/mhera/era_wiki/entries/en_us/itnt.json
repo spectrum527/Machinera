@@ -1,0 +1,61 @@
+{
+  "id": "itnt",
+  "category": "nuclear_materials",
+  "order": 120,
+  "title": "Industrial TNT",
+  "summary": "Industrial explosive block with a 3-second fuse and 5.5 blast power, also used in Nuke priming and Industrial Diamond compression.",
+  "icon": "mhera:itnt",
+  "tags": [
+    "explosive",
+    "itnt",
+    "compressor",
+    "工业TNT",
+    "爆破",
+    "工业钻石"
+  ],
+  "item_bindings": [
+    "mhera:itnt"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and industrial uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:itnt> crafts in batches of four from three vanilla TNT and six Flint. Powering the placed block with redstone primes an explosive entity with a 60-tick (3-second) fuse and 5.5 explosion power, stronger and faster than vanilla TNT (4.0 power, 4-second fuse). Beyond excavation and outer-ring §<link;mhera:nuke#overview;Nuke> priming, Industrial TNT is used in the Coal Chunk compression chain for Industrial Diamonds."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Crafting yield",
+              "4 blocks per craft from 3x TNT and 6x Flint"
+            ],
+            [
+              "Activation",
+              "Neighbor redstone signal"
+            ],
+            [
+              "Fuse length",
+              "60 ticks (3 seconds)"
+            ],
+            [
+              "Explosion power",
+              "5.5"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:itnt",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

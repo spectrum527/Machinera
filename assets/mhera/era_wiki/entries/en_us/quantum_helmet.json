@@ -1,0 +1,80 @@
+{
+  "id": "quantum_helmet",
+  "category": "armor_vehicles",
+  "order": 140,
+  "title": "QuantumSuit Helmet",
+  "summary": "Tier 4 electric helmet storing 10,000,000 EU that refills air underwater, feeds Filled Tin Cans, and clears poison, wither, and radiation.",
+  "icon": "mhera:quantum_helmet",
+  "tags": [
+    "quantumsuit helmet",
+    "underwater breathing",
+    "tin can",
+    "radiation"
+  ],
+  "item_bindings": [
+    "mhera:quantum_helmet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:quantum_helmet> is a Tier 4 EV helmet storing 10,000,000 EU. Alongside damage absorption, it maintains life support by refilling underwater air, feeding §<item;mhera:filled_tin_can> stacks from your inventory, and curing poison, wither, and radiation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Value / EU cost"
+          ],
+          "rows": [
+            [
+              "Capacity / charger tier",
+              "10,000,000 EU / Tier 4 (EV, 12,000 EU/t)"
+            ],
+            [
+              "Base armor points",
+              "2 (retained even when unpowered)"
+            ],
+            [
+              "Underwater air refill (air <= 100)",
+              "1,000 EU"
+            ],
+            [
+              "Auto-feed 1 Filled Tin Can (food <= 16)",
+              "1,000 EU (returns empty Tin Can)"
+            ],
+            [
+              "Cure Poison / Wither",
+              "10,000 x level EU / 50,000 x level EU"
+            ],
+            [
+              "Clear radiation sickness",
+              "10,000 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_helmet",
+          "title": "QuantumSuit Helmet recipe"
+        }
+      ]
+    },
+    {
+      "id": "suit_bonus",
+      "title": "Full QuantumSuit set bonus",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wearing all four charged QuantumSuit pieces brightens dark areas without adding a Night Vision potion effect and multiplies block break speed by 1.4x.",
+            "Recharges in an §<link;mhera:mfsu#overview;MFSU>, MFSU Charge Pad, or with a §<item;mhera:charging_lapotron_crystal>."
+          ]
+        }
+      ]
+    }
+  ]
+}

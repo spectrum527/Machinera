@@ -1,0 +1,71 @@
+{
+  "id": "tool_box",
+  "category": "tools_weapons",
+  "order": 220,
+  "title": "Tool Box",
+  "summary": "Handheld 9-slot organizer that stores unstackable tools, meters, blades, and blueprints.",
+  "icon": "mhera:tool_box",
+  "tags": [
+    "tool box",
+    "storage",
+    "portable"
+  ],
+  "item_bindings": [
+    "mhera:tool_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:tool_box> is a portable 9-slot container for carrying industrial hand tools. Right-clicking with it in hand opens a single-row inventory that accepts items whose maximum stack size is 1."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:tool_box"
+            ],
+            [
+              "Capacity",
+              "9 slots (1 row)"
+            ],
+            [
+              "Accepted items",
+              "Items with max stack size 1 (excluding other Tool Boxes and Containment Boxes)"
+            ],
+            [
+              "Radiation shielding",
+              "None (use a §<link;mhera:containment_box#overview;Containment Box> for radioactive items)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tool_box",
+          "title": "Tool Box recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Storage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Holds wrenches, cutters, hammers, meters, scanners, cutting blades, and TFBP blueprints.",
+            "Contents persist directly on the Tool Box item stack."
+          ]
+        }
+      ]
+    }
+  ]
+}

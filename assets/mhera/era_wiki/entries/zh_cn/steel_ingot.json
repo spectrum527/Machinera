@@ -1,0 +1,83 @@
+{
+  "id": "steel_ingot",
+  "category": "ores_metals_items",
+  "order": 50,
+  "title": "钢铁冶炼与精炼铁",
+  "summary": "经高炉吹氧耗时 6,000 刻冶炼的高强度合金钢，用于制造高压管道与蒸汽涡轮，以及钢转子和高级机械。",
+  "icon": "mhera:steel_ingot",
+  "tags": [
+    "钢锭",
+    "精炼铁锭",
+    "高炉",
+    "钢板"
+  ],
+  "item_bindings": [
+    "mhera:refined_iron_ingot",
+    "mhera:steel_ingot",
+    "mhera:steel_block",
+    "mhera:steel_plate",
+    "mhera:dense_steel_plate",
+    "mhera:steel_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steel_ingot>由铁锭或铁粉（含粗铁与铁矿）在§<link;mhera:blast_furnace#overview;高炉>中通入压缩空气并持续供热 6,000 刻（5 分钟）冶炼而成，每炉同时副产 1 份§<item;mhera:slag>。条目同时收录经典路线遗留金属§<item;mhera:refined_iron_ingot>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数与型材",
+            "工艺说明"
+          ],
+          "rows": [
+            [
+              "高炉炼钢",
+              "1 份铁原料加压缩空气冶炼 6,000 刻产出钢锭 ×1 与矿渣 ×1"
+            ],
+            [
+              "§<item;mhera:steel_plate>",
+              "金属成型机碾压钢锭，或钻石锯片（硬度 >= 8）切割钢块"
+            ],
+            [
+              "§<item;mhera:steel_casing>",
+              "金属成型机碾压 1 块钢板产出 2 枚钢质外壳"
+            ],
+            [
+              "§<item;mhera:dense_steel_plate>",
+              "压缩机压制 9 块钢板，用于高压容器与重型防护"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "钢铁系型材",
+          "items": [
+            {
+              "item": "mhera:refined_iron_ingot"
+            },
+            {
+              "item": "mhera:steel_ingot"
+            },
+            {
+              "item": "mhera:steel_block"
+            },
+            {
+              "item": "mhera:steel_plate"
+            },
+            {
+              "item": "mhera:dense_steel_plate"
+            },
+            {
+              "item": "mhera:steel_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

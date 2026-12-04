@@ -1,0 +1,95 @@
+{
+  "id": "wind_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 20,
+  "title": "Wind Turbine",
+  "summary": "Rotor-equipped horizontal kinetic generator that converts high-altitude wind into KU/t.",
+  "icon": "mhera:wind_kinetic_generator",
+  "tags": [
+    "wind_kinetic_generator",
+    "wind",
+    "turbine",
+    "rotor",
+    "ku"
+  ],
+  "item_bindings": [
+    "mhera:wind_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and rotor specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:wind_kinetic_generator> converts wind into Kinetic Units (KU) when fitted with a gearbox rotor. It must face horizontally: its front shaft delivers KU into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>, while the rotor hub mounts on the opposite rear face. Wind strength equals `clamp(hubY - 64, 0, 200)` plus a `-10` to `+20` variation every 200 ticks, multiplied by the rotor's efficiency rating."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Rotor tier",
+            "Efficiency",
+            "Sweep diameter",
+            "Durability (normal life)",
+            "Max safe wind"
+          ],
+          "rows": [
+            [
+              "Wood",
+              "70%",
+              "5 blocks",
+              "10,800 (3.0 h)",
+              "60 MCW"
+            ],
+            [
+              "Bronze",
+              "100%",
+              "7 blocks",
+              "86,400 (24.0 h)",
+              "75 MCW"
+            ],
+            [
+              "Iron",
+              "100%",
+              "7 blocks",
+              "86,400 (24.0 h)",
+              "75 MCW"
+            ],
+            [
+              "Steel",
+              "120%",
+              "9 blocks",
+              "172,800 (48.0 h)",
+              "90 MCW"
+            ],
+            [
+              "Carbon",
+              "150%",
+              "11 blocks",
+              "604,800 (168.0 h)",
+              "110 MCW"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting, clearance, and wear",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:wind_kinetic_generator",
+          "title": "Wind Turbine crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The circular blade disk on the rear face must be free of any block with a collision shape and cannot overlap the swept disk of another Wind Turbine.",
+            "Spinning rotors lose 1 durability per second (20 ticks) at or below their max safe wind, and 4 durability per second whenever local wind exceeds that limit."
+          ]
+        }
+      ]
+    }
+  ]
+}

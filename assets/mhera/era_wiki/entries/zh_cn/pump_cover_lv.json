@@ -1,0 +1,63 @@
+{
+  "id": "pump_cover_lv",
+  "category": "pipes_attachments",
+  "order": 70,
+  "title": "低压泵覆盖板",
+  "summary": "安装在流体管道上且无需供电的定速抽液配件，以固定 32 mB/t（640 mB/s）速率从相邻储罐或机器抽液。",
+  "icon": "mhera:pump_cover_lv",
+  "tags": [
+    "logistics",
+    "pump",
+    "cover",
+    "fluid",
+    "lv",
+    "低压泵覆盖板",
+    "流体泵",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pump_cover_lv"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与性能对比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pump_cover_lv> 由 1 节中型青铜流体管道、1 个活塞与 1 根绝缘铜导线无序合成，仅可安装在流体管道的开放侧面上。无需外部供电，每游戏刻从所贴合的储罐或机器输出端抽取最多 32 mB 液体（但仍受宿主管道剩余容量的限制）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用管道",
+              "青铜与钢制流体管道（不可与管嘴或关闭阀门共用同一面）"
+            ],
+            [
+              "抽液速率",
+              "固定最高 32 mB/t（装在微型青铜流体管上时可提速超过其原生 20 mB/t 抽吸）"
+            ],
+            [
+              "单向止回",
+              "安装面仅抽入流体，不允许管道流体从该面反向流出"
+            ],
+            [
+              "拆卸工具",
+              "手持撬棍右击对应侧面取下"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump_cover_lv",
+          "title": "低压泵覆盖板合成配方"
+        }
+      ]
+    }
+  ]
+}

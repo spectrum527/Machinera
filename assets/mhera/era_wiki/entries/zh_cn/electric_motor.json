@@ -1,0 +1,54 @@
+{
+  "id": "electric_motor",
+  "category": "components_rotors",
+  "order": 60,
+  "title": "电动马达",
+  "summary": "由线圈、锡质外壳与铁锭制成的旋转驱动件，既用于合成驱动把手与升级模块，也可装入电力动能发生机输出动能。",
+  "icon": "mhera:electric_motor",
+  "tags": [
+    "电动马达",
+    "电力动能发生机",
+    "驱动把手"
+  ],
+  "item_bindings": [
+    "mhera:electric_motor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_motor>由 2 个§<item;mhera:coil>、2 个§<item;mhera:tin_casing>与 1 枚铁锭合成。除作为手持电动工具与抽入弹出升级的动力源外，装入§<link;mhera:electric_kinetic_generator#overview;电力动能发生机>内部槽位时，每台马达可按 1 EU 兑 4 KU 的比例提供最高 100 KU/t 的机械动能上限。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:electric_motor"
+            ],
+            [
+              "电力动能发生机单枚出力上限",
+              "100 KU/t（消耗 25 EU/t）"
+            ],
+            [
+              "合成下游",
+              "§<item;mhera:power_unit>与§<item;mhera:small_power_unit>，以及弹出升级和抽入升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_motor",
+          "title": "电动马达合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "rapid_reaction_upgrade",
+  "category": "upgrades",
+  "order": 140,
+  "title": "快速反应升级",
+  "summary": "化学反应池专属升级（上限 1 枚），解锁第二条独立反应通道，支持同时推进 2 组化学反应。",
+  "icon": "mhera:rapid_reaction_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "parallel",
+    "channel",
+    "快速反应升级",
+    "化学反应池",
+    "并行反应"
+  ],
+  "item_bindings": [
+    "mhera:rapid_reaction_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与并行反应通道规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rapid_reaction_upgrade> 由 1 块高级电路板与 2 台电动马达，搭配 2 块导热体和 4 张铜板合成，安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 专属升级栏（上限 1 枚）。装入后界面中央会开放第 2 个可独立点击选配方的反应进度箭头，两条通道共享池内已解锁的流体槽与物品托盘。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用设备与安装上限",
+              "化学反应池专属升级位，最多安装 1 枚"
+            ],
+            [
+              "并发通道数量",
+              "由 1 条独立反应通道提升至 2 条"
+            ],
+            [
+              "运行模式",
+              "两条通道既可锁定同一种配方使产能翻倍，也可分别指定两种不同配方同步生产"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rapid_reaction_upgrade",
+          "title": "快速反应升级合成配方"
+        }
+      ]
+    }
+  ]
+}

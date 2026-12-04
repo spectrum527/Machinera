@@ -1,0 +1,61 @@
+{
+  "id": "bronze_tank",
+  "category": "tanks_boxes",
+  "order": 70,
+  "title": "Bronze tank",
+  "summary": "Passive 32,000 mB fluid storage tank crafted from four Bronze Plates and four Empty Cells.",
+  "icon": "mhera:bronze_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "青铜流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:bronze_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Bronze Plates and four §<item;mhera:empty_cell> items, the §<item;mhera:bronze_tank> stores up to 32,000 mB of any single fluid for early water, biomass, biogas, or creosote buffering."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Fluid capacity",
+              "32,000 mB (32 buckets)"
+            ],
+            [
+              "Upgrade slots",
+              "0 (extract using fluid pipe nozzles or pump attachments)"
+            ],
+            [
+              "Interaction",
+              "Supports bucket/cell exchange in world or GUI, plus the 6-face side access panel"
+            ],
+            [
+              "Relocation note",
+              "Stored fluid is not retained when broken; drain the tank before moving it"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_tank",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

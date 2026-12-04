@@ -1,0 +1,69 @@
+{
+  "id": "condenser",
+  "category": "heat_steam",
+  "order": 80,
+  "title": "冷凝机",
+  "summary": "消耗 2 EU 将 1,000 mB 乏汽冷凝回收为 1 mB 蒸馏水的中压设备。",
+  "icon": "mhera:condenser",
+  "tags": [
+    "condenser",
+    "steam",
+    "distilled_water",
+    "mv",
+    "冷凝机",
+    "蒸馏水"
+  ],
+  "item_bindings": [
+    "mhera:condenser"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:condenser> 是用于吸收涡轮尾汽并回收 §<link;mhera:distilled_water#overview;蒸馏水> 的 2 级（MV）用电设备，无需放入散热片即可高速冷凝蒸汽或过热蒸汽，并将蒸馏水从正面自动推出。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "耐受电压与电缓存",
+              "2 级 (MV，最高 128 EU/p)，内置缓存 32,000 EU（含放电槽）"
+            ],
+            [
+              "单刻冷凝速率与功耗",
+              "每刻可将 1,000 mB 蒸汽或过热蒸汽冷凝为 1 mB 蒸馏水，消耗 2 EU"
+            ],
+            [
+              "内置储罐",
+              "10,000 mB 蒸汽输入罐，10,000 mB 蒸馏水输出罐（正面每刻最高推出 1,000 mB）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与尾汽处理",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:condenser",
+          "title": "冷凝机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "可直接贴合在 §<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机> 的背面排汽口接收尾汽，消除涡轮背压并回收纯净蒸馏水。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "wrench",
+  "category": "tools_weapons",
+  "order": 50,
+  "title": "Wrench",
+  "summary": "Bronze maintenance tool with 120 durability that rotates machine facings, toggles pipe links, and dismantles blocks intact.",
+  "icon": "mhera:wrench",
+  "tags": [
+    "wrench",
+    "rotate",
+    "dismantle"
+  ],
+  "item_bindings": [
+    "mhera:wrench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:wrench> rotates and dismantles Machinera machines, storage blocks, transformers, tanks, and pipes. Aiming at a supported block highlights blue edge zones for rotation and a red center zone for safe removal."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:wrench"
+            ],
+            [
+              "Durability",
+              "120 operations"
+            ],
+            [
+              "Blue edge zones",
+              "Rotates the machine or toggles pipe connections toward that side (1 durability)"
+            ],
+            [
+              "Red center zone",
+              "Dismantles the block intact (1 durability)"
+            ],
+            [
+              "Tag compatibility",
+              "#c:tools/wrench and #forge:tools/wrench"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wrench",
+          "title": "Wrench recipe"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "title": "Surface zone controls",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Avoid mining machines with pickaxes",
+          "text": "Breaking Machinera machines with a pickaxe can revert them to §<item;mhera:machine>. Always click the red center zone with a wrench to recover the machine."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Clicking one of the four blue edge rectangles turns the block toward the matching world direction while keeping its inventory and tank contents.",
+            "Clicking gaps between rectangles or unsupported directions cancels the action and spends no durability.",
+            "Dismantled energy storage blocks retain 80% of their stored EU by default."
+          ]
+        }
+      ]
+    }
+  ]
+}

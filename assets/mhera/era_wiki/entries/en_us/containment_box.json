@@ -1,0 +1,58 @@
+{
+  "id": "containment_box",
+  "category": "nuclear_materials",
+  "order": 90,
+  "title": "Containment box",
+  "summary": "Handheld 12-slot lead-lined storage case that shields players from inventory radiation while carrying nuclear materials.",
+  "icon": "mhera:containment_box",
+  "tags": [
+    "nuclear",
+    "radiation",
+    "shielding",
+    "box",
+    "防辐射容纳盒",
+    "防辐射",
+    "铅盒"
+  ],
+  "item_bindings": [
+    "mhera:containment_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and shielding rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:containment_box> is crafted from a Chest surrounded by eight Lead Casings. Right-clicking with it in hand opens a 12-slot inventory that accepts radioactive isotopes, nuclear fuels, fresh or depleted fuel rods, and RTG pellets without irradiating the carrier."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Internal capacity",
+              "12 slots (restricted to the 25 registered radioactive nuclear items)"
+            ],
+            [
+              "Radiation shielding",
+              "Blocks all inventory radiation from items stored inside, even without hazmat armor"
+            ],
+            [
+              "Nesting rule",
+              "Cannot store another Containment Box or Tool Box"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:containment_box",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "reactor_chamber",
+  "category": "reactor_blocks",
+  "order": 20,
+  "title": "Reactor chamber",
+  "summary": "Expansion block placed on the six faces of a nuclear reactor to add 6 component slots per chamber.",
+  "icon": "mhera:reactor_chamber",
+  "tags": [
+    "nuclear",
+    "chamber",
+    "expansion",
+    "核反应仓",
+    "反应堆扩容"
+  ],
+  "item_bindings": [
+    "mhera:reactor_chamber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and expansion rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:reactor_chamber> attaches directly to any of the six orthogonal faces of a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. Each attached chamber unlocks one extra column of 6 slots in the reactor grid, scaling the core from 3x6 (18 slots) up to 9x6 (54 slots) with all six chambers installed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Grid expansion",
+              "+1 column (+6 slots) per attached chamber"
+            ],
+            [
+              "Maximum per core",
+              "6 chambers (one on each face, 54 total slots)"
+            ],
+            [
+              "Power and redstone",
+              "Outputs reactor EU to cables and relays neighbor redstone signals to the core"
+            ],
+            [
+              "Multi-core conflict",
+              "Refuses to bind if touching two nuclear reactors at the same time"
+            ],
+            [
+              "Fluid reactor requirement",
+              "All 6 chambers must be present before a 5x5x5 pressure vessel activates"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_chamber",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Wiring and removal notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-clicking an attached chamber opens the parent reactor interface.",
+            "In electric mode, cables connected to any chamber draw directly from the core output; in fluid mode, electrical output from both the core and its chambers is disabled.",
+            "Breaking a chamber causes the reactor to pop any components stored in the newly hidden rightmost columns into the world on its next cycle check."
+          ]
+        }
+      ]
+    }
+  ]
+}

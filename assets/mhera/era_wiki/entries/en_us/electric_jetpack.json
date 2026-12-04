@@ -1,0 +1,58 @@
+{
+  "id": "electric_jetpack",
+  "category": "armor_vehicles",
+  "order": 220,
+  "title": "Electric Jetpack",
+  "summary": "Tier 1 electric flight pack holding 30,000 EU that spends 8 EU/t on thrust and 7 EU/t on hover, and mounts onto chestplates.",
+  "icon": "mhera:electric_jetpack",
+  "tags": [
+    "electric jetpack",
+    "flight",
+    "hover"
+  ],
+  "item_bindings": [
+    "mhera:electric_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_jetpack> provides EU-powered flight and hover control from a 30,000 EU buffer. Wear it directly in the chest or Curios back slot, or attach it to a chestplate with a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "30,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 60 EU/t"
+            ],
+            [
+              "Normal / hover drain",
+              "8 EU/t / 7 EU/t"
+            ],
+            [
+              "Mounting",
+              "Direct chest/back wear or chestplate attachment"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_jetpack",
+          "title": "Electric Jetpack recipe"
+        }
+      ]
+    }
+  ]
+}

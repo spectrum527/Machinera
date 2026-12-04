@@ -1,0 +1,71 @@
+{
+  "id": "jetpack",
+  "category": "armor_vehicles",
+  "order": 210,
+  "title": "喷气背包",
+  "summary": "以沼气为唯一燃料的流体动力飞行器，储气容量 30,000 mB，推进每刻消耗 2 mB，悬停缓降每刻消耗 1 mB。",
+  "icon": "mhera:jetpack",
+  "tags": [
+    "喷气背包",
+    "沼气",
+    "飞行"
+  ],
+  "item_bindings": [
+    "mhera:jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:jetpack>是穿戴于胸甲槽（或背部饰品槽）的燃气飞行背包，仅接收§<link;mhera:biogas#overview;沼气>作为燃料。常规上升喷射每刻消耗 2 mB 沼气，开启悬停模式时每刻消耗 1 mB 沼气，满罐续航高于电动喷气背包。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:jetpack"
+            ],
+            [
+              "专用流体燃料",
+              "沼气（mhera:biogas / #c:biogas）"
+            ],
+            [
+              "储气上限",
+              "30,000 mB（30 桶沼气）"
+            ],
+            [
+              "常规喷射 / 悬停消耗",
+              "2 mB/t / 1 mB/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:jetpack",
+          "title": "喷气背包合成配方"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "title": "加注说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "沼气可由有机糠与水制得生物质后在§<link;mhera:fermenter#overview;发酵机>或§<link;mhera:chemical_reaction_pool#overview;化学反应池>中量产。",
+            "可通过流体装罐设备向喷气背包内充装沼气，胸甲栏为空时手持右击可直接装备。"
+          ]
+        }
+      ]
+    }
+  ]
+}

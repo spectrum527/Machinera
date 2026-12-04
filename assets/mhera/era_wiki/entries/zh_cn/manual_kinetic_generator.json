@@ -1,0 +1,63 @@
+{
+  "id": "manual_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 70,
+  "title": "手摇动能发生机",
+  "summary": "玩家右键摇动曲柄每次注入 40 KU（折合 10 EU）的应急手动动能发生设备。",
+  "icon": "mhera:manual_kinetic_generator",
+  "tags": [
+    "manual_kinetic_generator",
+    "manual",
+    "crank",
+    "ku",
+    "手摇动能发生机",
+    "手摇"
+  ],
+  "item_bindings": [
+    "mhera:manual_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:manual_kinetic_generator> 是无需任何燃料的应急人力动能源。玩家对其右键交互即可摇动曲柄产生动能，并由正面轴口输出至相邻的 §<link;mhera:kinetic_generator#overview;动能发电机>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "单次右键产出",
+              "40 KU（经动能发电机折合 10 EU）"
+            ],
+            [
+              "内置动能上限",
+              "最高暂存 120 KU（折合 30 EU）"
+            ],
+            [
+              "交互冷却",
+              "每次摇动间隔至少 5 游戏刻（0.25 秒）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:manual_kinetic_generator",
+          "title": "手摇动能发生机合成配方"
+        }
+      ]
+    }
+  ]
+}

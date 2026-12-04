@@ -1,0 +1,67 @@
+{
+  "id": "steam",
+  "category": "fluids_cells",
+  "order": 60,
+  "title": "蒸汽",
+  "summary": "420 K 动力工质气体，驱动蒸汽动能发生机做功并可冷凝回收为蒸馏水。",
+  "icon": "mhera:steam_cell",
+  "tags": [
+    "蒸汽",
+    "蒸汽单元",
+    "蒸汽桶"
+  ],
+  "item_bindings": [
+    "mhera:steam_cell",
+    "mhera:steam_bucket",
+    "mhera:steam"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由蒸汽机加热至 20,000 温标以上（每消耗 1 mB 水与 110 热量产出 100 mB 蒸汽）、蒸汽再加压机复压，或化学反应池氢氧合成及水淬熔岩产出的动力工质。"
+        },
+        {
+          "type": "paragraph",
+          "text": "通入装有蒸汽涡轮的§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>，每刻消耗 100 mB 产出 200 KU/t（每 10 周期副产 1 mB 蒸馏水）；也可在冷凝机每 1,000 mB 回收为 1 mB 蒸馏水。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:steam_cell>、§<item;mhera:steam_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "420 K / 300（密度 -800）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "蒸汽容器形态",
+          "items": [
+            {
+              "item": "mhera:steam_cell"
+            },
+            {
+              "item": "mhera:steam_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

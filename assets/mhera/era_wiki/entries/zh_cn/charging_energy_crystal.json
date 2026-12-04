@@ -1,0 +1,75 @@
+{
+  "id": "charging_energy_crystal",
+  "category": "batteries_packs",
+  "order": 80,
+  "title": "自动充电能量水晶",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 3 (HV) 储电单元，容量 4,000,000 EU，速率 8,192 EU/t。",
+  "icon": "mhera:charging_energy_crystal",
+  "tags": [
+    "自动充电能量水晶",
+    "自动充电",
+    "快捷栏供电"
+  ],
+  "item_bindings": [
+    "mhera:charging_energy_crystal"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:charging_energy_crystal>由 4 枚§<item;mhera:energy_crystal>组合升级而成，总储电量提升至 4,000,000 EU。将其放在快捷栏（0 至 8 号槽位）或副手时，无需占用胸甲栏即可每刻自动向快捷栏与副手中的兼容电动工具补充电量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "4,000,000 EU"
+            ],
+            [
+              "供电与充电等级",
+              "Tier 3 (HV)"
+            ],
+            [
+              "单刻最大传输速率",
+              "8,192 EU/t"
+            ],
+            [
+              "空电堆叠 / 带电堆叠",
+              "16 / 1"
+            ],
+            [
+              "最低充电设备",
+              "§<link;mhera:mfe#overview;MFE储电箱>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:charging_energy_crystal",
+          "title": "自动充电能量水晶合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "随身自动补电机制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "仅在位于玩家快捷栏或副手槽位时激活每刻自动供能，放在背包内部主储物格时不会自动放电。",
+            "可为充电等级不高于自身等级的非电池类耗电设备（例如钻头与链锯，或扫描器、镭射枪与纳米剑）供电，从而把胸甲槽留给防具或喷气背包。"
+          ]
+        }
+      ]
+    }
+  ]
+}

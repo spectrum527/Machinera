@@ -1,0 +1,57 @@
+{
+  "id": "alloy",
+  "category": "ores_metals_items",
+  "order": 210,
+  "title": "合金锭与高级合金",
+  "summary": "以铁板、青铜板和锡板三层叠合后经压缩机压制而成的复合装甲板，用于高级机械外壳与防爆石，以及复合胸甲和核反应堆隔板。",
+  "icon": "mhera:alloy",
+  "tags": [
+    "高级合金",
+    "合金锭",
+    "防爆石",
+    "反应堆隔板"
+  ],
+  "item_bindings": [
+    "mhera:alloy",
+    "mhera:mixed_metal_ingot"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在工作台上中下三行依次排布 3 块§<item;mhera:iron_plate>（或精炼铁）、3 块§<item;mhera:bronze_plate>与 3 块§<item;mhera:tin_plate>可制得 2 枚§<item;mhera:mixed_metal_ingot>，随后放入§<link;mhera:compressor#overview;压缩机>即可压制为§<item;mhera:alloy>。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mixed_metal_ingot",
+          "title": "合金锭合成配方"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "压缩机压制高级合金",
+          "inputs": [
+            {
+              "item": "mhera:mixed_metal_ingot",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:alloy",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

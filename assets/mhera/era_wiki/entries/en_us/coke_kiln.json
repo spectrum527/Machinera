@@ -1,0 +1,120 @@
+{
+  "id": "coke_kiln",
+  "category": "ore_material_machines",
+  "order": 180,
+  "title": "Coke Kiln",
+  "summary": "Fuel-free 3x3x3 hollow multiblock pyrolysis kiln built from Refractory Bricks, a Hatch, and a Grate to produce Coal Coke, Charcoal, and Creosote.",
+  "icon": "mhera:coke_kiln",
+  "tags": [
+    "coke kiln",
+    "refractory bricks",
+    "creosote",
+    "coal coke",
+    "multiblock"
+  ],
+  "item_bindings": [
+    "mhera:coke_kiln",
+    "mhera:coke_kiln_hatch",
+    "mhera:coke_kiln_grate",
+    "mhera:refractory_bricks"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and multiblock structure",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:coke_kiln> is a non-electric 3x3x3 hollow multiblock kiln that pyrolyzes coal and logs over 1,200 ticks (60.0 seconds) without fuel or EU. Forming the structure requires 26 kiln blocks enclosing a single air block at the center."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component or parameter",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "Refractory Bricks (mhera:refractory_bricks)",
+              "23 blocks forming all remaining shell positions"
+            ],
+            [
+              "Coke Kiln controller (mhera:coke_kiln)",
+              "1 block at the center of any horizontal wall, facing outward"
+            ],
+            [
+              "Coke Kiln Hatch (mhera:coke_kiln_hatch)",
+              "1 block at top center (0, +1, 0), facing up"
+            ],
+            [
+              "Coke Kiln Grate (mhera:coke_kiln_grate)",
+              "1 block at bottom center (0, -1, 0), facing down (10,000 mB tank)"
+            ],
+            [
+              "Interior center (0, 0, 0)",
+              "1 air block (must remain empty)"
+            ],
+            [
+              "Pyrolysis cycle",
+              "1,200 ticks (60.0 s, 0 EU/t)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:refractory_bricks",
+          "title": "Refractory Bricks recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln",
+          "title": "Coke Kiln controller recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln_hatch",
+          "title": "Coke Kiln Hatch recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln_grate",
+          "title": "Coke Kiln Grate recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Pyrolysis yields and automation",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Input",
+            "Solid output",
+            "Fluid byproduct"
+          ],
+          "rows": [
+            [
+              "1 Coal (minecraft:coal)",
+              "1 Coal Coke (mhera:coke)",
+              "500 mB Creosote (mhera:creosote)"
+            ],
+            [
+              "1 Log (#minecraft:logs)",
+              "1 Charcoal (minecraft:charcoal)",
+              "250 mB Creosote (mhera:creosote)"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Feed coal or logs into the top §<item;mhera:coke_kiln_hatch> or directly into the §<item;mhera:coke_kiln> controller, and extract finished Coal Coke or Charcoal from the controller.",
+            "The bottom §<item;mhera:coke_kiln_grate> holds up to 10,000 mB of §<item;mhera:creosote> and automatically pushes up to 1,000 mB/t out its bottom face into pipes or tanks. Right-clicking the formed controller with buckets or cells also extracts Creosote.",
+            "Pyrolysis pauses whenever the solid output slot is full or the grate's 10,000 mB tank lacks room for the batch's Creosote."
+          ]
+        }
+      ]
+    }
+  ]
+}

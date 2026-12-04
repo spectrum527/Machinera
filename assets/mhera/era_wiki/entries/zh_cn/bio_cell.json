@@ -1,0 +1,55 @@
+{
+  "id": "bio_cell",
+  "category": "fluids_cells",
+  "order": 230,
+  "title": "压缩植物球单元",
+  "summary": "由压缩植物与通用流体单元组装的生物质前驱单元，在提取机中转化为植物能量单元。",
+  "icon": "mhera:bio_cell",
+  "tags": [
+    "压缩植物球单元",
+    "植物能量单元",
+    "提取机"
+  ],
+  "item_bindings": [
+    "mhera:bio_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bio_cell>在工作台由§<item;mhera:compressed_plants>与空§<item;mhera:fluid_cell>无序合成，随后送入提取机提炼为§<link;mhera:biofuel_cell#overview;植物能量单元>。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bio_cell",
+          "title": "压缩植物球单元合成配方"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机提炼植物能量单元",
+          "inputs": [
+            {
+              "item": "mhera:bio_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:biofuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

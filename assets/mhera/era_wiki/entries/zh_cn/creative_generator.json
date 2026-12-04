@@ -1,0 +1,71 @@
+{
+  "id": "creative_generator",
+  "category": "eu_generators",
+  "order": 90,
+  "title": "创造模式发电器",
+  "summary": "仅供创造模式测试电网的无限 EU 电源，支持潜行右键在 1 至 5 级电压间切换。",
+  "icon": "mhera:creative_generator",
+  "tags": [
+    "creative_generator",
+    "creative",
+    "test",
+    "创造模式发电器",
+    "测试"
+  ],
+  "item_bindings": [
+    "mhera:creative_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与档位",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:creative_generator> 是无合成配方的创造模式专用测试方块，用于检验产线功耗、导线耐压上限与变压器配线。六个面均可无限制对外发包。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "切换档位",
+            "电压等级",
+            "单刻输出 (EU/t)"
+          ],
+          "rows": [
+            [
+              "档位 1（默认）",
+              "1 级 (LV)",
+              "32 EU/t"
+            ],
+            [
+              "档位 2",
+              "2 级 (MV)",
+              "128 EU/t"
+            ],
+            [
+              "档位 3",
+              "3 级 (HV)",
+              "512 EU/t"
+            ],
+            [
+              "档位 4",
+              "4 级 (EV)",
+              "2,048 EU/t"
+            ],
+            [
+              "档位 5",
+              "5 级 (IV)",
+              "8,192 EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "切换电压档位",
+          "text": "按住潜行键并右键点击创造模式发电器，即可按 1 至 5 级顺序循环切换输出包大小，聊天栏会同步提示当前 EU/t 与等级。"
+        }
+      ]
+    }
+  ]
+}

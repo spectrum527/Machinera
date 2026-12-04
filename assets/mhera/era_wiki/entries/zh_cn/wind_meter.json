@@ -1,0 +1,71 @@
+{
+  "id": "wind_meter",
+  "category": "tools_weapons",
+  "order": 150,
+  "title": "风力计",
+  "summary": "用于测量当前高度环境风力及风力设备实时出力的 1 级便携仪器，容量 10,000 EU，单次耗电 50 EU。",
+  "icon": "mhera:wind_meter",
+  "tags": [
+    "风力计",
+    "风速测量",
+    "风力发电"
+  ],
+  "item_bindings": [
+    "mhera:wind_meter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:wind_meter>用于风力选址与机组出力核查。对空气右击可测量玩家所在位置的环境风速，对§<link;mhera:wind_generator#overview;风力发电机>或§<link;mhera:wind_kinetic_generator#overview;风力动能发生机>右击可读取扣除遮挡后的实际发电或动能出力。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "10,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "单次有效读数耗电",
+              "50 EU"
+            ],
+            [
+              "读数类型",
+              "环境风速、风力发电机 EU/t、风力动能发生机 KU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wind_meter",
+          "title": "风力计合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "选址与读数规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "被测风力动能发生机未安装转子时，屏幕提示缺少转子且不扣除本次 50 EU 电量。",
+            "可配合转子提示中的安全风速上限（MCW），判断高空机位是否会触发 4 倍超风速磨损。"
+          ]
+        }
+      ]
+    }
+  ]
+}

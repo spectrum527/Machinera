@@ -1,0 +1,61 @@
+{
+  "id": "containment_reactor_plating",
+  "category": "reactor_components",
+  "order": 240,
+  "title": "Containment reactor plating",
+  "summary": "Blast-mitigating hull plate that adds +500 max hull heat and multiplies meltdown explosion power by 0.90.",
+  "icon": "mhera:containment_reactor_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "密封反应堆隔热板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:containment_reactor_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and protection stats",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from one §<item;mhera:reactor_plating> and two §<item;mhera:alloy> plates, §<item;mhera:containment_reactor_plating> prioritizes blast attenuation when testing experimental core layouts."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Max hull heat bonus",
+              "+500 max hull heat"
+            ],
+            [
+              "Meltdown power multiplier",
+              "x0.90 per plate (multiplicative)"
+            ],
+            [
+              "Slot placement",
+              "Active from any exposed reactor grid slot"
+            ],
+            [
+              "Component wear",
+              "Stores 0 heat and suffers no wear during normal operation"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:containment_reactor_plating",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

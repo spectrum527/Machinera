@@ -1,0 +1,77 @@
+{
+  "id": "tin_can",
+  "category": "components_rotors",
+  "order": 130,
+  "title": "Tin Can and Filled Tin Can",
+  "summary": "Extruded tin food containers filled in a Canning Machine for compact rations and QuantumSuit Helmet auto-feeding.",
+  "icon": "mhera:tin_can",
+  "tags": [
+    "tin can",
+    "filled tin can",
+    "food",
+    "canning"
+  ],
+  "item_bindings": [
+    "mhera:tin_can",
+    "mhera:filled_tin_can"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A §<item;mhera:tin_can> is extruded from one §<item;mhera:tin_casing> in a §<link;mhera:metal_former#overview;Metal Former>. Sealing food with empty cans inside a §<link;mhera:canner#overview;Fluid/Solid Canning Machine> or §<link;mhera:solid_canner#overview;Solid Canning Machine> produces §<item;mhera:filled_tin_can> stacks scaled to the food's nutrition value."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound items",
+              "mhera:tin_can, mhera:filled_tin_can"
+            ],
+            [
+              "Nutrition per can",
+              "Restores 1 hunger and 0.6 saturation, returning an empty §<item;mhera:tin_can>"
+            ],
+            [
+              "QuantumSuit Helmet",
+              "Automatically feeds 1 can for 1,000 EU whenever hunger drops to 16 or below"
+            ],
+            [
+              "Recycling",
+              "Extractor empties a filled can; Macerator grinds 2 empty cans into 1 Tin Dust"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "Metal Former (Extruding)",
+          "inputs": [
+            {
+              "item": "mhera:tin_casing",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:tin_can",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        }
+      ]
+    }
+  ]
+}

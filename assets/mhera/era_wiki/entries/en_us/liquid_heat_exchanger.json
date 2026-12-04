@@ -1,0 +1,73 @@
+{
+  "id": "liquid_heat_exchanger",
+  "category": "heat_steam",
+  "order": 50,
+  "title": "Liquid Heat Exchanger",
+  "summary": "Cools reactor Hot Coolant back into Coolant while supplying up to 100 HU/t out its front heat port.",
+  "icon": "mhera:liquid_heat_exchanger",
+  "tags": [
+    "liquid_heat_exchanger",
+    "hot_coolant",
+    "coolant",
+    "heat",
+    "hu",
+    "reactor"
+  ],
+  "item_bindings": [
+    "mhera:liquid_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:liquid_heat_exchanger> extracts thermal energy from fluid-mode §<link;mhera:nuclear_reactor#overview;Nuclear Reactor> §<link;mhera:hot_coolant#overview;Hot Coolant>, returning cold §<link;mhera:coolant#overview;Coolant> and delivering up to 100 HU/t out its front heat port with no internal conductor items needed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Exchange ratio",
+              "1 mB Hot Coolant = 1 mB Coolant + 10 HU"
+            ],
+            [
+              "Peak throughput",
+              "Up to 10 mB/t Hot Coolant for 100 HU/t"
+            ],
+            [
+              "Internal tanks",
+              "2,000 mB Hot Coolant inlet tank, 2,000 mB Coolant outlet tank"
+            ],
+            [
+              "Auto-eject face",
+              "Rear face (opposite front heat port) pushes up to 1,000 mB/t of cold Coolant"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and coolant loop",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:liquid_heat_exchanger",
+          "title": "Liquid Heat Exchanger crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Hot Coolant is converted only while the adjacent front machine draws HU and the 2,000 mB cold Coolant outlet has room. Pipe cold Coolant from the rear face back to a §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> so the reactor never starves for coolant."
+          ]
+        }
+      ]
+    }
+  ]
+}

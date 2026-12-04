@@ -1,0 +1,76 @@
+{
+  "id": "glass_fibre_cable",
+  "category": "cables",
+  "order": 50,
+  "title": "玻璃纤维导线",
+  "summary": "耐受 8,192 EU/p、每 40 格仅损耗 1 EU 的 5 级（IV）低损主干导线。",
+  "icon": "mhera:glass_fibre_cable",
+  "tags": [
+    "glass_fibre_cable",
+    "cable",
+    "iv",
+    "energium",
+    "玻璃纤维导线",
+    "特高压",
+    "主干线"
+  ],
+  "item_bindings": [
+    "mhera:glass_fibre_cable",
+    "mhera:glass_fibre_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "导线规格与优势",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:glass_fibre_cable> 是全模组损耗最低、耐压最高的输电主干导线。无需包裹橡胶即可免疫触电伤害，单包最高耐受 8,192 EU/p（5 级 IV），每格损耗仅 0.025 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "5 级 (IV)，最高 8,192 EU/p"
+            ],
+            [
+              "每格线路损耗",
+              "0.025 EU/格（默认取整下 39 格内不扣损耗，满 40 格仅扣 1 EU）"
+            ],
+            [
+              "绝缘与染色",
+              "天然无触电伤害，支持油漆刷 16 色分线隔离"
+            ],
+            [
+              "泡沫包覆变体",
+              "喷涂建筑泡沫转为 §<item;mhera:glass_fibre_foam_cable>，保留染色与电气参数"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与主干网应用",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:glass_fibre_cable",
+          "title": "玻璃纤维导线合成配方（单次产 6 根）"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "合成消耗的红石水晶粉（§<item;mhera:energium_dust>）由 5 份红石粉与 4 份钻石粉混合制成，银粉来自银矿或金矿洗矿与离心副产。",
+            "同时适用于微弱发电阵列（如距离在 39 格以内的 1 EU/t 太阳能阵列可无损汇流）以及核电和特高压远距离输电干线。"
+          ]
+        }
+      ]
+    }
+  ]
+}

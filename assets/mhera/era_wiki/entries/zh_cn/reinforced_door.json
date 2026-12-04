@@ -1,0 +1,54 @@
+{
+  "id": "reinforced_door",
+  "category": "crops_construction",
+  "order": 160,
+  "title": "防爆门",
+  "summary": "硬度 8、抗爆性能 180 的金属气密门，同铁门一样仅接受红石信号开关，防止生物破坏或误触开启。",
+  "icon": "mhera:reinforced_door",
+  "tags": [
+    "防爆门",
+    "红石控制",
+    "核反应堆安全壳"
+  ],
+  "item_bindings": [
+    "mhera:reinforced_door"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reinforced_door>与§<item;mhera:reinforced_stone>具备同级的 180.0 爆炸抗性（硬度 8.0），用于封闭核反应堆防爆室出入口。门体采用铁门交互逻辑，徒手右击不会开启，须配合按钮、拉杆或压力板输入红石信号控制启闭。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:reinforced_door"
+            ],
+            [
+              "方块硬度 / 爆炸抗性",
+              "8.0 / 180.0"
+            ],
+            [
+              "开关方式",
+              "仅响应红石信号启闭"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reinforced_door",
+          "title": "防爆门合成配方"
+        }
+      ]
+    }
+  ]
+}

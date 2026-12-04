@@ -1,0 +1,80 @@
+{
+  "id": "coke",
+  "category": "ores_metals_items",
+  "order": 180,
+  "title": "焦炭与煤粉燃料加工",
+  "summary": "涵盖焦炭窑干馏焦炭、打粉机煤粉及湿煤粉压块，用于碳纤维编织、化学催化与高热值燃烧。",
+  "icon": "mhera:coke",
+  "tags": [
+    "焦炭",
+    "煤粉",
+    "湿煤粉",
+    "压缩煤"
+  ],
+  "item_bindings": [
+    "mhera:coke",
+    "mhera:coal_dust",
+    "mhera:coal_fuel_dust",
+    "mhera:compressed_hydrated_coal"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "煤炭在机电纪元中既有高温干馏路线，也有粉碎深加工路线。在多方块§<link;mhera:coke_kiln#overview;焦炭窑>中干馏 1 份原煤耗时 1,200 刻可制得 1 枚§<item;mhera:coke>与 500 mB 杂酚油；将煤炭送入打粉机则产出§<item;mhera:coal_dust>，用于合成碳纤维与煤球，或配制湿法火药和压缩煤燃料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "加工路径与用途"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:coke>",
+              "焦炭窑干馏原煤产出（兼容 #c:coal_coke 燃料标签），提供持久固体燃料热值"
+            ],
+            [
+              "§<item;mhera:coal_dust>",
+              "打粉机粉碎原煤（1 产 1）或煤炭块（1 产 9），矿渣离心亦副产 5 份煤粉；用于制粗制碳纤维、煤球与火药"
+            ],
+            [
+              "§<item;mhera:coal_fuel_dust>",
+              "煤粉与水单元在工作台调湿制得"
+            ],
+            [
+              "§<item;mhera:compressed_hydrated_coal>",
+              "湿煤粉经压缩机压制成固体压缩煤燃料"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_fuel_dust",
+          "title": "湿煤粉合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "煤化工固体产物",
+          "items": [
+            {
+              "item": "mhera:coke"
+            },
+            {
+              "item": "mhera:coal_dust"
+            },
+            {
+              "item": "mhera:coal_fuel_dust"
+            },
+            {
+              "item": "mhera:compressed_hydrated_coal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

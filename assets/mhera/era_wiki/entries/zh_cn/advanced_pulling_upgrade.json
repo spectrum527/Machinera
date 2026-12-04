@@ -1,0 +1,62 @@
+{
+  "id": "advanced_pulling_upgrade",
+  "category": "upgrades",
+  "order": 70,
+  "title": "高级抽入升级",
+  "summary": "带 9 格黑白名单、耐久电量比对及标签通配界面的精准原料抽入模块。",
+  "icon": "mhera:advanced_pulling_upgrade",
+  "tags": [
+    "upgrade",
+    "pulling",
+    "filter",
+    "item",
+    "高级抽入升级",
+    "过滤进料",
+    "黑白名单"
+  ],
+  "item_bindings": [
+    "mhera:advanced_pulling_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与过滤设置",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_pulling_upgrade> 由 1 枚 §<item;mhera:pulling_upgrade>、1 块高级电路板与 1 个红石比较器无序合成。手持右击空气即可打开 9 格过滤界面，在共享原料箱旁指定当前机器只抽取特定矿石或特定标签物料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "功能与规则"
+          ],
+          "rows": [
+            [
+              "过滤模式",
+              "9 格样本白名单（允许）或黑名单（排除），支持 #命名空间:标签 命名卡"
+            ],
+            [
+              "附加匹配条件",
+              "可独立开启耐久值精确匹配与 EU 电量精确匹配"
+            ],
+            [
+              "方向与批量",
+              "支持指定单侧或全六面；单槽 1/2/3/4 枚对应单次抽入 1/4/16/64 个"
+            ],
+            [
+              "适用设备",
+              "基础与进阶加工机、化学反应池及 RSH/LZH 反应堆冷却液注入器"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_pulling_upgrade",
+          "title": "高级抽入升级合成配方"
+        }
+      ]
+    }
+  ]
+}

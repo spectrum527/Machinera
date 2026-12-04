@@ -1,0 +1,61 @@
+{
+  "id": "reactor_heat_plating",
+  "category": "reactor_components",
+  "order": 230,
+  "title": "高热容反应堆隔板",
+  "summary": "堆壳耐热扩容隔板，每块提升 2,000 点反应堆外壳耐热上限并按 0.99 倍微幅衰减熔毁威力。",
+  "icon": "mhera:reactor_heat_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "高热容反应堆隔板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:reactor_heat_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与防护参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_heat_plating> 由 §<item;mhera:reactor_plating> 包裹 8 张铜板合成，单格提供 +2,000 点耐热上限，常用于高温 MOX 反应堆或 9,000+ 堆温增殖堆以拉宽安全控温区间。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "外壳耐热上限加成",
+              "+2,000 点外壳耐热上限"
+            ],
+            [
+              "熔毁威力乘数",
+              "×0.99（每块降低 1%，多块累乘）"
+            ],
+            [
+              "生效槽位要求",
+              "放置于核反应堆任意已解锁槽位即可全局生效"
+            ],
+            [
+              "自身损耗",
+              "不吸收元件热量，正常运行期间不损耗耐久"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_heat_plating",
+          "title": "高热容反应堆隔板合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fluid_cell",
+  "category": "fluids_cells",
+  "order": 10,
+  "title": "通用流体单元",
+  "summary": "由 4 枚锡质外壳围绕玻璃块制成的可复用 1,000 mB 标准工业流体容器，支持盛装全部机电纪元工业流体。",
+  "icon": "mhera:fluid_cell",
+  "tags": [
+    "通用流体单元",
+    "流体容器",
+    "1000mB"
+  ],
+  "item_bindings": [
+    "mhera:fluid_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_cell>是机电纪元通用型液体与气体容器，单枚容量 1,000 mB。空壳用 4 枚§<item;mhera:tin_casing>在上下左右围住 1 个玻璃方块合成；既可直接采集世界中的水源与熔岩源，也可对机器侧面右击注入或抽出工业流体，或在流体装罐机中批量灌装。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:fluid_cell"
+            ],
+            [
+              "单枚标准容量",
+              "1,000 mB"
+            ],
+            [
+              "可盛装范围",
+              "水、熔岩及全部机电纪元与兼容流体接口流体"
+            ],
+            [
+              "排空回壳",
+              "参与试剂合成或通过工作台单独排空后，返还§<item;mhera:fluid_cell>空壳"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_cell",
+          "title": "通用流体单元合成配方"
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "与基本液体单元的区别",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "基本液体单元（§<item;mhera:empty_cell>）仅能盛装普通水与熔岩，无法灌装蒸汽与沼气，也不可装填冷却液或 UU 物质等工业流体。",
+            "通用流体单元不能直接向普通地面泼洒流体方块，需通过设备侧面交互、储罐或装罐机流转。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "pipe_extraction_nozzle",
+  "category": "pipes_attachments",
+  "order": 50,
+  "title": "Pipe extraction nozzle",
+  "summary": "Unpowered directional fitting for item and fluid pipes that actively pulls from adjacent containers at the pipe's full rate.",
+  "icon": "mhera:pipe_extraction_nozzle",
+  "tags": [
+    "logistics",
+    "nozzle",
+    "extraction",
+    "pipe",
+    "管道抽吸嘴",
+    "抽吸",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pipe_extraction_nozzle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Installation and behavior",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:pipe_extraction_nozzle> mounts onto any item pipe or fluid pipe face touching a non-pipe inventory or tank without requiring EU. One pipe segment can hold extraction nozzles on multiple faces to merge several machines into a single line, though nozzles cannot sit between two pipes of the same kind."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Compatible pipes",
+              "All Bronze and Steel Item Pipes and Fluid Pipes"
+            ],
+            [
+              "Extraction rate",
+              "Full native rate of the host pipe (1 to 64 items, or 20 to 480 mB/t)"
+            ],
+            [
+              "Backflow guard",
+              "Blocks outbound delivery on that face and blocks reverse Pulling Upgrades on the neighbor"
+            ],
+            [
+              "Removal tool",
+              "Right-click the fitted arm with a Crowbar to detach"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_extraction_nozzle",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

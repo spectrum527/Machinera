@@ -1,0 +1,76 @@
+{
+  "id": "fertilizer",
+  "category": "ores_metals_items",
+  "order": 240,
+  "title": "植物球、糠与肥料",
+  "summary": "将树叶与树苗，以及农作物和杂草转化为生物质燃料与农田养分的有机加工链。",
+  "icon": "mhera:fertilizer",
+  "tags": [
+    "肥料",
+    "植物球",
+    "糠",
+    "压缩植物"
+  ],
+  "item_bindings": [
+    "mhera:fertilizer",
+    "mhera:plant_ball",
+    "mhera:compressed_plants",
+    "mhera:bio_chaff"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "过剩的树苗、树叶与种子，或小麦、甘蔗与杂草均可压制成§<item;mhera:plant_ball>或送入打粉机粉碎为§<item;mhera:bio_chaff>。糠既可在装罐机中与水混合酿造§<link;mhera:biomass#overview;生物质>（发酵制沼气时每 25 周期副产 1 份§<item;mhera:fertilizer>），也能再次打粉还原为泥土。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "加工关系与主要用途"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:plant_ball> / §<item;mhera:compressed_plants>",
+              "8 份植物原料围成一圈合成植物球；植物球压制为压缩植物或合成生物燃料单元"
+            ],
+            [
+              "§<item;mhera:bio_chaff>",
+              "打粉机处理 1 植物球或 4 树苗，或 8 树叶/作物、16 种子及 32 杂草产出 1 份糠；与 1,000 mB 水富集为 1,000 mB 生物质"
+            ],
+            [
+              "§<item;mhera:fertilizer>",
+              "手持或由作物监管机施用于作物架，单份补充 100 点养分（Nutrients <= 100 时生效）；可由废料、骨粉与灰烬合成，或由发酵机与化学反应池产出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fertilizer",
+          "title": "肥料合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "有机生物质与肥料系列",
+          "items": [
+            {
+              "item": "mhera:fertilizer"
+            },
+            {
+              "item": "mhera:plant_ball"
+            },
+            {
+              "item": "mhera:compressed_plants"
+            },
+            {
+              "item": "mhera:bio_chaff"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

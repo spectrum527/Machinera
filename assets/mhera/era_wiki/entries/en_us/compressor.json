@@ -1,0 +1,100 @@
+{
+  "id": "compressor",
+  "category": "ore_material_machines",
+  "order": 60,
+  "title": "Compressor",
+  "summary": "Tier 1 (LV) compaction machine used to press Advanced Alloy, Carbon Plates, Dense Plates, Industrial Diamonds, and Compressed Air Cells.",
+  "icon": "mhera:compressor",
+  "tags": [
+    "compressor",
+    "advanced alloy",
+    "carbon plate",
+    "dense plate",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:compressor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:compressor> is a Tier 1 (LV, 32 EU/t packet limit) compaction processor running at 2 EU/t for 300 ticks (15.0 seconds) per cycle. It produces §<item;mhera:alloy>, §<item;mhera:carbon_plate>, §<item;mhera:energy_crystal>, dense metal plates, and §<item;mhera:air_cell>, and compacts nine tiny dust piles into full dusts."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "2 EU/t"
+            ],
+            [
+              "Base duration",
+              "300 ticks (15.0 s, 600 EU per operation)"
+            ],
+            [
+              "Internal buffer",
+              "1,200 EU (600 EU reserve + 600 EU cycle)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:compressor",
+          "title": "Compressor recipe"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Compaction recipes and adjacent pump snowballs",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "Compressor",
+          "inputs": [
+            {
+              "item": "mhera:mixed_metal_ingot",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:alloy",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Alloys and crystals: presses §<item;mhera:mixed_metal_ingot> into §<item;mhera:alloy>, §<item;mhera:carbon_mesh> into §<item;mhera:carbon_plate>, 9 §<item;mhera:energium_dust> into §<item;mhera:energy_crystal>, and §<item;mhera:coal_chunk> into §<item;mhera:industrial_diamond>.",
+            "Dense plates and dusts: compacts 9 metal plates into 1 dense plate (such as §<item;mhera:dense_copper_plate>), 9 §<item;mhera:iridium_shard> into §<item;mhera:iridium_ore>, and 9 tiny piles of dust into 1 full dust.",
+            "Air cells and water-pump snowballs: compresses empty §<item;mhera:fluid_cell> into §<item;mhera:air_cell> for the Blast Furnace. When its input slot is empty and an adjacent §<link;mhera:pump#overview;Pump> holds at least 1,000 mB of water on a connected output side, the Compressor consumes 1,000 mB of water to form 1 snowball."
+          ]
+        }
+      ]
+    }
+  ]
+}

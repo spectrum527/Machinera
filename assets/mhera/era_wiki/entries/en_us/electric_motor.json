@@ -1,0 +1,54 @@
+{
+  "id": "electric_motor",
+  "category": "components_rotors",
+  "order": 60,
+  "title": "Electric Motor",
+  "summary": "Rotary actuator crafted from Coils, Tin Item Casings, and an Iron Ingot; powers tool handles, upgrades, and the Electric Kinetic Generator.",
+  "icon": "mhera:electric_motor",
+  "tags": [
+    "electric motor",
+    "kinetic",
+    "power unit"
+  ],
+  "item_bindings": [
+    "mhera:electric_motor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_motor> combines two §<item;mhera:coil> units, two §<item;mhera:tin_casing> pieces, and one Iron Ingot. Beyond crafting power units and automation upgrades, installing motors inside an §<link;mhera:electric_kinetic_generator#overview;Electric Motor> block grants up to 100 KU/t of output capacity per installed motor item (at 4 KU per EU)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:electric_motor"
+            ],
+            [
+              "Output in Electric Kinetic Generator",
+              "Up to 100 KU/t per installed motor (25 EU/t)"
+            ],
+            [
+              "Primary uses",
+              "§<item;mhera:power_unit>, §<item;mhera:small_power_unit>, Ejector Upgrade, and Pulling Upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_motor",
+          "title": "Electric Motor recipe"
+        }
+      ]
+    }
+  ]
+}

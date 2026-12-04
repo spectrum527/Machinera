@@ -1,0 +1,71 @@
+{
+  "id": "hazmat_leggings",
+  "category": "armor_vehicles",
+  "order": 80,
+  "title": "Hazmat Suit Leggings",
+  "summary": "Hazmat legs piece (64 durability) that blocks radiation, fire, magma floor, and lightning damage when worn with all four Hazmat pieces.",
+  "icon": "mhera:hazmat_leggings",
+  "tags": [
+    "hazmat suit leggings",
+    "hazmat",
+    "radiation",
+    "fire"
+  ],
+  "item_bindings": [
+    "mhera:hazmat_leggings"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:hazmat_leggings> is the legs component of the protective Hazmat ensemble. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields the player from radioactive nuclear fuels and cancels fire, hot-floor, and lightning bolt damage."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Legs"
+            ],
+            [
+              "Durability",
+              "64"
+            ],
+            [
+              "Complete ensemble",
+              "Scuba Helmet, Hazmat Suit, Hazmat Suit Leggings, and Rubber Boots"
+            ],
+            [
+              "Full-suit protection",
+              "Blocks nuclear radiation and cancels fire, magma block, and lightning damage"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:hazmat_leggings",
+          "title": "Hazmat Suit Leggings recipe"
+        }
+      ]
+    },
+    {
+      "id": "radiation",
+      "title": "Handling nuclear materials",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "danger",
+          "title": "All four slots must stay equipped",
+          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation immunity immediately."
+        }
+      ]
+    }
+  ]
+}

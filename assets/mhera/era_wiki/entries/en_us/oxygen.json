@@ -1,0 +1,63 @@
+{
+  "id": "oxygen",
+  "category": "fluids_cells",
+  "order": 160,
+  "title": "Oxygen and Electrolyzed Water Cell",
+  "summary": "Top-port Oxygen gas from the fluid Electrolyzer alongside reversible Electrolyzed Water Cells used with adjacent storage units.",
+  "icon": "mhera:oxygen_cell",
+  "tags": [
+    "oxygen",
+    "electrolyzed water cell",
+    "electrolyzer"
+  ],
+  "item_bindings": [
+    "mhera:oxygen_cell",
+    "mhera:oxygen_bucket",
+    "mhera:electrolyzed_water_cell",
+    "mhera:oxygen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The modern fluid §<link;mhera:electrolyzer#overview;Electrolyzer> splits 40 mB Water into 26 mB Hydrogen (bottom) and 13 mB Oxygen (top, carried in §<item;mhera:oxygen_cell> and §<item;mhera:oxygen_bucket>). Meanwhile, the classic Electrolyzer exchanges energy with an adjacent storage block, spending 20,000 EU to convert a §<item;mhera:water_cell> into an §<item;mhera:electrolyzed_water_cell> and returning 18,000 EU when reversed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Role"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:oxygen_cell> / Bucket",
+              "Feeds Chemical Reaction Pool distilled water/steam synthesis, catalytic Biogas cracking, and slag leaching"
+            ],
+            [
+              "§<item;mhera:electrolyzed_water_cell>",
+              "Reversible 20,000 EU / 18,000 EU chemical buffer for classic Electrolyzers; empties in an Extractor"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Oxygen and electrolysis items",
+          "items": [
+            {
+              "item": "mhera:oxygen_cell"
+            },
+            {
+              "item": "mhera:oxygen_bucket"
+            },
+            {
+              "item": "mhera:electrolyzed_water_cell"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

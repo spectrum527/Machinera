@@ -1,0 +1,10 @@
+{
+  "id": "crops_construction",
+  "parent": "materials_agriculture",
+  "order": 40,
+  "icon": "mhera:cropnalyzer",
+  "title": {
+    "zh_cn": "杂交作物与建筑方块",
+    "en_us": "Crossbred crops and construction"
+  }
+}

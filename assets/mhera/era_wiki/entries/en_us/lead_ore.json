@@ -1,0 +1,121 @@
+{
+  "id": "lead_ore",
+  "category": "ores_metals_items",
+  "order": 20,
+  "title": "Lead ore and metallurgy",
+  "summary": "Heavy metal generating from Y=-48 to 48, yielding Sulfur byproducts during washing and shielding nuclear reactors and batteries.",
+  "icon": "mhera:lead_ore",
+  "tags": [
+    "lead ore",
+    "lead ingot",
+    "dense lead plate",
+    "reactor"
+  ],
+  "item_bindings": [
+    "mhera:lead_ore",
+    "mhera:deepslate_lead_ore",
+    "mhera:raw_lead",
+    "mhera:raw_lead_block",
+    "mhera:crushed_lead",
+    "mhera:purified_lead",
+    "mhera:lead_dust",
+    "mhera:small_lead_dust",
+    "mhera:lead_ingot",
+    "mhera:lead_block",
+    "mhera:lead_plate",
+    "mhera:dense_lead_plate",
+    "mhera:lead_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:lead_ore> and §<item;mhera:deepslate_lead_ore> generate between Y=-48 and Y=48 (8 veins per chunk, size 7). Lead is used in §<item;mhera:advanced_re_battery> cells, §<item;mhera:containment_box> storage, Reactor Chambers, and Reactor Pressure Vessels."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stage",
+            "Machine and input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Maceration",
+              "Macerator on Lead Ore or Raw Lead",
+              "2x §<item;mhera:crushed_lead>"
+            ],
+            [
+              "Ore washing",
+              "Ore Washing Plant (100 mB Water)",
+              "1x §<item;mhera:purified_lead>, 3x §<item;mhera:small_sulfur_dust>, 1x Stone Dust"
+            ],
+            [
+              "Centrifuging",
+              "Thermal Centrifuge (min heat 2,000)",
+              "1x §<item;mhera:lead_dust>, 1x §<item;mhera:small_copper_dust>"
+            ],
+            [
+              "Dense plate",
+              "Compressor on 9x §<item;mhera:lead_plate>",
+              "1x §<item;mhera:dense_lead_plate>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lead_ingot",
+          "title": "Lead Ingot recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Lead family items",
+          "items": [
+            {
+              "item": "mhera:lead_ore"
+            },
+            {
+              "item": "mhera:deepslate_lead_ore"
+            },
+            {
+              "item": "mhera:raw_lead"
+            },
+            {
+              "item": "mhera:raw_lead_block"
+            },
+            {
+              "item": "mhera:crushed_lead"
+            },
+            {
+              "item": "mhera:purified_lead"
+            },
+            {
+              "item": "mhera:lead_dust"
+            },
+            {
+              "item": "mhera:small_lead_dust"
+            },
+            {
+              "item": "mhera:lead_ingot"
+            },
+            {
+              "item": "mhera:lead_block"
+            },
+            {
+              "item": "mhera:lead_plate"
+            },
+            {
+              "item": "mhera:dense_lead_plate"
+            },
+            {
+              "item": "mhera:lead_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

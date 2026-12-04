@@ -1,0 +1,99 @@
+{
+  "id": "terraformer",
+  "category": "world_machines",
+  "order": 50,
+  "title": "Terraformer",
+  "summary": "Tier 3 (HV) terrain-shaping machine that modifies surface blocks across a 25x25 area at 80 EU per block using six interchangeable TFBP blueprints.",
+  "icon": "mhera:terraformer",
+  "tags": [
+    "terraformer",
+    "tfbp",
+    "blueprint",
+    "flatification",
+    "hv"
+  ],
+  "item_bindings": [
+    "mhera:terraformer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:terraformer> is a Tier 3 (HV, 512 EU/t packet limit) terrain-modification device with a 60,000 EU buffer. With a programmed Terraformer Blueprint (TFBP) in slot 0, it checks surface columns every 4 ticks across a 25x25 horizontal area (radius 12) within 8 blocks vertically of the machine, spending 80 EU per modified block."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 3 (HV, 512 EU/t packet limit), 60,000 EU"
+            ],
+            [
+              "Operating cadence and cost",
+              "Every 4 ticks; 80 EU per modified surface block"
+            ],
+            [
+              "Working area",
+              "25x25 horizontal square (radius 12), ±8 blocks vertically"
+            ],
+            [
+              "Inventory slots",
+              "Blueprint slot (0) and rightmost Tier 3 battery slot (8)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:terraformer",
+          "title": "Terraformer recipe"
+        }
+      ]
+    },
+    {
+      "id": "blueprints",
+      "title": "Supported TFBP blueprints",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Blueprint",
+            "Surface transformation"
+          ],
+          "rows": [
+            [
+              "TFBP - Flatification",
+              "Levels soil, sand, gravel, stone, and cobblestone toward Y = machineY - 1 by clearing higher blocks and filling lower columns with dirt"
+            ],
+            [
+              "TFBP - Chilling",
+              "Freezes surface water into ice and places snow layers above exposed soil and sediment"
+            ],
+            [
+              "TFBP - Cultivation",
+              "Converts sand, gravel, stone, cobblestone, and coarse dirt into dirt, and sky-exposed dirt into grass blocks"
+            ],
+            [
+              "TFBP - Desertification",
+              "Turns soil, stone, cobblestone, gravel, and snow blocks into sand"
+            ],
+            [
+              "TFBP - Irrigation",
+              "Sets farmland moisture to maximum (7) and converts sediment, stone, and coarse dirt into dirt"
+            ],
+            [
+              "TFBP - Mushroom",
+              "Converts soil, sand, gravel, stone, and cobblestone into mycelium"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

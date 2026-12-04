@@ -1,0 +1,67 @@
+{
+  "id": "distilled_water",
+  "category": "fluids_cells",
+  "order": 40,
+  "title": "蒸馏水",
+  "summary": "无水垢纯净工业用水，由太阳能蒸馏机、冷凝机或化学反应池氢氧合成制备。",
+  "icon": "mhera:distilled_water_cell",
+  "tags": [
+    "蒸馏水",
+    "蒸馏水单元",
+    "蒸馏水桶"
+  ],
+  "item_bindings": [
+    "mhera:distilled_water_cell",
+    "mhera:distilled_water_bucket",
+    "mhera:distilled_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由太阳能蒸馏机日晒蒸馏、蒸汽冷凝机回收或化学反应池氢氧化合（200 mB 氢气与 100 mB 氧气化合产出 200 mB 蒸馏水）制得的纯净水，注入锅炉不会结垢。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用于注入§<link;mhera:steam_generator#overview;蒸汽机>避免水垢累积（普通水运行满 10,000 周期会结垢停机），同时以 1:1 节省比例加 1 份青金石粉富集 1,000 mB 冷却液，并参与重水浓缩与灼热熔岩裂解。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:distilled_water_cell>、§<item;mhera:distilled_water_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 1,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "蒸馏水容器形态",
+          "items": [
+            {
+              "item": "mhera:distilled_water_cell"
+            },
+            {
+              "item": "mhera:distilled_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

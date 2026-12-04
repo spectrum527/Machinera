@@ -1,0 +1,84 @@
+{
+  "id": "rtg_pellet",
+  "category": "nuclear_materials",
+  "order": 70,
+  "title": "放射性同位素燃料靶丸",
+  "summary": "耐久不会耗尽的致密铁封钚靶丸，驱动放射性同位素温差发电机与放射性同位素热源机持续运行。",
+  "icon": "mhera:rtg_pellet",
+  "tags": [
+    "nuclear",
+    "rtg",
+    "plutonium",
+    "pellet",
+    "放射性同位素燃料靶丸",
+    "同位素温差发电机",
+    "同位素热源机"
+  ],
+  "item_bindings": [
+    "mhera:rtg_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与发电供热阶梯",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rtg_pellet> 由 6 张致密铁板（共耗铁 54 锭）包覆 3 块 §<item;mhera:plutonium> 合成。装入 §<link;mhera:rt_generator#overview;放射性同位素温差发电机> 或 §<link;mhera:rt_heat_generator#overview;放射性同位素热源机> 的 6 个独立单格槽位后，无需燃料补给或红石控制即可永久持续产出 EU 或 HU 热能。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "装入靶丸数",
+            "放射性同位素温差发电机输出",
+            "放射性同位素热源机输出"
+          ],
+          "rows": [
+            [
+              "1 枚",
+              "1 EU/t",
+              "2 HU/t"
+            ],
+            [
+              "2 枚",
+              "2 EU/t",
+              "4 HU/t"
+            ],
+            [
+              "3 枚",
+              "4 EU/t",
+              "10 HU/t"
+            ],
+            [
+              "4 枚",
+              "8 EU/t",
+              "20 HU/t"
+            ],
+            [
+              "5 枚",
+              "16 EU/t",
+              "30 HU/t"
+            ],
+            [
+              "6 枚（满载）",
+              "32 EU/t",
+              "40 HU/t"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "背包放射性：未防护携带时施加 40 刻（2 秒）、放大等级 90 的辐射效果。",
+            "材料全额拆解：退役的靶丸可在 5,000 热量的 §<link;mhera:centrifuge#overview;热能离心机> 中分离回 3×§<item;mhera:plutonium> 与 54×铁粉。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rtg_pellet",
+          "title": "放射性同位素燃料靶丸合成配方"
+        }
+      ]
+    }
+  ]
+}

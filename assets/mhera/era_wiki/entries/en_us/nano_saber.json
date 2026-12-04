@@ -1,0 +1,79 @@
+{
+  "id": "nano_saber",
+  "category": "tools_weapons",
+  "order": 130,
+  "title": "Nano Saber",
+  "summary": "Tier 3 toggleable melee weapon holding 160,000 EU that grants +20 attack damage while active.",
+  "icon": "mhera:nano_saber",
+  "tags": [
+    "nano saber",
+    "weapon",
+    "sword"
+  ],
+  "item_bindings": [
+    "mhera:nano_saber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:nano_saber> is a Tier 3 energy weapon with a 160,000 EU buffer. Right-clicking toggles the blade on or off; while active with at least 400 EU stored, its main-hand attack damage modifier rises from +4 to +20 (21 total base damage)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "160,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 3 (HV) / 500 EU/t"
+            ],
+            [
+              "Minimum EU to activate",
+              "16 EU"
+            ],
+            [
+              "Active idle drain",
+              "64 EU every 16 ticks (4 EU/t)"
+            ],
+            [
+              "Cost per player attack hit",
+              "400 EU"
+            ],
+            [
+              "Attack damage modifier",
+              "+4 inactive, +20 active (attack speed modifier -3.0)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:nano_saber",
+          "title": "Nano Saber recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Usage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "An active blade drains 64 EU every 16 ticks anywhere in the player's inventory, so turn it off between fights.",
+            "Automatically powers down when stored EU drops below the idle or strike cost."
+          ]
+        }
+      ]
+    }
+  ]
+}

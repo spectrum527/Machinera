@@ -1,0 +1,10 @@
+{
+  "id": "components_rotors",
+  "parent": "materials_agriculture",
+  "order": 10,
+  "icon": "mhera:advanced_circuit",
+  "title": {
+    "zh_cn": "工业部件、转子与模板",
+    "en_us": "Components, rotors, and blueprints"
+  }
+}

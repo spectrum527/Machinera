@@ -1,0 +1,66 @@
+{
+  "id": "uranium_238",
+  "category": "nuclear_materials",
+  "order": 30,
+  "title": "Uranium 238",
+  "summary": "Abundant carrier isotope obtained from centrifuging uranium ores and spent rods, used in both Enriched Uranium and MOX fuels.",
+  "icon": "mhera:uranium_238",
+  "tags": [
+    "nuclear",
+    "uranium_238",
+    "isotope",
+    "铀-238",
+    "小撮铀-238"
+  ],
+  "item_bindings": [
+    "mhera:uranium_238",
+    "mhera:small_uranium_238"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and sources",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_238> forms the six-item outer matrix of both §<item;mhera:uranium> and §<item;mhera:mox> recipes, and unpacks shapelessly into nine §<item;mhera:small_uranium_238>. Both loose forms are radioactive in the player inventory, whereas compacting nine Uranium 238 into a §<item;mhera:uranium_block> stores them without radiation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Inventory radiation",
+              "200 ticks (10 seconds), amplifier 90"
+            ],
+            [
+              "Centrifuge yields",
+              "4 from Crushed Uranium, 6 from Purified Uranium, 4/8/16 from Depleted Uranium rods"
+            ],
+            [
+              "Safe bulk storage",
+              "9x Uranium 238 converts to and from 1x Uranium Block (non-radioactive while compacted)"
+            ],
+            [
+              "Fuel consumption",
+              "6x Uranium 238 per Enriched Uranium or MOX Nuclear Fuel"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_238",
+          "title": "Unpacking from Uranium Block"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_uranium_238",
+          "title": "Unpacking to tiny piles"
+        }
+      ]
+    }
+  ]
+}

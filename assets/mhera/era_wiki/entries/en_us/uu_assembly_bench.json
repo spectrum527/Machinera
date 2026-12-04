@@ -1,0 +1,124 @@
+{
+  "id": "uu_assembly_bench",
+  "category": "uu_machines",
+  "order": 50,
+  "title": "UU Assembly Bench",
+  "summary": "Tier 1 (LV) solid UU-Matter template fabricator that converts solid UU-Matter into ores and materials at 4 EU/t without scanning.",
+  "icon": "mhera:uu_assembly_bench",
+  "tags": [
+    "uu assembly bench",
+    "uu-matter",
+    "iridium ore",
+    "diamond",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:uu_assembly_bench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:uu_assembly_bench> is a Tier 1 (LV, 32 EU/t packet limit) template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 4 EU/t over 160 ticks (8.0 seconds, 640 EU per batch)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption and time",
+              "4 EU/t for 160 ticks (8.0 s, 640 EU per batch)"
+            ],
+            [
+              "Internal buffer",
+              "1,600 EU"
+            ],
+            [
+              "Automation protection",
+              "Hoppers and pipes only feed slot 1 (UU-Matter) and never touch slot 0 (template)"
+            ],
+            [
+              "Inventory slots",
+              "1 template, 1 UU-Matter input, 1 output, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uu_assembly_bench",
+          "title": "UU Assembly Bench recipe"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Supported templates and UU-Matter costs",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Template item (or matching common tag)",
+            "Solid UU-Matter cost",
+            "Batch output"
+          ],
+          "rows": [
+            [
+              "Oak Log (or UU-Matter itself)",
+              "1",
+              "8 Oak Logs"
+            ],
+            [
+              "Cobblestone / Stone / Glass",
+              "1",
+              "16 Cobblestone / 16 Stone / 32 Glass"
+            ],
+            [
+              "Sticky Resin / Redstone / Coal / Lapis Lazuli",
+              "1",
+              "21 Resin / 24 Redstone / 20 Coal / 9 Lapis"
+            ],
+            [
+              "Glowstone Dust / Obsidian",
+              "2",
+              "8 Glowstone Dust / 12 Obsidian"
+            ],
+            [
+              "Copper Ore / Tin Ore",
+              "2",
+              "5 Copper Ore / 5 Tin Ore"
+            ],
+            [
+              "Iron Ore / Lead Ore",
+              "2",
+              "2 Iron Ore / 2 Lead Ore"
+            ],
+            [
+              "Gold Ore",
+              "3",
+              "2 Gold Ore"
+            ],
+            [
+              "Uranium Ore / Iridium Ore / Diamond",
+              "5 / 7 / 9",
+              "1 Uranium Ore / 1 Iridium Ore / 1 Diamond"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Once you obtain a single sample for slot 0, the UU Assembly Bench requires 7 solid UU-Matter per §<item;mhera:iridium_ore> and 9 per diamond, whereas the liquid §<link;mhera:replicator#overview;Replicator> spends 120 mB and 40 mB respectively."
+        }
+      ]
+    }
+  ]
+}

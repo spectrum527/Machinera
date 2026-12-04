@@ -1,0 +1,10 @@
+{
+  "id": "energy_storage",
+  "parent": "power_grid",
+  "order": 10,
+  "icon": "mhera:batbox",
+  "title": {
+    "zh_cn": "储电箱与充电座",
+    "en_us": "Energy storage and charge pads"
+  }
+}

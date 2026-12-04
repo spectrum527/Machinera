@@ -1,0 +1,70 @@
+{
+  "id": "steam_generator",
+  "category": "heat_steam",
+  "order": 60,
+  "title": "Steam Boiler",
+  "summary": "Heat-driven boiler turning 1 mB/t of water into 100 mB/t of Steam or Superheated Steam.",
+  "icon": "mhera:steam_generator",
+  "tags": [
+    "steam_generator",
+    "steam_boiler",
+    "steam",
+    "superheated_steam",
+    "distilled_water"
+  ],
+  "item_bindings": [
+    "mhera:steam_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and boiler modes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:steam_generator> pulls up to 100 HU/t through its front heat port to build internal temperature (0 to 100,000, cooling by 1 per tick when unheated). Once past the selected mode's temperature threshold, it boils 1 mB/t of water into 100 mB/t of gas and pushes up to 1,000 mB/t out its rear face."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "GUI mode",
+            "Temperature threshold",
+            "Heat cost per boil tick",
+            "Conversion rate"
+          ],
+          "rows": [
+            [
+              "Steam",
+              "20,000",
+              "110 temperature",
+              "1 mB/t water to 100 mB/t Steam"
+            ],
+            [
+              "Superheated steam",
+              "60,000",
+              "300 temperature",
+              "1 mB/t water to 100 mB/t Superheated Steam"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and calcification",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_generator",
+          "title": "Steam Boiler crafting recipe"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Use Distilled Water to avoid scale buildup",
+          "text": "Both internal tanks hold 10,000 mB. Boiling ordinary Water adds 1 calcification point per mB and halts the boiler at 10,000 points (10 buckets) until wrenched and replaced. Feeding §<link;mhera:distilled_water#overview;Distilled Water> from a §<link;mhera:solar_distiller#overview;Solar Distiller> and §<link;mhera:condenser#overview;Condenser> causes zero calcification."
+        }
+      ]
+    }
+  ]
+}

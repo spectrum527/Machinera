@@ -1,0 +1,45 @@
+{
+  "id": "milk_wart",
+  "category": "crops_construction",
+  "order": 40,
+  "title": "牛奶疣",
+  "summary": "由 4 级杂交作物牛奶疣产出的乳白球茎收获物，支持农田堆肥与植物资源转化。",
+  "icon": "mhera:milk_wart",
+  "tags": [
+    "牛奶疣",
+    "杂交作物",
+    "堆肥"
+  ],
+  "item_bindings": [
+    "mhera:milk_wart"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:milk_wart>收获自通过交叉作物架培育出的 4 级牛奶疣植株（共 2 个生长阶段），可投入原版堆肥桶以 65% 概率堆制骨粉。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "来源植株等级 / 阶数",
+              "Tier 4 / 2 阶（杂交获取）"
+            ],
+            [
+              "堆肥桶转化率",
+              "65%"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

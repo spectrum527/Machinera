@@ -1,0 +1,67 @@
+{
+  "id": "creosote",
+  "category": "fluids_cells",
+  "order": 120,
+  "title": "Creosote",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:creosote_cell",
+  "tags": [
+    "creosote",
+    "creosote cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:creosote_cell",
+    "mhera:creosote_bucket",
+    "mhera:creosote"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Heavy coal-tar liquid collected from the Coke Kiln (500 mB per Coal, 250 mB per log) and catalytic Biogas cracking."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generates 8 EU/mB in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, supplies 20 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and vulcanizes Sticky Resin with Sulfur Dust into 4x Rubber."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:creosote_cell>, §<item;mhera:creosote_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 50,000 (density 10,000)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Creosote containers",
+          "items": [
+            {
+              "item": "mhera:creosote_cell"
+            },
+            {
+              "item": "mhera:creosote_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

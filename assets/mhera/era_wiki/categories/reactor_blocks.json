@@ -1,0 +1,10 @@
+{
+  "id": "reactor_blocks",
+  "parent": "nuclear",
+  "order": 10,
+  "icon": "mhera:nuclear_reactor",
+  "title": {
+    "zh_cn": "反应堆与压力容器",
+    "en_us": "Reactor blocks and pressure vessel"
+  }
+}

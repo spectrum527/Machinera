@@ -1,0 +1,10 @@
+{
+  "id": "eu_generators",
+  "parent": "generators",
+  "order": 10,
+  "icon": "mhera:geo_generator",
+  "title": {
+    "zh_cn": "EU 发电机",
+    "en_us": "EU generators"
+  }
+}

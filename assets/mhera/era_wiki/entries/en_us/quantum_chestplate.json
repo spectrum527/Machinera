@@ -1,0 +1,75 @@
+{
+  "id": "quantum_chestplate",
+  "category": "armor_vehicles",
+  "order": 150,
+  "title": "QuantumSuit Bodyarmor",
+  "summary": "Tier 4 electric chestplate storing 10,000,000 EU that absorbs damage and spends 200 EU to extinguish fire on the wearer.",
+  "icon": "mhera:quantum_chestplate",
+  "tags": [
+    "quantumsuit bodyarmor",
+    "chestplate",
+    "fire extinguish"
+  ],
+  "item_bindings": [
+    "mhera:quantum_chestplate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:quantum_chestplate> is a Tier 4 chestplate with a 10,000,000 EU buffer and 4 base armor points. Whenever the wearer catches fire, it spends 200 EU to extinguish the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "10,000,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 4 (EV) / 12,000 EU/t"
+            ],
+            [
+              "Base armor points",
+              "4"
+            ],
+            [
+              "EU cost per hit (per piece)",
+              "max(20,000 EU, incoming damage x 5,000 EU)"
+            ],
+            [
+              "Extinguish burning player",
+              "200 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_chestplate",
+          "title": "QuantumSuit Bodyarmor recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Suit bonuses and jetpack mount",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wearing all four charged QuantumSuit pieces enables full-suit absorption, potion-free low-light visibility, and a 1.4x mining speed multiplier.",
+            "An attached Electric Jetpack tracks its 30,000 EU flight tank separately alongside the chestplate's 10,000,000 EU reserve."
+          ]
+        }
+      ]
+    }
+  ]
+}

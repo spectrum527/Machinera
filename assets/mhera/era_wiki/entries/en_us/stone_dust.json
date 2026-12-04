@@ -1,0 +1,75 @@
+{
+  "id": "stone_dust",
+  "category": "ores_metals_items",
+  "order": 150,
+  "title": "Stone, clay, and silica dusts",
+  "summary": "Mineral powders from ore washing and maceration used in Construction Foam, Crystal Memory, and chemical clay or leaching recipes.",
+  "icon": "mhera:stone_dust",
+  "tags": [
+    "stone dust",
+    "clay dust",
+    "silicon dioxide",
+    "cf powder"
+  ],
+  "item_bindings": [
+    "mhera:stone_dust",
+    "mhera:clay_dust",
+    "mhera:silicon_dioxide_dust",
+    "mhera:netherrack_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:stone_dust> is produced alongside every washed ore in the §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> (or from 2 mB Water + 2 mB Lava in the Chemical Reaction Pool) and feeds Construction Foam, wet clay synthesis, and slag leaching."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Source and uses"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:stone_dust>",
+              "Ore Washing byproduct; crafts CF Powder, Construction Foam slurry, wet clay, and slag leaching"
+            ],
+            [
+              "§<item;mhera:clay_dust>",
+              "Macerated clay/terracotta; centrifuged for Lithium and used in CF Powder and raw Crystal Memory"
+            ],
+            [
+              "§<item;mhera:silicon_dioxide_dust>",
+              "Centrifuge and slag-leaching product; crafts §<item;mhera:raw_crystal_memory>"
+            ],
+            [
+              "§<item;mhera:netherrack_dust>",
+              "Macerated Netherrack"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Mineral dusts",
+          "items": [
+            {
+              "item": "mhera:stone_dust"
+            },
+            {
+              "item": "mhera:clay_dust"
+            },
+            {
+              "item": "mhera:silicon_dioxide_dust"
+            },
+            {
+              "item": "mhera:netherrack_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "uu_machines",
+  "parent": "machines",
+  "order": 20,
+  "icon": "mhera:matter_generator",
+  "title": {
+    "zh_cn": "UU物质与复制产线",
+    "en_us": "UU-Matter and replication"
+  }
+}

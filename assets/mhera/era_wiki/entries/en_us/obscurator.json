@@ -1,0 +1,71 @@
+{
+  "id": "obscurator",
+  "category": "tools_weapons",
+  "order": 210,
+  "title": "Obscurator",
+  "summary": "Tier 2 camouflage tool holding 100,000 EU that copies supported block textures and applies them to Construction Foam Walls for 1,000 EU.",
+  "icon": "mhera:obscurator",
+  "tags": [
+    "obscurator",
+    "camouflage",
+    "foam wall"
+  ],
+  "item_bindings": [
+    "mhera:obscurator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:obscurator> disguises hardened §<link;mhera:foam_wall#overview;Construction Foam Walls> to match surrounding architecture. Sneak-right-clicking a supported block samples its texture at no energy cost, and normal right-clicking a foam wall applies the saved appearance for 1,000 EU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "100,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 2 (MV) / 250 EU/t"
+            ],
+            [
+              "Sampling cost (sneak-click)",
+              "0 EU"
+            ],
+            [
+              "Application cost",
+              "1,000 EU per block"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:obscurator",
+          "title": "Obscurator recipe"
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "Supported camouflage blocks",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Samples stone, cobblestone, deepslate, stone bricks, bricks, polished andesite, end stone, sandstone, six overworld planks, copper/iron/gold/quartz blocks, netherrack, nether bricks, obsidian, §<item;mhera:basalt>, §<item;mhera:rubber_planks>, and §<item;mhera:reinforced_stone>.",
+            "Water and lava appearances can also be applied using §<link;mhera:empty_cell#overview;Water and Lava sheets>; breaking an obscured wall drops a white foam wall."
+          ]
+        }
+      ]
+    }
+  ]
+}

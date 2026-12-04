@@ -1,0 +1,59 @@
+{
+  "id": "crop_stick",
+  "category": "crops_construction",
+  "order": 10,
+  "title": "Crop Stick",
+  "summary": "Farmland trellis supporting 52 crop species, double-stick crossbreeding, ore-bearing plants, and automated harvesting.",
+  "icon": "mhera:crop_stick",
+  "tags": [
+    "crop stick",
+    "crossbreeding",
+    "crops",
+    "ferru"
+  ],
+  "item_bindings": [
+    "mhera:crop_stick"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:crop_stick> trellises are placed on farmland to cultivate and crossbreed 52 crop species. Right-click a single Crop Stick with seeds, saplings, sugar cane, or Terra Wart to plant; click an empty Crop Stick with a second stick to form a crossed frame between mature parent crops and breed new species."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mechanic",
+            "Rules"
+          ],
+          "rows": [
+            [
+              "Crop genes",
+              "Tracked across Growth, Gain, and Resistance"
+            ],
+            [
+              "Crossbreeding",
+              "Sugar Cane + Wheat can mutate directly into resin-producing Sticky Reed; general crosses roll near tier `(tierA + tierB + 1) / 2 + 1` (+/- 1)"
+            ],
+            [
+              "Under-farmland block",
+              "Aurelia (Gold), Ferru (Iron), Cyprium (Copper), Stagnium (Tin), Plumbiscus (Lead), and Diareed (Diamond) require their matching storage block beneath the farmland"
+            ],
+            [
+              "Care and harvest",
+              "Empty-hand right-click harvests ripe drops without uprooting; maintain plots with Fertilizer, Hydration Cells, Weed-EX, Crop-Matrons, and Crop Harvesters"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crop_stick",
+          "title": "Crop Stick recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "static_boots",
+  "category": "armor_vehicles",
+  "order": 190,
+  "title": "Static Boots",
+  "summary": "Unbreakable boots that generate 2 EU for every 10 horizontal blocks walked on the ground, charging worn chest or back gear.",
+  "icon": "mhera:static_boots",
+  "tags": [
+    "static boots",
+    "walking",
+    "wearable charger"
+  ],
+  "item_bindings": [
+    "mhera:static_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:static_boots> harvest static electricity from footsteps underground or outdoors without wearing out. Every 10 horizontal blocks traveled on foot while grounded (ignoring teleports and mounts) charges worn chest or back equipment by 2 EU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:static_boots"
+            ],
+            [
+              "Generation rate",
+              "2 EU per 10 horizontal blocks on ground"
+            ],
+            [
+              "Stride filter",
+              "Counts horizontal steps <= 3 blocks per tick while unmounted"
+            ],
+            [
+              "Durability",
+              "Unbreakable"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:static_boots",
+          "title": "Static Boots recipe"
+        }
+      ]
+    }
+  ]
+}

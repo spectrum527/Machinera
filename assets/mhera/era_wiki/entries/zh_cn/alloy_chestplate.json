@@ -1,0 +1,58 @@
+{
+  "id": "alloy_chestplate",
+  "category": "armor_vehicles",
+  "order": 50,
+  "title": "复合胸甲",
+  "summary": "由高级合金与铁胸甲强化的无电重型护胸，拥有 800 点物理耐久上限。",
+  "icon": "mhera:alloy_chestplate",
+  "tags": [
+    "复合胸甲",
+    "高级合金",
+    "高耐久防具"
+  ],
+  "item_bindings": [
+    "mhera:alloy_chestplate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:alloy_chestplate>利用§<item;mhera:alloy>加固胸甲结构，无需供电即可提供长达 800 点耐久的物理防护，适合在尚未量产能量水晶制造纳米胸甲前长期穿戴。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:alloy_chestplate"
+            ],
+            [
+              "穿戴部位",
+              "胸部"
+            ],
+            [
+              "耐久上限",
+              "800 点"
+            ],
+            [
+              "改装支持",
+              "可与§<item;mhera:jetpack_attachment_plate>及§<item;mhera:electric_jetpack>合成挂载飞行模块"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:alloy_chestplate",
+          "title": "复合胸甲合成配方"
+        }
+      ]
+    }
+  ]
+}

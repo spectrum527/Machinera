@@ -1,0 +1,82 @@
+{
+  "id": "replicator",
+  "category": "uu_machines",
+  "order": 40,
+  "title": "复制机",
+  "summary": "超高压（EV）液态UU物质复制设备，读取相邻模式存储机图样，以微升精度（1 mB = 1,000 µL）每 3 刻产出 1 件目标物品。",
+  "icon": "mhera:replicator",
+  "tags": [
+    "复制机",
+    "UU物质",
+    "微升",
+    "铱矿石",
+    "EV"
+  ],
+  "item_bindings": [
+    "mhera:replicator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:replicator>是液态 UU 产线的成品复制设备，等级为 4 级超高压（EV，最大包 2,048 EU/t）。它读取相邻§<link;mhera:pattern_storage#overview;模式存储机>中选定的图样，从 16,000 mB 进液罐抽取液态§<item;mhera:uu_matter>，仅需 3 刻（0.15 秒，32 EU/t 共 96 EU）即可复制出 1 件目标物品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "4 级（EV，最大输入包 2,048 EU/t）"
+            ],
+            [
+              "工作功耗与耗时",
+              "32 EU/t，单件耗时 3 刻（每件固定耗电 96 EU）"
+            ],
+            [
+              "内置电缓存",
+              "2,000,000 EU"
+            ],
+            [
+              "进液储罐容量",
+              "16,000 mB（仅接收液态 mhera:uu_matter）"
+            ],
+            [
+              "内部微升精度",
+              "1 mB 折算 1,000 µL 留存机内，不损失余数"
+            ],
+            [
+              "运行模式",
+              "3 种（停止 / 复制一次 / 持续复制）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:replicator",
+          "title": "复制机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "微升账本与运行控制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "机内维护独立的微升（µL）缓存：复制低估值建材（如 10 µL 的圆石或 50 µL 的原木）时，抽入 1 mB 液态 UU 物质会转化为 1,000 µL 内部余额，连续产出 100 个圆石或 20 根原木而不会浪费尾数。",
+            "复制稀有物资时按微升足额扣减，例如复制 1 颗钻石消耗 40 mB（40,000 µL），复制 1 块§<item;mhera:iridium_ore>消耗 120 mB（120,000 µL）。",
+            "界面提供「停止」、「复制一次」（完成 1 件后自动跳回停止）与「持续复制」三档按钮；复制机至少有一面须紧贴存有有效图样的模式存储机。"
+          ]
+        }
+      ]
+    }
+  ]
+}

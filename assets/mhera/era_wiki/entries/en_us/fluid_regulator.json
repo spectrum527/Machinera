@@ -1,0 +1,61 @@
+{
+  "id": "fluid_regulator",
+  "category": "pipes_attachments",
+  "order": 140,
+  "title": "Fluid regulator",
+  "summary": "LV metered fluid feeder providing 1,000 mB once-per-second bursts or 50 mB/t continuous delivery out of its front face.",
+  "icon": "mhera:fluid_regulator",
+  "tags": [
+    "logistics",
+    "fluid",
+    "regulator",
+    "流体流量调节机",
+    "定量供液",
+    "节流"
+  ],
+  "item_bindings": [
+    "mhera:fluid_regulator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and delivery modes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fluid_regulator> meters fluid delivery out of its front face using a 1,000 mB internal tank and a 10,000 EU buffer. Each successful push spends 10 EU, drawing no power when the downstream tank cannot accept fluid."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "LV (32 EU/t max packet), 10,000 EU buffer + 1 battery discharge slot"
+            ],
+            [
+              "Tank and output face",
+              "1,000 mB tank pushing out through the front face"
+            ],
+            [
+              "Mode 0: Timed delivery",
+              "Up to 1,000 mB every 20 ticks (1 second) for 10 EU per pulse"
+            ],
+            [
+              "Mode 1: Continuous delivery",
+              "Up to 50 mB every tick (1,000 mB/s max) for 10 EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_regulator",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

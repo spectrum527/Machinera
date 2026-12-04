@@ -1,0 +1,75 @@
+{
+  "id": "diamond_drill",
+  "category": "tools_weapons",
+  "order": 90,
+  "title": "Diamond Drill",
+  "summary": "Tier 1 electric pickaxe and shovel with diamond harvest level, 16.0 mining speed, 30,000 EU capacity, and 80 EU per operation.",
+  "icon": "mhera:diamond_drill",
+  "tags": [
+    "diamond drill",
+    "mining",
+    "obsidian"
+  ],
+  "item_bindings": [
+    "mhera:diamond_drill"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:diamond_drill> upgrades the §<link;mhera:drill#overview;Mining Drill> with diamond tips, raising harvest level to diamond and doubling mining speed to 16.0 while remaining chargeable in Tier 1 storage blocks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "30,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "Harvest level / speed",
+              "Diamond tier / 16.0"
+            ],
+            [
+              "Cost per block or melee hit",
+              "80 EU"
+            ],
+            [
+              "Powered melee damage / speed",
+              "7 damage / 1.6 attacks per second"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:diamond_drill",
+          "title": "Diamond Drill recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Endurance and progression",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Breaks 375 blocks on its internal 30,000 EU buffer; pair with a §<link;mhera:batpack#overview;BatPack> or §<link;mhera:advanced_batpack#overview;Advanced BatPack> for longer trips.",
+            "Harvests obsidian and upgrades into the §<link;mhera:iridium_drill#overview;Iridium Drill>."
+          ]
+        }
+      ]
+    }
+  ]
+}

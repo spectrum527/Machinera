@@ -1,0 +1,61 @@
+{
+  "id": "iron_tank",
+  "category": "tanks_boxes",
+  "order": 80,
+  "title": "铁质流体储存器",
+  "summary": "容量 32,000 mB 的标准被动储液罐，可进一步改装为带升级槽的流体储存器或合成流体罐扩展升级。",
+  "icon": "mhera:iron_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "铁质流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:iron_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储罐参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_tank> 由 4 张铁板与 4 个 §<item;mhera:empty_cell> 合成，容量为 32,000 mB；同时是制作带主动升级槽的 §<link;mhera:tank#overview;流体储存器> 与化学反应池 §<link;mhera:fluid_tank_expansion_upgrade#overview;流体罐扩展升级> 的前置部件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单罐容量",
+              "32,000 mB（32 桶）"
+            ],
+            [
+              "内置升级槽",
+              "0 格（需配合流体管道抽吸嘴或泵覆盖板抽液）"
+            ],
+            [
+              "容器与界面交互",
+              "支持世界内右击或打开界面用流体桶、通用流体单元存取，含六面权限面板"
+            ],
+            [
+              "拆卸注意",
+              "破坏方块后内部存液不会保留在物品上，拆移前请先用管道或单元排空"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_tank",
+          "title": "铁质流体储存器合成配方"
+        }
+      ]
+    }
+  ]
+}

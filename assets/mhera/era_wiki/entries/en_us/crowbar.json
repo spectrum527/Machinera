@@ -1,0 +1,72 @@
+{
+  "id": "crowbar",
+  "category": "tools_weapons",
+  "order": 70,
+  "title": "Crowbar",
+  "summary": "Unbreakable service tool that pries extraction nozzles, injection nozzles, and pump attachments off pipes without breaking the pipe.",
+  "icon": "mhera:crowbar",
+  "tags": [
+    "crowbar",
+    "nozzle",
+    "pump attachment",
+    "pipe"
+  ],
+  "item_bindings": [
+    "mhera:crowbar"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:crowbar> removes side attachments from item and fluid pipes. Right-clicking an equipped pipe face detaches its §<item;mhera:pipe_extraction_nozzle>, §<item;mhera:pipe_injection_nozzle>, or pump attachment and drops the attachment item while leaving the pipe in place."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:crowbar"
+            ],
+            [
+              "Stack size",
+              "1"
+            ],
+            [
+              "Durability",
+              "Does not wear out"
+            ],
+            [
+              "Supported attachments",
+              "Pipe Extraction Nozzle, Pipe Injection Nozzle, Pump Attachment (LV and MV)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crowbar",
+          "title": "Crowbar recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Removal behavior",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Removes a nozzle first if present on the clicked side, or detaches the LV/MV pump attachment otherwise.",
+            "Refreshes pipe routing immediately without draining fluid already inside the pipe."
+          ]
+        }
+      ]
+    }
+  ]
+}

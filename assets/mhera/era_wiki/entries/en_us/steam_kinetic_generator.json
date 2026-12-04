@@ -1,0 +1,72 @@
+{
+  "id": "steam_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 40,
+  "title": "Steam Turbine",
+  "summary": "Turbine generator outputting 200 KU/t from Steam or 400 KU/t from Superheated Steam.",
+  "icon": "mhera:steam_kinetic_generator",
+  "tags": [
+    "steam_kinetic_generator",
+    "steam",
+    "superheated_steam",
+    "turbine",
+    "ku"
+  ],
+  "item_bindings": [
+    "mhera:steam_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and steam stages",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:steam_kinetic_generator> expands steam into Kinetic Units (KU) out its front shaft port toward an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>. It requires one §<link;mhera:steam_turbine#overview;Steam Turbine> rotor item installed in its slot, which suffers zero durability wear."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Input fluid (100 mB/t)",
+            "KU output",
+            "EU equivalent",
+            "Byproducts and auto-eject faces"
+          ],
+          "rows": [
+            [
+              "Steam",
+              "200 KU/t",
+              "50 EU/t",
+              "1 mB Distilled Water every 10 ticks (auto-pushed down)"
+            ],
+            [
+              "Superheated Steam",
+              "400 KU/t",
+              "100 EU/t",
+              "90 mB/t Steam out rear face + 1 mB Distilled Water/10 ticks down"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and exhaust plumbing",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_kinetic_generator",
+          "title": "Steam Turbine crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Contains three 10,000 mB internal tanks: steam intake, bottom Distilled Water outlet (pushes up to 100 mB/t downward), and rear low-pressure Steam exhaust (pushes up to 1,000 mB/t out the face opposite the KU shaft).",
+            "In Superheated Steam mode, the rear face opposite the KU shaft must touch a valid external fluid receiver such as a fluid pipe, tank, §<link;mhera:condenser#overview;Condenser>, or second Steam Turbine, or the unit halts.",
+            "Route exhaust steam into a Condenser and return bottom Distilled Water to your §<link;mhera:steam_generator#overview;Steam Boiler> to prevent boiler calcification."
+          ]
+        }
+      ]
+    }
+  ]
+}

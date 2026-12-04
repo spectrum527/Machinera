@@ -1,0 +1,73 @@
+{
+  "id": "splitter_cable",
+  "category": "cables",
+  "order": 70,
+  "title": "EU-Splitter Cable",
+  "summary": "Redstone-switched Tier 5 (8,192 EU/p) relay cable that conducts EU while powered by redstone.",
+  "icon": "mhera:splitter_cable",
+  "tags": [
+    "splitter_cable",
+    "cable",
+    "redstone",
+    "switch",
+    "iv"
+  ],
+  "item_bindings": [
+    "mhera:splitter_cable",
+    "mhera:splitter_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and switching polarity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:splitter_cable> is a Tier 5 (IV) redstone-controlled circuit breaker. It is a normally open relay: applying a redstone signal closes the switch so EU flows across the block, while removing the redstone signal disconnects the line."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 5 (IV), up to 8,192 EU/p, shock-free"
+            ],
+            [
+              "Line loss",
+              "0.5 EU/block while conducting"
+            ],
+            [
+              "Redstone polarity",
+              "Redstone ON = conducts EU; Redstone OFF = disconnects EU"
+            ],
+            [
+              "Foamed variant",
+              "§<item;mhera:splitter_foam_cable> via CF Sprayer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and load shedding",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:splitter_cable",
+          "title": "EU-Splitter Cable crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Attach a Lever directly to the cable for a manual breaker, or drive it from a storage block's 'Emit redstone when nearly full' mode so heavy consumers like a §<link;mhera:matter_generator#overview;Matter Fabricator> run only on surplus power."
+          ]
+        }
+      ]
+    }
+  ]
+}

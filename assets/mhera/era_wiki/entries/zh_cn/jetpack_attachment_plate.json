@@ -1,0 +1,71 @@
+{
+  "id": "jetpack_attachment_plate",
+  "category": "armor_vehicles",
+  "order": 230,
+  "title": "喷气背包连接板",
+  "summary": "将电动喷气背包集成到任意胸甲上的改装连接件，护甲损坏时自动退回独立喷气背包。",
+  "icon": "mhera:jetpack_attachment_plate",
+  "tags": [
+    "喷气背包连接板",
+    "胸甲改装",
+    "电动喷气背包"
+  ],
+  "item_bindings": [
+    "mhera:jetpack_attachment_plate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:jetpack_attachment_plate>用于解决胸甲防护与飞行背包争用胸甲槽的问题。在合成台将任意一件未改装胸甲、1 块喷气背包连接板与 1 个§<item;mhera:electric_jetpack>无序合成，即可将 30,000 EU 的电动飞行模块挂载到该胸甲上。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:jetpack_attachment_plate"
+            ],
+            [
+              "合成组合",
+              "任意未挂载胸甲 + 喷气背包连接板 + 电动喷气背包"
+            ],
+            [
+              "挂载后飞行储电",
+              "独立保存 30,000 EU（Tier 1 充电即可补满飞行电量）"
+            ],
+            [
+              "宿主胸甲破碎保护",
+              "普通耐久胸甲被打碎时，自动返还保留剩余电量的独立电动喷气背包"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:jetpack_attachment_plate",
+          "title": "喷气背包连接板合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "充能与回收细节",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "挂载到纳米胸甲或量子护甲上时，充电设备会先为胸甲本体充电，余量同时充入附加的 30,000 EU 飞行单元；在 Tier 1 储电箱中也可单独为挂载的飞行单元补电。",
+            "连接板本身属于一次性安装耗材；若所挂载的普通盔甲因战斗耐久耗尽碎裂，电动喷气背包会自动回到玩家背包或掉落在脚下。"
+          ]
+        }
+      ]
+    }
+  ]
+}

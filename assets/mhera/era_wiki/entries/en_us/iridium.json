@@ -1,0 +1,75 @@
+{
+  "id": "iridium",
+  "category": "ores_metals_items",
+  "order": 220,
+  "title": "Iridium Ore, Shard, and Reinforced Plate",
+  "summary": "Endgame metal found in structure loot chests and multiplied with UU-Matter to craft QuantumSuit armor, Iridium Drills, and iridium storage.",
+  "icon": "mhera:iridium",
+  "tags": [
+    "iridium reinforced plate",
+    "iridium ore",
+    "iridium shard"
+  ],
+  "item_bindings": [
+    "mhera:iridium",
+    "mhera:iridium_ore",
+    "mhera:iridium_shard"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Iridium does not generate as underground ore veins. Initial §<item;mhera:iridium_shard> and §<item;mhera:iridium_ore> samples come from dungeon, fortress, mineshaft, stronghold, ancient city, and end city loot chests (9 shards compress into 1 Iridium Ore). Once you obtain one sample, multiply it in a §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or §<link;mhera:replicator#overview;Replicator>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Route / item",
+            "Parameters"
+          ],
+          "rows": [
+            [
+              "Shard compression",
+              "9x §<item;mhera:iridium_shard> compresses into 1x §<item;mhera:iridium_ore>"
+            ],
+            [
+              "UU Assembly Bench",
+              "Template §<item;mhera:iridium_ore> + 7x §<item;mhera:uu_matter> yields 1x Iridium Ore"
+            ],
+            [
+              "Scanner / Replicator cost",
+              "Iridium Shard: 15 mB UU (15,000 uL); Iridium Ore: 120 mB UU (120,000 uL)"
+            ],
+            [
+              "§<item;mhera:iridium>",
+              "4x Iridium Ore + 4x Advanced Alloy + 1x Diamond"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium",
+          "title": "Iridium Reinforced Plate recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Iridium items",
+          "items": [
+            {
+              "item": "mhera:iridium"
+            },
+            {
+              "item": "mhera:iridium_ore"
+            },
+            {
+              "item": "mhera:iridium_shard"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

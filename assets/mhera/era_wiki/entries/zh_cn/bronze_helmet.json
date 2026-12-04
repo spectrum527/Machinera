@@ -1,0 +1,58 @@
+{
+  "id": "bronze_helmet",
+  "category": "armor_vehicles",
+  "order": 10,
+  "title": "青铜头盔",
+  "summary": "采用青铜锭锻造的头部防具，提供 2 点护甲值与 165 点耐久。",
+  "icon": "mhera:bronze_helmet",
+  "tags": [
+    "青铜头盔",
+    "青铜护甲",
+    "基础防具"
+  ],
+  "item_bindings": [
+    "mhera:bronze_helmet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bronze_helmet>具有与原版铁质护甲一致的护甲值（全套共 15 点护甲）与 9 点附魔亲和度，适合在锡铜富集而铁锭紧缺的工业起步期穿戴，并支持通过§<link;mhera:jetpack_attachment_plate#overview;喷气背包连接板>对胸甲加装电动喷气模块。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "穿戴部位",
+              "头部"
+            ],
+            [
+              "护甲值",
+              "2 点"
+            ],
+            [
+              "耐久上限",
+              "165 点"
+            ],
+            [
+              "附魔能力 / 修复材料",
+              "9 / §<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_helmet",
+          "title": "青铜头盔合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "cutter",
+  "category": "tools_weapons",
+  "order": 40,
+  "title": "Cutter",
+  "summary": "Crafting grid shears with 60 durability used to cut metal plates into uninsulated cables.",
+  "icon": "mhera:cutter",
+  "tags": [
+    "cutter",
+    "cable",
+    "wire"
+  ],
+  "item_bindings": [
+    "mhera:cutter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:cutter> cuts metal plates into uninsulated cables inside a crafting grid. Each craft consumes 1 durability point and leaves the cutter in the grid until its 60 uses run out."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:cutter"
+            ],
+            [
+              "Durability",
+              "60 crafts"
+            ],
+            [
+              "Typical outputs",
+              "§<item;mhera:copper_cable>, §<item;mhera:tin_cable>, §<item;mhera:gold_cable>, §<item;mhera:iron_cable>"
+            ],
+            [
+              "Machine replacement",
+              "§<link;mhera:metal_former#overview;Metal Former> in cutting or extruding mode"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cutter",
+          "title": "Cutter recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Usage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Used early on to produce copper and tin cables for initial generators and §<item;mhera:circuit> crafts.",
+            "A Metal Former in extruding mode yields more cables per ingot without tool wear."
+          ]
+        }
+      ]
+    }
+  ]
+}

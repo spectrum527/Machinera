@@ -1,0 +1,54 @@
+{
+  "id": "heat_conductor",
+  "category": "components_rotors",
+  "order": 90,
+  "title": "Heat Conductor",
+  "summary": "Rubber-insulated copper thermal bus used in heaters, heat exchangers, Stirling machines, and Blast Furnaces.",
+  "icon": "mhera:heat_conductor",
+  "tags": [
+    "heat conductor",
+    "copper plate",
+    "thermal"
+  ],
+  "item_bindings": [
+    "mhera:heat_conductor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:heat_conductor> sandwiches three §<item;mhera:copper_plate> items between six §<item;mhera:rubber> strips. It routes thermal energy (HU) inside fireboxes, heaters, §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchangers>, Blast Furnaces, and reactor heat exchangers."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:heat_conductor"
+            ],
+            [
+              "Ingredients",
+              "3x Copper Plate, 6x Rubber"
+            ],
+            [
+              "Primary uses",
+              "Heaters, Liquid Heat Exchanger, Blast Furnace, and reactor heat exchangers"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heat_conductor",
+          "title": "Heat Conductor recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "fluid_tank_expansion_upgrade",
+  "category": "upgrades",
+  "order": 120,
+  "title": "Fluid tank expansion upgrade",
+  "summary": "Dedicated Chemical Reaction Pool upgrade (max 1) that unlocks the third 8,000 mB input and output fluid tanks.",
+  "icon": "mhera:fluid_tank_expansion_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "fluid",
+    "tank",
+    "流体罐扩展升级",
+    "化学反应池",
+    "三液槽"
+  ],
+  "item_bindings": [
+    "mhera:fluid_tank_expansion_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and removal safety lock",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an §<item;mhera:iron_tank>, five Tin Plates, two Empty Cells, and an Electronic Circuit, the §<item;mhera:fluid_tank_expansion_upgrade> installs into the dedicated upgrade bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). It unlocks the third 8,000 mB input tank and third 8,000 mB output tank required for three-fluid reactions such as catalytic biogas cracking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Host machine and limit",
+              "Chemical Reaction Pool dedicated slot (maximum 1)"
+            ],
+            [
+              "Tank expansion",
+              "Expands fluid input and output bays from 2 tanks each to 3 tanks each (8,000 mB/tank)"
+            ],
+            [
+              "Removal interlock",
+              "Both the 3rd input tank and 3rd output tank must be empty before removing the upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_tank_expansion_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

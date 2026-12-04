@@ -1,0 +1,62 @@
+{
+  "id": "bronze_sword",
+  "category": "tools_weapons",
+  "order": 270,
+  "title": "Bronze Sword",
+  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "icon": "mhera:bronze_sword",
+  "tags": [
+    "bronze sword",
+    "bronze tool",
+    "bronze ingot"
+  ],
+  "item_bindings": [
+    "mhera:bronze_sword"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_sword> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for early-game melee defense."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Durability",
+              "350 uses (compared to 250 for iron)"
+            ],
+            [
+              "Mining speed / enchantability",
+              "6.0 / 14"
+            ],
+            [
+              "Target blocks",
+              "Cobwebs and melee combat"
+            ],
+            [
+              "Attack damage",
+              "6 (1.6 attack speed)"
+            ],
+            [
+              "Anvil repair material",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_sword",
+          "title": "Bronze Sword recipe"
+        }
+      ]
+    }
+  ]
+}

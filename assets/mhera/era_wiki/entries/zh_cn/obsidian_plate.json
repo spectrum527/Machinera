@@ -1,0 +1,70 @@
+{
+  "id": "obsidian_plate",
+  "category": "ores_metals_items",
+  "order": 110,
+  "title": "黑曜石粉与黑曜石板",
+  "summary": "由黑曜石粉碎压制或钻石锯片切割制得的高硬度耐压板材，用于防爆玻璃及高级耐压结构。",
+  "icon": "mhera:obsidian_plate",
+  "tags": [
+    "黑曜石粉",
+    "黑曜石板",
+    "致密黑曜石板"
+  ],
+  "item_bindings": [
+    "mhera:obsidian_dust",
+    "mhera:small_obsidian_dust",
+    "mhera:obsidian_plate",
+    "mhera:dense_obsidian_plate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "黑曜石可在打粉机中粉碎为§<item;mhera:obsidian_dust>（亦可在化学反应池淬冷熔岩制蒸汽时副产），经压缩机压制为§<item;mhera:obsidian_plate>；装有钻石切割锯片（硬度 8）的方块切割机更可将 1 块黑曜石直接切出 9 块黑曜石板。9 块黑曜石板可进一步压制为§<item;mhera:dense_obsidian_plate>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "加工途径"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:obsidian_dust>",
+              "打粉机粉碎黑曜石，或化学反应池水淬熔岩副产"
+            ],
+            [
+              "§<item;mhera:obsidian_plate>",
+              "压缩机压制黑曜石粉，或方块切割机（硬度 8）将 1 块黑曜石切为 9 块"
+            ],
+            [
+              "§<item;mhera:dense_obsidian_plate>",
+              "压缩机压制 9 块黑曜石板"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "黑曜石加工品",
+          "items": [
+            {
+              "item": "mhera:obsidian_dust"
+            },
+            {
+              "item": "mhera:small_obsidian_dust"
+            },
+            {
+              "item": "mhera:obsidian_plate"
+            },
+            {
+              "item": "mhera:dense_obsidian_plate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "steel_item_pipes",
+  "category": "pipes_attachments",
+  "order": 40,
+  "title": "钢制物品管道",
+  "summary": "深灰钢制外观的四档口径物品管道，单次可传 1 至 64 个物品并支持水下布设。",
+  "icon": "mhera:steel_item_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "item",
+    "steel",
+    "钢制物品管道",
+    "物品管道"
+  ],
+  "item_bindings": [
+    "mhera:steel_item_pipe_tiny",
+    "mhera:steel_item_pipe_small",
+    "mhera:steel_item_pipe_medium",
+    "mhera:steel_item_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "规格参数与管网兼容",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "钢制物品管道由同尺寸的钢制流体管道与 1 个原版漏斗无序合成。微型与小型单次传输 1 个与 4 个物品，中型与大型单次传输 16 个与 64 个物品，单格滑行时间同样为 3 游戏刻，适合在使用钢制产线的车间保持统一管廊视觉标识。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "管道规格",
+            "单节容纳与抽吸批量",
+            "单格通行耗时",
+            "合成材料"
+          ],
+          "rows": [
+            [
+              "微型钢制物品管道",
+              "1 个物品",
+              "3 刻/格",
+              "微型钢制流体管道 + 漏斗"
+            ],
+            [
+              "小型钢制物品管道",
+              "4 个物品",
+              "3 刻/格",
+              "小型钢制流体管道 + 漏斗"
+            ],
+            [
+              "中型钢制物品管道",
+              "16 个物品",
+              "3 刻/格",
+              "中型钢制流体管道 + 漏斗"
+            ],
+            [
+              "大型钢制物品管道",
+              "64 个物品",
+              "3 刻/格",
+              "大型钢制流体管道 + 漏斗"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "可与青铜物品管道直接相连组成同一最短路径寻路网络，也支持安装 §<item;mhera:pipe_extraction_nozzle> 与 §<item;mhera:pipe_injection_nozzle>。",
+            "支持含水放置与扳手转向；拆除管道时内部暂存的在途物品与已安装管嘴会一并掉落。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_item_pipe_large",
+          "title": "大型钢制物品管道合成配方"
+        }
+      ]
+    }
+  ]
+}

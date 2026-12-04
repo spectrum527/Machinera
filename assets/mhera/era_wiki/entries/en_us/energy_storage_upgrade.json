@@ -1,0 +1,58 @@
+{
+  "id": "energy_storage_upgrade",
+  "category": "upgrades",
+  "order": 30,
+  "title": "Energy storage upgrade",
+  "summary": "Adds +10,000 EU per upgrade to a machine's internal energy buffer.",
+  "icon": "mhera:energy_storage_upgrade",
+  "tags": [
+    "upgrade",
+    "energy",
+    "buffer",
+    "storage",
+    "储能升级",
+    "电量上限",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:energy_storage_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and buffer scaling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an RE-Battery, two Insulated Copper Cables, an Electronic Circuit, and five Rubber Planks, each §<item;mhera:energy_storage_upgrade> adds a flat +10,000 EU to the host machine's internal energy reserve (up to +640,000 EU for a stack of 64)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Capacity bonus",
+              "+10,000 EU per upgrade"
+            ],
+            [
+              "Stacking",
+              "Linear across all installed upgrades"
+            ],
+            [
+              "Supported machines",
+              "Basic/workshop processors, Chemical Reaction Pool, Magnetizer, and RSH/LZH Injectors"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:energy_storage_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

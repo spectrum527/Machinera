@@ -1,0 +1,85 @@
+{
+  "id": "cropmatron",
+  "category": "world_machines",
+  "order": 90,
+  "title": "作物监管机",
+  "summary": "低压（LV）自动农田养护机（含储罐型与经典单元型），巡检 9×3×9 范围内的作物架并按需施肥、浇水及喷洒除草剂。",
+  "icon": "mhera:cropmatron",
+  "tags": [
+    "作物监管机",
+    "作物架",
+    "肥料",
+    "除草剂",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:cropmatron",
+    "mhera:classic_cropmatron"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与两种型号对比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:cropmatron>是面向§<link;mhera:crop_stick#overview;作物架>杂交农场的 1 级低压（LV，最大包 32 EU/t）自动植保设备，内置 10,000 EU 缓存。它每隔 4 刻轮巡周围 9×3×9 区域（水平 ±4 格，垂直 -1 至 +1 格，共 243 格）中的 12 个位置，自动维持作物的养分、水分与防杂草度。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "储罐版（mhera:cropmatron）",
+            "经典单元版（mhera:classic_cropmatron）"
+          ],
+          "rows": [
+            [
+              "电压等级与缓存",
+              "1 级（LV，32 EU/t），10,000 EU",
+              "1 级（LV，32 EU/t），10,000 EU"
+            ],
+            [
+              "巡检范围与功耗",
+              "9×3×9 区域，单项养护动作耗电 10 EU",
+              "9×3×9 区域，单项养护动作耗电 10 EU"
+            ],
+            [
+              "水分与除草供给",
+              "4,000 mB 水槽 + 4,000 mB 除草剂槽（单次各耗 200 mB）",
+              "无储罐，直接消耗水化单元与除草剂单元（单次 1 枚）"
+            ],
+            [
+              "升级槽支持",
+              "4 个升级槽支持流体抽入升级自动补水补药",
+              "无流体升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cropmatron",
+          "title": "储罐版作物监管机合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_cropmatron",
+          "title": "经典版作物监管机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "三项自动植保触发阈值",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "自动施肥：作物架养分（nutrients）低于 20 时，消耗第 0 槽 1 份§<item;mhera:fertilizer>与 10 EU，补充 +100 养分（上限 200）。",
+            "自动补水：水分（hydration）低于 50 时，消耗 200 mB 水（经典版为 1 枚§<item;mhera:hydration_cell>）与 10 EU，将水分补满至 200。",
+            "自动除草与防护：防护度（protection）低于 20 时，消耗 200 mB §<item;mhera:weed_ex>（经典版为 1 枚§<item;mhera:weed_ex_cell>）与 10 EU，直接清除已长出的杂草或将防护度设为 100。储罐版可通过水桶、单元交互或安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>补液。"
+          ]
+        }
+      ]
+    }
+  ]
+}

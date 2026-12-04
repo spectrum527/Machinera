@@ -1,0 +1,71 @@
+{
+  "id": "fluid_cell",
+  "category": "fluids_cells",
+  "order": 10,
+  "title": "Universal Fluid Cell",
+  "summary": "Reusable 1,000 mB fluid container crafted from four Tin Item Casings around a Glass block, compatible with all industrial fluids.",
+  "icon": "mhera:fluid_cell",
+  "tags": [
+    "universal fluid cell",
+    "fluid container",
+    "cell"
+  ],
+  "item_bindings": [
+    "mhera:fluid_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fluid_cell> is Machinera's all-purpose 1,000 mB liquid and gas container, crafted from four §<item;mhera:tin_casing> pieces framing one Glass block. It scoops natural water and lava sources, interacts directly with machine and tank ports, and fills or drains inside canning machines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:fluid_cell"
+            ],
+            [
+              "Capacity",
+              "1,000 mB"
+            ],
+            [
+              "Supported fluids",
+              "Water, Lava, and all Machinera and platform-compatible fluids"
+            ],
+            [
+              "Shell recovery",
+              "Returns an empty §<item;mhera:fluid_cell> after reagent crafting or manual emptying"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_cell",
+          "title": "Universal Fluid Cell recipe"
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "Comparison with Basic Fluid Cell",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "The §<item;mhera:empty_cell> accepts only Water and Lava, whereas the Universal Fluid Cell carries every industrial gas and liquid.",
+            "Cells transfer fluids into machine and tank ports and do not place source blocks onto open ground."
+          ]
+        }
+      ]
+    }
+  ]
+}

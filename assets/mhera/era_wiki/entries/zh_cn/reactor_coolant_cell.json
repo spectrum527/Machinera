@@ -1,0 +1,60 @@
+{
+  "id": "reactor_coolant_cell",
+  "category": "reactor_components",
+  "order": 140,
+  "title": "10k冷却单元",
+  "summary": "储热容量 10,000 点的被动吸热元件，同时用于合成 30k冷却单元与超频升级。",
+  "icon": "mhera:reactor_coolant_cell",
+  "tags": [
+    "nuclear",
+    "coolant_cell",
+    "10k冷却单元",
+    "冷却单元",
+    "超频升级"
+  ],
+  "item_bindings": [
+    "mhera:reactor_coolant_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_coolant_cell> 由 1 桶（或单元）§<link;mhera:coolant#overview;冷却液> 与 4 张锡板合成，储热上限为 10,000 点。放在燃料棒旁边时可直接分担裂变产热，自身不主动消散热量，需借助相邻 §<item;mhera:component_heat_vent> 或热交换器降温。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单格储热上限",
+              "10,000 点热量"
+            ],
+            [
+              "自冷速率",
+              "0（可由相邻元件散热片或热交换器导出热量）"
+            ],
+            [
+              "过载后果",
+              "储存热量超过上限时直接损毁消失"
+            ],
+            [
+              "衍生合成用途",
+              "3 个 10k冷却单元可合成 2 个超频升级，或合成 1 个 30k冷却单元"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_coolant_cell",
+          "title": "10k冷却单元合成配方"
+        }
+      ]
+    }
+  ]
+}

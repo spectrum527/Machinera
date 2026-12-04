@@ -1,0 +1,72 @@
+{
+  "id": "crowbar",
+  "category": "tools_weapons",
+  "order": 70,
+  "title": "撬棍",
+  "summary": "专用于从物品管道与流体管道侧面无损拆下抽吸嘴、注入嘴和泵覆盖板的无耐久检修工具。",
+  "icon": "mhera:crowbar",
+  "tags": [
+    "撬棍",
+    "管道配件",
+    "抽吸嘴",
+    "泵覆盖板"
+  ],
+  "item_bindings": [
+    "mhera:crowbar"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:crowbar>是管道端口配件的专用拆卸工具。手持撬棍右击已安装配件的管道侧面，可在不拆除整节管道的前提下取下该侧的§<item;mhera:pipe_extraction_nozzle>、§<item;mhera:pipe_injection_nozzle>或泵覆盖板并掉落原物品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:crowbar"
+            ],
+            [
+              "最大堆叠",
+              "1"
+            ],
+            [
+              "耐久消耗",
+              "无耐久损耗"
+            ],
+            [
+              "可拆配件",
+              "管道抽吸嘴与注入嘴，以及低压与中压泵覆盖板"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crowbar",
+          "title": "撬棍合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "检修顺序",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "若同一管道侧面既有吸注嘴又有覆盖板，撬棍优先取下抽吸嘴或注入嘴，再次右击取下泵覆盖板。",
+            "拆卸配件后管道网络立即刷新连接方向与流量上限，管道内原有流体不会丢失。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "gold_cable",
+  "category": "cables",
+  "order": 30,
+  "title": "Gold Cable",
+  "summary": "Tier 3 (HV) 512 EU/p conductor family with 0.4 EU/block loss and up to 2x rubber insulation.",
+  "icon": "mhera:double_insulated_gold_cable",
+  "tags": [
+    "gold_cable",
+    "insulated_gold_cable",
+    "double_insulated_gold_cable",
+    "cable",
+    "hv",
+    "foam"
+  ],
+  "item_bindings": [
+    "mhera:gold_cable",
+    "mhera:insulated_gold_cable",
+    "mhera:double_insulated_gold_cable",
+    "mhera:gold_foam_cable",
+    "mhera:insulated_gold_foam_cable",
+    "mhera:double_insulated_gold_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gold Cables carry Tier 3 (HV) power up to 512 EU/p at 0.4 EU loss per block (2 blocks lossless under default rounding, 1 EU lost at 3 blocks, 2 EU per 5 blocks)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cable variant",
+            "Packet limit",
+            "Loss per block",
+            "Insulation and crafting role"
+          ],
+          "rows": [
+            [
+              "Gold Cable",
+              "512 EU/p",
+              "0.4 EU",
+              "Bare metal shocks nearby entities; unpainted"
+            ],
+            [
+              "Insulated Gold Cable",
+              "512 EU/p",
+              "0.4 EU",
+              "1 Rubber layer prevents shock; paintable; used in MV Pump Covers"
+            ],
+            [
+              "2x Ins. Gold Cable",
+              "512 EU/p",
+              "0.4 EU",
+              "2 Rubber layers; paintable; required for MFEs and HV-Transformers"
+            ],
+            [
+              "Foam Gold Cable variants (3)",
+              "512 EU/p",
+              "0.4 EU",
+              "Construction Foam block casing; shock-free and retains dye color"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting recipes",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:gold_cable",
+          "title": "Gold Cable cutting recipe (4 per Gold Plate)"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:double_insulated_gold_cable",
+          "title": "2x Ins. Gold Cable crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Hand cutting, Metal Former Cutting, and Metal Former Extruding all produce 4 Gold Cables per Gold Plate or Gold Ingot. Add one Rubber per shapeless craft to reach 1x and 2x insulation."
+          ]
+        }
+      ]
+    }
+  ]
+}

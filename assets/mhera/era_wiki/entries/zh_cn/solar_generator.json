@@ -1,0 +1,74 @@
+{
+  "id": "solar_generator",
+  "category": "eu_generators",
+  "order": 40,
+  "title": "太阳能发电机",
+  "summary": "白天露天放置时持续产出 1 EU/t 的基础光伏发电设备。",
+  "icon": "mhera:solar_generator",
+  "tags": [
+    "solar_generator",
+    "solar",
+    "renewable",
+    "lv",
+    "太阳能发电机",
+    "光伏"
+  ],
+  "item_bindings": [
+    "mhera:solar_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:solar_generator> 是无需燃料耗材的 1 级（LV）可再生电源。在具备天空光照的维度中，只要正上方无方块遮挡且处于晴朗白昼（天空暗度小于 4 且未降雨），即可持续产出 1 EU/t。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "1 级 (LV)，最高 32 EU/p"
+            ],
+            [
+              "发电速率",
+              "1 EU/t（晴天白昼露天）"
+            ],
+            [
+              "内置缓存",
+              "2 EU"
+            ],
+            [
+              "输电与充电",
+              "除顶面受光外其余面便于接线（六个面均可输电），含 1 个 1 级充电槽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与组网建议",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:solar_generator",
+          "title": "太阳能发电机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "单台功率较低且受昼夜天气限制，阵列铺设时建议采用低损耗的 §<link;mhera:tin_cable#overview;绝缘锡质导线> 汇流至储电箱。",
+            "若同时安装了环保纪元，可将其进一步升级为 §<link;ecera:advanced_solar_panel#overview;高级太阳能发电机> 等高级光伏阵列。"
+          ]
+        }
+      ]
+    }
+  ]
+}

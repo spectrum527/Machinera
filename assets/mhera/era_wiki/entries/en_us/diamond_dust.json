@@ -1,0 +1,74 @@
+{
+  "id": "diamond_dust",
+  "category": "ores_metals_items",
+  "order": 130,
+  "title": "Gem and ender dusts",
+  "summary": "Macerated Diamond, Emerald, and Ender Pearl dusts used for Energium Dust synthesis and crop-based emerald extraction.",
+  "icon": "mhera:diamond_dust",
+  "tags": [
+    "diamond dust",
+    "emerald dust",
+    "ender pearl dust"
+  ],
+  "item_bindings": [
+    "mhera:diamond_dust",
+    "mhera:small_diamond_dust",
+    "mhera:emerald_dust",
+    "mhera:small_emerald_dust",
+    "mhera:ender_pearl_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Diamonds, Emeralds, and Ender Pearls grind into dusts inside a §<link;mhera:macerator#overview;Macerator>. §<item;mhera:diamond_dust> is required for §<item;mhera:energium_dust>, while §<item;mhera:small_emerald_dust> can also be extracted from harvested §<item;mhera:bobs_yer_uncle_ranks_berry> crops."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Source and use"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:diamond_dust> / tiny pile",
+              "Macerate Diamond or Industrial Diamond; crafts Energium Dust"
+            ],
+            [
+              "§<item;mhera:emerald_dust> / tiny pile",
+              "Macerate Emerald, or extract Bobs-Yer-Uncle-Ranks Berry into Tiny Pile of Emerald Dust"
+            ],
+            [
+              "§<item;mhera:ender_pearl_dust>",
+              "Macerate Ender Pearl"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Gem and ender dusts",
+          "items": [
+            {
+              "item": "mhera:diamond_dust"
+            },
+            {
+              "item": "mhera:small_diamond_dust"
+            },
+            {
+              "item": "mhera:emerald_dust"
+            },
+            {
+              "item": "mhera:small_emerald_dust"
+            },
+            {
+              "item": "mhera:ender_pearl_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

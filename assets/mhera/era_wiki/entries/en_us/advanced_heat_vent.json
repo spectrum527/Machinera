@@ -1,0 +1,69 @@
+{
+  "id": "advanced_heat_vent",
+  "category": "reactor_components",
+  "order": 60,
+  "title": "Advanced heat vent",
+  "summary": "Upgraded self-cooling vent with 1,000 heat capacity that dissipates 12 heat per cycle without drawing from the hull.",
+  "icon": "mhera:advanced_heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "高级散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:advanced_heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and cooling specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from two §<item;mhera:heat_vent> units, six Iron Bars, and an §<item;mhera:industrial_diamond>, the §<item;mhera:advanced_heat_vent> doubles self-cooling to 12 heat per cycle. Because its hull draw is 0, it works well inside pre-heated MOX cores alongside Component Heat Exchangers and Component Heat Vents."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "1,000"
+            ],
+            [
+              "Self-venting rate",
+              "12 heat/cycle"
+            ],
+            [
+              "Hull heat draw",
+              "0"
+            ],
+            [
+              "Neighbor cooling",
+              "0"
+            ],
+            [
+              "Fluid mode conversion",
+              "2 mB Hot Coolant per 1 heat vented"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Paired with one adjacent §<item;mhera:component_heat_vent>, a single Advanced Heat Vent can clear up to 16 heat per cycle (12 self-cooling plus 4 component vent cooling)."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_heat_vent",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

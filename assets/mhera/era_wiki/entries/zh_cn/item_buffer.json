@@ -1,0 +1,61 @@
+{
+  "id": "item_buffer",
+  "category": "pipes_attachments",
+  "order": 100,
+  "title": "物品缓冲机",
+  "summary": "无需供电的 26 格中转缓冲方块，安装弹出升级后可每 8 刻从正面主动向相邻容器推出物品。",
+  "icon": "mhera:item_buffer",
+  "tags": [
+    "logistics",
+    "buffer",
+    "item",
+    "物品缓冲机",
+    "缓存",
+    "中转箱"
+  ],
+  "item_bindings": [
+    "mhera:item_buffer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与进出规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:item_buffer> 是不耗电的产线物品缓冲箱，内部设有 26 格通用物品槽（槽位 0 至 25）与 1 格 §<item;mhera:ejector_upgrade> 专用槽（槽位 26）。外部管道或机器可从任意允许输入的面存入物品，外部抽吸设备仅可从机器正面提取物品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "电力需求",
+              "0 EU/t（无需连接电网）"
+            ],
+            [
+              "缓存容量",
+              "26 格物品槽 + 1 格弹出升级槽"
+            ],
+            [
+              "自动提取面",
+              "仅正面允许外部漏斗或抽吸管道拉取"
+            ],
+            [
+              "主动推出速率",
+              "槽位 26 放入弹出升级后，每 8 刻从正面主动推出最多 16 个物品"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_buffer",
+          "title": "物品缓冲机合成配方"
+        }
+      ]
+    }
+  ]
+}

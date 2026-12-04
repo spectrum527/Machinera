@@ -1,0 +1,73 @@
+{
+  "id": "steam_generator",
+  "category": "heat_steam",
+  "order": 60,
+  "title": "蒸汽机",
+  "summary": "正面吸热将水或蒸馏水转化为蒸汽或过热蒸汽的锅炉设备，使用蒸馏水可避免水垢停机。",
+  "icon": "mhera:steam_generator",
+  "tags": [
+    "steam_generator",
+    "boiler",
+    "steam",
+    "superheated_steam",
+    "distilled_water",
+    "蒸汽机",
+    "锅炉",
+    "水垢"
+  ],
+  "item_bindings": [
+    "mhera:steam_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与两种工作模式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steam_generator> 从正面导热口接收相邻热源热量（单刻最多 100 HU/t），达到工作温度阈值后将 1 mB/t 水或蒸馏水汽化为 100 mB/t 蒸汽或过热蒸汽，并从背面自动排出。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "面板模式",
+            "起沸温度阈值 (上限 100,000)",
+            "每刻汽化温降",
+            "每刻水转蒸汽量"
+          ],
+          "rows": [
+            [
+              "蒸汽模式",
+              "20,000",
+              "每次产汽扣减 110",
+              "1 mB/t 水转化为 100 mB/t 蒸汽"
+            ],
+            [
+              "过热蒸汽模式",
+              "60,000",
+              "每次产汽扣减 300",
+              "1 mB/t 水转化为 100 mB/t 过热蒸汽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与防结垢铁律",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_generator",
+          "title": "蒸汽机合成配方"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "普通水结垢上限",
+          "text": "内置进水罐与产汽罐均为 10,000 mB，无热源输入时炉温每刻自然下降 1 点。直接通入普通水每汽化 1 mB 会累积 1 点水垢，满 10,000 点（10 桶水）后锅炉将因结垢停产，必须用扳手拆下重放才能清零；全程通入 §<link;mhera:distilled_water#overview;蒸馏水> 则完全不产生水垢。"
+        }
+      ]
+    }
+  ]
+}

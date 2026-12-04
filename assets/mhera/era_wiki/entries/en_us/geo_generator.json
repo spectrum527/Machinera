@@ -1,0 +1,73 @@
+{
+  "id": "geo_generator",
+  "category": "eu_generators",
+  "order": 20,
+  "title": "Geothermal Generator",
+  "summary": "On-demand LV lava generator producing 20 EU/t with zero idle fuel waste.",
+  "icon": "mhera:geo_generator",
+  "tags": [
+    "geo_generator",
+    "geothermal",
+    "lava",
+    "lv",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:geo_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:geo_generator> is a Tier 1 (LV) liquid-fuel generator powered by Lava. Each active tick consumes 2 mB of lava to produce 20 EU, yielding 10,000 EU per 1,000 mB bucket or cell."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 1 (LV), up to 32 EU/p"
+            ],
+            [
+              "Generation and fuel rate",
+              "20 EU/t at 2 mB/t of Lava (1,000 mB = 10,000 EU)"
+            ],
+            [
+              "Lava tank and EU buffer",
+              "8,000 mB tank, 2,400 EU internal buffer"
+            ],
+            [
+              "Outputs and slots",
+              "Outputs on all 6 faces; fluid input slot, empty container slot, 1 LV charge slot"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and operation",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:geo_generator",
+          "title": "Geothermal Generator crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Lava consumption stops whenever fewer than 20 EU of space remain in the 2,400 EU buffer, so unspent lava sits safely in the tank during idle periods.",
+            "Refill the 8,000 mB tank via fluid pipes from a §<link;mhera:pump#overview;Pump>, by right-clicking the block with a Lava Bucket or §<link;mhera:empty_cell#overview;Lava Cell>, or by placing filled containers into the top-left slot."
+          ]
+        }
+      ]
+    }
+  ]
+}

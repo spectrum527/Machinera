@@ -1,0 +1,58 @@
+{
+  "id": "cropnalyzer",
+  "category": "crops_construction",
+  "order": 20,
+  "title": "Cropnalyzer",
+  "summary": "Tier 2 agricultural scanner holding 100,000 EU that reveals species, Growth, Gain, and Resistance on planted crops and seed bags.",
+  "icon": "mhera:cropnalyzer",
+  "tags": [
+    "cropnalyzer",
+    "crop genes",
+    "seed bag"
+  ],
+  "item_bindings": [
+    "mhera:cropnalyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:cropnalyzer> inspects crop genetics from a 100,000 EU buffer (Tier 2 MV, 128 EU/t). Right-clicking a planted Crop Stick reports its species and Growth, Gain, and Resistance values, while scanning seed bags advances identification across four stages."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "100,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 2 (MV) / 128 EU/t"
+            ],
+            [
+              "Scan cost",
+              "`60 + stage x 30` EU (90, 120, 150, and 180 EU across stages 1 to 4)"
+            ],
+            [
+              "Analyzer menu",
+              "Right-click in air without an offhand seed bag to open the analyzer screen"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cropnalyzer",
+          "title": "Cropnalyzer recipe"
+        }
+      ]
+    }
+  ]
+}

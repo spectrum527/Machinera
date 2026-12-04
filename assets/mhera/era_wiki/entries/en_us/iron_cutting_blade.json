@@ -1,0 +1,54 @@
+{
+  "id": "iron_cutting_blade",
+  "category": "components_rotors",
+  "order": 230,
+  "title": "Block Cutting Blade (Iron)",
+  "summary": "Hardness 3 rotary blade for the Block Cutting Machine that unlocks recipes up to hardness 3 without wearing out.",
+  "icon": "mhera:iron_cutting_blade",
+  "tags": [
+    "block cutting blade (iron)",
+    "block cutting machine",
+    "blade"
+  ],
+  "item_bindings": [
+    "mhera:iron_cutting_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:iron_cutting_blade> fits the blade slot of the §<link;mhera:block_cutter#overview;Block Cutting Machine> and unlocks cutting recipes requiring up to hardness 3 without losing durability."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:iron_cutting_blade"
+            ],
+            [
+              "Blade hardness",
+              "Hardness 3"
+            ],
+            [
+              "Unlocked cuts",
+              "Logs to 6 planks, planks to 3 sticks, and Copper, Tin, Lead, Bronze, or Gold blocks to 9 plates (hardness 2)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_cutting_blade",
+          "title": "Block Cutting Blade (Iron) recipe"
+        }
+      ]
+    }
+  ]
+}

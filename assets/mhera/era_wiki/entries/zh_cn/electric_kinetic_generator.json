@@ -1,0 +1,69 @@
+{
+  "id": "electric_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 60,
+  "title": "电力动能发生机",
+  "summary": "装入最多 10 个电动马达，按需消耗电力输出最高 1,000 KU/t 的电驱动发生设备。",
+  "icon": "mhera:electric_kinetic_generator",
+  "tags": [
+    "electric_kinetic_generator",
+    "motor",
+    "ku",
+    "ev",
+    "电力动能发生机",
+    "电动马达"
+  ],
+  "item_bindings": [
+    "mhera:electric_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_kinetic_generator> 是将电能（EU）按需转换为机械动能（KU）的 4 级（EV）驱动设备。内部设有 10 个组件槽用于安装 §<link;mhera:electric_motor#overview;电动马达>，仅在正面连接的设备实际索取动能时才扣减电量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "耐受电压等级",
+              "4 级 (EV)，最高承受 2,048 EU/p，六个面均可接电"
+            ],
+            [
+              "内置电缓存",
+              "10,000 EU（附带 1 个 4 级电池放电槽）"
+            ],
+            [
+              "转换比与上限",
+              "1 EU = 4 KU；每安装 1 个电动马达提供 100 KU/t 上限（装满 10 个达 1,000 KU/t，耗电 250 EU/t）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与使用说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:electric_kinetic_generator",
+          "title": "电力动能发生机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "未安装任何电动马达时输出为 0 KU/t；可根据下游所需转速装入 1 至 10 个电动马达灵活限流。"
+          ]
+        }
+      ]
+    }
+  ]
+}

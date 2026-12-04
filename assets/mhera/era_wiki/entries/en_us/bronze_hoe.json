@@ -1,0 +1,62 @@
+{
+  "id": "bronze_hoe",
+  "category": "tools_weapons",
+  "order": 260,
+  "title": "Bronze Hoe",
+  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "icon": "mhera:bronze_hoe",
+  "tags": [
+    "bronze hoe",
+    "bronze tool",
+    "bronze ingot"
+  ],
+  "item_bindings": [
+    "mhera:bronze_hoe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_hoe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for tilling farmland before placing §<link;mhera:crop_stick#overview;Crop Sticks>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Durability",
+              "350 uses (compared to 250 for iron)"
+            ],
+            [
+              "Mining speed / enchantability",
+              "6.0 / 14"
+            ],
+            [
+              "Target blocks",
+              "Tilling farmland and breaking hoe-mineable foliage"
+            ],
+            [
+              "Attack damage",
+              "1 (3.0 attack speed)"
+            ],
+            [
+              "Anvil repair material",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_hoe",
+          "title": "Bronze Hoe recipe"
+        }
+      ]
+    }
+  ]
+}

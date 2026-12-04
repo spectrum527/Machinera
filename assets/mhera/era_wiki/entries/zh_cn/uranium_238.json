@@ -1,0 +1,66 @@
+{
+  "id": "uranium_238",
+  "category": "nuclear_materials",
+  "order": 30,
+  "title": "铀-238与小撮铀-238",
+  "summary": "核燃料基础载体同位素，大量产自铀矿及枯竭铀棒离心，用于合成浓缩铀与 MOX 核燃料。",
+  "icon": "mhera:uranium_238",
+  "tags": [
+    "nuclear",
+    "uranium_238",
+    "isotope",
+    "铀-238",
+    "小撮铀-238"
+  ],
+  "item_bindings": [
+    "mhera:uranium_238",
+    "mhera:small_uranium_238"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与来源",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_238> 是配制 §<item;mhera:uranium> 与 §<item;mhera:mox> 的基体材料，单份可拆解为 9 份 §<item;mhera:small_uranium_238>，9 份铀-238 也可压合为无辐射的 §<item;mhera:uranium_block> 便于大宗存放。手持或背包裸放铀-238 与小撮铀-238 均会受到辐射伤害。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "背包辐射时长与等级",
+              "200 刻（10 秒），放大等级 90"
+            ],
+            [
+              "主要产出途径",
+              "粉碎铀矿离心（4 份）、纯净粉碎铀矿离心（6 份）、枯竭铀棒离心（4/8/16 份）"
+            ],
+            [
+              "无辐射储存技巧",
+              "9×铀-238 合成 1×铀块后无背包辐射，用时可无损拆回 9×铀-238"
+            ],
+            [
+              "主要消耗配方",
+              "浓缩铀核燃料（每份需 6 个）、MOX 核燃料（每份需 6 个）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_238",
+          "title": "铀-238拆解配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_uranium_238",
+          "title": "小撮铀-238拆解配方"
+        }
+      ]
+    }
+  ]
+}

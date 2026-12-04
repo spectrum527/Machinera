@@ -1,0 +1,54 @@
+{
+  "id": "coil",
+  "category": "components_rotors",
+  "order": 50,
+  "title": "线圈",
+  "summary": "以 8 根铜质导线缠绕铁锭制成的电磁绕组，用于组装电动马达与各级变压器，也用于金属成型机和热能离心机。",
+  "icon": "mhera:coil",
+  "tags": [
+    "线圈",
+    "铜质导线",
+    "电磁感应"
+  ],
+  "item_bindings": [
+    "mhera:coil"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:coil>将 8 根未绝缘的§<item;mhera:copper_cable>围绕 1 枚铁锭绕制而成，是机电转换、电磁加热与电压变换设备的基础绕组。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:coil"
+            ],
+            [
+              "核心原料",
+              "铜质导线 ×8 与铁锭 ×1"
+            ],
+            [
+              "主要用途",
+              "§<item;mhera:electric_motor>与§<link;mhera:lv_transformer#overview;低压变压器>；§<link;mhera:metal_former#overview;金属成型机>与§<link;mhera:electric_heat_generator#overview;电力加热机>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coil",
+          "title": "线圈合成配方"
+        }
+      ]
+    }
+  ]
+}

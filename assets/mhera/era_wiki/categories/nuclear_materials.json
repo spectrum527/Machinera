@@ -1,0 +1,10 @@
+{
+  "id": "nuclear_materials",
+  "parent": "nuclear",
+  "order": 30,
+  "icon": "mhera:uranium",
+  "title": {
+    "zh_cn": "核燃料与辐射材料",
+    "en_us": "Nuclear fuels and materials"
+  }
+}

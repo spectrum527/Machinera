@@ -1,0 +1,81 @@
+{
+  "id": "iron_furnace",
+  "category": "ore_material_machines",
+  "order": 10,
+  "title": "铁炉",
+  "summary": "无需通电的固体燃料熔炉，单次烧炼耗时 160 刻，燃料利用率比原版熔炉高 25%。",
+  "icon": "mhera:iron_furnace",
+  "tags": [
+    "铁炉",
+    "烧炼",
+    "固体燃料",
+    "起步加工"
+  ],
+  "item_bindings": [
+    "mhera:iron_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_furnace>是由原版熔炉包覆§<item;mhera:iron_plate>升级而成的固体燃料冶炼设备。它不接入电网，单件物品烧炼耗时由原版的 200 刻缩短至 160 刻（8 秒）。单枚煤炭（燃烧 1,600 刻）可在铁炉中烧制 10 件物品，比原版熔炉多产出 2 件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "供能方式",
+              "固体燃料（原版燃料或装满的油桶）"
+            ],
+            [
+              "单次烧炼耗时",
+              "160 刻（8.0 秒）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 燃料槽 + 1 输出槽"
+            ],
+            [
+              "煤炭单枚烧制量",
+              "10 件物品（原版熔炉为 8 件）"
+            ],
+            [
+              "拆卸方式",
+              "镐或§<item;mhera:wrench>均可回收本体"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_furnace",
+          "title": "铁炉合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "运行与自动化",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "铁炉兼容所有原版熔炉烧炼配方，早期常用于将§<item;mhera:resin>烧制成§<item;mhera:rubber>，或将粗矿与金属粉烧炼为锭。除常规木炭和煤炭外，燃料槽还支持§<item;mhera:coke>与§<item;mhera:filled_fuel_can>，耗尽后返还的空桶或§<item;mhera:empty_fuel_can>会留在燃料槽供下方漏斗与管道抽出。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "顶部面优先向原料输入槽送料，侧面与底部面可输入燃料并抽出成品与已排空的燃料容器。",
+            "界面右上角的六面权限面板可按相对朝向单独开关各面的自动化输入或输出。",
+            "铁炉同时也是合成§<link;mhera:electric_furnace#overview;电炉>与§<link;mhera:generator#overview;火力发电机>及§<link;mhera:solid_heat_generator#overview;固体加热机>的前置部件。"
+          ]
+        }
+      ]
+    }
+  ]
+}

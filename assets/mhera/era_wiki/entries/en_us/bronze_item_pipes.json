@@ -1,0 +1,88 @@
+{
+  "id": "bronze_item_pipes",
+  "category": "pipes_attachments",
+  "order": 30,
+  "title": "Bronze item pipes",
+  "summary": "Shortest-path item transport pipes in four batch sizes (1, 4, 16, and 64 items) with 3-tick per-block transit.",
+  "icon": "mhera:bronze_item_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "item",
+    "bronze",
+    "青铜物品管道",
+    "物品管道",
+    "自动传输"
+  ],
+  "item_bindings": [
+    "mhera:bronze_item_pipe_tiny",
+    "mhera:bronze_item_pipe_small",
+    "mhera:bronze_item_pipe_medium",
+    "mhera:bronze_item_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Specifications and crafting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bronze item pipe is crafted shapelessly from the matching Bronze Fluid Pipe and a vanilla Hopper. Every segment has a directional outlet collar (rotated with a §<link;mhera:wrench#overview;Wrench>) and moves cargo across one block every 3 server ticks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pipe size",
+            "Capacity and pull batch",
+            "Transit time",
+            "Ingredients"
+          ],
+          "rows": [
+            [
+              "Tiny Bronze Item Pipe",
+              "1 item",
+              "3 ticks/block",
+              "Tiny Bronze Fluid Pipe + Hopper"
+            ],
+            [
+              "Small Bronze Item Pipe",
+              "4 items",
+              "3 ticks/block",
+              "Small Bronze Fluid Pipe + Hopper"
+            ],
+            [
+              "Medium Bronze Item Pipe",
+              "16 items",
+              "3 ticks/block",
+              "Medium Bronze Fluid Pipe + Hopper"
+            ],
+            [
+              "Large Bronze Item Pipe",
+              "64 items",
+              "3 ticks/block",
+              "Large Bronze Fluid Pipe + Hopper"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_item_pipe_medium",
+          "title": "Medium item pipe recipe"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Default pull and network routing",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "With no nozzles attached, a pipe pulls items from the container opposite its outlet collar and pushes them out through the collar.",
+            "Connected item pipe networks (up to 4,096 loaded nodes) route stacks along the shortest path to a ready explicit outlet (an outlet collar facing a container or an attached §<item;mhera:pipe_injection_nozzle>), holding backpressure in place when all configured destinations are full."
+          ]
+        }
+      ]
+    }
+  ]
+}

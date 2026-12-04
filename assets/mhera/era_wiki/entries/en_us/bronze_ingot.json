@@ -1,0 +1,97 @@
+{
+  "id": "bronze_ingot",
+  "category": "ores_metals_items",
+  "order": 40,
+  "title": "Bronze metallurgy",
+  "summary": "Copper-tin alloy mixed at a 3:1 dust ratio to craft wrenches, fluid and item pipes, tanks, casings, and Mixed Metal Ingots.",
+  "icon": "mhera:bronze_ingot",
+  "tags": [
+    "bronze ingot",
+    "bronze dust",
+    "bronze plate",
+    "alloy"
+  ],
+  "item_bindings": [
+    "mhera:bronze_dust",
+    "mhera:small_bronze_dust",
+    "mhera:bronze_ingot",
+    "mhera:bronze_block",
+    "mhera:bronze_plate",
+    "mhera:dense_bronze_plate",
+    "mhera:bronze_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combining three §<item;mhera:copper_dust> with one §<item;mhera:tin_dust> yields four §<item;mhera:bronze_dust>, which smelt into §<item;mhera:bronze_ingot>. Bronze builds wrenches, item and fluid pipes, bronze tanks, and the middle layer of §<item;mhera:mixed_metal_ingot>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Form",
+            "Production",
+            "Primary use"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:bronze_dust>",
+              "3x Copper Dust + 1x Tin Dust crafts 4x Bronze Dust",
+              "Smelts into Bronze Ingot"
+            ],
+            [
+              "§<item;mhera:bronze_plate>",
+              "Metal Former (Rolling) or Block Cutter (hardness 2)",
+              "Pipes, tanks, casings, and Mixed Metal Ingot"
+            ],
+            [
+              "§<item;mhera:bronze_casing>",
+              "Metal Former (Rolling) turns 1x Bronze Plate into 2x casings",
+              "Advanced RE-Battery and storage hardware"
+            ],
+            [
+              "§<item;mhera:dense_bronze_plate>",
+              "Compressor on 9x Bronze Plate",
+              "Heavy structural and reactor parts"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_dust",
+          "title": "Bronze Dust recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Bronze family items",
+          "items": [
+            {
+              "item": "mhera:bronze_dust"
+            },
+            {
+              "item": "mhera:small_bronze_dust"
+            },
+            {
+              "item": "mhera:bronze_ingot"
+            },
+            {
+              "item": "mhera:bronze_block"
+            },
+            {
+              "item": "mhera:bronze_plate"
+            },
+            {
+              "item": "mhera:dense_bronze_plate"
+            },
+            {
+              "item": "mhera:bronze_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "carbon_rotor",
+  "category": "components_rotors",
+  "order": 210,
+  "title": "Kinetic Gearbox Rotor (Carbon)",
+  "summary": "Kinetic rotor rated at 150% efficiency with 604,800 s (~168.0 h) base lifespan and a 110 MCW safe wind limit.",
+  "icon": "mhera:carbon_rotor",
+  "tags": [
+    "kinetic gearbox rotor (carbon)",
+    "rotor",
+    "wind turbine",
+    "water turbine"
+  ],
+  "item_bindings": [
+    "mhera:carbon_rotor",
+    "mhera:carbon_rotor_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:carbon_rotor> is assembled from four §<item;mhera:carbon_rotor_blade> pieces around a central shaft. Mounted inside a kinetic generator, it converts wind or water flow into KU/t, losing 1 durability per second under normal conditions or 4 durability per second when wind exceeds 110 MCW."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Efficiency rating",
+              "150%"
+            ],
+            [
+              "Sweep diameter",
+              "11 wind / 8 water blocks"
+            ],
+            [
+              "Durability and lifespan",
+              "604,800 s (~168.0 h)"
+            ],
+            [
+              "Max safe wind",
+              "110 MCW (4x wear above limit)"
+            ],
+            [
+              "Supported machines",
+              "Wind and Water Kinetic Generators"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_rotor_blade",
+          "title": "Rotor blade recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_rotor",
+          "title": "Kinetic Gearbox Rotor (Carbon) recipe"
+        }
+      ]
+    }
+  ]
+}

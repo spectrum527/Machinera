@@ -1,0 +1,62 @@
+{
+  "id": "pipe_injection_nozzle",
+  "category": "pipes_attachments",
+  "order": 60,
+  "title": "Pipe injection nozzle",
+  "summary": "One-way outbound pipe fitting that marks explicit delivery faces and prevents reverse ejection from adjacent machines.",
+  "icon": "mhera:pipe_injection_nozzle",
+  "tags": [
+    "logistics",
+    "nozzle",
+    "injection",
+    "pipe",
+    "管道注入嘴",
+    "注入",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pipe_injection_nozzle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Installation and routing behavior",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:pipe_injection_nozzle> attaches to any item or fluid pipe face touching an external machine or storage block. Fitted faces are one-way outbound sinks that refuse inbound items or fluids from that neighbor and block reverse Ejector Upgrades."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Compatible pipes",
+              "All Bronze and Steel Item Pipes and Fluid Pipes (non-pipe faces only)"
+            ],
+            [
+              "Multi-outlet routing",
+              "Allows one item pipe to feed multiple sides while suppressing un-nozzled collar pushes"
+            ],
+            [
+              "Reverse-push guard",
+              "Rejects inbound automation on that face and blocks neighbor Ejector Upgrades"
+            ],
+            [
+              "Removal tool",
+              "Right-click the fitted arm with a Crowbar to detach"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_injection_nozzle",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "weighted_item_distributor",
+  "category": "pipes_attachments",
+  "order": 110,
+  "title": "Weighted item distributor",
+  "summary": "Unpowered item router that takes items through its front face and delivers them to other sides in descending order of stack-count weight.",
+  "icon": "mhera:weighted_item_distributor",
+  "tags": [
+    "logistics",
+    "distributor",
+    "weighted",
+    "item",
+    "高级物品分配机",
+    "权重分流",
+    "优先级"
+  ],
+  "item_bindings": [
+    "mhera:weighted_item_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and priority rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:weighted_item_distributor> operates without EU. Its front face is the dedicated item intake (and pulls up to 16 items every 8 ticks from the front neighbor if a §<item;mhera:pulling_upgrade> sits in slot 25). Slots 18 to 23 set the priority weight of each world face by the stack count (1 to 64) placed inside each slot."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power draw",
+              "0 EU/t"
+            ],
+            [
+              "Intake face",
+              "Front face only (+optional Pulling Upgrade in slot 25 for active 16-item pulls)"
+            ],
+            [
+              "Delivery cadence",
+              "Up to 16 items every 8 ticks from the first non-empty buffer slot (0 to 17)"
+            ],
+            [
+              "Priority order",
+              "Tries non-front faces with weight > 0 from highest stack count to lowest"
+            ],
+            [
+              "Zero-weight fallback",
+              "Pushes out of the back face (opposite front) when all non-front weights are 0"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weighted_item_distributor",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

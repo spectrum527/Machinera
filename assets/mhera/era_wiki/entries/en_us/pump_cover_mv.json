@@ -1,0 +1,63 @@
+{
+  "id": "pump_cover_mv",
+  "category": "pipes_attachments",
+  "order": 80,
+  "title": "Pump attachment (MV)",
+  "summary": "Fluid-pipe-only attachment that pulls up to 128 mB/t (2,560 mB/s) from an adjacent fluid source without consuming EU.",
+  "icon": "mhera:pump_cover_mv",
+  "tags": [
+    "logistics",
+    "pump",
+    "cover",
+    "fluid",
+    "mv",
+    "中压泵覆盖板",
+    "流体泵",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pump_cover_mv"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and flow rate",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from a Medium Steel Fluid Pipe, a Piston, and an Insulated Gold Cable, the §<item;mhera:pump_cover_mv> attaches to any open fluid pipe face. It pulls up to 128 mB/t from an adjacent tank or machine output without needing EU cables, boosting intake speed on small or medium bronze pipes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Compatible pipes",
+              "Bronze and Steel Fluid Pipes (requires an open, un-nozzled face)"
+            ],
+            [
+              "Extraction rate",
+              "Up to 128 mB/t (2,560 mB/s)"
+            ],
+            [
+              "One-way valve",
+              "Prevents fluid inside the pipe from draining back out through the covered face"
+            ],
+            [
+              "Removal tool",
+              "Right-click with a Crowbar to remove"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump_cover_mv",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

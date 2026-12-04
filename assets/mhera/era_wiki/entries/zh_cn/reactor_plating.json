@@ -1,0 +1,61 @@
+{
+  "id": "reactor_plating",
+  "category": "reactor_components",
+  "order": 220,
+  "title": "反应堆隔板",
+  "summary": "均衡型外壳强化隔板，每块提升 1,000 点反应堆外壳耐热上限并按 0.95 倍衰减熔毁威力。",
+  "icon": "mhera:reactor_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "反应堆隔板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:reactor_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与防护参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_plating> 由 1 张铅板与 1 块 §<item;mhera:alloy> 无序合成。放入核反应堆任意开放槽位即可生效，无需紧贴燃料棒或边缘，同时也是合成其余两种专用隔板的基础件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "外壳耐热上限加成",
+              "+1,000 点外壳耐热上限"
+            ],
+            [
+              "熔毁威力乘数",
+              "×0.95（每块降低 5%，多块累乘）"
+            ],
+            [
+              "生效槽位要求",
+              "放置于核反应堆任意已解锁槽位即可全局生效"
+            ],
+            [
+              "自身损耗",
+              "不吸收元件热量，正常运行期间不损耗耐久"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_plating",
+          "title": "反应堆隔板合成配方"
+        }
+      ]
+    }
+  ]
+}

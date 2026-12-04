@@ -1,0 +1,10 @@
+{
+  "id": "materials_agriculture",
+  "parent": "",
+  "order": 80,
+  "icon": "mhera:alloy",
+  "title": {
+    "zh_cn": "部件、材料与农建",
+    "en_us": "Components, materials, and agriculture"
+  }
+}

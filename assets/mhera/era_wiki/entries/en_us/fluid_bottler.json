@@ -1,0 +1,82 @@
+{
+  "id": "fluid_bottler",
+  "category": "ore_material_machines",
+  "order": 140,
+  "title": "Bottling Plant",
+  "summary": "Tier 1 (LV) container filling and draining machine with an 8,000 mB tank, operating at 2 EU/t for 100 ticks.",
+  "icon": "mhera:fluid_bottler",
+  "tags": [
+    "bottling plant",
+    "fluid cell",
+    "bucket",
+    "filling",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:fluid_bottler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fluid_bottler> is a Tier 1 (LV, 32 EU/t packet limit) fluid transfer machine built around a single shared 8,000 mB tank. Separate fill and drain input slots let it convert between piped fluids and portable cells or buckets at 2 EU/t over 100 ticks (200 EU) without manual mode switching."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "2 EU/t"
+            ],
+            [
+              "Base duration",
+              "100 ticks (5.0 s, 200 EU per container)"
+            ],
+            [
+              "Internal buffer",
+              "400 EU"
+            ],
+            [
+              "Internal tank",
+              "8,000 mB shared tank"
+            ],
+            [
+              "Inventory slots",
+              "1 empty-container slot, 1 full-container slot, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_bottler",
+          "title": "Bottling Plant recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Container routing and upgrades",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Slot 0 accepts empty containers (§<item;mhera:fluid_cell>, §<item;mhera:empty_cell>, or buckets) and fills them from the 8,000 mB tank.",
+            "Slot 1 accepts filled containers and drains their contents into the 8,000 mB tank, sending the emptied container to the output slot. If both slots hold items, slot 0 runs first.",
+            "Accepts §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrade>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector Upgrade>, and standard processing upgrades."
+          ]
+        }
+      ]
+    }
+  ]
+}

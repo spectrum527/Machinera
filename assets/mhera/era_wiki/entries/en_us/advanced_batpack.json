@@ -1,0 +1,76 @@
+{
+  "id": "advanced_batpack",
+  "category": "batteries_packs",
+  "order": 110,
+  "title": "Advanced BatPack",
+  "summary": "Wearable Tier 2 (MV) power pack storing 600,000 EU (1,000 EU/t) that powers held tools and the Electric Boat.",
+  "icon": "mhera:advanced_batpack",
+  "tags": [
+    "advanced batpack",
+    "pack",
+    "wearable battery"
+  ],
+  "item_bindings": [
+    "mhera:advanced_batpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:advanced_batpack> is a wearable Tier 2 (MV) battery pack with a 600,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "600,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 2 (MV)"
+            ],
+            [
+              "Transfer limit",
+              "1,000 EU/t"
+            ],
+            [
+              "Equip slot",
+              "Chest armor slot (or Curios back slot)"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:cesu#overview;CESU>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_batpack",
+          "title": "Advanced BatPack recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Tool and boat power",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Automatically recharges compatible tools held in the main hand and offhand every tick.",
+            "Supplies the 4 EU/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
+            "Accepts trickle charging from a worn §<link;mhera:solar_helmet#overview;Solar Helmet> or §<link;mhera:static_boots#overview;Static Boots>."
+          ]
+        }
+      ]
+    }
+  ]
+}

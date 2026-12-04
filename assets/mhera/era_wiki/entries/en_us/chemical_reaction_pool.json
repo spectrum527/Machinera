@@ -1,68 +1,135 @@
 {
   "id": "chemical_reaction_pool",
-  "category": "machines",
-  "order": 25,
-  "title": "Chemical Reaction Pool: synthesis and routing",
-  "summary": "Multi-fluid and multi-item reactor with recipe selection, four dedicated upgrades, wireless Magnetizer stirring, and per-face output filters.",
+  "category": "ore_material_machines",
+  "order": 170,
+  "title": "Chemical Reaction Pool",
+  "summary": "Tier 1 (LV) multi-fluid and multi-item chemical reactor with four dedicated structural upgrades, wireless magnetic stirring, and per-face output whitelists.",
   "icon": "mhera:chemical_reaction_pool",
-  "tags": ["chemical_reaction_pool", "fluid_tank_expansion_upgrade", "item_tray_upgrade", "rapid_reaction_upgrade", "magnetic_stirring_upgrade", "magnetizer", "chemistry", "routing"],
+  "tags": [
+    "chemical reaction pool",
+    "vulcanized rubber",
+    "heavy water",
+    "magnetic stirring",
+    "routing"
+  ],
   "item_bindings": [
-    "mhera:chemical_reaction_pool",
-    "mhera:fluid_tank_expansion_upgrade",
-    "mhera:item_tray_upgrade",
-    "mhera:rapid_reaction_upgrade",
-    "mhera:magnetic_stirring_upgrade"
+    "mhera:chemical_reaction_pool"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Slots and recipe selection",
+      "title": "Overview and specifications",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> Chemical Reaction Pool is an LV machine (32 EU/t, 16,000 EU buffer) with §e2 input and 2 output fluid tanks§r (8,000 mB each) plus §e4 input and 4 output item slots§r. Use the center arrow and switch buttons to pick a specific product when multiple recipes share the same inputs."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine. Beyond its 19 built-in reactions for vulcanized rubber, coolant, heavy water, biogas cracking, and slag leaching, its public recipe registry hosts chemical reactions added by Ecolera and Advera."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Base configuration",
+            "With dedicated upgrades"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 1 (LV, 32 EU/t), 16,000 EU",
+              "Expandable via Transformer and Energy Storage Upgrades"
+            ],
+            [
+              "Recipe draw and duration",
+              "4 to 16 EU/t, 40 to 200 ticks",
+              "0 EU/t pool draw during active Magnetic Stirring"
+            ],
+            [
+              "Fluid tanks (8,000 mB each)",
+              "2 input + 2 output tanks",
+              "3 input + 3 output tanks (Fluid Tank Expansion Upgrade)"
+            ],
+            [
+              "Item slots",
+              "4 input + 4 output slots",
+              "6 input + 6 output slots (Item Tray Upgrade)"
+            ],
+            [
+              "Reaction lanes",
+              "1 lane (auto or locked recipe)",
+              "2 concurrent lanes (Rapid Reaction Upgrade)"
+            ],
+            [
+              "Upgrade bays",
+              "4 dedicated slots (S) + 4 general slots (U) + 1 discharge",
+              "Maximum 1 of each dedicated upgrade"
+            ]
+          ]
         },
         {
           "type": "recipe",
           "item": "mhera:chemical_reaction_pool",
           "title": "Chemical Reaction Pool recipe"
-        },
+        }
+      ]
+    },
+    {
+      "id": "upgrades_routing",
+      "title": "Dedicated upgrades and six-face output routing",
+      "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Water + Lava recipes: Cobblestone (100:2 mB), Stone (100:4 mB), Obsidian (200:200 mB), Magma Block (1 Cobblestone + 50:200 mB), Stone Dust (2:2 mB), and Steam Quench (500:100 mB into 1,000 mB Steam + Obsidian Dust).",
-            "Chemical syntheses: Hydrogen + Oxygen into Distilled Water or Steam, Creosote vulcanized rubber (x4), liquid Construction Foam slurry, cold Coolant, wet Clay, Fertilizer, Weed-Ex, wet Gunpowder, Heavy Water enrichment, and Pahoehoe Lava cracking.",
-            "Click tanks in the GUI with buckets or fluid cells to fill or drain (Shift+Right-click clears a tank), or right-click the block in the world."
+            "§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>: unlocks the third input and output fluid tanks for three-fluid reactions. Both third tanks must be emptied (Shift+right-click tank in GUI) before removing this upgrade.",
+            "§<link;mhera:item_tray_upgrade#overview;Item Tray Upgrade>: unlocks item slots 5 and 6 on both the input and output sides.",
+            "§<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction Upgrade>: activates a second independent reaction arrow. Left-click an arrow to lock a recipe or leave it on automatic matching; right-click to pause or resume that lane.",
+            "§<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>: when a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly below the pool, the Magnetizer pays a flat 2 EU/t maintenance cost and the pool runs all ready lanes without spending its own EU.",
+            "The Routing panel configures relative faces (Top, Bottom, Left, Right, Front, Back) independently with Auto-Out (250 mB/t base fluid push and 4 items every 4 ticks, increased by ejector upgrades) plus up to 6 whitelisted fluids and 6 whitelisted items per face."
           ]
         }
       ]
     },
     {
-      "id": "upgrades",
-      "title": "Dedicated and general upgrade bays",
+      "id": "recipes",
+      "title": "Selected built-in reactions",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "The right panel has §b4 Dedicated Slots§r (1 of each dedicated upgrade) and §74 General Slots§r (Overclocker, Transformer, Energy Storage, and Item or Fluid Ejector and Pulling upgrades)."
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "§<item;mhera:fluid_tank_expansion_upgrade> Fluid Tank Expansion Upgrade: expands fluid input and output tanks from 2 to 3, unlocking 3-fluid Catalytic Biogas Cracking. Drain the 3rd tanks before removing it.",
-            "§<item;mhera:item_tray_upgrade> Item Tray Upgrade: expands item input and output slots from 4 to 6, unlocking 6-output Slag Leaching. Removing it returns items in slots 5 and 6 to your inventory or drops them.",
-            "§<item;mhera:rapid_reaction_upgrade> Rapid Reaction Upgrade: splits the center into 2 independent reaction lanes that run concurrently. Left-click an arrow to choose a recipe; right-click to toggle that lane.",
-            "§<item;mhera:magnetic_stirring_upgrade> Magnetic Stirring Upgrade: if a powered §<item;mhera:magnetizer> Magnetizer sits 1 to 5 blocks directly below (even through solid blocks), the pool runs without cables while the Magnetizer draws a flat 2 EU/t."
+          "type": "table",
+          "headers": [
+            "Reaction",
+            "Inputs",
+            "Outputs and cost"
+          ],
+          "rows": [
+            [
+              "Vulcanized rubber",
+              "200 mB Creosote + 1 Sticky Resin + 1 Sulfur Dust",
+              "4 Rubber (120 ticks, 8 EU/t)"
+            ],
+            [
+              "Cold coolant",
+              "1,000 mB Water + 4 Lapis Dust + 4 Snowballs",
+              "1,000 mB Coolant (120 ticks, 8 EU/t)"
+            ],
+            [
+              "Weed-EX solution",
+              "500 mB Water + 2 Grin Powder + 1 Sulfur Dust",
+              "500 mB Weed-EX (120 ticks, 8 EU/t)"
+            ],
+            [
+              "Heavy water enrichment",
+              "1,000 mB Distilled Water + 200 mB Hydrogen",
+              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 16 EU/t)"
+            ],
+            [
+              "Catalytic biogas cracking (3 tanks)",
+              "400 mB Biomass + 200 mB Steam + 100 mB Oxygen + 1 Coal Dust",
+              "800 mB Biogas + 200 mB Hot Water + 100 mB Creosote + 1 Fertilizer (180 ticks, 16 EU/t)"
+            ],
+            [
+              "Slag leaching (6 item slots)",
+              "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
+              "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 16 EU/t)"
+            ]
           ]
-        }
-      ]
-    },
-    {
-      "id": "routing",
-      "title": "6-face output routing",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Click §bRouting§r in the top-right corner to set fluid and item output whitelists and an Auto-Output toggle for each relative face (Up, Down, Left, Right, Front, Back). Select from candidate chips or click [+Held] while holding an item, bucket, or fluid cell to keep parallel reaction products separated."
         }
       ]
     }

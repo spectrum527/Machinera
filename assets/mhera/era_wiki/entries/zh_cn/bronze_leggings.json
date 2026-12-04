@@ -1,0 +1,58 @@
+{
+  "id": "bronze_leggings",
+  "category": "armor_vehicles",
+  "order": 30,
+  "title": "青铜护腿",
+  "summary": "采用青铜锭锻造的腿部防具，提供 5 点护甲值与 225 点耐久。",
+  "icon": "mhera:bronze_leggings",
+  "tags": [
+    "青铜护腿",
+    "青铜护甲",
+    "基础防具"
+  ],
+  "item_bindings": [
+    "mhera:bronze_leggings"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bronze_leggings>具有与原版铁质护甲一致的护甲值（全套共 15 点护甲）与 9 点附魔亲和度，适合在锡铜富集而铁锭紧缺的工业起步期穿戴，并支持通过§<link;mhera:jetpack_attachment_plate#overview;喷气背包连接板>对胸甲加装电动喷气模块。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "穿戴部位",
+              "腿部"
+            ],
+            [
+              "护甲值",
+              "5 点"
+            ],
+            [
+              "耐久上限",
+              "225 点"
+            ],
+            [
+              "附魔能力 / 修复材料",
+              "9 / §<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_leggings",
+          "title": "青铜护腿合成配方"
+        }
+      ]
+    }
+  ]
+}

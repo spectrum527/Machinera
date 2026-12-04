@@ -1,0 +1,112 @@
+{
+  "id": "blast_furnace",
+  "category": "ore_material_machines",
+  "order": 100,
+  "title": "Blast Furnace",
+  "summary": "Heat-driven steelmaking furnace that consumes Heat Units (HU) and Compressed Air above 50,000 HU to smelt iron into Steel Ingots and Slag.",
+  "icon": "mhera:blast_furnace",
+  "tags": [
+    "blast furnace",
+    "steel",
+    "slag",
+    "heat",
+    "compressed air"
+  ],
+  "item_bindings": [
+    "mhera:blast_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:blast_furnace> is Machinera's dedicated steelmaking furnace. It uses zero EU directly, instead pulling Heat Units (HU) through its front thermal port from an adjacent firebox, heater, or heat exchanger. Once internal heat reaches 50,000 HU and §<item;mhera:air> is available, each 6,000-tick (300-second) cycle converts 1 iron item into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power source",
+              "Heat Units (HU) through front thermal face (0 EU/t)"
+            ],
+            [
+              "Heat buffer and threshold",
+              "100,000 HU max; operates at 50,000 HU or above (-1 HU/t when unheated)"
+            ],
+            [
+              "Cycle duration",
+              "6,000 ticks (300 s / 5 minutes)"
+            ],
+            [
+              "Air consumption",
+              "1 mB/t of Air (6,000 mB or 6 Compressed Air Cells per ingot)"
+            ],
+            [
+              "Air inlet tank",
+              "8,000 mB"
+            ],
+            [
+              "Inventory slots",
+              "1 iron input, 1 air cell aux, 1 empty cell return, 2 output"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:blast_furnace",
+          "title": "Blast Furnace recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Heat coupling and air supply",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:blast_furnace",
+          "machine_name": "Blast Furnace",
+          "inputs": [
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:air_cell",
+              "count": 6
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:slag",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 6000,
+          "fluid_input": "6,000 mB Air",
+          "fluid_output": "",
+          "progress_style": "smelt"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Accepts iron ingots, iron dust, raw iron, iron ore, §<item;mhera:crushed_iron>, or §<item;mhera:purified_iron>. Byproduct §<item;mhera:slag> can be centrifuged for gold and coal dust or leached in the Chemical Reaction Pool.",
+            "Align the Blast Furnace's front heat port face-to-face with the output port of a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>, §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, §<link;mhera:electric_heat_generator#overview;Electric Heater>, or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>.",
+            "Feed §<item;mhera:air_cell> (made in a §<link;mhera:compressor#overview;Compressor>) into the auxiliary slot to automatically return empty §<item;mhera:fluid_cell> to the return slot, or pipe Air directly into the 8,000 mB tank. Overclocker upgrades are not supported."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "pahoehoe_lava",
+  "category": "fluids_cells",
+  "order": 130,
+  "title": "灼热熔岩与玄武石",
+  "summary": "1,200 K 高黏度火山熔岩及地下玄武石矿脉，可用于流体加热机供热或在化学反应池裂解制备过热蒸汽、黑曜石与硫粉。",
+  "icon": "mhera:pahoehoe_lava_cell",
+  "tags": [
+    "灼热熔岩",
+    "玄武石",
+    "过热蒸汽",
+    "流体加热机"
+  ],
+  "item_bindings": [
+    "mhera:pahoehoe_lava_cell",
+    "mhera:pahoehoe_lava_bucket",
+    "mhera:basalt",
+    "mhera:pahoehoe_lava"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pahoehoe_lava_cell>与§<item;mhera:pahoehoe_lava_bucket>盛装温度 1,200 K、发光亮度 10 的稠密灼热熔岩；火山岩材质的§<item;mhera:basalt>也会在主世界地下 Y=-54 至 8 以矿簇形式自然生成（每区块 3 簇、簇规模 24），可用于建筑与拟态板取样。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "应用方向",
+            "详细参数"
+          ],
+          "rows": [
+            [
+              "流体加热机燃料",
+              "可注入§<link;mhera:fluid_heat_generator#overview;流体加热机>提供 20 HU/t 持续热源"
+            ],
+            [
+              "化学反应池裂解",
+              "灼热熔岩 200 mB + 蒸馏水 200 mB（16 EU/t，160 刻）产出过热蒸汽 400 mB、黑曜石 ×1 与硫粉 ×1"
+            ],
+            [
+              "§<item;mhera:basalt>",
+              "硬度 1.25、抗爆 4.2，支持直接作为建材或供§<item;mhera:obscurator>采样伪装"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "灼热熔岩与玄武石",
+          "items": [
+            {
+              "item": "mhera:pahoehoe_lava_cell"
+            },
+            {
+              "item": "mhera:pahoehoe_lava_bucket"
+            },
+            {
+              "item": "mhera:basalt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "drill",
+  "category": "tools_weapons",
+  "order": 80,
+  "title": "Mining Drill",
+  "summary": "Tier 1 electric pickaxe and shovel holding 30,000 EU with iron harvest level, 8.0 mining speed, and 50 EU per block.",
+  "icon": "mhera:drill",
+  "tags": [
+    "mining drill",
+    "pickaxe",
+    "shovel"
+  ],
+  "item_bindings": [
+    "mhera:drill"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:drill> combines an iron-tier pickaxe and shovel into one rechargeable tool. While charged with at least 50 EU, it mines stone, ores, dirt, sand, and gravel at speed 8.0 without losing durability."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "30,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "Harvest level / speed",
+              "Iron tier / 8.0"
+            ],
+            [
+              "Cost per block or melee hit",
+              "50 EU"
+            ],
+            [
+              "Powered melee damage / speed",
+              "6 damage / 1.6 attacks per second"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:drill",
+          "title": "Mining Drill recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Usage and upgrade path",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Provides 600 block breaks on a full charge; missed swings or zero-damage hits spend no EU.",
+            "Cannot harvest obsidian, and is used as the base component to craft the §<link;mhera:diamond_drill#overview;Diamond Drill>."
+          ]
+        }
+      ]
+    }
+  ]
+}

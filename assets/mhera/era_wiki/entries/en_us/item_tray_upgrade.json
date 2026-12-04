@@ -1,0 +1,58 @@
+{
+  "id": "item_tray_upgrade",
+  "category": "upgrades",
+  "order": 130,
+  "title": "Item tray upgrade",
+  "summary": "Dedicated Chemical Reaction Pool upgrade (max 1) that expands item input and output trays from 4 slots each to 6 slots each.",
+  "icon": "mhera:item_tray_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "item",
+    "tray",
+    "物体托盘升级",
+    "化学反应池",
+    "六物品槽"
+  ],
+  "item_bindings": [
+    "mhera:item_tray_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and multi-item recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an §<item;mhera:iron_storage_box>, five Iron Plates, two Pistons, and an Electronic Circuit, the §<item;mhera:item_tray_upgrade> fits into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). Expanding both item input and item output trays from 4 slots to 6 slots unlocks multi-reagent processes such as slag leaching (5 item inputs and 6 dust outputs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Host machine and limit",
+              "Chemical Reaction Pool dedicated slot (maximum 1)"
+            ],
+            [
+              "Slot expansion",
+              "Expands item input slots from 4 to 6 and item output slots from 4 to 6"
+            ],
+            [
+              "Unlocked recipes",
+              "Slag leaching and multi-recipe ingredient staging"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_tray_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

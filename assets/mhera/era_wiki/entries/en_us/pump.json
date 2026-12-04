@@ -1,0 +1,78 @@
+{
+  "id": "pump",
+  "category": "world_machines",
+  "order": 30,
+  "title": "Pump",
+  "summary": "Tier 1 (LV) six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides.",
+  "icon": "mhera:pump",
+  "tags": [
+    "pump",
+    "water",
+    "lava",
+    "fluid",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:pump"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:pump> is a Tier 1 (LV, 32 EU/t packet limit) six-directional fluid extraction machine. At base speed it draws 2 EU/t over 20 ticks (1.0 second, 40 EU per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption and time",
+              "2 EU/t for 20 ticks (1.0 s, 40 EU per 1,000 mB)"
+            ],
+            [
+              "Internal buffer",
+              "40 EU (expandable with Energy Storage Upgrades)"
+            ],
+            [
+              "Internal tank",
+              "8,000 mB (intake on front face; auto-output on the other 5 faces)"
+            ],
+            [
+              "Inventory slots",
+              "1 empty-container input, 1 filled output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump",
+          "title": "Pump recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Orientation and machine coupling",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Use a §<item;mhera:wrench> to aim the front intake face downward over a 2x2 infinite water source or lava pool.",
+            "Placing empty buckets, §<item;mhera:fluid_cell>, or §<item;mhera:empty_cell> in slot 0 fills them from the internal tank and moves them to the output slot.",
+            "Placing an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> or an empty-input §<link;mhera:compressor#overview;Compressor> against any non-intake face supplies water directly for ore washing or snowball production."
+          ]
+        }
+      ]
+    }
+  ]
+}

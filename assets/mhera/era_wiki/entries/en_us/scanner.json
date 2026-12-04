@@ -1,0 +1,75 @@
+{
+  "id": "scanner",
+  "category": "tools_weapons",
+  "order": 160,
+  "title": "OD Scanner",
+  "summary": "Tier 1 ore detector holding 100,000 EU that counts ore blocks within a 7x7x7 cube for 50 EU per scan and guides the Miner.",
+  "icon": "mhera:scanner",
+  "tags": [
+    "od scanner",
+    "ore scanner",
+    "miner"
+  ],
+  "item_bindings": [
+    "mhera:scanner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:scanner> surveys nearby ore veins and guides the §<link;mhera:miner#overview;Miner>. Right-clicking spends 50 EU to tally every ore block within a 3-block radius (7x7x7 volume) around the player and opens a breakdown screen."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "100,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 128 EU/t"
+            ],
+            [
+              "Handheld scan area",
+              "Radius 3 (7x7x7 cube)"
+            ],
+            [
+              "Cost per scan",
+              "50 EU"
+            ],
+            [
+              "Machine integration",
+              "Fits the §<link;mhera:miner#overview;Miner> scanner slot and upgrades into the §<link;mhera:advanced_scanner#overview;OV Scanner>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:scanner",
+          "title": "OD Scanner recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Usage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Supports 2,000 handheld scans per full charge for checking tunnel walls.",
+            "Placing it inside a Miner expands mining reach horizontally around the pipe column."
+          ]
+        }
+      ]
+    }
+  ]
+}

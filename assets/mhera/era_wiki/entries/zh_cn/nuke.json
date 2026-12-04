@@ -1,0 +1,71 @@
+{
+  "id": "nuke",
+  "category": "nuclear_materials",
+  "order": 110,
+  "title": "核弹",
+  "summary": "引信 15 秒的重型核爆破装置，受服务端配置开关与最大爆炸威力上限约束。",
+  "icon": "mhera:nuke",
+  "tags": [
+    "nuclear",
+    "nuke",
+    "explosive",
+    "核弹",
+    "爆炸"
+  ],
+  "item_bindings": [
+    "mhera:nuke",
+    "mhera:classic_nuke"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与装药威力公式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "机电纪元包含需要装填核装药的 §<item;mhera:nuke> 与无需装药的经典核弹两种方块。两者均在接收相邻红石信号时激活，生成 300 游戏刻（15 秒）引信的核弹实体，并受服务端配置项 protection/enableNuke（默认开启）与 protection/nukeExplosionPowerLimit（默认上限 60.0）统一管控。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "标准核弹（nuke）",
+            "经典核弹（classic_nuke）"
+          ],
+          "rows": [
+            [
+              "引信时长",
+              "300 刻（15 秒）",
+              "300 刻（15 秒）"
+            ],
+            [
+              "中心装药槽（槽位 0）",
+              "可放入含铀、钚或 MOX 的核材料，每个 +2.0 威力",
+              "无需装填"
+            ],
+            [
+              "外围起爆槽（槽位 1 至 8）",
+              "需至少 1 个原版 TNT 或工业TNT，每个 +1.0 威力",
+              "无需装填"
+            ],
+            [
+              "实际爆炸威力",
+              "min(上限, 4.0 + 外围装药数 + 2.0 × 中心装药数)",
+              "直接取服务端上限（默认 60.0）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:nuke",
+          "title": "核弹合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_nuke",
+          "title": "经典核弹合成配方"
+        }
+      ]
+    }
+  ]
+}

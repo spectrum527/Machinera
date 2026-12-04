@@ -1,0 +1,149 @@
+{
+  "id": "mox_fuel_rod",
+  "category": "reactor_components",
+  "order": 20,
+  "title": "MOX fuel rods",
+  "summary": "10,000-cycle plutonium-uranium mixed oxide rods whose EU output scales up to 5x with reactor hull heat.",
+  "icon": "mhera:mox_fuel_rod",
+  "tags": [
+    "nuclear",
+    "mox",
+    "plutonium",
+    "fuel_rod",
+    "MOX燃料棒",
+    "高温反应堆",
+    "枯竭MOX"
+  ],
+  "item_bindings": [
+    "mhera:mox_fuel_rod",
+    "mhera:dual_mox_fuel_rod",
+    "mhera:quad_mox_fuel_rod",
+    "mhera:depleted_mox_fuel_rod",
+    "mhera:depleted_dual_mox_fuel_rod",
+    "mhera:depleted_quad_mox_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Heat-scaling formula and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mox_fuel_rod>, §<item;mhera:dual_mox_fuel_rod>, and §<item;mhera:quad_mox_fuel_rod> burn mixed oxide nuclear fuel for 10,000 reactor cycles (10,000 seconds). Heat generation per cycle follows the same 2 * C * P * (P + 1) formula as Uranium rods, and unshielded rods apply Radiation (200 ticks, amplifier 100)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In electric mode, MOX electrical output scales linearly with the reactor's current hull heat ratio: 5 * C * P * (1 + 4 * heat / maxHeat) EU/t. Output starts at 1.0x at cold hull (0 heat), reaches 3.0x at 50% hull heat, and hits 4.4x at 85% hull heat. Fluid mode disables direct EU output without boosting heat output, so pre-heated hull operation applies only to electric reactors."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Variant",
+            "Isolated heat/cycle",
+            "EU/t at 0% heat",
+            "EU/t at 50% heat",
+            "EU/t at 85% heat",
+            "Spent item"
+          ],
+          "rows": [
+            [
+              "Fuel Rod (MOX)",
+              "4 heat",
+              "5 EU/t",
+              "15 EU/t",
+              "22 EU/t",
+              "Fuel Rod (Depleted MOX)"
+            ],
+            [
+              "Dual Fuel Rod (MOX)",
+              "24 heat",
+              "20 EU/t",
+              "60 EU/t",
+              "88 EU/t",
+              "Dual Fuel Rod (Depleted MOX)"
+            ],
+            [
+              "Quad Fuel Rod (MOX)",
+              "96 heat",
+              "60 EU/t",
+              "180 EU/t",
+              "264 EU/t",
+              "Quad Fuel Rod (Depleted MOX)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_recycling",
+      "title": "Canning, assembly, and plutonium recovery",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "Solid Canner / Canner",
+          "inputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            },
+            {
+              "item": "mhera:mox",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:mox_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "progress_style": "arrow"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:dual_mox_fuel_rod",
+          "title": "Dual MOX rod crafting"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quad_mox_fuel_rod",
+          "title": "Quad MOX rod crafting"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Hull heat stability",
+          "text": "Avoid Reactor Heat Vents, Overclocked Heat Vents, and hull-coupled heat exchangers in pre-heated MOX layouts. Those parts pull heat out of the hull, which either drains your temperature bonus or destroys overloaded vents. Cool the rods directly with Component Heat Exchangers, Heat Vents, and Component Heat Vents."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Depleted rod input",
+            "Minimum centrifuge heat",
+            "Outputs"
+          ],
+          "rows": [
+            [
+              "Fuel Rod (Depleted MOX)",
+              "5,000",
+              "3x Plutonium, 1x Tiny Pile of Plutonium, 1x Iron Dust"
+            ],
+            [
+              "Dual Fuel Rod (Depleted MOX)",
+              "5,000",
+              "6x Plutonium, 2x Tiny Pile of Plutonium, 3x Iron Dust"
+            ],
+            [
+              "Quad Fuel Rod (Depleted MOX)",
+              "5,000",
+              "12x Plutonium, 4x Tiny Pile of Plutonium, 7x Iron Dust"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

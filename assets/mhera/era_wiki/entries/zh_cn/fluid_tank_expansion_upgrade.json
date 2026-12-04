@@ -1,0 +1,58 @@
+{
+  "id": "fluid_tank_expansion_upgrade",
+  "category": "upgrades",
+  "order": 120,
+  "title": "流体罐扩展升级",
+  "summary": "化学反应池专属升级（上限 1 枚），将输入与输出流体槽由各 2 个扩展至各 3 个（每槽 8,000 mB）。",
+  "icon": "mhera:fluid_tank_expansion_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "fluid",
+    "tank",
+    "流体罐扩展升级",
+    "化学反应池",
+    "流体槽扩容"
+  ],
+  "item_bindings": [
+    "mhera:fluid_tank_expansion_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与拆装安全锁",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_tank_expansion_upgrade> 由 1 台 §<item;mhera:iron_tank> 与 5 张锡板，配合 2 个空单元和 1 块电路板合成，仅限安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 的专属升级栏（上限 1 枚）。安装后立即解锁第 3 输入流体槽与第 3 输出流体槽（单槽容量均为 8,000 mB），是运行催化沼气裂解等需要三种输入流体配方的必需条件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用设备与安装上限",
+              "化学反应池专属升级位，最多安装 1 枚"
+            ],
+            [
+              "液槽扩展效果",
+              "输入流体槽由 2 个扩至 3 个，输出流体槽由 2 个扩至 3 个（每槽 8,000 mB）"
+            ],
+            [
+              "拔出安全互锁",
+              "必须先将第 3 输入槽与第 3 输出槽完全排空（可 Shift+右击清空）才允许取下升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_tank_expansion_upgrade",
+          "title": "流体罐扩展升级合成配方"
+        }
+      ]
+    }
+  ]
+}

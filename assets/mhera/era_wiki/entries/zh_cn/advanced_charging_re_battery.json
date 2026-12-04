@@ -1,0 +1,75 @@
+{
+  "id": "advanced_charging_re_battery",
+  "category": "batteries_packs",
+  "order": 70,
+  "title": "高级自动充电电池",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 2 (MV) 储电单元，容量 400,000 EU，速率 1,024 EU/t。",
+  "icon": "mhera:advanced_charging_re_battery",
+  "tags": [
+    "高级自动充电电池",
+    "自动充电",
+    "快捷栏供电"
+  ],
+  "item_bindings": [
+    "mhera:advanced_charging_re_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_charging_re_battery>由 4 枚§<item;mhera:advanced_re_battery>组合升级而成，总储电量提升至 400,000 EU。将其放在快捷栏（0 至 8 号槽位）或副手时，无需占用胸甲栏即可每刻自动向快捷栏与副手中的兼容电动工具补充电量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "400,000 EU"
+            ],
+            [
+              "供电与充电等级",
+              "Tier 2 (MV)"
+            ],
+            [
+              "单刻最大传输速率",
+              "1,024 EU/t"
+            ],
+            [
+              "空电堆叠 / 带电堆叠",
+              "16 / 1"
+            ],
+            [
+              "最低充电设备",
+              "§<link;mhera:cesu#overview;CESU储电箱>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_charging_re_battery",
+          "title": "高级自动充电电池合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "随身自动补电机制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "仅在位于玩家快捷栏或副手槽位时激活每刻自动供能，放在背包内部主储物格时不会自动放电。",
+            "可为充电等级不高于自身等级的非电池类耗电设备（例如钻头与链锯，或扫描器、镭射枪与纳米剑）供电，从而把胸甲槽留给防具或喷气背包。"
+          ]
+        }
+      ]
+    }
+  ]
+}

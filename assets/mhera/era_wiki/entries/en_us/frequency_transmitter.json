@@ -1,0 +1,67 @@
+{
+  "id": "frequency_transmitter",
+  "category": "tools_weapons",
+  "order": 180,
+  "title": "Frequency Transmitter",
+  "summary": "Unpowered linking tool that records a Teleporter's coordinates and binds it to a destination Teleporter.",
+  "icon": "mhera:frequency_transmitter",
+  "tags": [
+    "frequency transmitter",
+    "teleporter",
+    "link"
+  ],
+  "item_bindings": [
+    "mhera:frequency_transmitter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:frequency_transmitter> pairs §<link;mhera:teleporter#overview;Teleporter> blocks. Right-clicking one Teleporter stores its position in the transmitter, and right-clicking a second Teleporter links the pair."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:frequency_transmitter"
+            ],
+            [
+              "Power and durability",
+              "Requires no EU and does not wear out"
+            ],
+            [
+              "Supported machine",
+              "§<link;mhera:teleporter#overview;Teleporter>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:frequency_transmitter",
+          "title": "Frequency Transmitter recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Linking notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Once linked, supply EU from an adjacent storage block and apply a redstone signal to teleport entities standing on the pad.",
+            "Clicking another Teleporter overwrites the saved coordinates to establish a new route."
+          ]
+        }
+      ]
+    }
+  ]
+}

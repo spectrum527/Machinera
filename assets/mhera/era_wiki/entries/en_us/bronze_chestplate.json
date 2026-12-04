@@ -1,0 +1,58 @@
+{
+  "id": "bronze_chestplate",
+  "category": "armor_vehicles",
+  "order": 20,
+  "title": "Bronze Chestplate",
+  "summary": "Bronze chest armor providing 6 armor points and 240 durability.",
+  "icon": "mhera:bronze_chestplate",
+  "tags": [
+    "bronze chestplate",
+    "bronze armor",
+    "protection"
+  ],
+  "item_bindings": [
+    "mhera:bronze_chestplate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_chestplate> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Chest"
+            ],
+            [
+              "Armor points",
+              "6"
+            ],
+            [
+              "Durability",
+              "240"
+            ],
+            [
+              "Enchantability / repair item",
+              "9 / §<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_chestplate",
+          "title": "Bronze Chestplate recipe"
+        }
+      ]
+    }
+  ]
+}

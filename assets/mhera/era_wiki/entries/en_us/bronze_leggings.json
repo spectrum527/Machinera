@@ -1,0 +1,58 @@
+{
+  "id": "bronze_leggings",
+  "category": "armor_vehicles",
+  "order": 30,
+  "title": "Bronze Leggings",
+  "summary": "Bronze legs armor providing 5 armor points and 225 durability.",
+  "icon": "mhera:bronze_leggings",
+  "tags": [
+    "bronze leggings",
+    "bronze armor",
+    "protection"
+  ],
+  "item_bindings": [
+    "mhera:bronze_leggings"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_leggings> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Legs"
+            ],
+            [
+              "Armor points",
+              "5"
+            ],
+            [
+              "Durability",
+              "225"
+            ],
+            [
+              "Enchantability / repair item",
+              "9 / §<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_leggings",
+          "title": "Bronze Leggings recipe"
+        }
+      ]
+    }
+  ]
+}

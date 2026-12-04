@@ -1,0 +1,76 @@
+{
+  "id": "foam_sprayer",
+  "category": "tools_weapons",
+  "order": 200,
+  "title": "Construction Foam Sprayer",
+  "summary": "Fluid applicator holding 8,000 mB of Construction Foam that places up to 10 foam blocks, cable casings, or scaffold fills at 100 mB per block.",
+  "icon": "mhera:foam_sprayer",
+  "tags": [
+    "construction foam sprayer",
+    "foam",
+    "scaffold"
+  ],
+  "item_bindings": [
+    "mhera:foam_sprayer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:foam_sprayer> dispenses liquid §<link;mhera:construction_foam#overview;Construction Foam> without requiring EU. Right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places 1 block at 100 mB per block."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:foam_sprayer"
+            ],
+            [
+              "Internal tank",
+              "8,000 mB (80 blocks)"
+            ],
+            [
+              "Backpack supply",
+              "Draws up to 80,000 mB more from a worn §<link;mhera:cf_pack#overview;CF Backpack>"
+            ],
+            [
+              "Blocks per click",
+              "Up to 10 normal (within Manhattan distance 6), or 1 while sneaking"
+            ],
+            [
+              "Foam cost",
+              "100 mB per block"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:foam_sprayer",
+          "title": "Construction Foam Sprayer recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Refilling and hardening",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Refill by holding a §<item;mhera:construction_foam_bucket> in the other hand and right-clicking, by sneak-clicking a foam tank, or inside a canning machine.",
+            "Wet foam sprayed into air or plain scaffolds hardens into §<link;mhera:foam_wall#overview;Construction Foam Wall (White)>; foam sprayed onto reinforced scaffolds hardens into §<link;mhera:reinforced_stone#overview;Reinforced Stone>.",
+            "Spraying cables encases them in foam, and right-clicking wet foam with sand hardens it on the spot."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "advanced_batpack",
+  "category": "batteries_packs",
+  "order": 110,
+  "title": "高级电池背包",
+  "summary": "穿戴于胸甲槽或饰品背部槽位的 Tier 2 (MV) 储电背包，容量 600,000 EU，每刻为主副手工具及电动艇供电。",
+  "icon": "mhera:advanced_batpack",
+  "tags": [
+    "高级电池背包",
+    "储电背包",
+    "电动艇供电"
+  ],
+  "item_bindings": [
+    "mhera:advanced_batpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_batpack>是中压大容量背负电源，可长时间驱动各类 1 至 2 级工具及§<link;mhera:electric_boat#overview;电动艇>。胸甲栏为空时手持非潜行右击可直接穿戴上身。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "600,000 EU"
+            ],
+            [
+              "供电与充电等级",
+              "Tier 2 (MV)"
+            ],
+            [
+              "单刻最大传输速率",
+              "1,000 EU/t"
+            ],
+            [
+              "穿戴位置",
+              "胸甲槽（安装 Curios 时亦支持背部饰品槽）"
+            ],
+            [
+              "最低充电设备",
+              "§<link;mhera:cesu#overview;CESU储电箱>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_batpack",
+          "title": "高级电池背包合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "联动供能与充电",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "穿戴期间每刻自动向玩家主手与副手持有的兼容工具（等级不高于背包等级）传输电量。",
+            "驾驶§<link;mhera:electric_boat#overview;电动艇>全速航行时，每刻从所穿储电背包扣除 4 EU。",
+            "头戴§<link;mhera:solar_helmet#overview;太阳能头盔>或脚穿§<link;mhera:static_boots#overview;静电靴>时，产生的微电流可直接充入背包。"
+          ]
+        }
+      ]
+    }
+  ]
+}

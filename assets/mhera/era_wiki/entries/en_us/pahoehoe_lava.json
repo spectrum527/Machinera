@@ -1,0 +1,67 @@
+{
+  "id": "pahoehoe_lava",
+  "category": "fluids_cells",
+  "order": 130,
+  "title": "Pahoehoe Lava and Basalt",
+  "summary": "1,200 K volcanic fluid and underground Basalt stone; Pahoehoe Lava fuels fireboxes and cracks with Distilled Water into Superheated Steam, Obsidian, and Sulfur.",
+  "icon": "mhera:pahoehoe_lava_cell",
+  "tags": [
+    "pahoehoe lava",
+    "basalt",
+    "superheated steam"
+  ],
+  "item_bindings": [
+    "mhera:pahoehoe_lava_cell",
+    "mhera:pahoehoe_lava_bucket",
+    "mhera:basalt",
+    "mhera:pahoehoe_lava"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pahoehoe_lava_cell> and §<item;mhera:pahoehoe_lava_bucket> carry high-viscosity 1,200 K Pahoehoe Lava (light level 10), while §<item;mhera:basalt> also generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, size 24)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Use case",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Liquid Fuel Firebox",
+              "Accepted as fuel in the §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox> for 20 HU/t"
+            ],
+            [
+              "Pahoehoe cracking",
+              "200 mB Pahoehoe Lava + 200 mB Distilled Water in Chemical Reaction Pool (16 EU/t, 160 ticks) yields 400 mB Superheated Steam, 1x Obsidian, and 1x Sulfur Dust"
+            ],
+            [
+              "§<item;mhera:basalt>",
+              "Hardness 1.25, blast resistance 4.2; building block and valid §<item;mhera:obscurator> camouflage sample"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Pahoehoe Lava and Basalt",
+          "items": [
+            {
+              "item": "mhera:pahoehoe_lava_cell"
+            },
+            {
+              "item": "mhera:pahoehoe_lava_bucket"
+            },
+            {
+              "item": "mhera:basalt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

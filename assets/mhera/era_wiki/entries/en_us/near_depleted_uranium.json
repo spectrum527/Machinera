@@ -1,0 +1,57 @@
+{
+  "id": "near_depleted_uranium",
+  "category": "nuclear_materials",
+  "order": 80,
+  "title": "Near-depleted and re-enriched uranium",
+  "summary": "Uranium breeding intermediates connecting Refined Uranium, Depleted Isotope Cells, and fresh Uranium Fuel Rods.",
+  "icon": "mhera:re_enriched_uranium",
+  "tags": [
+    "nuclear",
+    "breeder",
+    "uranium",
+    "接近枯竭的铀",
+    "重新浓缩的铀",
+    "增殖"
+  ],
+  "item_bindings": [
+    "mhera:near_depleted_uranium",
+    "mhera:re_enriched_uranium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and breeding chain",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:near_depleted_uranium> is crafted from one §<item;mhera:uranium_ingot> surrounded by eight §<item;mhera:empty_cell> items. Combining it shapelessly with Coal Dust produces a §<link;mhera:depleted_isotope_fuel_rod#overview;Depleted Isotope Cell>, which absorbs 10,000 weighted neutron points inside an active reactor to become §<item;mhera:re_enriched_uranium>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Inventory radiation",
+            "Source and downstream use"
+          ],
+          "rows": [
+            [
+              "Near-depleted Uranium",
+              "300 ticks (15 s), amplifier 100",
+              "Crafted from 1x Refined Uranium + 8x Empty Cell; combines with Coal Dust to make a Depleted Isotope Cell"
+            ],
+            [
+              "Re-Enriched Uranium",
+              "600 ticks (30 s), amplifier 100",
+              "Bred from a Depleted Isotope Cell; combines with Coal Dust to make Fuel Rod (Uranium), or crafts a Classic Nuke"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:near_depleted_uranium",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "creosote",
+  "category": "fluids_cells",
+  "order": 120,
+  "title": "杂酚油",
+  "summary": "焦炭窑干馏原煤与原木副产的煤焦油流体，可用于半流质发电、流体供热及高产率硫化橡胶。",
+  "icon": "mhera:creosote_cell",
+  "tags": [
+    "杂酚油",
+    "杂酚油单元",
+    "杂酚油桶"
+  ],
+  "item_bindings": [
+    "mhera:creosote_cell",
+    "mhera:creosote_bucket",
+    "mhera:creosote"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "多方块§<link;mhera:coke_kiln#overview;焦炭窑>干馏原煤（副产 500 mB）或原木（副产 250 mB）以及化学反应池催化裂解副产的稠密煤焦油液体。"
+        },
+        {
+          "type": "paragraph",
+          "text": "可在半流质发电机中每 mB 发电 8 EU（1,000 mB 共 8,000 EU），在流体加热机中输出 20 HU/t 热量，或在化学反应池中配合硫粉将黏性树脂按 1:4 高产率硫化为橡胶。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:creosote_cell>、§<item;mhera:creosote_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 50,000（密度 10,000）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "杂酚油容器形态",
+          "items": [
+            {
+              "item": "mhera:creosote_cell"
+            },
+            {
+              "item": "mhera:creosote_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

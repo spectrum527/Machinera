@@ -1,0 +1,61 @@
+{
+  "id": "iridium_tank",
+  "category": "tanks_boxes",
+  "order": 100,
+  "title": "Iridium tank",
+  "summary": "High-density passive fluid tank storing 1,024,000 mB (1,024 buckets) in a single block.",
+  "icon": "mhera:iridium_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "铱质流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:iridium_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four §<item;mhera:iridium> plates and four §<item;mhera:empty_cell> items, the §<item;mhera:iridium_tank> holds 1,024,000 mB (eight times a Steel Tank), suited for bulk liquid §<link;mhera:uu_matter#overview;UU-Matter>, Heavy Water, or nuclear coolant reserves."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Fluid capacity",
+              "1,024,000 mB (1,024 buckets)"
+            ],
+            [
+              "Upgrade slots",
+              "0 (extract using fluid pipe nozzles or pump attachments)"
+            ],
+            [
+              "Interaction",
+              "Supports bucket/cell exchange in world or GUI, plus the 6-face side access panel"
+            ],
+            [
+              "Relocation note",
+              "Stored fluid is not retained when broken; drain the tank before moving it"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_tank",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

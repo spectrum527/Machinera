@@ -1,0 +1,81 @@
+{
+  "id": "water_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 30,
+  "title": "水力动能发生机",
+  "summary": "浸没于天然河流或海洋中持续输出 150 至 400 KU/t 的水轮动能设备。",
+  "icon": "mhera:water_kinetic_generator",
+  "tags": [
+    "water_kinetic_generator",
+    "water",
+    "ocean",
+    "river",
+    "rotor",
+    "ku",
+    "水力动能发生机",
+    "水轮"
+  ],
+  "item_bindings": [
+    "mhera:water_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与水体分档",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:water_kinetic_generator> 在背面轮毂装入金属或碳转子并完全浸入水体后，从正面传动轴持续输出稳定的 KU/t（木转子不可下水）。机器会沿已加载水体检索海平面处的天然水体连通性，按群系稳定分档产出。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "连通水体环境",
+            "动能输出 (KU/t)",
+            "折合发电 (配动能发电机)"
+          ],
+          "rows": [
+            [
+              "封闭人工水池 / 未连通天然水面",
+              "4 KU/t",
+              "1 EU/t"
+            ],
+            [
+              "天然河流 / 冻河（至少 64 列且跨度 ≥16 格）",
+              "150 KU/t",
+              "37.5 EU/t"
+            ],
+            [
+              "天然海洋 / 冷水海 / 冻洋 / 温水海 / 暖水海",
+              "300 KU/t",
+              "75 EU/t"
+            ],
+            [
+              "天然深海 / 冷水深海 / 冰冻深海 / 温水深海",
+              "400 KU/t",
+              "100 EU/t"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与水下叶轮净空",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:water_kinetic_generator",
+          "title": "水力动能发生机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "水下扫掠直径比风力模式更紧凑：青铜与铁转子直径 4 格，钢转子直径 6 格，碳转子直径 8 格；圆盘内所有方块必须充满水且无碰撞箱，同时不得与其他水力动能发生机圆盘重叠。",
+            "不同材质转子在同一水体中的 KU/t 相同，高级转子的优势在于长寿命（每秒固定磨损 1 点耐久，碳转子可连续运行 168 小时），并且支持六个朝向（含竖直朝上或朝下）安装。"
+          ]
+        }
+      ]
+    }
+  ]
+}

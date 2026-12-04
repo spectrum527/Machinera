@@ -1,0 +1,55 @@
+{
+  "id": "heatpack",
+  "category": "components_rotors",
+  "order": 110,
+  "title": "加热元件",
+  "summary": "以熔岩单元与铜质部件封装的调功发热模块，用于提高电力加热机与流体热交换机的功率上限，或为核反应堆堆内元件预热。",
+  "icon": "mhera:heatpack",
+  "tags": [
+    "加热元件",
+    "电力加热机",
+    "流体热交换机",
+    "MOX预热"
+  ],
+  "item_bindings": [
+    "mhera:heatpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:heatpack>（最大堆叠 64）兼具车间热工扩容与核反应堆主动加温两项用途。装入§<link;mhera:electric_heat_generator#overview;电力加热机>或§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>槽位可按枚数提升每刻最大传热功率；放入受红石信号启动的§<link;mhera:nuclear_reactor#overview;核反应堆>内，则会向上下左右相邻的非冷凝器储热元件注入热量（最高加热至枚数 × 1,000 点热量），常用于将 MOX 反应堆维持在高效率温区。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "安装位置与属性",
+            "单枚加热元件效果"
+          ],
+          "rows": [
+            [
+              "电力加热机 / 流体热交换机",
+              "按安装枚数线性解锁更高 HU/t 换热档位"
+            ],
+            [
+              "核反应堆（通入红石信号时）",
+              "每反应堆周期为相邻可储热元件增加等于堆叠数的热量，目标元件温度上限为 min(元件热容, 堆叠数 × 1,000)"
+            ],
+            [
+              "最大堆叠数",
+              "64 枚（反应堆单格亦支持最高 64 枚堆叠）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heatpack",
+          "title": "加热元件合成配方"
+        }
+      ]
+    }
+  ]
+}

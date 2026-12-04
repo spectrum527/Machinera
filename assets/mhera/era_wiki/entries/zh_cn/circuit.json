@@ -1,0 +1,54 @@
+{
+  "id": "circuit",
+  "category": "components_rotors",
+  "order": 30,
+  "title": "电路板",
+  "summary": "由铁板、红石与 6 根绝缘铜质导线组装的基础控制元件，广泛用于 1 级机器、电动工具与机器升级插件。",
+  "icon": "mhera:circuit",
+  "tags": [
+    "电路板",
+    "红石",
+    "绝缘铜质导线"
+  ],
+  "item_bindings": [
+    "mhera:circuit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:circuit>是机电纪元最基础的电子控制件，由 1 块§<item;mhera:iron_plate>、2 份红石粉与 6 根§<item;mhera:insulated_copper_cable>合成（支持横向或纵向排布）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:circuit"
+            ],
+            [
+              "核心原料",
+              "绝缘铜质导线 ×6 与红石粉 ×2，外加铁板 ×1"
+            ],
+            [
+              "主要用途",
+              "基础加工机器与低压工具，以及机器升级模块和§<link;mhera:advanced_circuit#overview;高级电路板>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:circuit",
+          "title": "电路板合成配方"
+        }
+      ]
+    }
+  ]
+}

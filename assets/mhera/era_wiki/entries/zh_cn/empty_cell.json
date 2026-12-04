@@ -1,0 +1,88 @@
+{
+  "id": "empty_cell",
+  "category": "fluids_cells",
+  "order": 20,
+  "title": "基本液体单元与水熔岩单元",
+  "summary": "低成本水与熔岩专用 1,000 mB 容器（2 锡外壳夹 1 玻璃板产 4 枚），同时涵盖通用水/熔岩单元及拟态薄片。",
+  "icon": "mhera:empty_cell",
+  "tags": [
+    "基本液体单元",
+    "水单元",
+    "熔岩单元",
+    "地热"
+  ],
+  "item_bindings": [
+    "mhera:empty_cell",
+    "mhera:basic_water_cell",
+    "mhera:basic_lava_cell",
+    "mhera:water_cell",
+    "mhera:lava_cell",
+    "mhera:water_sheet",
+    "mhera:lava_sheet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:empty_cell>在同一水平行用 2 枚§<item;mhera:tin_casing>夹 1 块玻璃板合成，一次产出 4 枚，专用于低成本采集和输送普通水与熔岩。采集水源或熔岩源后分别变为§<item;mhera:basic_water_cell>和§<item;mhera:basic_lava_cell>；而使用§<item;mhera:fluid_cell>盛装时则对应§<item;mhera:water_cell>与§<item;mhera:lava_cell>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品分类",
+            "对应 ID 与用途"
+          ],
+          "rows": [
+            [
+              "基本系列",
+              "§<item;mhera:empty_cell>灌装为§<item;mhera:basic_water_cell>或§<item;mhera:basic_lava_cell>（排空返基本空壳）"
+            ],
+            [
+              "通用系列",
+              "§<item;mhera:fluid_cell>灌装为§<item;mhera:water_cell>或§<item;mhera:lava_cell>（兼容经典电解与水化合成）"
+            ],
+            [
+              "墙面拟态片",
+              "§<item;mhera:water_sheet>与§<item;mhera:lava_sheet>右击建筑泡沫墙可将其伪装为水或熔岩外观"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:empty_cell",
+          "title": "基本液体单元合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "水与熔岩单元系列",
+          "items": [
+            {
+              "item": "mhera:empty_cell"
+            },
+            {
+              "item": "mhera:basic_water_cell"
+            },
+            {
+              "item": "mhera:basic_lava_cell"
+            },
+            {
+              "item": "mhera:water_cell"
+            },
+            {
+              "item": "mhera:lava_cell"
+            },
+            {
+              "item": "mhera:water_sheet"
+            },
+            {
+              "item": "mhera:lava_sheet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

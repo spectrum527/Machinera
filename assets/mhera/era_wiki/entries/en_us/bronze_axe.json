@@ -1,0 +1,62 @@
+{
+  "id": "bronze_axe",
+  "category": "tools_weapons",
+  "order": 240,
+  "title": "Bronze Axe",
+  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "icon": "mhera:bronze_axe",
+  "tags": [
+    "bronze axe",
+    "bronze tool",
+    "bronze ingot"
+  ],
+  "item_bindings": [
+    "mhera:bronze_axe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_axe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for chopping timber and high-damage early melee."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Durability",
+              "350 uses (compared to 250 for iron)"
+            ],
+            [
+              "Mining speed / enchantability",
+              "6.0 / 14"
+            ],
+            [
+              "Target blocks",
+              "Logs and wooden blocks"
+            ],
+            [
+              "Attack damage",
+              "9 (0.9 attack speed)"
+            ],
+            [
+              "Anvil repair material",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_axe",
+          "title": "Bronze Axe recipe"
+        }
+      ]
+    }
+  ]
+}

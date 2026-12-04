@@ -1,0 +1,61 @@
+{
+  "id": "fluid_regulator",
+  "category": "pipes_attachments",
+  "order": 140,
+  "title": "流体流量调节机",
+  "summary": "低压供电定量供液装置，支持每秒脉冲输出最高 1,000 mB 与每刻连续输出最高 50 mB 两种模式。",
+  "icon": "mhera:fluid_regulator",
+  "tags": [
+    "logistics",
+    "fluid",
+    "regulator",
+    "流体流量调节机",
+    "定量供液",
+    "节流"
+  ],
+  "item_bindings": [
+    "mhera:fluid_regulator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与两种输出模式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_regulator> 是用于精确限制下游进液节奏的低压电动阀门，内置 1,000 mB 缓存槽与 10,000 EU 储电区，每次向正面推出液体消耗 10 EU（若正前方目标容器已满未能推入则不扣电）。常用于配合过热蒸汽发生机或化学反应池定量投料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "供电等级与缓存",
+              "LV（最大输入包 32 EU/t），储电 10,000 EU（含 1 格放电槽）"
+            ],
+            [
+              "内部液槽与输出面",
+              "1,000 mB，固定从机器正面主动推出流体"
+            ],
+            [
+              "模式 0：定时输出",
+              "每 20 刻（1 秒）向正面推出最多 1,000 mB，单次耗电 10 EU"
+            ],
+            [
+              "模式 1：连续输出",
+              "每 1 刻向正面推出最多 50 mB（上限 1,000 mB/s），每刻耗电 10 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_regulator",
+          "title": "流体流量调节机合成配方"
+        }
+      ]
+    }
+  ]
+}

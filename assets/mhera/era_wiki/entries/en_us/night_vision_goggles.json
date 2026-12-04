@@ -1,0 +1,58 @@
+{
+  "id": "night_vision_goggles",
+  "category": "armor_vehicles",
+  "order": 200,
+  "title": "Nightvision Goggles",
+  "summary": "Tier 1 head-mounted goggles storing 200,000 EU that spend 200 EU in light level 7 or below to grant 12 seconds of Night Vision.",
+  "icon": "mhera:night_vision_goggles",
+  "tags": [
+    "nightvision goggles",
+    "night vision",
+    "cave"
+  ],
+  "item_bindings": [
+    "mhera:night_vision_goggles"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:night_vision_goggles> provide hands-free visibility in caves and at night. When worn in the head slot at local brightness 7 or lower without an active Night Vision effect, they spend 200 EU to grant 240 ticks (12 seconds) of Night Vision."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "200,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 200 EU/t"
+            ],
+            [
+              "Activation threshold",
+              "Local raw brightness <= 7"
+            ],
+            [
+              "Cost and duration",
+              "200 EU per 240-tick (12 s) refresh"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:night_vision_goggles",
+          "title": "Nightvision Goggles recipe"
+        }
+      ]
+    }
+  ]
+}

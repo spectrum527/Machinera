@@ -1,0 +1,111 @@
+{
+  "id": "iron_cable",
+  "category": "cables",
+  "order": 40,
+  "title": "高压导线",
+  "summary": "由金属成型机制备的 4 级（EV，2,048 EU/p）铁基高压导线系列，最高包覆三层橡胶绝缘。",
+  "icon": "mhera:triple_insulated_iron_cable",
+  "tags": [
+    "iron_cable",
+    "hv_cable",
+    "triple_insulated_iron_cable",
+    "cable",
+    "ev",
+    "高压导线",
+    "3x绝缘高压导线"
+  ],
+  "item_bindings": [
+    "mhera:iron_cable",
+    "mhera:insulated_iron_cable",
+    "mhera:double_insulated_iron_cable",
+    "mhera:triple_insulated_iron_cable",
+    "mhera:iron_foam_cable",
+    "mhera:insulated_iron_foam_cable",
+    "mhera:double_insulated_iron_foam_cable",
+    "mhera:triple_insulated_iron_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "导线规格与绝缘层级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_cable> 及其三层橡胶绝缘变体承受高达 2,048 EU/p 的 4 级（EV）超高压电，每格损耗 0.8 EU。适合短距桥接 §<link;mhera:mfsu#overview;MFSU储电箱>、变压器与核反应堆，以及合成高级配电线材。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "线材变体",
+            "耐压上限",
+            "每格损耗",
+            "绝缘与合成用途"
+          ],
+          "rows": [
+            [
+              "高压导线",
+              "2,048 EU/p",
+              "0.8 EU",
+              "裸线通电会电击 4 格内生物，仅能由金属成型机加工"
+            ],
+            [
+              "绝缘 / 2x绝缘高压导线",
+              "2,048 EU/p",
+              "0.8 EU",
+              "包覆 1 至 2 层橡胶消除触电，支持 16 色油漆刷染色"
+            ],
+            [
+              "3x绝缘高压导线",
+              "2,048 EU/p",
+              "0.8 EU",
+              "包覆 3 层橡胶，用于合成超高压变压器、EU检测导线与EU分流导线"
+            ],
+            [
+              "对应四种泡沫高压导线",
+              "2,048 EU/p",
+              "0.8 EU",
+              "喷涂建筑泡沫形成实心墙体，消除触电并保持连接属性"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "成型机加工与绝缘合成",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "裸露的高压导线无法用板材切割剪刀手工剪出，必须使用 §<link;mhera:metal_former#overview;金属成型机> 的挤压模式（1 铁锭产 4 根）或切割模式（1 铁板产 4 根）制造。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（挤压）",
+          "inputs": [
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:iron_cable",
+              "count": 4
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:triple_insulated_iron_cable",
+          "title": "3x绝缘高压导线合成配方"
+        }
+      ]
+    }
+  ]
+}

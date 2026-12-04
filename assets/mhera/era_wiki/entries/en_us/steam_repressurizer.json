@@ -1,0 +1,65 @@
+{
+  "id": "steam_repressurizer",
+  "category": "heat_steam",
+  "order": 70,
+  "title": "Steam Re-Pressurizer",
+  "summary": "MV steam processor that expands 100 mB/t of Superheated Steam into 200 mB/t of regular Steam for 16 EU/t.",
+  "icon": "mhera:steam_repressurizer",
+  "tags": [
+    "steam_repressurizer",
+    "steam",
+    "superheated_steam",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:steam_repressurizer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:steam_repressurizer> is a Tier 2 (MV) processor that converts §<link;mhera:superheated_steam#overview;Superheated Steam> into twice the volume of standard §<link;mhera:steam#overview;Steam>, pushing up to 1,000 mB/t out its front face."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 2 (MV, up to 128 EU/p), 10,000 EU internal buffer"
+            ],
+            [
+              "Batch rate and power",
+              "Processes up to 100 mB/t of input gas at 16 EU per active tick"
+            ],
+            [
+              "Conversion ratio",
+              "Superheated Steam 1:2 into Steam (100 mB to 200 mB); regular Steam passes 1:1"
+            ],
+            [
+              "Fluid tanks",
+              "10,000 mB inlet tank, 10,000 mB Steam outlet tank"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting recipe",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_repressurizer",
+          "title": "Steam Re-Pressurizer crafting recipe"
+        }
+      ]
+    }
+  ]
+}

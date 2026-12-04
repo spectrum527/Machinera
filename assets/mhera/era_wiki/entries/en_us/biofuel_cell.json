@@ -1,0 +1,50 @@
+{
+  "id": "biofuel_cell",
+  "category": "fluids_cells",
+  "order": 240,
+  "title": "Biofuel Cell",
+  "summary": "Refined plant-fuel cell extracted from a Bio Cell and recoverable back into an empty Universal Fluid Cell.",
+  "icon": "mhera:biofuel_cell",
+  "tags": [
+    "biofuel cell",
+    "bio cell",
+    "renewable"
+  ],
+  "item_bindings": [
+    "mhera:biofuel_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:biofuel_cell> is produced by running a §<item;mhera:bio_cell> through an §<link;mhera:extractor#overview;Extractor>, and can be emptied back into a reusable §<item;mhera:fluid_cell>."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor from Bio Cell",
+          "inputs": [
+            {
+              "item": "mhera:bio_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:biofuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "rubber",
+  "category": "ores_metals_items",
+  "order": 160,
+  "title": "Rubber and Sticky Resin",
+  "summary": "Core electrical insulation material refined from Sticky Resin at 1x yield in a furnace, 3x in an Extractor, or 4x via creosote vulcanization.",
+  "icon": "mhera:rubber",
+  "tags": [
+    "rubber",
+    "sticky resin",
+    "insulation",
+    "extractor"
+  ],
+  "item_bindings": [
+    "mhera:rubber",
+    "mhera:resin"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:resin> is tapped from Rubber Trees or harvested from Sticky Reed crops and refined into §<item;mhera:rubber> to insulate cables and craft boots, Hazmat gear, and Heat Conductors. Upgrading from smelting to extraction and vulcanization quadruples yield per resin."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Process",
+            "Inputs",
+            "Yield"
+          ],
+          "rows": [
+            [
+              "Furnace smelting",
+              "1x §<item;mhera:resin>",
+              "1x §<item;mhera:rubber>"
+            ],
+            [
+              "§<link;mhera:extractor#overview;Extractor>",
+              "1x §<item;mhera:resin> (saplings and rubber logs also extract to 1x Rubber)",
+              "3x §<item;mhera:rubber>"
+            ],
+            [
+              "§<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> vulcanization",
+              "1x Sticky Resin + 1x Sulfur Dust + 200 mB Creosote (8 EU/t, 120 ticks)",
+              "4x §<item;mhera:rubber>"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor resin refining",
+          "inputs": [
+            {
+              "item": "mhera:resin",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:rubber",
+              "count": 3
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

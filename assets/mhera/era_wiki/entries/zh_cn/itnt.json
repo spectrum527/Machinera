@@ -1,0 +1,61 @@
+{
+  "id": "itnt",
+  "category": "nuclear_materials",
+  "order": 120,
+  "title": "工业TNT",
+  "summary": "引信 3 秒、爆炸威力 5.5 的工业炸药方块，同时用于压缩合成工业钻石与填装核弹外圈起爆药。",
+  "icon": "mhera:itnt",
+  "tags": [
+    "explosive",
+    "itnt",
+    "compressor",
+    "工业TNT",
+    "爆破",
+    "工业钻石"
+  ],
+  "item_bindings": [
+    "mhera:itnt"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与工业用途",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:itnt> 由 3 个原版 TNT 与 6 个燧石一次合成 4 个。放置后通入红石信号即可点燃，经过 60 游戏刻（3 秒）引信后产生威力 5.5 的爆炸（高于原版 TNT 的 4.0）。除工程爆破与充当 §<link;mhera:nuke#overview;核弹> 外围起爆药外，它也是在压缩机中压制煤球合成工业钻石的消耗品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单次合成产量",
+              "3×TNT 加 6×燧石合成 4×工业TNT"
+            ],
+            [
+              "激活方式",
+              "接收相邻红石信号时点燃"
+            ],
+            [
+              "引信时长",
+              "60 游戏刻（3 秒）"
+            ],
+            [
+              "爆炸威力",
+              "5.5"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:itnt",
+          "title": "工业TNT合成配方"
+        }
+      ]
+    }
+  ]
+}

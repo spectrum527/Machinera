@@ -1,0 +1,10 @@
+{
+  "id": "armor_vehicles",
+  "parent": "tools_armor",
+  "order": 30,
+  "icon": "mhera:quantum_chestplate",
+  "title": {
+    "zh_cn": "护甲、飞行器与船艇",
+    "en_us": "Armor, jetpacks, and boats"
+  }
+}

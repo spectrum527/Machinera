@@ -1,0 +1,71 @@
+{
+  "id": "jetpack",
+  "category": "armor_vehicles",
+  "order": 210,
+  "title": "Jetpack",
+  "summary": "Biogas-fueled flight pack holding 30,000 mB of Biogas, consuming 2 mB/t during normal thrust and 1 mB/t in hover mode.",
+  "icon": "mhera:jetpack",
+  "tags": [
+    "jetpack",
+    "biogas",
+    "flight"
+  ],
+  "item_bindings": [
+    "mhera:jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:jetpack> is a fluid-powered flight pack worn in the chest slot (or Curios back slot) that runs exclusively on §<link;mhera:biogas#overview;Biogas>. With a 30,000 mB tank, it spends 2 mB/t during normal climb thrust and 1 mB/t in hover mode."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:jetpack"
+            ],
+            [
+              "Accepted fuel",
+              "Biogas (mhera:biogas / #c:biogas)"
+            ],
+            [
+              "Tank capacity",
+              "30,000 mB"
+            ],
+            [
+              "Normal / hover consumption",
+              "2 mB/t / 1 mB/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:jetpack",
+          "title": "Jetpack recipe"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "title": "Fueling notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Produce Biogas from Biomass in a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> and fill the pack in a fluid canning machine.",
+            "Right-clicking with the pack in hand equips it directly when the chest armor slot is empty."
+          ]
+        }
+      ]
+    }
+  ]
+}

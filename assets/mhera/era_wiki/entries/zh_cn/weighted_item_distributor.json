@@ -1,0 +1,66 @@
+{
+  "id": "weighted_item_distributor",
+  "category": "pipes_attachments",
+  "order": 110,
+  "title": "高级物品分配机",
+  "summary": "无需供电的优先级物品分流器，由正面进料并按其余五面权重槽内的物品堆叠数量高低依序投递。",
+  "icon": "mhera:weighted_item_distributor",
+  "tags": [
+    "logistics",
+    "distributor",
+    "weighted",
+    "item",
+    "高级物品分配机",
+    "权重分流",
+    "优先级"
+  ],
+  "item_bindings": [
+    "mhera:weighted_item_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与权重排序机制",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:weighted_item_distributor> 不消耗电能，正面板固定为进料口（外部管道仅可从正面输入，槽位 25 装入 §<item;mhera:pulling_upgrade> 时还会每 8 刻主动从正前方容器拉取最多 16 个物品）。槽位 18 至 23 对应六个方向的权重设定，以槽内放置的任意物品数量（1 至 64）代表该非正面的投递优先级。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "电力需求",
+              "0 EU/t"
+            ],
+            [
+              "进料方向与主动抽入",
+              "固定为正面；槽位 25 安装抽入升级后每 8 刻从正面拉取最多 16 个物品"
+            ],
+            [
+              "单次分发周期与批量",
+              "每 8 游戏刻从首个非空缓存槽分发最多 16 个物品"
+            ],
+            [
+              "权重优先级规则",
+              "按各非正面方向槽（18 至 23）的物品数量从高到低依次尝试投递"
+            ],
+            [
+              "零权重默认出口",
+              "若其余五面权重槽全空，默认向正后方（正面反方向）推出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weighted_item_distributor",
+          "title": "高级物品分配机合成配方"
+        }
+      ]
+    }
+  ]
+}

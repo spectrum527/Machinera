@@ -1,0 +1,61 @@
+{
+  "id": "manual_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 70,
+  "title": "Manual Kinetic Generator",
+  "summary": "Hand-cranked emergency kinetic source generating 40 KU (10 EU) per right-click.",
+  "icon": "mhera:manual_kinetic_generator",
+  "tags": [
+    "manual_kinetic_generator",
+    "manual",
+    "crank",
+    "ku"
+  ],
+  "item_bindings": [
+    "mhera:manual_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:manual_kinetic_generator> is a fuel-free hand crank for bootstrapping or testing kinetic setups. Right-clicking the block stores Kinetic Units (KU) and feeds them out its front shaft into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Output per right-click",
+              "40 KU (10 EU through a Kinetic Generator)"
+            ],
+            [
+              "Internal KU buffer",
+              "120 KU maximum (30 EU)"
+            ],
+            [
+              "Click cooldown",
+              "5 ticks (0.25 seconds) between cranks"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting recipe",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:manual_kinetic_generator",
+          "title": "Manual Kinetic Generator crafting recipe"
+        }
+      ]
+    }
+  ]
+}

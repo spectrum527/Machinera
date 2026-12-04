@@ -1,0 +1,90 @@
+{
+  "id": "industrial_diamond",
+  "category": "ores_metals_items",
+  "order": 190,
+  "title": "高压合成与工业钻石",
+  "summary": "通过 64 份煤粉经两级压缩为人造钻石的合成路线，产出的工业钻石与天然钻石等价用于钻头与钻石粉加工。",
+  "icon": "mhera:industrial_diamond",
+  "tags": [
+    "工业钻石",
+    "煤球",
+    "压缩煤球",
+    "煤块"
+  ],
+  "item_bindings": [
+    "mhera:industrial_diamond",
+    "mhera:coal_ball",
+    "mhera:coal_block",
+    "mhera:coal_chunk"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "基地煤炭充裕而天然钻石短缺时，可通过高压碳结晶产线人工制造§<item;mhera:industrial_diamond>。每枚工业钻石累计消耗 64 份§<item;mhera:coal_dust>、8 枚燧石与 1 块黑曜石（或铁块、砖块）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "阶段",
+            "输入配方",
+            "产出物"
+          ],
+          "rows": [
+            [
+              "第 1 步（工作台）",
+              "8 份煤粉围绕 1 枚燧石",
+              "§<item;mhera:coal_ball> ×1"
+            ],
+            [
+              "第 2 步（压缩机）",
+              "压制 1 枚煤球",
+              "§<item;mhera:coal_block> ×1"
+            ],
+            [
+              "第 3 步（工作台）",
+              "8 枚压缩煤球围绕 1 块黑曜石/砖块/铁块",
+              "§<item;mhera:coal_chunk> ×1"
+            ],
+            [
+              "第 4 步（压缩机）",
+              "高压压制 1 枚煤块",
+              "§<item;mhera:industrial_diamond> ×1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_ball",
+          "title": "煤球合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_chunk",
+          "title": "煤块合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "人造钻石合成链",
+          "items": [
+            {
+              "item": "mhera:industrial_diamond"
+            },
+            {
+              "item": "mhera:coal_ball"
+            },
+            {
+              "item": "mhera:coal_block"
+            },
+            {
+              "item": "mhera:coal_chunk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

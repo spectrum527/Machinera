@@ -1,0 +1,76 @@
+{
+  "id": "fertilizer",
+  "category": "ores_metals_items",
+  "order": 240,
+  "title": "Plantball, Bio Chaff, and Fertilizer",
+  "summary": "Organic processing chain turning leaves, saplings, crops, and weeds into Biomass feedstock and crop-plot Fertilizer.",
+  "icon": "mhera:fertilizer",
+  "tags": [
+    "fertilizer",
+    "plantball",
+    "bio chaff",
+    "biomass"
+  ],
+  "item_bindings": [
+    "mhera:fertilizer",
+    "mhera:plant_ball",
+    "mhera:compressed_plants",
+    "mhera:bio_chaff"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Surplus leaves, saplings, seeds, crops, and weeds craft into §<item;mhera:plant_ball> or macerate into §<item;mhera:bio_chaff>. Bio Chaff enriches water into §<link;mhera:biomass#overview;Biomass> (which yields §<item;mhera:fertilizer> as a Fermentation byproduct) or macerates once more into Dirt."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Production and use"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:plant_ball> / §<item;mhera:compressed_plants>",
+              "8x plant items in a ring craft Plantball; compresses into Compressed Plants or Bio Cells"
+            ],
+            [
+              "§<item;mhera:bio_chaff>",
+              "Macerate 1x Plantball, 4x saplings, 8x leaves/crops, 16x seeds, or 32x Weed; enriches 1,000 mB Water into 1,000 mB Biomass"
+            ],
+            [
+              "§<item;mhera:fertilizer>",
+              "Adds +100 nutrients to a Crop Stick plot (when nutrients <= 100) by hand or via Crop-Matron; crafted from Scrap/Bone Meal/Ashes or produced in Fermenter and Chemical Reaction Pool"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fertilizer",
+          "title": "Fertilizer recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Organic and fertilizer items",
+          "items": [
+            {
+              "item": "mhera:fertilizer"
+            },
+            {
+              "item": "mhera:plant_ball"
+            },
+            {
+              "item": "mhera:compressed_plants"
+            },
+            {
+              "item": "mhera:bio_chaff"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

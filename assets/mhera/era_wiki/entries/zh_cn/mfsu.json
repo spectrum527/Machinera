@@ -1,0 +1,81 @@
+{
+  "id": "mfsu",
+  "category": "energy_storage",
+  "order": 40,
+  "title": "MFSU储电箱",
+  "summary": "容量 40,000,000 EU、单包 2,048 EU/p 的 4 级（EV）高级蓄电方块，含经典 MFSU 储电箱说明。",
+  "icon": "mhera:mfsu",
+  "tags": [
+    "mfsu",
+    "classic_mfsu",
+    "storage",
+    "ev",
+    "hv",
+    "lapotron",
+    "MFSU储电箱",
+    "经典MFSU",
+    "超高压"
+  ],
+  "item_bindings": [
+    "mhera:mfsu",
+    "mhera:classic_mfsu"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "标准型与经典型参数对比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mfsu> 是最高等级的 4 级（EV）电网储能装置，用于缓冲核反应堆、高级光伏阵列与 UU 物质产线，并可为 §<link;mhera:lapotron_crystal#overview;兰波顿水晶> 及量子盔甲充电。另有基于经典 MFE 升级合成的 §<item;mhera:classic_mfsu>，对应传统 3 级（512 EU/p、10,000,000 EU）规格。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "型号",
+            "电压等级与包上限",
+            "最大蓄电量",
+            "物品槽支持等级"
+          ],
+          "rows": [
+            [
+              "MFSU储电箱 (mhera:mfsu)",
+              "4 级 (EV)，2,048 EU/p",
+              "40,000,000 EU",
+              "1 至 4 级充放电"
+            ],
+            [
+              "经典 MFSU 储电箱 (mhera:classic_mfsu)",
+              "3 级 (HV)，512 EU/p",
+              "10,000,000 EU",
+              "1 至 3 级充放电"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方与输电要求",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:mfsu",
+          "title": "MFSU储电箱合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_mfsu",
+          "title": "经典 MFSU 储电箱合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "标准 MFSU储电箱正面每刻发出 2,048 EU/p 数据包，主干线建议使用低损耗的 §<link;mhera:glass_fibre_cable#overview;玻璃纤维导线> 或 §<link;mhera:iron_cable#overview;3x绝缘高压导线>。",
+            "向普通工业机器供电前，需依次通过 §<link;mhera:hv_transformer#overview;高压变压器>、§<link;mhera:mv_transformer#overview;中压变压器> 与 §<link;mhera:lv_transformer#overview;低压变压器> 降压，或在目标机器内配置足够数量的 §<link;mhera:transformer_upgrade#overview;高压升级>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

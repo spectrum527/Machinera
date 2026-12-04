@@ -1,0 +1,61 @@
+{
+  "id": "weighted_fluid_distributor",
+  "category": "pipes_attachments",
+  "order": 130,
+  "title": "Weighted fluid distributor",
+  "summary": "Unpowered 1,000 mB priority fluid router that intakes on its front face and feeds the other five faces from priority 7 down to 0.",
+  "icon": "mhera:weighted_fluid_distributor",
+  "tags": [
+    "logistics",
+    "fluid",
+    "weighted",
+    "distributor",
+    "高级流体分配机",
+    "流体优先级"
+  ],
+  "item_bindings": [
+    "mhera:weighted_fluid_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and priority levels",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:weighted_fluid_distributor> runs without EU and holds a 1,000 mB buffer. Fluid enters through the front face, while each of the remaining five faces can be cycled through priority levels 0 to 7 in the menu. Every tick it pushes fluid to priority-7 faces first and steps down toward 0 only after higher-priority targets fill up, which handles primary loop top-up and overflow routing."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power draw and tank",
+              "0 EU/t, 1,000 mB internal tank"
+            ],
+            [
+              "Intake face",
+              "Front face"
+            ],
+            [
+              "Priority settings",
+              "0 to 7 per non-front face (7 highest, 0 lowest)"
+            ],
+            [
+              "Maximum throughput",
+              "Up to 1,000 mB/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weighted_fluid_distributor",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

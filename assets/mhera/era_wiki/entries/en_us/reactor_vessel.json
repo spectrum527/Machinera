@@ -1,0 +1,78 @@
+{
+  "id": "reactor_vessel",
+  "category": "reactor_blocks",
+  "order": 30,
+  "title": "Reactor pressure vessel",
+  "summary": "Structural casing block used to build the 5x5x5 outer shell of a fluid-cooled nuclear reactor.",
+  "icon": "mhera:reactor_vessel",
+  "tags": [
+    "nuclear",
+    "vessel",
+    "fluid",
+    "压力容器",
+    "流体反应堆",
+    "外壳"
+  ],
+  "item_bindings": [
+    "mhera:reactor_vessel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and multiblock layout",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:reactor_vessel> forms the outer containment wall of a fluid-mode nuclear reactor. Around a §<item;mhera:nuclear_reactor> fitted with all six §<item;mhera:reactor_chamber> blocks at offset (0, 0, 0), every block at Chebyshev distance 2 (all 98 positions of the 5x5x5 outer shell) must be occupied by pressure vessel blocks or reactor ports."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Structure parameter",
+            "Requirement"
+          ],
+          "rows": [
+            [
+              "Outer shell dimensions",
+              "5x5x5 hollow cube (98 boundary block positions)"
+            ],
+            [
+              "Interior requirement",
+              "1 Nuclear Reactor at center + 6 attached Reactor Chambers"
+            ],
+            [
+              "Compatible port blocks",
+              "Reactor Access Hatch, Reactor Fluid Port, Reactor Redstone Port"
+            ],
+            [
+              "Shared wall rule",
+              "Ports reject shells containing more than one fluid reactor core"
+            ],
+            [
+              "Crafting yield",
+              "4 blocks per craft from 5 Lead Plates and 4 Stone"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_vessel",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "title": "Assembly and shell integrity",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Edges and corners of the 5x5x5 shell are checked along with the faces, and any boundary block may be replaced with a §<item;mhera:reactor_access_hatch>, §<item;mhera:reactor_fluid_port>, or §<item;mhera:reactor_redstone_port>.",
+            "If any block of the shell is broken or unloaded, the reactor leaves fluid mode on its next cycle check and detaches all port inventories."
+          ]
+        }
+      ]
+    }
+  ]
+}

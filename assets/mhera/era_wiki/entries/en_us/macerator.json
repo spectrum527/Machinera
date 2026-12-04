@@ -1,0 +1,105 @@
+{
+  "id": "macerator",
+  "category": "ore_material_machines",
+  "order": 40,
+  "title": "Macerator",
+  "summary": "Tier 1 (LV) crushing machine that doubles raw ores into crushed ores at 2 EU/t over 300 ticks.",
+  "icon": "mhera:macerator",
+  "tags": [
+    "macerator",
+    "crushing",
+    "ore doubling",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:macerator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:macerator> is the primary Tier 1 (LV, 32 EU/t packet limit) ore-crushing and grinding processor in Machinera. It grinds 1 raw metal item into 2 crushed ores, doubling ingot yield before optional purification in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> and §<link;mhera:centrifuge#overview;Thermal Centrifuge>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "2 EU/t"
+            ],
+            [
+              "Base duration",
+              "300 ticks (15.0 s, 600 EU per operation)"
+            ],
+            [
+              "Internal buffer",
+              "1,200 EU (600 EU reserve + 600 EU cycle)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:macerator",
+          "title": "Macerator recipe"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Representative crushing recipes",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "Macerator",
+          "inputs": [
+            {
+              "item": "minecraft:raw_iron",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:crushed_iron",
+              "count": 2
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Raw iron, gold, copper, tin, lead, silver, and uranium yield 2 crushed ores each. Silk-touched ore blocks use weighted rolls (iron, gold, tin, lead, and uranium ores roll 2 raw ore 60% of the time, 3 raw ore 20%, and 4 raw ore 20%).",
+            "Grinds coal into §<item;mhera:coal_dust>, cobblestone into sand, gravel into flint, and ingots or dense plates back into metal dusts.",
+            "Pulverizes plant matter (8 crops or leaves, 4 saplings, 1 §<item;mhera:plant_ball>, or 32 §<item;mhera:weed>) into §<item;mhera:bio_chaff>, and grinds poisonous potatoes or spider eyes into §<item;mhera:grin_powder>."
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Wrench removal",
+          "text": "Mining a Macerator with a pickaxe drops a §<item;mhera:machine>. Click the center hitbox with a §<item;mhera:wrench> or §<item;mhera:electric_wrench> to recover the Macerator intact."
+        }
+      ]
+    }
+  ]
+}

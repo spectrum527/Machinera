@@ -1,0 +1,67 @@
+{
+  "id": "solar_distiller",
+  "category": "heat_steam",
+  "order": 90,
+  "title": "Solar Distiller",
+  "summary": "Zero-EU daylight purifier converting 1 mB of Water into 1 mB of Distilled Water every 64 ticks.",
+  "icon": "mhera:solar_distiller",
+  "tags": [
+    "solar_distiller",
+    "distilled_water",
+    "solar",
+    "water"
+  ],
+  "item_bindings": [
+    "mhera:solar_distiller"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:solar_distiller> purifies ordinary Water into §<link;mhera:distilled_water#overview;Distilled Water> using sunlight with zero EU consumption. Under clear daytime sky light with no block obstructing the space above it, it distills 1 mB every 64 ticks (3.2 seconds)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power cost",
+              "0 EU (requires clear daytime and unobstructed sky above)"
+            ],
+            [
+              "Distillation rate",
+              "1 mB Water to 1 mB Distilled Water every 64 ticks"
+            ],
+            [
+              "Fluid tanks",
+              "10,000 mB Water inlet tank, 10,000 mB Distilled Water outlet tank (pushes out front)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and boiler supply",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:solar_distiller",
+          "title": "Solar Distiller crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Connect an array of Solar Distillers to a storage tank to supply §<link;mhera:steam_generator#overview;Steam Boilers> and Coolant canning lines with scale-free Distilled Water."
+          ]
+        }
+      ]
+    }
+  ]
+}

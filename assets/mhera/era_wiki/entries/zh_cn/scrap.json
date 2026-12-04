@@ -1,0 +1,60 @@
+{
+  "id": "scrap",
+  "category": "ores_metals_items",
+  "order": 230,
+  "title": "废料与废料盒",
+  "summary": "回收机处理多余杂物产出的再生颗粒，可为物质生成机提供 6 倍能量催化加速，或合成为废料盒抽取随机物资。",
+  "icon": "mhera:scrap",
+  "tags": [
+    "废料",
+    "废料盒",
+    "物质生成机",
+    "催化剂"
+  ],
+  "item_bindings": [
+    "mhera:scrap",
+    "mhera:scrap_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:scrap>由§<link;mhera:recycler#overview;回收机>粉碎非黑名单方块与杂物概率产出。9 份废料可合成为 1 个§<item;mhera:scrap_box>，既能作为高密度催化剂直接投入物质生成机，也能手持右击或装入原版发射器随机开出矿粉与原矿，或食物、橡胶与钻石。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "应用方式",
+            "具体数值"
+          ],
+          "rows": [
+            [
+              "§<link;mhera:matter_generator#overview;物质生成机>催化值",
+              "单份废料提供 150,000 点放大值；单个废料盒提供 1,350,000 点放大值"
+            ],
+            [
+              "UU 能量节电效果",
+              "有催化值时每输入 1 EU 额外赠送 5 EU 进度（单 mB UU 净耗电从 1,000,000 EU 降至约 166,667 EU）"
+            ],
+            [
+              "合成肥料",
+              "废料可与骨粉等无序合成为农业§<item;mhera:fertilizer>"
+            ],
+            [
+              "开盒抽奖",
+              "手持右击或由发射器激活，从内置战利品池随机抽取 1 项物品"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:scrap_box",
+          "title": "废料盒合成配方"
+        }
+      ]
+    }
+  ]
+}

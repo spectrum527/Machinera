@@ -1,0 +1,80 @@
+{
+  "id": "mfe",
+  "category": "energy_storage",
+  "order": 30,
+  "title": "MFE储电箱",
+  "summary": "容量 4,000,000 EU 的 3 级（HV）高压蓄电方块，同时收录 600,000 EU 的经典 MFE 储电箱。",
+  "icon": "mhera:mfe",
+  "tags": [
+    "mfe",
+    "classic_mfe",
+    "storage",
+    "hv",
+    "mv",
+    "MFE储电箱",
+    "经典MFE",
+    "高压"
+  ],
+  "item_bindings": [
+    "mhera:mfe",
+    "mhera:classic_mfe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "标准型与经典型参数对比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mfe> 是中后期工厂常用的 3 级（HV）大容量蓄电中心，可为 §<link;mhera:energy_crystal#overview;能量水晶> 与纳米盔甲充电。模组同时提供无序转换得到的 §<item;mhera:classic_mfe>，保留传统 2 级（128 EU/p、600,000 EU）规格。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "型号",
+            "电压等级与包上限",
+            "最大蓄电量",
+            "物品槽支持等级"
+          ],
+          "rows": [
+            [
+              "MFE储电箱 (mhera:mfe)",
+              "3 级 (HV)，512 EU/p",
+              "4,000,000 EU",
+              "1 至 3 级充放电"
+            ],
+            [
+              "经典 MFE 储电箱 (mhera:classic_mfe)",
+              "2 级 (MV)，128 EU/p",
+              "600,000 EU",
+              "1 至 2 级充放电"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方与配线说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:mfe",
+          "title": "MFE储电箱合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_mfe",
+          "title": "经典 MFE 储电箱转换配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "两种型号均仅由带圆点正面对外发包，其余五面接收输入，并支持全部 7 档红石模式（潜行空手右键或界面按钮切换）。",
+            "标准 MFE储电箱输出 512 EU/p 高压包，需配 §<link;mhera:gold_cable#overview;2x绝缘金质导线> 或 §<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>，并经由 §<link;mhera:mv_transformer#overview;中压变压器> 与 §<link;mhera:lv_transformer#overview;低压变压器> 逐级降压后接入产线。"
+          ]
+        }
+      ]
+    }
+  ]
+}

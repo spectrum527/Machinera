@@ -1,0 +1,92 @@
+{
+  "id": "iron_plate",
+  "category": "ores_metals_items",
+  "order": 70,
+  "title": "铁矿粉碎与板材外壳",
+  "summary": "原版铁矿的粉碎水洗与热能离心提纯链（离心副产小撮金粉），涵盖板材、致密板与外壳型材。",
+  "icon": "mhera:iron_plate",
+  "tags": [
+    "铁板",
+    "铁粉",
+    "粉碎铁矿石",
+    "洗矿"
+  ],
+  "item_bindings": [
+    "mhera:crushed_iron",
+    "mhera:purified_iron",
+    "mhera:iron_dust",
+    "mhera:small_iron_dust",
+    "mhera:iron_plate",
+    "mhera:dense_iron_plate",
+    "mhera:iron_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将原版铁矿石或粗铁送入打粉机可得 2 份粉碎铁矿石，再依次经过洗矿机与热能离心机可额外回收本金属小撮粉与异种金属副产物，并可加工为板材、致密板与外壳用于基础机械外壳与空燃料棒，以及铁栅栏、工业货币和高炉炼钢。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "工序",
+            "输入与条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "打粉机",
+              "1 份粗铁或铁矿石",
+              "§<item;mhera:crushed_iron> ×2"
+            ],
+            [
+              "洗矿机",
+              "粉碎铁矿石 + 100 mB 水",
+              "§<item;mhera:purified_iron> ×1 + §<item;mhera:small_iron_dust> ×2 + 石粉 ×1"
+            ],
+            [
+              "热能离心机",
+              "纯净粉碎铁矿石（最低温度 1,500）",
+              "§<item;mhera:iron_dust> ×1 + §<item;mhera:small_gold_dust> ×1"
+            ],
+            [
+              "成型与压密",
+              "铁锭碾压成板；9 板压制致密板；1 板碾压 2 外壳",
+              "§<item;mhera:iron_plate> / §<item;mhera:dense_iron_plate> / §<item;mhera:iron_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "铁系加工产物",
+          "items": [
+            {
+              "item": "mhera:crushed_iron"
+            },
+            {
+              "item": "mhera:purified_iron"
+            },
+            {
+              "item": "mhera:iron_dust"
+            },
+            {
+              "item": "mhera:small_iron_dust"
+            },
+            {
+              "item": "mhera:iron_plate"
+            },
+            {
+              "item": "mhera:dense_iron_plate"
+            },
+            {
+              "item": "mhera:iron_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

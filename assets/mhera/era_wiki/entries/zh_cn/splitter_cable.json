@@ -1,0 +1,75 @@
+{
+  "id": "splitter_cable",
+  "category": "cables",
+  "order": 70,
+  "title": "EU分流导线",
+  "summary": "由红石信号控制通断的 5 级（8,192 EU/p）常开型电网开关导线。",
+  "icon": "mhera:splitter_cable",
+  "tags": [
+    "splitter_cable",
+    "cable",
+    "redstone",
+    "switch",
+    "iv",
+    "EU分流导线",
+    "开关"
+  ],
+  "item_bindings": [
+    "mhera:splitter_cable",
+    "mhera:splitter_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "通断极性与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:splitter_cable> 是受红石信号控制的 5 级（IV）线路开关导线。它采用常开继电器逻辑：收到外部红石信号时接通导电，无红石信号时断开EU传输。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "5 级 (IV)，最高 8,192 EU/p，无触电伤害"
+            ],
+            [
+              "每格线路损耗",
+              "0.5 EU/格（仅在导通输电时计入路径损耗）"
+            ],
+            [
+              "红石控制极性",
+              "有红石信号 = 导通输电；无红石信号 = 切断线路"
+            ],
+            [
+              "泡沫变体",
+              "喷涂建筑泡沫可转为隐蔽式 §<item;mhera:splitter_foam_cable>"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与配电控制",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:splitter_cable",
+          "title": "EU分流导线合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "在导线旁放置拉杆即可手动合闸或拉闸，也可配合储电箱的红石输出模式在主电网充裕时自动接通高耗能支路（如物质生成机）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

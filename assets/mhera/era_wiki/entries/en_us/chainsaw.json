@@ -1,0 +1,76 @@
+{
+  "id": "chainsaw",
+  "category": "tools_weapons",
+  "order": 110,
+  "title": "Chainsaw",
+  "summary": "Tier 1 electric axe and melee weapon holding 30,000 EU, cutting wood and leaves at speed 12.0 and dealing 10 melee damage.",
+  "icon": "mhera:chainsaw",
+  "tags": [
+    "chainsaw",
+    "axe",
+    "leaves",
+    "melee"
+  ],
+  "item_bindings": [
+    "mhera:chainsaw"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:chainsaw> is a Tier 1 powered axe and close-combat tool. While charged with at least 100 EU, it fells logs and clears leaves at speed 12.0 and deals 10 base damage on main-hand melee hits."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "30,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "Supported blocks / speed",
+              "Axe-mineable blocks and leaves / 12.0"
+            ],
+            [
+              "Cost per block or melee hit",
+              "100 EU"
+            ],
+            [
+              "Powered melee damage / speed",
+              "10 damage / 1.6 attacks per second"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chainsaw",
+          "title": "Chainsaw recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Cutting and combat rules",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Holds enough charge for 300 block breaks or damaging hits.",
+            "Spends 100 EU on melee attacks only after the server confirms health damage on the target."
+          ]
+        }
+      ]
+    }
+  ]
+}

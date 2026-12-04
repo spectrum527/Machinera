@@ -1,0 +1,67 @@
+{
+  "id": "steam",
+  "category": "fluids_cells",
+  "order": 60,
+  "title": "Steam",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:steam_cell",
+  "tags": [
+    "steam",
+    "steam cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:steam_cell",
+    "mhera:steam_bucket",
+    "mhera:steam"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pressurized 420 K working gas generated in a Steam Boiler above 20,000 heat (1 mB water yields 100 mB Steam), a Steam Re-Pressurizer, or the Chemical Reaction Pool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Drives a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> at 100 mB/t for 200 KU/t, condenses back into Distilled Water inside a Condenser, and feeds catalytic Biogas cracking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:steam_cell>, §<item;mhera:steam_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "420 K / 300 (density -800)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Steam containers",
+          "items": [
+            {
+              "item": "mhera:steam_cell"
+            },
+            {
+              "item": "mhera:steam_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

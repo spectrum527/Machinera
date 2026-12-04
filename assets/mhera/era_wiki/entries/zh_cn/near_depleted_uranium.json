@@ -1,0 +1,57 @@
+{
+  "id": "near_depleted_uranium",
+  "category": "nuclear_materials",
+  "order": 80,
+  "title": "接近枯竭的铀与重新浓缩的铀",
+  "summary": "铀锭直接增殖路线的首尾中间体，通过反应堆中子辐照将 1 块铀锭培育为 8 根燃料棒原料。",
+  "icon": "mhera:re_enriched_uranium",
+  "tags": [
+    "nuclear",
+    "breeder",
+    "uranium",
+    "接近枯竭的铀",
+    "重新浓缩的铀",
+    "增殖"
+  ],
+  "item_bindings": [
+    "mhera:near_depleted_uranium",
+    "mhera:re_enriched_uranium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与增殖转化链",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:near_depleted_uranium> 由中央 1 块 §<item;mhera:uranium_ingot> 围绕 8 个 §<item;mhera:empty_cell> 合成（单次产出 1 个，注意配方为 1 锭配 8 空单元合成 1 份近枯竭铀）。将其与煤粉合成为 §<link;mhera:depleted_isotope_fuel_rod#overview;近衰变铀棒> 并在核反应堆内累积满 10,000 点中子进度，即原位转化为 §<item;mhera:re_enriched_uranium>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品名称",
+            "背包辐射时长与等级",
+            "获取与下游去向"
+          ],
+          "rows": [
+            [
+              "接近枯竭的铀",
+              "300 刻（15 秒），等级 100",
+              "1×铀锭 + 8×空单元合成；配煤粉制成近衰变铀棒"
+            ],
+            [
+              "重新浓缩的铀",
+              "600 刻（30 秒），等级 100",
+              "近衰变铀棒在堆内满 10,000 进度生成；配煤粉制成燃料棒(铀)或合成经典核弹"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:near_depleted_uranium",
+          "title": "接近枯竭的铀合成配方"
+        }
+      ]
+    }
+  ]
+}

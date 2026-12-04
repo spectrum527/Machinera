@@ -1,0 +1,71 @@
+{
+  "id": "jetpack_attachment_plate",
+  "category": "armor_vehicles",
+  "order": 230,
+  "title": "Jetpack Attachment Plate",
+  "summary": "Mounting plate that combines an Electric Jetpack onto a chestplate while recovering the jetpack if a durability chestplate breaks.",
+  "icon": "mhera:jetpack_attachment_plate",
+  "tags": [
+    "jetpack attachment plate",
+    "chestplate",
+    "mount"
+  ],
+  "item_bindings": [
+    "mhera:jetpack_attachment_plate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:jetpack_attachment_plate> attaches an §<item;mhera:electric_jetpack> onto a chestplate so you keep chest protection while flying. Combine one unmounted chestplate, one attachment plate, and one Electric Jetpack in a crafting grid to install the 30,000 EU flight module."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:jetpack_attachment_plate"
+            ],
+            [
+              "Mounting recipe",
+              "Any unmounted chestplate + Jetpack Attachment Plate + Electric Jetpack"
+            ],
+            [
+              "Mounted flight tank",
+              "30,000 EU tracked separately (accepts Tier 1+ charging)"
+            ],
+            [
+              "Break recovery",
+              "Returns the standalone Electric Jetpack with its remaining EU if a durability chestplate breaks"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:jetpack_attachment_plate",
+          "title": "Jetpack Attachment Plate recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Charging and recovery",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "On powered NanoSuit or QuantumSuit chestplates, chargers fill both the armor buffer and the 30,000 EU flight unit; Tier 1 chargers still recharge the flight unit on any mounted chestplate.",
+            "If a standard durability chestplate breaks from combat wear, the standalone Electric Jetpack is returned to your inventory or dropped at your feet."
+          ]
+        }
+      ]
+    }
+  ]
+}

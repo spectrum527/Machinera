@@ -1,0 +1,67 @@
+{
+  "id": "hot_water",
+  "category": "fluids_cells",
+  "order": 50,
+  "title": "Hot Water",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:hot_water_cell",
+  "tags": [
+    "hot water",
+    "hot water cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:hot_water_cell",
+    "mhera:hot_water_bucket",
+    "mhera:hot_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Warm 350 K water discharged at 1 mB/t by the Stirling Kinetic Generator (converting 3 HU and 1 mB Water into 12 KU and 1 mB Hot Water) and produced alongside Heavy Water enrichment and catalytic Biogas cracking."
+        },
+        {
+          "type": "paragraph",
+          "text": "Exported from the bottom port of the Stirling Kinetic Generator into tanks or fluid pipes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:hot_water_cell>, §<item;mhera:hot_water_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "350 K / 1,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Hot Water containers",
+          "items": [
+            {
+              "item": "mhera:hot_water_cell"
+            },
+            {
+              "item": "mhera:hot_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

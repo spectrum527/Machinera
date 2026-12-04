@@ -1,0 +1,79 @@
+{
+  "id": "nano_saber",
+  "category": "tools_weapons",
+  "order": 130,
+  "title": "纳米剑",
+  "summary": "可开关能量刃的 3 级近战武器，容量 160,000 EU，激活状态下附加 20 点攻击伤害加成。",
+  "icon": "mhera:nano_saber",
+  "tags": [
+    "纳米剑",
+    "近战武器",
+    "高频能量刃"
+  ],
+  "item_bindings": [
+    "mhera:nano_saber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:nano_saber>是 Tier 3 高压近战武器，储电上限 160,000 EU。右击可切换能量刃启停状态，激活且存电不少于 400 EU 时主手攻击伤害加成由关闭态的 +4 提升至 +20（总基础伤害 21 点）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "160,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 3 (HV) / 500 EU/t"
+            ],
+            [
+              "激活最低电量",
+              "16 EU"
+            ],
+            [
+              "待机维持耗电",
+              "每 16 刻消耗 64 EU（等效 4 EU/t）"
+            ],
+            [
+              "单次有效命中耗电",
+              "400 EU"
+            ],
+            [
+              "主手伤害加成",
+              "关闭态 +4 / 激活供电态 +20（攻速修正 -3.0）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:nano_saber",
+          "title": "纳米剑合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "使用要点",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "能量刃开启期间即使存放在物品栏内也会每 16 刻消耗 64 EU，脱离战斗后请及时右击关闭。",
+            "电量耗尽无法支付待机或挥砍费用时，纳米剑会自动退回关闭状态。"
+          ]
+        }
+      ]
+    }
+  ]
+}

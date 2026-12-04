@@ -1,0 +1,75 @@
+{
+  "id": "diamond_dust",
+  "category": "ores_metals_items",
+  "order": 130,
+  "title": "宝石与末影粉尘",
+  "summary": "由钻石、绿宝石与末影珍珠经打粉机研磨得到的精细粉末，涵盖能量水晶粉配制及作物提纯途径。",
+  "icon": "mhera:diamond_dust",
+  "tags": [
+    "钻石粉",
+    "绿宝石粉",
+    "末影珍珠粉",
+    "鲍勃叔叔浆果"
+  ],
+  "item_bindings": [
+    "mhera:diamond_dust",
+    "mhera:small_diamond_dust",
+    "mhera:emerald_dust",
+    "mhera:small_emerald_dust",
+    "mhera:ender_pearl_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "原版钻石、绿宝石与末影珍珠均可在§<link;mhera:macerator#overview;打粉机>中研磨为对应粉尘。其中§<item;mhera:diamond_dust>是调制§<item;mhera:energium_dust>的必需原料；§<item;mhera:small_emerald_dust>还可由杂交作物产物§<item;mhera:bobs_yer_uncle_ranks_berry>在提取机中萃取获得。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "主要来源与用途"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:diamond_dust> / 小撮",
+              "打粉机粉碎钻石（或工业钻石）；与红石粉合成能量水晶粉"
+            ],
+            [
+              "§<item;mhera:emerald_dust> / 小撮",
+              "打粉机粉碎绿宝石，或提取机处理鲍勃叔叔浆果得小撮绿宝石粉"
+            ],
+            [
+              "§<item;mhera:ender_pearl_dust>",
+              "打粉机粉碎末影珍珠，用于高级传送与电子元件加工"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "宝石与末影粉尘",
+          "items": [
+            {
+              "item": "mhera:diamond_dust"
+            },
+            {
+              "item": "mhera:small_diamond_dust"
+            },
+            {
+              "item": "mhera:emerald_dust"
+            },
+            {
+              "item": "mhera:small_emerald_dust"
+            },
+            {
+              "item": "mhera:ender_pearl_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "heavy_water",
+  "category": "fluids_cells",
+  "order": 140,
+  "title": "重水",
+  "summary": "由蒸馏水与氢气在化学反应池反应浓缩制得的氘源工业流体。",
+  "icon": "mhera:heavy_water_cell",
+  "tags": [
+    "重水",
+    "重水单元",
+    "重水桶"
+  ],
+  "item_bindings": [
+    "mhera:heavy_water_cell",
+    "mhera:heavy_water_bucket",
+    "mhera:heavy_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中以 1,000 mB 蒸馏水与 200 mB 氢气在 16 EU/t 下反应 200 刻富集制得（每周期产出 100 mB 重水与 500 mB 热水），亦支持合成调配。"
+        },
+        {
+          "type": "paragraph",
+          "text": "作为同位素化工与高级核能扩展工艺的氘源储备流体。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:heavy_water_cell>、§<item;mhera:heavy_water_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 1,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "重水容器形态",
+          "items": [
+            {
+              "item": "mhera:heavy_water_cell"
+            },
+            {
+              "item": "mhera:heavy_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

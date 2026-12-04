@@ -1,0 +1,60 @@
+{
+  "id": "scrap",
+  "category": "ores_metals_items",
+  "order": 230,
+  "title": "Scrap and Scrap Box",
+  "summary": "Recycled material that amplifies Matter Fabricators by 6x (cutting UU cost to ~166,667 EU), crafts Fertilizer, or opens for random loot.",
+  "icon": "mhera:scrap",
+  "tags": [
+    "scrap",
+    "scrap box",
+    "matter fabricator",
+    "recycler"
+  ],
+  "item_bindings": [
+    "mhera:scrap",
+    "mhera:scrap_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:scrap> is produced by feeding surplus blocks and items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds Matter Fabricators in compact form or opens by right-clicking (or firing from a Dispenser) to roll random ores, dusts, food, rubber, or diamonds."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Use case",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Matter Fabricator amplifier",
+              "Scrap = 150,000 amplifier; Scrap Box = 1,350,000 amplifier"
+            ],
+            [
+              "Energy savings",
+              "Multiplies incoming EU by 6x while amplified, reducing 1 mB / 1 UU-Matter from 1,000,000 EU to ~166,667 EU"
+            ],
+            [
+              "Fertilizer crafting",
+              "Combines with Bone Meal or Ashes to craft §<item;mhera:fertilizer>"
+            ],
+            [
+              "Loot opening",
+              "Right-click in hand or dispense from a Dispenser for weighted loot drops"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:scrap_box",
+          "title": "Scrap Box recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "air_cell",
+  "category": "fluids_cells",
+  "order": 30,
+  "title": "压缩空气（单元与桶）",
+  "summary": "由压缩机压入通用流体单元的助燃气体（300 K），主要供高炉吹氧冶炼钢锭。",
+  "icon": "mhera:air_cell",
+  "tags": [
+    "压缩空气单元",
+    "空气桶",
+    "高炉炼钢"
+  ],
+  "item_bindings": [
+    "mhera:air_cell",
+    "mhera:air_bucket",
+    "mhera:air"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>即可压入空气制得§<item;mhera:air_cell>（流体形态亦对应§<item;mhera:air_bucket>）。压缩空气是§<link;mhera:blast_furnace#overview;高炉>将铁矿、铁锭或铁粉冶炼为§<item;mhera:steel_ingot>的必需助燃介质。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定物品",
+              "mhera:air_cell、mhera:air_bucket"
+            ],
+            [
+              "流体温标 / 黏度",
+              "300 K / 500（气体密度 0）"
+            ],
+            [
+              "核心用途",
+              "供入高炉驱动 6,000 刻炼钢周期，排空后返还通用流体单元"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "压缩机制备压缩空气单元",
+          "inputs": [
+            {
+              "item": "mhera:fluid_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:air_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

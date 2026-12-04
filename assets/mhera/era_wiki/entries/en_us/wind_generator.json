@@ -1,0 +1,73 @@
+{
+  "id": "wind_generator",
+  "category": "eu_generators",
+  "order": 50,
+  "title": "Wind Mill",
+  "summary": "Rotorless LV passive wind generator whose output scales with altitude, clearance, and weather.",
+  "icon": "mhera:wind_generator",
+  "tags": [
+    "wind_generator",
+    "wind",
+    "renewable",
+    "lv",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:wind_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:wind_generator> is a self-contained Tier 1 (LV) wind generator that runs without a separate rotor item. Its EU output is the product of the altitude response curve, a world-synchronized breeze factor, and the fraction of open air around the block."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 1 (LV), up to 32 EU/p"
+            ],
+            [
+              "Clearance box",
+              "9x7x9 area (X/Z -4 to +4, Y -2 to +4, 567 neighbor blocks), checked every 128 ticks"
+            ],
+            [
+              "Weather multiplier",
+              "Clear 1.0x, rain 1.25x, thunderstorm 1.5x (breeze shifts every 1,024 ticks)"
+            ],
+            [
+              "Peak altitude and buffer",
+              "Altitude curve peaks near Y = 223; 32 EU buffer and 1 LV charge slot"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and placement",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:wind_generator",
+          "title": "Wind Mill crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Every non-air block inside the 567-block window reduces output by 1/567, including cables and neighboring Wind Mills. Run a single vertical cable from below to minimize obstruction.",
+            "Check altitude output beforehand with a §<link;mhera:wind_meter#overview;Wind Meter>. For much higher mid-game wind power, pair a §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> with a §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
+          ]
+        }
+      ]
+    }
+  ]
+}

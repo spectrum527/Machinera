@@ -1,159 +1,118 @@
 {
   "id": "getting_started",
-  "category": "getting_started",
+  "category": "overview",
   "order": 10,
-  "title": "开荒起步：橡胶、工具与第一条产线",
-  "summary": "从寻找橡胶树、冷加工金属板和导线，到搭起第一台火力发电机、储电箱与打粉机的新手路线。",
-  "icon": "mhera:treetap",
-  "tags": ["getting_started", "rubber", "treetap", "forge_hammer", "cutter", "wrench", "generator", "开荒", "起步", "橡胶", "锻造锤", "扳手"],
-  "item_bindings": [
-    "mhera:treetap",
-    "mhera:electric_treetap",
-    "mhera:resin",
-    "mhera:rubber",
-    "mhera:rubber_log",
-    "mhera:rubber_sapling",
-    "mhera:forge_hammer",
-    "mhera:cutter",
-    "mhera:industrial_workbench",
-    "mhera:wrench",
-    "mhera:electric_wrench",
-    "mhera:iron_furnace",
-    "mhera:re_battery",
-    "mhera:machine",
-    "mhera:circuit",
-    "mhera:iron_plate",
-    "mhera:copper_plate",
-    "mhera:tin_plate",
-    "mhera:tin_casing"
+  "title": "电网机制与开荒路线",
+  "summary": "机电纪元 EU 能量包电压等级与损耗规则，以及从橡胶采集到早期电力产线的起步流程。",
+  "icon": "mhera:wrench",
+  "tags": [
+    "getting_started",
+    "overview",
+    "eu",
+    "voltage",
+    "rubber",
+    "wrench",
+    "电网",
+    "电压",
+    "橡胶",
+    "起步"
   ],
+  "item_bindings": [],
   "sections": [
     {
-      "id": "rubber",
-      "title": "寻找橡胶树与提取橡胶",
+      "id": "overview",
+      "title": "EU 能量包与电压等级",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "开局先寻找§b橡胶树§r。它们多长在森林、丛林与平原群系，树干较细，树冠顶部带有一小截竖直树叶尖，树干侧面可见橙色树脂点。"
+          "text": "机电纪元使用能量单元（EU）作为电力计量标准，能源在导线网络中按离散能量包（EU/p）结算。每个供电端每游戏刻发出一包或多包电量，导线只决定单包耐受上限与每格损耗，多包并发不会因总功率叠加而烧毁导线。"
         },
         {
-          "type": "bullets",
-          "items": [
-            "合成 §<item;mhera:treetap> 木龙头，右键树干上的橙色树脂点即可采集 §<item;mhera:resin> 黏性树脂。",
-            "保留几棵橡胶树在基地附近反复采脂，并栽种掉落的橡胶树苗，后续导线与元件大量消耗橡胶。",
-            "前期可将黏性树脂放入熔炉按 §e1:1§r 烧出 §<item;mhera:rubber> 橡胶；造出 §<link;mhera:basic_machines#compressor_extractor;提取机> 后，1 份黏性树脂可提取 §a3 个橡胶§r。"
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:treetap",
-          "title": "木龙头合成"
-        },
-        {
-          "type": "machine_recipe",
-          "machine": "mhera:extractor",
-          "machine_name": "提取机",
-          "inputs": [
-            { "item": "mhera:resin", "count": 1 }
+          "type": "table",
+          "headers": [
+            "电压等级",
+            "简称",
+            "单包上限 (EU/p)",
+            "代表设备"
           ],
-          "outputs": [
-            { "item": "mhera:rubber", "count": 3 }
-          ],
-          "energy_per_tick": 2,
-          "duration_ticks": 300,
-          "fluid_input": "",
-          "fluid_output": "",
-          "progress_style": "extract"
-        }
-      ]
-    },
-    {
-      "id": "hand_tools",
-      "title": "基础金属加工：锻造锤与剪刀",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "早期金属板、外壳与导线靠两把手工工具在工作台冷加工，每次合成消耗 1 点耐久。尽早制作 §<item;mhera:industrial_workbench> 工业工作台，可使用内置工具槽与 18 格材料暂存区。"
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "§<item;mhera:forge_hammer> §l锻造锤§r：将金属锭敲为金属板（1 锭 → 1 板），再将金属板敲为外壳（1 板 → 2 外壳，如锡板 → 2 锡质外壳）。",
-            "§<item;mhera:cutter> §l板材切割剪刀§r：将铜板剪为 2 根铜质导线，或将锡板剪为 3 根锡质导线。",
-            "裸导线带负载输电时会对附近玩家与生物造成触电伤害。将裸线与 §<item;mhera:rubber> 橡胶无序合成即可包覆绝缘层，且§a不增加线路损耗§r。"
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:forge_hammer",
-          "title": "锻造锤合成"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:cutter",
-          "title": "板材切割剪刀合成"
-        },
-        {
-          "type": "item_showcase",
-          "title": "早期冷加工与拆装工具",
-          "items": [
-            { "item": "mhera:forge_hammer", "label": "锻造锤" },
-            { "item": "mhera:cutter", "label": "板材切割剪刀" },
-            { "item": "mhera:industrial_workbench", "label": "工业工作台" },
-            { "item": "mhera:wrench", "label": "青铜扳手", "target": "mhera:getting_started#starter_roadmap" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "first_power",
-      "title": "第一台火力发电机与储电箱",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "按顺序制作 §<item;mhera:re_battery> 充电电池、§<item;mhera:iron_furnace> 铁炉与 §<item;mhera:generator> 火力发电机。火力发电机燃烧 1 块煤炭持续 400 刻（20 秒），以 §b10 EU/t§r 共产生 §e4,000 EU§r。"
-        },
-        {
-          "type": "callout",
-          "style": "tip",
-          "title": "配一台储电箱（BatBox）",
-          "text": "火力发电机内部仅缓存 4,000 EU，缓存满后燃烧中的煤炭不会停止，多余电力会浪费。连接容量 40,000 EU 的储电箱（圆点面为唯一输出面，其余五面输入）可存下富余电量。"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:generator",
-          "title": "火力发电机合成"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:batbox",
-          "title": "储电箱（BatBox）合成"
-        }
-      ]
-    },
-    {
-      "id": "starter_roadmap",
-      "title": "推荐新手起步路线",
-      "blocks": [
-        {
-          "type": "bullets",
-          "items": [
-            "§e第 1 步§r：采集橡胶与煤炭，挖掘铁、铜、锡和铅矿，制作锻造锤、剪刀与绝缘铜质导线。",
-            "§e第 2 步§r：搭出「火力发电机 → 储电箱 → §<link;mhera:basic_machines#macerator_furnace;打粉机>」，实现粗矿 1→2 倍产。",
-            "§e第 3 步§r：用打粉机磨出粉碎铜矿和锡矿，合出青铜粉烧锭，§l优先制作青铜扳手§r。",
-            "§e第 4 步§r：补齐提取机（橡胶 3 倍产）、电炉与压缩机，随后推进 §<link;mhera:basic_machines#metal_former;金属成型机> 与 §<link;mhera:power_grid#voltage_tiers;中高压电网>。"
+          "rows": [
+            [
+              "1 级（低压）",
+              "LV",
+              "32",
+              "储电箱，打粉机，提取机，电炉"
+            ],
+            [
+              "2 级（中压）",
+              "MV",
+              "128",
+              "CESU储电箱，洗矿机，热能离心机"
+            ],
+            [
+              "3 级（高压）",
+              "HV",
+              "512",
+              "MFE储电箱，动能发电机"
+            ],
+            [
+              "4 级（超高压）",
+              "EV",
+              "2,048",
+              "MFSU储电箱，物质生成机，复制机"
+            ],
+            [
+              "5 级（特高压）",
+              "IV",
+              "8,192",
+              "玻璃纤维导线，超高压变压器高压端"
+            ]
           ]
         },
         {
           "type": "callout",
-          "style": "warning",
-          "title": "切勿直接用镐子拆机器",
-          "text": "用镐子破坏打粉机等机器只会掉落 1 个基础机械外壳，机器本体与电路板都会损毁。请用扳手右键红色中心拆卸，或右键蓝色边区调整朝向。"
+          "style": "danger",
+          "title": "过压烧线与炸机规则",
+          "text": "实际传输的单包电量超过导线额定上限 1 EU 以上会烧毁导线。抵达用电设备的单包电压超过设备耐受上限会引发爆炸。跨等级供电前请接入 §<link;mhera:lv_transformer#overview;低压变压器> 等各级变压器降压，或在机器内安装 §<link;mhera:transformer_upgrade#overview;高压升级>。"
         },
         {
-          "type": "recipe",
-          "item": "mhera:wrench",
-          "title": "青铜扳手合成"
+          "type": "image",
+          "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
+          "width": 240,
+          "height": 84,
+          "caption": "标准输配电结构：发电端经导线送入储电箱与变压器，降压后供给用电机器"
+        }
+      ]
+    },
+    {
+      "id": "rubber_and_tools",
+      "title": "橡胶采集与手工冷加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "橡胶树常见于森林与丛林群系，树冠顶端带有细长叶尖，树干侧面会生成橙色树脂点。手持 §<link;mhera:treetap#overview;木龙头> 右键树脂点可采集 §<item;mhera:resin>，将其放入熔炉可按 1:1 烧制成 §<item;mhera:rubber>，造出 §<link;mhera:extractor#overview;提取机> 后每份黏性树脂可提取 3 个橡胶。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:forge_hammer#overview;锻造锤>：在工作台将 1 个金属锭敲成 1 张金属板，或将 1 张金属板敲成 2 个金属外壳，每次合成消耗 1 点耐久。",
+            "§<link;mhera:cutter#overview;板材切割剪刀>：将 1 张锡板剪为 3 根锡质导线，或将 1 张铜板剪为 2 根铜质导线；裸导线与橡胶无序合成即可包覆绝缘层，防止带电触伤生物。",
+            "§<link;mhera:wrench#overview;扳手>：准星对准机器表面会显示交互分区，右键中心红色区域可无损拆下机器，右键边缘蓝色区域可旋转朝向。直接用镐挖掘机器只会掉落 §<item;mhera:machine>。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starter_progression",
+      "title": "早期工业发展路线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "第一阶段：收集铁与铜锡矿石，采集橡胶并制作锻造锤和剪刀，合成 §<item;mhera:re_battery>、§<link;mhera:iron_furnace#overview;铁炉> 与第一台 §<link;mhera:generator#overview;火力发电机>。",
+            "第二阶段：用 §<link;mhera:copper_cable#overview;绝缘铜质导线> 将发电机连入 §<link;mhera:batbox#overview;储电箱> 缓冲电量，再接通 §<link;mhera:macerator#overview;打粉机> 将 1 份粗矿粉碎为 2 份粉碎矿石，配合 §<link;mhera:extractor#overview;提取机> 提高橡胶产量。",
+            "第三阶段：混配铜粉与锡粉烧制青铜锭，尽早备好扳手，随后补齐 §<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:compressor#overview;压缩机> 与 §<link;mhera:metal_former#overview;金属成型机>，全面替代手工敲板和剪线。",
+            "第四阶段：建立 §<link;mhera:geo_generator#overview;地热发电机> 或 §<link;mhera:kinetic_generator#overview;动能发电机> 扩充供电，铺设 §<link;mhera:bronze_item_pipes#overview;物品管道> 与 §<link;mhera:overclocker_upgrade#overview;超频升级> 推进自动化，逐步迈向 §<link;mhera:nuclear_reactor#overview;核反应堆> 与 §<link;mhera:matter_generator#overview;物质生成机>。"
+          ]
         }
       ]
     }

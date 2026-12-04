@@ -1,0 +1,67 @@
+{
+  "id": "coolant",
+  "category": "fluids_cells",
+  "order": 80,
+  "title": "Coolant",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:coolant_cell",
+  "tags": [
+    "coolant",
+    "coolant cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:coolant_cell",
+    "mhera:coolant_bucket",
+    "mhera:coolant"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Heat-transfer liquid brewed in a Canning Machine (1,000 mB Distilled Water + 1 Lapis Dust, or 1,000 mB Water + 8 Lapis Dust) or Chemical Reaction Pool (1,000 mB Water + 4 Lapis Dust + 4 Snowballs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Crafts 10k/30k/60k Coolant Cells and §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrades>, and circulates through fluid-mode Nuclear Reactors to absorb heat and become §<link;mhera:hot_coolant#overview;Hot Coolant>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:coolant_cell>, §<item;mhera:coolant_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 3,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Coolant containers",
+          "items": [
+            {
+              "item": "mhera:coolant_cell"
+            },
+            {
+              "item": "mhera:coolant_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

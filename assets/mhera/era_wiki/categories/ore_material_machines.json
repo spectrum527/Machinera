@@ -1,0 +1,10 @@
+{
+  "id": "ore_material_machines",
+  "parent": "machines",
+  "order": 10,
+  "icon": "mhera:macerator",
+  "title": {
+    "zh_cn": "矿物与材料加工",
+    "en_us": "Ore and material processing"
+  }
+}

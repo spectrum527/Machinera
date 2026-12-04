@@ -1,0 +1,108 @@
+{
+  "id": "overclocker_upgrade",
+  "category": "upgrades",
+  "order": 10,
+  "title": "Overclocker upgrade",
+  "summary": "Multiplies machine processing time by 0.7^n and EU/t draw by 1.6^n, scaling into multi-item single-tick batches at high counts.",
+  "icon": "mhera:overclocker_upgrade",
+  "tags": [
+    "upgrade",
+    "overclocker",
+    "speed",
+    "超频升级",
+    "加速",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:overclocker_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Scaling formula and reference table",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:overclocker_upgrade> speeds up electric processing machines and stacks across their upgrade slots. With n installed upgrades on a machine of base duration T₀ and base draw E₀, precise duration equals T = T₀ * 0.7^n and power draw becomes round(E₀ * 1.6^n) EU/t, increasing energy per item by roughly 1.12^n."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once T drops below 1.0 tick, the processor automatically bundles B = ceil(1 / T) operations into a single completion with cycle length max(1, round(T * B))."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Count (n)",
+            "Macerator time (300t base)",
+            "Macerator EU/t (2 base)",
+            "Electric Furnace (100t base)",
+            "Furnace EU/t (3 base)"
+          ],
+          "rows": [
+            [
+              "0",
+              "300 ticks (15.0 s)",
+              "2 EU/t",
+              "100 ticks (5.0 s)",
+              "3 EU/t"
+            ],
+            [
+              "2",
+              "147 ticks (7.35 s)",
+              "5 EU/t",
+              "49 ticks (2.45 s)",
+              "8 EU/t"
+            ],
+            [
+              "4",
+              "72 ticks (3.60 s)",
+              "13 EU/t",
+              "24 ticks (1.20 s)",
+              "20 EU/t"
+            ],
+            [
+              "8",
+              "17 ticks (0.85 s)",
+              "86 EU/t",
+              "6 ticks (0.30 s)",
+              "129 EU/t"
+            ],
+            [
+              "12",
+              "4 ticks (0.20 s)",
+              "563 EU/t",
+              "1 tick (1 op/tick)",
+              "844 EU/t"
+            ],
+            [
+              "16",
+              "1 tick (1 op/tick)",
+              "3,689 EU/t",
+              "1 tick (4 ops/tick)",
+              "5,534 EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:overclocker_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Batch crafting and supported machines",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Three §<item;mhera:reactor_coolant_cell> units craft 2 upgrades, three §<item;mhera:triple_reactor_coolant_cell> units craft 6, and three §<item;mhera:sextuple_reactor_coolant_cell> units craft 12.",
+            "Heavy overclocking raises per-tick EU demand well past LV packet limits; pair high stacks with §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> and §<link;mhera:energy_storage_upgrade#overview;Energy Storage Upgrades>.",
+            "Accepted in Macerator, Extractor, Compressor, Electric Furnace, Metal Former, Ore Washing Plant, Thermal Centrifuge, Recycler, Block Cutter, Canner, Solid Canner, Fluid Bottler, Pump, UU Assembly Bench, and Chemical Reaction Pool (not accepted in Induction Furnace or Electrolyzer)."
+          ]
+        }
+      ]
+    }
+  ]
+}

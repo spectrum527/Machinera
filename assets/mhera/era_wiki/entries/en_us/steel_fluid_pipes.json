@@ -1,0 +1,95 @@
+{
+  "id": "steel_fluid_pipes",
+  "category": "pipes_attachments",
+  "order": 20,
+  "title": "Steel fluid pipes",
+  "summary": "High-capacity fluid pipe series with double the buffer and flow rate of bronze pipes, up to 480 mB/t.",
+  "icon": "mhera:steel_fluid_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "fluid",
+    "steel",
+    "钢制流体管道",
+    "大流量管道",
+    "蒸汽管道"
+  ],
+  "item_bindings": [
+    "mhera:steel_fluid_pipe_tiny",
+    "mhera:steel_fluid_pipe_small",
+    "mhera:steel_fluid_pipe_medium",
+    "mhera:steel_fluid_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Specifications and crafting yields",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Steel fluid pipes double both the internal capacity and per-tick throughput of matching bronze bores, fitting fluid-reactor coolant loops, steam turbine headers, and condenser return lines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pipe size",
+            "Buffer capacity",
+            "Transfer rate",
+            "Per-second flow",
+            "Crafting yield"
+          ],
+          "rows": [
+            [
+              "Tiny Steel Fluid Pipe",
+              "800 mB",
+              "40 mB/t",
+              "800 mB/s",
+              "6 pipes from 6x Steel Casing"
+            ],
+            [
+              "Small Steel Fluid Pipe",
+              "1,600 mB",
+              "80 mB/t",
+              "1,600 mB/s",
+              "3 pipes from 6x Steel Casing"
+            ],
+            [
+              "Medium Steel Fluid Pipe",
+              "4,800 mB",
+              "240 mB/t",
+              "4,800 mB/s",
+              "2 pipes from 6x Steel Plate"
+            ],
+            [
+              "Large Steel Fluid Pipe",
+              "9,600 mB",
+              "480 mB/t",
+              "9,600 mB/s",
+              "1 pipe from 6x Steel Plate"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_fluid_pipe_medium",
+          "title": "Medium pipe recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_fluid_pipe_large",
+          "title": "Large pipe recipe"
+        }
+      ]
+    },
+    {
+      "id": "nozzle_tip",
+      "title": "High-rate extraction tip",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the host pipe's native transfer budget, fitting an extraction nozzle onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, outperforming the fixed 128 mB/t limit of an MV Pump Attachment. Steel fluid pipes can connect to bronze fluid pipes, toggle side valves with a Wrench, and be waterlogged."
+        }
+      ]
+    }
+  ]
+}

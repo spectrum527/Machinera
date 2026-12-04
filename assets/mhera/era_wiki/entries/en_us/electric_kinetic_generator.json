@@ -1,0 +1,67 @@
+{
+  "id": "electric_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 60,
+  "title": "Electric Motor",
+  "summary": "Tier 4 (EV) electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays.",
+  "icon": "mhera:electric_kinetic_generator",
+  "tags": [
+    "electric_kinetic_generator",
+    "electric_motor",
+    "ku",
+    "ev"
+  ],
+  "item_bindings": [
+    "mhera:electric_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_kinetic_generator> block converts EU into Kinetic Units (KU) on demand out its front shaft face. It houses 10 component bays for §<link;mhera:electric_motor#overview;Electric Motor> items and draws zero EU while idle."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Input voltage tier",
+              "Tier 4 (EV), accepts up to 2,048 EU/p on all 6 faces"
+            ],
+            [
+              "Internal buffer",
+              "10,000 EU (includes 1 Tier 4 battery discharge slot)"
+            ],
+            [
+              "Conversion and scaling",
+              "1 EU = 4 KU; 100 KU/t per installed Electric Motor item (up to 1,000 KU/t at 250 EU/t with 10 motors)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and operation",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:electric_kinetic_generator",
+          "title": "Electric Motor block crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Outputs 0 KU/t until at least one Electric Motor component is placed inside its GUI bays."
+          ]
+        }
+      ]
+    }
+  ]
+}

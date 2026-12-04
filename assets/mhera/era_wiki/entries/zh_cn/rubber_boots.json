@@ -1,0 +1,58 @@
+{
+  "id": "rubber_boots",
+  "category": "armor_vehicles",
+  "order": 90,
+  "title": "橡胶靴",
+  "summary": "兼具 3 至 10 格摔落伤害吸收与全套防化装备足部密封组件的绝缘靴，耐久为 64 点。",
+  "icon": "mhera:rubber_boots",
+  "tags": [
+    "橡胶靴",
+    "摔落缓冲",
+    "防化装备"
+  ],
+  "item_bindings": [
+    "mhera:rubber_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rubber_boots>由§<item;mhera:rubber>与羊毛制成。单独穿戴时可完全吸收高度在 3 格以上、10 格以内的摔落冲击（按 `ceil((摔落格数 - 3) / 2)` 扣除靴子耐久）；与防化头盔、防化服和防化裤同时穿戴时组成完整的防辐射防火防化装备。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "穿戴部位",
+              "足部"
+            ],
+            [
+              "耐久上限",
+              "64 点"
+            ],
+            [
+              "单件摔落完全吸收区间",
+              "摔落距离 > 3 格且 <= 10 格（剩余耐久充足时免伤）"
+            ],
+            [
+              "耐久折算公式",
+              "每次吸收扣除 ceil((距离 - 3) / 2) 点耐久"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_boots",
+          "title": "橡胶靴合成配方"
+        }
+      ]
+    }
+  ]
+}

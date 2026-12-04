@@ -1,0 +1,76 @@
+{
+  "id": "chainsaw",
+  "category": "tools_weapons",
+  "order": 110,
+  "title": "链锯",
+  "summary": "兼具电动斧、树叶修剪与 10 点近战伤害的 1 级工具，容量 30,000 EU，单次耗电 100 EU。",
+  "icon": "mhera:chainsaw",
+  "tags": [
+    "链锯",
+    "伐木",
+    "近战",
+    "树叶"
+  ],
+  "item_bindings": [
+    "mhera:chainsaw"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:chainsaw>用于原木砍伐与木制品拆解，同时兼具树叶清理和近战防身功能。供电充足时挖掘速度为 12.0，主手近战有效命中可造成 10 点基础伤害。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "30,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "支持方块 / 速度",
+              "斧类可挖掘方块及树叶 / 12.0"
+            ],
+            [
+              "单次作业或命中耗电",
+              "100 EU"
+            ],
+            [
+              "带电近战伤害 / 攻速",
+              "10 点 / 1.6 次每秒"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chainsaw",
+          "title": "链锯合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "伐木与战斗规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电可执行 300 次砍伐或有效近战打击。",
+            "仅在服务端确认对目标造成实际生命值伤害后才扣除 100 EU，挥空不扣电。"
+          ]
+        }
+      ]
+    }
+  ]
+}

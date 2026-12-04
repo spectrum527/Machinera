@@ -1,0 +1,55 @@
+{
+  "id": "energium_dust",
+  "category": "ores_metals_items",
+  "order": 120,
+  "title": "能量水晶粉",
+  "summary": "由红石粉与钻石粉按 5:4 混合制得的导电晶体粉末，用于压制能量水晶及合成玻璃纤维导线。",
+  "icon": "mhera:energium_dust",
+  "tags": [
+    "能量水晶粉",
+    "能量水晶",
+    "玻璃纤维导线"
+  ],
+  "item_bindings": [
+    "mhera:energium_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:energium_dust>由 5 份红石粉与 4 份§<item;mhera:diamond_dust>交替排布一次合成 9 份。将 9 份能量水晶粉送入§<link;mhera:compressor#overview;压缩机>可压制出 1 枚§<item;mhera:energy_crystal>（反之打粉机可将空能量水晶拆回 9 份粉末），同时也是制作§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>的核心导电介质。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:energium_dust",
+          "title": "能量水晶粉合成配方"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "压缩机压制能量水晶",
+          "inputs": [
+            {
+              "item": "mhera:energium_dust",
+              "count": 9
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:energy_crystal",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

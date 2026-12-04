@@ -1,0 +1,45 @@
+{
+  "id": "oil_berry",
+  "category": "crops_construction",
+  "order": 90,
+  "title": "Oil Berry",
+  "summary": "Harvest from crossbred Tier 5 Oil Berries crops (2 growth stages) with a 65% Composter fill rate.",
+  "icon": "mhera:oil_berry",
+  "tags": [
+    "oil berry",
+    "crop",
+    "compost"
+  ],
+  "item_bindings": [
+    "mhera:oil_berry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:oil_berry> grows on crossbred Tier 5 Oil Berries plants (max age 2) and can be composted at a 65% chance."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Crop tier / max age",
+              "Tier 5 / age 2"
+            ],
+            [
+              "Composter chance",
+              "65%"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

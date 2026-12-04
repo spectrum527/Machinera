@@ -1,0 +1,55 @@
+{
+  "id": "heatpack",
+  "category": "components_rotors",
+  "order": 110,
+  "title": "Heating Cell",
+  "summary": "Stackable thermal coil crafted with a Lava Cell that scales Electric Heater and Liquid Heat Exchanger output or preheats reactor components.",
+  "icon": "mhera:heatpack",
+  "tags": [
+    "heating cell",
+    "heatpack",
+    "electric heater",
+    "mox"
+  ],
+  "item_bindings": [
+    "mhera:heatpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:heatpack> (stackable to 64) expands thermal throughput in heat machines and preheats components inside a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. Installed in an §<link;mhera:electric_heat_generator#overview;Electric Heater> or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, each cell raises maximum HU/t capacity; inside a redstone-powered reactor, a stack warms orthogonal non-condensator heat-bearing parts up to `count x 1,000` heat."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Application",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Electric Heater / Liquid Heat Exchanger",
+              "Scales maximum HU/t transfer per installed cell"
+            ],
+            [
+              "Nuclear Reactor (while active)",
+              "Adds `count` heat per reactor tick to adjacent heat-bearing parts up to `min(part capacity, count x 1,000)`"
+            ],
+            [
+              "Max stack size",
+              "64 (including inside reactor slots)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heatpack",
+          "title": "Heating Cell recipe"
+        }
+      ]
+    }
+  ]
+}

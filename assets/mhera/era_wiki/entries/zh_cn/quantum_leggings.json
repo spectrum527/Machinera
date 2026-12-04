@@ -1,0 +1,75 @@
+{
+  "id": "quantum_leggings",
+  "category": "armor_vehicles",
+  "order": 160,
+  "title": "量子护腿",
+  "summary": "储电 10,000,000 EU 的 4 级护腿，陆地疾跑时每刻消耗 100 EU 提供高速奔跑推进。",
+  "icon": "mhera:quantum_leggings",
+  "tags": [
+    "量子护腿",
+    "疾跑加速",
+    "4级防具"
+  ],
+  "item_bindings": [
+    "mhera:quantum_leggings"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:quantum_leggings>内置电动助跑机构，储电上限 10,000,000 EU。玩家在陆地非骑乘、非水下状态下疾跑时，护腿每刻消耗 100 EU 提高疾跑移速。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "10,000,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 4 (EV) / 12,000 EU/t"
+            ],
+            [
+              "基础护甲值",
+              "2 点"
+            ],
+            [
+              "疾跑加速耗电",
+              "100 EU/t（仅在陆地主动疾跑时扣除）"
+            ],
+            [
+              "单件受击耗电",
+              "max(20,000 EU, 原始伤害 × 5,000 EU)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_leggings",
+          "title": "量子护腿合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "操控提示",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "停止疾跑、进入水下或乘坐载具时自动关闭加速推进并停止扣电。",
+            "搭配§<link;mhera:quantum_boots#overview;量子靴子>的蓄力高跳可快速跨越复杂山地。"
+          ]
+        }
+      ]
+    }
+  ]
+}

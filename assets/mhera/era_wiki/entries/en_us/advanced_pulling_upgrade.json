@@ -1,0 +1,62 @@
+{
+  "id": "advanced_pulling_upgrade",
+  "category": "upgrades",
+  "order": 70,
+  "title": "Advanced pulling upgrade",
+  "summary": "Filtered item intake upgrade with a 9-slot Allow/Deny menu supporting damage, energy, tag, and side rules.",
+  "icon": "mhera:advanced_pulling_upgrade",
+  "tags": [
+    "upgrade",
+    "pulling",
+    "filter",
+    "item",
+    "高级抽入升级",
+    "过滤进料",
+    "黑白名单"
+  ],
+  "item_bindings": [
+    "mhera:advanced_pulling_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and filter options",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from a §<item;mhera:pulling_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_pulling_upgrade> opens a 9-slot filter menu on right-click so a machine sharing a chest pulls only selected items or tags."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Filter modes",
+              "9-slot Allow (whitelist) or Deny (blacklist), including #namespace:tag cards"
+            ],
+            [
+              "Exact match toggles",
+              "Independent Damage and stored Energy comparison toggles"
+            ],
+            [
+              "Side and batch scaling",
+              "All faces (*) or single face; 1/2/3/4+ stacked upgrades pull 1/4/16/64 items"
+            ],
+            [
+              "Supported machines",
+              "Basic/workshop processors, Chemical Reaction Pool, and RSH/LZH Injectors"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_pulling_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

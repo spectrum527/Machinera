@@ -1,0 +1,10 @@
+{
+  "id": "generators",
+  "parent": "",
+  "order": 20,
+  "icon": "mhera:generator",
+  "title": {
+    "zh_cn": "发电与热动系统",
+    "en_us": "Power, kinetic, and heat systems"
+  }
+}

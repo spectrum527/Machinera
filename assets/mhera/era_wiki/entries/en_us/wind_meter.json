@@ -1,0 +1,71 @@
+{
+  "id": "wind_meter",
+  "category": "tools_weapons",
+  "order": 150,
+  "title": "Windmeter",
+  "summary": "Tier 1 handheld instrument holding 10,000 EU that reads ambient wind or live wind generator output for 50 EU per reading.",
+  "icon": "mhera:wind_meter",
+  "tags": [
+    "windmeter",
+    "wind",
+    "kinetic"
+  ],
+  "item_bindings": [
+    "mhera:wind_meter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:wind_meter> measures wind conditions for siting turbines. Right-clicking in the air reports ambient wind at your altitude, while clicking a §<link;mhera:wind_generator#overview;Wind Mill> or §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> reports live EU/t or KU/t output."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "10,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "Cost per reading",
+              "50 EU"
+            ],
+            [
+              "Reported metrics",
+              "Ambient wind, Wind Mill EU/t, or Wind Turbine KU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wind_meter",
+          "title": "Windmeter recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Siting notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Clicking a Wind Turbine with no rotor installed shows a missing-rotor notice without spending EU.",
+            "Compare ambient wind against a rotor's max safe wind rating (MCW) to avoid 4x over-wind wear."
+          ]
+        }
+      ]
+    }
+  ]
+}

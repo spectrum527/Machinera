@@ -1,0 +1,78 @@
+{
+  "id": "plutonium",
+  "category": "nuclear_materials",
+  "order": 40,
+  "title": "Plutonium",
+  "summary": "Bred fissile material recovered by centrifuging depleted fuel rods to manufacture MOX Nuclear Fuel and RTG pellets.",
+  "icon": "mhera:plutonium",
+  "tags": [
+    "nuclear",
+    "plutonium",
+    "mox",
+    "rtg",
+    "钚",
+    "小撮钚",
+    "后处理"
+  ],
+  "item_bindings": [
+    "mhera:plutonium",
+    "mhera:small_plutonium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and spent-fuel extraction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:plutonium> and §<item;mhera:small_plutonium> are obtained exclusively by reprocessing spent reactor rods in a §<link;mhera:centrifuge#overview;Thermal Centrifuge>. Nine Tiny Piles of Plutonium craft or compress into one Plutonium, unlocking MOX reactors and permanent RTG power/heat units."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Inventory radiation",
+              "3,000 ticks (150 seconds), amplifier 100"
+            ],
+            [
+              "Depleted Uranium yield",
+              "Min heat 4,000: 1 / 2 / 4 Tiny Piles of Plutonium (single / dual / quad)"
+            ],
+            [
+              "Depleted MOX yield",
+              "Min heat 5,000: 3+1/9 / 6+2/9 / 12+4/9 Plutonium (single / dual / quad)"
+            ],
+            [
+              "Primary recipes",
+              "MOX Nuclear Fuel (3x Plutonium) and Pellets of RTG Fuel (3x Plutonium)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:plutonium",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_plutonium",
+          "title": "Unpacking recipe"
+        }
+      ]
+    },
+    {
+      "id": "mox_return",
+      "title": "Net plutonium gain in MOX cycles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafting one §<item;mhera:mox_fuel_rod> takes 3 Plutonium, while centrifuging the resulting §<item;mhera:depleted_mox_fuel_rod> returns all 3 Plutonium plus 1 extra Tiny Pile of Plutonium, so MOX fuel is self-sustaining in plutonium once started."
+        }
+      ]
+    }
+  ]
+}

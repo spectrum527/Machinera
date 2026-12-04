@@ -1,0 +1,77 @@
+{
+  "id": "tin_can",
+  "category": "components_rotors",
+  "order": 130,
+  "title": "锡罐与满装食品罐",
+  "summary": "由锡质外壳挤压而成的便携食品罐头容器，装填食物后可快速食用或供量子头盔自动喂食，吃空返还空罐。",
+  "icon": "mhera:tin_can",
+  "tags": [
+    "锡罐(空)",
+    "锡罐(满)",
+    "口粮",
+    "量子头盔"
+  ],
+  "item_bindings": [
+    "mhera:tin_can",
+    "mhera:filled_tin_can"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tin_can>在§<link;mhera:metal_former#overview;金属成型机>挤压模式下由 1 个§<item;mhera:tin_casing>制得。放入§<link;mhera:canner#overview;流体/固体装罐机>或§<link;mhera:solid_canner#overview;固体装罐机>与常规食物共同封装后，按食物饱食度折算产出等量的§<item;mhera:filled_tin_can>（腐肉与毒马铃薯需成对装罐）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定物品",
+              "mhera:tin_can、mhera:filled_tin_can"
+            ],
+            [
+              "单罐恢复量",
+              "恢复 1 点饥饿值与 0.6 饱和度，食用后返还§<item;mhera:tin_can>"
+            ],
+            [
+              "量子头盔联动",
+              "佩戴§<link;mhera:quantum_helmet#overview;量子头盔>且饥饿值 <= 16 时，每消耗 1,000 EU 自动喂食 1 罐"
+            ],
+            [
+              "回收利用",
+              "满罐可在提取机退回空罐；2 个空锡罐可在打粉机粉碎回收 1 份锡粉"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（挤压）",
+          "inputs": [
+            {
+              "item": "mhera:tin_casing",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:tin_can",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        }
+      ]
+    }
+  ]
+}

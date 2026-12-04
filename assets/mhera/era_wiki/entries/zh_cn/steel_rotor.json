@@ -1,0 +1,92 @@
+{
+  "id": "steel_rotor",
+  "category": "components_rotors",
+  "order": 200,
+  "title": "转子(钢)",
+  "summary": "效率系数 120% 的动能转子，安全风速上限 90 MCW，常规寿命 172,800 秒（约 48.0 小时）。",
+  "icon": "mhera:steel_rotor",
+  "tags": [
+    "转子(钢)",
+    "扇叶",
+    "风力动能发生机",
+    "水力动能发生机"
+  ],
+  "item_bindings": [
+    "mhera:steel_rotor",
+    "mhera:steel_rotor_blade",
+    "mhera:steel_shaft"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steel_rotor>由 4 片§<item;mhera:steel_rotor_blade>围绕中心轴组装而成，安装于动能发生机转子槽内将自然风力或水流转化为机械动能（KU）。环境风速不超过安全上限（90 MCW）时每秒损耗 1 点耐久；环境风速超限时每秒损耗 4 点耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "效率系数",
+              "120%"
+            ],
+            [
+              "叶轮扫掠直径",
+              "风力 9 格 / 水力 6 格"
+            ],
+            [
+              "总耐久与常规寿命",
+              "172,800 秒（约 48.0 小时）"
+            ],
+            [
+              "安全风速上限",
+              "90 MCW（超限触发 4 倍磨损）"
+            ],
+            [
+              "适用机组",
+              "风力与水力动能发生机通用"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（挤压制轴）",
+          "inputs": [
+            {
+              "item": "mhera:steel_block",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_shaft",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_rotor_blade",
+          "title": "扇叶合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_rotor",
+          "title": "转子(钢)合成配方"
+        }
+      ]
+    }
+  ]
+}

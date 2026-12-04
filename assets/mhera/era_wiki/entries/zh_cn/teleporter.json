@@ -1,0 +1,73 @@
+{
+  "id": "teleporter",
+  "category": "world_machines",
+  "order": 60,
+  "title": "传送机",
+  "summary": "同维度两点实体传送方块，使用遥控器配对坐标，由紧邻的储电箱直接供电并在红石信号触发时执行传送。",
+  "icon": "mhera:teleporter",
+  "tags": [
+    "传送机",
+    "遥控器",
+    "跃迁",
+    "储电箱"
+  ],
+  "item_bindings": [
+    "mhera:teleporter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:teleporter>可在同一维度的两个配对点之间瞬时传送玩家与生物，也可传送载具或掉落物。传送机本身无内置 EU 缓存，也不直接连入导线耗电，必须紧贴至少一台已储电的储电箱（如§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>）提取跃迁所需能量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "维度要求",
+              "仅限同一维度内互相配对且目标区块处于加载状态"
+            ],
+            [
+              "供电方式",
+              "自身缓存 0 EU；从六个相邻面紧贴的储电箱直接扣电"
+            ],
+            [
+              "配对工具",
+              "遥控器（mhera:frequency_transmitter）"
+            ],
+            [
+              "触发与冷却",
+              "红石信号触发；发射端冷却 10 刻（0.5 秒），接收端冷却 20 刻（1.0 秒）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:teleporter",
+          "title": "传送机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "配对流程与耗电公式",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "配对操作：手持§<item;mhera:frequency_transmitter>右键点击甲传送机记录坐标，再前往同一维度内已加载区块的乙传送机右键点击，即可将甲乙两台传送机互相绑定。",
+            "单次跃迁耗电按公式 int(重量 × 5 × (直线距离 + 10)^0.7) EU 结算，可从周围多个紧贴储电箱合并扣款。",
+            "实体基础重量：玩家空身 1,000（开启背包计重配置时每组满堆叠物品另加 100），其他生物 500，船与矿车等载具 100，掉落物按 100 × 数量 / 最大堆叠数计算。跨远距离未加载基地传送时，可在两端部署§<link;mhera:chunk_loader#overview;区块加载器>保持区块常驻。"
+          ]
+        }
+      ]
+    }
+  ]
+}

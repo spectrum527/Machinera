@@ -1,10 +1,10 @@
 {
   "id": "logistics_upgrades",
   "parent": "",
-  "order": 40,
+  "order": 60,
   "icon": "mhera:pipe_extraction_nozzle",
   "title": {
-    "zh_cn": "管道物流与升级",
-    "en_us": "Logistics & Upgrades"
+    "zh_cn": "管道物流与机器升级",
+    "en_us": "Logistics, storage, and upgrades"
   }
 }

@@ -1,0 +1,67 @@
+{
+  "id": "biomass",
+  "category": "fluids_cells",
+  "order": 100,
+  "title": "Biomass",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:biomass_cell",
+  "tags": [
+    "biomass",
+    "biomass cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:biomass_cell",
+    "mhera:biomass_bucket",
+    "mhera:biomass"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Organic slurry mixed from 1,000 mB Water and 1 §<item;mhera:bio_chaff> inside a Fluid/Solid Canning Machine in enrich mode."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ferments inside a heated §<link;mhera:fermenter#overview;Fermenter> (20 mB Biomass + 800 HU yields 400 mB Biogas, plus 1 Fertilizer every 25 cycles) and reacts in the Chemical Reaction Pool."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:biomass_cell>, §<item;mhera:biomass_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 3,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Biomass containers",
+          "items": [
+            {
+              "item": "mhera:biomass_cell"
+            },
+            {
+              "item": "mhera:biomass_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

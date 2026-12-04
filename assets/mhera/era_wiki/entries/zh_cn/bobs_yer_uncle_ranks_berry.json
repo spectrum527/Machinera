@@ -1,0 +1,50 @@
+{
+  "id": "bobs_yer_uncle_ranks_berry",
+  "category": "crops_construction",
+  "order": 100,
+  "title": "鲍勃叔叔浆果",
+  "summary": "4 级特种杂交浆果，送入提取机每颗可提炼 1 份小撮绿宝石粉，实现绿宝石的农业可再生生产。",
+  "icon": "mhera:bobs_yer_uncle_ranks_berry",
+  "tags": [
+    "鲍勃叔叔浆果",
+    "小撮绿宝石粉",
+    "绿宝石作物"
+  ],
+  "item_bindings": [
+    "mhera:bobs_yer_uncle_ranks_berry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bobs_yer_uncle_ranks_berry>采收自 4 级同名杂交作物（共 3 个生长阶段）。将其放入§<link;mhera:extractor#overview;提取机>每颗可萃取 1 份§<item;mhera:small_emerald_dust>，集齐 9 份即可合成为绿宝石粉。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机萃取小撮绿宝石粉",
+          "inputs": [
+            {
+              "item": "mhera:bobs_yer_uncle_ranks_berry",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:small_emerald_dust",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "personal_chest",
+  "category": "world_machines",
+  "order": 130,
+  "title": "保险箱",
+  "summary": "绑定放置者身份的 54 格便携安全储物箱，免疫非主人挖掘、扳手拆卸与外部管道抽取，拆下时保留箱内物品。",
+  "icon": "mhera:personal_chest",
+  "tags": [
+    "保险箱",
+    "安全存储",
+    "权限锁定",
+    "便携箱"
+  ],
+  "item_bindings": [
+    "mhera:personal_chest"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:personal_chest>是供多人服务器保护贵重物资与核材料的 54 格（6×9）私人金库方块。首次放置时即绑定放置玩家的 UUID，非所有者无法打开界面、无法用镐破坏（挖掘进度恒为 0），也无法用扳手拆卸。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "存储容量",
+              "54 格（6 行 × 9 列），内置自动整理按钮"
+            ],
+            [
+              "权限机制",
+              "放置即绑定主人 UUID，仅主人可开启、挖掘或扳手回收"
+            ],
+            [
+              "自动化隔离",
+              "完全屏蔽漏斗与物品管道读写，防止他人通过管道盗取物资"
+            ],
+            [
+              "便携保存",
+              "主人拆下后箱内全部物品与绑定归属一并保存在掉落物品中"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:personal_chest",
+          "title": "保险箱合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "使用说明",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "与贸易设备的配合提示",
+          "text": "由于保险箱出于安全隔离禁止一切外部容器自动化读写，它不能直接充当§<link;mhera:trade_o_mat#overview;贸易箱>或§<link;mhera:energy_o_mat#overview;能源交易机>的后台自动货仓；搭建自动商店时请使用储物箱或原版箱子并以防爆石等墙体封闭保护。"
+        }
+      ]
+    }
+  ]
+}

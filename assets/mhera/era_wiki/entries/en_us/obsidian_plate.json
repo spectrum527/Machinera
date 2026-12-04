@@ -1,0 +1,70 @@
+{
+  "id": "obsidian_plate",
+  "category": "ores_metals_items",
+  "order": 110,
+  "title": "Obsidian dusts and plates",
+  "summary": "Blast-resistant plates and dusts produced by macerating, quenching, or diamond-cutting Obsidian.",
+  "icon": "mhera:obsidian_plate",
+  "tags": [
+    "obsidian dust",
+    "obsidian plate",
+    "dense obsidian plate"
+  ],
+  "item_bindings": [
+    "mhera:obsidian_dust",
+    "mhera:small_obsidian_dust",
+    "mhera:obsidian_plate",
+    "mhera:dense_obsidian_plate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Obsidian macerates into §<item;mhera:obsidian_dust> (also produced when quenching lava into Steam in the Chemical Reaction Pool) and compresses into §<item;mhera:obsidian_plate>. A Block Cutting Machine with a Diamond Blade (hardness 8) slices one Obsidian block into nine plates, and nine plates compress into §<item;mhera:dense_obsidian_plate>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Production"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:obsidian_dust>",
+              "Macerator on Obsidian, or Chemical Reaction Pool lava quenching"
+            ],
+            [
+              "§<item;mhera:obsidian_plate>",
+              "Compressor on Obsidian Dust, or Block Cutter (hardness 8) yielding 9 plates per Obsidian"
+            ],
+            [
+              "§<item;mhera:dense_obsidian_plate>",
+              "9x Obsidian Plate in a Compressor"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Obsidian items",
+          "items": [
+            {
+              "item": "mhera:obsidian_dust"
+            },
+            {
+              "item": "mhera:small_obsidian_dust"
+            },
+            {
+              "item": "mhera:obsidian_plate"
+            },
+            {
+              "item": "mhera:dense_obsidian_plate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

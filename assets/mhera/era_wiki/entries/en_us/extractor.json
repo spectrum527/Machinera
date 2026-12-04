@@ -1,0 +1,99 @@
+{
+  "id": "extractor",
+  "category": "ore_material_machines",
+  "order": 50,
+  "title": "Extractor",
+  "summary": "Tier 1 (LV) extraction processor that yields 3 Rubber per Sticky Resin at 2 EU/t over 300 ticks.",
+  "icon": "mhera:extractor",
+  "tags": [
+    "extractor",
+    "rubber",
+    "sticky resin",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:extractor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:extractor> is a Tier 1 (LV, 32 EU/t packet limit) material extraction machine. Its primary early-game role is converting 1 §<item;mhera:resin> into 3 §<item;mhera:rubber>, tripling the output of furnace smelting, while also extracting 1 §<item;mhera:rubber> from §<item;mhera:rubber_log> or §<item;mhera:rubber_sapling>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "2 EU/t"
+            ],
+            [
+              "Base duration",
+              "300 ticks (15.0 s, 600 EU per operation)"
+            ],
+            [
+              "Internal buffer",
+              "1,200 EU (600 EU reserve + 600 EU cycle)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:extractor",
+          "title": "Extractor recipe"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Extraction and container recovery",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor",
+          "inputs": [
+            {
+              "item": "mhera:resin",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:rubber",
+              "count": 3
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Chemical extraction: extracts §<item;mhera:sulfur_dust> from gunpowder, §<item;mhera:small_sulfur_dust> from netherrack or §<item;mhera:netherrack_dust>, §<item;mhera:iodine> from §<item;mhera:hydrated_tin_dust>, and §<item;mhera:small_emerald_dust> from §<item;mhera:bobs_yer_uncle_ranks_berry>.",
+            "Classic fuel cells: refines §<item;mhera:hydrated_coal_cell> into §<item;mhera:coalfuel_cell> and §<item;mhera:bio_cell> into §<item;mhera:biofuel_cell>.",
+            "Container recovery and block separation: empties §<item;mhera:air_cell> and other filled cells back into §<item;mhera:fluid_cell>, recovers §<item;mhera:tin_can> from §<item;mhera:filled_tin_can>, splits bricks and clay blocks into four items, and bleaches dyed wool to white wool."
+          ]
+        }
+      ]
+    }
+  ]
+}

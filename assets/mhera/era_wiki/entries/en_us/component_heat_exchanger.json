@@ -1,0 +1,65 @@
+{
+  "id": "component_heat_exchanger",
+  "category": "reactor_components",
+  "order": 130,
+  "title": "Component heat exchanger",
+  "summary": "Component-only heat balancer storing 5,000 heat that transfers up to 36 heat per side without touching hull heat.",
+  "icon": "mhera:component_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "元件热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:component_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and heat transfer specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from a §<item;mhera:heat_exchanger> and four Gold Plates, the §<item;mhera:component_heat_exchanger> balances up to 36 heat per side across adjacent heat-storing components while keeping hull transfer at 0. Because it never touches hull heat, it spreads rod heat across vents inside pre-heated MOX reactors without cooling the hull."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "5,000"
+            ],
+            [
+              "Neighbor transfer cap",
+              "Up to 36 heat/side"
+            ],
+            [
+              "Hull transfer cap",
+              "0 (isolated from hull)"
+            ],
+            [
+              "Balancing rule",
+              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+            ],
+            [
+              "Excluded parts",
+              "Does not exchange heat with RSH-Condensators or LZH-Condensators"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:component_heat_exchanger",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

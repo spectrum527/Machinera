@@ -1,0 +1,74 @@
+{
+  "id": "stirling_generator",
+  "category": "eu_generators",
+  "order": 70,
+  "title": "Stirling Generator",
+  "summary": "LV thermoelectric converter that draws HU on its front heat port and generates EU at 2 HU per 1 EU.",
+  "icon": "mhera:stirling_generator",
+  "tags": [
+    "stirling_generator",
+    "heat",
+    "hu",
+    "eu",
+    "lv",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:stirling_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:stirling_generator> is a Tier 1 (LV) generator that converts Heat Units (HU) directly into EU without water or steam piping. Align its orange front heat port face-to-face against the output face of an adjacent Machinera heat source."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 1 (LV), 1 packet up to 32 EU/p per tick"
+            ],
+            [
+              "Conversion ratio",
+              "2 HU = 1 EU (requests up to 100 HU/t when buffer space allows)"
+            ],
+            [
+              "Internal buffer",
+              "1,000 EU"
+            ],
+            [
+              "Orientation and ports",
+              "6-way rotatable with a Wrench; front receives HU, all 6 faces output EU"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and heat pairing",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:stirling_generator",
+          "title": "Stirling Generator crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Pairs directly with a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox> (20 HU/t for 10 EU/t), §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox> (20 or 40 HU/t for 10 or 20 EU/t), or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>.",
+            "Because an LV source emits one 32 EU packet per tick, sustained 100 HU/t input caps grid export at 32 EU/t once the 1,000 EU buffer fills, reducing heat draw to 64 HU/t. Use a §<link;mhera:steam_generator#overview;Steam Boiler> and turbine loop for higher conversion throughput."
+          ]
+        }
+      ]
+    }
+  ]
+}

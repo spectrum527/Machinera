@@ -1,0 +1,54 @@
+{
+  "id": "reinforced_stone",
+  "category": "crops_construction",
+  "order": 140,
+  "title": "防爆石",
+  "summary": "硬度 12、抗爆性能 180 的重型防爆石材，用于建造核反应堆安全壳与防爆机房，支持合成或强化脚手架泡沫浇筑。",
+  "icon": "mhera:reinforced_stone",
+  "tags": [
+    "防爆石",
+    "核反应堆防护",
+    "强化脚手架"
+  ],
+  "item_bindings": [
+    "mhera:reinforced_stone"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reinforced_stone>是机电纪元建造核反应堆防爆掩体与实验舱的抗爆结构方块，拥有 12.0 硬度与 180.0 爆炸抗性。除使用高级合金在工作台直接合成外，大面积施工时先搭设§<link;mhera:wooden_scaffold#overview;强化脚手架>再用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>喷满泡沫（拍沙子立即硬化），无需消耗高级合金即可批量浇筑防爆石墙体。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:reinforced_stone"
+            ],
+            [
+              "方块硬度 / 爆炸抗性",
+              "12.0 / 180.0（需用镐开采）"
+            ],
+            [
+              "两种获取途径",
+              "高级合金合成，或在强化木质/铁质脚手架上喷涂建筑泡沫固化"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reinforced_stone",
+          "title": "防爆石合成配方"
+        }
+      ]
+    }
+  ]
+}

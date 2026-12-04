@@ -1,0 +1,76 @@
+{
+  "id": "rubber_sheet",
+  "category": "crops_construction",
+  "order": 130,
+  "title": "Rubber, Resin, and Wool Sheets",
+  "summary": "Thin 1/16-block floor mats, including sticky Resin Sheets with a 0.65x movement speed factor.",
+  "icon": "mhera:rubber_sheet",
+  "tags": [
+    "rubber sheet",
+    "resin sheet",
+    "wool sheet"
+  ],
+  "item_bindings": [
+    "mhera:rubber_sheet",
+    "mhera:resin_sheet",
+    "mhera:wool_sheet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rubber_sheet>, §<item;mhera:resin_sheet>, and §<item;mhera:wool_sheet> are 1/16-block floor coverings. §<item;mhera:resin_sheet> multiplies horizontal movement speed by 0.65x for entities walking across it, which slows mobs along corridors and walkways."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Block",
+            "Hardness and behavior"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:rubber_sheet>",
+              "Hardness 0.3, rubber floor mat"
+            ],
+            [
+              "§<item;mhera:resin_sheet>",
+              "Hardness 0.3, sticky surface with 0.65x speed factor"
+            ],
+            [
+              "§<item;mhera:wool_sheet>",
+              "Hardness 0.2, wool mat"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_sheet",
+          "title": "Rubber Sheet recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:resin_sheet",
+          "title": "Resin Sheet recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Floor sheet blocks",
+          "items": [
+            {
+              "item": "mhera:rubber_sheet"
+            },
+            {
+              "item": "mhera:resin_sheet"
+            },
+            {
+              "item": "mhera:wool_sheet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

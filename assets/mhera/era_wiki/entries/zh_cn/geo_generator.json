@@ -1,0 +1,75 @@
+{
+  "id": "geo_generator",
+  "category": "eu_generators",
+  "order": 20,
+  "title": "地热发电机",
+  "summary": "消耗熔岩按需发电的低压电源，输出 20 EU/t，缓存满时自动停烧节流。",
+  "icon": "mhera:geo_generator",
+  "tags": [
+    "geo_generator",
+    "geothermal",
+    "lava",
+    "lv",
+    "地热发电机",
+    "熔岩",
+    "岩浆"
+  ],
+  "item_bindings": [
+    "mhera:geo_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:geo_generator> 是以熔岩为燃料的 1 级（LV）流体发电机。它每刻消耗 2 mB 熔岩并产出 20 EU，折算每 1,000 mB 熔岩可发电 10,000 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "1 级 (LV)，最高 32 EU/p"
+            ],
+            [
+              "发电速率与耗量",
+              "20 EU/t，消耗 2 mB/t 熔岩（1 桶 = 10,000 EU）"
+            ],
+            [
+              "内置储罐与电缓存",
+              "8,000 mB 熔岩储罐，2,400 EU 电缓存"
+            ],
+            [
+              "输电与物品槽",
+              "全部六个面均可输电；含容器输入槽、空容器输出槽与 1 级充电槽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与供料方式",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:geo_generator",
+          "title": "地热发电机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "内置电缓存剩余空间不足 20 EU 时会立即暂停消耗熔岩，待机状态下不会浪费任何燃料。",
+            "支持手持熔岩桶或 §<link;mhera:empty_cell#overview;熔岩单元> 直接右键机器注液，也可放入左侧槽位自动排空并退回空桶或空单元，或由 §<link;mhera:pump#overview;泵> 配合流体管道持续供液。"
+          ]
+        }
+      ]
+    }
+  ]
+}

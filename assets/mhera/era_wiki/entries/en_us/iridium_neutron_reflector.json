@@ -1,0 +1,61 @@
+{
+  "id": "iridium_neutron_reflector",
+  "category": "reactor_components",
+  "order": 210,
+  "title": "Iridium neutron reflector",
+  "summary": "Unbreakable neutron reflector that permanently adds +1 pulse to all orthogonally adjacent fuel rods.",
+  "icon": "mhera:iridium_neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "铱中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:iridium_neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and reflection parameters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from six §<item;mhera:thick_neutron_reflector> units, two Dense Copper Plates, and one §<item;mhera:iridium> plate, the §<item;mhera:iridium_neutron_reflector> never accumulates wear and runs indefinitely in unattended reactors."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Effect on adjacent rods",
+              "+1 EU pulse and +1 heat pulse per orthogonal rod"
+            ],
+            [
+              "Durability",
+              "Infinite (never wears out)"
+            ],
+            [
+              "Wear per cycle",
+              "Sum of adjacent active rod cell counts (1, 2, or 4 per rod)"
+            ],
+            [
+              "Heat capacity",
+              "0 (does not absorb heat)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_neutron_reflector",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

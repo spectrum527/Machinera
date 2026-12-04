@@ -1,0 +1,95 @@
+{
+  "id": "steel_fluid_pipes",
+  "category": "pipes_attachments",
+  "order": 20,
+  "title": "钢制流体管道",
+  "summary": "高吞吐工业流体管线，同口径缓存容量与每刻流量均为青铜流体管道的 2 倍，上限为 480 mB/t。",
+  "icon": "mhera:steel_fluid_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "fluid",
+    "steel",
+    "钢制流体管道",
+    "大流量管道",
+    "蒸汽管道"
+  ],
+  "item_bindings": [
+    "mhera:steel_fluid_pipe_tiny",
+    "mhera:steel_fluid_pipe_small",
+    "mhera:steel_fluid_pipe_medium",
+    "mhera:steel_fluid_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "规格参数与合成配比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "钢制流体管道采用钢质外壳或钢板制造，同尺寸下的储液容量与每刻传输速率均为青铜流体管道的两倍。适合承担流体模式核反应堆冷却液干线、过热蒸汽发生管路及多台冷凝机的集中回水任务。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "管道规格",
+            "单节缓存容量",
+            "每刻传输上限",
+            "每秒折算流量",
+            "单次合成产量"
+          ],
+          "rows": [
+            [
+              "微型钢制流体管道",
+              "800 mB",
+              "40 mB/t",
+              "800 mB/s",
+              "6×钢质外壳合成 6 节"
+            ],
+            [
+              "小型钢制流体管道",
+              "1,600 mB",
+              "80 mB/t",
+              "1,600 mB/s",
+              "6×钢质外壳合成 3 节"
+            ],
+            [
+              "中型钢制流体管道",
+              "4,800 mB",
+              "240 mB/t",
+              "4,800 mB/s",
+              "6×钢板合成 2 节"
+            ],
+            [
+              "大型钢制流体管道",
+              "9,600 mB",
+              "480 mB/t",
+              "9,600 mB/s",
+              "6×钢板合成 1 节"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_fluid_pipe_medium",
+          "title": "中型钢制流体管道合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_fluid_pipe_large",
+          "title": "大型钢制流体管道合成配方"
+        }
+      ]
+    },
+    {
+      "id": "nozzle_tip",
+      "title": "大口径抽吸选型说明",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由于 §<item;mhera:pipe_extraction_nozzle> 直接沿用所在管道的原生每刻流量上限，在中型或大型钢制流体管道上安装管道抽吸嘴即可获得 240 mB/t 或 480 mB/t 的抽液带宽，高于固定 128 mB/t 的中压泵覆盖板。钢制流体管道同样支持扳手单侧关阀与含水放置，也可与青铜流体管道直接互通。"
+        }
+      ]
+    }
+  ]
+}

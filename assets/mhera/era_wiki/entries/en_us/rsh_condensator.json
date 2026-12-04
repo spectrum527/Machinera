@@ -1,0 +1,65 @@
+{
+  "id": "rsh_condensator",
+  "category": "reactor_components",
+  "order": 170,
+  "title": "RSH-condensator",
+  "summary": "Isolated 20,000-heat sink that absorbs adjacent fuel rod heat and resets via a Reactor Coolant Injector (RSH).",
+  "icon": "mhera:rsh_condensator",
+  "tags": [
+    "nuclear",
+    "condensator",
+    "rsh",
+    "redstone",
+    "红石冷凝模块",
+    "冷凝"
+  ],
+  "item_bindings": [
+    "mhera:rsh_condensator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and isolated heat absorption",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from seven Redstone Dust, one §<item;mhera:heat_vent>, and one §<item;mhera:heat_exchanger>, the §<item;mhera:rsh_condensator> holds up to 20,000 heat. Placed next to active fuel rods, it absorbs their direct fission heat while remaining completely isolated from heat exchangers, Component Heat Vents, and Heatpacks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "20,000 heat"
+            ],
+            [
+              "Thermal isolation",
+              "Absorbs direct rod heat only; ignored by exchangers and component vents"
+            ],
+            [
+              "In-place recharge unit",
+              "Reactor Coolant Injector (RSH) (triggers above 17,000 heat)"
+            ],
+            [
+              "Recharge cost",
+              "1 Block of Redstone + 1,000 EU per reset"
+            ],
+            [
+              "Overheat behavior",
+              "Destroyed if stored heat exceeds 20,000"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rsh_condensator",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

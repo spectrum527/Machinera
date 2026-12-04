@@ -1,0 +1,55 @@
+{
+  "id": "energium_dust",
+  "category": "ores_metals_items",
+  "order": 120,
+  "title": "Energium Dust",
+  "summary": "Crystalline blend of five Redstone Dust and four Diamond Dust compressed into Energy Crystals and used in Glass Fibre Cables.",
+  "icon": "mhera:energium_dust",
+  "tags": [
+    "energium dust",
+    "energy crystal",
+    "glass fibre cable"
+  ],
+  "item_bindings": [
+    "mhera:energium_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:energium_dust> is crafted nine at a time from five Redstone Dust and four §<item;mhera:diamond_dust>. Compressing nine Energium Dust in a §<link;mhera:compressor#overview;Compressor> forms one §<item;mhera:energy_crystal>, and combining it with glass and silver crafts §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:energium_dust",
+          "title": "Energium Dust recipe"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "Compressor to Energy Crystal",
+          "inputs": [
+            {
+              "item": "mhera:energium_dust",
+              "count": 9
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:energy_crystal",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

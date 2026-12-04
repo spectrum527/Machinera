@@ -1,0 +1,78 @@
+{
+  "id": "pump",
+  "category": "world_machines",
+  "order": 30,
+  "title": "泵",
+  "summary": "可朝六个方向放置的低压（LV）流体抽吸设备，从正前方世界流体源或容器抽取流体存入 8,000 mB 储罐，并向其余五面自动输出。",
+  "icon": "mhera:pump",
+  "tags": [
+    "泵",
+    "抽水",
+    "熔岩",
+    "流体抽取",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:pump"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pump>是支持六个朝向放置的 1 级低压（LV，最大包 32 EU/t）流体抽取机。其正面为吸液口，每隔 20 刻（1.0 秒，基础功耗 2 EU/t，单次 40 EU）从正前方的流体源方块或流体容器中抽取最多 1,000 mB 流体存入机内 8,000 mB 储罐，并向除正面外的其余五个面自动推送流体。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗与周期",
+              "2 EU/t，20 刻（1.0 秒，每桶 40 EU）"
+            ],
+            [
+              "内置电缓存",
+              "40 EU（可通过储能升级扩展）"
+            ],
+            [
+              "内置流体储罐",
+              "8,000 mB（正面吸液，其余五面自动推出最多 1,000 mB/t）"
+            ],
+            [
+              "槽位配置",
+              "1 空容器槽 + 1 满容器输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump",
+          "title": "泵合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "安装朝向与联动技巧",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "放置时吸液口默认朝向玩家，抽吸下方水面或熔岩池时可用§<item;mhera:wrench>将吸液口旋转朝下（将泵架设在 2×2 无限水源上方即可持续供水）。",
+            "机内输入槽可放入空桶、§<item;mhera:fluid_cell>或§<item;mhera:empty_cell>直接灌装并移至输出槽，适合在地狱岩浆湖边自动灌装熔岩单元。",
+            "存有至少 1,000 mB 清水且非吸液面紧贴空输入的§<link;mhera:compressor#overview;压缩机>时，压缩机可直接调用泵内水源压制雪球；紧贴§<link;mhera:ore_washing_plant#overview;洗矿机>时也会自动向其供水。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "coffee_mug",
+  "category": "crops_construction",
+  "order": 110,
+  "title": "石杯与咖啡饮品",
+  "summary": "叠加赋予速度与急迫效果的石杯热饮体系，牛奶咖啡最高可安全叠至 V 级效果，饮用完毕返还石杯。",
+  "icon": "mhera:coffee_mug",
+  "tags": [
+    "咖啡",
+    "石杯",
+    "黑咖啡",
+    "冷咖啡",
+    "急迫"
+  ],
+  "item_bindings": [
+    "mhera:empty_mug",
+    "mhera:coffee_powder",
+    "mhera:cold_coffee_mug",
+    "mhera:coffee_mug",
+    "mhera:dark_coffee_mug"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用 3 块石头合成§<item;mhera:empty_mug>后，配入§<item;mhera:coffee_powder>与水单元调成§<item;mhera:cold_coffee_mug>，经熔炉加热为§<item;mhera:dark_coffee_mug>，再加入牛奶与糖调制成温和醇厚的§<item;mhera:coffee_mug>。连续饮用可逐级叠加移动速度与急迫（挖掘加速）等级并延长持续时间，喝完返还石杯。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "饮品",
+            "续杯叠加时长",
+            "最高效果上限",
+            "安全耐受阶数（超限触发反胃/瞬间伤害）"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:cold_coffee_mug>",
+              "首杯 15 秒，续杯 +30 秒（600 刻）",
+              "II 级（amplifier 1）",
+              "耐受至 II 级"
+            ],
+            [
+              "§<item;mhera:dark_coffee_mug>",
+              "首杯 15 秒，续杯 +60 秒（1,200 刻）",
+              "VI 级（amplifier 5）",
+              "耐受至 III 级（连喝过多会头晕伤血）"
+            ],
+            [
+              "§<item;mhera:coffee_mug>",
+              "首杯 15 秒，续杯 +60 秒（1,200 刻）",
+              "VII 级（amplifier 6）",
+              "安全耐受至 V 级（amplifier 4）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:empty_mug",
+          "title": "石杯合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cold_coffee_mug",
+          "title": "冷咖啡调制配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coffee_mug",
+          "title": "牛奶咖啡调制配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "咖啡冲泡全流程物品",
+          "items": [
+            {
+              "item": "mhera:empty_mug"
+            },
+            {
+              "item": "mhera:coffee_powder"
+            },
+            {
+              "item": "mhera:cold_coffee_mug"
+            },
+            {
+              "item": "mhera:coffee_mug"
+            },
+            {
+              "item": "mhera:dark_coffee_mug"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

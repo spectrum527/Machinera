@@ -1,0 +1,75 @@
+{
+  "id": "quantum_boots",
+  "category": "armor_vehicles",
+  "order": 170,
+  "title": "量子靴子",
+  "summary": "储电 10,000,000 EU 的 4 级护靴，起跳时按住加速键可消耗 4,000 EU 触发高空弹射跳跃。",
+  "icon": "mhera:quantum_boots",
+  "tags": [
+    "量子靴子",
+    "超级跳跃",
+    "4级防具"
+  ],
+  "item_bindings": [
+    "mhera:quantum_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:quantum_boots>提供足部 Tier 4 能量防护与强化起跳推进。玩家在非水下、非骑乘状态起跳并按住加速控制键时，靴子单次消耗 4,000 EU 将垂直起跳初速度提升至至少 0.95。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "10,000,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 4 (EV) / 12,000 EU/t"
+            ],
+            [
+              "基础护甲值",
+              "2 点"
+            ],
+            [
+              "单次强化起跳耗电",
+              "4,000 EU（垂直初速度提升至 >= 0.95）"
+            ],
+            [
+              "单件受击耗电",
+              "max(20,000 EU, 原始伤害 × 5,000 EU)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_boots",
+          "title": "量子靴子合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "着陆与套装保护",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "高跳回落时，带电的量子护甲会通过能量护盾吸收落地冲击；请留意靴子与全身各件的剩余电量。",
+            "集齐四件带电量子护甲时额外获得暗处视野提亮与 1.4 倍方块挖掘速度加成。"
+          ]
+        }
+      ]
+    }
+  ]
+}

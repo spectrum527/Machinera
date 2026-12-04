@@ -1,0 +1,70 @@
+{
+  "id": "lapis_plate",
+  "category": "ores_metals_items",
+  "order": 100,
+  "title": "Lapis lazuli dusts and plates",
+  "summary": "Processed lapis items used to brew reactor Coolant and assemble Lapotron Crystals and LZH-Condensators.",
+  "icon": "mhera:lapis_plate",
+  "tags": [
+    "lapis lazuli dust",
+    "lapis lazuli plate",
+    "coolant"
+  ],
+  "item_bindings": [
+    "mhera:lapis_dust",
+    "mhera:small_lapis_dust",
+    "mhera:lapis_plate",
+    "mhera:dense_lapis_plate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:lapis_dust> comes from macerating Lapis Lazuli and enriches water or Distilled Water into §<link;mhera:coolant#overview;Coolant>. §<item;mhera:lapis_plate> is compressed or cut from a Lapis Block (hardness 5) to craft §<item;mhera:lapotron_crystal> units, and nine plates compress into §<item;mhera:dense_lapis_plate>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Production and use"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:lapis_dust>",
+              "Macerated Lapis Lazuli; enriches water or Distilled Water into Coolant"
+            ],
+            [
+              "§<item;mhera:lapis_plate>",
+              "Cut from Lapis Block (hardness 5) or compressed; crafts Lapotron Crystal"
+            ],
+            [
+              "§<item;mhera:dense_lapis_plate>",
+              "9x Lapis Lazuli Plate in a Compressor"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Lapis items",
+          "items": [
+            {
+              "item": "mhera:lapis_dust"
+            },
+            {
+              "item": "mhera:small_lapis_dust"
+            },
+            {
+              "item": "mhera:lapis_plate"
+            },
+            {
+              "item": "mhera:dense_lapis_plate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

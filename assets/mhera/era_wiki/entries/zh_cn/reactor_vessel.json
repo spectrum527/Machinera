@@ -1,0 +1,78 @@
+{
+  "id": "reactor_vessel",
+  "category": "reactor_blocks",
+  "order": 30,
+  "title": "核反应堆压力容器",
+  "summary": "用于围建 5×5×5 空心反应堆外壳的结构方块，将贴满 6 台反应仓的核反应堆切换为冷却液换热模式。",
+  "icon": "mhera:reactor_vessel",
+  "tags": [
+    "nuclear",
+    "vessel",
+    "fluid",
+    "压力容器",
+    "流体反应堆",
+    "外壳"
+  ],
+  "item_bindings": [
+    "mhera:reactor_vessel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与多方块结构",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_vessel> 是搭建流体模式核反应堆的外壁结构方块。以贴满 6 台 §<item;mhera:reactor_chamber> 的 §<item;mhera:nuclear_reactor> 为中心（坐标偏移 0,0,0），在距离中心 Chebyshev 距离为 2 的整圈表面（即 5×5×5 外壳共 98 个方块位）全部填满压力容器或专用反应堆接口，即可闭合并激活流体模式。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "结构参数",
+            "要求与数值"
+          ],
+          "rows": [
+            [
+              "多方块外廓尺寸",
+              "5×5×5 空心立方外壳（共 98 个外壳方块位置）"
+            ],
+            [
+              "内部核心要求",
+              "中心 1 台核反应堆 + 六面贴满 6 台核反应仓，其余 19 格内腔留空或布管"
+            ],
+            [
+              "可替换接口方块",
+              "反应堆访问接口与流体、红石接口"
+            ],
+            [
+              "共用墙体限制",
+              "两座流体反应堆不可共用压力容器墙体，否则接口无法唯一识别主堆"
+            ],
+            [
+              "单次合成产量",
+              "5 张铅板 + 4 块石头合成 4 个核反应堆压力容器"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_vessel",
+          "title": "核反应堆压力容器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "title": "搭建与破损行为",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "5×5×5 外壳的棱边与顶角位置同样属于边界检测范围，不能缺角，但任意外壳位均可替换为 §<item;mhera:reactor_access_hatch>、§<item;mhera:reactor_fluid_port> 或 §<item;mhera:reactor_redstone_port>。",
+            "外壳任意一格被破坏或所在区块未加载时，主堆在下一个 20 刻周期自动退出流体模式并切回直出供电模式，同时断开所有外壳接口的物品与流体映射。"
+          ]
+        }
+      ]
+    }
+  ]
+}

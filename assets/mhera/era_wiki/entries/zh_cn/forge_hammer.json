@@ -1,0 +1,71 @@
+{
+  "id": "forge_hammer",
+  "category": "tools_weapons",
+  "order": 30,
+  "title": "锻造锤",
+  "summary": "在工作台将金属锭敲制为金属板、将金属板敲制为物品外壳的手工锻造工具，耐久为 80 点。",
+  "icon": "mhera:forge_hammer",
+  "tags": [
+    "锻造锤",
+    "板材",
+    "外壳"
+  ],
+  "item_bindings": [
+    "mhera:forge_hammer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:forge_hammer>是未建造§<link;mhera:metal_former#overview;金属成型机>前的手工板材加工工具。在合成格中与金属锭或金属板无序组合即可制得对应板材与外壳，每次合成返还扣除 1 点耐久后的锻造锤。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:forge_hammer"
+            ],
+            [
+              "耐久上限",
+              "80 次"
+            ],
+            [
+              "主要产出",
+              "铁板与铜板，锡板与铅板，青铜板与金板及对应外壳"
+            ],
+            [
+              "自动化升级方向",
+              "§<link;mhera:metal_former#overview;金属成型机>（碾压模式 1 锭产 1 板）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:forge_hammer",
+          "title": "锻造锤合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "加工损耗对比",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手工锻造金属板与外壳会消耗锻造锤耐久，耐久归零时工具消失。",
+            "过渡至电力产线后，改用金属成型机可省去铁锭补做锤子的消耗。"
+          ]
+        }
+      ]
+    }
+  ]
+}

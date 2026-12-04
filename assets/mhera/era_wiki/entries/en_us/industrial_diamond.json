@@ -1,0 +1,89 @@
+{
+  "id": "industrial_diamond",
+  "category": "ores_metals_items",
+  "order": 190,
+  "title": "Coal balls and Industrial Diamond",
+  "summary": "Four-step high-pressure carbon synthesis converting 64 Coal Dust, 8 Flint, and a core block into an Industrial Diamond.",
+  "icon": "mhera:industrial_diamond",
+  "tags": [
+    "industrial diamond",
+    "coal ball",
+    "coal chunk"
+  ],
+  "item_bindings": [
+    "mhera:industrial_diamond",
+    "mhera:coal_ball",
+    "mhera:coal_block",
+    "mhera:coal_chunk"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When coal is plentiful, 64 §<item;mhera:coal_dust> can be compressed in stages into one §<item;mhera:industrial_diamond>, which substitutes for natural diamond in drills, blades, and §<item;mhera:diamond_dust> maceration."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Process",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Step 1 (Crafting)",
+              "8x Coal Dust around 1x Flint",
+              "1x §<item;mhera:coal_ball>"
+            ],
+            [
+              "Step 2 (Compressor)",
+              "Compress 1x Coal Ball",
+              "1x §<item;mhera:coal_block>"
+            ],
+            [
+              "Step 3 (Crafting)",
+              "8x Compressed Coal Ball around 1x Obsidian/Bricks/Iron Block",
+              "1x §<item;mhera:coal_chunk>"
+            ],
+            [
+              "Step 4 (Compressor)",
+              "Compress 1x Coal Chunk",
+              "1x §<item;mhera:industrial_diamond>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_ball",
+          "title": "Coal Ball recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_chunk",
+          "title": "Coal Chunk recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Synthetic diamond stages",
+          "items": [
+            {
+              "item": "mhera:industrial_diamond"
+            },
+            {
+              "item": "mhera:coal_ball"
+            },
+            {
+              "item": "mhera:coal_block"
+            },
+            {
+              "item": "mhera:coal_chunk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

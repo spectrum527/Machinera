@@ -1,0 +1,68 @@
+{
+  "id": "solar_distiller",
+  "category": "heat_steam",
+  "order": 90,
+  "title": "太阳能蒸馏机",
+  "summary": "白天露天放置无需通电即可运行，每 64 刻将 1 mB 普通水蒸馏为 1 mB 蒸馏水的净水设备。",
+  "icon": "mhera:solar_distiller",
+  "tags": [
+    "solar_distiller",
+    "distilled_water",
+    "solar",
+    "太阳能蒸馏机",
+    "蒸馏水"
+  ],
+  "item_bindings": [
+    "mhera:solar_distiller"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:solar_distiller> 利用阳光免费制取 §<link;mhera:distilled_water#overview;蒸馏水>。在具备天空光照的晴朗白昼且顶面无遮挡时，每 64 游戏刻（3.2 秒）将 1 mB 普通水转化为 1 mB 蒸馏水，并自动向正面推出。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "能耗需求",
+              "0 EU（仅需晴朗白昼且上方露天无遮挡）"
+            ],
+            [
+              "制水速率",
+              "每 64 刻（3.2 秒）将 1 mB 普通水转化为 1 mB 蒸馏水"
+            ],
+            [
+              "内置储罐",
+              "10,000 mB 普通水输入罐，10,000 mB 蒸馏水输出罐（正面自动排液）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与锅炉补水",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:solar_distiller",
+          "title": "太阳能蒸馏机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "多台并联接入储罐即可持续储备蒸馏水，为 §<link;mhera:steam_generator#overview;蒸汽机> 与冷却液合成产线提供不会结垢的水源。"
+          ]
+        }
+      ]
+    }
+  ]
+}

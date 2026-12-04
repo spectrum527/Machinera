@@ -1,0 +1,81 @@
+{
+  "id": "iron_furnace",
+  "category": "ore_material_machines",
+  "order": 10,
+  "title": "Iron Furnace",
+  "summary": "Solid-fuel smelting furnace that finishes each item in 160 ticks and smelts 25% more items per unit of fuel than a vanilla furnace.",
+  "icon": "mhera:iron_furnace",
+  "tags": [
+    "iron furnace",
+    "smelting",
+    "fuel",
+    "starter"
+  ],
+  "item_bindings": [
+    "mhera:iron_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:iron_furnace> is a solid-fuel smelting block reinforced with §<item;mhera:iron_plate> around a vanilla furnace. It runs without electricity and reduces smelting time from 200 ticks to 160 ticks (8.0 seconds) per item. Because fuel burn duration stays unchanged, one piece of coal (1,600 ticks) smelts 10 items instead of 8."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power source",
+              "Solid fuel (vanilla fuels or Filled Fuel Can)"
+            ],
+            [
+              "Smelting time",
+              "160 ticks (8.0 s)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 fuel, 1 output"
+            ],
+            [
+              "Items per coal",
+              "10 items (compared to 8 in a vanilla furnace)"
+            ],
+            [
+              "Removal",
+              "Pickaxe or §<item;mhera:wrench> drops the block intact"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_furnace",
+          "title": "Iron Furnace recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Operation and automation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Iron Furnace processes every standard smelting recipe, including §<item;mhera:resin> to §<item;mhera:rubber> and metal dusts or raw ores to ingots. Its fuel slot accepts standard solid fuels, §<item;mhera:coke>, lava buckets, and §<item;mhera:filled_fuel_can>. Empty buckets and §<item;mhera:empty_fuel_can> remain in the fuel slot after consumption so hoppers or pipes can extract them."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Hoppers and item pipes insert smelting inputs from the top face and extract finished products or empty fuel containers from the sides and bottom.",
+            "The Automation Access button in the GUI configures input and output permissions independently on all six machine-relative sides.",
+            "Used as a crafting ingredient for the §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:generator#overview;Generator>, and §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>."
+          ]
+        }
+      ]
+    }
+  ]
+}

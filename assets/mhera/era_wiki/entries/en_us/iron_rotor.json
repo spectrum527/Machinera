@@ -1,0 +1,92 @@
+{
+  "id": "iron_rotor",
+  "category": "components_rotors",
+  "order": 190,
+  "title": "Kinetic Gearbox Rotor (Iron)",
+  "summary": "Kinetic rotor rated at 100% efficiency with 86,400 s (~24.0 h) base lifespan and a 75 MCW safe wind limit.",
+  "icon": "mhera:iron_rotor",
+  "tags": [
+    "kinetic gearbox rotor (iron)",
+    "rotor",
+    "wind turbine",
+    "water turbine"
+  ],
+  "item_bindings": [
+    "mhera:iron_rotor",
+    "mhera:iron_rotor_blade",
+    "mhera:iron_shaft"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:iron_rotor> is assembled from four §<item;mhera:iron_rotor_blade> pieces around a central shaft. Mounted inside a kinetic generator, it converts wind or water flow into KU/t, losing 1 durability per second under normal conditions or 4 durability per second when wind exceeds 75 MCW."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Efficiency rating",
+              "100%"
+            ],
+            [
+              "Sweep diameter",
+              "7 wind / 4 water blocks"
+            ],
+            [
+              "Durability and lifespan",
+              "86,400 s (~24.0 h)"
+            ],
+            [
+              "Max safe wind",
+              "75 MCW (4x wear above limit)"
+            ],
+            [
+              "Supported machines",
+              "Wind and Water Kinetic Generators"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "Metal Former (Extruding shaft)",
+          "inputs": [
+            {
+              "item": "minecraft:iron_block",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:iron_shaft",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_rotor_blade",
+          "title": "Rotor blade recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_rotor",
+          "title": "Kinetic Gearbox Rotor (Iron) recipe"
+        }
+      ]
+    }
+  ]
+}

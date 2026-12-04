@@ -1,0 +1,87 @@
+{
+  "id": "tin_cable",
+  "category": "cables",
+  "order": 10,
+  "title": "锡质导线",
+  "summary": "耐受 32 EU/p、每格损耗 0.2 EU 的 1 级（LV）导线系列，含绝缘与建筑泡沫包覆变体。",
+  "icon": "mhera:insulated_tin_cable",
+  "tags": [
+    "tin_cable",
+    "insulated_tin_cable",
+    "cable",
+    "lv",
+    "锡质导线",
+    "绝缘锡质导线",
+    "导线"
+  ],
+  "item_bindings": [
+    "mhera:tin_cable",
+    "mhera:insulated_tin_cable",
+    "mhera:tin_foam_cable",
+    "mhera:insulated_tin_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "导线规格与变体",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tin_cable> 与 §<item;mhera:insulated_tin_cable> 是专为 1 级（LV，32 EU/p）低压电源与前期机器设计的输电线材。每格损耗为 0.2 EU，在默认整路向下取整规则下，连续铺设 4 格以内损耗为 0 EU，满 5 格扣减 1 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "线材变体",
+            "耐压上限",
+            "每格损耗",
+            "触电与染色特性"
+          ],
+          "rows": [
+            [
+              "锡质导线",
+              "32 EU/p",
+              "0.2 EU",
+              "裸露导电会电击 1 格内未穿全套防化服的生物，不可染色"
+            ],
+            [
+              "绝缘锡质导线",
+              "32 EU/p",
+              "0.2 EU",
+              "包裹 1 层橡胶消除触电，支持油漆刷 16 色分线"
+            ],
+            [
+              "泡沫 / 泡沫绝缘锡质导线",
+              "32 EU/p",
+              "0.2 EU",
+              "喷涂 100 mB 建筑泡沫隐蔽成整格墙体，不触电"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "制作与隐蔽布线",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:tin_cable",
+          "title": "锡质导线剪裁配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:insulated_tin_cable",
+          "title": "绝缘锡质导线合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "除使用板材切割剪刀手工裁剪外，也可在 §<link;mhera:metal_former#overview;金属成型机> 的挤压模式（1 锡锭产 3 根）或切割模式（1 锡板产 3 根）中量产。",
+            "对已铺设的导线手持 §<link;mhera:foam_sprayer#overview;泡沫喷枪> 喷涂可将其包入建筑泡沫（待自然凝固或用沙子右键立即硬化），支持含水放置。"
+          ]
+        }
+      ]
+    }
+  ]
+}

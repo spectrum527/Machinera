@@ -1,0 +1,58 @@
+{
+  "id": "alloy_chestplate",
+  "category": "armor_vehicles",
+  "order": 50,
+  "title": "Composite Vest",
+  "summary": "Unpowered heavy chestplate reinforced with Advanced Alloy and rated for 800 durability.",
+  "icon": "mhera:alloy_chestplate",
+  "tags": [
+    "composite vest",
+    "advanced alloy",
+    "chestplate"
+  ],
+  "item_bindings": [
+    "mhera:alloy_chestplate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:alloy_chestplate> reinforces a chestplate with §<item;mhera:alloy> plates to reach 800 durability without requiring EU. It bridges early armor and Tier 3 NanoSuit gear and accepts an §<item;mhera:electric_jetpack> via a §<item;mhera:jetpack_attachment_plate>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:alloy_chestplate"
+            ],
+            [
+              "Slot",
+              "Chest"
+            ],
+            [
+              "Durability",
+              "800"
+            ],
+            [
+              "Jetpack mounting",
+              "Compatible with §<item;mhera:jetpack_attachment_plate>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:alloy_chestplate",
+          "title": "Composite Vest recipe"
+        }
+      ]
+    }
+  ]
+}

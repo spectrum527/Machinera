@@ -1,0 +1,102 @@
+{
+  "id": "solid_canner",
+  "category": "ore_material_machines",
+  "order": 130,
+  "title": "Solid Canning Machine",
+  "summary": "Tier 1 (LV) dedicated solid-packing machine for nuclear fuel rods and canned food, running at 1 EU/t for 100 ticks.",
+  "icon": "mhera:solid_canner",
+  "tags": [
+    "solid canning machine",
+    "tin can",
+    "fuel rod",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:solid_canner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:solid_canner> is a dedicated Tier 1 (LV, 32 EU/t packet limit) solid-packing machine without fluid tanks or mode buttons. It runs at 1 EU/t for 100 ticks (5.0 seconds, 100 EU per batch) to pack nuclear fuel rods and seal food into Tin Cans."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "1 EU/t"
+            ],
+            [
+              "Base duration",
+              "100 ticks (5.0 s, 100 EU per batch)"
+            ],
+            [
+              "Internal buffer",
+              "1,600 EU"
+            ],
+            [
+              "Inventory slots",
+              "2 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:solid_canner",
+          "title": "Solid Canning Machine recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Fuel rod assembly and food canning",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "Solid Canning Machine",
+          "inputs": [
+            {
+              "item": "mhera:uranium",
+              "count": 1
+            },
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:uranium_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Because its recipe mode cannot be switched accidentally, automated nuclear fuel lines use the Solid Canning Machine to pack §<item;mhera:uranium> and §<item;mhera:mox> into §<item;mhera:fuel_rod>. Wear full Hazmat protection when handling nuclear fuel.",
+            "Canning food consumes one §<item;mhera:tin_can> per hunger point restored (up to 64 per item) and outputs uniform stacks of §<item;mhera:filled_tin_can>, which also feed the QuantumSuit Helmet's auto-feeder."
+          ]
+        }
+      ]
+    }
+  ]
+}

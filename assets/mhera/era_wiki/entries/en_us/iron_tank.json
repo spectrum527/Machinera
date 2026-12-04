@@ -1,0 +1,61 @@
+{
+  "id": "iron_tank",
+  "category": "tanks_boxes",
+  "order": 80,
+  "title": "Iron tank",
+  "summary": "Passive 32,000 mB fluid tank that also crafts into the upgraded Tank and Fluid Tank Expansion Upgrade.",
+  "icon": "mhera:iron_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "铁质流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:iron_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Iron Plates and four §<item;mhera:empty_cell> items, the §<item;mhera:iron_tank> holds 32,000 mB and is used to craft both the 4-slot §<link;mhera:tank#overview;Tank> and the §<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Fluid capacity",
+              "32,000 mB (32 buckets)"
+            ],
+            [
+              "Upgrade slots",
+              "0 (extract using fluid pipe nozzles or pump attachments)"
+            ],
+            [
+              "Interaction",
+              "Supports bucket/cell exchange in world or GUI, plus the 6-face side access panel"
+            ],
+            [
+              "Relocation note",
+              "Stored fluid is not retained when broken; drain the tank before moving it"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_tank",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

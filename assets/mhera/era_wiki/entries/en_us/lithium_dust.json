@@ -1,0 +1,70 @@
+{
+  "id": "lithium_dust",
+  "category": "ores_metals_items",
+  "order": 140,
+  "title": "Lithium and sulfur dusts",
+  "summary": "Chemical powders obtained via centrifuging, lead ore washing, and pahoehoe cracking for batteries, vulcanized rubber, and Weed-EX.",
+  "icon": "mhera:lithium_dust",
+  "tags": [
+    "lithium dust",
+    "sulfur dust",
+    "battery",
+    "chemical"
+  ],
+  "item_bindings": [
+    "mhera:lithium_dust",
+    "mhera:small_lithium_dust",
+    "mhera:sulfur_dust",
+    "mhera:small_sulfur_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:lithium_dust> and §<item;mhera:sulfur_dust> supply battery manufacturing and §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> syntheses. Lithium builds §<link;mhera:lithium_fuel_rod#overview;Lithium Fuel Rods> and batteries, while Sulfur drives §<item;mhera:advanced_re_battery> crafting, vulcanized rubber, gunpowder, and Weed-EX."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Powder",
+            "Production routes",
+            "Primary uses"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:small_lithium_dust> / §<item;mhera:lithium_dust>",
+              "Thermal Centrifuge on 2x Nether Quartz (min heat 500) or Clay Dust; 9 tiny piles craft 1 Lithium Dust",
+              "Lithium Fuel Rod and batteries"
+            ],
+            [
+              "§<item;mhera:small_sulfur_dust> / §<item;mhera:sulfur_dust>",
+              "Wash Crushed Lead Ore (3 tiny piles), macerate Gunpowder, or crack Pahoehoe Lava in Chemical Reaction Pool",
+              "Advanced RE-Battery, vulcanized rubber (4x Rubber per Resin), Weed-EX, and gunpowder"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Lithium and sulfur items",
+          "items": [
+            {
+              "item": "mhera:lithium_dust"
+            },
+            {
+              "item": "mhera:small_lithium_dust"
+            },
+            {
+              "item": "mhera:sulfur_dust"
+            },
+            {
+              "item": "mhera:small_sulfur_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

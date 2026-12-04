@@ -1,0 +1,61 @@
+{
+  "id": "item_buffer",
+  "category": "pipes_attachments",
+  "order": 100,
+  "title": "Item buffer",
+  "summary": "Unpowered 26-slot relay inventory that pushes up to 16 items every 8 ticks from its front face when fitted with an Ejector Upgrade.",
+  "icon": "mhera:item_buffer",
+  "tags": [
+    "logistics",
+    "buffer",
+    "item",
+    "物品缓冲机",
+    "缓存",
+    "中转箱"
+  ],
+  "item_bindings": [
+    "mhera:item_buffer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and transfer rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:item_buffer> requires no EU and holds 26 storage slots (slots 0 to 25) plus one dedicated §<item;mhera:ejector_upgrade> slot (slot 26). Automation can insert items through any permitted face, while external extraction is restricted to the front face."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power draw",
+              "0 EU/t"
+            ],
+            [
+              "Inventory layout",
+              "26 item buffer slots + 1 Ejector Upgrade slot"
+            ],
+            [
+              "Passive extraction face",
+              "Front face only"
+            ],
+            [
+              "Active push rate",
+              "Up to 16 items every 8 ticks out of the front face when an Ejector Upgrade is installed"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_buffer",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

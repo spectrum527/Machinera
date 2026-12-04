@@ -1,0 +1,67 @@
+{
+  "id": "single_use_battery",
+  "category": "batteries_packs",
+  "order": 10,
+  "title": "一次性电池",
+  "summary": "不可充电的 1 级便携消耗电源，单枚提供 1,200 EU，最大可堆叠 64 枚。",
+  "icon": "mhera:single_use_battery",
+  "tags": [
+    "一次性电池",
+    "应急供电",
+    "便携电源"
+  ],
+  "item_bindings": [
+    "mhera:single_use_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:single_use_battery>是单次消耗型低压电源，也可从§<item;mhera:scrap_box>中随机开出。将其放入机器放电槽，或一手持一次性电池、另一手持耗电工具右击，即可一次性注入 1,200 EU 并消耗 1 枚电池。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "单枚电量",
+              "1,200 EU（不可充电）"
+            ],
+            [
+              "供电等级",
+              "Tier 1 (LV)"
+            ],
+            [
+              "最大堆叠",
+              "64 枚（放电槽内亦允许整组堆放）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:single_use_battery",
+          "title": "一次性电池合成配方"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "放电结算规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "目标设备总缓冲区大于或等于 1,200 EU 时，仅在空余容量满 1,200 EU 时才消耗 1 枚电池并完整充入，避免浪费。",
+            "目标设备总缓冲区小于 1,200 EU 且尚有空余空间，则会消耗 1 枚电池直接将其充满，超出部分舍弃；设备已满时不消耗电池。"
+          ]
+        }
+      ]
+    }
+  ]
+}

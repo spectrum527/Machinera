@@ -1,0 +1,57 @@
+{
+  "id": "reactor_redstone_port",
+  "category": "reactor_blocks",
+  "order": 60,
+  "title": "反应堆红石接口",
+  "summary": "将外部红石启动信号穿过 5×5×5 压力容器外壁传入流体反应堆核心的控制方块。",
+  "icon": "mhera:reactor_redstone_port",
+  "tags": [
+    "nuclear",
+    "redstone",
+    "port",
+    "红石接口",
+    "流体反应堆",
+    "启停"
+  ],
+  "item_bindings": [
+    "mhera:reactor_redstone_port"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与信号传导",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_redstone_port> 用于替换 5×5×5 流体反应堆外壳上的任意一格 §<item;mhera:reactor_vessel>。由于流体反应堆核心与外壳之间隔有 1 格核反应仓与空腔，外部红石线路无需穿墙，只需向外壳上的红石接口输入红石信号即可远程开启堆芯裂变。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "属性",
+            "规则说明"
+          ],
+          "rows": [
+            [
+              "安装位置",
+              "5×5×5 压力容器表面任意边界位置"
+            ],
+            [
+              "信号逻辑",
+              "外壳上任意一个红石接口收到相邻红石信号时，主堆即判定为通电运行"
+            ],
+            [
+              "断电行为",
+              "移除所有红石信号源后，主堆在下一次 20 刻周期停止燃料裂变"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_redstone_port",
+          "title": "反应堆红石接口合成配方"
+        }
+      ]
+    }
+  ]
+}

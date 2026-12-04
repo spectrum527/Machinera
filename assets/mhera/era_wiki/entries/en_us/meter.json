@@ -1,0 +1,72 @@
+{
+  "id": "meter",
+  "category": "tools_weapons",
+  "order": 140,
+  "title": "EU-Reader",
+  "summary": "Unpowered grid diagnostic meter that measures rolling 20-tick input, output, net gain, and peak packet tier on cables and machines.",
+  "icon": "mhera:meter",
+  "tags": [
+    "eu-reader",
+    "meter",
+    "voltage",
+    "telemetry"
+  ],
+  "item_bindings": [
+    "mhera:meter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:meter> inspects live electrical traffic on generators, storage units, transformers, machines, and cables. Right-clicking a grid block opens a telemetry panel showing minimum, maximum, and average values across a 20-tick rolling window."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:meter"
+            ],
+            [
+              "Power and durability",
+              "Requires no EU and never wears out"
+            ],
+            [
+              "Sampling window",
+              "20 game ticks (including zero-flow ticks)"
+            ],
+            [
+              "Measured modes",
+              "Input EU/t, Output EU/t, Net EU/t, and peak voltage tier"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:meter",
+          "title": "EU-Reader recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Diagnostic notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "On cables, records every delivered packet traversing that conductor along with its packet tier.",
+            "Clicking reset restarts your local observation window without disturbing other open readers."
+          ]
+        }
+      ]
+    }
+  ]
+}

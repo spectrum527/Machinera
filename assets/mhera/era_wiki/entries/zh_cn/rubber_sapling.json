@@ -1,0 +1,123 @@
+{
+  "id": "rubber_sapling",
+  "category": "ores_metals_items",
+  "order": 170,
+  "title": "橡胶树与橡胶木建材",
+  "summary": "自然分布于森林、丛林与各类平原群系的经济树种，树干可再生分泌黏性树脂，木材支持全套原版木作建材。",
+  "icon": "mhera:rubber_sapling",
+  "tags": [
+    "橡胶树苗",
+    "橡胶原木",
+    "橡胶木板",
+    "林场"
+  ],
+  "item_bindings": [
+    "mhera:rubber_sapling",
+    "mhera:rubber_leaves",
+    "mhera:rubber_log",
+    "mhera:rubber_wood",
+    "mhera:stripped_rubber_log",
+    "mhera:stripped_rubber_wood",
+    "mhera:rubber_planks",
+    "mhera:rubber_slab",
+    "mhera:rubber_stairs",
+    "mhera:rubber_fence",
+    "mhera:rubber_fence_gate",
+    "mhera:rubber_door",
+    "mhera:rubber_trapdoor",
+    "mhera:rubber_button",
+    "mhera:rubber_pressure_plate",
+    "mhera:rubber_sign"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "天然橡胶树在森林与丛林，平原与向日葵平原，以及积雪平原和冰刺之地自然生成。打碎§<item;mhera:rubber_leaves>可获得§<item;mhera:rubber_sapling>在基地旁人工造林，树干长成后自带随机分布的树脂孔供§<link;mhera:treetap#overview;木龙头>反复采集。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "特性分类",
+            "详细规则"
+          ],
+          "rows": [
+            [
+              "树苗掉率",
+              "自然凋落或徒手破坏基础概率 1/35（时运 III 提升至 1/14）"
+            ],
+            [
+              "树脂孔再生",
+              "已采空的干燥树脂孔在每次随机刻有 1/8 概率恢复为可采集湿润态"
+            ],
+            [
+              "工业提取与切割",
+              "橡胶原木或树苗送入提取机可产 1 份橡胶；方块切割机切 1 根原木得 6 块§<item;mhera:rubber_planks>"
+            ],
+            [
+              "建筑构件",
+              "包含去皮原木与木板；台阶、楼梯与栅栏门；门与活板门，按钮、压力板与告示牌"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "橡胶树苗与木作系列",
+          "items": [
+            {
+              "item": "mhera:rubber_sapling"
+            },
+            {
+              "item": "mhera:rubber_leaves"
+            },
+            {
+              "item": "mhera:rubber_log"
+            },
+            {
+              "item": "mhera:rubber_wood"
+            },
+            {
+              "item": "mhera:stripped_rubber_log"
+            },
+            {
+              "item": "mhera:stripped_rubber_wood"
+            },
+            {
+              "item": "mhera:rubber_planks"
+            },
+            {
+              "item": "mhera:rubber_slab"
+            },
+            {
+              "item": "mhera:rubber_stairs"
+            },
+            {
+              "item": "mhera:rubber_fence"
+            },
+            {
+              "item": "mhera:rubber_fence_gate"
+            },
+            {
+              "item": "mhera:rubber_door"
+            },
+            {
+              "item": "mhera:rubber_trapdoor"
+            },
+            {
+              "item": "mhera:rubber_button"
+            },
+            {
+              "item": "mhera:rubber_pressure_plate"
+            },
+            {
+              "item": "mhera:rubber_sign"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

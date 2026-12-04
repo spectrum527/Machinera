@@ -1,0 +1,61 @@
+{
+  "id": "containment_reactor_plating",
+  "category": "reactor_components",
+  "order": 240,
+  "title": "密封反应堆隔热板",
+  "summary": "防爆优先型隔板，每块提升 500 点外壳耐热上限并按 0.90 倍显著衰减熔毁爆炸半径。",
+  "icon": "mhera:containment_reactor_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "密封反应堆隔热板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:containment_reactor_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与防护参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:containment_reactor_plating> 由 1 块 §<item;mhera:reactor_plating> 与 2 块 §<item;mhera:alloy> 无序合成，侧重在实验新布局时压低潜在熔毁爆炸半径。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "外壳耐热上限加成",
+              "+500 点外壳耐热上限"
+            ],
+            [
+              "熔毁威力乘数",
+              "×0.90（每块降低 10%，多块累乘）"
+            ],
+            [
+              "生效槽位要求",
+              "放置于核反应堆任意已解锁槽位即可全局生效"
+            ],
+            [
+              "自身损耗",
+              "不吸收元件热量，正常运行期间不损耗耐久"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:containment_reactor_plating",
+          "title": "密封反应堆隔热板合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "rubber_sheet",
+  "category": "crops_construction",
+  "order": 130,
+  "title": "橡胶垫、树脂垫与羊毛垫",
+  "summary": "厚度为 1 像素的地面铺设软垫，其中黏性的树脂垫会对途经生物施加 0.65 倍水平移动减速。",
+  "icon": "mhera:rubber_sheet",
+  "tags": [
+    "橡胶垫",
+    "树脂垫",
+    "羊毛垫",
+    "减速缓冲"
+  ],
+  "item_bindings": [
+    "mhera:rubber_sheet",
+    "mhera:resin_sheet",
+    "mhera:wool_sheet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rubber_sheet>、§<item;mhera:resin_sheet>与§<item;mhera:wool_sheet>是铺设于方块顶面的薄层地垫（模型高度 1/16 格）。其中树脂垫具有蜂蜜块般的黏滞表面，踩踏其上的生物水平移动速度系数乘以 0.65，适合布置在走道、怪物通道或防跌落缓冲带。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "硬度与表面特性"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:rubber_sheet>",
+              "硬度 0.3，橡胶软垫装饰层"
+            ],
+            [
+              "§<item;mhera:resin_sheet>",
+              "硬度 0.3，黏滞表面将移动速度系数降低至 0.65"
+            ],
+            [
+              "§<item;mhera:wool_sheet>",
+              "硬度 0.2，羊毛薄垫层"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_sheet",
+          "title": "橡胶垫合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:resin_sheet",
+          "title": "树脂垫合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "三种地面软垫",
+          "items": [
+            {
+              "item": "mhera:rubber_sheet"
+            },
+            {
+              "item": "mhera:resin_sheet"
+            },
+            {
+              "item": "mhera:wool_sheet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "electric_treetap",
+  "category": "tools_weapons",
+  "order": 20,
+  "title": "电动树脂提取器",
+  "summary": "以电力替代耐久消耗的 1 级树脂采集工具，满电容量 10,000 EU，单次耗电 50 EU。",
+  "icon": "mhera:electric_treetap",
+  "tags": [
+    "电动树脂提取器",
+    "树脂",
+    "电动工具"
+  ],
+  "item_bindings": [
+    "mhera:electric_treetap"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_treetap>是§<link;mhera:treetap#overview;木龙头>的电动版本。每次从湿润树脂孔提取 1 至 3 个§<item;mhera:resin>消耗 50 EU，满电状态下可连续采集 200 次且不会因磨损报废。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "10,000 EU"
+            ],
+            [
+              "充电等级",
+              "Tier 1 (LV)"
+            ],
+            [
+              "充电传输速率",
+              "100 EU/t"
+            ],
+            [
+              "单次操作耗电",
+              "50 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_treetap",
+          "title": "电动树脂提取器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "title": "供电与使用",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "可在§<link;mhera:batbox#overview;储电箱>及更高等级储电设备或充电座中补充电量。",
+            "穿戴§<link;mhera:batpack#overview;电池背包>或携带自动充电电池时，可在主副手实时补电。",
+            "剩余电量低于 50 EU 时无法提取树脂，但工具本身不会损坏。"
+          ]
+        }
+      ]
+    }
+  ]
+}

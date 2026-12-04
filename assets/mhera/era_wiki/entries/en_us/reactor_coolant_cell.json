@@ -1,0 +1,60 @@
+{
+  "id": "reactor_coolant_cell",
+  "category": "reactor_components",
+  "order": 140,
+  "title": "10k coolant cell",
+  "summary": "Passive reactor heat sink with 10,000 heat capacity, also used to craft 30k Coolant Cells and Overclocker Upgrades.",
+  "icon": "mhera:reactor_coolant_cell",
+  "tags": [
+    "nuclear",
+    "coolant_cell",
+    "10k冷却单元",
+    "冷却单元",
+    "超频升级"
+  ],
+  "item_bindings": [
+    "mhera:reactor_coolant_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:reactor_coolant_cell> is crafted from four Tin Plates around a §<link;mhera:coolant#overview;Coolant> container and stores up to 10,000 heat. Placed beside a fuel rod, it absorbs fission heat directly without venting on its own, relying on adjacent §<item;mhera:component_heat_vent> units or heat exchangers to cool back down."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "10,000 heat"
+            ],
+            [
+              "Self-cooling rate",
+              "0 (cooled via adjacent Component Heat Vents or Heat Exchangers)"
+            ],
+            [
+              "Overheat behavior",
+              "Destroyed if stored heat exceeds capacity"
+            ],
+            [
+              "Crafting use",
+              "3 cells craft 2 Overclocker Upgrades or 1x 30k Coolant Cell"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_coolant_cell",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

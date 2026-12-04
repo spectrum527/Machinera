@@ -1,0 +1,50 @@
+{
+  "id": "weed",
+  "category": "crops_construction",
+  "order": 80,
+  "title": "Weed",
+  "summary": "Invasive plant that spawns on untended Crop Sticks; clear with empty hands or Weed-EX, and macerate 32 Weed into 1 Bio Chaff.",
+  "icon": "mhera:weed",
+  "tags": [
+    "weed",
+    "weed-ex",
+    "bio chaff"
+  ],
+  "item_bindings": [
+    "mhera:weed"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Untended §<item;mhera:crop_stick> frames and unprotected plots can sprout invasive Weed that overtakes neighboring crops. Clear it by empty-hand right-clicking or applying §<link;mhera:weed_ex#overview;Weed-EX>; 32 §<item;mhera:weed> macerate into 1 §<item;mhera:bio_chaff> or compost at 65%."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "Macerator Weed to Bio Chaff",
+          "inputs": [
+            {
+              "item": "mhera:weed",
+              "count": 32
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:bio_chaff",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "thick_neutron_reflector",
+  "category": "reactor_components",
+  "order": 200,
+  "title": "Thick neutron reflector",
+  "summary": "Reinforced reflector rated for 120,000 neutron pulses, lasting four times as long as a standard reflector.",
+  "icon": "mhera:thick_neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "加厚中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:thick_neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and reflection parameters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Built from four §<item;mhera:neutron_reflector> units and five Copper Plates, the §<item;mhera:thick_neutron_reflector> provides the same +1 pulse reflection with a 120,000-pulse lifespan, outlasting a full 20,000-cycle run next to a Quad Uranium Fuel Rod (80,000 pulses). It is also used to craft §<item;mhera:iridium_neutron_reflector> and §<item;mhera:nuke>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Effect on adjacent rods",
+              "+1 EU pulse and +1 heat pulse per orthogonal rod"
+            ],
+            [
+              "Durability",
+              "120,000 radiation pulses (breaks when depleted)"
+            ],
+            [
+              "Wear per cycle",
+              "Sum of adjacent active rod cell counts (1, 2, or 4 per rod)"
+            ],
+            [
+              "Heat capacity",
+              "0 (does not absorb heat)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:thick_neutron_reflector",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

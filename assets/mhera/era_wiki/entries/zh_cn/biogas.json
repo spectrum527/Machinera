@@ -1,0 +1,67 @@
+{
+  "id": "biogas",
+  "category": "fluids_cells",
+  "order": 110,
+  "title": "沼气",
+  "summary": "由生物质发酵或催化裂解产出的洁净燃气，供半流质发电机、流体加热机与燃气喷气背包使用。",
+  "icon": "mhera:biogas_cell",
+  "tags": [
+    "沼气",
+    "沼气单元",
+    "沼气桶"
+  ],
+  "item_bindings": [
+    "mhera:biogas_cell",
+    "mhera:biogas_bucket",
+    "mhera:biogas"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由生物质在发酵机热解（1:20 膨胀）或在化学反应池经蒸汽与氧气催化裂解产出的洁净可燃气体。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中每 mB 发电 16 EU（1,000 mB 共 16,000 EU），在§<link;mhera:fluid_heat_generator#overview;流体加热机>中提供最高 40 HU/t 出力，同时是燃气§<link;mhera:jetpack#overview;喷气背包>的唯一指定飞行燃料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:biogas_cell>、§<item;mhera:biogas_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 3,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "沼气容器形态",
+          "items": [
+            {
+              "item": "mhera:biogas_cell"
+            },
+            {
+              "item": "mhera:biogas_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "iridium_drill",
+  "category": "tools_weapons",
+  "order": 100,
+  "title": "铱钻头",
+  "summary": "下界合金挖掘等级的 3 级电动钻头，储电量 300,000 EU，挖掘速度 24.0，单次耗电 800 EU。",
+  "icon": "mhera:iridium_drill",
+  "tags": [
+    "铱钻头",
+    "下界合金级",
+    "高级采掘"
+  ],
+  "item_bindings": [
+    "mhera:iridium_drill"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iridium_drill>由§<link;mhera:diamond_drill#overview;钻石钻头>、§<item;mhera:iridium>与§<item;mhera:energy_crystal>制成，具备下界合金级挖掘权限与 24.0 的采掘速度，可高速开采镐类与铲类全部可挖掘方块。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "300,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 3 (HV) / 1,000 EU/t"
+            ],
+            [
+              "挖掘等级 / 速度",
+              "下界合金级（Netherite） / 24.0"
+            ],
+            [
+              "单次挖掘或命中耗电",
+              "800 EU"
+            ],
+            [
+              "带电近战伤害 / 攻速",
+              "8 点 / 1.6 次每秒"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_drill",
+          "title": "铱钻头合成配方"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "title": "高压补电说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "充电等级为 Tier 3，需放入§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
+            "普通储电箱、CESU 与低等级电池背包无法为铱钻头充电。"
+          ]
+        }
+      ]
+    }
+  ]
+}

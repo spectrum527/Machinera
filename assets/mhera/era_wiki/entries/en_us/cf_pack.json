@@ -1,0 +1,71 @@
+{
+  "id": "cf_pack",
+  "category": "batteries_packs",
+  "order": 130,
+  "title": "CF Backpack",
+  "summary": "Chest-worn fluid reservoir holding 80,000 mB of Construction Foam to supply a handheld Construction Foam Sprayer.",
+  "icon": "mhera:cf_pack",
+  "tags": [
+    "cf backpack",
+    "construction foam",
+    "sprayer"
+  ],
+  "item_bindings": [
+    "mhera:cf_pack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:cf_pack> stores up to 80,000 mB of liquid §<link;mhera:construction_foam#overview;Construction Foam> in the chest armor slot. While worn, a handheld §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> draws from its own 8,000 mB tank and the backpack's 80,000 mB reserve, supporting up to 880 placed blocks before refilling."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:cf_pack"
+            ],
+            [
+              "Foam capacity",
+              "80,000 mB (800 foam blocks)"
+            ],
+            [
+              "Equip slot",
+              "Chest armor slot (right-click to equip when empty)"
+            ],
+            [
+              "Paired tool",
+              "§<link;mhera:foam_sprayer#overview;Construction Foam Sprayer>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cf_pack",
+          "title": "CF Backpack recipe"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "title": "Refilling",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Hold the backpack and a §<item;mhera:construction_foam_bucket> in opposite hands and right-click to add 1,000 mB and return an empty bucket.",
+            "Sneak-right-click a tank containing liquid Construction Foam to refill directly."
+          ]
+        }
+      ]
+    }
+  ]
+}

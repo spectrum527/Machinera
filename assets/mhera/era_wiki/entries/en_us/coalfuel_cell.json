@@ -1,0 +1,50 @@
+{
+  "id": "coalfuel_cell",
+  "category": "fluids_cells",
+  "order": 220,
+  "title": "Coalfuel Cell",
+  "summary": "Refined coal-liquid cell extracted from an H. Coal Cell; six cells fill an Empty Fuel Can in a Classic Canner for 15,288 burn ticks.",
+  "icon": "mhera:coalfuel_cell",
+  "tags": [
+    "coalfuel cell",
+    "filled fuel can",
+    "classic canner"
+  ],
+  "item_bindings": [
+    "mhera:coalfuel_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:coalfuel_cell> is extracted from an §<item;mhera:hydrated_coal_cell>. Six Coalfuel Cells combine with one §<item;mhera:empty_fuel_can> inside a §<link;mhera:canner#overview;Classic Canner> to produce a 15,288-tick §<item;mhera:filled_fuel_can>, or empty back into a §<item;mhera:fluid_cell>."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor from H. Coal Cell",
+          "inputs": [
+            {
+              "item": "mhera:hydrated_coal_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:coalfuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

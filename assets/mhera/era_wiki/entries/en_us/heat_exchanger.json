@@ -1,0 +1,65 @@
+{
+  "id": "heat_exchanger",
+  "category": "reactor_components",
+  "order": 100,
+  "title": "Heat exchanger",
+  "summary": "Bidirectional heat balancer with 2,500 heat capacity, transferring up to 12 heat per side and 4 heat with the hull.",
+  "icon": "mhera:heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and heat transfer specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:heat_exchanger> equalizes relative heat percentages across neighboring components and the reactor hull without dissipating heat itself. Each cycle it balances up to 12 heat with each orthogonal heat-storing neighbor and up to 4 heat with the reactor hull."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "2,500"
+            ],
+            [
+              "Neighbor transfer cap",
+              "Up to 12 heat/side"
+            ],
+            [
+              "Hull transfer cap",
+              "Up to 4 heat/cycle"
+            ],
+            [
+              "Balancing rule",
+              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+            ],
+            [
+              "Excluded parts",
+              "Does not exchange heat with RSH-Condensators or LZH-Condensators"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heat_exchanger",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

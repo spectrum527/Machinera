@@ -1,0 +1,87 @@
+{
+  "id": "induction_furnace",
+  "category": "ore_material_machines",
+  "order": 30,
+  "title": "感应炉",
+  "summary": "中压（MV）预热式两槽电动冶炼炉，满热 10,000 HU 时每 10 刻即可同时烧成 2 件物品。",
+  "icon": "mhera:induction_furnace",
+  "tags": [
+    "感应炉",
+    "预热",
+    "烧炼",
+    "MV"
+  ],
+  "item_bindings": [
+    "mhera:induction_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:induction_furnace>是 2 级（MV，最大包 128 EU/t）高通量电动烧炼设备，拥有 2 个并行烧炼输入槽与 2 个对应输出槽。机器通过机身热量（0 至 10,000 HU）决定冶炼速度，每积累 500 HU 可使每刻进度推进量提升至 floor(热量 / 500)（最低为 1），在 10,000 HU 满温下每 10 刻（0.5 秒）即可同时产出 2 件烧炼成品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "2 级（MV，最大输入包 128 EU/t）"
+            ],
+            [
+              "工作功耗",
+              "16 EU/t（两槽并行总耗电不变）"
+            ],
+            [
+              "预热与保温功耗",
+              "1 EU/t（每刻升温 +1 HU，断电或停机每刻降温 -1 HU）"
+            ],
+            [
+              "热量上限",
+              "10,000 HU（满热 100%）"
+            ],
+            [
+              "作业耗时",
+              "冷炉 200 刻（10.0 秒），满热 10 刻（0.5 秒）"
+            ],
+            [
+              "内置缓存",
+              "10,000 EU"
+            ],
+            [
+              "槽位配置",
+              "2 输入槽 + 2 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:induction_furnace",
+          "title": "感应炉合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "红石保温与升级规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "感应炉有待烧炼物品时会自动消耗 1 EU/t 升温。无原料且无红石信号时，炉温以 1 HU/t 缓慢散失。向机身输入红石信号可在空闲时维持 1 EU/t 保温与预热，使后续来料直接按满温 10 刻每批（单件折合仅 80 EU）完成烧炼。"
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "升级槽兼容性",
+          "text": "感应炉依靠炉温加速，不接受§<item;mhera:overclocker_upgrade>。升级槽支持§<item;mhera:redstone_inverter_upgrade>（使无红石信号时自动保温），也可装入§<item;mhera:transformer_upgrade>与§<item;mhera:energy_storage_upgrade>，以及物品抽入和弹出升级。拆机请使用扳手对准中心区域，直接镐挖会掉落外壳部件。"
+        }
+      ]
+    }
+  ]
+}

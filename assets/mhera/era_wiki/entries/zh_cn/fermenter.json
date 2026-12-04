@@ -1,0 +1,76 @@
+{
+  "id": "fermenter",
+  "category": "heat_steam",
+  "order": 100,
+  "title": "发酵机",
+  "summary": "正面吸取热量将生物质按 1:20 发酵膨胀为沼气，并定期副产肥料的热反应设备。",
+  "icon": "mhera:fermenter",
+  "tags": [
+    "fermenter",
+    "biomass",
+    "biogas",
+    "fertilizer",
+    "heat",
+    "发酵机",
+    "沼气",
+    "肥料"
+  ],
+  "item_bindings": [
+    "mhera:fermenter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与发酵参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fermenter> 是生物质能源产线的核心热反应设备，无需接入 EU 电网。其正面导热口从相邻热源吸取热量（最高 100 HU/t），将 §<link;mhera:biomass#overview;生物质> 高倍转化为 §<link;mhera:biogas#overview;沼气> 并从背面自动排出。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "单次发酵配比",
+              "累积 800 HU，将 20 mB 生物质转化为 400 mB 沼气（体积膨胀 20 倍）"
+            ],
+            [
+              "吸热上限",
+              "正面导热口最高接收 100 HU/t（满热下每 8 刻完成一批，产 50 mB/t 沼气）"
+            ],
+            [
+              "副产肥料",
+              "每完成 25 批发酵（累计消耗 500 mB 生物质）额外产出 1 份肥料"
+            ],
+            [
+              "内置储罐与槽位",
+              "2,000 mB 生物质输入罐，10,000 mB 沼气输出罐（背面每刻最高排 400 mB），1 个肥料输出槽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与产线搭配",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:fermenter",
+          "title": "发酵机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "每 20 mB 生物质仅耗 800 HU 即可产出 400 mB 沼气，送入 §<link;mhera:semifluid_generator#overview;半流质发电机> 可发 6,400 EU，或送入 §<link;mhera:fluid_heat_generator#overview;流体加热机> 释放 16,000 HU（足以自持加热并富余大量净能源）。",
+            "请及时取走输出槽内的 §<item;mhera:fertilizer>，若第 25 批结算时肥料槽已满，发酵机将暂停工作。"
+          ]
+        }
+      ]
+    }
+  ]
+}

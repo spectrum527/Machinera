@@ -1,0 +1,76 @@
+{
+  "id": "industrial_workbench",
+  "category": "world_machines",
+  "order": 110,
+  "title": "Industrial Workbench",
+  "summary": "Unpowered crafting station combining a persistent 3x3 grid, dedicated Forge Hammer and Cutter tool stations, and an 18-slot parts buffer.",
+  "icon": "mhera:industrial_workbench",
+  "tags": [
+    "industrial workbench",
+    "forge hammer",
+    "cutter",
+    "crafting"
+  ],
+  "item_bindings": [
+    "mhera:industrial_workbench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:industrial_workbench> is an unpowered multi-station crafting bench that retains its contents when closed. Alongside a standard 3x3 crafting grid and an 18-slot internal parts drawer, its top row hosts two dedicated two-slot tool stations for a §<item;mhera:forge_hammer> and a §<item;mhera:cutter>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power consumption",
+              "0 EU/t (unpowered)"
+            ],
+            [
+              "Main crafting grid",
+              "Persistent 3x3 grid with a clear-to-inventory button"
+            ],
+            [
+              "Top tool stations",
+              "Forge Hammer + input station and Cutter + input station"
+            ],
+            [
+              "Internal storage",
+              "18 buffer slots (2x9 rows) below the crafting area"
+            ],
+            [
+              "Removal behavior",
+              "Drops stored items when broken (not a portable storage box)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:industrial_workbench",
+          "title": "Industrial Workbench recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Tool stations and upgrades",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Leave a §<item;mhera:forge_hammer> and a §<item;mhera:cutter> seated in the two top stations to hammer ingots into plates or casings and snip plates into cables in one click while keeping damaged tools in place.",
+            "Used as the base component for both the electric §<link;mhera:batch_crafter#overview;Batch Crafter> and the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench>."
+          ]
+        }
+      ]
+    }
+  ]
+}

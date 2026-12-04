@@ -1,0 +1,62 @@
+{
+  "id": "steel_storage_box",
+  "category": "tanks_boxes",
+  "order": 40,
+  "title": "Steel storage box",
+  "summary": "Portable 63-slot two-page steel storage box exceeding a vanilla double chest within a single block space.",
+  "icon": "mhera:steel_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "钢制储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:steel_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and storage specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Steel Plates and four Steel Casings, the §<item;mhera:steel_storage_box> packs 63 slots across two pages (45 + 18) in a 1x1x1 footprint. Clicking the top-right Sort button consolidates and orders stacks across all 63 slots at once."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot capacity",
+              "63 slots (2 pages: 45 + 18 slots)"
+            ],
+            [
+              "Portability",
+              "Pickaxe or Wrench (retains stored items)"
+            ],
+            [
+              "Inventory sorting",
+              "Top-right Sort button merges partial stacks and sorts the entire box"
+            ],
+            [
+              "Side access panel",
+              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_storage_box",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "component_heat_vent",
+  "category": "reactor_components",
+  "order": 90,
+  "title": "Component heat vent",
+  "summary": "Zero-capacity support vent that removes up to 4 heat per cycle from each orthogonally adjacent heat-storing component.",
+  "icon": "mhera:component_heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "元件散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:component_heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and cooling specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from a §<item;mhera:heat_vent>, four Tin Plates, and four Iron Bars, the §<item;mhera:component_heat_vent> has 0 internal heat capacity. Fuel rods never dump heat into it and it cannot melt from self-heating; instead, each cycle it removes up to 4 stored heat directly from each of its four orthogonal neighbors."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "0 (ignores direct fuel rod heat)"
+            ],
+            [
+              "Self-venting rate",
+              "0 (stores no heat)"
+            ],
+            [
+              "Hull heat draw",
+              "0"
+            ],
+            [
+              "Neighbor cooling",
+              "Up to 4 heat/side (16 heat/cycle across 4 sides)"
+            ],
+            [
+              "Fluid mode conversion",
+              "2 mB Hot Coolant per 1 heat vented"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cools adjacent vents, heat exchangers, and 10k/30k/60k coolant cells (counting toward fluid-mode hot coolant production), while ignoring §<item;mhera:rsh_condensator> and §<item;mhera:lzh_condensator>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:component_heat_vent",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

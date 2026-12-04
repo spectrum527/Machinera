@@ -1,0 +1,61 @@
+{
+  "id": "fluid_pulling_upgrade",
+  "category": "upgrades",
+  "order": 90,
+  "title": "流体抽入升级",
+  "summary": "主动从相邻储罐或管道抽取原料液体注入设备输入液槽，支持潜行右击绑定抽液方向。",
+  "icon": "mhera:fluid_pulling_upgrade",
+  "tags": [
+    "upgrade",
+    "fluid",
+    "pulling",
+    "流体抽入升级",
+    "自动进液",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:fluid_pulling_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "流量阶梯与兼容设备",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_pulling_upgrade> 由 1 台电动马达、1 个木龙头与 4 张锡板合成（4 张致密锡板一次产出 9 枚）。安装后会按机器输入槽允许的流体种类主动从邻格抽液，潜行右击方块表面可限定单一抽入方向。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "单槽堆叠数量",
+            "单次最大抽入流量"
+          ],
+          "rows": [
+            [
+              "1 枚",
+              "100 mB"
+            ],
+            [
+              "2 枚",
+              "400 mB"
+            ],
+            [
+              "3 枚及以上（常规机器与储罐）",
+              "1,000 mB（农作物照料机每 4 刻按 100×4^(n-1) 补满 4,000 mB 水与除草剂槽）"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "支持安装在洗矿机、高炉与装罐机，也兼容流体灌装机、电解机和农作物照料机，还可装入 §<link;mhera:chemical_reaction_pool#overview;化学反应池>、§<link;mhera:tank#overview;流体储存器> 及 §<link;mhera:reactor_fluid_port#overview;反应堆流体接口>（抽取冷冷却液）。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_pulling_upgrade",
+          "title": "流体抽入升级合成配方"
+        }
+      ]
+    }
+  ]
+}

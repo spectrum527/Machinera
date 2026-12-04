@@ -1,0 +1,92 @@
+{
+  "id": "gold_plate",
+  "category": "ores_metals_items",
+  "order": 80,
+  "title": "金矿粉碎与板材外壳",
+  "summary": "原版金矿的粉碎水洗与热能离心提纯链（离心副产小撮银粉），涵盖板材、致密板与外壳型材。",
+  "icon": "mhera:gold_plate",
+  "tags": [
+    "金板",
+    "金粉",
+    "粉碎金矿石",
+    "洗矿"
+  ],
+  "item_bindings": [
+    "mhera:crushed_gold",
+    "mhera:purified_gold",
+    "mhera:gold_dust",
+    "mhera:small_gold_dust",
+    "mhera:gold_plate",
+    "mhera:dense_gold_plate",
+    "mhera:gold_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将原版金矿石或粗金送入打粉机可得 2 份粉碎金矿石，再依次经过洗矿机与热能离心机可额外回收本金属小撮粉与异种金属副产物，并可加工为板材、致密板与外壳用于中高压金质导线与超频散热片，以及 MFE 储电部件和银粉副产提纯。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "工序",
+            "输入与条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "打粉机",
+              "1 份粗金或金矿石",
+              "§<item;mhera:crushed_gold> ×2"
+            ],
+            [
+              "洗矿机",
+              "粉碎金矿石 + 100 mB 水",
+              "§<item;mhera:purified_gold> ×1 + §<item;mhera:small_gold_dust> ×2 + 石粉 ×1"
+            ],
+            [
+              "热能离心机",
+              "纯净粉碎金矿石（最低温度 2,000）",
+              "§<item;mhera:gold_dust> ×1 + §<item;mhera:small_silver_dust> ×1"
+            ],
+            [
+              "成型与压密",
+              "金锭碾压成板；9 板压制致密板；1 板碾压 2 外壳",
+              "§<item;mhera:gold_plate> / §<item;mhera:dense_gold_plate> / §<item;mhera:gold_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "金系加工产物",
+          "items": [
+            {
+              "item": "mhera:crushed_gold"
+            },
+            {
+              "item": "mhera:purified_gold"
+            },
+            {
+              "item": "mhera:gold_dust"
+            },
+            {
+              "item": "mhera:small_gold_dust"
+            },
+            {
+              "item": "mhera:gold_plate"
+            },
+            {
+              "item": "mhera:dense_gold_plate"
+            },
+            {
+              "item": "mhera:gold_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

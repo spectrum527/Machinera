@@ -1,0 +1,67 @@
+{
+  "id": "hydrogen",
+  "category": "fluids_cells",
+  "order": 150,
+  "title": "氢气",
+  "summary": "现代电解机电解普通水在底部端口产出的轻质工业气体，用于合成蒸馏水、蒸汽及浓缩重水。",
+  "icon": "mhera:hydrogen_cell",
+  "tags": [
+    "氢气",
+    "氢气单元",
+    "氢气桶"
+  ],
+  "item_bindings": [
+    "mhera:hydrogen_cell",
+    "mhera:hydrogen_bucket",
+    "mhera:hydrogen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由现代§<link;mhera:electrolyzer#overview;电解机>电解普通水产出（每消耗 40 mB 水向底部端口输出 26 mB 氢气，向顶部输出 13 mB 氧气）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在化学反应池中与氧气重新化合制备蒸馏水或蒸汽，或与蒸馏水反应浓缩提纯§<link;mhera:heavy_water#overview;重水>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:hydrogen_cell>、§<item;mhera:hydrogen_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 500（密度 0）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "氢气容器形态",
+          "items": [
+            {
+              "item": "mhera:hydrogen_cell"
+            },
+            {
+              "item": "mhera:hydrogen_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

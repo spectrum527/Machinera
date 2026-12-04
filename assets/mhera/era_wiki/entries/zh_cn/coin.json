@@ -1,0 +1,72 @@
+{
+  "id": "coin",
+  "category": "components_rotors",
+  "order": 270,
+  "title": "工业货币",
+  "summary": "由铁质外壳在金属成型机切割制成的标准交易代币，用于贸易箱与能源交易机结算，并与经贸纪元 1 UC 硬币互通。",
+  "icon": "mhera:coin",
+  "tags": [
+    "工业货币",
+    "贸易箱",
+    "能源交易机",
+    "经贸纪元"
+  ],
+  "item_bindings": [
+    "mhera:coin"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:coin>在§<link;mhera:metal_former#overview;金属成型机>（切割模式）中由 1 枚§<item;mhera:iron_casing>冲压制得。在多人服务器或村落商业设施中，可作为§<link;mhera:trade_o_mat#overview;贸易箱>和§<link;mhera:energy_o_mat#overview;能源交易机>的计价媒介；安装同生态经贸纪元模组时，还与 1 面额通用货币等价兑换。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:coin"
+            ],
+            [
+              "制造方式",
+              "金属成型机（切割模式）由 1 枚铁质外壳冲压出 1 枚工业货币"
+            ],
+            [
+              "最大堆叠",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（切割）",
+          "inputs": [
+            {
+              "item": "mhera:iron_casing",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:coin",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        }
+      ]
+    }
+  ]
+}
