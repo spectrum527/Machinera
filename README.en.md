@@ -8,14 +8,14 @@
 
 ## Download and install
 
-**The current stable release is 2.2.1 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
+**The current stable release is 2.2.2 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.2.1.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.2.1.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.2.1.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.2.1.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.2.2.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.2.2.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.2.2.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.2.2.jar` |
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
