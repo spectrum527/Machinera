@@ -1882,5 +1882,6 @@
 | `assets/mhera/textures/items/upgrade/item_tray.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制物体托盘升级贴图 | 2026-12-03 |
 | `assets/mhera/textures/items/upgrade/rapid_reaction.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制快速反应升级贴图 | 2026-12-03 |
 | `assets/mhera/textures/items/upgrade/magnetic_stirring.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.0 独立绘制磁力搅拌升级贴图 | 2026-12-03 |
+| `assets/mhera/textures/gui/guichemicalpool.png` | new | Machinera 项目 | CC BY-SA 4.0 | 2.2.1 重绘化学反应池拉丝钢工业风格 GUI 面板与动态控件图集 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写化学反应池中文百科词条 | 2026-12-03 |
 | `assets/mhera/era_wiki/entries/en_us/chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写化学反应池英文百科词条 | 2026-12-03 |
