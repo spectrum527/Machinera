@@ -3,7 +3,7 @@
   "category": "power",
   "order": 20,
   "title": "发电体系：火力、地热与可再生能源",
-  "summary": "对比火力、地热、太阳能、风力、水力与动能发电机的功率与适用场景，平稳扩展工厂电力供应。",
+  "summary": "对比火力、地热及各类可再生与动能发电机的功率和适用场景。",
   "icon": "mhera:generator",
   "tags": ["generator", "geothermal", "solar", "wind", "water", "kinetic", "rtg", "发电", "火力", "地热", "太阳能", "风力", "水力"],
   "item_bindings": [
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "单一火力发电机难以支撑中后期工厂，可根据地形、燃料与副产物情况组合多种发电体系，并统一并入 §<link;mhera:power_grid#storage_transformers;储电设备> 缓冲调峰。"
+          "text": "单台火力发电机难以支撑中后期产线，可结合地形、燃料与副产物搭配多种发电设备，并接入 §<link;mhera:power_grid#storage_transformers;储电设备> 缓冲调峰。"
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ["太阳能发电机", "1 EU/t", "LV (32)", "白天露天、无消耗"],
             ["风力 / 水力发电机", "1–4+ EU/t", "LV (32)", "高空无遮挡风力 / 周围水体或水桶"],
             ["风力 / 水力动能 + 动能发电机", "最高 100 EU/t", "LV–MV", "安装转子输出 KU，4 KU = 1 EU"],
-            ["RTG 温差发电机", "1–32 EU/t", "LV (32)", "RTG 靶丸，无消耗全天候发电"]
+            ["RTG 温差发电机", "1–32 EU/t", "LV (32)", "RTG 靶丸，无消耗持续发电"]
           ]
         }
       ]
@@ -50,9 +50,9 @@
         {
           "type": "bullets",
           "items": [
-            "§<item;mhera:generator> §l火力发电机§r：六面输出，内缓存 4,000 EU；不接受岩浆，适合开荒起步。",
-            "§<item;mhera:geo_generator> §l地热发电机§r：接受熔岩单元、熔岩桶或流体管供料，稳定输出 §b20 EU/t§r，进入下界抽岩浆后性价比极高。",
-            "§<item;mhera:semifluid_generator> §l半流质发电机§r：可燃烧焦炭窑副产的杂酚油（8 EU/t）或沼气（16 EU/t），其电池槽还可反向给物品充电。"
+            "§<item;mhera:generator> §l火力发电机§r：六面输出，内缓存 4,000 EU；不接受熔岩，适合开荒起步。",
+            "§<item;mhera:geo_generator> §l地热发电机§r：接受熔岩单元、熔岩桶或流体管供料，稳定输出 §b20 EU/t§r，连通下界熔岩后适合作为中期主力电源。",
+            "§<item;mhera:semifluid_generator> §l半流质发电机§r：燃烧焦炭窑副产的杂酚油（8 EU/t）或沼气（16 EU/t），电池槽可给物品充电。"
           ]
         },
         {
@@ -63,8 +63,8 @@
         {
           "type": "callout",
           "style": "tip",
-          "title": "搭配储电箱红石控制省煤",
-          "text": "将储电箱设为「满电发出红石信号」，配合红石电路或物流控制，可避免火力与地热机组在满电后空烧燃料。"
+          "title": "搭配储电箱红石控停",
+          "text": "将储电箱设为「满电发出红石信号」并控制供料，可避免火力与地热机组在满电后空烧燃料。"
         }
       ]
     },
@@ -74,14 +74,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "除了基础太阳能与小型风/水发电机外，中后期更推荐搭建§b动能发电体系§r：将 §<item;mhera:wind_kinetic_generator> 风力动能发生机或 §<item;mhera:water_kinetic_generator> 水力动能发生机背对叶轮的一侧紧贴 §<item;mhera:kinetic_generator> 动能发电机的输入面，即可按 §e4 KU = 1 EU§r 稳定并网。"
+          "text": "除基础太阳能与小型风/水发电机外，中后期可搭建§b动能发电体系§r：将 §<item;mhera:wind_kinetic_generator> 风力动能发生机或 §<item;mhera:water_kinetic_generator> 水力动能发生机背对叶轮的一面紧贴 §<item;mhera:kinetic_generator> 动能发电机的输入面，按 §e4 KU = 1 EU§r 转换并网。"
         },
         {
           "type": "bullets",
           "items": [
-            "§l风力动能发生机§r：安装转子并在叶片侧留出净空，装得越高、周围越空旷输出越强；动工前可用 §<item;mhera:wind_meter> 风力计实测风速。",
-            "§l水力动能发生机§r：整片叶轮浸水运行。独立人工池仅产 4 KU/t；水路连通天然§b河流 / 海洋 / 深海§r后可分别达 §e150 / 300 / 400 KU/t§r（河流档即达 37.5 EU/t）。青铜、铁、钢、碳转子分别需要半径 2 / 2 / 3 / 4 格的轮面净空。",
-            "若安装了《环保纪元》，还可进一步升级为 §<link;ecera:solar_panels#panel_comparison;高级太阳能> 与 §<link;ecera:advanced_kinetic#generator_tiers;精密动能发生器>。"
+            "§l风力动能发生机§r：装入转子并在叶片侧留出净空，高度越高、周围越空旷输出越强；动工前可用 §<item;mhera:wind_meter> 风力计测风速。",
+            "§l水力动能发生机§r：整片叶轮浸水运行。独立人工池仅产 4 KU/t；连通天然§b河流 / 海洋 / 深海§r后分别达 §e150 / 300 / 400 KU/t§r（河流档折合 37.5 EU/t）。青铜与铁转子需留半径 2 格轮面净空，钢转子 3 格，碳转子 4 格。",
+            "安装环保纪元后，还可升级为 §<link;ecera:solar_panels#panel_comparison;高级太阳能> 与 §<link;ecera:advanced_kinetic#generator_tiers;精密动能发生器>。"
           ]
         },
         {

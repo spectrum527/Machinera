@@ -2,8 +2,8 @@
   "id": "upgrades",
   "category": "logistics_upgrades",
   "order": 20,
-  "title": "Machine Upgrades Reference",
-  "summary": "Stats and pairing tips for Overclocker, Energy Storage, Transformer, Ejector, Pulling, and Fluid upgrades.",
+  "title": "Machine upgrades",
+  "summary": "Effects and pairing rules for Overclocker, Energy Storage, Transformer, Ejector, Pulling, Fluid, and Redstone Inverter upgrades.",
   "icon": "mhera:overclocker_upgrade",
   "tags": ["upgrade", "overclocker", "transformer", "storage", "ejector", "pulling", "fluid"],
   "item_bindings": [
@@ -21,49 +21,49 @@
   "sections": [
     {
       "id": "upgrade_table",
-      "title": "Upgrade Effects Comparison",
+      "title": "Upgrade comparison",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Most electric machines feature 4 upgrade slots along the right edge of their GUI to boost speed, voltage tolerance, internal energy buffer, and automatic item/fluid transfer."
+          "text": "Most electric machines have 4 upgrade slots along the right edge of their GUI to raise speed, safe input voltage, internal energy buffer, or automatic transfer."
         },
         {
           "type": "table",
-          "headers": ["Upgrade", "Per-Item Effect", "Use Case & Notes"],
+          "headers": ["Upgrade", "Effect per item", "Notes"],
           "rows": [
-            ["Overclocker Upgrade", "Time ×0.7 · EU/t ×1.6", "Rapid speed scaling at exponential power cost"],
-            ["Energy Storage Upgrade", "+10,000 EU internal buffer", "Prevents stalling under heavy overclocking"],
-            ["Transformer Upgrade", "+1 safe input voltage tier", "Connect LV machines safely to MV/HV lines"],
-            ["Ejector / Pulling Upgrade", "Auto-push/pull adjacent items", "Right-click a face to lock side; stack for speed"],
-            ["Fluid Ejector / Pulling", "Auto-push/pull adjacent fluids", "Works on Electrolyzers & Tanks for water/gas"],
-            ["Advanced Ejector / Pulling", "Filtered auto item transfer", "Essential for multi-byproduct sorting"],
-            ["Redstone Signal Inverter", "Inverts redstone control", "Handy for Advanced Miners and gated lines"]
+            ["Overclocker Upgrade", "Time x0.7, EU/t x1.6", "Stacks multiplicatively; power draw climbs fast"],
+            ["Energy Storage Upgrade", "+10,000 EU buffer", "Stops heavily overclocked machines from stalling"],
+            ["Transformer Upgrade", "+1 safe voltage tier", "Lets LV machines take MV or HV packets"],
+            ["Ejector / Pulling Upgrade", "Auto-push or pull items", "Right-click a block face to lock direction; stack for speed"],
+            ["Fluid Ejector / Pulling", "Auto-push or pull fluids", "Moves water or gases on Electrolyzers and Tanks"],
+            ["Advanced Ejector / Pulling", "Filtered item transfer", "Whitelist or blacklist for multi-output machines"],
+            ["Redstone Signal Inverter", "Inverts redstone control", "Useful on Advanced Miners and gated lines"]
           ]
         }
       ]
     },
     {
       "id": "pairing_tips",
-      "title": "Pairing Overclockers with Storage",
+      "title": "Pairing Overclockers with storage",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "For example, 1 §<item;mhera:overclocker_upgrade> Overclocker Upgrade speeds a Macerator from 300 ticks at 2 EU/t to 210 ticks at 3 EU/t. Stacking many Overclockers can push EU/t above the machine's default internal buffer, causing the job to stall."
+          "text": "One §<item;mhera:overclocker_upgrade> Overclocker Upgrade cuts a Macerator job from 300 ticks at 2 EU/t to 210 ticks at 3 EU/t. With too many Overclockers, single-tick EU cost can exceed the machine's default buffer and stall processing."
         },
         {
           "type": "callout",
           "style": "warning",
-          "title": "Pair Heavy Overclocking with Energy Storage",
-          "text": "Always add 1–2 Energy Storage Upgrades (and Transformer Upgrades if needed) when stacking multiple Overclockers so the internal buffer stays larger than a single tick's EU draw."
+          "title": "Add Energy Storage for heavy overclocking",
+          "text": "When single-tick EU draw approaches the machine's buffer or current voltage tier, add 1 or 2 Energy Storage Upgrades and matching Transformer Upgrades so the buffer stays above one tick's cost."
         },
         {
           "type": "recipe",
           "item": "mhera:overclocker_upgrade",
-          "title": "Overclocker Upgrade Recipe"
+          "title": "Overclocker Upgrade recipe"
         },
         {
           "type": "item_showcase",
-          "title": "Core Machine Upgrades",
+          "title": "Machine upgrades",
           "items": [
             { "item": "mhera:overclocker_upgrade", "label": "Overclocker" },
             { "item": "mhera:energy_storage_upgrade", "label": "Energy Storage" },

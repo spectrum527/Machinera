@@ -388,6 +388,14 @@ class ChemicalReactionPoolTest {
                         assertEquals(16, img.getHeight(), target + ": " + tex);
                     }
                 }
+                var guiEntry = jar.getJarEntry("assets/mhera/textures/gui/guichemicalpool.png");
+                assertNotNull(guiEntry, target + ": missing guichemicalpool.png");
+                try (var stream = jar.getInputStream(guiEntry)) {
+                    var img = ImageIO.read(stream);
+                    assertNotNull(img, target + ": unreadable guichemicalpool.png");
+                    assertEquals(256, img.getWidth(), target + ": guichemicalpool.png width");
+                    assertEquals(256, img.getHeight(), target + ": guichemicalpool.png height");
+                }
                 for (String craft : craftingRecipes) {
                     assertNotNull(
                             jar.getJarEntry(recipeDir + craft), target + ": missing " + craft);

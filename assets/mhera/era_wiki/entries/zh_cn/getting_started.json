@@ -3,7 +3,7 @@
   "category": "getting_started",
   "order": 10,
   "title": "开荒起步：橡胶、工具与第一条产线",
-  "summary": "从寻找橡胶树、冷加工金属板与导线，到搭起第一台火力发电机、储电箱与打粉机的完整新手路线。",
+  "summary": "从寻找橡胶树、冷加工金属板和导线，到搭起第一台火力发电机、储电箱与打粉机的新手路线。",
   "icon": "mhera:treetap",
   "tags": ["getting_started", "rubber", "treetap", "forge_hammer", "cutter", "wrench", "generator", "开荒", "起步", "橡胶", "锻造锤", "扳手"],
   "item_bindings": [
@@ -34,14 +34,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "进入新世界后的首要目标是寻找§b橡胶树§r。它们多生长在森林、丛林与平原群系中，树干比普通橡树更细长，树冠顶部常带有一小截竖直树叶尖，树干侧面可见橙色树脂点。"
+          "text": "开局先寻找§b橡胶树§r。它们多长在森林、丛林与平原群系，树干较细，树冠顶部带有一小截竖直树叶尖，树干侧面可见橙色树脂点。"
         },
         {
           "type": "bullets",
           "items": [
             "合成 §<item;mhera:treetap> 木龙头，右键树干上的橙色树脂点即可采集 §<item;mhera:resin> 黏性树脂。",
-            "请保留几棵橡胶树在基地附近反复采脂，并栽种掉落的橡胶树苗，中后期导线与元件对橡胶需求极高。",
-            "前期可将黏性树脂放入原版熔炉按 §e1:1§r 烧出 §<item;mhera:rubber> 橡胶；造出 §<link;mhera:basic_machines#compressor_extractor;提取机> 后，1 份黏性树脂可提取 §a3 个橡胶§r。"
+            "保留几棵橡胶树在基地附近反复采脂，并栽种掉落的橡胶树苗，后续导线与元件大量消耗橡胶。",
+            "前期可将黏性树脂放入熔炉按 §e1:1§r 烧出 §<item;mhera:rubber> 橡胶；造出 §<link;mhera:basic_machines#compressor_extractor;提取机> 后，1 份黏性树脂可提取 §a3 个橡胶§r。"
           ]
         },
         {
@@ -73,14 +73,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "早期大部分金属板、外壳与导线都依赖两把手工工具在工作台冷加工，每次合成消耗 1 点耐久。若嫌反复摆放繁琐，可尽早制作 §<item;mhera:industrial_workbench> 工业工作台，内置工具槽与 18 格材料暂存区。"
+          "text": "早期金属板、外壳与导线靠两把手工工具在工作台冷加工，每次合成消耗 1 点耐久。尽早制作 §<item;mhera:industrial_workbench> 工业工作台，可使用内置工具槽与 18 格材料暂存区。"
         },
         {
           "type": "bullets",
           "items": [
             "§<item;mhera:forge_hammer> §l锻造锤§r：将金属锭敲为金属板（1 锭 → 1 板），再将金属板敲为外壳（1 板 → 2 外壳，如锡板 → 2 锡质外壳）。",
             "§<item;mhera:cutter> §l板材切割剪刀§r：将铜板剪为 2 根铜质导线，或将锡板剪为 3 根锡质导线。",
-            "裸导线在带负载输电时会对附近玩家与生物造成触电伤害，将裸线与 §<item;mhera:rubber> 橡胶无序合成即可包覆绝缘层，且§a不增加线路损耗§r。"
+            "裸导线带负载输电时会对附近玩家与生物造成触电伤害。将裸线与 §<item;mhera:rubber> 橡胶无序合成即可包覆绝缘层，且§a不增加线路损耗§r。"
           ]
         },
         {
@@ -95,7 +95,7 @@
         },
         {
           "type": "item_showcase",
-          "title": "早期冷加工与拆装核心工具",
+          "title": "早期冷加工与拆装工具",
           "items": [
             { "item": "mhera:forge_hammer", "label": "锻造锤" },
             { "item": "mhera:cutter", "label": "板材切割剪刀" },
@@ -111,13 +111,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "按顺序制作 §<item;mhera:re_battery> 充电电池、§<item;mhera:iron_furnace> 铁炉与 §<item;mhera:generator> 火力发电机，即可获得稳定的早期电力。火力发电机燃烧 1 块煤炭持续 400 刻（20 秒），以 §b10 EU/t§r 共产生 §e4,000 EU§r。"
+          "text": "按顺序制作 §<item;mhera:re_battery> 充电电池、§<item;mhera:iron_furnace> 铁炉与 §<item;mhera:generator> 火力发电机。火力发电机燃烧 1 块煤炭持续 400 刻（20 秒），以 §b10 EU/t§r 共产生 §e4,000 EU§r。"
         },
         {
           "type": "callout",
           "style": "tip",
-          "title": "务必配一台储电箱（BatBox）",
-          "text": "火力发电机内部仅缓存 4,000 EU，缓存满后正在燃烧的煤炭不会停止，多余电力将直接浪费。连接一台容量 40,000 EU 的储电箱（圆点面为唯一输出面，其余五面输入）即可兜住富余电量。"
+          "title": "配一台储电箱（BatBox）",
+          "text": "火力发电机内部仅缓存 4,000 EU，缓存满后燃烧中的煤炭不会停止，多余电力会浪费。连接容量 40,000 EU 的储电箱（圆点面为唯一输出面，其余五面输入）可存下富余电量。"
         },
         {
           "type": "recipe",
@@ -138,9 +138,9 @@
         {
           "type": "bullets",
           "items": [
-            "§e第 1 步§r：采橡胶、挖铁/铜/锡/铅/煤，制作锻造锤、剪刀与绝缘铜质导线。",
-            "§e第 2 步§r：搭出「火力发电机 → 储电箱 → §<link;mhera:basic_machines#macerator_furnace;打粉机>」，立刻实现粗矿 1→2 倍产。",
-            "§e第 3 步§r：用打粉机磨出粉碎铜/锡矿合青铜粉烧锭，§l第一时间制作青铜扳手§r。",
+            "§e第 1 步§r：采集橡胶与煤炭，挖掘铁、铜、锡和铅矿，制作锻造锤、剪刀与绝缘铜质导线。",
+            "§e第 2 步§r：搭出「火力发电机 → 储电箱 → §<link;mhera:basic_machines#macerator_furnace;打粉机>」，实现粗矿 1→2 倍产。",
+            "§e第 3 步§r：用打粉机磨出粉碎铜矿和锡矿，合出青铜粉烧锭，§l优先制作青铜扳手§r。",
             "§e第 4 步§r：补齐提取机（橡胶 3 倍产）、电炉与压缩机，随后推进 §<link;mhera:basic_machines#metal_former;金属成型机> 与 §<link;mhera:power_grid#voltage_tiers;中高压电网>。"
           ]
         },
@@ -148,7 +148,7 @@
           "type": "callout",
           "style": "warning",
           "title": "切勿直接用镐子拆机器",
-          "text": "直接用镐子破坏打粉机等基础机器只会掉落 1 个基础机械外壳，整台机器与电路板都会损失。请使用扳手右键红色中心完整拆卸，或右键蓝色边区调整朝向。"
+          "text": "用镐子破坏打粉机等机器只会掉落 1 个基础机械外壳，机器本体与电路板都会损毁。请用扳手右键红色中心拆卸，或右键蓝色边区调整朝向。"
         },
         {
           "type": "recipe",
