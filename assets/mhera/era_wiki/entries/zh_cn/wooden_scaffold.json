@@ -1,0 +1,91 @@
+{
+  "id": "wooden_scaffold",
+  "category": "crops_construction",
+  "order": 120,
+  "title": "脚手架与铁栅栏",
+  "summary": "可攀爬建筑排架与防爆石浇筑骨架；加装铁栅栏升级为强化脚手架后，喷涂建筑泡沫可直接固化为防爆石。",
+  "icon": "mhera:wooden_scaffold",
+  "tags": [
+    "脚手架",
+    "铁质脚手架",
+    "强化脚手架",
+    "铁栅栏",
+    "防爆石"
+  ],
+  "item_bindings": [
+    "mhera:wooden_scaffold",
+    "mhera:reinforced_wooden_scaffold",
+    "mhera:iron_scaffold",
+    "mhera:reinforced_iron_scaffold",
+    "mhera:iron_fence"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "机电纪元提供木质与铁质两套可攀爬脚手架，并支持手持§<item;mhera:iron_fence>对已放置的普通脚手架右击（或在工作台无序合成）将其升级为强化脚手架。强化脚手架将水平悬挑距离从 4 格扩展到 6 格，同时作为现场喷涂§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>浇筑§<link;mhera:reinforced_stone#overview;防爆石>的唯一模板骨架。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "方块",
+            "水平悬挑上限与泡沫浇筑结果"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:wooden_scaffold> / §<item;mhera:iron_scaffold>",
+              "水平最多外挑 4 格；喷涂建筑泡沫固化后变为白色建筑泡沫墙"
+            ],
+            [
+              "§<item;mhera:reinforced_wooden_scaffold> / §<item;mhera:reinforced_iron_scaffold>",
+              "水平最多外挑 6 格；喷涂建筑泡沫固化后直接变为高抗爆§<item;mhera:reinforced_stone>"
+            ],
+            [
+              "§<item;mhera:iron_fence>",
+              "6 块铁板合成 12 个（或铁质外壳挤压成型），用于加固脚手架及搭配磁化机提速攀爬"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_scaffold",
+          "title": "脚手架合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_scaffold",
+          "title": "铁质脚手架合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_fence",
+          "title": "铁栅栏合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "脚手架与铁栅栏系列",
+          "items": [
+            {
+              "item": "mhera:wooden_scaffold"
+            },
+            {
+              "item": "mhera:reinforced_wooden_scaffold"
+            },
+            {
+              "item": "mhera:iron_scaffold"
+            },
+            {
+              "item": "mhera:reinforced_iron_scaffold"
+            },
+            {
+              "item": "mhera:iron_fence"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

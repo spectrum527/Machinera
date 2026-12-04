@@ -1,0 +1,80 @@
+{
+  "id": "uu_matter",
+  "category": "fluids_cells",
+  "order": 170,
+  "title": "UU-Matter",
+  "summary": "Universal precursor generated at 1,000,000 EU per unit (~166,667 EU with Scrap) in both solid form for the UU Assembly Bench and fluid form for the Replicator.",
+  "icon": "mhera:uu_matter",
+  "tags": [
+    "uu-matter",
+    "replicator",
+    "matter fabricator"
+  ],
+  "item_bindings": [
+    "mhera:uu_matter",
+    "mhera:uu_matter_cell",
+    "mhera:uu_matter_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "UU-Matter exists in both fluid and solid item forms. The fluid §<link;mhera:matter_generator#overview;Matter Fabricator> produces 1 mB of fluid UU-Matter (stored in §<item;mhera:uu_matter_cell> or §<item;mhera:uu_matter_bucket>) per 1,000,000 EU for the §<link;mhera:replicator#overview;Replicator>, whereas classic Mass Fabricators output solid §<item;mhera:uu_matter> items used in the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Target material",
+            "Fluid Replicator cost",
+            "Solid UU Assembly Bench rate"
+          ],
+          "rows": [
+            [
+              "Oak Log / Stone / Glass",
+              "0.05 mB / 0.02 mB / -",
+              "1 UU makes 8 Logs, 16 Stone, or 32 Glass"
+            ],
+            [
+              "Sticky Resin / Redstone / Lapis",
+              "1 mB / 1 mB / 1.5 mB",
+              "1 UU makes 21 Resin, 24 Redstone, or 9 Lapis"
+            ],
+            [
+              "Copper / Tin / Iron / Lead Ore",
+              "1.5 mB / 2 mB / 2.5 mB / 3 mB",
+              "2 UU makes 5 Copper, 5 Tin, 2 Iron, or 2 Lead Ore"
+            ],
+            [
+              "Gold Ore / Uranium Ore / Diamond",
+              "8 mB / 15 mB / 40 mB",
+              "3 UU makes 2 Gold, 5 UU makes 1 Uranium, 9 UU makes 1 Diamond"
+            ],
+            [
+              "§<item;mhera:iridium_ore>",
+              "120 mB (Iridium Shard: 15 mB)",
+              "7 UU makes 1 Iridium Ore"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "UU-Matter forms",
+          "items": [
+            {
+              "item": "mhera:uu_matter"
+            },
+            {
+              "item": "mhera:uu_matter_cell"
+            },
+            {
+              "item": "mhera:uu_matter_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "machine",
+  "category": "components_rotors",
+  "order": 10,
+  "title": "基础机械外壳",
+  "summary": "由 8 块铁板围合制成的标准工业机箱，是大多数基础机器与发电机的合成结构件。",
+  "icon": "mhera:machine",
+  "tags": [
+    "基础机械外壳",
+    "铁板",
+    "机器框架"
+  ],
+  "item_bindings": [
+    "mhera:machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:machine>由 8 块§<item;mhera:iron_plate>在工作台围成一圈制成，也可作为金属方块直接放置在世界中。几乎所有低压与中压加工设备均以该外壳作为机身结构件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:machine"
+            ],
+            [
+              "方块硬度 / 抗爆性",
+              "2.0 / 10.0（需用镐开采）"
+            ],
+            [
+              "典型下游产物",
+              "打粉机、提取机与压缩机；电炉与金属成型机，以及泵和各类加热发生机"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:machine",
+          "title": "基础机械外壳合成配方"
+        }
+      ]
+    },
+    {
+      "id": "dismantle_note",
+      "title": "机器误拆回收提示",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "扳手与镐的区别",
+          "text": "用普通镐直接敲碎已放下的机电纪元机器时，部分机器仅退回§<item;mhera:machine>。移动设备位置时请务必使用§<link;mhera:wrench#overview;扳手>或§<link;mhera:electric_wrench#overview;电动扳手>点击中心红区。"
+        }
+      ]
+    }
+  ]
+}

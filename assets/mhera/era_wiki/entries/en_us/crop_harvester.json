@@ -1,0 +1,72 @@
+{
+  "id": "crop_harvester",
+  "category": "world_machines",
+  "order": 100,
+  "title": "Crop Harvester",
+  "summary": "Tier 1 (LV) agricultural harvester that collects ripe Crop Stick drops across a 9x3x9 area at 31 EU per harvest.",
+  "icon": "mhera:crop_harvester",
+  "tags": [
+    "crop harvester",
+    "crop stick",
+    "farming",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:crop_harvester"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:crop_harvester> is a Tier 1 (LV, 32 EU/t packet limit) harvesting machine paired with the §<link;mhera:cropmatron#overview;Crop-Matron>. Holding up to 10,000 EU, it scans 12 positions every 4 ticks across a 9x3x9 volume (±4 horizontally, -1 to +1 vertically) and harvests ripe non-weed §<link;mhera:crop_stick#overview;Crop Stick> plants at 31 EU per harvest while leaving the plant rooted to regrow."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 1 (LV, 32 EU/t packet limit), 10,000 EU"
+            ],
+            [
+              "Scan area and cadence",
+              "9x3x9 (243 positions), 12 positions checked every 4 ticks"
+            ],
+            [
+              "Energy per harvest",
+              "31 EU"
+            ],
+            [
+              "Inventory slots",
+              "8 output slots (0 to 7) and 1 Tier 1 battery slot (8)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crop_harvester",
+          "title": "Crop Harvester recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Overflow protection and item collection",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Before harvesting a ripe crop, the machine verifies that slots 0 through 7 have space for the full drop stack; if full, it leaves the crop on the stick instead of spilling items onto the ground.",
+            "Attach hoppers or item pipes with an extraction nozzle to pull harvested produce into storage or processing lines."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "reactor_fluid_port",
+  "category": "reactor_blocks",
+  "order": 50,
+  "title": "反应堆流体接口",
+  "summary": "嵌入 5×5×5 压力容器外壳的冷却液收发端口，内置 1 个流体升级槽并支持管道直连。",
+  "icon": "mhera:reactor_fluid_port",
+  "tags": [
+    "nuclear",
+    "fluid",
+    "coolant",
+    "port",
+    "流体接口",
+    "冷却液",
+    "热冷却液"
+  ],
+  "item_bindings": [
+    "mhera:reactor_fluid_port"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与换热管路参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_fluid_port> 安装在 5×5×5 流体反应堆外壳上，直接连通主堆内部的 10,000 mB 冷 §<link;mhera:coolant#overview;冷却液> 槽与 10,000 mB §<link;mhera:hot_coolant#overview;热冷却液> 槽。同一座压力容器上可安装多个流体接口，分别承担冷液注入与热液排出的职责。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "关联主堆液槽",
+              "冷冷却液槽 10,000 mB + 热冷却液槽 10,000 mB"
+            ],
+            [
+              "内置升级槽位",
+              "1 格（仅接受流体抽入升级或流体弹出升级）"
+            ],
+            [
+              "主动升级结算间隔",
+              "每 8 游戏刻执行 1 次抽入或弹出"
+            ],
+            [
+              "主动升级单次上限",
+              "100 × 4^(数量-1) mB，封顶 1,000 mB/次（3 个升级达满速）"
+            ],
+            [
+              "手动容器交互",
+              "支持手持流体桶或通用流体单元右击接口存取冷却液"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_fluid_port",
+          "title": "反应堆流体接口合成配方"
+        }
+      ]
+    },
+    {
+      "id": "piping",
+      "title": "循环管路搭接建议",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将流体接口产出的热冷却液送入 §<link;mhera:liquid_heat_exchanger#overview;流体热交换机> 降温，可输出 HU 热能驱动 §<link;mhera:steam_generator#overview;蒸汽发生机> 发电，同时回收冷冷却液输回另一处反应堆流体接口。装入 §<item;mhera:fluid_ejector_upgrade> 可将热冷却液主动推入紧贴接口的流体热交换机或储罐，省去外部抽吸管道。"
+        }
+      ]
+    }
+  ]
+}

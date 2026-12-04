@@ -1,0 +1,75 @@
+{
+  "id": "stone_dust",
+  "category": "ores_metals_items",
+  "order": 150,
+  "title": "硅酸盐与岩石粉尘",
+  "summary": "洗矿与粉碎作业产出的基础无机矿物粉体，广泛用于调配建筑泡沫、烧制模式存储水晶及矿渣浸出。",
+  "icon": "mhera:stone_dust",
+  "tags": [
+    "石粉",
+    "黏土粉",
+    "二氧化硅粉",
+    "下界岩粉"
+  ],
+  "item_bindings": [
+    "mhera:stone_dust",
+    "mhera:clay_dust",
+    "mhera:silicon_dioxide_dust",
+    "mhera:netherrack_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:stone_dust>大量副产自§<link;mhera:ore_washing_plant#overview;洗矿机>的矿石水洗过程（或水与熔岩各 2 mB 在化学反应池直接生成），是合成§<item;mhera:cf_powder>、人工湿法制黏土及矿渣浸出回收金属的基础填料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "来源与下游工艺"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:stone_dust>",
+              "洗矿机每洗 1 份粉碎矿石副产 1 份；用于调配建筑泡沫浆料、合成建筑泡沫粉与湿法黏土"
+            ],
+            [
+              "§<item;mhera:clay_dust>",
+              "打粉机粉碎黏土块或陶瓦；用于热能离心提锂、合成建筑泡沫粉及粗制模式存储水晶"
+            ],
+            [
+              "§<item;mhera:silicon_dioxide_dust>",
+              "热能离心或化学反应池矿渣浸出产出；用于合成§<item;mhera:raw_crystal_memory>"
+            ],
+            [
+              "§<item;mhera:netherrack_dust>",
+              "打粉机粉碎下界岩，可用于建材与特种配方"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "岩石与硅酸盐粉尘",
+          "items": [
+            {
+              "item": "mhera:stone_dust"
+            },
+            {
+              "item": "mhera:clay_dust"
+            },
+            {
+              "item": "mhera:silicon_dioxide_dust"
+            },
+            {
+              "item": "mhera:netherrack_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

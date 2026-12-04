@@ -1,0 +1,73 @@
+{
+  "id": "teleporter",
+  "category": "world_machines",
+  "order": 60,
+  "title": "Teleporter",
+  "summary": "Same-dimension entity teleportation pad paired with a Frequency Transmitter, powered by adjacent EU storage blocks on redstone activation.",
+  "icon": "mhera:teleporter",
+  "tags": [
+    "teleporter",
+    "frequency transmitter",
+    "travel",
+    "mfsu"
+  ],
+  "item_bindings": [
+    "mhera:teleporter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:teleporter> transports players, mobs, vehicles, and item entities between two linked pads in the same dimension. A Teleporter holds 0 EU internally and does not connect directly to cables; instead, it withdraws energy on demand from adjacent EU storage blocks (§<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>) touching any of its six faces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Dimension rule",
+              "Same dimension only; destination chunk must be loaded"
+            ],
+            [
+              "Power supply",
+              "0 EU internal buffer; withdraws directly from adjacent storage blocks"
+            ],
+            [
+              "Linking tool",
+              "§<item;mhera:frequency_transmitter>"
+            ],
+            [
+              "Trigger and cooldown",
+              "Redstone signal; 10-tick sender cooldown, 20-tick destination cooldown"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:teleporter",
+          "title": "Teleporter recipe"
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "title": "Linking and energy cost formula",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Linking: right-click the first Teleporter with a §<item;mhera:frequency_transmitter> to store its coordinates, then right-click a second loaded Teleporter in the same dimension to establish a two-way link.",
+            "Energy cost per entity equals int(weight * 5 * (distance + 10)^0.7) EU, pooled across all adjacent EU storage blocks.",
+            "Entity weights: 1,000 base for a player (plus up to 100 per carried stack when inventory weight is enabled), 500 for other living entities, 100 for boats and minecarts, and 100 * count / maxStackSize for dropped item stacks. Place a §<link;mhera:chunk_loader#overview;Chunk Loader> at remote pads so the destination stays loaded."
+          ]
+        }
+      ]
+    }
+  ]
+}

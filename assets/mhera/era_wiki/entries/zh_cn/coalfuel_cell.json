@@ -1,0 +1,50 @@
+{
+  "id": "coalfuel_cell",
+  "category": "fluids_cells",
+  "order": 220,
+  "title": "煤油单元",
+  "summary": "由湿润煤炭单元经提取机精制的液体燃料单元，6 枚煤油单元可在经典装罐机灌满 1 个油桶。",
+  "icon": "mhera:coalfuel_cell",
+  "tags": [
+    "煤油单元",
+    "装满的油桶",
+    "经典装罐机"
+  ],
+  "item_bindings": [
+    "mhera:coalfuel_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:coalfuel_cell>产自提取机处理§<item;mhera:hydrated_coal_cell>。将 6 枚煤油单元与 1 个§<item;mhera:empty_fuel_can>放入§<link;mhera:canner#overview;经典装罐机>，即可合成燃烧时间长达 15,288 刻的§<item;mhera:filled_fuel_can>；若不再需要燃料，也可在工作台或提取机中排空收回通用流体单元。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机产出煤油单元",
+          "inputs": [
+            {
+              "item": "mhera:hydrated_coal_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:coalfuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

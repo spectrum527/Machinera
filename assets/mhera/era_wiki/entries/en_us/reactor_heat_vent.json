@@ -1,0 +1,69 @@
+{
+  "id": "reactor_heat_vent",
+  "category": "reactor_components",
+  "order": 70,
+  "title": "Reactor heat vent",
+  "summary": "Hull-coupled vent with 1,000 heat capacity that pulls up to 5 heat from the hull and vents 5 heat per cycle.",
+  "icon": "mhera:reactor_heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "反应堆散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:reactor_heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and cooling specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Surrounded by eight Copper Plates around a §<item;mhera:heat_vent>, the §<item;mhera:reactor_heat_vent> pulls up to 5 heat per cycle from the reactor hull and dissipates up to 5 heat from itself. Without adjacent fuel rods dumping extra heat into it, it runs heat-neutral at full hull suction."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "1,000"
+            ],
+            [
+              "Self-venting rate",
+              "5 heat/cycle"
+            ],
+            [
+              "Hull heat draw",
+              "Up to 5 heat/cycle"
+            ],
+            [
+              "Neighbor cooling",
+              "0"
+            ],
+            [
+              "Fluid mode conversion",
+              "2 mB Hot Coolant per 1 heat vented"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If placed directly adjacent to an active fuel rod while the hull is hot, combined rod heat plus 5 hull suction can exceed its 5/cycle cooling rate unless assisted by an adjacent §<item;mhera:component_heat_vent>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_heat_vent",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

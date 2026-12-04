@@ -1,0 +1,73 @@
+{
+  "id": "pattern_storage",
+  "category": "uu_machines",
+  "order": 30,
+  "title": "Pattern Storage",
+  "summary": "Unpowered 12-slot pattern database block that bridges adjacent Scanners and Replicators and exchanges data with Crystal Memory.",
+  "icon": "mhera:pattern_storage",
+  "tags": [
+    "pattern storage",
+    "crystal memory",
+    "replicator",
+    "scanner"
+  ],
+  "item_bindings": [
+    "mhera:pattern_storage"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:pattern_storage> is an unpowered pattern archive placed adjacent to a §<link;mhera:uu_scanner#overview;Scanner> and a §<link;mhera:replicator#overview;Replicator>. It holds up to 12 distinct item patterns and rejects duplicate entries automatically."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power consumption",
+              "0 EU/t (unpowered)"
+            ],
+            [
+              "Pattern capacity",
+              "12 unique item patterns"
+            ],
+            [
+              "Neighbor coupling",
+              "All 6 faces connect to adjacent Scanners and Replicators"
+            ],
+            [
+              "Portable media",
+              "Imports from and exports to §<item;mhera:crystal_memory>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pattern_storage",
+          "title": "Pattern Storage recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Pattern selection and Crystal Memory backup",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Place the Pattern Storage directly touching both a Scanner and a Replicator so scanned patterns save into free slots and feed the Replicator without manual item handling.",
+            "Use the previous and next buttons in the GUI to select which recorded pattern an adjacent Replicator will fabricate.",
+            "Using a recorded §<item;mhera:crystal_memory> on the block imports its pattern into a free slot; using an empty Crystal Memory copies out the currently selected pattern for backup or additional replication lines."
+          ]
+        }
+      ]
+    }
+  ]
+}

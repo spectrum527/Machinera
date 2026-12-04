@@ -1,0 +1,73 @@
+{
+  "id": "air_cell",
+  "category": "fluids_cells",
+  "order": 30,
+  "title": "Compressed Air",
+  "summary": "Compressed gas produced from empty Universal Fluid Cells in a Compressor to supply Blast Furnace steelmaking.",
+  "icon": "mhera:air_cell",
+  "tags": [
+    "compressed air cell",
+    "air bucket",
+    "blast furnace"
+  ],
+  "item_bindings": [
+    "mhera:air_cell",
+    "mhera:air_bucket",
+    "mhera:air"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compressing an empty §<item;mhera:fluid_cell> inside a §<link;mhera:compressor#overview;Compressor> produces a §<item;mhera:air_cell> (also represented as §<item;mhera:air_bucket>). Compressed Air feeds the §<link;mhera:blast_furnace#overview;Blast Furnace> during its 6,000-tick steel smelting cycle and returns the empty cell afterward."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound items",
+              "mhera:air_cell, mhera:air_bucket"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 500 (density 0)"
+            ],
+            [
+              "Primary use",
+              "Oxidizer for Blast Furnace steel production"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "Compressor to Compressed Air Cell",
+          "inputs": [
+            {
+              "item": "mhera:fluid_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:air_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

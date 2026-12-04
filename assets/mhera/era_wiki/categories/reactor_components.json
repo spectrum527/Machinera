@@ -1,0 +1,10 @@
+{
+  "id": "reactor_components",
+  "parent": "nuclear",
+  "order": 20,
+  "icon": "mhera:uranium_fuel_rod",
+  "title": {
+    "zh_cn": "反应堆元件",
+    "en_us": "Reactor components"
+  }
+}

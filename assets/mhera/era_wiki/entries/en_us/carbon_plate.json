@@ -1,0 +1,62 @@
+{
+  "id": "carbon_plate",
+  "category": "ores_metals_items",
+  "order": 200,
+  "title": "Carbon fibre, mesh, and plate",
+  "summary": "Composite plate compressed from two Raw Carbon Fibres (eight Coal Dust total) for Advanced Machine Casings, NanoSuit armor, and Carbon Rotors.",
+  "icon": "mhera:carbon_plate",
+  "tags": [
+    "carbon plate",
+    "raw carbon fibre",
+    "raw carbon mesh"
+  ],
+  "item_bindings": [
+    "mhera:carbon_plate",
+    "mhera:carbon_fibre",
+    "mhera:carbon_mesh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Four §<item;mhera:coal_dust> in a 2x2 grid craft one §<item;mhera:carbon_fibre>, two fibres combine into one §<item;mhera:carbon_mesh>, and a §<link;mhera:compressor#overview;Compressor> presses the mesh into a §<item;mhera:carbon_plate> (8 Coal Dust per plate). Carbon Plates build §<item;mhera:advanced_machine> frames, NanoSuit armor, Nano Sabers, Carbon Rotors, and Carbon Fiber Canoes."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_fibre",
+          "title": "Raw Carbon Fibre recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_mesh",
+          "title": "Raw Carbon Mesh recipe"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "Compressor to Carbon Plate",
+          "inputs": [
+            {
+              "item": "mhera:carbon_mesh",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:carbon_plate",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

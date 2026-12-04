@@ -1,0 +1,61 @@
+{
+  "id": "iridium_neutron_reflector",
+  "category": "reactor_components",
+  "order": 210,
+  "title": "铱中子反射板",
+  "summary": "永不磨损的终生型中子反射元件，持续为四周相邻裂变燃料棒提供脉冲增益。",
+  "icon": "mhera:iridium_neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "铱中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:iridium_neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与反射参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iridium_neutron_reflector> 由 6 块 §<item;mhera:thick_neutron_reflector>、2 张致密铜板与 1 块 §<item;mhera:iridium> 合成。它免疫中子辐照损耗，即使四面同时紧贴四联燃料棒长期无人值守运行也不会损坏。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "相邻燃料棒增益",
+              "发电脉冲 +1，产热脉冲 +1"
+            ],
+            [
+              "耐久上限",
+              "无限耐久（不损耗耐久）"
+            ],
+            [
+              "每周期磨损计算",
+              "相邻活跃燃料棒单元数之和（单棒 1，双联 2，四联 4）"
+            ],
+            [
+              "自身储热能力",
+              "0（不吸收裂变热量）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_neutron_reflector",
+          "title": "铱中子反射板合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "reactor_heat_plating",
+  "category": "reactor_components",
+  "order": 230,
+  "title": "Heat-capacity reactor plating",
+  "summary": "High-capacity hull plate that adds +2,000 max hull heat and multiplies meltdown power by 0.99.",
+  "icon": "mhera:reactor_heat_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "高热容反应堆隔板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:reactor_heat_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and protection stats",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Surrounded by eight Copper Plates around a §<item;mhera:reactor_plating>, the §<item;mhera:reactor_heat_plating> raises maximum hull heat by 2,000 per slot, widening the safe operating margin of high-temperature MOX and 9,000-heat breeder reactors."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Max hull heat bonus",
+              "+2,000 max hull heat"
+            ],
+            [
+              "Meltdown power multiplier",
+              "x0.99 per plate (multiplicative)"
+            ],
+            [
+              "Slot placement",
+              "Active from any exposed reactor grid slot"
+            ],
+            [
+              "Component wear",
+              "Stores 0 heat and suffers no wear during normal operation"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_heat_plating",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "canner",
+  "category": "ore_material_machines",
+  "order": 120,
+  "title": "Fluid/Solid Canning Machine",
+  "summary": "Tier 1 (LV) four-mode canning and fluid-enrichment machine (plus Classic Canner) for nuclear fuel rods, food cans, fluid containers, Coolant, and Biomass.",
+  "icon": "mhera:canner",
+  "tags": [
+    "canning machine",
+    "classic canner",
+    "coolant",
+    "biomass",
+    "fuel rod"
+  ],
+  "item_bindings": [
+    "mhera:canner",
+    "mhera:classic_canner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:canner> is a Tier 1 (LV, 32 EU/t packet limit) canning and fluid-mixing processor that runs at 1 EU/t for 100 ticks (5.0 seconds, 100 EU per cycle). This entry also covers the tankless §<item;mhera:classic_canner>, which handles solid canning and packs Coalfuel Cells into Filled Fuel Cans."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Fluid/Solid Canning Machine",
+            "Classic Canner"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption and time",
+              "1 EU/t, 100 ticks (100 EU)",
+              "1 EU/t, 100 ticks (100 EU)"
+            ],
+            [
+              "Internal buffer",
+              "1,600 EU",
+              "600 EU"
+            ],
+            [
+              "Fluid tanks",
+              "8,000 mB inlet + 8,000 mB outlet",
+              "None"
+            ],
+            [
+              "Operating modes",
+              "4 selectable modes",
+              "Solid canning and fuel cans"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:canner",
+          "title": "Fluid/Solid Canning Machine recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_canner",
+          "title": "Classic Canner recipe"
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "Operating modes and enrichment recipes",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Pack items",
+              "1 Empty Fuel Rod + 1 Enriched Uranium or MOX Fuel",
+              "1 Fuel Rod (Uranium) or Fuel Rod (MOX)"
+            ],
+            [
+              "Pack items",
+              "N Tin Cans + 1 edible food (N equals nutrition points)",
+              "N (Filled) Tin Cans"
+            ],
+            [
+              "Fill / Empty containers",
+              "Empty cell or bucket / filled container",
+              "Fills from inlet tank / drains into outlet tank"
+            ],
+            [
+              "Enrich fluid",
+              "1,000 mB Water + 1 Bio Chaff",
+              "1,000 mB Biomass"
+            ],
+            [
+              "Enrich fluid",
+              "1,000 mB Water + 1 CF Powder",
+              "1,000 mB Construction Foam"
+            ],
+            [
+              "Enrich fluid",
+              "1,000 mB Distilled Water + 1 Lapis Dust (or Water + 8 Lapis Dust)",
+              "1,000 mB Coolant"
+            ],
+            [
+              "Classic Canner only",
+              "6 Coalfuel Cells + 1 (Empty) Fuel Can",
+              "1 Filled Fuel Can (15,288 burn ticks)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In Enrich fluid mode, placing an empty cell or bucket in slot 0 fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of Coolant from 8 down to 1."
+        }
+      ]
+    }
+  ]
+}

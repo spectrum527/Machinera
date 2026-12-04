@@ -1,0 +1,54 @@
+{
+  "id": "iron_cutting_blade",
+  "category": "components_rotors",
+  "order": 230,
+  "title": "切割锯片(铁)",
+  "summary": "安装于方块切割机锯片槽的 硬度 3 刀具，不消耗耐久，决定可切割方块的最高硬度等级。",
+  "icon": "mhera:iron_cutting_blade",
+  "tags": [
+    "切割锯片(铁)",
+    "方块切割机",
+    "板材切割"
+  ],
+  "item_bindings": [
+    "mhera:iron_cutting_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_cutting_blade>装入§<link;mhera:block_cutter#overview;方块切割机>中央锯片槽后即可启用对应硬度的切割配方。锯片在工作期间不会损耗耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:iron_cutting_blade"
+            ],
+            [
+              "刀具硬度等级",
+              "硬度 3"
+            ],
+            [
+              "可切割材料范围",
+              "各类原木切 6 块木板，木板切 3 根木棍；铜块、锡块与铅块，或青铜块与金块切 9 块对应金属板（硬度 2）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_cutting_blade",
+          "title": "切割锯片(铁)合成配方"
+        }
+      ]
+    }
+  ]
+}

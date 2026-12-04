@@ -1,0 +1,62 @@
+{
+  "id": "bronze_shovel",
+  "category": "tools_weapons",
+  "order": 250,
+  "title": "Bronze Shovel",
+  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "icon": "mhera:bronze_shovel",
+  "tags": [
+    "bronze shovel",
+    "bronze tool",
+    "bronze ingot"
+  ],
+  "item_bindings": [
+    "mhera:bronze_shovel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_shovel> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for clearing soil, gravel, and clay."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Durability",
+              "350 uses (compared to 250 for iron)"
+            ],
+            [
+              "Mining speed / enchantability",
+              "6.0 / 14"
+            ],
+            [
+              "Target blocks",
+              "Dirt, sand, gravel, and clay"
+            ],
+            [
+              "Attack damage",
+              "4.5 (1.0 attack speed)"
+            ],
+            [
+              "Anvil repair material",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_shovel",
+          "title": "Bronze Shovel recipe"
+        }
+      ]
+    }
+  ]
+}

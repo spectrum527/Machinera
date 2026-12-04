@@ -1,0 +1,97 @@
+{
+  "id": "bronze_ingot",
+  "category": "ores_metals_items",
+  "order": 40,
+  "title": "青铜冶金与型材",
+  "summary": "按 3 份铜粉配 1 份锡粉调配的铜锡合金，广泛用于制造扳手与青铜管道，以及储罐、合金锭和中压机器。",
+  "icon": "mhera:bronze_ingot",
+  "tags": [
+    "青铜锭",
+    "青铜粉",
+    "青铜板",
+    "合金"
+  ],
+  "item_bindings": [
+    "mhera:bronze_dust",
+    "mhera:small_bronze_dust",
+    "mhera:bronze_ingot",
+    "mhera:bronze_block",
+    "mhera:bronze_plate",
+    "mhera:dense_bronze_plate",
+    "mhera:bronze_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 3 份§<item;mhera:copper_dust>与 1 份§<item;mhera:tin_dust>在工作台无序混合即可产出 4 份§<item;mhera:bronze_dust>，烧炼后得到§<item;mhera:bronze_ingot>。青铜是制作扳手、低压与中压流体物流管网以及§<item;mhera:mixed_metal_ingot>的支柱合金。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "型材",
+            "加工方式",
+            "主要用途"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:bronze_dust>",
+              "3 份铜粉配 1 份锡粉合成 4 份青铜粉",
+              "烧炼青铜锭"
+            ],
+            [
+              "§<item;mhera:bronze_plate>",
+              "金属成型机碾压青铜锭，或方块切割机切青铜块",
+              "储罐与管道，以及中压机身和合金锭中层"
+            ],
+            [
+              "§<item;mhera:bronze_casing>",
+              "金属成型机碾压 1 块青铜板产出 2 枚外壳",
+              "高级充电电池、储物箱与阀门组件"
+            ],
+            [
+              "§<item;mhera:dense_bronze_plate>",
+              "压缩机压制 9 块青铜板",
+              "高压抗爆部件与反应堆组件"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_dust",
+          "title": "青铜粉配比配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "青铜系材料",
+          "items": [
+            {
+              "item": "mhera:bronze_dust"
+            },
+            {
+              "item": "mhera:small_bronze_dust"
+            },
+            {
+              "item": "mhera:bronze_ingot"
+            },
+            {
+              "item": "mhera:bronze_block"
+            },
+            {
+              "item": "mhera:bronze_plate"
+            },
+            {
+              "item": "mhera:dense_bronze_plate"
+            },
+            {
+              "item": "mhera:bronze_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

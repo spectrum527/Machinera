@@ -1,0 +1,67 @@
+{
+  "id": "superheated_steam",
+  "category": "fluids_cells",
+  "order": 70,
+  "title": "Superheated Steam",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:superheated_steam_cell",
+  "tags": [
+    "superheated steam",
+    "superheated steam cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:superheated_steam_cell",
+    "mhera:superheated_steam_bucket",
+    "mhera:superheated_steam"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "High-enthalpy 600 K steam produced in a Steam Boiler above 60,000 heat or by cracking Pahoehoe Lava with Distilled Water in a Chemical Reaction Pool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Drives a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> at 100 mB/t for 400 KU/t while exhausting 90 mB/t of regular Steam out the rear port, or expands 1:2 into regular Steam inside a Steam Re-Pressurizer."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:superheated_steam_cell>, §<item;mhera:superheated_steam_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "600 K / 100 (density -3,000)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Superheated Steam containers",
+          "items": [
+            {
+              "item": "mhera:superheated_steam_cell"
+            },
+            {
+              "item": "mhera:superheated_steam_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

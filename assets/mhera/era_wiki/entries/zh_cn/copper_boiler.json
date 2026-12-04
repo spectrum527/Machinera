@@ -1,0 +1,50 @@
+{
+  "id": "copper_boiler",
+  "category": "components_rotors",
+  "order": 100,
+  "title": "铜锅炉",
+  "summary": "用于组装蒸汽机、发酵机与太阳能蒸馏机的耐压铜制换热内胆。",
+  "icon": "mhera:copper_boiler",
+  "tags": [
+    "铜锅炉",
+    "蒸汽机",
+    "蒸馏"
+  ],
+  "item_bindings": [
+    "mhera:copper_boiler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:copper_boiler>是由铜板铆合的水汽受热容器，作为§<link;mhera:steam_generator#overview;蒸汽机>、§<link;mhera:fermenter#overview;发酵机>与§<link;mhera:solar_distiller#overview;太阳能蒸馏机>的核心压力内胆。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:copper_boiler"
+            ],
+            [
+              "下游设备",
+              "蒸汽机、发酵机与太阳能蒸馏机"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:copper_boiler",
+          "title": "铜锅炉合成配方"
+        }
+      ]
+    }
+  ]
+}

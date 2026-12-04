@@ -1,0 +1,71 @@
+{
+  "id": "cutter",
+  "category": "tools_weapons",
+  "order": 40,
+  "title": "板材切割剪刀",
+  "summary": "用于在工作台将金属板剪裁为裸导线的手工剪切工具，耐久为 60 点。",
+  "icon": "mhera:cutter",
+  "tags": [
+    "板材切割剪刀",
+    "导线",
+    "手工工具"
+  ],
+  "item_bindings": [
+    "mhera:cutter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:cutter>用于早期手工剪制铜或锡裸导线，以及金与铁裸导线。在合成界面将金属板与板材切割剪刀组合即可产出导线，剪刀每次留在合成格内并扣除 1 点耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:cutter"
+            ],
+            [
+              "耐久上限",
+              "60 次"
+            ],
+            [
+              "主要产出",
+              "§<item;mhera:copper_cable>与§<item;mhera:tin_cable>；§<item;mhera:gold_cable>与§<item;mhera:iron_cable>"
+            ],
+            [
+              "自动化升级方向",
+              "§<link;mhera:metal_former#overview;金属成型机>（切割与挤压模式）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cutter",
+          "title": "板材切割剪刀合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "使用要点",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手工剪线单次消耗 1 点耐久，适合制造首批导线与基础电路板。",
+            "金属成型机的挤压模式可直接将金属锭拉制为更多导线，减少金属损耗。"
+          ]
+        }
+      ]
+    }
+  ]
+}

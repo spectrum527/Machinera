@@ -1,0 +1,70 @@
+{
+  "id": "uranium",
+  "category": "nuclear_materials",
+  "order": 50,
+  "title": "Enriched uranium nuclear fuel",
+  "summary": "Finished uranium fuel charge crafted from Uranium 238 and Tiny Piles of Uranium 235 for canning into Uranium Fuel Rods.",
+  "icon": "mhera:uranium",
+  "tags": [
+    "nuclear",
+    "enriched_uranium",
+    "fuel",
+    "浓缩铀核燃料",
+    "浓缩铀核燃料靶丸"
+  ],
+  "item_bindings": [
+    "mhera:uranium",
+    "mhera:uranium_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium> is crafted from six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) and three §<item;mhera:small_uranium_235>, and converts 1:1 shapelessly to and from §<item;mhera:uranium_pellet>. Loading one unit into an empty §<item;mhera:fuel_rod> inside a §<link;mhera:solid_canner#overview;Solid Canner> or §<link;mhera:canner#overview;Canner> produces a §<item;mhera:uranium_fuel_rod>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Inventory radiation",
+              "1,200 ticks (60 seconds), amplifier 100"
+            ],
+            [
+              "Crafting ratio",
+              "6x Uranium 238 (or Refined Uranium) + 3x Tiny Pile of Uranium 235"
+            ],
+            [
+              "Pellet conversion",
+              "1x Enriched Uranium Nuclear Fuel converts 1:1 with Pellets of Enriched Uranium"
+            ],
+            [
+              "Centrifuge separation",
+              "20x Enriched Uranium at 4,000 heat yields 112x Uranium 238 + 7x Uranium 235"
+            ],
+            [
+              "Downstream uses",
+              "Canned into Fuel Rod (Uranium) or loaded into Nuke inner slot (+2.0 power/item)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_pellet",
+          "title": "Pellet conversion"
+        }
+      ]
+    }
+  ]
+}

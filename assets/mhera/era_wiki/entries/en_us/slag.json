@@ -1,0 +1,67 @@
+{
+  "id": "slag",
+  "category": "ores_metals_items",
+  "order": 250,
+  "title": "Slag and Ashes",
+  "summary": "Byproducts from Blast Furnaces and solid fuel heaters that recover gold, coal, base metal dusts, silica, and Fertilizer.",
+  "icon": "mhera:slag",
+  "tags": [
+    "slag",
+    "ashes",
+    "blast furnace",
+    "leaching"
+  ],
+  "item_bindings": [
+    "mhera:slag",
+    "mhera:ashes"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:slag> is produced during §<link;mhera:blast_furnace#overview;Blast Furnace> steelmaking and Chemical Reaction Pool foam slurry mixing, while §<item;mhera:ashes> accumulate in Solid Fuel Fireboxes. Both feed secondary recovery recipes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Recovery route",
+            "Inputs",
+            "Outputs"
+          ],
+          "rows": [
+            [
+              "Slag centrifuging",
+              "1x Slag in Thermal Centrifuge (min heat 1,500)",
+              "1x §<item;mhera:small_gold_dust>, 5x §<item;mhera:coal_dust>"
+            ],
+            [
+              "Slag chemical leaching",
+              "2x Slag + 2x Stone Dust + 1x Coal Dust + 1x Sulfur Dust + 1x Sand + 500 mB Distilled Water + 100 mB Oxygen (16 EU/t, 200 ticks)",
+              "1x Iron, Copper, Tin, and Lead Dust, 1x Tiny Gold Dust, 1x Silicon Dioxide"
+            ],
+            [
+              "Ashes fertilizer blend",
+              "1x Ashes + 2x Bone Meal + 250 mB Biomass in Chemical Reaction Pool (8 EU/t, 120 ticks)",
+              "4x §<item;mhera:fertilizer> + 100 mB Water"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Slag and Ashes",
+          "items": [
+            {
+              "item": "mhera:slag"
+            },
+            {
+              "item": "mhera:ashes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

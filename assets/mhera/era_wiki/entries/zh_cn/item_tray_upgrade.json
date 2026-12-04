@@ -1,0 +1,58 @@
+{
+  "id": "item_tray_upgrade",
+  "category": "upgrades",
+  "order": 130,
+  "title": "物体托盘升级",
+  "summary": "化学反应池专属升级（上限 1 枚），将物品输入槽与物品输出槽各由 4 格扩展至 6 格。",
+  "icon": "mhera:item_tray_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "item",
+    "tray",
+    "物体托盘升级",
+    "化学反应池",
+    "托盘扩容"
+  ],
+  "item_bindings": [
+    "mhera:item_tray_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与多组分反应解锁",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:item_tray_upgrade> 由 1 个 §<item;mhera:iron_storage_box> 与 5 张铁板，配合 2 个活塞和 1 块电路板合成，仅安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 的专属升级栏（上限 1 枚）。安装后输入与输出物品区各新增 2 格（由 4 格扩充为 6 格），使矿渣浸出（5 种固体输入、6 种金属粉输出）等多组分反应得以执行。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用设备与安装上限",
+              "化学反应池专属升级位，最多安装 1 枚"
+            ],
+            [
+              "槽位扩展效果",
+              "物品输入槽由 4 格扩至 6 格，物品输出槽由 4 格扩至 6 格"
+            ],
+            [
+              "典型解锁配方",
+              "矿渣浸出（需 5 格输入与 6 格输出）及多原料并行备料"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_tray_upgrade",
+          "title": "物体托盘升级合成配方"
+        }
+      ]
+    }
+  ]
+}

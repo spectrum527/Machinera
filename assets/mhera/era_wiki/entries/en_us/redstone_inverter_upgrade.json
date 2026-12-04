@@ -1,0 +1,58 @@
+{
+  "id": "redstone_inverter_upgrade",
+  "category": "upgrades",
+  "order": 100,
+  "title": "Redstone signal inverter upgrade",
+  "summary": "Inverts external redstone signal logic in the Induction Furnace and Advanced Miner.",
+  "icon": "mhera:redstone_inverter_upgrade",
+  "tags": [
+    "upgrade",
+    "redstone",
+    "inverter",
+    "induction_furnace",
+    "advanced_miner",
+    "红石信号反转升级",
+    "感应炉",
+    "高级采矿机"
+  ],
+  "item_bindings": [
+    "mhera:redstone_inverter_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Supported machines and signal behavior",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from a Lever and four Tin Plates (or four Dense Tin Plates for 9 upgrades), a single §<item;mhera:redstone_inverter_upgrade> flips how supported machines interpret neighbor redstone power."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Machine",
+            "Default behavior (no upgrade)",
+            "With Redstone Signal Inverter Upgrade"
+          ],
+          "rows": [
+            [
+              "Induction Furnace",
+              "Maintains idle pre-heat only while powered by redstone",
+              "Maintains pre-heat automatically with no signal; pauses pre-heat on redstone"
+            ],
+            [
+              "Advanced Miner (slot 9)",
+              "Mines when unpowered; pauses on redstone",
+              "Mines only while receiving a redstone signal"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:redstone_inverter_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

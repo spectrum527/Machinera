@@ -1,0 +1,61 @@
+{
+  "id": "thick_neutron_reflector",
+  "category": "reactor_components",
+  "order": 200,
+  "title": "加厚中子反射板",
+  "summary": "耐久 120,000 脉冲的强化中子反射板，寿命足以支撑单根四联铀棒跑完全程。",
+  "icon": "mhera:thick_neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "加厚中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:thick_neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与反射参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:thick_neutron_reflector> 由 4 块 §<item;mhera:neutron_reflector> 与 5 张铜板合成，脉冲反射增益同样为 +1，耐久上限提升至 120,000 点（可承受单根四联铀棒完整 20,000 周期产生的 80,000 点磨损）；同时也是合成 §<item;mhera:iridium_neutron_reflector> 与 §<item;mhera:nuke> 的材料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "相邻燃料棒增益",
+              "发电脉冲 +1，产热脉冲 +1"
+            ],
+            [
+              "耐久上限",
+              "120,000 点辐射磨损（耗尽后消失）"
+            ],
+            [
+              "每周期磨损计算",
+              "相邻活跃燃料棒单元数之和（单棒 1，双联 2，四联 4）"
+            ],
+            [
+              "自身储热能力",
+              "0（不吸收裂变热量）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:thick_neutron_reflector",
+          "title": "加厚中子反射板合成配方"
+        }
+      ]
+    }
+  ]
+}

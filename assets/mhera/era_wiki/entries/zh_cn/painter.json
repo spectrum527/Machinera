@@ -1,0 +1,143 @@
+{
+  "id": "painter",
+  "category": "tools_weapons",
+  "order": 190,
+  "title": "刷子",
+  "summary": "搭配 16 色染料为绝缘导线与建筑泡沫墙上色的涂装工具，单把彩色刷子耐久 32 次，耗尽返还空白刷子。",
+  "icon": "mhera:painter",
+  "tags": [
+    "刷子",
+    "染色",
+    "绝缘导线",
+    "建筑泡沫墙"
+  ],
+  "item_bindings": [
+    "mhera:painter",
+    "mhera:white_painter",
+    "mhera:orange_painter",
+    "mhera:magenta_painter",
+    "mhera:light_blue_painter",
+    "mhera:yellow_painter",
+    "mhera:lime_painter",
+    "mhera:pink_painter",
+    "mhera:gray_painter",
+    "mhera:light_gray_painter",
+    "mhera:cyan_painter",
+    "mhera:purple_painter",
+    "mhera:blue_painter",
+    "mhera:brown_painter",
+    "mhera:green_painter",
+    "mhera:red_painter",
+    "mhera:black_painter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:painter>与原版 16 种染料合成可得对应颜色的油漆刷。手持彩色刷子右击绝缘导线可标记线路颜色以隔离相邻并排导线，右击建筑泡沫墙或拟态墙可将其改涂为对应色号。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "空白刷子 ID",
+              "mhera:painter"
+            ],
+            [
+              "彩色刷子数量",
+              "16 种原版染料色号"
+            ],
+            [
+              "单把彩色刷耐久",
+              "32 次有效涂刷"
+            ],
+            [
+              "耗尽后返还",
+              "自动变回空白§<item;mhera:painter>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:painter",
+          "title": "空白刷子合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "16 色涂装刷子",
+          "items": [
+            {
+              "item": "mhera:white_painter"
+            },
+            {
+              "item": "mhera:orange_painter"
+            },
+            {
+              "item": "mhera:magenta_painter"
+            },
+            {
+              "item": "mhera:light_blue_painter"
+            },
+            {
+              "item": "mhera:yellow_painter"
+            },
+            {
+              "item": "mhera:lime_painter"
+            },
+            {
+              "item": "mhera:pink_painter"
+            },
+            {
+              "item": "mhera:gray_painter"
+            },
+            {
+              "item": "mhera:light_gray_painter"
+            },
+            {
+              "item": "mhera:cyan_painter"
+            },
+            {
+              "item": "mhera:purple_painter"
+            },
+            {
+              "item": "mhera:blue_painter"
+            },
+            {
+              "item": "mhera:brown_painter"
+            },
+            {
+              "item": "mhera:green_painter"
+            },
+            {
+              "item": "mhera:red_painter"
+            },
+            {
+              "item": "mhera:black_painter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "导线分色与墙面涂装",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "不同颜色的绝缘导线彼此相邻时不会自动连通，便于在紧凑空间内并行铺设多条不同电压的母线。",
+            "对已是相同颜色的泡沫墙或不支持染色的方块右击不会消耗刷子耐久。",
+            "耗尽归还的空白刷子可直接与任意染料再次合成为满耐久彩色刷子。"
+          ]
+        }
+      ]
+    }
+  ]
+}

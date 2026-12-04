@@ -1,0 +1,67 @@
+{
+  "id": "slag",
+  "category": "ores_metals_items",
+  "order": 250,
+  "title": "矿渣与灰烬",
+  "summary": "高炉炼钢、固体加热机燃煤与泡沫制浆产生的工业副产物，可通过热能离心或化学浸出回收多种金属粉与化肥。",
+  "icon": "mhera:slag",
+  "tags": [
+    "矿渣",
+    "灰烬",
+    "高炉",
+    "化学浸出"
+  ],
+  "item_bindings": [
+    "mhera:slag",
+    "mhera:ashes"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:slag>产自§<link;mhera:blast_furnace#overview;高炉>炼钢以及化学反应池制备建筑泡沫浆料；§<item;mhera:ashes>产自固体加热机燃烧固体燃料。两者均可投入下游回收产线变废为宝。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "副产物回收路线",
+            "输入条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "矿渣热能离心",
+              "矿渣 ×1（热能离心机，最低温度 1,500）",
+              "§<item;mhera:small_gold_dust> ×1 + §<item;mhera:coal_dust> ×5"
+            ],
+            [
+              "矿渣化学浸出",
+              "矿渣 ×2 + 石粉 ×2 + 煤粉 ×1 + 硫粉 ×1 + 沙子 ×1 + 蒸馏水 500 mB + 氧气 100 mB（16 EU/t，200 刻）",
+              "铁粉与铜粉各 1 份；锡粉与铅粉各 1 份；小撮金粉与二氧化硅粉各 1 份"
+            ],
+            [
+              "灰烬制肥",
+              "灰烬 ×1 + 骨粉 ×2 + 生物质 250 mB（化学反应池，8 EU/t，120 刻）",
+              "§<item;mhera:fertilizer> ×4 + 水 100 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "工业炉渣与灰烬",
+          "items": [
+            {
+              "item": "mhera:slag"
+            },
+            {
+              "item": "mhera:ashes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

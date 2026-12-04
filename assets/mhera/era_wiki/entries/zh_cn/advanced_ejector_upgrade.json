@@ -1,0 +1,70 @@
+{
+  "id": "advanced_ejector_upgrade",
+  "category": "upgrades",
+  "order": 50,
+  "title": "高级弹出升级",
+  "summary": "内置 9 格黑白名单过滤界面的精准弹出模块，支持耐久度、储电量比对与物品标签过滤。",
+  "icon": "mhera:advanced_ejector_upgrade",
+  "tags": [
+    "upgrade",
+    "ejector",
+    "filter",
+    "item",
+    "高级弹出升级",
+    "过滤输出",
+    "黑白名单"
+  ],
+  "item_bindings": [
+    "mhera:advanced_ejector_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与过滤界面配置",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_ejector_upgrade> 由 1 枚 §<item;mhera:ejector_upgrade>、1 块高级电路板与 1 个红石比较器无序合成。空手不潜行状态下手持该升级右击空气，即可打开专属 9 格过滤配置界面。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "界面控件",
+            "功能说明"
+          ],
+          "rows": [
+            [
+              "3×3 样本槽（9 格）",
+              "放入样本物品，或放入铁砧重命名为 #命名空间:标签 的通配卡"
+            ],
+            [
+              "允许 / 排除切换键",
+              "在白名单（仅弹出命中项）与黑名单（排除命中项）间切换"
+            ],
+            [
+              "耐久（Damage）开关",
+              "开启后要求候选物品与样本的耐久损耗值一致"
+            ],
+            [
+              "电量（Energy）开关",
+              "开启后要求候选物品与样本的当前 EU 储电量一致"
+            ],
+            [
+              "方向循环键（*/D/U/N/S/W/E）",
+              "直接在界面内切换所有面（*）或指定单个世界朝向"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "单槽堆叠 1 至 4 枚时，单次推出上限依次为 1 个与 4 个，3 枚和 4 枚则分别升至 16 个与 64 个物品。适合安装在洗矿机、热能离心机与化学反应池等多产物机器上，将不同副产物分流至各侧设备。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_ejector_upgrade",
+          "title": "高级弹出升级合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "magnetizer",
+  "category": "world_machines",
+  "order": 40,
+  "title": "磁化机",
+  "summary": "低压（LV）电磁设备，既可磁化上下各 12 格铁栅栏构成立体升降梯，也可置于化学反应池正下方 1 至 5 格提供无线磁力搅拌。",
+  "icon": "mhera:magnetizer",
+  "tags": [
+    "磁化机",
+    "铁栅栏",
+    "升降梯",
+    "磁力搅拌",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:magnetizer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:magnetizer>是兼具垂直交通与化工无线驱动功能的 1 级低压（LV，默认最大包 32 EU/t）电磁场发生器。它在带电运行期间固定按 2 EU/t 扣减电能，既能磁化周围的§<item;mhera:iron_fence>形成高速升降柱，也能隔空驱动上方装有专属升级的§<link;mhera:chemical_reaction_pool#overview;化学反应池>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "默认 1 级（LV，32 EU/t），可通过高压升级提升至最高 5 级"
+            ],
+            [
+              "内置电缓存",
+              "基础 100 EU（每枚储能升级增加 10,000 EU）"
+            ],
+            [
+              "工作耗电",
+              "铁栅栏升降每名玩家 2 EU/t；无线磁力搅拌固定 2 EU/t"
+            ],
+            [
+              "铁栅栏作用高度",
+              "磁化机上下各 12 格（水平范围 ±1.2 格）"
+            ],
+            [
+              "反应池无线供磁距离",
+              "位于化学反应池正下方 1 至 5 格"
+            ],
+            [
+              "槽位配置",
+              "1 玩家鞋靴快捷槽 + 1 电池放电槽 + 4 升级槽（储能与高压升级）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:magnetizer",
+          "title": "磁化机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "铁栅栏升降梯与反应池磁力搅拌",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "升降梯用法：贴近磁化机竖直搭建一列§<item;mhera:iron_fence>，穿戴任意金属或科技靴子（铁靴、锁链靴、金靴、下界合金靴、青铜靴、静电靴、纳米靴或量子靴；皮革靴与橡胶靴无效）贴靠铁栅栏即可自动高速上升并清零摔落距离，按住潜行键则平稳缓降。",
+            "无线磁力搅拌：将通电且电量不少于 2 EU 的磁化机放置在装有§<link;mhera:magnetic_stirring_upgrade#overview;磁力搅拌升级>的§<link;mhera:chemical_reaction_pool#overview;化学反应池>正下方 1 至 5 格内（中间可隔楼板或管道），磁化机每刻仅支付 2 EU 维持费，即可使上方反应池无需外接导线运行（超频升级提高反应速度时同样只扣磁化机 2 EU/t）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

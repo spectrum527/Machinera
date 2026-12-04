@@ -1,0 +1,81 @@
+{
+  "id": "electric_furnace",
+  "category": "ore_material_machines",
+  "order": 20,
+  "title": "电炉",
+  "summary": "低压（LV）单槽电动烧炼机，基础功耗 3 EU/t，单件耗时 100 刻（总耗电 300 EU）。",
+  "icon": "mhera:electric_furnace",
+  "tags": [
+    "电炉",
+    "烧炼",
+    "LV",
+    "加工"
+  ],
+  "item_bindings": [
+    "mhera:electric_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_furnace>是由§<item;mhera:iron_furnace>加装§<item;mhera:circuit>与红石制成的低压（LV，1 级）电动熔炉。它以 EU 电能替代固体燃料，基础状态下以 3 EU/t 的功率在 100 刻（5.0 秒）内烧炼 1 件物品，单次作业消耗 300 EU，待机时不消耗电能。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "3 EU/t"
+            ],
+            [
+              "基础耗时",
+              "100 刻（5.0 秒，单件 300 EU）"
+            ],
+            [
+              "内置缓存",
+              "600 EU（300 EU 储备 + 300 EU 周期缓存）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_furnace",
+          "title": "电炉合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "供电、升级与自动化",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电炉兼容全部原版与模组熔炉配方，适合紧接在§<link;mhera:macerator#overview;打粉机>或§<link;mhera:ore_washing_plant#overview;洗矿机>之后将矿粉烧炼成金属锭。下方放电槽除了支持 1 级及兼容等级电池放电外，在机内剩余缓存空间不少于 800 EU 时还可直接消耗红石粉补充 800 EU。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "右侧 4 个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>与§<link;mhera:transformer_upgrade#overview;高压升级>及§<link;mhera:energy_storage_upgrade#overview;储能升级>。",
+            "安装§<link;mhera:pulling_upgrade#overview;抽入升级>或§<link;mhera:ejector_upgrade#overview;弹出升级>（含高级型号）后，机器可自动从相邻容器抓取待烧炼原料并推送成品。",
+            "需要同时高速烧炼两组原料时，可将电炉进一步升级为§<link;mhera:induction_furnace#overview;感应炉>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

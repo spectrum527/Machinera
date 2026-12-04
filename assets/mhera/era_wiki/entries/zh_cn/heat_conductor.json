@@ -1,0 +1,54 @@
+{
+  "id": "heat_conductor",
+  "category": "components_rotors",
+  "order": 90,
+  "title": "热传导器",
+  "summary": "由铜板与橡胶包覆制成的导热部件，用于各类加热机与热交换器，以及斯特林设备和高炉。",
+  "icon": "mhera:heat_conductor",
+  "tags": [
+    "热传导器",
+    "铜板",
+    "热学组件"
+  ],
+  "item_bindings": [
+    "mhera:heat_conductor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:heat_conductor>利用 3 块§<item;mhera:copper_plate>与 6 份§<item;mhera:rubber>制成，外层橡胶负责隔热保温、中心铜板定向传导热能（HU），广泛用于热工机器与核反应堆热交换器合成。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:heat_conductor"
+            ],
+            [
+              "核心原料",
+              "铜板 ×3 与橡胶 ×6"
+            ],
+            [
+              "主要用途",
+              "各类加热机与流体热交换机，以及高炉和反应堆热交换器"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heat_conductor",
+          "title": "热传导器合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "advanced_heat_exchanger",
+  "category": "reactor_components",
+  "order": 110,
+  "title": "Advanced heat exchanger",
+  "summary": "High-capacity heat balancer storing 10,000 heat, transferring up to 24 heat per side and 8 heat with the hull.",
+  "icon": "mhera:advanced_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "高级热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:advanced_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and heat transfer specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Built from two §<item;mhera:heat_exchanger> units, four Lapis Plates, two Electronic Circuits, and a Copper Plate, the §<item;mhera:advanced_heat_exchanger> holds 10,000 heat and doubles both neighbor transfer (24/side) and hull transfer (8/cycle)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "10,000"
+            ],
+            [
+              "Neighbor transfer cap",
+              "Up to 24 heat/side"
+            ],
+            [
+              "Hull transfer cap",
+              "Up to 8 heat/cycle"
+            ],
+            [
+              "Balancing rule",
+              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+            ],
+            [
+              "Excluded parts",
+              "Does not exchange heat with RSH-Condensators or LZH-Condensators"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_heat_exchanger",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

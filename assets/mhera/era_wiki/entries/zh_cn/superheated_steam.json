@@ -1,0 +1,67 @@
+{
+  "id": "superheated_steam",
+  "category": "fluids_cells",
+  "order": 70,
+  "title": "过热蒸汽",
+  "summary": "600 K 高焓蒸汽工质，驱动蒸汽动能发生机输出 400 KU/t 并排出普通蒸汽。",
+  "icon": "mhera:superheated_steam_cell",
+  "tags": [
+    "过热蒸汽",
+    "过热蒸汽单元",
+    "过热蒸汽桶"
+  ],
+  "item_bindings": [
+    "mhera:superheated_steam_cell",
+    "mhera:superheated_steam_bucket",
+    "mhera:superheated_steam"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由蒸汽机在高压过热模式升温至 60,000 以上（每消耗 1 mB 水与 300 热量产出 100 mB）或化学反应池裂解灼热熔岩（200 mB 灼热熔岩与 200 mB 蒸馏水反应产出 400 mB 过热蒸汽）制得的高焓蒸汽。"
+        },
+        {
+          "type": "paragraph",
+          "text": "通入蒸汽动能发生机每刻消耗 100 mB 输出 400 KU/t，同时向背面排出 90 mB 普通蒸汽（必须连接外部流体接收端口方可连续做功），也可在蒸汽再加压机中按 1:2 转化为普通蒸汽。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:superheated_steam_cell>、§<item;mhera:superheated_steam_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "600 K / 100（密度 -3,000）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "过热蒸汽容器形态",
+          "items": [
+            {
+              "item": "mhera:superheated_steam_cell"
+            },
+            {
+              "item": "mhera:superheated_steam_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "weed_ex",
+  "category": "fluids_cells",
+  "order": 190,
+  "title": "Weed-EX",
+  "summary": "Agricultural herbicide crafted or brewed from Grin Powder that clears Weed from Crop Sticks and sets plot weed protection to 100.",
+  "icon": "mhera:weed_ex_cell",
+  "tags": [
+    "weed-ex",
+    "weed-ex bucket",
+    "crop-matron"
+  ],
+  "item_bindings": [
+    "mhera:weed_ex_cell",
+    "mhera:weed_ex_bucket",
+    "mhera:weed_ex"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:weed_ex_cell> can be crafted directly or brewed in the Chemical Reaction Pool (2x §<item;mhera:grin_powder> + 1x Sulfur Dust + 500 mB Water yields 500 mB Weed-EX, also carried in §<item;mhera:weed_ex_bucket>). Applying it by hand or via a §<link;mhera:cropmatron#overview;Crop-Matron> clears active Weed and sets plot protection to 100, returning the empty container."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weed_ex_cell",
+          "title": "Weed-EX recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Weed-EX containers",
+          "items": [
+            {
+              "item": "mhera:weed_ex_cell"
+            },
+            {
+              "item": "mhera:weed_ex_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

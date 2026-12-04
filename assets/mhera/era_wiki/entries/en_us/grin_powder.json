@@ -1,0 +1,75 @@
+{
+  "id": "grin_powder",
+  "category": "crops_construction",
+  "order": 70,
+  "title": "Grin Powder",
+  "summary": "Toxic reagent ground from Spider Eyes or Poisonous Potatoes (or grown on Venomilia and Eating Plant crops) to brew Weed-EX.",
+  "icon": "mhera:grin_powder",
+  "tags": [
+    "grin powder",
+    "weed-ex",
+    "spider eye"
+  ],
+  "item_bindings": [
+    "mhera:grin_powder"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:grin_powder> is the active ingredient in §<link;mhera:weed_ex#overview;Weed-EX>. Grind Spider Eyes (2 per eye) or Poisonous Potatoes (1 per potato) in a §<link;mhera:macerator#overview;Macerator>, or harvest it from crossbred Tier 3 Venomilia and Tier 5 Eating Plant crops."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Source",
+            "Yield"
+          ],
+          "rows": [
+            [
+              "Macerator (mob drop)",
+              "1x Spider Eye yields 2x Grin Powder"
+            ],
+            [
+              "Macerator (crop drop)",
+              "1x Poisonous Potato yields 1x Grin Powder"
+            ],
+            [
+              "Crossbred crops",
+              "Harvested from Venomilia (Tier 3) and Eating Plant (Tier 5)"
+            ],
+            [
+              "Chemical use",
+              "2x Grin Powder + 1x Sulfur Dust + 500 mB Water yields 500 mB Weed-EX"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "Macerator Spider Eye to Grin Powder",
+          "inputs": [
+            {
+              "item": "minecraft:spider_eye",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:grin_powder",
+              "count": 2
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        }
+      ]
+    }
+  ]
+}

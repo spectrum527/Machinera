@@ -1,0 +1,92 @@
+{
+  "id": "iron_rotor",
+  "category": "components_rotors",
+  "order": 190,
+  "title": "转子(铁)",
+  "summary": "效率系数 100% 的动能转子，安全风速上限 75 MCW，常规寿命 86,400 秒（约 24.0 小时）。",
+  "icon": "mhera:iron_rotor",
+  "tags": [
+    "转子(铁)",
+    "扇叶",
+    "风力动能发生机",
+    "水力动能发生机"
+  ],
+  "item_bindings": [
+    "mhera:iron_rotor",
+    "mhera:iron_rotor_blade",
+    "mhera:iron_shaft"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_rotor>由 4 片§<item;mhera:iron_rotor_blade>围绕中心轴组装而成，安装于动能发生机转子槽内将自然风力或水流转化为机械动能（KU）。环境风速不超过安全上限（75 MCW）时每秒损耗 1 点耐久；环境风速超限时每秒损耗 4 点耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "效率系数",
+              "100%"
+            ],
+            [
+              "叶轮扫掠直径",
+              "风力 7 格 / 水力 4 格"
+            ],
+            [
+              "总耐久与常规寿命",
+              "86,400 秒（约 24.0 小时）"
+            ],
+            [
+              "安全风速上限",
+              "75 MCW（超限触发 4 倍磨损）"
+            ],
+            [
+              "适用机组",
+              "风力与水力动能发生机通用"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（挤压制轴）",
+          "inputs": [
+            {
+              "item": "minecraft:iron_block",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:iron_shaft",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_rotor_blade",
+          "title": "扇叶合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_rotor",
+          "title": "转子(铁)合成配方"
+        }
+      ]
+    }
+  ]
+}

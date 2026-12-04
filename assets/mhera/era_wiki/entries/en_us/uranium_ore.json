@@ -1,0 +1,91 @@
+{
+  "id": "uranium_ore",
+  "category": "nuclear_materials",
+  "order": 10,
+  "title": "Uranium ore, raw uranium, and refined uranium",
+  "summary": "Overworld nuclear ore family and non-radioactive refined ingots/blocks processed via macerating, ore washing, and centrifuging.",
+  "icon": "mhera:uranium_ore",
+  "tags": [
+    "nuclear",
+    "uranium",
+    "ore",
+    "ingot",
+    "铀矿石",
+    "深层铀矿石",
+    "粗铀",
+    "铀锭",
+    "铀块"
+  ],
+  "item_bindings": [
+    "mhera:uranium_ore",
+    "mhera:deepslate_uranium_ore",
+    "mhera:raw_uranium",
+    "mhera:raw_uranium_block",
+    "mhera:uranium_ingot",
+    "mhera:uranium_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "World generation and properties",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_ore> and §<item;mhera:deepslate_uranium_ore> generate in Overworld stone and deepslate between Y = -56 and Y = 24. Mining with an Iron Pickaxe or higher drops §<item;mhera:raw_uranium> (boosted by Fortune). Unrefined ores, raw uranium, §<item;mhera:raw_uranium_block>, §<item;mhera:uranium_ingot>, and §<item;mhera:uranium_block> carry no inventory radiation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Generation height",
+              "Overworld Y = -56 to Y = 24 (vein size 4, 4 veins per chunk)"
+            ],
+            [
+              "Harvest level",
+              "Iron Pickaxe or better"
+            ],
+            [
+              "Inventory radiation",
+              "None across ores, raw uranium, Refined Uranium, and storage blocks"
+            ],
+            [
+              "Smelting route",
+              "Smelts into Refined Uranium (substitutes for Uranium 238 in fuel recipes)"
+            ],
+            [
+              "Storage blocks",
+              "9x Raw Uranium crafts to and from a Raw Uranium Block; 9x Refined Uranium or U-238 crafts into a Uranium Block"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_ingot",
+          "title": "Smelting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_block",
+          "title": "Storage block crafting"
+        }
+      ]
+    },
+    {
+      "id": "refining",
+      "title": "Ore processing and isotope separation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Maceration: 1 ore block in a §<link;mhera:macerator#overview;Macerator> yields 2, 3, or 4 §<item;mhera:raw_uranium> (weights 6:2:2, averaging 2.6); 1 Raw Uranium macerates into 2 Crushed Uranium Ore.",
+            "Washing and centrifuging: centrifuging Crushed Uranium Ore at 3,000 heat in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> yields 1x §<item;mhera:small_uranium_235>, 4x §<item;mhera:uranium_238>, and 1x Stone Dust; washing it first in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> (100 mB Water) produces Purified Crushed Uranium Ore, yielding 2x Tiny Pile of Lead Dust and raising centrifuge output to 6x Uranium 238."
+          ]
+        }
+      ]
+    }
+  ]
+}

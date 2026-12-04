@@ -1,0 +1,65 @@
+{
+  "id": "reactor_heat_exchanger",
+  "category": "reactor_components",
+  "order": 120,
+  "title": "反应堆热交换器",
+  "summary": "面向反应堆外壳的均热元件，储热上限 5,000，每周期与反应堆外壳交换最多 72 点热量，不与邻格互导。",
+  "icon": "mhera:reactor_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "反应堆热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:reactor_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与导热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_heat_exchanger> 由 §<item;mhera:heat_exchanger> 包裹 8 张铜板合成。它关闭了与相邻元件的横向导热，专注于自身与反应堆外壳之间最高 72 点/周期的百分比均热；搭配四周紧贴的 §<item;mhera:component_heat_vent> 可在无需自损风险下持续抽取堆壳热量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "自身储热容量",
+              "5,000"
+            ],
+            [
+              "相邻元件导热上限",
+              "0（不与相邻元件互导）"
+            ],
+            [
+              "反应堆外壳导热上限",
+              "最多 72 热/周期"
+            ],
+            [
+              "均热判据",
+              "按两侧当前热量占各自上限的百分比互相均衡，超过上限即烧毁"
+            ],
+            [
+              "豁免对象",
+              "不与红石冷凝模块或青金石冷凝模块交换热量"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_heat_exchanger",
+          "title": "反应堆热交换器合成配方"
+        }
+      ]
+    }
+  ]
+}

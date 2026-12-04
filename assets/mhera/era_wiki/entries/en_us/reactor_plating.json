@@ -1,0 +1,61 @@
+{
+  "id": "reactor_plating",
+  "category": "reactor_components",
+  "order": 220,
+  "title": "Reactor plating",
+  "summary": "Balanced hull reinforcement that adds +1,000 max hull heat and multiplies meltdown power by 0.95.",
+  "icon": "mhera:reactor_plating",
+  "tags": [
+    "nuclear",
+    "plating",
+    "hull",
+    "反应堆隔板",
+    "隔板",
+    "防爆"
+  ],
+  "item_bindings": [
+    "mhera:reactor_plating"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and protection stats",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from one Lead Plate and one §<item;mhera:alloy>, §<item;mhera:reactor_plating> takes effect from any exposed slot in the reactor grid without needing adjacency to rods. It also crafts into the specialized heat-capacity and containment platings."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Max hull heat bonus",
+              "+1,000 max hull heat"
+            ],
+            [
+              "Meltdown power multiplier",
+              "x0.95 per plate (multiplicative)"
+            ],
+            [
+              "Slot placement",
+              "Active from any exposed reactor grid slot"
+            ],
+            [
+              "Component wear",
+              "Stores 0 heat and suffers no wear during normal operation"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_plating",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

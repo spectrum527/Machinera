@@ -1,0 +1,90 @@
+{
+  "id": "electrolyzer",
+  "category": "ore_material_machines",
+  "order": 150,
+  "title": "电解机",
+  "summary": "涵盖中压（MV）工业流体电解水制氢氧设备（下方排氢、上方排氧）与紧邻储电箱工作的经典水单元储能电解机。",
+  "icon": "mhera:electrolyzer",
+  "tags": [
+    "电解机",
+    "氢气",
+    "氧气",
+    "电解水单元",
+    "MV"
+  ],
+  "item_bindings": [
+    "mhera:electrolyzer",
+    "mhera:classic_electrolyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本词条包含两种同名同源设备（工作台无序单格即可把§<item;mhera:electrolyzer>转换为经典型号）。工业流体版§<item;mhera:electrolyzer>是 2 级中压（MV，最大包 128 EU/t）水电解制气机，将水分解为§<item;mhera:hydrogen>与§<item;mhera:oxygen>供§<link;mhera:chemical_reaction_pool#overview;化学反应池>合成重水、蒸馏水或催化裂解沼气；经典版则紧贴储电箱对§<item;mhera:water_cell>进行可逆化学储能。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "工业电解机（mhera:electrolyzer）",
+            "经典电解机（mhera:classic_electrolyzer）"
+          ],
+          "rows": [
+            [
+              "供电方式",
+              "2 级电网（MV，最大包 128 EU/t）或放电槽",
+              "无内置电网口，正面紧贴储电箱直接读写 EU"
+            ],
+            [
+              "功耗或电交换",
+              "32 EU/t，耗时 200 刻（单批 6,400 EU）",
+              "电解耗电 20,000 EU；逆向放电返还 18,000 EU（200 刻）"
+            ],
+            [
+              "内置电缓存",
+              "32,000 EU",
+              "0 EU"
+            ],
+            [
+              "流体储罐",
+              "进水 8,000 mB + 氢气 8,000 mB + 氧气 8,000 mB",
+              "无流体储罐（处理单元物品）"
+            ],
+            [
+              "升级兼容性",
+              "仅支持流体抽入升级（mhera:fluid_pulling_upgrade）",
+              "不支持升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electrolyzer",
+          "title": "电解机合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_electrolyzer",
+          "title": "经典电解机转换配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "上下分向排气管路与经典储能模式",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "工业电解机每 200 刻消耗 40 mB 水，生成 26 mB §<item;mhera:hydrogen>与 13 mB §<item;mhera:oxygen>。",
+            "工业电解机的流体端口按方位严格分离：四个水平侧面（东、南、西、北）连接进水罐，底面（下）自动推出§<item;mhera:hydrogen>，顶面（上）自动推出§<item;mhera:oxygen>。任一气体罐满载都会暂停电解。",
+            "经典电解机必须将正面朝向相邻的§<link;mhera:batbox#overview;储电箱>、§<link;mhera:cesu#overview;CESU储电箱>、§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>。模式 0 消耗储电箱 20,000 EU 将§<item;mhera:water_cell>制成§<item;mhera:electrolyzed_water_cell>；模式 1 将电解水单元还原为水单元并向储电箱充入 18,000 EU（往返效率 90%）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

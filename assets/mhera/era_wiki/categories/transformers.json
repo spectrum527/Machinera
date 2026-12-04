@@ -1,0 +1,10 @@
+{
+  "id": "transformers",
+  "parent": "power_grid",
+  "order": 20,
+  "icon": "mhera:lv_transformer",
+  "title": {
+    "zh_cn": "变压器",
+    "en_us": "Transformers"
+  }
+}

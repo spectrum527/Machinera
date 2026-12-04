@@ -1,0 +1,62 @@
+{
+  "id": "bronze_hoe",
+  "category": "tools_weapons",
+  "order": 260,
+  "title": "青铜锄",
+  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "icon": "mhera:bronze_hoe",
+  "tags": [
+    "青铜锄",
+    "青铜工具",
+    "青铜锭"
+  ],
+  "item_bindings": [
+    "mhera:bronze_hoe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bronze_hoe>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于开垦农田以架设§<link;mhera:crop_stick#overview;作物架>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "耐久上限",
+              "350 点（原版铁工具为 250 点）"
+            ],
+            [
+              "工具挖掘速度 / 附魔能力",
+              "6.0 / 14"
+            ],
+            [
+              "适用对象",
+              "耕地开垦与树叶、海绵类方块"
+            ],
+            [
+              "主手攻击伤害",
+              "1 点（攻速 3.0 次每秒）"
+            ],
+            [
+              "铁砧修复材料",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_hoe",
+          "title": "青铜锄合成配方"
+        }
+      ]
+    }
+  ]
+}

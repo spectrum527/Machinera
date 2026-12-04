@@ -1,0 +1,54 @@
+{
+  "id": "mining_pipe",
+  "category": "components_rotors",
+  "order": 150,
+  "title": "采矿管道",
+  "summary": "供采矿机向地下延伸钻探井筒的细长金属套管方块，亦支持含水放置与手动搭设。",
+  "icon": "mhera:mining_pipe",
+  "tags": [
+    "采矿管道",
+    "采矿机",
+    "泵"
+  ],
+  "item_bindings": [
+    "mhera:mining_pipe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mining_pipe>是§<link;mhera:miner#overview;采矿机>向下推进钻头所必需的耗材管道。采矿机工作时逐格消耗内部槽位中的采矿管道向地底铺设管柱，作业完毕或收到撤管指令时再将管道逐节收回。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:mining_pipe"
+            ],
+            [
+              "方块碰撞箱",
+              "中心柱体（5,0,5 至 11,16,11），支持含水（Waterlogged）"
+            ],
+            [
+              "配套机器",
+              "§<link;mhera:miner#overview;采矿机>（高级采矿机采用无管远程扫描开采，无需本管道）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mining_pipe",
+          "title": "采矿管道合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "iodine_tablet",
+  "category": "nuclear_materials",
+  "order": 100,
+  "title": "碘与碘片",
+  "summary": "从水合锡粉提取的应急消辐药剂，每服用 1 枚碘片缩短 20 刻（1 秒）剩余辐射持续时间。",
+  "icon": "mhera:iodine_tablet",
+  "tags": [
+    "nuclear",
+    "radiation",
+    "iodine",
+    "medicine",
+    "碘",
+    "碘片",
+    "消辐"
+  ],
+  "item_bindings": [
+    "mhera:iodine",
+    "mhera:iodine_tablet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制备流程与消辐效果",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iodine> 通过在 §<link;mhera:extractor#overview;提取机> 中处理水合锡粉制得，再与 1 张锡板无序合成即可得到 §<item;mhera:iodine_tablet>。玩家处于机电纪元辐射状态时手持碘片右击，每消耗 1 枚碘片可将身上辐射效果的剩余持续时间扣减 20 游戏刻（1 秒），扣减至 0 及以下时立即清除辐射状态；未受辐射时右击不会消耗碘片。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机",
+          "inputs": [
+            {
+              "item": "mhera:hydrated_tin_dust",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:iodine",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "progress_style": "extract"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iodine_tablet",
+          "title": "碘片合成配方"
+        }
+      ]
+    }
+  ]
+}

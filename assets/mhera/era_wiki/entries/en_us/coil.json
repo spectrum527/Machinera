@@ -1,0 +1,54 @@
+{
+  "id": "coil",
+  "category": "components_rotors",
+  "order": 50,
+  "title": "Coil",
+  "summary": "Electromagnetic winding made from eight uninsulated Copper Cables wrapped around an Iron Ingot.",
+  "icon": "mhera:coil",
+  "tags": [
+    "coil",
+    "copper cable",
+    "motor"
+  ],
+  "item_bindings": [
+    "mhera:coil"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:coil> wraps eight uninsulated §<item;mhera:copper_cable> items around one Iron Ingot. It is used across transformers, heaters, formers, centrifuges, and §<item;mhera:electric_motor> assemblies."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:coil"
+            ],
+            [
+              "Ingredients",
+              "8x Copper Cable, 1x Iron Ingot"
+            ],
+            [
+              "Primary uses",
+              "§<item;mhera:electric_motor>, §<link;mhera:lv_transformer#overview;LV-Transformer>, §<link;mhera:metal_former#overview;Metal Former>, and §<link;mhera:electric_heat_generator#overview;Electric Heater>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coil",
+          "title": "Coil recipe"
+        }
+      ]
+    }
+  ]
+}

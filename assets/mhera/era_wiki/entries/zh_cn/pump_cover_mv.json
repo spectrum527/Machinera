@@ -1,0 +1,63 @@
+{
+  "id": "pump_cover_mv",
+  "category": "pipes_attachments",
+  "order": 80,
+  "title": "中压泵覆盖板",
+  "summary": "流体管道专用高流速抽液配件，以固定 128 mB/t（2,560 mB/s）速率从相邻储罐或机器抽液。",
+  "icon": "mhera:pump_cover_mv",
+  "tags": [
+    "logistics",
+    "pump",
+    "cover",
+    "fluid",
+    "mv",
+    "中压泵覆盖板",
+    "流体泵",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pump_cover_mv"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与性能对比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pump_cover_mv> 由 1 节中型钢制流体管道、1 个活塞与 1 根绝缘金导线无序合成，仅适用于流体管道。安装后无需通电，每刻最多从相邻储罐或机器输出口抽取 128 mB 液体，适合给小型或中型青铜流体管道补足入口抽吸能力。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用管道",
+              "青铜与钢制流体管道（不可与管嘴或关闭阀门共用同一面）"
+            ],
+            [
+              "抽液速率",
+              "固定最高 128 mB/t（2,560 mB/s）"
+            ],
+            [
+              "单向止回",
+              "安装面仅抽入流体，阻断流体从该侧反向流出"
+            ],
+            [
+              "拆卸工具",
+              "手持撬棍右击对应侧面取下"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump_cover_mv",
+          "title": "中压泵覆盖板合成配方"
+        }
+      ]
+    }
+  ]
+}

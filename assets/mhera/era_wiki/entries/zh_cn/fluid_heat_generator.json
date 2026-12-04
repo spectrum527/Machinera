@@ -1,0 +1,85 @@
+{
+  "id": "fluid_heat_generator",
+  "category": "heat_steam",
+  "order": 20,
+  "title": "流体加热机",
+  "summary": "按需消耗沼气（40 HU/t）或熔岩、杂酚油（20 HU/t）向外供热的流体热源。",
+  "icon": "mhera:fluid_heat_generator",
+  "tags": [
+    "fluid_heat_generator",
+    "heat",
+    "hu",
+    "biogas",
+    "lava",
+    "creosote",
+    "流体加热机"
+  ],
+  "item_bindings": [
+    "mhera:fluid_heat_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与燃料热值",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_heat_generator> 是以流体或气体燃料供热的按需热源。仅在正面紧贴的受热机器于当前刻实际索取热量时，才会消耗 1 mB 燃料并输出对应热量，待机时不消耗燃料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "可接受流体燃料",
+            "每刻耗量",
+            "最高供热速率",
+            "单桶 (1,000 mB) 总热量"
+          ],
+          "rows": [
+            [
+              "沼气 (mhera:biogas)",
+              "1 mB/t",
+              "40 HU/t",
+              "40,000 HU"
+            ],
+            [
+              "杂酚油 (mhera:creosote)",
+              "1 mB/t",
+              "20 HU/t",
+              "20,000 HU"
+            ],
+            [
+              "熔岩 (minecraft:lava)",
+              "1 mB/t",
+              "20 HU/t",
+              "20,000 HU"
+            ],
+            [
+              "绳状熔岩 (mhera:pahoehoe_lava)",
+              "1 mB/t",
+              "20 HU/t",
+              "20,000 HU"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与供液说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_heat_generator",
+          "title": "流体加热机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "内置 10,000 mB 燃料储罐，支持流体管道注液、手持桶或单元右键注液，以及槽位自动排空容器。",
+            "当刻一旦有受热设备提取哪怕 1 HU 也会触发该刻 1 mB 燃料消耗，因此搭配能吃满 20 或 40 HU/t 的高炉、发酵机或蒸汽机时燃料利用率最高。"
+          ]
+        }
+      ]
+    }
+  ]
+}

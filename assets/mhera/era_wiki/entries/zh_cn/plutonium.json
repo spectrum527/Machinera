@@ -1,0 +1,78 @@
+{
+  "id": "plutonium",
+  "category": "nuclear_materials",
+  "order": 40,
+  "title": "钚与小撮钚",
+  "summary": "从枯竭燃料棒离心提取的人造裂变材料，用于制造 MOX 核燃料与放射性同位素燃料靶丸。",
+  "icon": "mhera:plutonium",
+  "tags": [
+    "nuclear",
+    "plutonium",
+    "mox",
+    "rtg",
+    "钚",
+    "小撮钚",
+    "后处理"
+  ],
+  "item_bindings": [
+    "mhera:plutonium",
+    "mhera:small_plutonium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与乏燃料后处理",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:plutonium> 与 §<item;mhera:small_plutonium> 无法从自然矿脉直接获取，必须通过 §<link;mhera:centrifuge#overview;热能离心机> 处理反应堆烧完的枯竭燃料棒制得。9 份小撮钚可在工作台或压缩机中合成为 1 块钚，是开启高温 MOX 核电与半衰期同位素供热发电的必需原料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "背包辐射时长与等级",
+              "3,000 刻（150 秒），放大等级 100"
+            ],
+            [
+              "枯竭铀棒离心产出",
+              "最低热量 4,000：单棒 1 小撮，双联 2 小撮，四联 4 小撮钚"
+            ],
+            [
+              "枯竭 MOX 棒离心产出",
+              "最低热量 5,000：单棒 3 钚+1 小撮，双联 6 钚+2 小撮，四联 12 钚+4 小撮"
+            ],
+            [
+              "核心用途",
+              "合成 MOX 核燃料（需 3×钚）与放射性同位素燃料靶丸（需 3×钚）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:plutonium",
+          "title": "钚合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_plutonium",
+          "title": "小撮钚拆解配方"
+        }
+      ]
+    },
+    {
+      "id": "mox_return",
+      "title": "MOX 燃料钚元素净增说明",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "制作 1 根 §<item;mhera:mox_fuel_rod> 消耗 3 块钚，在反应堆中耗尽后离心 §<item;mhera:depleted_mox_fuel_rod> 可收回 3 块钚加 1 份小撮钚，每烧完 1 根燃料棒净增 1 份小撮钚。"
+        }
+      ]
+    }
+  ]
+}

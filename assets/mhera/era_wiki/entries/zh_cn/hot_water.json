@@ -1,0 +1,67 @@
+{
+  "id": "hot_water",
+  "category": "fluids_cells",
+  "order": 50,
+  "title": "热水",
+  "summary": "350 K 温热流体，由斯特林动能发生机水冷换热或重水浓缩与沼气裂解副产。",
+  "icon": "mhera:hot_water_cell",
+  "tags": [
+    "热水",
+    "热水单元",
+    "热水桶"
+  ],
+  "item_bindings": [
+    "mhera:hot_water_cell",
+    "mhera:hot_water_bucket",
+    "mhera:hot_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "由斯特林动能发生机水冷换热（每输入 3 HU 将 1 mB 水加热为 1 mB 热水并输出 12 KU）或重水浓缩、催化沼气裂解副产的温热流体。"
+        },
+        {
+          "type": "paragraph",
+          "text": "温度为 350 K，可通过管道导出储存或经流体系统循环调配。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:hot_water_cell>、§<item;mhera:hot_water_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "350 K / 1,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "热水容器形态",
+          "items": [
+            {
+              "item": "mhera:hot_water_cell"
+            },
+            {
+              "item": "mhera:hot_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

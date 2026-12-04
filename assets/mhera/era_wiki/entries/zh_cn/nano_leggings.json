@@ -1,0 +1,80 @@
+{
+  "id": "nano_leggings",
+  "category": "armor_vehicles",
+  "order": 120,
+  "title": "纳米护腿",
+  "summary": "由碳板与能量水晶构建的 3 级电动腿部护甲，单件储电 1,000,000 EU，依靠电能按份额抵消伤害。",
+  "icon": "mhera:nano_leggings",
+  "tags": [
+    "纳米护腿",
+    "纳米护甲",
+    "能量护盾",
+    "碳板"
+  ],
+  "item_bindings": [
+    "mhera:nano_leggings"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:nano_leggings>属于 Tier 3 高压动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 EU 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "穿戴部位",
+              "腿部"
+            ],
+            [
+              "单件最大储电量",
+              "1,000,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 3 (HV) / 1,600 EU/t"
+            ],
+            [
+              "单件受击耗电计算",
+              "max(5,000 EU, 原始伤害 × 1,250 EU)"
+            ],
+            [
+              "断电基础护甲值",
+              "0 点"
+            ],
+            [
+              "进阶用途",
+              "用于与强化铱板、兰波顿水晶等合成对应部位量子护甲"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:nano_leggings",
+          "title": "纳米护腿合成配方"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "能量减伤与充电",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "每件在位纳米甲承担总伤害的 1/4 份额；若某件电量不足以全额支付当次费用，则按实际支付比例部分减伤。",
+            "需在§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或对应等级充电座上充电。"
+          ]
+        }
+      ]
+    }
+  ]
+}

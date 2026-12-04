@@ -1,0 +1,72 @@
+{
+  "id": "coin",
+  "category": "components_rotors",
+  "order": 270,
+  "title": "Industrial Credit",
+  "summary": "Stamped iron token cut from one Iron Item Casing in a Metal Former for Trade-O-Mat and Energy-O-Mat commerce.",
+  "icon": "mhera:coin",
+  "tags": [
+    "industrial credit",
+    "coin",
+    "trade-o-mat",
+    "monetera"
+  ],
+  "item_bindings": [
+    "mhera:coin"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:coin> is stamped from one §<item;mhera:iron_casing> in a §<link;mhera:metal_former#overview;Metal Former> set to cutting mode. It is used as a currency item in §<link;mhera:trade_o_mat#overview;Trade-O-Mat> and §<link;mhera:energy_o_mat#overview;Energy-O-Mat> shops, and exchanges at 1 UC parity when Monetera is installed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:coin"
+            ],
+            [
+              "Production",
+              "Metal Former (Cutting): 1x Iron Item Casing to 1x Industrial Credit"
+            ],
+            [
+              "Stack size",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "Metal Former (Cutting)",
+          "inputs": [
+            {
+              "item": "mhera:iron_casing",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:coin",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        }
+      ]
+    }
+  ]
+}

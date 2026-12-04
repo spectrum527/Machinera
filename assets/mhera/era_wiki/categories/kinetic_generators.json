@@ -1,0 +1,10 @@
+{
+  "id": "kinetic_generators",
+  "parent": "generators",
+  "order": 20,
+  "icon": "mhera:kinetic_generator",
+  "title": {
+    "zh_cn": "动能发生与转换",
+    "en_us": "Kinetic generators"
+  }
+}

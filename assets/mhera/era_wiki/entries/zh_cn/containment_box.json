@@ -1,0 +1,58 @@
+{
+  "id": "containment_box",
+  "category": "nuclear_materials",
+  "order": 90,
+  "title": "防辐射容纳盒",
+  "summary": "内置 12 格放射性物品专用槽的便携铅屏蔽盒，存放于盒内的核材料不会对携带者造成辐射伤害。",
+  "icon": "mhera:containment_box",
+  "tags": [
+    "nuclear",
+    "radiation",
+    "shielding",
+    "box",
+    "防辐射容纳盒",
+    "防辐射",
+    "铅盒"
+  ],
+  "item_bindings": [
+    "mhera:containment_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与屏蔽规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:containment_box> 由 1 个箱子包裹 8 个铅质外壳合成。手持该物品右击即可打开 12 格内部界面，用于集中收纳铀同位素与钚，以及 MOX、裂变与枯竭燃料棒和放射性同位素燃料靶丸。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "内部存储槽位",
+              "12 格（仅允许放入具有放射性的 25 种核材料与燃料棒）"
+            ],
+            [
+              "屏蔽效果",
+              "盒内物品在背包扫描中完全隔绝辐射，无需穿戴防化装备即可携带"
+            ],
+            [
+              "嵌套限制",
+              "禁止放入另一个防辐射容纳盒或工具箱"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:containment_box",
+          "title": "防辐射容纳盒合成配方"
+        }
+      ]
+    }
+  ]
+}

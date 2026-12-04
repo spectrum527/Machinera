@@ -1,0 +1,75 @@
+{
+  "id": "diamond_drill",
+  "category": "tools_weapons",
+  "order": 90,
+  "title": "钻石钻头",
+  "summary": "具备钻石级挖掘能力与 16.0 采掘速度的 1 级电动钻头，容量 30,000 EU，单次耗电 80 EU。",
+  "icon": "mhera:diamond_drill",
+  "tags": [
+    "钻石钻头",
+    "采掘",
+    "黑曜石"
+  ],
+  "item_bindings": [
+    "mhera:diamond_drill"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:diamond_drill>在§<link;mhera:drill#overview;采矿钻头>基础上加装钻石钻尖，将挖掘等级提升至钻石级并将挖掘速度翻倍至 16.0，仍保持 Tier 1 低压充电兼容性。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "30,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "挖掘等级 / 速度",
+              "钻石级（Diamond） / 16.0"
+            ],
+            [
+              "单次挖掘或命中耗电",
+              "80 EU"
+            ],
+            [
+              "带电近战伤害 / 攻速",
+              "7 点 / 1.6 次每秒"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:diamond_drill",
+          "title": "钻石钻头合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "续航与进阶",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电可挖掘 375 个方块，建议搭配§<link;mhera:batpack#overview;电池背包>或§<link;mhera:advanced_batpack#overview;高级电池背包>下矿以延长续航。",
+            "可挖掘黑曜石与深层矿脉，并用于进一步合成§<link;mhera:iridium_drill#overview;铱钻头>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

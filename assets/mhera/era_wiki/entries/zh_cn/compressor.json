@@ -1,0 +1,100 @@
+{
+  "id": "compressor",
+  "category": "ore_material_machines",
+  "order": 60,
+  "title": "压缩机",
+  "summary": "低压（LV）高压成型设备，用于压制高级合金与碳板，以及致密金属板、工业钻石和压缩空气单元。",
+  "icon": "mhera:compressor",
+  "tags": [
+    "压缩机",
+    "高级合金",
+    "碳板",
+    "致密板",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:compressor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:compressor>是 1 级低压（LV，最大包 32 EU/t）压制成型设备，基础功耗 2 EU/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "2 EU/t"
+            ],
+            [
+              "基础耗时",
+              "300 刻（15.0 秒，单次 600 EU）"
+            ],
+            [
+              "内置缓存",
+              "1,200 EU（600 EU 储备 + 600 EU 周期缓存）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:compressor",
+          "title": "压缩机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "核心压制配方与邻接水泵制雪",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "压缩机",
+          "inputs": [
+            {
+              "item": "mhera:mixed_metal_ingot",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:alloy",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "复合材料与晶体：将§<item;mhera:mixed_metal_ingot>压为§<item;mhera:alloy>，§<item;mhera:carbon_mesh>压为§<item;mhera:carbon_plate>，9 份§<item;mhera:energium_dust>压为§<item;mhera:energy_crystal>，§<item;mhera:coal_chunk>压为§<item;mhera:industrial_diamond>。",
+            "板材与粉末整合：将 9 张普通金属板压制成致密金属板（如§<item;mhera:dense_copper_plate>），将 9 份小撮粉或 9 枚§<item;mhera:iridium_shard>合成为完整粉末或§<item;mhera:iridium_ore>。",
+            "高炉供气与联动制雪：将空§<item;mhera:fluid_cell>压制为§<item;mhera:air_cell>；输入槽留空且紧邻存有至少 1,000 mB 水的§<link;mhera:pump#overview;泵>时，压缩机会抽取 1,000 mB 水直接制成雪球。"
+          ]
+        }
+      ]
+    }
+  ]
+}

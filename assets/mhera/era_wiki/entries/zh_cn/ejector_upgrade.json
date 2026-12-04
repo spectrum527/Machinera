@@ -1,0 +1,66 @@
+{
+  "id": "ejector_upgrade",
+  "category": "upgrades",
+  "order": 40,
+  "title": "弹出升级",
+  "summary": "将机器产物槽内的成品自动推入相邻容器或管道，支持潜行右击绑定单侧输出方向。",
+  "icon": "mhera:ejector_upgrade",
+  "tags": [
+    "upgrade",
+    "ejector",
+    "item",
+    "automation",
+    "弹出升级",
+    "自动输出",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:ejector_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "方向绑定与堆叠吞吐阶梯",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:ejector_upgrade> 由 1 个活塞与 4 张锡板合成（改用 4 张致密锡板可一次合成 9 枚）。默认状态下它会依次尝试向六个相邻面推出成品；手持升级潜行右击任意方块的某一面可将输出锁定至该方向，再次潜行右击同一面则重置回全部六个面。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "单槽堆叠数量",
+            "每面单次最大推出数量（4^(min(4, n-1))）"
+          ],
+          "rows": [
+            [
+              "1 枚",
+              "1 个物品"
+            ],
+            [
+              "2 枚",
+              "4 个物品"
+            ],
+            [
+              "3 枚",
+              "16 个物品"
+            ],
+            [
+              "4 枚",
+              "64 个物品（整组满速）"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "除各类加工机器与化学反应池通用升级槽外，装入 §<link;mhera:item_buffer#overview;物品缓冲机> 的专用槽位（槽位 26）后还会激活每 8 刻从正面向外推出最多 16 个物品的主动供料功能。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:ejector_upgrade",
+          "title": "弹出升级合成配方"
+        }
+      ]
+    }
+  ]
+}

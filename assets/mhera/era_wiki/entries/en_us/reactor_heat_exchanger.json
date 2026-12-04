@@ -1,0 +1,65 @@
+{
+  "id": "reactor_heat_exchanger",
+  "category": "reactor_components",
+  "order": 120,
+  "title": "Reactor heat exchanger",
+  "summary": "Hull-dedicated exchanger storing 5,000 heat that balances up to 72 heat per cycle with the hull and 0 with neighbors.",
+  "icon": "mhera:reactor_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "反应堆热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:reactor_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and heat transfer specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Surrounded by eight Copper Plates around a §<item;mhera:heat_exchanger>, the §<item;mhera:reactor_heat_exchanger> disables side-to-side component balancing and transfers up to 72 heat per cycle between itself and the reactor hull. Surrounding it with §<item;mhera:component_heat_vent> units drains hull heat steadily."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "5,000"
+            ],
+            [
+              "Neighbor transfer cap",
+              "0 (does not balance with neighbors)"
+            ],
+            [
+              "Hull transfer cap",
+              "Up to 72 heat/cycle"
+            ],
+            [
+              "Balancing rule",
+              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+            ],
+            [
+              "Excluded parts",
+              "Does not exchange heat with RSH-Condensators or LZH-Condensators"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_heat_exchanger",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

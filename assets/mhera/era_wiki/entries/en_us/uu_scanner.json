@@ -1,0 +1,123 @@
+{
+  "id": "uu_scanner",
+  "category": "uu_machines",
+  "order": 20,
+  "title": "Scanner",
+  "summary": "Tier 4 (EV) pattern analyzer that consumes one item sample over 3,300 ticks at 256 EU/t (844,800 EU) to record a replication pattern.",
+  "icon": "mhera:uu_scanner",
+  "tags": [
+    "scanner",
+    "uu_scanner",
+    "pattern",
+    "crystal memory",
+    "ev"
+  ],
+  "item_bindings": [
+    "mhera:uu_scanner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:uu_scanner> is a Tier 4 (EV, 2,048 EU/t packet limit) analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 256 EU/t for 3,300 ticks (165 seconds, 844,800 EU total) to produce a reusable replication pattern."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 4 (EV, 2,048 EU/t packet limit)"
+            ],
+            [
+              "Working consumption",
+              "256 EU/t"
+            ],
+            [
+              "Scan duration",
+              "3,300 ticks (165 s, 844,800 EU per scan)"
+            ],
+            [
+              "Internal buffer",
+              "1,000,000 EU"
+            ],
+            [
+              "Eligible samples",
+              "Clean items with a defined microliter UU cost (plus common-tag equivalents)"
+            ],
+            [
+              "Inventory slots",
+              "1 sample input, 1 held pattern buffer, 1 discharge"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uu_scanner",
+          "title": "Scanner recipe"
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "title": "Pattern export and microliter costs",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When a scan finishes, the recorded pattern waits in the Scanner's buffer until exported. Click Store pattern to push it into an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage> (any of the six faces), or use a blank §<item;mhera:crystal_memory> on the Scanner to copy the pattern onto portable media."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Scanned item",
+            "Cost in microliters (uL)",
+            "Liquid UU-Matter (1 mB = 1,000 uL)"
+          ],
+          "rows": [
+            [
+              "Cobblestone / Dirt",
+              "10 uL",
+              "0.01 mB (100 items per mB)"
+            ],
+            [
+              "Stone / Sand / Gravel / Oak Log",
+              "20 uL (Oak Log: 50 uL)",
+              "0.02 mB / 0.05 mB"
+            ],
+            [
+              "Coal / Redstone / Sticky Resin / Rubber",
+              "1,000 uL",
+              "1.0 mB"
+            ],
+            [
+              "Copper / Tin / Iron (ore, raw, or ingot)",
+              "1,500 / 2,000 / 2,500 uL",
+              "1.5 / 2.0 / 2.5 mB"
+            ],
+            [
+              "Lead / Silver / Gold (ingot or ore)",
+              "3,000 / 6,000 / 8,000 uL",
+              "3.0 / 6.0 / 8.0 mB"
+            ],
+            [
+              "Uranium / Iridium Shard / Emerald",
+              "15,000 / 15,000 / 25,000 uL",
+              "15 / 15 / 25 mB"
+            ],
+            [
+              "Diamond / Iridium Ore / Netherite Scrap",
+              "40,000 / 120,000 / 250,000 uL",
+              "40 / 120 / 250 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "charging_re_battery",
+  "category": "batteries_packs",
+  "order": 60,
+  "title": "Charging RE Battery",
+  "summary": "Auto-feeding Tier 1 (LV) power cell holding 40,000 EU (128 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "icon": "mhera:charging_re_battery",
+  "tags": [
+    "charging re battery",
+    "auto-charge",
+    "hotbar"
+  ],
+  "item_bindings": [
+    "mhera:charging_re_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:charging_re_battery> combines four §<item;mhera:re_battery> units into a 40,000 EU portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 128 EU/t each tick to compatible powered tools on the hotbar and offhand."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "40,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 1 (LV)"
+            ],
+            [
+              "Transfer limit",
+              "128 EU/t"
+            ],
+            [
+              "Empty stack size / charged stack",
+              "16 / 1"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:batbox#overview;BatBox>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:charging_re_battery",
+          "title": "Charging RE Battery recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Hotbar auto-charging",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Active only when sitting in hotbar slots 0 to 8 or the offhand; storing it in the upper inventory pauses automatic transfer.",
+            "Charges non-provider EU tools at or below its tier while leaving your chest armor slot free for protective armor or a jetpack."
+          ]
+        }
+      ]
+    }
+  ]
+}

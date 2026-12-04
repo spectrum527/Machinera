@@ -1,0 +1,65 @@
+{
+  "id": "lzh_condensator",
+  "category": "reactor_components",
+  "order": 180,
+  "title": "LZH-condensator",
+  "summary": "High-capacity 100,000-heat isolated sink serviced in place by a Reactor Coolant Injector (LZH).",
+  "icon": "mhera:lzh_condensator",
+  "tags": [
+    "nuclear",
+    "condensator",
+    "lzh",
+    "lapis",
+    "青金石冷凝模块",
+    "冷凝"
+  ],
+  "item_bindings": [
+    "mhera:lzh_condensator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from two §<item;mhera:rsh_condensator> units, a Block of Lapis Lazuli, a §<item;mhera:reactor_heat_vent>, a §<item;mhera:reactor_heat_exchanger>, and four Redstone Dust, the §<item;mhera:lzh_condensator> holds up to 100,000 heat. It sits directly beside Quad Uranium or MOX fuel rods to absorb concentrated fission heat without leaking heat to neighboring components."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "100,000 heat"
+            ],
+            [
+              "Thermal isolation",
+              "Absorbs direct rod heat only; ignored by exchangers and component vents"
+            ],
+            [
+              "In-place recharge unit",
+              "Reactor Coolant Injector (LZH) (triggers above 85,000 heat)"
+            ],
+            [
+              "Recharge cost",
+              "1 Block of Lapis Lazuli + 1,000 EU per reset"
+            ],
+            [
+              "Overheat behavior",
+              "Destroyed if stored heat exceeds 100,000"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lzh_condensator",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

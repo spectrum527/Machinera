@@ -1,0 +1,58 @@
+{
+  "id": "solar_helmet",
+  "category": "armor_vehicles",
+  "order": 180,
+  "title": "太阳能头盔",
+  "summary": "晴朗白天露天佩戴时以 1 EU/t 为胸甲槽及背部槽位电力装备持续补电的无损耗头盔。",
+  "icon": "mhera:solar_helmet",
+  "tags": [
+    "太阳能头盔",
+    "随身充电",
+    "晴天发电"
+  ],
+  "item_bindings": [
+    "mhera:solar_helmet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:solar_helmet>将小型光伏电池集成于头盔顶部，自身无储电上限也无物理耐久损耗。佩戴者头顶直通天空且处于晴朗白天时，头盔每刻产出 1 EU 充入胸部或背部饰品槽的可充电装备中。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:solar_helmet"
+            ],
+            [
+              "发电速率",
+              "1 EU/t（晴天白昼且头顶无遮挡）"
+            ],
+            [
+              "充电优先级",
+              "优先充入胸甲槽装备（含挂载的喷气模块），溢出部分充入背部槽装备"
+            ],
+            [
+              "耐久损耗",
+              "无耐久损耗"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:solar_helmet",
+          "title": "太阳能头盔合成配方"
+        }
+      ]
+    }
+  ]
+}

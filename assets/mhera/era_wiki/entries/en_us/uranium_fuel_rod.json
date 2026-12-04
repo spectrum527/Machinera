@@ -1,0 +1,148 @@
+{
+  "id": "uranium_fuel_rod",
+  "category": "reactor_components",
+  "order": 10,
+  "title": "Uranium fuel rods",
+  "summary": "Standard 20,000-cycle fission fuel rods in single, dual, and quad configurations, plus depleted rod recycling.",
+  "icon": "mhera:uranium_fuel_rod",
+  "tags": [
+    "nuclear",
+    "uranium",
+    "fuel_rod",
+    "depleted",
+    "铀燃料棒",
+    "双联燃料棒",
+    "四联燃料棒",
+    "枯竭铀"
+  ],
+  "item_bindings": [
+    "mhera:uranium_fuel_rod",
+    "mhera:dual_uranium_fuel_rod",
+    "mhera:quad_uranium_fuel_rod",
+    "mhera:depleted_uranium_fuel_rod",
+    "mhera:depleted_dual_uranium_fuel_rod",
+    "mhera:depleted_quad_uranium_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Specifications and pulse formulas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_fuel_rod>, §<item;mhera:dual_uranium_fuel_rod>, and §<item;mhera:quad_uranium_fuel_rod> are the standard fission fuel rods for the Nuclear Reactor. Every rod lasts 20,000 reactor cycles (20,000 seconds, or 5 hours 33 minutes 20 seconds of active runtime). Carrying unshielded fresh or depleted rods inflicts Radiation (200 ticks, amplifier 100) without full hazmat protection."
+        },
+        {
+          "type": "paragraph",
+          "text": "Let C be the internal cell count (1, 2, or 4) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor containing another fuel rod or a neutron reflector adds +1 pulse to both heat and EU; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat generation only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 5 * C * P EU/t."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Variant",
+            "Cells (C)",
+            "Isolated EU/t",
+            "Isolated heat/cycle",
+            "Total EU (isolated)",
+            "Spent item"
+          ],
+          "rows": [
+            [
+              "Fuel Rod (Uranium)",
+              "1",
+              "5 EU/t",
+              "4 heat",
+              "2,000,000 EU",
+              "Fuel Rod (Depleted Uranium)"
+            ],
+            [
+              "Dual Fuel Rod (Uranium)",
+              "2",
+              "20 EU/t",
+              "24 heat",
+              "8,000,000 EU",
+              "Dual Fuel Rod (Depleted Uranium)"
+            ],
+            [
+              "Quad Fuel Rod (Uranium)",
+              "4",
+              "60 EU/t",
+              "96 heat",
+              "24,000,000 EU",
+              "Quad Fuel Rod (Depleted Uranium)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_recycling",
+      "title": "Canning, assembly, and centrifuge recovery",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "Solid Canner / Canner",
+          "inputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            },
+            {
+              "item": "mhera:uranium",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:uranium_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "progress_style": "arrow"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:dual_uranium_fuel_rod",
+          "title": "Dual rod crafting"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quad_uranium_fuel_rod",
+          "title": "Quad rod crafting"
+        },
+        {
+          "type": "paragraph",
+          "text": "A single §<item;mhera:uranium_fuel_rod> can also be crafted shapelessly from §<item;mhera:re_enriched_uranium> and Coal Dust. Spent rods turn into depleted uranium rods, which process in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (48 EU/t, 500 ticks, minimum heat 4,000) to yield Plutonium for MOX and RTG production."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Depleted rod input",
+            "Minimum centrifuge heat",
+            "Outputs"
+          ],
+          "rows": [
+            [
+              "Fuel Rod (Depleted Uranium)",
+              "4,000",
+              "1x Tiny Pile of Plutonium, 4x Uranium 238, 1x Iron Dust"
+            ],
+            [
+              "Dual Fuel Rod (Depleted Uranium)",
+              "4,000",
+              "2x Tiny Pile of Plutonium, 8x Uranium 238, 3x Iron Dust"
+            ],
+            [
+              "Quad Fuel Rod (Depleted Uranium)",
+              "4,000",
+              "4x Tiny Pile of Plutonium, 16x Uranium 238, 7x Iron Dust"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

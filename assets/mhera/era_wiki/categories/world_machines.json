@@ -1,0 +1,10 @@
+{
+  "id": "world_machines",
+  "parent": "machines",
+  "order": 30,
+  "icon": "mhera:advanced_miner",
+  "title": {
+    "zh_cn": "世界作业与实用设备",
+    "en_us": "World and utility machines"
+  }
+}

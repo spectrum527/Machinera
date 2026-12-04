@@ -1,0 +1,58 @@
+{
+  "id": "magnetic_stirring_upgrade",
+  "category": "upgrades",
+  "order": 150,
+  "title": "Magnetic stirring upgrade",
+  "summary": "Dedicated Chemical Reaction Pool upgrade (max 1) that drives reactions wirelessly from a powered Magnetizer 1 to 5 blocks below.",
+  "icon": "mhera:magnetic_stirring_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "magnetizer",
+    "wireless",
+    "磁力搅拌升级",
+    "化学反应池",
+    "磁化机"
+  ],
+  "item_bindings": [
+    "mhera:magnetic_stirring_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and Magnetizer coupling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Iron Fences (mhera:iron_fence), two Coils, two Redstone Dust, and an Electronic Circuit, the §<item;mhera:magnetic_stirring_upgrade> installs into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). When a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly beneath the pool, the pool runs its reactions without direct EU cabling."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Host machine and limit",
+              "Chemical Reaction Pool dedicated slot (maximum 1)"
+            ],
+            [
+              "Detection range",
+              "1 to 5 blocks straight down (Y - 1 through Y - 5)"
+            ],
+            [
+              "Magnetizer power draw",
+              "Flat 2.0 EU/t drawn from the Magnetizer while stirring"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:magnetic_stirring_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

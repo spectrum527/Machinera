@@ -1,0 +1,50 @@
+{
+  "id": "small_power_unit",
+  "category": "components_rotors",
+  "order": 80,
+  "title": "Small Power Unit",
+  "summary": "Compact single-battery motorized grip used to craft the Electric Wrench, Electric Treetap, and Windmeter.",
+  "icon": "mhera:small_power_unit",
+  "tags": [
+    "small power unit",
+    "electric wrench",
+    "electric treetap"
+  ],
+  "item_bindings": [
+    "mhera:small_power_unit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:small_power_unit> pairs a single §<item;mhera:re_battery> with copper casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> to build light handheld tools."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:small_power_unit"
+            ],
+            [
+              "Crafted tools",
+              "§<item;mhera:electric_wrench>, §<item;mhera:electric_treetap>, §<item;mhera:wind_meter>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_power_unit",
+          "title": "Small Power Unit recipe"
+        }
+      ]
+    }
+  ]
+}

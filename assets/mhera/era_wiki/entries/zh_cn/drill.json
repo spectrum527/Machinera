@@ -1,0 +1,75 @@
+{
+  "id": "drill",
+  "category": "tools_weapons",
+  "order": 80,
+  "title": "采矿钻头",
+  "summary": "兼具铁镐与铁铲挖掘范围的 1 级电动采掘工具，容量 30,000 EU，挖掘速度 8.0，单次耗电 50 EU。",
+  "icon": "mhera:drill",
+  "tags": [
+    "采矿钻头",
+    "电动镐",
+    "电动铲"
+  ],
+  "item_bindings": [
+    "mhera:drill"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:drill>是替代铁质镐与铲的入门电动采掘工具。电量充足时可挖掘铁镐等级方块及各类泥土砂砾，每次破坏方块或有效近战命中消耗 50 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "30,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 100 EU/t"
+            ],
+            [
+              "挖掘等级 / 速度",
+              "铁级（Iron） / 8.0"
+            ],
+            [
+              "单次挖掘或命中耗电",
+              "50 EU"
+            ],
+            [
+              "带电近战伤害 / 攻速",
+              "6 点 / 1.6 次每秒"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:drill",
+          "title": "采矿钻头合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "使用与升级",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电可挖掘 600 个方块，近战挥空或未造成实际生命伤害时不扣电。",
+            "不可挖掘黑曜石与远古残骸，后续可作为核心部件升级为§<link;mhera:diamond_drill#overview;钻石钻头>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

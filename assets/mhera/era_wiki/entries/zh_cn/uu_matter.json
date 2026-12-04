@@ -1,0 +1,81 @@
+{
+  "id": "uu_matter",
+  "category": "fluids_cells",
+  "order": 170,
+  "title": "UU物质（固体与流体）",
+  "summary": "每耗费 1,000,000 EU（废料催化下约 166,667 EU）生成的万能前驱物质，固体形态供 UU组装台合成，流体形态供复制机复刻万物。",
+  "icon": "mhera:uu_matter",
+  "tags": [
+    "UU物质",
+    "复制机",
+    "UU组装台",
+    "物质生成机"
+  ],
+  "item_bindings": [
+    "mhera:uu_matter",
+    "mhera:uu_matter_cell",
+    "mhera:uu_matter_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "UU物质在机电纪元中同时具备液态与固态两种形态。液态§<link;mhera:matter_generator#overview;物质生成机>每积满 1,000,000 EU 产出 1 mB 液态 UU物质（可装为§<item;mhera:uu_matter_cell>或§<item;mhera:uu_matter_bucket>），通入§<link;mhera:replicator#overview;复制机>按微升定额复制已扫描物品；固态物质生成机则直接产出紫色固体§<item;mhera:uu_matter>，在§<link;mhera:uu_assembly_bench#overview;UU组装台>或工作台中按模板定向合成矿石与稀有材料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "代表目标物品",
+            "复制机液态消耗",
+            "UU组装台固态消耗"
+          ],
+          "rows": [
+            [
+              "橡木原木 / 石头 / 玻璃",
+              "50 uL / 20 uL / 无液态配方",
+              "1 份产 8 原木 / 16 石头 / 32 玻璃"
+            ],
+            [
+              "黏性树脂 / 红石 / 青金石",
+              "1 mB / 1 mB / 1.5 mB",
+              "1 份产 21 树脂 / 24 红石 / 9 青金石"
+            ],
+            [
+              "铜矿石 / 锡矿石 / 铁矿石 / 铅矿石",
+              "1.5 mB / 2 mB / 2.5 mB / 3 mB",
+              "2 份产 5 铜矿 / 5 锡矿 / 2 铁矿 / 2 铅矿"
+            ],
+            [
+              "金矿石 / 铀矿石 / 钻石",
+              "8 mB / 15 mB / 40 mB",
+              "3 份产 2 金矿 / 5 份产 1 铀矿 / 9 份产 1 钻石"
+            ],
+            [
+              "§<item;mhera:iridium_ore>",
+              "120 mB（铱碎片为 15 mB）",
+              "7 份固体 UU物质产 1 枚铱矿石"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "UU物质与容器",
+          "items": [
+            {
+              "item": "mhera:uu_matter"
+            },
+            {
+              "item": "mhera:uu_matter_cell"
+            },
+            {
+              "item": "mhera:uu_matter_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

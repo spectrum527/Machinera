@@ -1,0 +1,67 @@
+{
+  "id": "uranium_235",
+  "category": "nuclear_materials",
+  "order": 20,
+  "title": "铀-235与小撮铀-235",
+  "summary": "高放射性易裂变铀同位素，由粉碎或纯净铀矿离心获得，用于配制浓缩铀核燃料。",
+  "icon": "mhera:uranium_235",
+  "tags": [
+    "nuclear",
+    "uranium_235",
+    "isotope",
+    "铀-235",
+    "小撮铀-235",
+    "同位素"
+  ],
+  "item_bindings": [
+    "mhera:uranium_235",
+    "mhera:small_uranium_235"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与辐射属性",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:small_uranium_235> 与 §<item;mhera:uranium_235> 是配制 §<item;mhera:uranium> 的核心易裂变组分。每份粉碎铀矿石或纯净粉碎铀矿石在 §<link;mhera:centrifuge#overview;热能离心机>（最低热量 3,000）中分离出 1 份小撮铀-235；9 份小撮铀-235 可在工作台或压缩机中合成为 1 块铀-235，两者亦可逆向拆解。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "背包辐射时长与等级",
+              "3,000 刻（150 秒），放大等级 100（需全套防化服或防辐射容纳盒）"
+            ],
+            [
+              "离心提取条件",
+              "热能离心机最低热量 3,000，48 EU/t，耗时 500 刻"
+            ],
+            [
+              "大小单位换算",
+              "1×铀-235 与 9×小撮铀-235 可互相合成转换"
+            ],
+            [
+              "核燃料配比",
+              "3×小撮铀-235 加 6×铀-238（或铀锭）合成 1×浓缩铀核燃料"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_235",
+          "title": "铀-235合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_uranium_235",
+          "title": "小撮铀-235拆解配方"
+        }
+      ]
+    }
+  ]
+}

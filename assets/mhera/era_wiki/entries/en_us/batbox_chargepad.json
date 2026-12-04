@@ -1,0 +1,72 @@
+{
+  "id": "batbox_chargepad",
+  "category": "energy_storage",
+  "order": 50,
+  "title": "Charge Pad (BatBox)",
+  "summary": "Tier 1 (LV) floor-mounted storage block (40,000 EU, 32 EU/p) that recharges gear carried by players standing on top.",
+  "icon": "mhera:batbox_chargepad",
+  "tags": [
+    "batbox_chargepad",
+    "chargepad",
+    "storage",
+    "batbox",
+    "eu"
+  ],
+  "item_bindings": [
+    "mhera:batbox_chargepad"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:batbox_chargepad> combines a full §<link;mhera:batbox#overview;BatBox> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 electric tools and BatPacks across their main inventory, armor slots, offhand, and Curios back slot."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 1 (LV), 32 EU/p"
+            ],
+            [
+              "Storage capacity",
+              "40,000 EU (retains 80% of stored EU when dismantled by default)"
+            ],
+            [
+              "Standing charge support",
+              "Players standing on the block above; charges Tier 1 electric tools and BatPacks"
+            ],
+            [
+              "Grid and GUI features",
+              "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and floor installation",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:batbox_chargepad",
+          "title": "Charge Pad (BatBox) crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Flush-mount the pad into a walkway so the space directly above stays clear, and connect cables from underneath or the sides. Use a Wrench to aim the dotted output face sideways or downward if it also feeds downstream machines."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "rci_lzh",
+  "category": "reactor_blocks",
+  "order": 80,
+  "title": "反应堆冷却液注入器(LZH)",
+  "summary": "消耗青金石块与电能，自动将相邻核反应堆内高损耗青金石冷凝模块的热量清零。",
+  "icon": "mhera:rci_lzh",
+  "tags": [
+    "nuclear",
+    "rci",
+    "lzh",
+    "condensator",
+    "lapis",
+    "冷却液注入器",
+    "青金石冷凝模块"
+  ],
+  "item_bindings": [
+    "mhera:rci_lzh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与注入参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rci_lzh> 是面向 §<link;mhera:lzh_condensator#overview;青金石冷凝模块> 的大容量在线再生设备。将其背面紧贴 §<item;mhera:nuclear_reactor> 或 §<item;mhera:reactor_chamber> 放置后，当堆内任意青金石冷凝模块热量超过 85,000 点（超过 100,000 上限的 85%）时，设备自动消耗 1 个青金石块与 1,000 EU 将该模块热量清零。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "默认电压等级",
+              "LV（最大输入包 32 EU/t，可安装高压升级提升至最高 Tier 5）"
+            ],
+            [
+              "内置储电容量",
+              "10,000 EU（每张储能升级额外增加 10,000 EU）"
+            ],
+            [
+              "目标元件与触发阈值",
+              "青金石冷凝模块（当前热量 > 85,000 时触发）"
+            ],
+            [
+              "单次注入消耗",
+              "1 个青金石块（#c:storage_blocks/lapis）+ 1,000 EU"
+            ],
+            [
+              "物品槽布局",
+              "9 格青金石块输入槽 + 1 格电池放电槽 + 4 格升级槽"
+            ],
+            [
+              "支持升级模块",
+              "储能与高压升级，以及普通或高级抽入升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rci_lzh",
+          "title": "反应堆冷却液注入器(LZH)合成配方"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "与 RSH 注入器的对比与部署",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "单次清零同样耗电 1,000 EU，但每次可消除超过 85,000 点热量，单位耗材吸收的热量约为 RSH 方案的 5 倍，适合四联铀棒或高功率 MOX 堆芯。",
+            "背面必须直接贴靠核反应堆本体或核反应仓；若反应堆已封装在 5×5×5 压力容器内则无法隔墙接触反应仓，因此冷凝注入方案主要用于直出供电反应堆。"
+          ]
+        }
+      ]
+    }
+  ]
+}

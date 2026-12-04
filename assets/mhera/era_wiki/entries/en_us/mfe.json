@@ -1,0 +1,78 @@
+{
+  "id": "mfe",
+  "category": "energy_storage",
+  "order": 30,
+  "title": "MFE",
+  "summary": "Tier 3 (HV) 4,000,000 EU storage unit, alongside the Tier 2 600,000 EU Classic MFE variant.",
+  "icon": "mhera:mfe",
+  "tags": [
+    "mfe",
+    "classic_mfe",
+    "storage",
+    "hv",
+    "mv",
+    "energy_crystal"
+  ],
+  "item_bindings": [
+    "mhera:mfe",
+    "mhera:classic_mfe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and variant comparison",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:mfe> is the standard Tier 3 (HV) storage block for mid-to-late factory grids and charges §<link;mhera:energy_crystal#overview;Energy Crystals> and NanoSuit armor. Crafting an MFE shapelessly converts it into a §<item;mhera:classic_mfe>, which uses classic Tier 2 (128 EU/p, 600,000 EU) ratings."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Block variant",
+            "Tier and packet limit",
+            "Storage capacity",
+            "Charge/discharge slots"
+          ],
+          "rows": [
+            [
+              "MFE (mhera:mfe)",
+              "Tier 3 (HV), 512 EU/p",
+              "4,000,000 EU",
+              "Tier 1 to 3 items"
+            ],
+            [
+              "Classic MFE (mhera:classic_mfe)",
+              "Tier 2 (MV), 128 EU/p",
+              "600,000 EU",
+              "Tier 1 to 2 items"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and grid integration",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:mfe",
+          "title": "MFE crafting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_mfe",
+          "title": "Classic MFE conversion recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Both blocks emit EU exclusively from their dotted front face, accept input on the other five faces, and support all 7 redstone control modes.",
+            "Wire standard MFEs with §<link;mhera:gold_cable#overview;2x Ins. Gold Cable> or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable>, and step 512 EU/p output down through an §<link;mhera:mv_transformer#overview;MV-Transformer> before feeding MV or LV lines."
+          ]
+        }
+      ]
+    }
+  ]
+}

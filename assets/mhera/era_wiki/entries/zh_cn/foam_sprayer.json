@@ -1,0 +1,77 @@
+{
+  "id": "foam_sprayer",
+  "category": "tools_weapons",
+  "order": 200,
+  "title": "建筑泡沫喷枪",
+  "summary": "内置 8,000 mB 储罐的无电喷涂工具，单格消耗 100 mB 建筑泡沫，用于铺设泡沫墙、包覆导线或填充强化脚手架。",
+  "icon": "mhera:foam_sprayer",
+  "tags": [
+    "建筑泡沫喷枪",
+    "建筑泡沫",
+    "脚手架",
+    "防爆石"
+  ],
+  "item_bindings": [
+    "mhera:foam_sprayer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:foam_sprayer>用于快速喷涂液态§<link;mhera:construction_foam#overview;建筑泡沫>。站立右击单次最多沿平面或相连脚手架、导线连续喷涂 10 格，按住潜行键右击则精准单格喷涂 1 格，每格固定消耗 100 mB 泡沫。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:foam_sprayer"
+            ],
+            [
+              "内置储液上限",
+              "8,000 mB（可喷 80 格）"
+            ],
+            [
+              "外接背包扩容",
+              "穿戴§<link;mhera:cf_pack#overview;建筑泡沫背包>可联机调用额外 80,000 mB"
+            ],
+            [
+              "单次喷涂格数",
+              "常规右击最多 10 格（曼哈顿距离 6 以内） / 潜行右击 1 格"
+            ],
+            [
+              "单格泡沫消耗",
+              "100 mB"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:foam_sprayer",
+          "title": "建筑泡沫喷枪合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "加注与固化机制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "副手持有§<item;mhera:construction_foam_bucket>右击可向喷枪注入 1,000 mB 泡沫并返还空桶；也可潜行右击装有建筑泡沫的储罐或流体装罐机补液。",
+            "直接喷在空气中或普通脚手架上的湿泡沫固化后变为白色§<link;mhera:foam_wall#overview;建筑泡沫墙>；喷在强化木质或强化铁质脚手架上固化后变为§<link;mhera:reinforced_stone#overview;防爆石>。",
+            "对着未包覆的导线喷涂会生成泡沫包覆导线，手持沙子右击湿泡沫可立即完成固化。"
+          ]
+        }
+      ]
+    }
+  ]
+}

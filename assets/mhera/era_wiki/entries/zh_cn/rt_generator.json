@@ -1,0 +1,90 @@
+{
+  "id": "rt_generator",
+  "category": "eu_generators",
+  "order": 80,
+  "title": "放射性同位素温差发电机",
+  "summary": "装入放射性同位素燃料靶丸后永久持续发电的低压设备，满载 6 枚靶丸稳定输出 32 EU/t。",
+  "icon": "mhera:rt_generator",
+  "tags": [
+    "rt_generator",
+    "rtg",
+    "plutonium",
+    "pellet",
+    "lv",
+    "放射性同位素温差发电机",
+    "靶丸"
+  ],
+  "item_bindings": [
+    "mhera:rt_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rt_generator> 是基于同位素衰变热的 1 级（LV）长效电源。内部共有 6 个独立靶丸槽（每格限放 1 枚 §<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸>），靶丸装入后永久工作且不会损耗，不受昼夜、天气或地形影响。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "装入靶丸数",
+            "发电速率 (EU/t)",
+            "计算关系"
+          ],
+          "rows": [
+            [
+              "1 枚",
+              "1 EU/t",
+              "2^0"
+            ],
+            [
+              "2 枚",
+              "2 EU/t",
+              "2^1"
+            ],
+            [
+              "3 枚",
+              "4 EU/t",
+              "2^2"
+            ],
+            [
+              "4 枚",
+              "8 EU/t",
+              "2^3"
+            ],
+            [
+              "5 枚",
+              "16 EU/t",
+              "2^4"
+            ],
+            [
+              "6 枚（满载）",
+              "32 EU/t",
+              "2^5（恰好跑满 LV 单包上限）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与运行特性",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:rt_generator",
+          "title": "放射性同位素温差发电机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "内置电缓存为 20,000 EU，六个面均可输出最高 32 EU/p 的数据包，并附带 1 个 1 级充电槽。",
+            "由于功率随靶丸数按 2 的幂翻倍，将 6 枚靶丸集中装入同一台机器（32 EU/t）远高于分散放入多台机器的收益，常用于为 §<link;mhera:chunk_loader#overview;区块加载器> 或核反应堆外围泵控设施提供长期无人值守供电。"
+          ]
+        }
+      ]
+    }
+  ]
+}

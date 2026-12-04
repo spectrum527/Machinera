@@ -1,0 +1,85 @@
+{
+  "id": "copper_cable",
+  "category": "cables",
+  "order": 20,
+  "title": "铜质导线",
+  "summary": "耐受 128 EU/p、每格损耗 0.2 EU 的 2 级（MV）通用导线系列，广泛用于早中期配电与合成。",
+  "icon": "mhera:insulated_copper_cable",
+  "tags": [
+    "copper_cable",
+    "insulated_copper_cable",
+    "cable",
+    "mv",
+    "铜质导线",
+    "绝缘铜质导线"
+  ],
+  "item_bindings": [
+    "mhera:copper_cable",
+    "mhera:insulated_copper_cable",
+    "mhera:copper_foam_cable",
+    "mhera:insulated_copper_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "导线规格与变体",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:copper_cable> 与 §<item;mhera:insulated_copper_cable> 是早中期最常用的 2 级（MV，128 EU/p）输电线材，同时也是合成 §<link;mhera:circuit#overview;电子电路>、充电电池与线圈的基础原料。其每格损耗同样为 0.2 EU（4 格内不扣损耗，每 5 格损耗 1 EU）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "线材变体",
+            "耐压上限",
+            "每格损耗",
+            "触电与染色特性"
+          ],
+          "rows": [
+            [
+              "铜质导线",
+              "128 EU/p",
+              "0.2 EU",
+              "通电时电击周围生物，不可染色"
+            ],
+            [
+              "绝缘铜质导线",
+              "128 EU/p",
+              "0.2 EU",
+              "包裹 1 层橡胶消除触电，支持油漆刷 16 色分线"
+            ],
+            [
+              "泡沫 / 泡沫绝缘铜质导线",
+              "128 EU/p",
+              "0.2 EU",
+              "喷涂建筑泡沫包覆为实心方块，消除裸线触电"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "手工与成型机加工差异",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:copper_cable",
+          "title": "铜质导线剪裁配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:insulated_copper_cable",
+          "title": "绝缘铜质导线合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "手工剪刀与成型机切割模式将 1 张铜板剪为 2 根铜质导线；改用 §<link;mhera:metal_former#overview;金属成型机> 的挤压模式可直接将 1 枚铜锭挤压为 3 根铜质导线，节省三分之一铜材。"
+          ]
+        }
+      ]
+    }
+  ]
+}

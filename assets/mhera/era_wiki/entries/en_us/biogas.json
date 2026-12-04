@@ -1,0 +1,67 @@
+{
+  "id": "biogas",
+  "category": "fluids_cells",
+  "order": 110,
+  "title": "Biogas",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:biogas_cell",
+  "tags": [
+    "biogas",
+    "biogas cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:biogas_cell",
+    "mhera:biogas_bucket",
+    "mhera:biogas"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Clean fuel gas fermented at 20:1 volume expansion from Biomass or cracked catalytically in the Chemical Reaction Pool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generates 16 EU/mB (16,000 EU per bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, delivers up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and fuels the §<link;mhera:jetpack#overview;Jetpack>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:biogas_cell>, §<item;mhera:biogas_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 3,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Biogas containers",
+          "items": [
+            {
+              "item": "mhera:biogas_cell"
+            },
+            {
+              "item": "mhera:biogas_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

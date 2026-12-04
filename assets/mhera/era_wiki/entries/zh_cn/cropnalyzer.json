@@ -1,0 +1,58 @@
+{
+  "id": "cropnalyzer",
+  "category": "crops_construction",
+  "order": 20,
+  "title": "作物分析器",
+  "summary": "读取田间植株与种子袋隐藏基因（生长、产量与抗性）的 2 级便携仪器，储电量 100,000 EU。",
+  "icon": "mhera:cropnalyzer",
+  "tags": [
+    "作物分析器",
+    "种子基因",
+    "生长增益抗性"
+  ],
+  "item_bindings": [
+    "mhera:cropnalyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:cropnalyzer>用于筛选高产优育种源，最大储电量 100,000 EU（Tier 2 充电，速率 128 EU/t）。既可手持直接右击田间已种植的作物架即时查看品种与三项基因数值，也可对未知种子袋执行 4 阶递进扫描破译全部基因。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "100,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 2 (MV) / 128 EU/t"
+            ],
+            [
+              "扫描耗电梯度",
+              "按扫描阶段消耗 `60 + 阶段 × 30` EU（第 1 至 4 阶依次消耗 90 至 180 EU，每阶递增 30 EU）"
+            ],
+            [
+              "打开分析面板",
+              "副手无种子袋时对空右击打开专用分析界面"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:cropnalyzer",
+          "title": "作物分析器合成配方"
+        }
+      ]
+    }
+  ]
+}

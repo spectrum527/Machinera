@@ -1,0 +1,58 @@
+{
+  "id": "electric_jetpack",
+  "category": "armor_vehicles",
+  "order": 220,
+  "title": "电动喷气背包",
+  "summary": "储电 30,000 EU 的 1 级电动飞行背包，常规上升耗电 8 EU/t，悬停模式耗电 7 EU/t，支持挂载至胸甲。",
+  "icon": "mhera:electric_jetpack",
+  "tags": [
+    "电动喷气背包",
+    "飞行",
+    "悬停"
+  ],
+  "item_bindings": [
+    "mhera:electric_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_jetpack>以低压电力提供垂直推进与空中悬停，储电上限 30,000 EU。既可直接穿在胸甲槽（或背部饰品槽）使用，也可借助§<link;mhera:jetpack_attachment_plate#overview;喷气背包连接板>安装到任意胸甲上。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "30,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 60 EU/t"
+            ],
+            [
+              "常规喷射 / 悬停耗电",
+              "8 EU/t / 7 EU/t"
+            ],
+            [
+              "穿戴与改装",
+              "直接穿戴于胸背槽，或经连接板挂载至胸甲"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_jetpack",
+          "title": "电动喷气背包合成配方"
+        }
+      ]
+    }
+  ]
+}

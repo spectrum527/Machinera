@@ -1,0 +1,67 @@
+{
+  "id": "distilled_water",
+  "category": "fluids_cells",
+  "order": 40,
+  "title": "Distilled Water",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:distilled_water_cell",
+  "tags": [
+    "distilled water",
+    "distilled water cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:distilled_water_cell",
+    "mhera:distilled_water_bucket",
+    "mhera:distilled_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scale-free pure water produced in a Solar Distiller, Condenser, or Chemical Reaction Pool (200 mB Hydrogen + 100 mB Oxygen yields 200 mB Distilled Water)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Prevents calcification in the §<link;mhera:steam_generator#overview;Steam Boiler>, brews 1,000 mB of §<link;mhera:coolant#overview;Coolant> with just 1 Lapis Dust (instead of 8 with ordinary water), and feeds Heavy Water enrichment and Pahoehoe cracking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:distilled_water_cell>, §<item;mhera:distilled_water_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 1,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Distilled Water containers",
+          "items": [
+            {
+              "item": "mhera:distilled_water_cell"
+            },
+            {
+              "item": "mhera:distilled_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

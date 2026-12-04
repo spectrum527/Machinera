@@ -1,0 +1,72 @@
+{
+  "id": "treetap",
+  "category": "tools_weapons",
+  "order": 10,
+  "title": "Treetap",
+  "summary": "Wooden hand tool with 16 durability used to harvest Sticky Resin from wet resin holes on Rubber Wood.",
+  "icon": "mhera:treetap",
+  "tags": [
+    "treetap",
+    "resin",
+    "rubber"
+  ],
+  "item_bindings": [
+    "mhera:treetap"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:treetap> is an early manual tool for collecting §<item;mhera:resin>. Right-clicking a wet resin hole on the horizontal face of §<item;mhera:rubber_log> yields 1 to 3 Sticky Resin and consumes 1 durability point."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:treetap"
+            ],
+            [
+              "Durability",
+              "16 uses"
+            ],
+            [
+              "Yield per tap",
+              "1 to 3 Sticky Resin"
+            ],
+            [
+              "Related crafting",
+              "Used to craft §<item;mhera:foam_sprayer> and §<item;mhera:electric_treetap>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:treetap",
+          "title": "Treetap recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Harvesting mechanics",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Only works on wet resin holes facing the clicked side; tapping turns the hole dry.",
+            "A dry resin hole stays on the trunk and has a 1/8 chance per random tick to regenerate resin.",
+            "Leaving rubber trees standing allows repeated resin harvests without replanting."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "iridium",
+  "category": "ores_metals_items",
+  "order": 220,
+  "title": "铱矿石与强化铱板",
+  "summary": "从遗迹战利品箱获取并经 UU 物质量产的高级稀有金属，用于合成量子护甲与铱钻头，以及铱中子反射板和铱质储罐箱体。",
+  "icon": "mhera:iridium",
+  "tags": [
+    "强化铱板",
+    "铱矿石",
+    "铱碎片",
+    "UU物质"
+  ],
+  "item_bindings": [
+    "mhera:iridium",
+    "mhera:iridium_ore",
+    "mhera:iridium_shard"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "铱不会在地下岩层作为普通矿脉生成。首批§<item;mhera:iridium_shard>与§<item;mhera:iridium_ore>可通过探索地牢与下界要塞，或末地城、远古城市与废弃矿井等战利品箱获得（9 枚铱碎片可在压缩机压成 1 枚铱矿石）。取得首枚样本后，即可通过§<link;mhera:uu_assembly_bench#overview;UU组装台>或§<link;mhera:replicator#overview;复制机>规模化量产。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品与量产途径",
+            "数值与配比"
+          ],
+          "rows": [
+            [
+              "铱碎片合成铱矿石",
+              "9 枚§<item;mhera:iridium_shard>经压缩机压制为 1 枚§<item;mhera:iridium_ore>"
+            ],
+            [
+              "UU组装台直接扩增",
+              "以铱矿石为模板，每消耗 7 份§<item;mhera:uu_matter>产出 1 枚§<item;mhera:iridium_ore>"
+            ],
+            [
+              "流体复制机复刻",
+              "铱碎片扫描值 15,000 微升（15 mB UU）；铱矿石扫描值 120,000 微升（120 mB UU）"
+            ],
+            [
+              "§<item;mhera:iridium>",
+              "4 枚铱矿石 + 4 块高级合金围绕 1 枚钻石合成为强化铱板"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium",
+          "title": "强化铱板合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "铱系稀有材料",
+          "items": [
+            {
+              "item": "mhera:iridium"
+            },
+            {
+              "item": "mhera:iridium_ore"
+            },
+            {
+              "item": "mhera:iridium_shard"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

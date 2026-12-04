@@ -1,0 +1,75 @@
+{
+  "id": "scanner",
+  "category": "tools_weapons",
+  "order": 160,
+  "title": "OD扫描器",
+  "summary": "扫描周围 7×7×7 立方区域内矿石分布并供采矿机扩充钻探范围的 1 级探矿仪，容量 100,000 EU。",
+  "icon": "mhera:scanner",
+  "tags": [
+    "OD扫描器",
+    "探矿",
+    "采矿机"
+  ],
+  "item_bindings": [
+    "mhera:scanner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:scanner>用于近距离矿脉普查与§<link;mhera:miner#overview;采矿机>作业引导。手持右击消耗 50 EU，统计以玩家为中心半径 3 格（7×7×7 范围）内的各类矿石数量并打开结果界面。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "100,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 128 EU/t"
+            ],
+            [
+              "手持扫描范围",
+              "半径 3 格（7×7×7 立方区域）"
+            ],
+            [
+              "单次扫描耗电",
+              "50 EU"
+            ],
+            [
+              "关联设备",
+              "放入§<link;mhera:miner#overview;采矿机>扫描槽引导横向采矿，并可升级为§<link;mhera:advanced_scanner#overview;OV扫描器>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:scanner",
+          "title": "OD扫描器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "使用说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电可手持扫描 2,000 次，适合巷道掘进时排查墙体后方的隐蔽矿石。",
+            "装入基础采矿机专用槽位后，采矿机可偏转开采钻杆周围矿脉而非仅垂直下钻。"
+          ]
+        }
+      ]
+    }
+  ]
+}

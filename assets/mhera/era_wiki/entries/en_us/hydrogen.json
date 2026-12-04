@@ -1,0 +1,67 @@
+{
+  "id": "hydrogen",
+  "category": "fluids_cells",
+  "order": 150,
+  "title": "Hydrogen",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:hydrogen_cell",
+  "tags": [
+    "hydrogen",
+    "hydrogen cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:hydrogen_cell",
+    "mhera:hydrogen_bucket",
+    "mhera:hydrogen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Light gas produced at the bottom port of the §<link;mhera:electrolyzer#overview;Electrolyzer> (40 mB Water yields 26 mB Hydrogen bottom and 13 mB Oxygen top)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Recombines with Oxygen in the Chemical Reaction Pool to synthesize Distilled Water or Steam, and enriches Distilled Water into §<link;mhera:heavy_water#overview;Heavy Water>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:hydrogen_cell>, §<item;mhera:hydrogen_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 500 (density 0)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Hydrogen containers",
+          "items": [
+            {
+              "item": "mhera:hydrogen_cell"
+            },
+            {
+              "item": "mhera:hydrogen_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

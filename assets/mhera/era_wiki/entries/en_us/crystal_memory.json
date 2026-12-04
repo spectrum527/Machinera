@@ -1,0 +1,61 @@
+{
+  "id": "crystal_memory",
+  "category": "components_rotors",
+  "order": 160,
+  "title": "Crystal Memory",
+  "summary": "Smelted data crystal that transfers scanned UU-Matter item patterns between a Scanner and Pattern Storage.",
+  "icon": "mhera:crystal_memory",
+  "tags": [
+    "crystal memory",
+    "pattern storage",
+    "scanner",
+    "uu"
+  ],
+  "item_bindings": [
+    "mhera:crystal_memory",
+    "mhera:raw_crystal_memory"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft §<item;mhera:raw_crystal_memory> first, then smelt it into a finished §<item;mhera:crystal_memory> (stack size 1). A blank Crystal Memory copies a scanned item blueprint out of a §<link;mhera:uu_scanner#overview;Scanner> or §<link;mhera:pattern_storage#overview;Pattern Storage> and writes it into another Pattern Storage unit."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound items",
+              "mhera:raw_crystal_memory, mhera:crystal_memory"
+            ],
+            [
+              "Processing",
+              "Smelt Crystal Memory (raw) in a furnace to obtain Crystal Memory"
+            ],
+            [
+              "Capacity",
+              "Stores 1 scannable item pattern"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:raw_crystal_memory",
+          "title": "Crystal Memory (raw) recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crystal_memory",
+          "title": "Crystal Memory smelting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mox",
+  "category": "nuclear_materials",
+  "order": 60,
+  "title": "钚铀混合氧化物核燃料(MOX)与靶丸",
+  "summary": "由铀-238（或铀锭）与钚配制的强放射性核燃料，用于装罐制造高温增效 MOX 燃料棒。",
+  "icon": "mhera:mox",
+  "tags": [
+    "nuclear",
+    "mox",
+    "plutonium",
+    "MOX",
+    "钚铀混合氧化物核燃料"
+  ],
+  "item_bindings": [
+    "mhera:mox",
+    "mhera:mox_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与辐射安全",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mox> 由 6 个 §<item;mhera:uranium_238>（或 §<item;mhera:uranium_ingot>）与 3 块 §<item;mhera:plutonium> 合成，并可与 §<item;mhera:mox_pellet> 按 1:1 无序互转。它的未防护背包辐射持续时间长达 6,000 刻（5 分钟），是全模组辐射残留时间最长的材料，操作前务必穿齐防化服与橡胶靴。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "背包辐射时长与等级",
+              "6,000 刻（300 秒），放大等级 100"
+            ],
+            [
+              "合成配比",
+              "6×铀-238（或铀锭）加 3×钚合成 1×钚铀混合氧化物核燃料(MOX)"
+            ],
+            [
+              "靶丸互转",
+              "1×MOX 核燃料与 1×MOX 核燃料靶丸可互相合成转换"
+            ],
+            [
+              "装填用途",
+              "在固体装罐机或装罐机中填入空燃料棒制成燃料棒(MOX)，或填入核弹内芯"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mox",
+          "title": "MOX 核燃料合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mox_pellet",
+          "title": "MOX 核燃料靶丸转换配方"
+        }
+      ]
+    }
+  ]
+}

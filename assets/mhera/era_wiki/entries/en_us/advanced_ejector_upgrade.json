@@ -1,0 +1,70 @@
+{
+  "id": "advanced_ejector_upgrade",
+  "category": "upgrades",
+  "order": 50,
+  "title": "Advanced ejector upgrade",
+  "summary": "Filtered item ejection upgrade with a 9-slot Allow/Deny GUI supporting damage, energy, tag, and face rules.",
+  "icon": "mhera:advanced_ejector_upgrade",
+  "tags": [
+    "upgrade",
+    "ejector",
+    "filter",
+    "item",
+    "高级弹出升级",
+    "过滤输出",
+    "黑白名单"
+  ],
+  "item_bindings": [
+    "mhera:advanced_ejector_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and filter menu",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from an §<item;mhera:ejector_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_ejector_upgrade> opens a dedicated 9-slot filter configuration screen when right-clicked in the air while standing."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Menu control",
+            "Function"
+          ],
+          "rows": [
+            [
+              "3x3 sample grid (9 slots)",
+              "Holds exact item samples or Anvil-renamed #namespace:tag filter cards"
+            ],
+            [
+              "Allow / Deny button",
+              "Switches between whitelist (matching items only) and blacklist"
+            ],
+            [
+              "Damage toggle",
+              "Requires item durability damage to match the sample when active"
+            ],
+            [
+              "Energy toggle",
+              "Requires stored EU to match the sample when active"
+            ],
+            [
+              "Direction button (*/D/U/N/S/W/E)",
+              "Cycles between all faces (*) and a single world face"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Batch size scales across 1, 4, 16, and 64 items at 1 to 4 stacked upgrades, letting multi-output machines such as the Ore Washing Plant, Thermal Centrifuge, and Chemical Reaction Pool split byproducts across different sides."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_ejector_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

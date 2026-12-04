@@ -1,0 +1,91 @@
+{
+  "id": "uranium_ore",
+  "category": "nuclear_materials",
+  "order": 10,
+  "title": "铀矿石、粗铀与铀锭",
+  "summary": "主世界深层核工业原矿及初加工锭块，经粉碎、洗矿与热能离心分离出裂变同位素。",
+  "icon": "mhera:uranium_ore",
+  "tags": [
+    "nuclear",
+    "uranium",
+    "ore",
+    "ingot",
+    "铀矿石",
+    "深层铀矿石",
+    "粗铀",
+    "铀锭",
+    "铀块"
+  ],
+  "item_bindings": [
+    "mhera:uranium_ore",
+    "mhera:deepslate_uranium_ore",
+    "mhera:raw_uranium",
+    "mhera:raw_uranium_block",
+    "mhera:uranium_ingot",
+    "mhera:uranium_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "矿脉分布与初加工性质",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_ore> 与 §<item;mhera:deepslate_uranium_ore> 自然生成于主世界 Y = -56 至 Y = 24 地层，需使用铁镐或更高等级镐开采，默认掉落 §<item;mhera:raw_uranium>（受时运附魔加成）。原矿与粗铀，以及 §<item;mhera:raw_uranium_block>、§<item;mhera:uranium_ingot> 和 §<item;mhera:uranium_block> 均未经过同位素富集，在背包中携带不会产生辐射伤害。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "生成高度范围",
+              "主世界 Y = -56 至 Y = 24（矿脉大小 4，每区块尝试 4 次）"
+            ],
+            [
+              "最低挖掘工具",
+              "铁镐及以上等级镐"
+            ],
+            [
+              "背包放射性",
+              "以上 6 种原矿与锭块均无辐射伤害"
+            ],
+            [
+              "烧炼路线",
+              "铀矿石 / 粗铀 / 粉碎铀矿石烧炼产出铀锭（可替代铀-238 配制核燃料）"
+            ],
+            [
+              "压缩存储",
+              "9×粗铀与粗铀块可互转；9×铀锭或 9×铀-238 可合成为铀块（拆解产出 9×铀-238）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_ingot",
+          "title": "铀锭烧炼配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_block",
+          "title": "铀块合成配方"
+        }
+      ]
+    },
+    {
+      "id": "refining",
+      "title": "选矿提纯与离心分离产线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "打粉增产：1 个铀矿石在 §<link;mhera:macerator#overview;打粉机> 中加权产出 2 至 4 个 §<item;mhera:raw_uranium>（权重 6:2:2，均值 2.6 个）；1 个粗铀打粉固定产出 2 份粉碎铀矿石。",
+            "洗矿与离心：粉碎铀矿石直接送入预热 3,000 热量的 §<link;mhera:centrifuge#overview;热能离心机> 产出 1×§<item;mhera:small_uranium_235>、4×§<item;mhera:uranium_238> 与 1×石粉；若先经 §<link;mhera:ore_washing_plant#overview;洗矿机>（消耗 100 mB 水）洗为纯净粉碎铀矿石再离心，则铀-238 产量提高至 6 份，并额外副产 2×小撮铅粉。"
+          ]
+        }
+      ]
+    }
+  ]
+}

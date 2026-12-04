@@ -1,0 +1,102 @@
+{
+  "id": "solid_canner",
+  "category": "ore_material_machines",
+  "order": 130,
+  "title": "固体装罐机",
+  "summary": "专用于固体物品装罐的低压（LV）设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 1 EU/t，耗时 100 刻。",
+  "icon": "mhera:solid_canner",
+  "tags": [
+    "固体装罐机",
+    "锡罐",
+    "核燃料棒",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:solid_canner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:solid_canner>是省略了流体储罐与模式切换的 1 级低压（LV，最大包 32 EU/t）专用固体装填机。它固定执行固体罐装配方，以 1 EU/t 在 100 刻（5.0 秒，100 EU）内完成核燃料棒装填或锡罐食物封装。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "1 EU/t"
+            ],
+            [
+              "基础耗时",
+              "100 刻（5.0 秒，单次 100 EU）"
+            ],
+            [
+              "内置缓存",
+              "1,600 EU"
+            ],
+            [
+              "槽位配置",
+              "2 输入槽（食材或核燃料 + 空罐或空燃料棒）+ 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:solid_canner",
+          "title": "固体装罐机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "核燃料封装与罐头口粮",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "固体装罐机",
+          "inputs": [
+            {
+              "item": "mhera:uranium",
+              "count": 1
+            },
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:uranium_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "核燃料产线中常单独部署该机器，避免多模式装罐机误切模式中断§<item;mhera:uranium_fuel_rod>或§<item;mhera:mox_fuel_rod>的自动化装配；处理放射性核燃料时请穿戴全套防化装备。",
+            "食品封装按食物恢复的饥饿点数决定所需§<item;mhera:tin_can>数量（单次最多 64 罐），生成的§<item;mhera:filled_tin_can>堆叠统一且食用后可返还空锡罐（量子头盔也会自动消耗满锡罐补充饥饿值）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

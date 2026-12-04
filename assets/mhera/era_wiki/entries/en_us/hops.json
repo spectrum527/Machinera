@@ -1,0 +1,45 @@
+{
+  "id": "hops",
+  "category": "crops_construction",
+  "order": 60,
+  "title": "Hops",
+  "summary": "Cone harvest from crossbred Tier 5 Hops crops (6 growth stages) with a 65% Composter chance.",
+  "icon": "mhera:hops",
+  "tags": [
+    "hops",
+    "crop",
+    "compost"
+  ],
+  "item_bindings": [
+    "mhera:hops"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:hops> are harvested from crossbred Tier 5 Hops plants (max age 6) on Crop Sticks and compost at a 65% rate."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Crop tier / max age",
+              "Tier 5 / age 6"
+            ],
+            [
+              "Composter chance",
+              "65%"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

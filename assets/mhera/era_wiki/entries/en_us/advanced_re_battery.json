@@ -1,0 +1,75 @@
+{
+  "id": "advanced_re_battery",
+  "category": "batteries_packs",
+  "order": 30,
+  "title": "Advanced RE-Battery",
+  "summary": "Rechargeable Tier 2 (MV) energy cell storing 100,000 EU with a 256 EU/t transfer limit.",
+  "icon": "mhera:advanced_re_battery",
+  "tags": [
+    "advanced re-battery",
+    "battery",
+    "eu storage"
+  ],
+  "item_bindings": [
+    "mhera:advanced_re_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable Tier 2 (MV) portable power source with a capacity of 100,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "100,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 2 (MV)"
+            ],
+            [
+              "Transfer limit",
+              "256 EU/t"
+            ],
+            [
+              "Empty stack size / charged stack",
+              "16 / 1"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:cesu#overview;CESU>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_re_battery",
+          "title": "Advanced RE-Battery recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Charging and discharging",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Supplies EU in machine discharge slots of equal or higher tier, or transfers power to a tool held in the opposite hand when right-clicked.",
+            "Stacks up to 16 when completely empty and switches to stack size 1 while holding any charge."
+          ]
+        }
+      ]
+    }
+  ]
+}

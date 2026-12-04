@@ -1,0 +1,81 @@
+{
+  "id": "rt_heat_generator",
+  "category": "heat_steam",
+  "order": 40,
+  "title": "放射性同位素温差加热机",
+  "summary": "装入 1 至 6 枚放射性同位素燃料靶丸后不消耗靶丸、持续输出 2 至 40 HU/t 的恒温热源。",
+  "icon": "mhera:rt_heat_generator",
+  "tags": [
+    "rt_heat_generator",
+    "rtg",
+    "pellet",
+    "heat",
+    "hu",
+    "放射性同位素温差加热机"
+  ],
+  "item_bindings": [
+    "mhera:rt_heat_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与靶丸档位",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rt_heat_generator> 利用最多 6 枚 §<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸> 的衰变热，从正面导热口永久无损地提供恒定热量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "装入靶丸数",
+            "最高供热速率 (HU/t)"
+          ],
+          "rows": [
+            [
+              "1 枚",
+              "2 HU/t"
+            ],
+            [
+              "2 枚",
+              "4 HU/t"
+            ],
+            [
+              "3 枚",
+              "10 HU/t"
+            ],
+            [
+              "4 枚",
+              "20 HU/t"
+            ],
+            [
+              "5 枚",
+              "30 HU/t"
+            ],
+            [
+              "6 枚（满载）",
+              "40 HU/t"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与长效保温用途",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:rt_heat_generator",
+          "title": "放射性同位素温差加热机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "适合为 §<link;mhera:blast_furnace#overview;高炉> 或 §<link;mhera:steam_generator#overview;蒸汽机> 长期维持预热温度，或在无电网环境下驱动 §<link;mhera:fermenter#overview;发酵机> 与 §<link;mhera:stirling_kinetic_generator#overview;斯特林动能发生机>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

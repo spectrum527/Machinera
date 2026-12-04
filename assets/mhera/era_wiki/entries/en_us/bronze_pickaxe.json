@@ -1,0 +1,62 @@
+{
+  "id": "bronze_pickaxe",
+  "category": "tools_weapons",
+  "order": 230,
+  "title": "Bronze Pickaxe",
+  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "icon": "mhera:bronze_pickaxe",
+  "tags": [
+    "bronze pickaxe",
+    "bronze tool",
+    "bronze ingot"
+  ],
+  "item_bindings": [
+    "mhera:bronze_pickaxe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_pickaxe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for mining tin, lead, iron, and uranium ores."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Durability",
+              "350 uses (compared to 250 for iron)"
+            ],
+            [
+              "Mining speed / enchantability",
+              "6.0 / 14"
+            ],
+            [
+              "Target blocks",
+              "Pickaxe-mineable blocks (iron harvest level)"
+            ],
+            [
+              "Attack damage",
+              "4 (1.2 attack speed)"
+            ],
+            [
+              "Anvil repair material",
+              "§<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_pickaxe",
+          "title": "Bronze Pickaxe recipe"
+        }
+      ]
+    }
+  ]
+}

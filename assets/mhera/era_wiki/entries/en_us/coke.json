@@ -1,0 +1,80 @@
+{
+  "id": "coke",
+  "category": "ores_metals_items",
+  "order": 180,
+  "title": "Coal coke and coal dust fuels",
+  "summary": "Pyrolyzed Coal Coke from the Coke Kiln alongside macerated Coal Dust and hydrated coal fuels.",
+  "icon": "mhera:coke",
+  "tags": [
+    "coal coke",
+    "coal dust",
+    "hydrated coal",
+    "coke kiln"
+  ],
+  "item_bindings": [
+    "mhera:coke",
+    "mhera:coal_dust",
+    "mhera:coal_fuel_dust",
+    "mhera:compressed_hydrated_coal"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Coal branches into pyrolysis and powder synthesis. Heating one Coal in a §<link;mhera:coke_kiln#overview;Coke Kiln> for 1,200 ticks produces one §<item;mhera:coke> and 500 mB of Creosote, while macerating Coal produces §<item;mhera:coal_dust> for carbon composites, coal balls, gunpowder, and hydrated fuels."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item",
+            "Production and use"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:coke>",
+              "Pyrolyzed from Coal in a Coke Kiln; long-burning solid fuel (#c:coal_coke)"
+            ],
+            [
+              "§<item;mhera:coal_dust>",
+              "Macerated from Coal or centrifuged from Slag; crafts Raw Carbon Fibre, Coal Balls, and wet gunpowder"
+            ],
+            [
+              "§<item;mhera:coal_fuel_dust>",
+              "Crafted from Coal Dust and a water cell"
+            ],
+            [
+              "§<item;mhera:compressed_hydrated_coal>",
+              "Compressed from Hydrated Coal Dust in a Compressor"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coal_fuel_dust",
+          "title": "Hydrated Coal Dust recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Coal processing items",
+          "items": [
+            {
+              "item": "mhera:coke"
+            },
+            {
+              "item": "mhera:coal_dust"
+            },
+            {
+              "item": "mhera:coal_fuel_dust"
+            },
+            {
+              "item": "mhera:compressed_hydrated_coal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

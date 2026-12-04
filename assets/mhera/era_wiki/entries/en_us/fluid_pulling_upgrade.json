@@ -1,0 +1,61 @@
+{
+  "id": "fluid_pulling_upgrade",
+  "category": "upgrades",
+  "order": 90,
+  "title": "Fluid pulling upgrade",
+  "summary": "Actively pulls compatible input fluids from adjacent tanks or pipes into the host machine, with optional side binding.",
+  "icon": "mhera:fluid_pulling_upgrade",
+  "tags": [
+    "upgrade",
+    "fluid",
+    "pulling",
+    "流体抽入升级",
+    "自动进液",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:fluid_pulling_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Flow scaling and supported blocks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an Electric Motor, a Treetap, and four Tin Plates (or four Dense Tin Plates for 9 upgrades), the §<item;mhera:fluid_pulling_upgrade> draws valid input fluids from neighboring fluid handlers. Sneak+Right-clicking a block face restricts pulling to that side."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stack count in slot",
+            "Max fluid pulled"
+          ],
+          "rows": [
+            [
+              "1 upgrade",
+              "100 mB"
+            ],
+            [
+              "2 upgrades",
+              "400 mB"
+            ],
+            [
+              "3+ upgrades",
+              "1,000 mB on workshop/pool/tank/port blocks (Crop-Matron refills up to its 4,000 mB tanks every 4 ticks)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Accepted in the Ore Washing Plant, Blast Furnace, Canner, Fluid Bottler, Electrolyzer, Crop-Matron, §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, §<link;mhera:tank#overview;Tank>, and §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> (pulls cold Coolant)."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_pulling_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

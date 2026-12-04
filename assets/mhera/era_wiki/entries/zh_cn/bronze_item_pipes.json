@@ -1,0 +1,88 @@
+{
+  "id": "bronze_item_pipes",
+  "category": "pipes_attachments",
+  "order": 30,
+  "title": "青铜物品管道",
+  "summary": "自带方向出口环与最短路径寻路机制的物品传输管道，四档口径单次可传 1 至 64 个物品。",
+  "icon": "mhera:bronze_item_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "item",
+    "bronze",
+    "青铜物品管道",
+    "物品管道",
+    "自动传输"
+  ],
+  "item_bindings": [
+    "mhera:bronze_item_pipe_tiny",
+    "mhera:bronze_item_pipe_small",
+    "mhera:bronze_item_pipe_medium",
+    "mhera:bronze_item_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "规格参数与寻路机制",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "青铜物品管道由对应口径的青铜流体管道与 1 个原版漏斗无序合成。每节管道均带有一个琥珀色方向出口环（可用 §<link;mhera:wrench#overview;扳手> 旋转朝向），单批物品穿过 1 格管道耗时 3 游戏刻。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "管道规格",
+            "单节容纳与抽吸批量",
+            "单格通行耗时",
+            "合成材料"
+          ],
+          "rows": [
+            [
+              "微型青铜物品管道",
+              "1 个物品",
+              "3 刻/格",
+              "微型青铜流体管道 + 漏斗"
+            ],
+            [
+              "小型青铜物品管道",
+              "4 个物品",
+              "3 刻/格",
+              "小型青铜流体管道 + 漏斗"
+            ],
+            [
+              "中型青铜物品管道",
+              "16 个物品",
+              "3 刻/格",
+              "中型青铜流体管道 + 漏斗"
+            ],
+            [
+              "大型青铜物品管道",
+              "64 个物品",
+              "3 刻/格",
+              "大型青铜流体管道 + 漏斗"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_item_pipe_medium",
+          "title": "中型青铜物品管道合成配方"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "默认直推与最短路径规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "未安装管嘴时，管道默认从出口环正对面的相邻容器按自身批量拉取物品，并向出口环指向的容器或下游管网投递。",
+            "连通的物品管网（单网上限 4,096 节点）会自动搜索距离最近且可接收当前物品的显式出口（对准容器的出口环或安装了 §<item;mhera:pipe_injection_nozzle> 的侧面）；目标容器满载期间，管网自动维持背压停驻，不会将物品乱推入沿途无关旁路。"
+          ]
+        }
+      ]
+    }
+  ]
+}

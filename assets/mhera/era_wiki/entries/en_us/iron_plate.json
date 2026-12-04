@@ -1,0 +1,91 @@
+{
+  "id": "iron_plate",
+  "category": "ores_metals_items",
+  "order": 70,
+  "title": "Iron processing, plates, and casings",
+  "summary": "Iron ore multiplication chain (yielding Tiny Pile of Gold Dust in the Thermal Centrifuge) along with plates, dense plates, and item casings.",
+  "icon": "mhera:iron_plate",
+  "tags": [
+    "iron plate",
+    "iron dust",
+    "ore washing"
+  ],
+  "item_bindings": [
+    "mhera:crushed_iron",
+    "mhera:purified_iron",
+    "mhera:iron_dust",
+    "mhera:small_iron_dust",
+    "mhera:iron_plate",
+    "mhera:dense_iron_plate",
+    "mhera:iron_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Macerating vanilla Iron Ore or Raw Iron yields two Crushed Iron Ore, which can be washed and centrifuged for extra metal yield plus Tiny Pile of Gold Dust before rolling into plates, dense plates, and casings for Basic Machine Casings, empty Fuel Rods, Iron Fences, Industrial Credits, and Blast Furnace steelmaking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Machine and condition",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Macerator",
+              "1x Iron Ore or Raw Iron",
+              "2x §<item;mhera:crushed_iron>"
+            ],
+            [
+              "Ore Washing Plant",
+              "1x Crushed Iron Ore + 100 mB Water",
+              "1x §<item;mhera:purified_iron>, 2x §<item;mhera:small_iron_dust>, 1x Stone Dust"
+            ],
+            [
+              "Thermal Centrifuge",
+              "1x Purified Crushed Iron Ore (min heat 1,500)",
+              "1x §<item;mhera:iron_dust>, 1x §<item;mhera:small_gold_dust>"
+            ],
+            [
+              "Forming",
+              "Metal Former (Rolling) and Compressor",
+              "§<item;mhera:iron_plate>, §<item;mhera:dense_iron_plate>, §<item;mhera:iron_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Iron processing items",
+          "items": [
+            {
+              "item": "mhera:crushed_iron"
+            },
+            {
+              "item": "mhera:purified_iron"
+            },
+            {
+              "item": "mhera:iron_dust"
+            },
+            {
+              "item": "mhera:small_iron_dust"
+            },
+            {
+              "item": "mhera:iron_plate"
+            },
+            {
+              "item": "mhera:dense_iron_plate"
+            },
+            {
+              "item": "mhera:iron_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "chunk_loader",
+  "category": "world_machines",
+  "order": 80,
+  "title": "Chunk Loader",
+  "summary": "Tier 2 (MV) chunk-ticket anchor that consumes 8 EU/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded.",
+  "icon": "mhera:chunk_loader",
+  "tags": [
+    "chunk loader",
+    "force load",
+    "automation",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:chunk_loader"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:chunk_loader> is a Tier 2 (MV, 128 EU/t packet limit) world-loading anchor with a 10,000 EU buffer. While powered at 8 EU/t, it holds chunk tickets for both its own host chunk and one selectable target chunk offset up to 4 chunks away on X and Z."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 2 (MV, 128 EU/t packet limit), 10,000 EU"
+            ],
+            [
+              "Continuous draw",
+              "8 EU/t (0 EU/t when disabled or paused by redstone)"
+            ],
+            [
+              "Loaded chunks",
+              "Host chunk plus 1 target chunk within (-4..+4, -4..+4) chunk offset"
+            ],
+            [
+              "Inventory slots",
+              "Tier 2 battery discharge slot (slot 8)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chunk_loader",
+          "title": "Chunk Loader recipe"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Target chunk configuration and redstone pause",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Shift-right-click the top face to reset the target offset to (0, 0), loading only the host chunk.",
+            "Shift-right-click the North, South, East, or West face to step the target chunk 1 chunk in that direction (clamped to ±4 chunks on each axis).",
+            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily release chunk tickets and stop EU draw."
+          ]
+        }
+      ]
+    }
+  ]
+}

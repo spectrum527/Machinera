@@ -1,0 +1,118 @@
+{
+  "id": "metal_former",
+  "category": "ore_material_machines",
+  "order": 70,
+  "title": "Metal Former",
+  "summary": "Tier 1 (LV) metalworking machine with Extruding, Rolling, and Cutting modes for plates, casings, cables, rods, and shafts.",
+  "icon": "mhera:metal_former",
+  "tags": [
+    "metal former",
+    "rolling",
+    "extruding",
+    "cutting",
+    "plates"
+  ],
+  "item_bindings": [
+    "mhera:metal_former"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:metal_former> is a Tier 1 (LV, 32 EU/t packet limit) metalworking machine that replaces manual §<item;mhera:forge_hammer> and §<item;mhera:cutter> crafting without consuming tool durability. At base speed it runs at 10 EU/t for 200 ticks (10.0 seconds, 2,000 EU per operation) and switches among three forming modes in its GUI."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "10 EU/t"
+            ],
+            [
+              "Base duration",
+              "200 ticks (10.0 s, 2,000 EU per operation)"
+            ],
+            [
+              "Internal buffer",
+              "4,000 EU"
+            ],
+            [
+              "Operating modes",
+              "3 (Extruding, Rolling, Cutting)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:metal_former",
+          "title": "Metal Former recipe"
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "Forming modes and outputs",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Extruding",
+              "Copper / Tin / Gold / Iron Ingot",
+              "3 Copper / 3 Tin / 4 Gold / 4 HV Cable"
+            ],
+            [
+              "Extruding",
+              "Iron Plate / Tin Casing / Iron Casing",
+              "1 Empty Fuel Rod / 1 Tin Can / 1 Iron Fence"
+            ],
+            [
+              "Extruding",
+              "Bronze / Iron / Steel Block",
+              "1 Bronze / Iron / Steel Shaft"
+            ],
+            [
+              "Rolling",
+              "Metal Ingots (including Steel and Lead)",
+              "1 matching Metal Plate"
+            ],
+            [
+              "Rolling",
+              "Metal Plates",
+              "2 matching Item Casings"
+            ],
+            [
+              "Cutting",
+              "Copper / Tin / Gold / Iron Plate / Iron Casing",
+              "2 Copper / 3 Tin / 4 Gold / 4 HV Cable / 1 Industrial Credit"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Extruding a copper ingot yields 3 §<item;mhera:copper_cable> compared to 2 when rolling and cutting a plate, and Rolling is required for §<item;mhera:steel_plate> because steel cannot be hammered by hand. Switching modes resets any in-flight progress, so automated factories typically dedicate one Metal Former to each mode."
+        }
+      ]
+    }
+  ]
+}

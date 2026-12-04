@@ -1,0 +1,130 @@
+{
+  "id": "tin_ore",
+  "category": "ores_metals_items",
+  "order": 10,
+  "title": "Tin ore and metallurgy",
+  "summary": "Foundational industrial metal generating from Y=-24 to 64, processed into ingots, plates, casings, cells, bronze, and iodine.",
+  "icon": "mhera:tin_ore",
+  "tags": [
+    "tin ore",
+    "tin ingot",
+    "tin plate",
+    "hydrated tin dust"
+  ],
+  "item_bindings": [
+    "mhera:tin_ore",
+    "mhera:deepslate_tin_ore",
+    "mhera:raw_tin",
+    "mhera:raw_tin_block",
+    "mhera:crushed_tin",
+    "mhera:purified_tin",
+    "mhera:tin_dust",
+    "mhera:small_tin_dust",
+    "mhera:hydrated_tin_dust",
+    "mhera:tin_ingot",
+    "mhera:tin_block",
+    "mhera:tin_plate",
+    "mhera:dense_tin_plate",
+    "mhera:tin_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tin_ore> and §<item;mhera:deepslate_tin_ore> generate across Overworld biomes between Y=-24 and Y=64 (12 veins per chunk, size 8, stone pickaxe or higher) and drop §<item;mhera:raw_tin>. Tin supplies batteries, fluid cells, tin cans, LV cables, and bronze."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stage",
+            "Machine and input",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Maceration",
+              "Macerator on Tin Ore or Raw Tin",
+              "2x §<item;mhera:crushed_tin>"
+            ],
+            [
+              "Ore washing",
+              "Ore Washing Plant (100 mB Water)",
+              "1x §<item;mhera:purified_tin>, 2x §<item;mhera:small_tin_dust>, 1x Stone Dust"
+            ],
+            [
+              "Centrifuging",
+              "Thermal Centrifuge (min heat 1,000)",
+              "1x §<item;mhera:tin_dust>, 1x §<item;mhera:small_iron_dust>"
+            ],
+            [
+              "Iodine route",
+              "Hydrate Tin Dust into §<item;mhera:hydrated_tin_dust>, then Extractor",
+              "1x §<item;mhera:iodine>"
+            ],
+            [
+              "Dense plate",
+              "Compressor on 9x §<item;mhera:tin_plate>",
+              "1x §<item;mhera:dense_tin_plate>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tin_ingot",
+          "title": "Tin Ingot recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Tin family items",
+          "items": [
+            {
+              "item": "mhera:tin_ore"
+            },
+            {
+              "item": "mhera:deepslate_tin_ore"
+            },
+            {
+              "item": "mhera:raw_tin"
+            },
+            {
+              "item": "mhera:raw_tin_block"
+            },
+            {
+              "item": "mhera:crushed_tin"
+            },
+            {
+              "item": "mhera:purified_tin"
+            },
+            {
+              "item": "mhera:tin_dust"
+            },
+            {
+              "item": "mhera:small_tin_dust"
+            },
+            {
+              "item": "mhera:hydrated_tin_dust"
+            },
+            {
+              "item": "mhera:tin_ingot"
+            },
+            {
+              "item": "mhera:tin_block"
+            },
+            {
+              "item": "mhera:tin_plate"
+            },
+            {
+              "item": "mhera:dense_tin_plate"
+            },
+            {
+              "item": "mhera:tin_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

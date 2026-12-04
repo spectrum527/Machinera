@@ -1,0 +1,54 @@
+{
+  "id": "carbon_boat",
+  "category": "armor_vehicles",
+  "order": 250,
+  "title": "Carbon Fiber Canoe",
+  "summary": "Unpowered carbon-hull watercraft with +0.016 bonus thrust that always drops intact when broken.",
+  "icon": "mhera:carbon_boat",
+  "tags": [
+    "carbon fiber canoe",
+    "boat",
+    "carbon plate"
+  ],
+  "item_bindings": [
+    "mhera:carbon_boat"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:carbon_boat> is molded from §<item;mhera:carbon_plate>. It adds +0.016 forward thrust without consuming EU and drops itself intact whenever recovered."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:carbon_boat"
+            ],
+            [
+              "Bonus thrust",
+              "+0.016 (no EU required)"
+            ],
+            [
+              "Recovery drop",
+              "Intact §<item;mhera:carbon_boat>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_boat",
+          "title": "Carbon Fiber Canoe recipe"
+        }
+      ]
+    }
+  ]
+}

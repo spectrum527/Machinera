@@ -1,0 +1,76 @@
+{
+  "id": "batpack",
+  "category": "batteries_packs",
+  "order": 100,
+  "title": "BatPack",
+  "summary": "Wearable Tier 1 (LV) power pack storing 60,000 EU (100 EU/t) that powers held tools and the Electric Boat.",
+  "icon": "mhera:batpack",
+  "tags": [
+    "batpack",
+    "pack",
+    "wearable battery"
+  ],
+  "item_bindings": [
+    "mhera:batpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:batpack> is a wearable Tier 1 (LV) battery pack with a 60,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "60,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 1 (LV)"
+            ],
+            [
+              "Transfer limit",
+              "100 EU/t"
+            ],
+            [
+              "Equip slot",
+              "Chest armor slot (or Curios back slot)"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:batbox#overview;BatBox>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:batpack",
+          "title": "BatPack recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Tool and boat power",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Automatically recharges compatible tools held in the main hand and offhand every tick.",
+            "Supplies the 4 EU/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
+            "Accepts trickle charging from a worn §<link;mhera:solar_helmet#overview;Solar Helmet> or §<link;mhera:static_boots#overview;Static Boots>."
+          ]
+        }
+      ]
+    }
+  ]
+}

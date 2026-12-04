@@ -1,0 +1,58 @@
+{
+  "id": "redstone_inverter_upgrade",
+  "category": "upgrades",
+  "order": 100,
+  "title": "红石信号反转升级",
+  "summary": "反转特定设备的红石触发极性，可让感应炉在无红石信号时保持预热，或让高级采矿机仅在通入红石信号时采掘。",
+  "icon": "mhera:redstone_inverter_upgrade",
+  "tags": [
+    "upgrade",
+    "redstone",
+    "inverter",
+    "induction_furnace",
+    "advanced_miner",
+    "红石信号反转升级",
+    "感应炉",
+    "高级采矿机"
+  ],
+  "item_bindings": [
+    "mhera:redstone_inverter_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "适用设备与极性变化",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:redstone_inverter_upgrade> 由 1 个拉杆与 4 张锡板合成（4 张致密锡板一次产出 9 枚），用于翻转支持红石控制机器的外部红石判定逻辑（只需安装 1 枚即生效）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "安装设备",
+            "默认红石行为（未安装）",
+            "安装反转升级后行为"
+          ],
+          "rows": [
+            [
+              "感应炉",
+              "需外接红石信号才维持空载保温预热",
+              "无红石信号时自动保持满温预热，通入红石信号反而停止保温"
+            ],
+            [
+              "高级采矿机（槽位 9）",
+              "无红石信号时运行，通入红石信号时停机",
+              "仅在接收红石信号时采矿，断开红石信号即停机"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:redstone_inverter_upgrade",
+          "title": "红石信号反转升级合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "liquid_heat_exchanger",
+  "category": "heat_steam",
+  "order": 50,
+  "title": "流体热交换机",
+  "summary": "将流体核反应堆产出的热冷却液还原为冷冷却液，并向正面释放最高 100 HU/t 热量。",
+  "icon": "mhera:liquid_heat_exchanger",
+  "tags": [
+    "liquid_heat_exchanger",
+    "hot_coolant",
+    "coolant",
+    "heat",
+    "hu",
+    "reactor",
+    "流体热交换机"
+  ],
+  "item_bindings": [
+    "mhera:liquid_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与换热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:liquid_heat_exchanger> 是流体模式 §<link;mhera:nuclear_reactor#overview;核反应堆> 的核心换热设备。它按需将 §<link;mhera:hot_coolant#overview;热冷却液> 还原为 §<link;mhera:coolant#overview;冷却液>，同时从正面导热口向紧贴的蒸汽机或斯特林发电机供应热量，无需消耗任何额外元件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "换热比例",
+              "1 mB 热冷却液 = 1 mB 冷却液 + 10 HU"
+            ],
+            [
+              "单台峰值通量",
+              "最高处理 10 mB/t 热冷却液，正面输出最高 100 HU/t"
+            ],
+            [
+              "内置储罐",
+              "2,000 mB 热冷却液输入罐，2,000 mB 冷却液输出罐"
+            ],
+            [
+              "自动排液面",
+              "背面（导热口对侧）每刻自动向外推送最多 1,000 mB 冷却液"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与流体核电回路",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:liquid_heat_exchanger",
+          "title": "流体热交换机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "仅在正面受热机器实际提取 HU 且输出罐有空余容量时才会冷却热冷却液；请保持背面冷却液回流至 §<link;mhera:reactor_fluid_port#overview;反应堆流体端口> 畅通，避免输出罐积满导致堆芯断冷。"
+          ]
+        }
+      ]
+    }
+  ]
+}

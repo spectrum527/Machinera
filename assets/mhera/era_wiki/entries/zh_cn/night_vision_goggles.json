@@ -1,0 +1,58 @@
+{
+  "id": "night_vision_goggles",
+  "category": "armor_vehicles",
+  "order": 200,
+  "title": "夜视镜",
+  "summary": "在光照不高于 7 的暗处自动消耗 200 EU 赋予 12 秒夜视效果的 1 级头戴设备，储电上限 200,000 EU。",
+  "icon": "mhera:night_vision_goggles",
+  "tags": [
+    "夜视镜",
+    "暗处照明",
+    "地下探索"
+  ],
+  "item_bindings": [
+    "mhera:night_vision_goggles"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:night_vision_goggles>用于矿洞与夜间作业。装备在头部槽位且玩家所处方块原始亮度 <= 7 时，若当前没有夜视效果，夜视镜会自动扣除 200 EU 并施加持续 240 刻（12 秒）的夜视状态。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "200,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 1 (LV) / 200 EU/t"
+            ],
+            [
+              "触发光照条件",
+              "所在地块最大原始亮度 <= 7"
+            ],
+            [
+              "单次触发耗电与时长",
+              "200 EU / 240 刻（12 秒，满电续航约 200 分钟）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:night_vision_goggles",
+          "title": "夜视镜合成配方"
+        }
+      ]
+    }
+  ]
+}

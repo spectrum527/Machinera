@@ -1,0 +1,91 @@
+{
+  "id": "gold_plate",
+  "category": "ores_metals_items",
+  "order": 80,
+  "title": "Gold processing, plates, and casings",
+  "summary": "Gold ore multiplication chain (yielding Tiny Pile of Silver Dust in the Thermal Centrifuge) along with plates, dense plates, and item casings.",
+  "icon": "mhera:gold_plate",
+  "tags": [
+    "gold plate",
+    "gold dust",
+    "ore washing"
+  ],
+  "item_bindings": [
+    "mhera:crushed_gold",
+    "mhera:purified_gold",
+    "mhera:gold_dust",
+    "mhera:small_gold_dust",
+    "mhera:gold_plate",
+    "mhera:dense_gold_plate",
+    "mhera:gold_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Macerating vanilla Gold Ore or Raw Gold yields two Crushed Gold Ore, which can be washed and centrifuged for extra metal yield plus Tiny Pile of Silver Dust before rolling into plates, dense plates, and casings for Gold Cables, Overclocked Heat Vents, MFE components, and Silver byproduct recovery."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Machine and condition",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Macerator",
+              "1x Gold Ore or Raw Gold",
+              "2x §<item;mhera:crushed_gold>"
+            ],
+            [
+              "Ore Washing Plant",
+              "1x Crushed Gold Ore + 100 mB Water",
+              "1x §<item;mhera:purified_gold>, 2x §<item;mhera:small_gold_dust>, 1x Stone Dust"
+            ],
+            [
+              "Thermal Centrifuge",
+              "1x Purified Crushed Gold Ore (min heat 2,000)",
+              "1x §<item;mhera:gold_dust>, 1x §<item;mhera:small_silver_dust>"
+            ],
+            [
+              "Forming",
+              "Metal Former (Rolling) and Compressor",
+              "§<item;mhera:gold_plate>, §<item;mhera:dense_gold_plate>, §<item;mhera:gold_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Gold processing items",
+          "items": [
+            {
+              "item": "mhera:crushed_gold"
+            },
+            {
+              "item": "mhera:purified_gold"
+            },
+            {
+              "item": "mhera:gold_dust"
+            },
+            {
+              "item": "mhera:small_gold_dust"
+            },
+            {
+              "item": "mhera:gold_plate"
+            },
+            {
+              "item": "mhera:dense_gold_plate"
+            },
+            {
+              "item": "mhera:gold_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

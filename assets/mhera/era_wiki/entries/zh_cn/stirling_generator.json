@@ -1,0 +1,75 @@
+{
+  "id": "stirling_generator",
+  "category": "eu_generators",
+  "order": 70,
+  "title": "斯特林发电机",
+  "summary": "通过正面热接口接收热源热量并按 2 HU = 1 EU 直接转化为电力的低压发电机。",
+  "icon": "mhera:stirling_generator",
+  "tags": [
+    "stirling_generator",
+    "heat",
+    "hu",
+    "eu",
+    "lv",
+    "斯特林发电机",
+    "热能发电"
+  ],
+  "item_bindings": [
+    "mhera:stirling_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:stirling_generator> 是连接热能体系与电网的 1 级（LV）换能设备。将其正面橙色方形导热口与任意热源设备的导热面面对面紧贴放置，即可按 2 HU 兑换 1 EU 的比例直接发电，无需经过水与蒸汽循环。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "1 级 (LV)，单刻电网单包最高输出 32 EU/p"
+            ],
+            [
+              "热电转换比",
+              "2 HU = 1 EU（单刻最多向相邻热源索取 100 HU，折合 50 EU）"
+            ],
+            [
+              "内置电缓存",
+              "1,000 EU"
+            ],
+            [
+              "朝向与端口",
+              "支持六个方向旋转；正面接热，全部六个面均可连接导线输电"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与配接说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:stirling_generator",
+          "title": "斯特林发电机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "常用搭配包括 §<link;mhera:solid_heat_generator#overview;固体加热机>（20 HU/t，产 10 EU/t）、§<link;mhera:fluid_heat_generator#overview;流体加热机>（20 至 40 HU/t，产 10 至 20 EU/t）以及流体核反应堆配套的 §<link;mhera:liquid_heat_exchanger#overview;流体热交换机>。",
+            "受限于 1 级电源每刻发出 1 个 32 EU 能量包的上限，若热源长期满额输入 100 HU/t（如流体热交换机），单台斯特林发电机实际并网输出上限为 32 EU/t；可将热源分流给多台设备或改走 §<link;mhera:steam_generator#overview;蒸汽机> 路线。"
+          ]
+        }
+      ]
+    }
+  ]
+}

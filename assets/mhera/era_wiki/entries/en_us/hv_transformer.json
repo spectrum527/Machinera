@@ -1,0 +1,77 @@
+{
+  "id": "hv_transformer",
+  "category": "transformers",
+  "order": 30,
+  "title": "HV-Transformer",
+  "summary": "Reversible transformer bridging Tier 4 (EV, 2,048 EU/p) and Tier 3 (HV, 512 EU/p) power lines.",
+  "icon": "mhera:hv_transformer",
+  "tags": [
+    "hv_transformer",
+    "transformer",
+    "step_down",
+    "step_up",
+    "voltage"
+  ],
+  "item_bindings": [
+    "mhera:hv_transformer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:hv_transformer> converts packets losslessly between Tier 4 (EV, 2,048 EU/p) and Tier 3 (HV, 512 EU/p). Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "High-voltage face (front)",
+              "Tier 4 (EV, 2,048 EU/p)"
+            ],
+            [
+              "Low-voltage faces (other 5)",
+              "Tier 3 (HV, 512 EU/p)"
+            ],
+            [
+              "Step-down throughput",
+              "2,048 EU/t (up to 4 x 512 EU/p) out the 5 low-voltage faces"
+            ],
+            [
+              "Step-up throughput",
+              "1 high-voltage packet per tick out the front face once buffered"
+            ],
+            [
+              "Internal buffer",
+              "4,096 EU"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_modes",
+      "title": "Crafting and operating modes",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:hv_transformer",
+          "title": "HV-Transformer crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Redstone-controlled (default): steps high voltage down when unpowered, and switches to step-up when powered by redstone.",
+            "Fixed Step down / Fixed Step up: toggle in the transformer GUI or sneak-right-click the block to lock its direction regardless of nearby redstone signals."
+          ]
+        }
+      ]
+    }
+  ]
+}

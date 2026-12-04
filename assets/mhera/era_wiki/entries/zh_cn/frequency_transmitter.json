@@ -1,0 +1,67 @@
+{
+  "id": "frequency_transmitter",
+  "category": "tools_weapons",
+  "order": 180,
+  "title": "遥控器",
+  "summary": "用于记录传送机坐标并在两台传送机之间建立配对连接的无线绑定工具。",
+  "icon": "mhera:frequency_transmitter",
+  "tags": [
+    "遥控器",
+    "传送机",
+    "坐标配对"
+  ],
+  "item_bindings": [
+    "mhera:frequency_transmitter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:frequency_transmitter>用于配对两台§<link;mhera:teleporter#overview;传送机>。手持遥控器右击第一台传送机记录其方块坐标，随后右击目标传送机即可建立两台设备间的坐标连接。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:frequency_transmitter"
+            ],
+            [
+              "能耗与耐久",
+              "无耗电、无耐久损耗"
+            ],
+            [
+              "绑定对象",
+              "§<link;mhera:teleporter#overview;传送机>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:frequency_transmitter",
+          "title": "遥控器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "配对要点",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "两台传送机完成频率链接后，需为出发端配备充足的高压储电设备并输入红石信号触发传送。",
+            "重新绑定其他站点时，对新的起始传送机再次右击覆盖旧坐标即可。"
+          ]
+        }
+      ]
+    }
+  ]
+}

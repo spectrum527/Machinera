@@ -1,0 +1,81 @@
+{
+  "id": "steel_item_pipes",
+  "category": "pipes_attachments",
+  "order": 40,
+  "title": "Steel item pipes",
+  "summary": "Steel-trimmed item transport pipes in 1, 4, 16, and 64-item batch sizes with 3-tick per-block transit.",
+  "icon": "mhera:steel_item_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "item",
+    "steel",
+    "钢制物品管道",
+    "物品管道"
+  ],
+  "item_bindings": [
+    "mhera:steel_item_pipe_tiny",
+    "mhera:steel_item_pipe_small",
+    "mhera:steel_item_pipe_medium",
+    "mhera:steel_item_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Specifications and compatibility",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Steel item pipes combine a matching Steel Fluid Pipe with a vanilla Hopper. They carry 1, 4, 16, or 64 items per batch at 3 ticks per block and use dark grey steel framing to stay visually distinct from bronze lines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pipe size",
+            "Capacity and pull batch",
+            "Transit time",
+            "Ingredients"
+          ],
+          "rows": [
+            [
+              "Tiny Steel Item Pipe",
+              "1 item",
+              "3 ticks/block",
+              "Tiny Steel Fluid Pipe + Hopper"
+            ],
+            [
+              "Small Steel Item Pipe",
+              "4 items",
+              "3 ticks/block",
+              "Small Steel Fluid Pipe + Hopper"
+            ],
+            [
+              "Medium Steel Item Pipe",
+              "16 items",
+              "3 ticks/block",
+              "Medium Steel Fluid Pipe + Hopper"
+            ],
+            [
+              "Large Steel Item Pipe",
+              "64 items",
+              "3 ticks/block",
+              "Large Steel Fluid Pipe + Hopper"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Interconnects directly with bronze item pipes on the same routed network and accepts both §<item;mhera:pipe_extraction_nozzle> and §<item;mhera:pipe_injection_nozzle> attachments.",
+            "Supports waterlogging and Wrench rotation; breaking a pipe drops any in-transit items and attached nozzles."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_item_pipe_large",
+          "title": "Large item pipe recipe"
+        }
+      ]
+    }
+  ]
+}

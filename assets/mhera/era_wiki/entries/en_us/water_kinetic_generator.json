@@ -1,0 +1,79 @@
+{
+  "id": "water_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 30,
+  "title": "Water Turbine",
+  "summary": "Submerged rotor turbine outputting a steady 150 to 400 KU/t in natural rivers and oceans.",
+  "icon": "mhera:water_kinetic_generator",
+  "tags": [
+    "water_kinetic_generator",
+    "water",
+    "turbine",
+    "ocean",
+    "river",
+    "ku"
+  ],
+  "item_bindings": [
+    "mhera:water_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and biome output tiers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:water_kinetic_generator> generates steady Kinetic Units (KU) out its front shaft when fitted with a Bronze, Iron, Steel, or Carbon rotor (Wood rotors are not accepted) whose swept disk is submerged in water. It incrementally traces loaded water to verify connection to a natural sea-level surface body spanning at least 64 columns and 16 blocks across."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Connected water body",
+            "Output (KU/t)",
+            "Equivalent EU/t (via Kinetic Generator)"
+          ],
+          "rows": [
+            [
+              "Artificial pool or unverified water",
+              "4 KU/t",
+              "1 EU/t"
+            ],
+            [
+              "Natural River or Frozen River",
+              "150 KU/t",
+              "37.5 EU/t"
+            ],
+            [
+              "Natural Ocean (all shallow variants)",
+              "300 KU/t",
+              "75 EU/t"
+            ],
+            [
+              "Natural Deep Ocean (all deep variants)",
+              "400 KU/t",
+              "100 EU/t"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting, rotor diameters, and wear",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:water_kinetic_generator",
+          "title": "Water Turbine crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Submerged disk diameters are 4 blocks for Bronze and Iron rotors, 6 blocks for Steel, and 8 blocks for Carbon. Every block in the disk must hold water with an empty collision shape and cannot overlap another Water Turbine's disk.",
+            "Can be oriented in any of the 6 directions, including vertically. All valid rotors produce the full biome KU/t and wear at a constant 1 durability per second, giving Carbon rotors 168 hours of continuous operation."
+          ]
+        }
+      ]
+    }
+  ]
+}

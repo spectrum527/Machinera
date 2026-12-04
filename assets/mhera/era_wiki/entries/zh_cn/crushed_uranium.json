@@ -1,0 +1,61 @@
+{
+  "id": "crushed_uranium",
+  "category": "ores_metals_items",
+  "order": 90,
+  "title": "粉碎与纯净铀矿石",
+  "summary": "粗铀通往铀同位素分离的必经中间体，经洗矿机水洗与 3,000 温标热能离心后分离出铀-235 与铀-238。",
+  "icon": "mhera:crushed_uranium",
+  "tags": [
+    "粉碎铀矿石",
+    "纯净的粉碎铀矿石",
+    "铀-235",
+    "洗矿"
+  ],
+  "item_bindings": [
+    "mhera:crushed_uranium",
+    "mhera:purified_uranium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "原版熔炉无法从铀矿中直接炼出裂变燃料。必须先将粗铀或铀矿石送入打粉机获得 2 份§<item;mhera:crushed_uranium>，经洗矿机洗涤为§<item;mhera:purified_uranium>，再送入温度达到 3,000 的热能离心机提取小撮铀-235 与铀-238。"
+        },
+        {
+          "type": "callout",
+          "style": "danger",
+          "title": "放射性防护提醒",
+          "text": "粉碎铀矿石与纯净粉碎铀矿石带有放射性，徒手拿取或存放背包时请穿戴全套四件防化装备，或放入防辐射容纳盒中转运。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "工序",
+            "输入与条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "打粉机",
+              "粗铀 ×1 或 铀矿石 ×1",
+              "§<item;mhera:crushed_uranium> ×2"
+            ],
+            [
+              "洗矿机",
+              "粉碎铀矿石 ×1 + 水 100 mB",
+              "§<item;mhera:purified_uranium> ×1 + §<item;mhera:small_lead_dust> ×2 + 石粉 ×1"
+            ],
+            [
+              "热能离心机",
+              "纯净的粉碎铀矿石 ×1（最低温度 3,000）",
+              "§<item;mhera:small_uranium_235> ×1 + §<item;mhera:uranium_238> ×6"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

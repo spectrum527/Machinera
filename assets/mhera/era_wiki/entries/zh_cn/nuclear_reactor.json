@@ -1,123 +1,103 @@
 {
   "id": "nuclear_reactor",
-  "category": "nuclear",
+  "category": "reactor_blocks",
   "order": 10,
-  "title": "核反应堆：核心原理、元件与安全规范",
-  "summary": "核辐射防护与铀燃料棒邻接增益，散热元件配平及 5×5×5 流体反应堆搭建。",
+  "title": "核反应堆",
+  "summary": "模块化裂变发电与供热核心，支持直出 EU 发电模式与 5×5×5 压力容器流体换热模式。",
   "icon": "mhera:nuclear_reactor",
-  "tags": ["nuclear", "reactor", "uranium", "vent", "exchanger", "coolant", "hazmat", "核电", "反应堆", "铀棒", "散热片", "热交换器", "辐射"],
+  "tags": [
+    "nuclear",
+    "reactor",
+    "eu",
+    "coolant",
+    "核反应堆",
+    "核电",
+    "流体反应堆"
+  ],
   "item_bindings": [
-    "mhera:nuclear_reactor",
-    "mhera:reactor_chamber",
-    "mhera:uranium_fuel_rod",
-    "mhera:dual_uranium_fuel_rod",
-    "mhera:quad_uranium_fuel_rod",
-    "mhera:mox_fuel_rod",
-    "mhera:heat_vent",
-    "mhera:advanced_heat_vent",
-    "mhera:reactor_heat_vent",
-    "mhera:overclocked_heat_vent",
-    "mhera:component_heat_vent",
-    "mhera:heat_exchanger",
-    "mhera:advanced_heat_exchanger",
-    "mhera:reactor_heat_exchanger",
-    "mhera:component_heat_exchanger",
-    "mhera:reactor_coolant_cell",
-    "mhera:triple_reactor_coolant_cell",
-    "mhera:sextuple_reactor_coolant_cell",
-    "mhera:reactor_plating",
-    "mhera:reactor_heat_plating",
-    "mhera:containment_reactor_plating",
-    "mhera:neutron_reflector",
-    "mhera:thick_neutron_reflector",
-    "mhera:iridium_neutron_reflector",
-    "mhera:containment_box",
-    "mhera:hazmat_helmet",
-    "mhera:hazmat_chestplate",
-    "mhera:hazmat_leggings",
-    "mhera:rubber_boots",
-    "mhera:reactor_vessel",
-    "mhera:reactor_access_hatch",
-    "mhera:reactor_fluid_port",
-    "mhera:reactor_redstone_port"
+    "mhera:nuclear_reactor"
   ],
   "sections": [
     {
-      "id": "radiation_safety",
-      "title": "辐射防护与熔毁红线",
+      "id": "overview",
+      "title": "概述与技术参数",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "浓缩铀核燃料、MOX 与钚等核材料及燃料棒均带强辐射，直接放在背包中会持续掉血。接触核材料前须备齐防护装备。"
+          "text": "§<item;mhera:nuclear_reactor> 是机电纪元核裂变系统的主控方块。单机自带 3 列×6 行共 18 格内部元件槽，六个相邻面每贴合 1 台 §<item;mhera:reactor_chamber> 可额外扩展 1 列（6 格），贴满 6 台时扩展至 9 列×6 行共 54 格。"
         },
-        {
-          "type": "bullets",
-          "items": [
-            "穿齐四件套防化装备：§<item;mhera:hazmat_helmet> 防化头盔 + §<item;mhera:hazmat_chestplate> 防化服 + §<item;mhera:hazmat_leggings> 防化裤 + §<item;mhera:rubber_boots> 橡胶靴，§c少穿任意一件都无法防辐射§r。",
-            "用 §<item;mhera:containment_box> §l防辐射容纳盒§r 存放和搬运放射性物品，盒内物品不会造成辐射伤害。"
-          ]
-        },
-        {
-          "type": "callout",
-          "style": "danger",
-          "title": "堆芯熔毁红线警告",
-          "text": "只要反应堆外壳热量达到耐热上限（默认 10,000），即便堆内无燃料且无红石信号，反应堆仍会立即熔毁爆炸！启用新布局前请确认外壳温度稳定在 0。"
-        }
-      ]
-    },
-    {
-      "id": "core_layout",
-      "title": "反应堆结构与铀燃料棒增益",
-      "blocks": [
         {
           "type": "paragraph",
-          "text": "单台 §<item;mhera:nuclear_reactor> 核反应堆开放 3 列共 18 格元件位；六个面每贴 1 个 §<item;mhera:reactor_chamber> 核反应仓多开 1 列，贴满 6 个达 9 列 54 格，导线可直接从反应仓取电。反应堆仅在§e通入红石信号§r时运行，每 20 刻（1 秒）结算一次发电与产热。"
+          "text": "反应堆以 20 游戏刻（1 秒）为一个反应周期。输入红石信号后，堆芯内的裂变燃料棒按邻接元件数量计算中子脉冲，同步产出电能与热量；断开红石信号后燃料棒停止裂变并暂停消耗耐久，内部散热片与热交换器仍会按周期继续导出残余堆热。"
         },
         {
-          "type": "bullets",
-          "items": [
-            "§a零风险入门测试§r：放置 1 根 §<item;mhera:uranium_fuel_rod> 燃料棒（铀）并紧挨 1 块散热片或反应堆散热片，通红石后稳定输出 §b5 EU/t§r，外壳温度保持 0。",
-            "§e邻接增益规律§r：两根单铀棒相邻或使用双联燃料棒时，输出升至 §b20 EU/t§r，每周期产热升至 24 点；单棒旁放中子反射板可翻倍至 10 EU/t（产热 12 点）。"
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "基础元件槽位",
+              "3×6（18 格），每接 1 台核反应仓增加 1 列，上限 9×6（54 格）"
+            ],
+            [
+              "结算周期",
+              "每 20 刻（1 秒）执行 1 次燃料脉冲与散热结算"
+            ],
+            [
+              "基础外壳耐热上限",
+              "10,000 点热量（可通过反应堆隔板增减）"
+            ],
+            [
+              "启停控制",
+              "接收红石信号时运行，无信号时停堆但保留散热"
+            ],
+            [
+              "发电模式输出",
+              "按堆内燃料棒脉冲实时向电网供给 EU/t（默认核电倍率 1.0）"
+            ],
+            [
+              "流体模式液槽",
+              "冷热冷却液槽各 10,000 mB，抑制直接 EU 输出"
+            ],
+            [
+              "熔毁阈值与爆炸上限",
+              "堆热达到耐热上限即触发熔毁，默认爆炸威力上限 45.0"
+            ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:nuclear_reactor",
-          "title": "核反应堆合成"
+          "title": "核反应堆合成配方"
         }
       ]
     },
     {
-      "id": "cooling_components",
-      "title": "散热片、热交换器与冷却单元",
+      "id": "modes",
+      "title": "直出供电与流体换热模式",
       "blocks": [
         {
-          "type": "table",
-          "headers": ["元件类别", "典型物品", "作用与限制"],
-          "rows": [
-            ["冷却单元", "10k / 30k / 60k 冷却单元", "吸收相邻燃料棒热量；吸满后再受热会直接销毁"],
-            ["散热片", "普通 / 高级 / 反应堆 / 超频 / 元件散热片", "将自身、堆壳或相邻元件热量散出；停堆后仍可给堆壳降温"],
-            ["热交换器", "普通 / 高级 / 反应堆 / 元件热交换器", "在堆壳与相邻元件间导热，将热量传向散热片"],
-            ["反应堆隔板", "普通 (+1,000) / 高热容 (+2,000) / 密封 (+500)", "提高反应堆外壳耐热上限（基础 10,000）"]
-          ]
+          "type": "paragraph",
+          "text": "未搭建外围压力容器时，核反应堆处于直出供电模式，导线可直接连接反应堆本体或任意相邻 §<item;mhera:reactor_chamber> 取电。堆内燃料棒每周期将产生的热量优先均分给四周相邻的储热元件，无相邻储热元件接收的热量直接累加至反应堆外壳。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在核反应堆六个面贴满 6 台核反应仓，并以堆芯为中心在外围第 2 格边界搭成完整的 5×5×5 空心 §<item;mhera:reactor_vessel> 外壳后，反应堆自动切换为流体模式。流体模式下直接电能输出降为 0，每周期由散热片散出的每 1 点热量会将 2 mB §<link;mhera:coolant#overview;冷却液> 转化为 2 mB §<link;mhera:hot_coolant#overview;热冷却液>；若冷槽余量不足或热槽已满，未能转化的热量将退回堆壳。"
         },
         {
           "type": "callout",
-          "style": "info",
-          "title": "5×5×5 流体模式反应堆",
-          "text": "贴满 6 个核反应仓后，外围留 1 格空腔并用核反应堆压力容器搭成 5×5×5 空心外壳，装入访问接口、流体接口与红石接口即转为流体模式，将堆热导入冷却液产出热冷却液，供流体热交换机与闭环蒸汽机组发电。"
+          "style": "danger",
+          "title": "外壳过热熔毁判定",
+          "text": "每到 20 刻结算点，只要反应堆当前外壳热量大于或等于耐热上限，即便堆内已取出燃料棒或已切断红石信号，反应堆仍会触发熔毁爆炸。爆炸基础威力为 10 加上堆内每节燃料单元附加的 2 点，再乘以所有隔板的衰减系数。"
         },
         {
-          "type": "item_showcase",
-          "title": "核反应堆核心元件",
+          "type": "bullets",
           "items": [
-            { "item": "mhera:nuclear_reactor", "label": "核反应堆" },
-            { "item": "mhera:reactor_chamber", "label": "核反应仓" },
-            { "item": "mhera:uranium_fuel_rod", "label": "燃料棒(铀)" },
-            { "item": "mhera:reactor_heat_vent", "label": "反应堆散热片" },
-            { "item": "mhera:heat_exchanger", "label": "热交换器" },
-            { "item": "mhera:sextuple_reactor_coolant_cell", "label": "60k 冷却单元" },
-            { "item": "mhera:containment_box", "label": "防辐射容纳盒" }
+            "流体模式下元件槽仅允许放入热量为 0 的全新储热元件，防止带热元件入堆引起瞬时温升。",
+            "拆掉相邻核反应仓导致列数缩减时，位于隐藏列内的元件会自动弹出到世界中。",
+            "自动化管道可通过反应堆或 §<link;mhera:reactor_access_hatch#overview;反应堆访问接口> 装入裂变燃料棒与增殖棒，并抽出枯竭燃料棒、§<item;mhera:re_enriched_uranium> 及蓄满 9,999 进度的 §<item;mhera:lithium_fuel_rod>。"
           ]
         }
       ]

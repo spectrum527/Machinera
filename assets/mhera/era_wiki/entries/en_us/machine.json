@@ -1,0 +1,66 @@
+{
+  "id": "machine",
+  "category": "components_rotors",
+  "order": 10,
+  "title": "Basic Machine Casing",
+  "summary": "Standard industrial frame crafted from eight Iron Plates and used in most Tier 1 and Tier 2 machines.",
+  "icon": "mhera:machine",
+  "tags": [
+    "basic machine casing",
+    "iron plate",
+    "frame"
+  ],
+  "item_bindings": [
+    "mhera:machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:machine> is crafted by arranging eight §<item;mhera:iron_plate> items in a ring and can also be placed as a metallic block. It forms the chassis of most standard generators and processing machines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:machine"
+            ],
+            [
+              "Hardness / blast resistance",
+              "2.0 / 10.0 (pickaxe required)"
+            ],
+            [
+              "Typical uses",
+              "Macerator, Extractor, Compressor, Electric Furnace, Metal Former, Pump, and heaters"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:machine",
+          "title": "Basic Machine Casing recipe"
+        }
+      ]
+    },
+    {
+      "id": "dismantle_note",
+      "title": "Machine dismantling caution",
+      "blocks": [
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Use a wrench on finished machines",
+          "text": "Mining placed Machinera machines with a pickaxe can drop a §<item;mhera:machine> instead of the machine itself. Use a §<link;mhera:wrench#overview;Wrench> or §<link;mhera:electric_wrench#overview;Electric Wrench> on the red center zone to recover machines intact."
+        }
+      ]
+    }
+  ]
+}

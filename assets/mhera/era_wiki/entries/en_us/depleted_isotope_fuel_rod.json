@@ -1,0 +1,79 @@
+{
+  "id": "depleted_isotope_fuel_rod",
+  "category": "reactor_components",
+  "order": 40,
+  "title": "Depleted isotope cell",
+  "summary": "Uranium breeder rod that absorbs 10,000 weighted neutron pulses from adjacent fuel rods to become Re-Enriched Uranium.",
+  "icon": "mhera:depleted_isotope_fuel_rod",
+  "tags": [
+    "nuclear",
+    "breeder",
+    "isotope",
+    "uranium",
+    "近衰变铀棒",
+    "增殖",
+    "重新浓缩的铀"
+  ],
+  "item_bindings": [
+    "mhera:depleted_isotope_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and breeding formula",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:depleted_isotope_fuel_rod> is crafted shapelessly from §<item;mhera:near_depleted_uranium> and Coal Dust. Unlike Lithium rods, it breeds at 0 hull heat and accelerates further at each 3,000-heat step until reaching 10,000 progress, where it transforms in place into §<item;mhera:re_enriched_uranium>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Radiation received (R)",
+              "Sum of cell counts of adjacent active fuel rods (1, 2, or 4 per rod)"
+            ],
+            [
+              "Progress per cycle",
+              "R * (1 + floor(hullHeat / 3,000))"
+            ],
+            [
+              "Completion threshold",
+              "10,000 progress, replaced in slot with Re-Enriched Uranium"
+            ],
+            [
+              "Neighbor effect",
+              "Adds +1 heat pulse to adjacent fuel rods without increasing EU/t"
+            ],
+            [
+              "Inventory radiation",
+              "None while unbred (Re-Enriched Uranium is radioactive)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:depleted_isotope_fuel_rod",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "breeding",
+      "title": "Temperature tiers and output use",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Each radiation point grants 1 progress at 0 to 2,999 heat, 2 at 3,000 to 5,999, 3 at 6,000 to 8,999, and 4 at 9,000 or above.",
+            "Finished §<item;mhera:re_enriched_uranium> can be extracted automatically and combined shapelessly with Coal Dust to craft a fresh §<item;mhera:uranium_fuel_rod>."
+          ]
+        }
+      ]
+    }
+  ]
+}

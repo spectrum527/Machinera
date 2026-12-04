@@ -1,0 +1,79 @@
+{
+  "id": "mv_transformer",
+  "category": "transformers",
+  "order": 20,
+  "title": "中压变压器",
+  "summary": "在 3 级 (HV, 512 EU/p) 与 2 级 (MV, 128 EU/p) 之间无损升降压转换的配电设备。",
+  "icon": "mhera:mv_transformer",
+  "tags": [
+    "mv_transformer",
+    "transformer",
+    "voltage",
+    "中压变压器",
+    "变压器",
+    "降压",
+    "升压"
+  ],
+  "item_bindings": [
+    "mhera:mv_transformer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "端口定义与电气参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mv_transformer> 用于连接 3 级 (HV, 512 EU/p) 与 2 级 (MV, 128 EU/p) 两级电网。无论处于降压还是升压状态，带特殊标记的正面固定为高压端，其余五个单点面固定为低压端。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "高压端（标记正面）",
+              "3 级 (HV, 512 EU/p)"
+            ],
+            [
+              "低压端（其余五面）",
+              "2 级 (MV, 128 EU/p)"
+            ],
+            [
+              "降压单刻最大吞吐",
+              "512 EU/t（4 × 128 EU/p）（每刻最多拆分为 4 包发出）"
+            ],
+            [
+              "升压单刻最大吞吐",
+              "五面汇总攒满 1 个高压包后，每刻从正面发出 1 包"
+            ],
+            [
+              "内置电缓存",
+              "1,024 EU"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_modes",
+      "title": "合成与三种变电模式",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:mv_transformer",
+          "title": "中压变压器合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "红石控制模式（默认）：未收到红石信号时执行降压（正面进电，其余五面发包）；收到红石信号时切换为升压（五面进电，正面发包）。",
+            "固定降压 / 固定升压模式：右键打开变压器界面点击模式按钮，或按住潜行键右键方块，即可锁定为不受周围红石干扰的固定降压或固定升压档。"
+          ]
+        }
+      ]
+    }
+  ]
+}

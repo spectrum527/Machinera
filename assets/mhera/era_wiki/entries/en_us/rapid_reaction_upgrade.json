@@ -1,0 +1,58 @@
+{
+  "id": "rapid_reaction_upgrade",
+  "category": "upgrades",
+  "order": 140,
+  "title": "Rapid reaction upgrade",
+  "summary": "Dedicated Chemical Reaction Pool upgrade (max 1) that enables two concurrent, independently selectable reaction channels.",
+  "icon": "mhera:rapid_reaction_upgrade",
+  "tags": [
+    "upgrade",
+    "chemical_reaction_pool",
+    "parallel",
+    "channel",
+    "快速反应升级",
+    "化学反应池",
+    "并行反应"
+  ],
+  "item_bindings": [
+    "mhera:rapid_reaction_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and dual-channel operation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an Advanced Circuit, two Electric Motors, two Heat Conductors, and four Copper Plates, the §<item;mhera:rapid_reaction_upgrade> installs into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). It adds a second clickable reaction arrow in the GUI so two reaction channels can share the active fluid tanks and item trays at the same time."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Host machine and limit",
+              "Chemical Reaction Pool dedicated slot (maximum 1)"
+            ],
+            [
+              "Reaction channels",
+              "Increases concurrent channels from 1 to 2"
+            ],
+            [
+              "Recipe selection",
+              "Run two copies of the same recipe for double throughput, or two distinct recipes side by side"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rapid_reaction_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

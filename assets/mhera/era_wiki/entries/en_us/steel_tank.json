@@ -1,0 +1,61 @@
+{
+  "id": "steel_tank",
+  "category": "tanks_boxes",
+  "order": 90,
+  "title": "Steel tank",
+  "summary": "Industrial passive fluid tank holding 128,000 mB (128 buckets), four times the capacity of Iron or Bronze Tanks.",
+  "icon": "mhera:steel_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "钢制流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:steel_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Built from four Steel Plates and four §<item;mhera:empty_cell> items, the §<item;mhera:steel_tank> stores 128,000 mB in one block, suited for distilled water, reactor coolant, hydrogen, and oxygen reserves."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Fluid capacity",
+              "128,000 mB (128 buckets)"
+            ],
+            [
+              "Upgrade slots",
+              "0 (extract using fluid pipe nozzles or pump attachments)"
+            ],
+            [
+              "Interaction",
+              "Supports bucket/cell exchange in world or GUI, plus the 6-face side access panel"
+            ],
+            [
+              "Relocation note",
+              "Stored fluid is not retained when broken; drain the tank before moving it"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_tank",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "glass_fibre_cable",
+  "category": "cables",
+  "order": 50,
+  "title": "Glass Fibre Cable",
+  "summary": "Top-tier IV (8,192 EU/p) trunk cable losing only 0.025 EU per block (1 EU per 40 blocks).",
+  "icon": "mhera:glass_fibre_cable",
+  "tags": [
+    "glass_fibre_cable",
+    "cable",
+    "iv",
+    "energium",
+    "foam"
+  ],
+  "item_bindings": [
+    "mhera:glass_fibre_cable",
+    "mhera:glass_fibre_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:glass_fibre_cable> is Machinera's lowest-loss, highest-voltage conductor. It handles Tier 5 (IV) packets up to 8,192 EU/p at 0.025 EU loss per block, never shocks entities, and accepts all 16 Painter dye colors."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 5 (IV), up to 8,192 EU/p"
+            ],
+            [
+              "Line loss",
+              "0.025 EU/block (0 EU lost up to 39 blocks under default rounding; 1 EU per 40 blocks)"
+            ],
+            [
+              "Safety and painting",
+              "Inherently shock-free; paintable in 16 colors to isolate parallel trunks"
+            ],
+            [
+              "Foamed variant",
+              "§<item;mhera:glass_fibre_foam_cable> via CF Sprayer, preserving dye and ratings"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and trunk wiring",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:glass_fibre_cable",
+          "title": "Glass Fibre Cable crafting recipe (crafts 6)"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Requires §<item;mhera:energium_dust> (crafted from 5 Redstone and 4 Diamond Dust) and Silver Dust from ore washing or thermal centrifugation.",
+            "Works equally well for collecting 1 EU/t solar arrays up to 39 blocks with zero rounded loss and for carrying multi-thousand EU/t nuclear or MFSU trunks."
+          ]
+        }
+      ]
+    }
+  ]
+}

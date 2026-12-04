@@ -1,0 +1,66 @@
+{
+  "id": "ejector_upgrade",
+  "category": "upgrades",
+  "order": 40,
+  "title": "Ejector upgrade",
+  "summary": "Automatically pushes finished items from machine output slots into adjacent inventories or pipes, with optional single-face binding.",
+  "icon": "mhera:ejector_upgrade",
+  "tags": [
+    "upgrade",
+    "ejector",
+    "item",
+    "automation",
+    "弹出升级",
+    "自动输出",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:ejector_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Direction binding and batch scaling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:ejector_upgrade> crafts from a Piston and four Tin Plates (or four Dense Tin Plates for 9 upgrades). By default it checks all six faces; Sneak+Right-clicking a block face binds the upgrade to that world direction, and Sneak+Right-clicking the same face again resets it to all faces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stack count in slot",
+            "Max items pushed per face (4^(min(4, n - 1)))"
+          ],
+          "rows": [
+            [
+              "1 upgrade",
+              "1 item"
+            ],
+            [
+              "2 upgrades",
+              "4 items"
+            ],
+            [
+              "3 upgrades",
+              "16 items"
+            ],
+            [
+              "4+ upgrades",
+              "64 items (full stack)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Besides electric processors and the Chemical Reaction Pool, placing one in slot 26 of an §<link;mhera:item_buffer#overview;Item Buffer> enables active front-face ejection of up to 16 items every 8 ticks."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:ejector_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

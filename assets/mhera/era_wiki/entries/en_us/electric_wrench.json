@@ -1,0 +1,76 @@
+{
+  "id": "electric_wrench",
+  "category": "tools_weapons",
+  "order": 60,
+  "title": "Electric Wrench",
+  "summary": "Tier 1 powered wrench holding 12,000 EU, spending 100 EU to rotate blocks and 1,000 EU to dismantle them.",
+  "icon": "mhera:electric_wrench",
+  "tags": [
+    "electric wrench",
+    "dismantle",
+    "rotate"
+  ],
+  "item_bindings": [
+    "mhera:electric_wrench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_wrench> uses the same blue-edge and red-center surface overlay as the bronze §<link;mhera:wrench#overview;Wrench> while running on EU instead of durability. Turning a block costs 100 EU, and dismantling via the red center zone costs 1,000 EU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "12,000 EU"
+            ],
+            [
+              "Charger tier",
+              "Tier 1 (LV)"
+            ],
+            [
+              "Transfer limit",
+              "250 EU/t"
+            ],
+            [
+              "Rotate cost (blue zone)",
+              "100 EU"
+            ],
+            [
+              "Dismantle cost (red center)",
+              "1,000 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_wrench",
+          "title": "Electric Wrench recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Operation notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "One full charge supports 12 block removals or 120 rotations.",
+            "Refuses to operate when stored EU is below the required cost, so a low battery cannot break a machine.",
+            "Works from the main hand, or from the offhand when the main hand is empty."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "bronze_boots",
+  "category": "armor_vehicles",
+  "order": 40,
+  "title": "Bronze Boots",
+  "summary": "Bronze feet armor providing 2 armor points and 195 durability.",
+  "icon": "mhera:bronze_boots",
+  "tags": [
+    "bronze boots",
+    "bronze armor",
+    "protection"
+  ],
+  "item_bindings": [
+    "mhera:bronze_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:bronze_boots> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Feet"
+            ],
+            [
+              "Armor points",
+              "2"
+            ],
+            [
+              "Durability",
+              "195"
+            ],
+            [
+              "Enchantability / repair item",
+              "9 / §<item;mhera:bronze_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_boots",
+          "title": "Bronze Boots recipe"
+        }
+      ]
+    }
+  ]
+}

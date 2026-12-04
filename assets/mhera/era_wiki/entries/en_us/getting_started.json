@@ -1,159 +1,115 @@
 {
   "id": "getting_started",
-  "category": "getting_started",
+  "category": "overview",
   "order": 10,
-  "title": "Getting started: rubber, tools, and first power",
-  "summary": "Starter progression from harvesting rubber and hand-crafting plates and cables to wiring a Generator, BatBox, and Macerator.",
-  "icon": "mhera:treetap",
-  "tags": ["getting_started", "rubber", "treetap", "forge_hammer", "cutter", "wrench", "generator", "starter", "early_game"],
-  "item_bindings": [
-    "mhera:treetap",
-    "mhera:electric_treetap",
-    "mhera:resin",
-    "mhera:rubber",
-    "mhera:rubber_log",
-    "mhera:rubber_sapling",
-    "mhera:forge_hammer",
-    "mhera:cutter",
-    "mhera:industrial_workbench",
-    "mhera:wrench",
-    "mhera:electric_wrench",
-    "mhera:iron_furnace",
-    "mhera:re_battery",
-    "mhera:machine",
-    "mhera:circuit",
-    "mhera:iron_plate",
-    "mhera:copper_plate",
-    "mhera:tin_plate",
-    "mhera:tin_casing"
+  "title": "Power grid basics and starter progression",
+  "summary": "Overview of Machinera EU packets, voltage tiers, line loss, rubber harvesting, and early machine progression.",
+  "icon": "mhera:wrench",
+  "tags": [
+    "getting_started",
+    "overview",
+    "eu",
+    "voltage",
+    "rubber",
+    "wrench",
+    "progression"
   ],
+  "item_bindings": [],
   "sections": [
     {
-      "id": "rubber",
-      "title": "Rubber trees and extracting rubber",
+      "id": "overview",
+      "title": "EU packets and voltage tiers",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Start by finding §bRubber Trees§r in forests, jungles, or plains. They have narrow trunks, a short leaf spire on top, and orange resin spots on the bark."
+          "text": "Machinera measures electricity in Energy Units (EU) and settles power across cables in discrete packets (EU/p). Each power source sends one or more packets per server tick. A cable's rating checks the size of each individual packet, so multiple low-voltage generators on one wire do not melt it even when their combined EU/t is high."
         },
         {
-          "type": "bullets",
-          "items": [
-            "Right-click orange resin spots with a §<item;mhera:treetap> Treetap to collect §<item;mhera:resin> Sticky Resin.",
-            "Keep a few rubber trees near your base for repeated tapping and replant saplings, since cables and components use plenty of rubber.",
-            "Smelt Sticky Resin in a furnace at §e1:1§r for early §<item;mhera:rubber> Rubber. Once you build an §<link;mhera:basic_machines#compressor_extractor;Extractor>, 1 Sticky Resin yields §a3 Rubber§r."
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:treetap",
-          "title": "Treetap recipe"
-        },
-        {
-          "type": "machine_recipe",
-          "machine": "mhera:extractor",
-          "machine_name": "Extractor",
-          "inputs": [
-            { "item": "mhera:resin", "count": 1 }
+          "type": "table",
+          "headers": [
+            "Voltage tier",
+            "Code",
+            "Max packet (EU/p)",
+            "Typical equipment"
           ],
-          "outputs": [
-            { "item": "mhera:rubber", "count": 3 }
-          ],
-          "energy_per_tick": 2,
-          "duration_ticks": 300,
-          "fluid_input": "",
-          "fluid_output": "",
-          "progress_style": "extract"
-        }
-      ]
-    },
-    {
-      "id": "hand_tools",
-      "title": "Hand metalwork: Forge Hammer and Cutter",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Early plates, item casings, and cables are crafted by hand using two tools that spend 1 durability per craft. An §<item;mhera:industrial_workbench> Industrial Workbench adds dedicated tool slots and 18 material storage slots."
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "§<item;mhera:forge_hammer> Forge Hammer: hammers 1 ingot into 1 plate, and 1 plate into 2 item casings (such as 1 Tin Plate into 2 Tin Item Casings).",
-            "§<item;mhera:cutter> Cutter: cuts 1 Copper Plate into 2 Copper Cables or 1 Tin Plate into 3 Tin Cables.",
-            "Bare cables shock nearby players and mobs while carrying power. Craft bare cable shapelessly with §<item;mhera:rubber> Rubber to insulate it with §ano extra line loss§r."
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:forge_hammer",
-          "title": "Forge Hammer recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:cutter",
-          "title": "Cutter recipe"
-        },
-        {
-          "type": "item_showcase",
-          "title": "Early hand tools",
-          "items": [
-            { "item": "mhera:forge_hammer", "label": "Forge Hammer" },
-            { "item": "mhera:cutter", "label": "Cutter" },
-            { "item": "mhera:industrial_workbench", "label": "Industrial Workbench" },
-            { "item": "mhera:wrench", "label": "Wrench", "target": "mhera:getting_started#starter_roadmap" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "first_power",
-      "title": "First Generator and BatBox",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Craft an §<item;mhera:re_battery> RE-Battery, an §<item;mhera:iron_furnace> Iron Furnace, and a §<item;mhera:generator> Generator in order. One piece of coal burns for 400 ticks (20 seconds) at §b10 EU/t§r for §e4,000 EU§r total."
-        },
-        {
-          "type": "callout",
-          "style": "tip",
-          "title": "Buffer power with a BatBox",
-          "text": "A Generator holds only 4,000 EU and keeps burning active coal even when full. Connect it to a 40,000 EU BatBox (the dotted face is the only output; the other five faces accept input)."
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:generator",
-          "title": "Generator recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:batbox",
-          "title": "BatBox recipe"
-        }
-      ]
-    },
-    {
-      "id": "starter_roadmap",
-      "title": "Starter progression",
-      "blocks": [
-        {
-          "type": "bullets",
-          "items": [
-            "§e1.§r Gather rubber, iron, copper, tin, lead, and coal, then craft a Forge Hammer, Cutter, and Insulated Copper Cables.",
-            "§e2.§r Connect a Generator through a BatBox to a §<link;mhera:basic_machines#macerator_furnace;Macerator> to double raw ore yield.",
-            "§e3.§r Macerate copper and tin into Bronze Dust, smelt Bronze Ingots, and craft a Wrench before moving any machine.",
-            "§e4.§r Add an Extractor (3x rubber), Electric Furnace, and Compressor, then move on to the §<link;mhera:basic_machines#metal_former;Metal Former> and §<link;mhera:power_grid#voltage_tiers;higher voltage tiers>."
+          "rows": [
+            [
+              "Tier 1 (Low)",
+              "LV",
+              "32",
+              "BatBox, Macerator, Extractor, Electric Furnace"
+            ],
+            [
+              "Tier 2 (Medium)",
+              "MV",
+              "128",
+              "CESU, Ore Washing Plant, Thermal Centrifuge"
+            ],
+            [
+              "Tier 3 (High)",
+              "HV",
+              "512",
+              "MFE, Kinetic Generator"
+            ],
+            [
+              "Tier 4 (Extreme)",
+              "EV",
+              "2,048",
+              "MFSU, Matter Fabricator, Replicator"
+            ],
+            [
+              "Tier 5 (IV)",
+              "IV",
+              "8,192",
+              "Glass Fibre Cable, EV-Transformer high side"
+            ]
           ]
         },
         {
           "type": "callout",
-          "style": "warning",
-          "title": "Do not mine machines with a pickaxe",
-          "text": "Breaking a machine with a pickaxe drops only a Basic Machine Casing and destroys the machine. Right-click the red center overlay with a Wrench to pick it up intact, or click a blue edge to rotate it."
+          "style": "danger",
+          "title": "Overvoltage and cable meltdown",
+          "text": "Sending a packet more than 1 EU above a cable's rating destroys the cable. Delivering a packet above a machine's voltage limit causes a 2.5-strength explosion. Step high voltage down through an §<link;mhera:lv_transformer#overview;LV-Transformer> or higher transformer, or install §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> inside the machine."
         },
         {
-          "type": "recipe",
-          "item": "mhera:wrench",
-          "title": "Wrench recipe"
+          "type": "image",
+          "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
+          "width": 240,
+          "height": 84,
+          "caption": "Typical EU layout: generators feed storage and transformers before reaching machines"
+        }
+      ]
+    },
+    {
+      "id": "rubber_and_tools",
+      "title": "Rubber harvesting and hand tools",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rubber Trees grow in forests and jungles, recognizable by their narrow leaf spire and orange resin spots along the trunk. Right-click an active resin spot with a §<link;mhera:treetap#overview;Treetap> to collect §<item;mhera:resin>. Smelting Sticky Resin in a furnace gives §<item;mhera:rubber> at a 1:1 ratio, while processing it in an §<link;mhera:extractor#overview;Extractor> yields 3 Rubber per resin."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;mhera:forge_hammer#overview;Forge Hammer>: flattens 1 metal ingot into 1 plate or 1 plate into 2 item casings in a crafting grid at 1 durability per craft.",
+            "§<link;mhera:cutter#overview;Cutter>: snips 1 Tin Plate into 3 Tin Cables or 1 Copper Plate into 2 Copper Cables. Combine bare cables shapelessly with Rubber to insulate them against electric shock.",
+            "§<link;mhera:wrench#overview;Wrench>: holding a Wrench highlights interactive zones on machines. Right-click the red center square to dismantle the machine intact, or right-click a blue edge strip to rotate its facing. Mining a machine with a pickaxe drops only a §<item;mhera:machine>."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starter_progression",
+      "title": "Early progression order",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Mine iron, copper, and tin, tap Rubber Trees, craft a Forge Hammer and Cutter, then build an §<item;mhera:re_battery>, an §<link;mhera:iron_furnace#overview;Iron Furnace>, and your first §<link;mhera:generator#overview;Generator>.",
+            "Wire the Generator through §<link;mhera:copper_cable#overview;Insulated Copper Cable> into a §<link;mhera:batbox#overview;BatBox>, then power a §<link;mhera:macerator#overview;Macerator> for double ore crushing and an §<link;mhera:extractor#overview;Extractor> for triple rubber yield.",
+            "Mix crushed copper and tin into Bronze Dust, craft a Wrench, and add an §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:compressor#overview;Compressor>, and §<link;mhera:metal_former#overview;Metal Former> to replace manual plate and cable crafting.",
+            "Scale power with a §<link;mhera:geo_generator#overview;Geothermal Generator> or §<link;mhera:kinetic_generator#overview;Kinetic Generator>, automate routing with §<link;mhera:bronze_item_pipes#overview;item pipes> and §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrades>, and advance toward §<link;mhera:nuclear_reactor#overview;nuclear reactors> and §<link;mhera:matter_generator#overview;UU-Matter production>."
+          ]
         }
       ]
     }

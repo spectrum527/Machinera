@@ -1,0 +1,92 @@
+{
+  "id": "copper_plate",
+  "category": "ores_metals_items",
+  "order": 60,
+  "title": "铜矿粉碎与板材外壳",
+  "summary": "原版铜矿的粉碎水洗与热能离心提纯链（离心副产小撮锡粉），涵盖板材、致密板与外壳型材。",
+  "icon": "mhera:copper_plate",
+  "tags": [
+    "铜板",
+    "铜粉",
+    "粉碎铜矿石",
+    "洗矿"
+  ],
+  "item_bindings": [
+    "mhera:crushed_copper",
+    "mhera:purified_copper",
+    "mhera:copper_dust",
+    "mhera:small_copper_dust",
+    "mhera:copper_plate",
+    "mhera:dense_copper_plate",
+    "mhera:copper_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将原版铜矿石或粗铜送入打粉机可得 2 份粉碎铜矿石，再依次经过洗矿机与热能离心机可额外回收本金属小撮粉与异种金属副产物，并可加工为板材、致密板与外壳用于低压导线与线圈，以及热传导器、铜锅炉与青铜配粉。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "工序",
+            "输入与条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "打粉机",
+              "1 份粗铜或铜矿石",
+              "§<item;mhera:crushed_copper> ×2"
+            ],
+            [
+              "洗矿机",
+              "粉碎铜矿石 + 100 mB 水",
+              "§<item;mhera:purified_copper> ×1 + §<item;mhera:small_copper_dust> ×2 + 石粉 ×1"
+            ],
+            [
+              "热能离心机",
+              "纯净粉碎铜矿石（最低温度 500）",
+              "§<item;mhera:copper_dust> ×1 + §<item;mhera:small_tin_dust> ×1"
+            ],
+            [
+              "成型与压密",
+              "铜锭碾压成板；9 板压制致密板；1 板碾压 2 外壳",
+              "§<item;mhera:copper_plate> / §<item;mhera:dense_copper_plate> / §<item;mhera:copper_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "铜系加工产物",
+          "items": [
+            {
+              "item": "mhera:crushed_copper"
+            },
+            {
+              "item": "mhera:purified_copper"
+            },
+            {
+              "item": "mhera:copper_dust"
+            },
+            {
+              "item": "mhera:small_copper_dust"
+            },
+            {
+              "item": "mhera:copper_plate"
+            },
+            {
+              "item": "mhera:dense_copper_plate"
+            },
+            {
+              "item": "mhera:copper_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

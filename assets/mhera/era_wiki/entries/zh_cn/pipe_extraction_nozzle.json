@@ -1,0 +1,62 @@
+{
+  "id": "pipe_extraction_nozzle",
+  "category": "pipes_attachments",
+  "order": 50,
+  "title": "管道抽吸嘴",
+  "summary": "通用物品与流体管道主动抽入配件，按宿主管道原生速率从多侧相邻容器提取资源。",
+  "icon": "mhera:pipe_extraction_nozzle",
+  "tags": [
+    "logistics",
+    "nozzle",
+    "extraction",
+    "pipe",
+    "管道抽吸嘴",
+    "抽吸",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pipe_extraction_nozzle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "安装方式与工作规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pipe_extraction_nozzle> 同时兼容物品管道与流体管道，无需消耗电能。手持抽吸嘴对准管道连接机器或容器的支臂（或对应朝向面）右击即可装上；同一节管道可在不同侧面安装多个抽吸嘴实现多源汇流，但不可安装在两节同类型管道相连的接口之间。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用管道",
+              "所有青铜/钢制物品管道与流体管道"
+            ],
+            [
+              "抽吸速率",
+              "继承所在管道的原生上限（物品 1/4/16/64 个，流体 20 至 480 mB/t）"
+            ],
+            [
+              "防倒灌保护",
+              "禁止该侧向邻格输出，并阻止相邻机器的抽入升级反向从该侧抽回资源"
+            ],
+            [
+              "拆卸工具",
+              "手持撬棍右击对应支臂即可无损取下"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_extraction_nozzle",
+          "title": "管道抽吸嘴合成配方"
+        }
+      ]
+    }
+  ]
+}

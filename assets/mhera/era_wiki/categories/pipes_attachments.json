@@ -1,0 +1,10 @@
+{
+  "id": "pipes_attachments",
+  "parent": "logistics_upgrades",
+  "order": 10,
+  "icon": "mhera:bronze_item_pipe_medium",
+  "title": {
+    "zh_cn": "管道与分流设备",
+    "en_us": "Pipes, attachments, and routing machines"
+  }
+}

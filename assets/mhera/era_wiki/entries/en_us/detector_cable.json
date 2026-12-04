@@ -1,0 +1,67 @@
+{
+  "id": "detector_cable",
+  "category": "cables",
+  "order": 60,
+  "title": "EU-Detector Cable",
+  "summary": "Tier 5 (8,192 EU/p) sensor cable that emits a strength-15 redstone signal while EU flows through it.",
+  "icon": "mhera:detector_cable",
+  "tags": [
+    "detector_cable",
+    "cable",
+    "redstone",
+    "sensor",
+    "iv"
+  ],
+  "item_bindings": [
+    "mhera:detector_cable",
+    "mhera:detector_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:detector_cable> is a Tier 5 (IV) inline current sensor. Whenever EU packets actively pass through the block, it lights up and emits a strength-15 redstone signal to adjacent blocks until current stops."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 5 (IV), up to 8,192 EU/p, shock-free"
+            ],
+            [
+              "Line loss",
+              "0.5 EU/block"
+            ],
+            [
+              "Redstone polling",
+              "Updates every 32 ticks (1.6 seconds); emits signal 15 when active"
+            ],
+            [
+              "Foamed variant",
+              "§<item;mhera:detector_foam_cable> via CF Sprayer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting recipe",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:detector_cable",
+          "title": "EU-Detector Cable crafting recipe"
+        }
+      ]
+    }
+  ]
+}

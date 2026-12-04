@@ -1,0 +1,149 @@
+{
+  "id": "mox_fuel_rod",
+  "category": "reactor_components",
+  "order": 20,
+  "title": "燃料棒(MOX)系列",
+  "summary": "寿命 10,000 周期的高温增效钚铀混合燃料棒，发电量随反应堆外壳温度比线性提升至最高 5 倍。",
+  "icon": "mhera:mox_fuel_rod",
+  "tags": [
+    "nuclear",
+    "mox",
+    "plutonium",
+    "fuel_rod",
+    "MOX燃料棒",
+    "高温反应堆",
+    "枯竭MOX"
+  ],
+  "item_bindings": [
+    "mhera:mox_fuel_rod",
+    "mhera:dual_mox_fuel_rod",
+    "mhera:quad_mox_fuel_rod",
+    "mhera:depleted_mox_fuel_rod",
+    "mhera:depleted_dual_mox_fuel_rod",
+    "mhera:depleted_quad_mox_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "热态倍率机制与规格表",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mox_fuel_rod>、§<item;mhera:dual_mox_fuel_rod> 与 §<item;mhera:quad_mox_fuel_rod> 以钚铀混合氧化物为裂变装料，寿命为 10,000 个反应周期（10,000 秒）。其每周期产热公式与同规格铀棒一致，均为 2×C×P×(P+1)，未防护携带同样造成 200 刻（等级 100）辐射。"
+        },
+        {
+          "type": "paragraph",
+          "text": "直出供电模式下，MOX 燃料棒的输出功率随反应堆当前外壳热量（heat）占耐热上限（maxHeat）的比例线性增长，计算式为 5×C×P×(1 + 4×heat/maxHeat) EU/t。堆温为 0 时倍率是 1.0 倍，堆温维持在 50% 上限时升至 3.0 倍，维持在 85% 上限时可达 4.4 倍；流体模式下电能输出被抑制且产热不变，因此高温控堆仅对直出供电模式有效。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "燃料棒规格",
+            "孤立产热/秒",
+            "0% 堆温发电",
+            "50% 堆温发电",
+            "85% 堆温发电",
+            "耗尽产物"
+          ],
+          "rows": [
+            [
+              "燃料棒(MOX)",
+              "4 热/周期",
+              "5 EU/t",
+              "15 EU/t",
+              "22 EU/t",
+              "燃料棒 (枯竭MOX)"
+            ],
+            [
+              "双联燃料棒(MOX)",
+              "24 热/周期",
+              "20 EU/t",
+              "60 EU/t",
+              "88 EU/t",
+              "双联燃料棒(枯竭MOX)"
+            ],
+            [
+              "四联燃料棒(MOX)",
+              "96 热/周期",
+              "60 EU/t",
+              "180 EU/t",
+              "264 EU/t",
+              "四联燃料棒(枯竭MOX)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_recycling",
+      "title": "装罐制作与钚回收",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "固体装罐机 / 装罐机",
+          "inputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            },
+            {
+              "item": "mhera:mox",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:mox_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "progress_style": "arrow"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:dual_mox_fuel_rod",
+          "title": "双联燃料棒(MOX)合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quad_mox_fuel_rod",
+          "title": "四联燃料棒(MOX)合成配方"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "预热堆壳注意事项",
+          "text": "运行高温 MOX 反应堆时，严禁安装反应堆散热片、超频散热片或与外壳导热的热交换器，否则它们会不断抽走外壳热量导致倍率回落，甚至因超频散热片过载烧毁而破坏热平衡；应改用元件散热片与元件热交换器在元件内部消化当期产热。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "枯竭燃料棒输入",
+            "热能离心机最低热量",
+            "离心产物"
+          ],
+          "rows": [
+            [
+              "燃料棒 (枯竭MOX)",
+              "5,000",
+              "3×钚 + 1×小撮钚 + 1×铁粉"
+            ],
+            [
+              "双联燃料棒(枯竭MOX)",
+              "5,000",
+              "6×钚 + 2×小撮钚 + 3×铁粉"
+            ],
+            [
+              "四联燃料棒(枯竭MOX)",
+              "5,000",
+              "12×钚 + 4×小撮钚 + 7×铁粉"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

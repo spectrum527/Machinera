@@ -1,123 +1,103 @@
 {
   "id": "nuclear_reactor",
-  "category": "nuclear",
+  "category": "reactor_blocks",
   "order": 10,
-  "title": "Nuclear reactors: core layout, cooling, and safety",
-  "summary": "Radiation protection, fuel rod adjacency bonuses, heat vents, exchangers, coolant cells, and 5x5x5 fluid reactors.",
+  "title": "Nuclear reactor",
+  "summary": "Modular fission core that generates EU directly or heats coolant inside a 5x5x5 pressure vessel.",
   "icon": "mhera:nuclear_reactor",
-  "tags": ["nuclear", "reactor", "uranium", "vent", "exchanger", "coolant", "hazmat", "radiation"],
+  "tags": [
+    "nuclear",
+    "reactor",
+    "eu",
+    "coolant",
+    "核反应堆",
+    "核电",
+    "流体反应堆"
+  ],
   "item_bindings": [
-    "mhera:nuclear_reactor",
-    "mhera:reactor_chamber",
-    "mhera:uranium_fuel_rod",
-    "mhera:dual_uranium_fuel_rod",
-    "mhera:quad_uranium_fuel_rod",
-    "mhera:mox_fuel_rod",
-    "mhera:heat_vent",
-    "mhera:advanced_heat_vent",
-    "mhera:reactor_heat_vent",
-    "mhera:overclocked_heat_vent",
-    "mhera:component_heat_vent",
-    "mhera:heat_exchanger",
-    "mhera:advanced_heat_exchanger",
-    "mhera:reactor_heat_exchanger",
-    "mhera:component_heat_exchanger",
-    "mhera:reactor_coolant_cell",
-    "mhera:triple_reactor_coolant_cell",
-    "mhera:sextuple_reactor_coolant_cell",
-    "mhera:reactor_plating",
-    "mhera:reactor_heat_plating",
-    "mhera:containment_reactor_plating",
-    "mhera:neutron_reflector",
-    "mhera:thick_neutron_reflector",
-    "mhera:iridium_neutron_reflector",
-    "mhera:containment_box",
-    "mhera:hazmat_helmet",
-    "mhera:hazmat_chestplate",
-    "mhera:hazmat_leggings",
-    "mhera:rubber_boots",
-    "mhera:reactor_vessel",
-    "mhera:reactor_access_hatch",
-    "mhera:reactor_fluid_port",
-    "mhera:reactor_redstone_port"
+    "mhera:nuclear_reactor"
   ],
   "sections": [
     {
-      "id": "radiation_safety",
-      "title": "Radiation protection and meltdown limit",
+      "id": "overview",
+      "title": "Overview and specifications",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Enriched Uranium, MOX, plutonium, and fuel rods deal continuous radiation damage when carried loose in your inventory. Equip full protection before handling nuclear items."
+          "text": "The §<item;mhera:nuclear_reactor> is the central controller of Machinera nuclear power generation. A standalone core provides a 3x6 grid (18 component slots), and each adjacent §<item;mhera:reactor_chamber> placed against one of its six faces unlocks one additional column up to 9x6 (54 slots)."
         },
-        {
-          "type": "bullets",
-          "items": [
-            "Wear all four pieces together: §<item;mhera:hazmat_helmet> Scuba Helmet, §<item;mhera:hazmat_chestplate> Hazmat Suit, §<item;mhera:hazmat_leggings> Hazmat Suit Leggings, and §<item;mhera:rubber_boots> Rubber Boots. §cMissing any piece leaves you unprotected.§r",
-            "Keep radioactive items inside a §<item;mhera:containment_box> Containment Box to block radiation in your inventory."
-          ]
-        },
-        {
-          "type": "callout",
-          "style": "danger",
-          "title": "Meltdown threshold",
-          "text": "If hull heat reaches its limit (10,000 by default), the reactor melts down and explodes even with no fuel inside and no redstone signal. Confirm that hull heat stays at 0 before leaving a layout unattended."
-        }
-      ]
-    },
-    {
-      "id": "core_layout",
-      "title": "Reactor size and fuel rod bonuses",
-      "blocks": [
         {
           "type": "paragraph",
-          "text": "A standalone §<item;mhera:nuclear_reactor> Nuclear Reactor has 3 columns (18 slots). Each §<item;mhera:reactor_chamber> Reactor Chamber placed against its six faces adds 1 column (up to 9 columns or 54 slots), and cables attached to any chamber can draw EU. Reactors run only while receiving a §eredstone signal§r and cycle once every 20 ticks (1 second)."
+          "text": "The core evaluates fuel fission, heat transfer, and cooling once every 20 game ticks (1 second). Applying a redstone signal starts fission; removing the signal pauses fuel consumption and EU output while installed vents and heat exchangers continue cooling the hull."
         },
         {
-          "type": "bullets",
-          "items": [
-            "§aSafe starter test§r: place 1 §<item;mhera:uranium_fuel_rod> Fuel Rod (Uranium) next to 1 Heat Vent or Reactor Heat Vent and apply redstone for §b5 EU/t§r at 0 hull heat.",
-            "§eAdjacency bonus§r: two adjacent single rods (or one Dual Fuel Rod) produce §b20 EU/t§r and 24 heat per cycle. A neighboring Neutron Reflector doubles a single rod to 10 EU/t (12 heat per cycle)."
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Base component grid",
+              "3x6 (18 slots), +1 column per chamber up to 9x6 (54 slots)"
+            ],
+            [
+              "Reaction cycle",
+              "20 ticks (1 second) per component evaluation"
+            ],
+            [
+              "Base hull heat limit",
+              "10,000 heat (modified by installed reactor platings)"
+            ],
+            [
+              "Redstone control",
+              "Active with redstone signal; vents continue cooling while off"
+            ],
+            [
+              "Electric mode output",
+              "Continuous EU/t scaled by fuel pulses (default multiplier 1.0)"
+            ],
+            [
+              "Fluid mode tanks",
+              "10,000 mB cold coolant and 10,000 mB hot coolant; 0 EU/t output"
+            ],
+            [
+              "Meltdown cap",
+              "Triggers at hull heat >= maxHeat; default server explosion cap 45.0"
+            ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:nuclear_reactor",
-          "title": "Nuclear Reactor recipe"
+          "title": "Crafting recipe"
         }
       ]
     },
     {
-      "id": "cooling_components",
-      "title": "Vents, exchangers, and coolant cells",
+      "id": "modes",
+      "title": "Electric and fluid operating modes",
       "blocks": [
         {
-          "type": "table",
-          "headers": ["Category", "Components", "Function and limits"],
-          "rows": [
-            ["Coolant Cells", "10k / 30k / 60k Coolant Cells", "Absorb heat from adjacent rods; destroyed if heated past capacity"],
-            ["Heat Vents", "Standard / Advanced / Reactor / Overclocked / Component", "Vent heat from themselves, the hull, or neighbors; keep cooling when off"],
-            ["Heat Exchangers", "Standard / Advanced / Reactor / Component", "Move heat between components and the hull toward vents"],
-            ["Reactor Plating", "Standard (+1,000) / Heat-Cap (+2,000) / Containment (+500)", "Raises the hull heat cap above the 10,000 base"]
-          ]
+          "type": "paragraph",
+          "text": "Without an outer pressure shell, the reactor runs in electric mode. Cables can draw EU from the core block or from any attached §<item;mhera:reactor_chamber>. During each cycle, fuel rods split their generated heat evenly across adjacent heat-storing components, and any heat with no adjacent receiver goes straight into the reactor hull."
+        },
+        {
+          "type": "paragraph",
+          "text": "Surrounding a 6-chamber reactor with a complete 5x5x5 hollow shell of §<item;mhera:reactor_vessel> and reactor port blocks switches the core into fluid mode. Direct EU generation stops, and every 1 heat removed by vents converts 2 mB of §<link;mhera:coolant#overview;Coolant> into 2 mB of §<link;mhera:hot_coolant#overview;Hot Coolant>. Any vented heat that cannot be absorbed because cold coolant is missing or the hot tank is full returns to the hull."
         },
         {
           "type": "callout",
-          "style": "info",
-          "title": "5x5x5 fluid nuclear reactor",
-          "text": "Enclose a 6-chamber reactor inside a hollow 5x5x5 Reactor Pressure Vessel shell (leaving a 3x3x3 space inside) with Access, Fluid, and Redstone Ports. Reactor heat converts Coolant into Hot Coolant for a Liquid Heat Exchanger and closed-loop Steam Turbine."
+          "style": "danger",
+          "title": "Hull meltdown condition",
+          "text": "If hull heat reaches or exceeds the hull limit at the end of a 20-tick cycle, the reactor melts down even when unpowered or empty of fuel. Raw explosion power starts at 10 plus 2 per installed fuel cell, multiplied by the attenuation factor of each installed plating."
         },
         {
-          "type": "item_showcase",
-          "title": "Nuclear components",
+          "type": "bullets",
           "items": [
-            { "item": "mhera:nuclear_reactor", "label": "Nuclear Reactor" },
-            { "item": "mhera:reactor_chamber", "label": "Reactor Chamber" },
-            { "item": "mhera:uranium_fuel_rod", "label": "Fuel Rod (Uranium)" },
-            { "item": "mhera:reactor_heat_vent", "label": "Reactor Heat Vent" },
-            { "item": "mhera:heat_exchanger", "label": "Heat Exchanger" },
-            { "item": "mhera:sextuple_reactor_coolant_cell", "label": "60k Coolant Cell" },
-            { "item": "mhera:containment_box", "label": "Containment Box" }
+            "Fluid mode rejects pre-heated cooling components so only undamaged (0-heat) heat-storing parts can enter the grid.",
+            "Removing a reactor chamber drops any components stored in the newly hidden column into the world.",
+            "Item automation inserts fresh fuel or breeder rods and extracts depleted rods, §<item;mhera:re_enriched_uranium>, or §<item;mhera:lithium_fuel_rod> stacks that have reached 9,999 progress."
           ]
         }
       ]

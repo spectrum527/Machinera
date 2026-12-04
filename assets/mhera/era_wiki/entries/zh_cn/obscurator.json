@@ -1,0 +1,71 @@
+{
+  "id": "obscurator",
+  "category": "tools_weapons",
+  "order": 210,
+  "title": "拟态板",
+  "summary": "可将建筑泡沫墙伪装成 24 种常见建筑方块外观的 2 级电动涂装工具，容量 100,000 EU，单次耗电 1,000 EU。",
+  "icon": "mhera:obscurator",
+  "tags": [
+    "拟态板",
+    "伪装墙",
+    "建筑泡沫墙"
+  ],
+  "item_bindings": [
+    "mhera:obscurator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:obscurator>用于将已固化的§<link;mhera:foam_wall#overview;建筑泡沫墙>伪装成周围环境材质。按住潜行键右击支持的样本方块可记录其纹理（不耗电），站立右击泡沫墙或已伪装墙面即可消耗 1,000 EU 应用该外观。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "100,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 2 (MV) / 250 EU/t"
+            ],
+            [
+              "潜行取样耗电",
+              "0 EU"
+            ],
+            [
+              "单次伪装耗电",
+              "1,000 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:obscurator",
+          "title": "拟态板合成配方"
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "支持的拟态材质",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "支持采样石头、圆石与深板岩；石砖、红砖块与磨制安山岩；末地石、砂岩与 6 种主世界木板；铜铁金块与石英块，下界岩、下界砖块与黑曜石，以及机电纪元的§<item;mhera:basalt>、§<item;mhera:rubber_planks>与§<item;mhera:reinforced_stone>。",
+            "水和熔岩外观可通过手持水片或熔岩片直接点击泡沫墙应用；伪装墙挖掘后掉落白色建筑泡沫墙。"
+          ]
+        }
+      ]
+    }
+  ]
+}

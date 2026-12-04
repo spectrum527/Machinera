@@ -1,0 +1,33 @@
+{
+  "id": "hydration_cell",
+  "category": "fluids_cells",
+  "order": 200,
+  "title": "Hydration Cell",
+  "summary": "Agricultural irrigation cell that restores a Crop Stick plot to 200 hydration, sets underlying farmland moisture to 7, and returns an empty Universal Fluid Cell.",
+  "icon": "mhera:hydration_cell",
+  "tags": [
+    "hydration cell",
+    "irrigation",
+    "crop-matron"
+  ],
+  "item_bindings": [
+    "mhera:hydration_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:hydration_cell> is crafted from a universal water cell for crop care. Applying it by hand or inside a §<link;mhera:cropmatron#overview;Crop-Matron> raises a plot's hydration to 200, saturates farmland below to moisture level 7, and returns an empty §<item;mhera:fluid_cell>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:hydration_cell",
+          "title": "Hydration Cell recipe"
+        }
+      ]
+    }
+  ]
+}

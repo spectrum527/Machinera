@@ -1,0 +1,78 @@
+{
+  "id": "reactor_access_hatch",
+  "category": "reactor_blocks",
+  "order": 40,
+  "title": "Reactor access hatch",
+  "summary": "Pressure vessel port that exposes the 54-slot core grid to players and item automation.",
+  "icon": "mhera:reactor_access_hatch",
+  "tags": [
+    "nuclear",
+    "hatch",
+    "automation",
+    "访问接口",
+    "反应堆接口",
+    "换料"
+  ],
+  "item_bindings": [
+    "mhera:reactor_access_hatch"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and automation rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:reactor_access_hatch> replaces any §<item;mhera:reactor_vessel> block in a 5x5x5 fluid reactor shell. While the shell is intact, players can open the reactor menu from the hatch and item pipes or hoppers can exchange fuel rods through it."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Mapped inventory",
+              "All 54 core component slots (indices 0 to 53)"
+            ],
+            [
+              "Slot stack limit",
+              "1 per slot for reactor components, up to 64 for Heatpacks"
+            ],
+            [
+              "Automated insertion",
+              "Fresh Uranium and MOX rods, Depleted Isotope Cells, and Lithium rods"
+            ],
+            [
+              "Automated extraction",
+              "Depleted Uranium/MOX rods, Re-Enriched Uranium, and 9,999-wear Lithium rods"
+            ],
+            [
+              "Side access control",
+              "Respects face input/output permissions on both the hatch and core"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_access_hatch",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Usage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Opening the 5x5x5 pressure shell detaches the hatch inventory view until the shell is sealed again.",
+            "Vents, heat exchangers, reflectors, and platings are ignored by automated extraction, so pipes can swap spent fuel rods without pulling cooling hardware."
+          ]
+        }
+      ]
+    }
+  ]
+}

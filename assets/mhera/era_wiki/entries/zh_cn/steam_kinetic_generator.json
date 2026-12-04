@@ -1,0 +1,74 @@
+{
+  "id": "steam_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 40,
+  "title": "蒸汽动能发生机",
+  "summary": "装入蒸汽涡轮后将蒸汽（200 KU/t）或过热蒸汽（400 KU/t）转化为动能的涡轮设备。",
+  "icon": "mhera:steam_kinetic_generator",
+  "tags": [
+    "steam_kinetic_generator",
+    "steam",
+    "superheated_steam",
+    "turbine",
+    "ku",
+    "蒸汽动能发生机",
+    "蒸汽涡轮"
+  ],
+  "item_bindings": [
+    "mhera:steam_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与运行参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steam_kinetic_generator> 在内部槽位装入 1 个 §<link;mhera:steam_turbine#overview;蒸汽涡轮> 后，可消耗普通蒸汽或过热蒸汽，由正面传动轴向 §<link;mhera:kinetic_generator#overview;动能发电机> 输出动能，装入的蒸汽涡轮不会损耗耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "输入工质 (100 mB/t)",
+            "动能输出",
+            "折合发电",
+            "副产物与排出方向"
+          ],
+          "rows": [
+            [
+              "蒸汽 (mhera:steam)",
+              "200 KU/t",
+              "50 EU/t",
+              "每 10 刻产 1 mB 蒸馏水（底部自动排出）"
+            ],
+            [
+              "过热蒸汽 (mhera:superheated_steam)",
+              "400 KU/t",
+              "100 EU/t",
+              "背面排 90 mB/t 普通蒸汽；每 10 刻底部排 1 mB 蒸馏水"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与多级串联说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_kinetic_generator",
+          "title": "蒸汽动能发生机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "内置输入储罐、底部蒸馏水储罐与背面低压蒸汽副产储罐容量均为 10,000 mB。",
+            "通入过热蒸汽时，机器背面（与动能输出面相反的一侧）必须紧贴具备流体接收能力的方块（如流体管道、储罐、冷凝机或第二台蒸汽动能发生机），否则涡轮会因背压阻塞停机。",
+            "两级串联方案：第一台通入 100 mB/t 过热蒸汽产出 400 KU/t（100 EU/t），背面排出的 90 mB/t 普通蒸汽结合补充蒸汽送入第二台涡轮及 §<link;mhera:condenser#overview;冷凝机>，即可充分回收热能与蒸馏水。"
+          ]
+        }
+      ]
+    }
+  ]
+}

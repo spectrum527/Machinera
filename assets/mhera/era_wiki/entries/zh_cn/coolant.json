@@ -1,0 +1,67 @@
+{
+  "id": "coolant",
+  "category": "fluids_cells",
+  "order": 80,
+  "title": "冷却液",
+  "summary": "由水或蒸馏水加青金石粉配制的换热液体，用于制作冷却单元、超频升级及核反应堆流体冷却。",
+  "icon": "mhera:coolant_cell",
+  "tags": [
+    "冷却液",
+    "冷却液单元",
+    "冷却液桶"
+  ],
+  "item_bindings": [
+    "mhera:coolant_cell",
+    "mhera:coolant_bucket",
+    "mhera:coolant"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在流体/固体装罐机富集模式（1,000 mB 蒸馏水 + 1 青金石粉，或 1,000 mB 普通水 + 8 青金石粉）或化学反应池（1,000 mB 水 + 4 青金石粉 + 4 雪球）制备的工业换热液。"
+        },
+        {
+          "type": "paragraph",
+          "text": "既用于合成 10k/30k/60k 反应堆冷却单元与超频升级，也作为压力容器流体模式核反应堆的循环冷源，吸收堆芯热量转化为§<link;mhera:hot_coolant#overview;热冷却液>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:coolant_cell>、§<item;mhera:coolant_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 3,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "冷却液容器形态",
+          "items": [
+            {
+              "item": "mhera:coolant_cell"
+            },
+            {
+              "item": "mhera:coolant_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

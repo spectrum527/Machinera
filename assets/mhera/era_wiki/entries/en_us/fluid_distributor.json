@@ -1,0 +1,57 @@
+{
+  "id": "fluid_distributor",
+  "category": "pipes_attachments",
+  "order": 120,
+  "title": "Fluid distributor",
+  "summary": "Unpowered 1,000 mB fluid manifold switchable between 1-to-5 Distribute mode and 5-to-1 Concentrate mode.",
+  "icon": "mhera:fluid_distributor",
+  "tags": [
+    "logistics",
+    "fluid",
+    "distributor",
+    "流体分配机",
+    "分流",
+    "汇流"
+  ],
+  "item_bindings": [
+    "mhera:fluid_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and operating modes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fluid_distributor> requires 0 EU, orients toward any of the six block faces, and buffers up to 1,000 mB of fluid. Its interface toggles between Distribute and Concentrate modes to split a single supply line across five branches or merge five return lines into one trunk."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Power draw and tank",
+              "0 EU/t, 1,000 mB internal buffer"
+            ],
+            [
+              "Mode 0: Distribute",
+              "Intakes fluid on the front face and pushes to the other 5 faces in rotating order"
+            ],
+            [
+              "Mode 1: Concentrate",
+              "Accepts fluid from the other 5 faces and pushes up to 1,000 mB/t out of the front face"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_distributor",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

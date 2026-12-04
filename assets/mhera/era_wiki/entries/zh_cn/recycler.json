@@ -1,0 +1,81 @@
+{
+  "id": "recycler",
+  "category": "ore_material_machines",
+  "order": 160,
+  "title": "回收机",
+  "summary": "低压（LV）废品压碎机，单次耗时 45 刻、功耗 1 EU/t，非黑名单物品有 12.5%（1/8）概率产出废料。",
+  "icon": "mhera:recycler",
+  "tags": [
+    "回收机",
+    "废料",
+    "废料盒",
+    "UU放大器",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:recycler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:recycler>是 1 级低压（LV，最大包 32 EU/t）物料销毁与回收设备。它以 1 EU/t 的低功耗在 45 刻（2.25 秒，消耗 45 EU）内压碎任意输入物品，对未列入黑名单的物品有 1/8（12.5%）的概率产出 1 份§<item;mhera:scrap>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "1 EU/t"
+            ],
+            [
+              "基础耗时",
+              "45 刻（2.25 秒，单件 45 EU）"
+            ],
+            [
+              "内置缓存",
+              "180 EU"
+            ],
+            [
+              "废料产出率",
+              "12.5%（1/8，平均每份废料耗电 360 EU）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:recycler",
+          "title": "回收机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "黑名单规则与废料用途",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "默认黑名单物品会被正常吞入销毁，但产出§<item;mhera:scrap>的概率为 0%。默认排除项包括玻璃板、木棍、雪球、顶层雪、雪块与§<item;mhera:wooden_scaffold>（可通过服务端配置修改黑白名单）。",
+            "产出的§<item;mhera:scrap>既是§<link;mhera:matter_generator#overview;物质生成机>的催化放大剂（每份提供 150,000 放大点数），也可 9 合 1 制成§<item;mhera:scrap_box>（提供 1,350,000 放大点数或右键抽取随机物资），还能作为固体燃料使用。"
+          ]
+        }
+      ]
+    }
+  ]
+}

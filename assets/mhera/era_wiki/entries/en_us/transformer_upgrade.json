@@ -1,0 +1,76 @@
+{
+  "id": "transformer_upgrade",
+  "category": "upgrades",
+  "order": 20,
+  "title": "Transformer upgrade",
+  "summary": "Raises a machine's accepted EU packet tier by +1 per installed upgrade so high-voltage lines can feed it directly.",
+  "icon": "mhera:transformer_upgrade",
+  "tags": [
+    "upgrade",
+    "transformer",
+    "voltage",
+    "tier",
+    "高压升级",
+    "电压等级",
+    "防烧毁"
+  ],
+  "item_bindings": [
+    "mhera:transformer_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and tier progression",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an §<item;mhera:mv_transformer>, two Double-Insulated Gold Cables, an Electronic Circuit, and five Glass blocks, each §<item;mhera:transformer_upgrade> increments the host machine's EU tier by +1."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Installed on an LV (Tier 1) machine",
+            "Resulting tier",
+            "Max packet size"
+          ],
+          "rows": [
+            [
+              "0 upgrades",
+              "Tier 1 (LV)",
+              "32 EU/p"
+            ],
+            [
+              "1 upgrade",
+              "Tier 2 (MV)",
+              "128 EU/p"
+            ],
+            [
+              "2 upgrades",
+              "Tier 3 (HV)",
+              "512 EU/p"
+            ],
+            [
+              "3 upgrades",
+              "Tier 4 (EV)",
+              "2,048 EU/p"
+            ],
+            [
+              "4+ upgrades",
+              "Tier 5 (IV)",
+              "8,192 EU/p"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Accepted in standard and workshop electric processors, the Chemical Reaction Pool, §<link;mhera:magnetizer#overview;Magnetizer>, §<link;mhera:rci_rsh#overview;Reactor Coolant Injector (RSH)>, and §<link;mhera:rci_lzh#overview;Reactor Coolant Injector (LZH)>, where it also unlocks higher-tier battery discharge in the power slot."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:transformer_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

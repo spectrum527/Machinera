@@ -1,0 +1,82 @@
+{
+  "id": "fluid_bottler",
+  "category": "ore_material_machines",
+  "order": 140,
+  "title": "流体装罐机",
+  "summary": "低压（LV）流体容器灌装与排空机器，配备单座 8,000 mB 储罐，基础功耗 2 EU/t，耗时 100 刻。",
+  "icon": "mhera:fluid_bottler",
+  "tags": [
+    "流体装罐机",
+    "灌装",
+    "流体单元",
+    "桶",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:fluid_bottler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_bottler>是 1 级低压（LV，最大包 32 EU/t）流体分装与退桶设备。机内设有一座 8,000 mB 共享储罐，两个输入槽分别对应待灌装空容器与待排空满容器，无需手动切换模式即可完成管道流体与单元或桶之间的互转。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "2 EU/t"
+            ],
+            [
+              "基础耗时",
+              "100 刻（5.0 秒，单次 200 EU）"
+            ],
+            [
+              "内置缓存",
+              "400 EU"
+            ],
+            [
+              "内部储罐",
+              "8,000 mB（单罐共享进出）"
+            ],
+            [
+              "槽位配置",
+              "1 灌装输入槽 + 1 排空输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_bottler",
+          "title": "流体装罐机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "分装自动化规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "第 0 槽仅接收空容器（如§<item;mhera:fluid_cell>、§<item;mhera:empty_cell>或空铁桶），从机内储罐灌满后移入输出槽。",
+            "第 1 槽仅接收装有流体的容器，将其流体排入机内 8,000 mB 储罐后把空容器移入输出槽；两槽同时有物品时优先执行第 0 槽灌装。",
+            "支持安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>与§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>同相邻储罐或管道联动。"
+          ]
+        }
+      ]
+    }
+  ]
+}

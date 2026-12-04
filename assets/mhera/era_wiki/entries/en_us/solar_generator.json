@@ -1,0 +1,73 @@
+{
+  "id": "solar_generator",
+  "category": "eu_generators",
+  "order": 40,
+  "title": "Solar Panel",
+  "summary": "Passive LV photovoltaic generator producing 1 EU/t under clear daylight.",
+  "icon": "mhera:solar_generator",
+  "tags": [
+    "solar_generator",
+    "solar",
+    "renewable",
+    "lv",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:solar_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:solar_generator> is a fuel-free Tier 1 (LV) generator that produces 1 EU/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 1 (LV), up to 32 EU/p"
+            ],
+            [
+              "Generation rate",
+              "1 EU/t in clear daylight"
+            ],
+            [
+              "Internal buffer",
+              "2 EU"
+            ],
+            [
+              "Outputs and slots",
+              "Outputs on all 6 faces; 1 LV item charge slot"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and wiring",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:solar_generator",
+          "title": "Solar Panel crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Wire solar arrays with §<link;mhera:tin_cable#overview;Insulated Tin Cable> (0.2 EU/block loss) or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> so 1 EU packets are not eaten by long cable runs when loss rounding is disabled.",
+            "When Ecolera is installed, Solar Panels can be upgraded into §<link;ecera:advanced_solar_panel#overview;Advanced Solar Panels> and higher photovoltaic tiers."
+          ]
+        }
+      ]
+    }
+  ]
+}

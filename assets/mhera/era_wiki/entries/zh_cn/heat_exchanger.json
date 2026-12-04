@@ -1,0 +1,65 @@
+{
+  "id": "heat_exchanger",
+  "category": "reactor_components",
+  "order": 100,
+  "title": "热交换器",
+  "summary": "热量比例均衡元件，储热上限 2,500，兼顾相邻元件导热（12/侧）与堆壳导热（4/周期）。",
+  "icon": "mhera:heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与导热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:heat_exchanger> 是通用的热量传导元件，储热容量为 2,500 点。每周期它按热量占各自上限的百分比，先与上下左右相邻储热元件均衡温差（每侧上限 12 点），再与反应堆外壳均衡温差（上限 4 点），不会主动消除热量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "自身储热容量",
+              "2,500"
+            ],
+            [
+              "相邻元件导热上限",
+              "最多 12 热/侧"
+            ],
+            [
+              "反应堆外壳导热上限",
+              "最多 4 热/周期"
+            ],
+            [
+              "均热判据",
+              "按两侧当前热量占各自上限的百分比互相均衡，超过上限即烧毁"
+            ],
+            [
+              "豁免对象",
+              "不与红石冷凝模块或青金石冷凝模块交换热量"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heat_exchanger",
+          "title": "热交换器合成配方"
+        }
+      ]
+    }
+  ]
+}

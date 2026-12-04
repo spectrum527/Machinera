@@ -1,0 +1,61 @@
+{
+  "id": "crystal_memory",
+  "category": "components_rotors",
+  "order": 160,
+  "title": "模式存储水晶",
+  "summary": "经烧制而成的模板存储水晶，每次保存 1 份物品复制模板，用于在模式扫描机与模式存储机之间离线迁移数据。",
+  "icon": "mhera:crystal_memory",
+  "tags": [
+    "模式存储水晶",
+    "(粗制)模式存储水晶",
+    "模式扫描机",
+    "模式存储机"
+  ],
+  "item_bindings": [
+    "mhera:crystal_memory",
+    "mhera:raw_crystal_memory"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先以硅石与黏土等材料合成§<item;mhera:raw_crystal_memory>，再经熔炉或电炉烧制得到§<item;mhera:crystal_memory>（最大堆叠 1）。空白模式存储水晶可从§<link;mhera:uu_scanner#overview;模式扫描机>或§<link;mhera:pattern_storage#overview;模式存储机>中拷出已扫描的物品模式，再导入另一台模式存储机。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定物品",
+              "mhera:raw_crystal_memory、mhera:crystal_memory"
+            ],
+            [
+              "烧制转化",
+              "(粗制)模式存储水晶经熔炉或电炉烧制为模式存储水晶"
+            ],
+            [
+              "存储容量",
+              "单枚记录 1 种已扫描物品的 UU 复制模板 ID"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:raw_crystal_memory",
+          "title": "(粗制)模式存储水晶合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:crystal_memory",
+          "title": "模式存储水晶烧制配方"
+        }
+      ]
+    }
+  ]
+}

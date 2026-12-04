@@ -1,0 +1,73 @@
+{
+  "id": "mfe_chargepad",
+  "category": "energy_storage",
+  "order": 70,
+  "title": "充电座 (MFE)",
+  "summary": "继承MFE储电箱 4,000,000 EU 蓄电量，为站在顶面的玩家自动充能的 3 级 (HV) 踏板式储电设备。",
+  "icon": "mhera:mfe_chargepad",
+  "tags": [
+    "mfe_chargepad",
+    "chargepad",
+    "storage",
+    "mfe",
+    "充电座",
+    "MFE储电箱"
+  ],
+  "item_bindings": [
+    "mhera:mfe_chargepad"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mfe_chargepad> 是在 §<link;mhera:mfe#overview;MFE储电箱> 基础上加装感应踏板的储电方块。玩家站在方块顶面时，充电座每刻会自动为背包与护甲栏，以及副手和 Curios 背部饰品槽内的 1 至 3 级装备（如纳米盔甲与采矿激光枪）补充 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "3 级 (HV)，最高 512 EU/p"
+            ],
+            [
+              "最大蓄电量",
+              "4,000,000 EU（用扳手拆下默认保留 80% 电量）"
+            ],
+            [
+              "踏板无线充能范围",
+              "方块正上方 1 格站立玩家，支持 1 至 3 级装备、纳米盔甲与采矿激光枪"
+            ],
+            [
+              "面板与电网功能",
+              "保留充放电槽、圆点单面输电、比较器读数与全部 7 档红石模式"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与铺设建议",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:mfe_chargepad",
+          "title": "充电座 (MFE)合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "嵌入基地地板铺设时，请将顶面留空供玩家站立，从底面或侧面接入输入导线；若需同时向电网下游供电，可用扳手将圆点输出面朝向水平侧边或下方。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "tool_box",
+  "category": "tools_weapons",
+  "order": 220,
+  "title": "工具箱",
+  "summary": "提供 9 格独立槽位的手持收纳箱，专门存放最大堆叠数为 1 的各类工具与配件。",
+  "icon": "mhera:tool_box",
+  "tags": [
+    "工具箱",
+    "便携收纳",
+    "不可堆叠物品"
+  ],
+  "item_bindings": [
+    "mhera:tool_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tool_box>是整理随身工业工具的便携容器。手持右击即可打开 1 行 9 格界面，集中收纳扳手、剪刀与锻造锤，或存放电表与扫描器，以及切割锯片和地形转换模板，节省背包栏位。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:tool_box"
+            ],
+            [
+              "内部槽位数",
+              "9 格（1 行）"
+            ],
+            [
+              "允许放入物品",
+              "最大堆叠数为 1 的物品（禁止套娃放入工具箱或防辐射容纳盒）"
+            ],
+            [
+              "辐射防护",
+              "不屏蔽核辐射（放射性材料请使用§<link;mhera:containment_box#overview;防辐射容纳盒>）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tool_box",
+          "title": "工具箱合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "使用限制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "带电电池与空电池（未充电时可堆叠 16 或 64）受单格堆叠上限检查约束，已充电且最大堆叠变为 1 的电动工具可直接放入。",
+            "关闭界面时内部物品实时写入工具箱自身的容器数据。"
+          ]
+        }
+      ]
+    }
+  ]
+}

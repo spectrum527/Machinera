@@ -1,0 +1,54 @@
+{
+  "id": "circuit",
+  "category": "components_rotors",
+  "order": 30,
+  "title": "Electronic Circuit",
+  "summary": "Foundational control board crafted from an Iron Plate, two Redstone Dust, and six Insulated Copper Cables.",
+  "icon": "mhera:circuit",
+  "tags": [
+    "electronic circuit",
+    "circuit",
+    "copper cable"
+  ],
+  "item_bindings": [
+    "mhera:circuit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:circuit> is the standard Tier 1 control board, assembled from one §<item;mhera:iron_plate>, two Redstone Dust, and six §<item;mhera:insulated_copper_cable> items in either horizontal or vertical orientation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:circuit"
+            ],
+            [
+              "Ingredients",
+              "6x Insulated Copper Cable, 2x Redstone Dust, 1x Iron Plate"
+            ],
+            [
+              "Primary uses",
+              "Basic machines, LV tools, machine upgrades, and §<link;mhera:advanced_circuit#overview;Advanced Circuit>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:circuit",
+          "title": "Electronic Circuit recipe"
+        }
+      ]
+    }
+  ]
+}

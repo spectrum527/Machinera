@@ -1,0 +1,61 @@
+{
+  "id": "bronze_tank",
+  "category": "tanks_boxes",
+  "order": 70,
+  "title": "青铜流体储存器",
+  "summary": "容量 32,000 mB 的被动金属储液罐，由 4 张青铜板与 4 个空单元合成。",
+  "icon": "mhera:bronze_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "青铜流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:bronze_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储罐参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bronze_tank> 由 4 张青铜板与 4 个 §<item;mhera:empty_cell> 合成，可存储 32,000 mB 任意流体。适合早期利用铜锡资源缓冲水与生物质，或储存沼气和杂酚油。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单罐容量",
+              "32,000 mB（32 桶）"
+            ],
+            [
+              "内置升级槽",
+              "0 格（需配合流体管道抽吸嘴或泵覆盖板抽液）"
+            ],
+            [
+              "容器与界面交互",
+              "支持世界内右击或打开界面用流体桶、通用流体单元存取，含六面权限面板"
+            ],
+            [
+              "拆卸注意",
+              "破坏方块后内部存液不会保留在物品上，拆移前请先用管道或单元排空"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_tank",
+          "title": "青铜流体储存器合成配方"
+        }
+      ]
+    }
+  ]
+}

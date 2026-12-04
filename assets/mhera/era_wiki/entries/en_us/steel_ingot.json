@@ -1,0 +1,83 @@
+{
+  "id": "steel_ingot",
+  "category": "ores_metals_items",
+  "order": 50,
+  "title": "Steel and refined iron",
+  "summary": "High-strength metal smelted from iron and compressed air over 6,000 ticks in a Blast Furnace for turbines, steel pipes, and HV frames.",
+  "icon": "mhera:steel_ingot",
+  "tags": [
+    "steel ingot",
+    "refined iron",
+    "blast furnace",
+    "steel plate"
+  ],
+  "item_bindings": [
+    "mhera:refined_iron_ingot",
+    "mhera:steel_ingot",
+    "mhera:steel_block",
+    "mhera:steel_plate",
+    "mhera:dense_steel_plate",
+    "mhera:steel_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steel_ingot> is produced in a heated §<link;mhera:blast_furnace#overview;Blast Furnace> supplied with Compressed Air, converting one iron ingot, dust, or ore into one Steel Ingot and one §<item;mhera:slag> over 6,000 ticks. §<item;mhera:refined_iron_ingot> is also bound here for classic progression compatibility."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Item / process",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Blast Furnace smelting",
+              "1x Iron (ingot, dust, raw, or crushed) + Compressed Air yields 1x Steel Ingot + 1x Slag (6,000 ticks)"
+            ],
+            [
+              "§<item;mhera:steel_plate>",
+              "Rolled in a Metal Former or cut from Steel Block with a Diamond Cutting Blade (hardness 8)"
+            ],
+            [
+              "§<item;mhera:steel_casing>",
+              "Rolled from 1x Steel Plate into 2x Steel Item Casings"
+            ],
+            [
+              "§<item;mhera:dense_steel_plate>",
+              "9x Steel Plate compressed in a Compressor"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Steel and refined iron items",
+          "items": [
+            {
+              "item": "mhera:refined_iron_ingot"
+            },
+            {
+              "item": "mhera:steel_ingot"
+            },
+            {
+              "item": "mhera:steel_block"
+            },
+            {
+              "item": "mhera:steel_plate"
+            },
+            {
+              "item": "mhera:dense_steel_plate"
+            },
+            {
+              "item": "mhera:steel_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

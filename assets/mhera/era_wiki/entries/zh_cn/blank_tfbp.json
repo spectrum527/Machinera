@@ -1,0 +1,96 @@
+{
+  "id": "blank_tfbp",
+  "category": "components_rotors",
+  "order": 260,
+  "title": "地形转换模板",
+  "summary": "装入地形转换机的可编程生态改造芯片，包含空白模板与 6 种地表改造程序（平地与冰原，耕地与沙漠，灌溉与蘑菇）。",
+  "icon": "mhera:blank_tfbp",
+  "tags": [
+    "地形转换模板",
+    "地形转换机",
+    "生态改造"
+  ],
+  "item_bindings": [
+    "mhera:blank_tfbp",
+    "mhera:chilling_tfbp",
+    "mhera:cultivation_tfbp",
+    "mhera:desertification_tfbp",
+    "mhera:flatification_tfbp",
+    "mhera:irrigation_tfbp",
+    "mhera:mushroom_tfbp"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:blank_tfbp>是地形转换程序的空白载体，与对应材料合成后可写入 6 种地表改造方案。将已编程模板放入§<link;mhera:terraformer#overview;地形转换机>后，机器在以自身为中心 25×25 水平范围（半径 12 格、垂直高差 8 格内）每 4 刻消耗 80 EU 改造一格地表。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "模板物品",
+            "改造效果"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:flatification_tfbp>",
+              "以机器下方一格高度为基准填平低洼泥土并削去高出地表的土石"
+            ],
+            [
+              "§<item;mhera:chilling_tfbp>",
+              "将地表水源冻结为冰，并在土壤与沙砾上方覆雪"
+            ],
+            [
+              "§<item;mhera:cultivation_tfbp>",
+              "将砂石与粗泥转为泥土，并将露天泥土绿化为草方块"
+            ],
+            [
+              "§<item;mhera:desertification_tfbp>",
+              "将泥土与草地，以及砂砾、石头和雪块转化为沙子"
+            ],
+            [
+              "§<item;mhera:irrigation_tfbp>",
+              "将农田湿润度补满至 7 级，并将贫瘠砂石改良为泥土"
+            ],
+            [
+              "§<item;mhera:mushroom_tfbp>",
+              "将地表土壤、沙砾与低阶石材转化为菌丝体"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:blank_tfbp",
+          "title": "地形转换模板-空白合成配方"
+        },
+        {
+          "type": "item_showcase",
+          "title": "6 种已编程地形转换模板",
+          "items": [
+            {
+              "item": "mhera:chilling_tfbp"
+            },
+            {
+              "item": "mhera:cultivation_tfbp"
+            },
+            {
+              "item": "mhera:desertification_tfbp"
+            },
+            {
+              "item": "mhera:flatification_tfbp"
+            },
+            {
+              "item": "mhera:irrigation_tfbp"
+            },
+            {
+              "item": "mhera:mushroom_tfbp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

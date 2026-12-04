@@ -1,0 +1,62 @@
+{
+  "id": "iridium_storage_box",
+  "category": "tanks_boxes",
+  "order": 50,
+  "title": "铱质储物箱",
+  "summary": "共 126 格（分 3 页浏览）的可带物搬运储物箱，单个方块容量约为原版单箱的 4.6 倍。",
+  "icon": "mhera:iridium_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "铱质储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:iridium_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与仓储参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iridium_storage_box> 由 4 块 §<item;mhera:iridium> 与 4 张钢板合成，是机电纪元容量最大的单体储物设备（共 126 格，分 3 页浏览）。外部管道、漏斗与贸易机可无差别读写全部 126 个槽位。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "内部槽位容量",
+              "126 格（共 3 页：45 + 45 + 36 格）"
+            ],
+            [
+              "拆卸保留机制",
+              "镐子或扳手（保留箱内全部物品）"
+            ],
+            [
+              "内置整理功能",
+              "界面右上角设有自动整理按钮，自动合并堆叠并按类别排序"
+            ],
+            [
+              "六面访问控制",
+              "右侧齿轮面板可为每个面设定全开或封锁，也可设为仅输入或仅输出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_storage_box",
+          "title": "铱质储物箱合成配方"
+        }
+      ]
+    }
+  ]
+}

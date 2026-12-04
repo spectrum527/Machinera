@@ -1,0 +1,72 @@
+{
+  "id": "cesu",
+  "category": "energy_storage",
+  "order": 20,
+  "title": "CESU",
+  "summary": "Tier 2 (MV) bronze-tier storage block holding 300,000 EU at 128 EU/p.",
+  "icon": "mhera:cesu",
+  "tags": [
+    "cesu",
+    "storage",
+    "mv",
+    "bronze",
+    "eu"
+  ],
+  "item_bindings": [
+    "mhera:cesu"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:cesu> is the Tier 2 (MV) energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power MV processors such as the Ore Washing Plant and Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and packet limit",
+              "Tier 2 (MV), 128 EU/p input limit and 128 EU/p out dotted front face"
+            ],
+            [
+              "Storage capacity",
+              "300,000 EU (retains 80% of stored EU when dismantled by default)"
+            ],
+            [
+              "Item slots",
+              "1 Tier 2 charge slot and 1 Tier 2 discharge slot"
+            ],
+            [
+              "Redstone and comparator",
+              "Supports all 7 storage redstone modes and analog comparator readings"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and wiring",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:cesu",
+          "title": "CESU crafting recipe"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Step down before LV machines",
+          "text": "Do not connect the 128 EU/p output face directly to Tin Cable or un-upgraded LV machines. Route the output into the triple-dot face of an §<link;mhera:lv_transformer#overview;LV-Transformer> first."
+        }
+      ]
+    }
+  ]
+}

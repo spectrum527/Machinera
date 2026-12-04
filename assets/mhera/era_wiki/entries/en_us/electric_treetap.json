@@ -1,0 +1,72 @@
+{
+  "id": "electric_treetap",
+  "category": "tools_weapons",
+  "order": 20,
+  "title": "Electric Treetap",
+  "summary": "Tier 1 powered resin harvester holding 10,000 EU and spending 50 EU per tap without durability loss.",
+  "icon": "mhera:electric_treetap",
+  "tags": [
+    "electric treetap",
+    "resin",
+    "eu tool"
+  ],
+  "item_bindings": [
+    "mhera:electric_treetap"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_treetap> is the powered counterpart to the §<link;mhera:treetap#overview;Treetap>. Each tap on a wet resin hole yields 1 to 3 §<item;mhera:resin> for 50 EU, giving 200 taps per full charge without breaking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "10,000 EU"
+            ],
+            [
+              "Charger tier",
+              "Tier 1 (LV)"
+            ],
+            [
+              "Transfer limit",
+              "100 EU/t"
+            ],
+            [
+              "Cost per tap",
+              "50 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_treetap",
+          "title": "Electric Treetap recipe"
+        }
+      ]
+    },
+    {
+      "id": "charging",
+      "title": "Power and use",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Recharges in a §<link;mhera:batbox#overview;BatBox>, higher-tier storage block, or charge pad.",
+            "Draws power automatically while held if the player wears a §<link;mhera:batpack#overview;BatPack> or carries a charging battery on the hotbar.",
+            "Stops tapping below 50 EU without destroying the item."
+          ]
+        }
+      ]
+    }
+  ]
+}

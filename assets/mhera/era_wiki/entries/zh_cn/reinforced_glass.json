@@ -1,0 +1,54 @@
+{
+  "id": "reinforced_glass",
+  "category": "crops_construction",
+  "order": 150,
+  "title": "防爆玻璃",
+  "summary": "硬度 6、抗爆性能 100 且直接挖掘可完整掉落的透明防护视窗方块。",
+  "icon": "mhera:reinforced_glass",
+  "tags": [
+    "防爆玻璃",
+    "观察窗",
+    "核反应堆"
+  ],
+  "item_bindings": [
+    "mhera:reinforced_glass"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reinforced_glass>由玻璃块与§<item;mhera:alloy>复合制成，具备 6.0 硬度与 100.0 爆炸抗性，适合嵌入防爆石安全壳墙壁作为核反应堆与高压车间的透光观察窗，普通挖掘即可掉落原方块而无需精准采集。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:reinforced_glass"
+            ],
+            [
+              "方块硬度 / 爆炸抗性",
+              "6.0 / 100.0"
+            ],
+            [
+              "掉落特性",
+              "破坏后直接掉落防爆玻璃本体"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reinforced_glass",
+          "title": "防爆玻璃合成配方"
+        }
+      ]
+    }
+  ]
+}

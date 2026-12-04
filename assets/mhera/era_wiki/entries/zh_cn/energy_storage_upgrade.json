@@ -1,0 +1,58 @@
+{
+  "id": "energy_storage_upgrade",
+  "category": "upgrades",
+  "order": 30,
+  "title": "储能升级",
+  "summary": "每枚为机器内部电量缓存池线性增加 10,000 EU 容量，平抑高超频运行或脉冲供电波动。",
+  "icon": "mhera:energy_storage_upgrade",
+  "tags": [
+    "upgrade",
+    "energy",
+    "buffer",
+    "storage",
+    "储能升级",
+    "电量上限",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:energy_storage_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与扩容计算",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:energy_storage_upgrade> 由 1 枚充电电池与 2 根绝缘铜导线，搭配 1 块电路板和 5 块橡胶木板合成。每装入 1 枚，机器内置电量上限固定增加 10,000 EU（单组 64 枚可增加 640,000 EU）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单枚扩容增量",
+              "+10,000 EU"
+            ],
+            [
+              "叠加方式",
+              "按安装总枚数线性累加"
+            ],
+            [
+              "适用设备范围",
+              "电动加工机与进阶加工设备，以及化学反应池、磁化机和 RSH/LZH 冷却液注入器"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:energy_storage_upgrade",
+          "title": "储能升级合成配方"
+        }
+      ]
+    }
+  ]
+}

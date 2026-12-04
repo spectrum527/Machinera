@@ -1,0 +1,54 @@
+{
+  "id": "advanced_machine",
+  "category": "components_rotors",
+  "order": 20,
+  "title": "高级机械外壳",
+  "summary": "由基础机械外壳搭配碳板与高级合金强化的高级机箱，用于制造感应炉、热能离心机及高级采矿机。",
+  "icon": "mhera:advanced_machine",
+  "tags": [
+    "高级机械外壳",
+    "碳板",
+    "高级合金"
+  ],
+  "item_bindings": [
+    "mhera:advanced_machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_machine>以§<item;mhera:machine>为中心，两侧与上下复合§<item;mhera:carbon_plate>及§<item;mhera:alloy>制成，用于组装中高压机器与物质生成设备。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:advanced_machine"
+            ],
+            [
+              "方块硬度 / 抗爆性",
+              "2.0 / 10.0"
+            ],
+            [
+              "典型下游产物",
+              "感应炉与热能离心机；传送机、地形转换机与高级采矿机；物质生成机"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_machine",
+          "title": "高级机械外壳合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "oxygen",
+  "category": "fluids_cells",
+  "order": 160,
+  "title": "氧气与电解水单元",
+  "summary": "现代电解机顶部输出的工业氧气以及经典电解机可逆储能用的电解水单元。",
+  "icon": "mhera:oxygen_cell",
+  "tags": [
+    "氧气",
+    "电解水单元",
+    "电解机"
+  ],
+  "item_bindings": [
+    "mhera:oxygen_cell",
+    "mhera:oxygen_bucket",
+    "mhera:electrolyzed_water_cell",
+    "mhera:oxygen"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "本词条收录水电解产线中的两类产物。现代流体§<link;mhera:electrolyzer#overview;电解机>每消耗 40 mB 水向顶部端口产出 13 mB 氧气（装入容器为§<item;mhera:oxygen_cell>或§<item;mhera:oxygen_bucket>）；经典电解机紧贴储电箱运行时，则在储电满额时消耗 20,000 EU 将§<item;mhera:water_cell>转化为§<item;mhera:electrolyzed_water_cell>，并在储电亏空时反向释放 18,000 EU 还原为水单元。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "物品",
+            "核心机制与下游反应"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:oxygen_cell> / 氧气桶",
+              "参与化学反应池氢氧合成（制蒸馏水或蒸汽）、催化沼气裂解及矿渣氧化浸出"
+            ],
+            [
+              "§<item;mhera:electrolyzed_water_cell>",
+              "贴邻储电设备的经典电解机削峰填谷载体（充入耗 20,000 EU，逆向放电回 18,000 EU）；提取机可直接退回通用流体单元"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "氧气与电解水单元",
+          "items": [
+            {
+              "item": "mhera:oxygen_cell"
+            },
+            {
+              "item": "mhera:oxygen_bucket"
+            },
+            {
+              "item": "mhera:electrolyzed_water_cell"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

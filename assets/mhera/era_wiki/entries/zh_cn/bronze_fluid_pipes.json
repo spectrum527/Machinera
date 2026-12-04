@@ -1,0 +1,99 @@
+{
+  "id": "bronze_fluid_pipes",
+  "category": "pipes_attachments",
+  "order": 10,
+  "title": "青铜流体管道",
+  "summary": "涵盖微型至大型 4 种口径的基础流体管网，传输速率介于 20 至 240 mB/t。",
+  "icon": "mhera:bronze_fluid_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "fluid",
+    "bronze",
+    "青铜流体管道",
+    "流体管道",
+    "液体传输"
+  ],
+  "item_bindings": [
+    "mhera:bronze_fluid_pipe_tiny",
+    "mhera:bronze_fluid_pipe_small",
+    "mhera:bronze_fluid_pipe_medium",
+    "mhera:bronze_fluid_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "规格参数与合成配比",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "青铜流体管道由青铜外壳或青铜板制成，提供微型与小型，以及中型和大型共四种管径。每节管道内部同一时刻仅容纳单一流体，连通的加载管网会按最短路径将流体输往下游可接收液体的机器或储罐；所有下游出口满载时，相连管道自动按填充比例均摊液位。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "管道规格",
+            "单节缓存容量",
+            "每刻传输上限",
+            "每秒折算流量",
+            "单次合成产量"
+          ],
+          "rows": [
+            [
+              "微型青铜流体管道",
+              "400 mB",
+              "20 mB/t",
+              "400 mB/s",
+              "6×青铜外壳合成 6 节"
+            ],
+            [
+              "小型青铜流体管道",
+              "800 mB",
+              "40 mB/t",
+              "800 mB/s",
+              "6×青铜外壳合成 3 节"
+            ],
+            [
+              "中型青铜流体管道",
+              "2,400 mB",
+              "120 mB/t",
+              "2,400 mB/s",
+              "6×青铜板合成 2 节"
+            ],
+            [
+              "大型青铜流体管道",
+              "4,800 mB",
+              "240 mB/t",
+              "4,800 mB/s",
+              "6×青铜板合成 1 节"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_fluid_pipe_small",
+          "title": "小型青铜流体管道合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_fluid_pipe_medium",
+          "title": "中型青铜流体管道合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "抽吸配件与扳手截断",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "流体管道默认接收相邻机器主动推出的液体；若需从无主动推液能力的储罐或机器抽液，可在接口处安装 §<link;mhera:pipe_extraction_nozzle#overview;管道抽吸嘴>（按管道自身速率抽吸）或 §<link;mhera:pump_cover_lv#overview;低压泵覆盖板>（32 mB/t）、§<link;mhera:pump_cover_mv#overview;中压泵覆盖板>（128 mB/t）。",
+            "手持 §<link;mhera:wrench#overview;扳手> 右击流体管道的任意一侧可独立开关该方向的阀门，用于在紧邻并排布管时隔离不同种类的液体。",
+            "全部 4 种口径均支持含水放置，水下布管不会冲毁管线。"
+          ]
+        }
+      ]
+    }
+  ]
+}

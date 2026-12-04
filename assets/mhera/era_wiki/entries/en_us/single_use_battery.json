@@ -1,0 +1,67 @@
+{
+  "id": "single_use_battery",
+  "category": "batteries_packs",
+  "order": 10,
+  "title": "Single-Use Battery",
+  "summary": "Disposable Tier 1 power cell delivering 1,200 EU once and stacking up to 64.",
+  "icon": "mhera:single_use_battery",
+  "tags": [
+    "single-use battery",
+    "disposable",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:single_use_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:single_use_battery> is a non-rechargeable Tier 1 cell crafted in batches or found in §<item;mhera:scrap_box> drops. Placing it in a machine discharge slot or right-clicking with a powered tool in the other hand transfers 1,200 EU and consumes one battery."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy per cell",
+              "1,200 EU (non-rechargeable)"
+            ],
+            [
+              "Discharge tier",
+              "Tier 1 (LV)"
+            ],
+            [
+              "Stack size",
+              "64 (stacks directly inside machine discharge slots)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:single_use_battery",
+          "title": "Single-Use Battery recipe"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Discharge rules",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "In machines with a buffer of at least 1,200 EU, a battery is consumed only when at least 1,200 EU of free room is available.",
+            "In machines with a buffer smaller than 1,200 EU, one battery tops up the buffer whenever room is > 0; full machines leave the stack untouched."
+          ]
+        }
+      ]
+    }
+  ]
+}

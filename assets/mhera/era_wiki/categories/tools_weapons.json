@@ -1,0 +1,10 @@
+{
+  "id": "tools_weapons",
+  "parent": "tools_armor",
+  "order": 10,
+  "icon": "mhera:mining_laser",
+  "title": {
+    "zh_cn": "工具、武器与仪器",
+    "en_us": "Tools, weapons, and meters"
+  }
+}

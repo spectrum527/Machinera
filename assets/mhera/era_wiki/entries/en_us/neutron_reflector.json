@@ -1,0 +1,61 @@
+{
+  "id": "neutron_reflector",
+  "category": "reactor_components",
+  "order": 190,
+  "title": "Neutron reflector",
+  "summary": "Basic reflector rated for 30,000 neutron pulses that adds +1 EU and heat pulse to each adjacent fuel rod.",
+  "icon": "mhera:neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and reflection parameters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Tin Dust, four Coal Dust, and one Copper Plate, the §<item;mhera:neutron_reflector> adds +1 EU pulse and +1 heat pulse to every orthogonally adjacent active fuel rod without burning nuclear fuel. Each cycle it takes wear equal to the sum of cell counts of adjacent active rods (1 for single, 2 for dual, 4 for quad)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Effect on adjacent rods",
+              "+1 EU pulse and +1 heat pulse per orthogonal rod"
+            ],
+            [
+              "Durability",
+              "30,000 radiation pulses (breaks when depleted)"
+            ],
+            [
+              "Wear per cycle",
+              "Sum of adjacent active rod cell counts (1, 2, or 4 per rod)"
+            ],
+            [
+              "Heat capacity",
+              "0 (does not absorb heat)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:neutron_reflector",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "carbon_plate",
+  "category": "ores_metals_items",
+  "order": 200,
+  "title": "碳纤维与碳板",
+  "summary": "由 8 份煤粉编织压制而成的轻质高强复合材料，用于合成高级机械外壳与纳米护甲，以及纳米剑、碳转子和碳纤维轻艇。",
+  "icon": "mhera:carbon_plate",
+  "tags": [
+    "碳板",
+    "粗制碳纤维",
+    "粗制碳纤维网",
+    "纳米护甲"
+  ],
+  "item_bindings": [
+    "mhera:carbon_plate",
+    "mhera:carbon_fibre",
+    "mhera:carbon_mesh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "4 份§<item;mhera:coal_dust>在工作台排成 2×2 可合成 1 份§<item;mhera:carbon_fibre>，2 份粗制碳纤维无序叠合为 1 份§<item;mhera:carbon_mesh>，最后送入§<link;mhera:compressor#overview;压缩机>压制成型为 1 块§<item;mhera:carbon_plate>（即每块碳板消耗 8 份煤粉）。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_fibre",
+          "title": "粗制碳纤维合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_mesh",
+          "title": "粗制碳纤维网合成配方"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:compressor",
+          "machine_name": "压缩机压制碳板",
+          "inputs": [
+            {
+              "item": "mhera:carbon_mesh",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:carbon_plate",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "compress"
+        }
+      ]
+    }
+  ]
+}

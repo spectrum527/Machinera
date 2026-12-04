@@ -1,0 +1,61 @@
+{
+  "id": "weighted_fluid_distributor",
+  "category": "pipes_attachments",
+  "order": 130,
+  "title": "高级流体分配机",
+  "summary": "无需供电、可向其余五个面按优先级分流的流体分配器，正面进液并按 7 至 0 共八档优先级顺序向其余五面推液。",
+  "icon": "mhera:weighted_fluid_distributor",
+  "tags": [
+    "logistics",
+    "fluid",
+    "weighted",
+    "distributor",
+    "高级流体分配机",
+    "流体优先级"
+  ],
+  "item_bindings": [
+    "mhera:weighted_fluid_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与八档优先级机制",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:weighted_fluid_distributor> 内置 1,000 mB 缓存液槽，不消耗电能。其正面固定为进液口，其余五个方向在界面中均可独立点击循环切换 0 至 7 级优先级；每游戏刻优先满足数字最大的输出方向，唯有高优先级方向满载后剩余液体才会流向次级方向，适合设置主回路补水与溢流泄放。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "电力需求与内部容量",
+              "0 EU/t，内置液槽 1,000 mB"
+            ],
+            [
+              "进液方向",
+              "固定为机器正面"
+            ],
+            [
+              "输出优先级范围",
+              "其余 5 个方向独立配置 0 至 7 级（7 级最优先，0 级最低）"
+            ],
+            [
+              "单刻最大推出量",
+              "每刻最高 1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:weighted_fluid_distributor",
+          "title": "高级流体分配机合成配方"
+        }
+      ]
+    }
+  ]
+}

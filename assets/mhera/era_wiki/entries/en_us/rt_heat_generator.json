@@ -1,0 +1,80 @@
+{
+  "id": "rt_heat_generator",
+  "category": "heat_steam",
+  "order": 40,
+  "title": "Radioisotope Heat Generator",
+  "summary": "Permanent decay heat source supplying 2 to 40 HU/t from 1 to 6 Pellets of RTG Fuel.",
+  "icon": "mhera:rt_heat_generator",
+  "tags": [
+    "rt_heat_generator",
+    "rtg",
+    "pellet",
+    "heat",
+    "hu"
+  ],
+  "item_bindings": [
+    "mhera:rt_heat_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and pellet output",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:rt_heat_generator> converts nuclear decay from up to six §<link;mhera:rtg_pellet#overview;Pellets of RTG Fuel> into continuous Heat Units (HU) out its front heat port with zero fuel depletion."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Installed pellets",
+            "Max heat output (HU/t)"
+          ],
+          "rows": [
+            [
+              "1 pellet",
+              "2 HU/t"
+            ],
+            [
+              "2 pellets",
+              "4 HU/t"
+            ],
+            [
+              "3 pellets",
+              "10 HU/t"
+            ],
+            [
+              "4 pellets",
+              "20 HU/t"
+            ],
+            [
+              "5 pellets",
+              "30 HU/t"
+            ],
+            [
+              "6 pellets (full)",
+              "40 HU/t"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and applications",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:rt_heat_generator",
+          "title": "Radioisotope Heat Generator crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Useful for keeping a §<link;mhera:blast_furnace#overview;Blast Furnace> or §<link;mhera:steam_generator#overview;Steam Boiler> warm indefinitely, or running off-grid §<link;mhera:fermenter#overview;Fermenter> and §<link;mhera:stirling_kinetic_generator#overview;Stirling Kinetic Generator> lines."
+          ]
+        }
+      ]
+    }
+  ]
+}

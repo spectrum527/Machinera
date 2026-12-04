@@ -1,0 +1,62 @@
+{
+  "id": "wooden_storage_box",
+  "category": "tanks_boxes",
+  "order": 10,
+  "title": "Wooden storage box",
+  "summary": "Portable 27-slot storage crate crafted from Rubber Wood that keeps its contents when broken and includes built-in sorting.",
+  "icon": "mhera:wooden_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "木质储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:wooden_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and storage specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from four Rubber Logs and four Rubber Planks, the §<item;mhera:wooden_storage_box> holds 27 slots like a vanilla chest while keeping its entire inventory intact inside the dropped item when mined with an axe or removed with a Wrench."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot capacity",
+              "27 slots (1 page, 3x9)"
+            ],
+            [
+              "Portability",
+              "Axe or Wrench (retains stored items)"
+            ],
+            [
+              "Inventory sorting",
+              "Top-right Sort button merges partial stacks and sorts the entire box"
+            ],
+            [
+              "Side access panel",
+              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_storage_box",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

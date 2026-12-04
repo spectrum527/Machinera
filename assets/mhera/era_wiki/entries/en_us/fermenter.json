@@ -1,0 +1,74 @@
+{
+  "id": "fermenter",
+  "category": "heat_steam",
+  "order": 100,
+  "title": "Fermenter",
+  "summary": "Heat-driven digester expanding 20 mB of Biomass into 400 mB of Biogas per 800 HU, with Fertilizer byproduct.",
+  "icon": "mhera:fermenter",
+  "tags": [
+    "fermenter",
+    "biomass",
+    "biogas",
+    "fertilizer",
+    "heat",
+    "hu"
+  ],
+  "item_bindings": [
+    "mhera:fermenter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fermenter> converts §<link;mhera:biomass#overview;Biomass> into §<link;mhera:biogas#overview;Biogas> using Heat Units (HU) drawn through its front heat port instead of EU. Finished Biogas is automatically pushed out the opposite rear face."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Batch conversion",
+              "Every 800 HU converts 20 mB Biomass into 400 mB Biogas (1:20 expansion)"
+            ],
+            [
+              "Max heat intake",
+              "Up to 100 HU/t on front face (up to 50 mB/t Biogas at 100 HU/t)"
+            ],
+            [
+              "Fertilizer byproduct",
+              "Produces 1 §<item;mhera:fertilizer> every 25 batches (500 mB Biomass)"
+            ],
+            [
+              "Tanks and slots",
+              "2,000 mB Biomass inlet, 10,000 mB Biogas outlet (400 mB/t out rear), 1 Fertilizer slot"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and biogas loop",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:fermenter",
+          "title": "Fermenter crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "A single 400 mB batch of Biogas yields 6,400 EU in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> or 16,000 HU in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, far exceeding the 800 HU spent to ferment it.",
+            "Keep the §<item;mhera:fertilizer> output slot clear with a hopper or pipe; the 25th batch pauses if the slot is full."
+          ]
+        }
+      ]
+    }
+  ]
+}

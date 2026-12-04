@@ -1,0 +1,83 @@
+{
+  "id": "rci_lzh",
+  "category": "reactor_blocks",
+  "order": 80,
+  "title": "Reactor coolant injector (LZH)",
+  "summary": "Consumes Lapis Lazuli Blocks and EU to reset heated LZH-Condensators inside an adjacent nuclear reactor.",
+  "icon": "mhera:rci_lzh",
+  "tags": [
+    "nuclear",
+    "rci",
+    "lzh",
+    "condensator",
+    "lapis",
+    "冷却液注入器",
+    "青金石冷凝模块"
+  ],
+  "item_bindings": [
+    "mhera:rci_lzh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:rci_lzh> recharges §<link;mhera:lzh_condensator#overview;LZH-Condensator> units in place inside an active reactor. Placed with its back face against a §<item;mhera:nuclear_reactor> or §<item;mhera:reactor_chamber>, it consumes 1 Lapis Lazuli Block and 1,000 EU whenever an installed LZH-Condensator exceeds 85,000 stored heat (85% of its 100,000 capacity), resetting that component to 0 heat."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Default voltage tier",
+              "LV (32 EU/t max packet, expandable up to Tier 5 with Transformer Upgrades)"
+            ],
+            [
+              "Internal EU buffer",
+              "10,000 EU (+10,000 EU per Energy Storage Upgrade)"
+            ],
+            [
+              "Target and threshold",
+              "LZH-Condensator with stored heat > 85,000"
+            ],
+            [
+              "Cost per injection",
+              "1 Block of Lapis Lazuli (#c:storage_blocks/lapis) + 1,000 EU"
+            ],
+            [
+              "Inventory layout",
+              "9 Lapis Block slots, 1 discharge slot, 4 upgrade slots"
+            ],
+            [
+              "Accepted upgrades",
+              "Energy Storage, Transformer, Pulling, and Advanced Pulling Upgrades"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rci_lzh",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Comparison with RSH injection",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Each 1,000 EU injection removes over 85,000 heat, absorbing five times as much reactor heat per block consumed as an RSH setup.",
+            "Because the back face must touch the core or a reactor chamber directly, condensator injectors work only on open electric-mode reactors; a sealed 5x5x5 pressure vessel blocks direct chamber contact."
+          ]
+        }
+      ]
+    }
+  ]
+}

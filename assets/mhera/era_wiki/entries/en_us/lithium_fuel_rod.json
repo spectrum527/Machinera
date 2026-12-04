@@ -1,0 +1,78 @@
+{
+  "id": "lithium_fuel_rod",
+  "category": "reactor_components",
+  "order": 30,
+  "title": "Fuel rod (lithium)",
+  "summary": "High-temperature breeder rod that accumulates irradiation progress from adjacent fuel rods when hull heat is at least 3,000.",
+  "icon": "mhera:lithium_fuel_rod",
+  "tags": [
+    "nuclear",
+    "lithium",
+    "breeder",
+    "燃料棒(锂)",
+    "增殖",
+    "锂粉"
+  ],
+  "item_bindings": [
+    "mhera:lithium_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and irradiation formula",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:lithium_fuel_rod> is crafted shapelessly from an empty §<item;mhera:fuel_rod> and Lithium Dust. It produces no electricity or radiation on its own, and absorbs neutron pulses from orthogonally adjacent active Uranium or MOX fuel rods up to a maximum progress value of 9,999."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Radiation received (R)",
+              "Sum of cell counts of adjacent active fuel rods (1, 2, or 4 per rod)"
+            ],
+            [
+              "Progress per cycle",
+              "R * floor(hullHeat / 3,000) (0 progress while hull heat < 3,000)"
+            ],
+            [
+              "Completion cap",
+              "9,999 wear (eligible for automated extraction once reached)"
+            ],
+            [
+              "Neighbor effect",
+              "Adds +1 heat pulse to adjacent fuel rods without increasing EU/t"
+            ],
+            [
+              "Inventory radiation",
+              "None"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lithium_fuel_rod",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "heat_tiers",
+      "title": "Hull heat thresholds",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Below 3,000 hull heat, integer division yields 0 progress per cycle even though adjacent fuel rods still incur the extra heat pulse.",
+            "Holding hull heat at 3,000, 6,000, or 9,000 grants 1x, 2x, or 3x progress per radiation point; install reactor platings before running at 9,000 heat so the core has headroom below meltdown."
+          ]
+        }
+      ]
+    }
+  ]
+}

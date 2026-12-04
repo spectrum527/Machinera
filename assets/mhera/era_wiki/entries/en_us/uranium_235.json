@@ -1,0 +1,67 @@
+{
+  "id": "uranium_235",
+  "category": "nuclear_materials",
+  "order": 20,
+  "title": "Uranium 235",
+  "summary": "Fissile uranium isotope separated in the Thermal Centrifuge and combined with Uranium 238 to craft Enriched Uranium Nuclear Fuel.",
+  "icon": "mhera:uranium_235",
+  "tags": [
+    "nuclear",
+    "uranium_235",
+    "isotope",
+    "铀-235",
+    "小撮铀-235",
+    "同位素"
+  ],
+  "item_bindings": [
+    "mhera:uranium_235",
+    "mhera:small_uranium_235"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and radiation hazard",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:small_uranium_235> and §<item;mhera:uranium_235> supply the fissile fraction needed for §<item;mhera:uranium>. Separating Crushed or Purified Uranium Ore in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (minimum heat 3,000) produces 1 Tiny Pile of Uranium 235 per operation; nine tiny piles craft or compress into one Uranium 235 and unpack shapelessly back into nine."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Inventory radiation",
+              "3,000 ticks (150 seconds), amplifier 100 (requires full hazmat or Containment Box)"
+            ],
+            [
+              "Centrifuge requirement",
+              "Minimum heat 3,000, 48 EU/t, 500 ticks"
+            ],
+            [
+              "Unit conversion",
+              "1x Uranium 235 converts to and from 9x Tiny Pile of Uranium 235"
+            ],
+            [
+              "Fuel formulation",
+              "3x Tiny Pile of Uranium 235 + 6x Uranium 238 (or Refined Uranium) crafts 1x Enriched Uranium"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_235",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:small_uranium_235",
+          "title": "Unpacking recipe"
+        }
+      ]
+    }
+  ]
+}

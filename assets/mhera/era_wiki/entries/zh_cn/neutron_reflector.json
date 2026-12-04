@@ -1,0 +1,61 @@
+{
+  "id": "neutron_reflector",
+  "category": "reactor_components",
+  "order": 190,
+  "title": "中子反射板",
+  "summary": "耐久 30,000 脉冲的基础中子反射元件，为四周相邻裂变燃料棒各增加 1 次发电与产热脉冲。",
+  "icon": "mhera:neutron_reflector",
+  "tags": [
+    "nuclear",
+    "reflector",
+    "neutron",
+    "中子反射板",
+    "反射板",
+    "中子"
+  ],
+  "item_bindings": [
+    "mhera:neutron_reflector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与反射参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:neutron_reflector> 由 4 份锡粉、4 份煤粉与 1 张铜板合成。它在自身不消耗核燃料的前提下，使上下左右每根相邻裂变燃料棒的发电脉冲与产热脉冲各加 1；每周期它会承受等于相邻活跃燃料棒总单元数的磨损（单棒为 1，双联为 2，四联为 4）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "相邻燃料棒增益",
+              "发电脉冲 +1，产热脉冲 +1"
+            ],
+            [
+              "耐久上限",
+              "30,000 点辐射磨损（耗尽后消失）"
+            ],
+            [
+              "每周期磨损计算",
+              "相邻活跃燃料棒单元数之和（单棒 1，双联 2，四联 4）"
+            ],
+            [
+              "自身储热能力",
+              "0（不吸收裂变热量）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:neutron_reflector",
+          "title": "中子反射板合成配方"
+        }
+      ]
+    }
+  ]
+}

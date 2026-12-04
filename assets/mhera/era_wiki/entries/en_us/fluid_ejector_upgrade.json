@@ -1,0 +1,61 @@
+{
+  "id": "fluid_ejector_upgrade",
+  "category": "upgrades",
+  "order": 80,
+  "title": "Fluid ejector upgrade",
+  "summary": "Pushes output fluids into adjacent tanks, pipes, or machines at 100, 400, or 1,000 mB per cycle.",
+  "icon": "mhera:fluid_ejector_upgrade",
+  "tags": [
+    "upgrade",
+    "fluid",
+    "ejector",
+    "流体弹出升级",
+    "自动排液",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:fluid_ejector_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Flow scaling and supported blocks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted from an Electric Motor and four Tin Plates (or four Dense Tin Plates for 9 upgrades), the §<item;mhera:fluid_ejector_upgrade> pushes stored output fluid into neighboring fluid ports. Sneak+Right-clicking a block face binds output to that side."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Stack count in slot",
+            "Max fluid pushed (min(1,000, 100 * 4^(n - 1)))"
+          ],
+          "rows": [
+            [
+              "1 upgrade",
+              "100 mB"
+            ],
+            [
+              "2 upgrades",
+              "400 mB"
+            ],
+            [
+              "3+ upgrades",
+              "1,000 mB (per-cycle cap)"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Accepted in the Canner, Fluid Bottler, Pump, §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, §<link;mhera:tank#overview;Tank> (runs every 8 ticks), and §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> (pushes Hot Coolant every 8 ticks)."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_ejector_upgrade",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

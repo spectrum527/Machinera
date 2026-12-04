@@ -1,0 +1,105 @@
+{
+  "id": "macerator",
+  "category": "ore_material_machines",
+  "order": 40,
+  "title": "打粉机",
+  "summary": "低压（LV）矿物粉碎与制粉设备，可将 1 份粗矿粉碎为 2 份粉碎矿石，耗时 300 刻，功耗 2 EU/t。",
+  "icon": "mhera:macerator",
+  "tags": [
+    "打粉机",
+    "粉碎",
+    "双倍矿物",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:macerator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:macerator>是机电纪元矿物增产产线的起点设备，工作在 1 级低压（LV，最大包 32 EU/t）。它将 1 份粗矿粉碎为 2 份粉碎矿石，直接烧炼即可获得 2 枚金属锭，也可送入§<link;mhera:ore_washing_plant#overview;洗矿机>与§<link;mhera:centrifuge#overview;热能离心机>提取副产金属粉。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "2 EU/t"
+            ],
+            [
+              "基础耗时",
+              "300 刻（15.0 秒，单次 600 EU）"
+            ],
+            [
+              "内置缓存",
+              "1,200 EU（600 EU 储备 + 600 EU 周期缓存）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:macerator",
+          "title": "打粉机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "代表性粉碎工艺",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "打粉机",
+          "inputs": [
+            {
+              "item": "minecraft:raw_iron",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:crushed_iron",
+              "count": 2
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "粗铁与粗金及§<item;mhera:raw_tin>等粗金属固定产出 2 份对应粉碎矿石；精准采集的原矿方块则按权重随机产出多份粗矿（如铁原矿与锡原矿有 60% 概率出 2 份，各有 20% 概率出 3 份或 4 份）。",
+            "将煤炭研磨为§<item;mhera:coal_dust>（合成合金与碳纤维原料），将圆石磨为沙子，将沙砾磨为燧石，将黑曜石或青金石磨为对应粉末。",
+            "将 8 份作物或树叶、4 株树苗、1 个§<item;mhera:plant_ball>或 32 株§<item;mhera:weed>粉碎为§<item;mhera:bio_chaff>，并将毒马铃薯或蜘蛛眼粉碎为除草剂原料§<item;mhera:grin_powder>。"
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "拆卸提示",
+          "text": "用镐直接挖掘打粉机会退化掉落§<item;mhera:machine>。移机时请手持§<item;mhera:wrench>或§<item;mhera:electric_wrench>点击方块正面中心区域以完整回收机器。"
+        }
+      ]
+    }
+  ]
+}

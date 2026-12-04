@@ -1,0 +1,69 @@
+{
+  "id": "wooden_rotor",
+  "category": "components_rotors",
+  "order": 170,
+  "title": "Kinetic Gearbox Rotor (Wood)",
+  "summary": "Kinetic rotor rated at 70% efficiency with 10,800 s (~3.0 h) base lifespan and a 60 MCW safe wind limit.",
+  "icon": "mhera:wooden_rotor",
+  "tags": [
+    "kinetic gearbox rotor (wood)",
+    "rotor",
+    "wind turbine",
+    "water turbine"
+  ],
+  "item_bindings": [
+    "mhera:wooden_rotor",
+    "mhera:wooden_rotor_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:wooden_rotor> is assembled from four §<item;mhera:wooden_rotor_blade> pieces around a central shaft. Mounted inside a kinetic generator, it converts wind or water flow into KU/t, losing 1 durability per second under normal conditions or 4 durability per second when wind exceeds 60 MCW."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Efficiency rating",
+              "70%"
+            ],
+            [
+              "Sweep diameter",
+              "5 blocks (wind only)"
+            ],
+            [
+              "Durability and lifespan",
+              "10,800 s (~3.0 h)"
+            ],
+            [
+              "Max safe wind",
+              "60 MCW (4x wear above limit)"
+            ],
+            [
+              "Supported machines",
+              "Wind Kinetic Generator only"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_rotor_blade",
+          "title": "Rotor blade recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_rotor",
+          "title": "Kinetic Gearbox Rotor (Wood) recipe"
+        }
+      ]
+    }
+  ]
+}

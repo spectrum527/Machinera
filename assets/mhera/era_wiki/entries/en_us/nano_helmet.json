@@ -1,0 +1,76 @@
+{
+  "id": "nano_helmet",
+  "category": "armor_vehicles",
+  "order": 100,
+  "title": "NanoSuit Helmet",
+  "summary": "Tier 3 powered head armor storing 1,000,000 EU that absorbs incoming damage using stored energy instead of durability.",
+  "icon": "mhera:nano_helmet",
+  "tags": [
+    "nanosuit helmet",
+    "nanosuit",
+    "carbon plate",
+    "hv armor"
+  ],
+  "item_bindings": [
+    "mhera:nano_helmet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:nano_helmet> is a Tier 3 electric armor piece built from §<item;mhera:carbon_plate> and an §<item;mhera:energy_crystal>. It absorbs incoming damage by spending stored EU without taking physical wear, and upgrades into the corresponding QuantumSuit piece."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Slot",
+              "Head"
+            ],
+            [
+              "Energy capacity",
+              "1,000,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 3 (HV) / 1,600 EU/t"
+            ],
+            [
+              "EU cost per hit (per piece)",
+              "max(5,000 EU, incoming damage x 1,250 EU)"
+            ],
+            [
+              "Unpowered armor value",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:nano_helmet",
+          "title": "NanoSuit Helmet recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Absorption and charging",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Each worn NanoSuit piece covers one quarter of an incoming hit, scaling proportionally if a piece holds less EU than the full hit cost.",
+            "Recharges in an §<link;mhera:mfe#overview;MFE>, §<link;mhera:mfsu#overview;MFSU>, or HV/EV charge pad."
+          ]
+        }
+      ]
+    }
+  ]
+}

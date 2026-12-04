@@ -1,0 +1,67 @@
+{
+  "id": "biomass",
+  "category": "fluids_cells",
+  "order": 100,
+  "title": "生物质",
+  "summary": "由水与有机糠在装罐机富集制得的发酵原液，可在发酵机中按 1:20 体积膨胀制取沼气。",
+  "icon": "mhera:biomass_cell",
+  "tags": [
+    "生物质",
+    "生物质单元",
+    "生物质桶"
+  ],
+  "item_bindings": [
+    "mhera:biomass_cell",
+    "mhera:biomass_bucket",
+    "mhera:biomass"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在流体/固体装罐机富集模式中将 1,000 mB 水与 1 份§<item;mhera:bio_chaff>混合制得的有机发酵原液。"
+        },
+        {
+          "type": "paragraph",
+          "text": "送入受热的§<link;mhera:fermenter#overview;发酵机>后，每消耗 20 mB 生物质与 800 HU 热量可转化产出 400 mB 沼气（体积膨胀 20 倍），并在化学反应池中支持催化裂解制沼气与调配肥料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:biomass_cell>、§<item;mhera:biomass_bucket>"
+            ],
+            [
+              "温标与黏度",
+              "300 K / 3,000"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "生物质容器形态",
+          "items": [
+            {
+              "item": "mhera:biomass_cell"
+            },
+            {
+              "item": "mhera:biomass_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

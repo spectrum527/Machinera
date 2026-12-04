@@ -1,0 +1,111 @@
+{
+  "id": "ore_washing_plant",
+  "category": "ore_material_machines",
+  "order": 80,
+  "title": "洗矿机",
+  "summary": "低压（LV）水力选矿设备，每批消耗 100 mB 水将粉碎矿石洗选为纯净粉碎矿石并回收小撮金属粉。",
+  "icon": "mhera:ore_washing_plant",
+  "tags": [
+    "洗矿机",
+    "选矿",
+    "纯净矿石",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:ore_washing_plant"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:ore_washing_plant>是矿物精炼中游的 1 级低压（LV，最大包 32 EU/t）水洗选矿设备。它以 16 EU/t 运行 500 刻（25.0 秒，消耗 8,000 EU）并消耗 100 mB 清水，将§<link;mhera:macerator#overview;打粉机>产出的粉碎矿石洗选为纯净的粉碎矿石、小撮金属粉（或硫粉）与§<item;mhera:stone_dust>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "16 EU/t"
+            ],
+            [
+              "基础耗时",
+              "500 刻（25.0 秒，单次 8,000 EU）"
+            ],
+            [
+              "内置缓存",
+              "16,000 EU"
+            ],
+            [
+              "进水储罐容量",
+              "8,000 mB（单次洗选消耗 100 mB 水）"
+            ],
+            [
+              "槽位配置",
+              "1 矿石槽 + 1 盛水容器槽 + 1 空容器返还槽 + 3 产物槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:ore_washing_plant",
+          "title": "洗矿机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "洗选产出与供水自动化",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:ore_washing_plant",
+          "machine_name": "洗矿机",
+          "inputs": [
+            {
+              "item": "mhera:crushed_tin",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:purified_tin",
+              "count": 1
+            },
+            {
+              "item": "mhera:small_tin_dust",
+              "count": 2
+            },
+            {
+              "item": "mhera:stone_dust",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 16,
+          "duration_ticks": 500,
+          "fluid_input": "100 mB 水",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "铜、铁、金、锡、银粉碎矿石洗选后各产出 1 份对应纯净粉碎矿石、2 份本金属小撮粉与 1 份§<item;mhera:stone_dust>（9 份小撮粉可在压缩机压成 1 份完整粉，使单份粗矿总产率提升至约 2.44 锭）。",
+            "§<item;mhera:crushed_lead>洗选副产 3 份§<item;mhera:small_sulfur_dust>；§<item;mhera:crushed_uranium>洗选产出§<item;mhera:purified_uranium>与 2 份§<item;mhera:small_lead_dust>，送入热能离心机后比未洗选矿石多出 2 份§<item;mhera:uranium_238>。",
+            "可通过流体管道直接注水，也可在紧邻§<link;mhera:pump#overview;泵>或储罐时安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>自动补水；洗选沙砾同样消耗 100 mB 水并产出 1 份§<item;mhera:stone_dust>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

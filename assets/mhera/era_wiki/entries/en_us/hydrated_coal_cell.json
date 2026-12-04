@@ -1,0 +1,55 @@
+{
+  "id": "hydrated_coal_cell",
+  "category": "fluids_cells",
+  "order": 210,
+  "title": "H. Coal Cell",
+  "summary": "Intermediate cell crafted from H. Coal and an empty Universal Fluid Cell, refined in an Extractor into a Coalfuel Cell.",
+  "icon": "mhera:hydrated_coal_cell",
+  "tags": [
+    "h. coal cell",
+    "coalfuel cell",
+    "extractor"
+  ],
+  "item_bindings": [
+    "mhera:hydrated_coal_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:hydrated_coal_cell> combines §<item;mhera:compressed_hydrated_coal> with an empty §<item;mhera:fluid_cell> and processes in an §<link;mhera:extractor#overview;Extractor> into a §<link;mhera:coalfuel_cell#overview;Coalfuel Cell>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:hydrated_coal_cell",
+          "title": "H. Coal Cell recipe"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor to Coalfuel Cell",
+          "inputs": [
+            {
+              "item": "mhera:hydrated_coal_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:coalfuel_cell",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

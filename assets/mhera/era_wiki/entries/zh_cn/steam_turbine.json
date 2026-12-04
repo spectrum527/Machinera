@@ -1,0 +1,60 @@
+{
+  "id": "steam_turbine",
+  "category": "components_rotors",
+  "order": 220,
+  "title": "蒸汽涡轮",
+  "summary": "装入蒸汽动能发生机转子槽的叶轮总成，推动普通蒸汽输出 200 KU/t，推动过热蒸汽输出 400 KU/t。",
+  "icon": "mhera:steam_turbine",
+  "tags": [
+    "蒸汽涡轮",
+    "蒸汽涡轮扇叶",
+    "蒸汽动能发生机"
+  ],
+  "item_bindings": [
+    "mhera:steam_turbine",
+    "mhera:steam_turbine_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先以钢板合成§<item;mhera:steam_turbine_blade>，再围绕§<item;mhera:iron_shaft>组装成§<item;mhera:steam_turbine>。将其放入§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>后，每刻消耗 100 mB 普通蒸汽可产出 200 KU/t（经动能发电机折算 50 EU/t），消耗 100 mB 过热蒸汽可产出 400 KU/t（折算 100 EU/t）并向背面排出 90 mB 普通蒸汽以供串联做功。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定物品",
+              "mhera:steam_turbine、mhera:steam_turbine_blade"
+            ],
+            [
+              "普通蒸汽工况",
+              "每刻消耗 100 mB 产出 200 KU/t，每 10 周期冷凝 1 mB 蒸馏水"
+            ],
+            [
+              "过热蒸汽工况",
+              "每刻消耗 100 mB 产出 400 KU/t，同时排出 90 mB 普通蒸汽且每 10 周期产 1 mB 蒸馏水"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steam_turbine_blade",
+          "title": "蒸汽涡轮扇叶合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steam_turbine",
+          "title": "蒸汽涡轮合成配方"
+        }
+      ]
+    }
+  ]
+}

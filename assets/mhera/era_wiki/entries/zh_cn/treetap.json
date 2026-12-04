@@ -1,0 +1,72 @@
+{
+  "id": "treetap",
+  "category": "tools_weapons",
+  "order": 10,
+  "title": "木龙头",
+  "summary": "用于从橡胶原木树脂孔采集黏性树脂的基础木制工具，耐久为 16 点。",
+  "icon": "mhera:treetap",
+  "tags": [
+    "木龙头",
+    "树脂",
+    "橡胶树"
+  ],
+  "item_bindings": [
+    "mhera:treetap"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:treetap>是机电纪元早期采集§<item;mhera:resin>的手动工具。对着§<item;mhera:rubber_log>侧面带树脂液滴的湿润树脂孔右击，每次可采得 1 至 3 个黏性树脂并消耗 1 点耐久。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:treetap"
+            ],
+            [
+              "耐久上限",
+              "16 次"
+            ],
+            [
+              "单次产出",
+              "1 至 3 个黏性树脂"
+            ],
+            [
+              "关联合成",
+              "用于合成§<item;mhera:foam_sprayer>与§<item;mhera:electric_treetap>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:treetap",
+          "title": "木龙头合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "采集机制",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "仅对处于湿润状态的橡胶原木树脂孔生效，采集后孔位转为干燥状态。",
+            "干燥树脂孔保留在原木上，每次随机刻有 1/8 概率重新渗出树脂并恢复湿润。",
+            "直接砍伐原木会破坏树干，保留活体橡胶树林可长期循环采集树脂。"
+          ]
+        }
+      ]
+    }
+  ]
+}

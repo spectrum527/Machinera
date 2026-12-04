@@ -1,0 +1,130 @@
+{
+  "id": "tin_ore",
+  "category": "ores_metals_items",
+  "order": 10,
+  "title": "锡矿与锡冶金体系",
+  "summary": "分布于主世界 Y=-24 至 64 的基础工业金属，涵盖粗锡与洗矿离心提纯链，以及湿锡粉制碘和板材外壳加工。",
+  "icon": "mhera:tin_ore",
+  "tags": [
+    "锡矿石",
+    "锡锭",
+    "锡板",
+    "湿锡粉"
+  ],
+  "item_bindings": [
+    "mhera:tin_ore",
+    "mhera:deepslate_tin_ore",
+    "mhera:raw_tin",
+    "mhera:raw_tin_block",
+    "mhera:crushed_tin",
+    "mhera:purified_tin",
+    "mhera:tin_dust",
+    "mhera:small_tin_dust",
+    "mhera:hydrated_tin_dust",
+    "mhera:tin_ingot",
+    "mhera:tin_block",
+    "mhera:tin_plate",
+    "mhera:dense_tin_plate",
+    "mhera:tin_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tin_ore>与§<item;mhera:deepslate_tin_ore>在主世界地下 Y=-24 至 64 均匀生成（每区块 12 簇、簇规模 8，石镐即可开采掉落§<item;mhera:raw_tin>）。锡广泛用于制作电池与液体单元，也用于锡罐、低压导线和青铜合金。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "加工环节",
+            "输入与设备",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "初级粉碎",
+              "打粉机处理粗锡或锡矿石",
+              "产出 2 份§<item;mhera:crushed_tin>"
+            ],
+            [
+              "水洗去杂",
+              "洗矿机（消耗 100 mB 水）处理粉碎锡矿",
+              "§<item;mhera:purified_tin> ×1 + §<item;mhera:small_tin_dust> ×2 + 石粉 ×1"
+            ],
+            [
+              "热能离心",
+              "热能离心机（最低温度 1,000）处理纯净粉碎锡矿",
+              "§<item;mhera:tin_dust> ×1 + §<item;mhera:small_iron_dust> ×1"
+            ],
+            [
+              "提碘支线",
+              "锡粉与水合成§<item;mhera:hydrated_tin_dust>后送入提取机",
+              "产出抗辐射药物原料§<item;mhera:iodine> ×1"
+            ],
+            [
+              "板材压密",
+              "9 块§<item;mhera:tin_plate>经压缩机压制",
+              "产出 1 块§<item;mhera:dense_tin_plate>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tin_ingot",
+          "title": "锡锭烧炼与合成"
+        },
+        {
+          "type": "item_showcase",
+          "title": "锡系矿物与型材",
+          "items": [
+            {
+              "item": "mhera:tin_ore"
+            },
+            {
+              "item": "mhera:deepslate_tin_ore"
+            },
+            {
+              "item": "mhera:raw_tin"
+            },
+            {
+              "item": "mhera:raw_tin_block"
+            },
+            {
+              "item": "mhera:crushed_tin"
+            },
+            {
+              "item": "mhera:purified_tin"
+            },
+            {
+              "item": "mhera:tin_dust"
+            },
+            {
+              "item": "mhera:small_tin_dust"
+            },
+            {
+              "item": "mhera:hydrated_tin_dust"
+            },
+            {
+              "item": "mhera:tin_ingot"
+            },
+            {
+              "item": "mhera:tin_block"
+            },
+            {
+              "item": "mhera:tin_plate"
+            },
+            {
+              "item": "mhera:dense_tin_plate"
+            },
+            {
+              "item": "mhera:tin_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

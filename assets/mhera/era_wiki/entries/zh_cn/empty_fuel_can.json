@@ -1,0 +1,56 @@
+{
+  "id": "empty_fuel_can",
+  "category": "components_rotors",
+  "order": 140,
+  "title": "油桶（空与满装）",
+  "summary": "可循环灌装的高热值便携燃料罐，由 6 枚煤油单元在经典装罐机中灌装，单罐提供 15,288 刻燃烧时间并返还空油桶。",
+  "icon": "mhera:empty_fuel_can",
+  "tags": [
+    "空油桶",
+    "装满的油桶",
+    "煤油单元",
+    "固体燃料"
+  ],
+  "item_bindings": [
+    "mhera:empty_fuel_can",
+    "mhera:filled_fuel_can"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:empty_fuel_can>由锡板合成，除用于制作§<item;mhera:jetpack>外，还可放入§<link;mhera:canner#overview;经典装罐机>与 6 枚§<item;mhera:coalfuel_cell>封装为§<item;mhera:filled_fuel_can>。满装油桶放入熔炉、铁炉或火力发电机燃料槽可燃烧 15,288 刻，燃尽后自动退回空油桶。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定物品",
+              "mhera:empty_fuel_can、mhera:filled_fuel_can"
+            ],
+            [
+              "经典灌装配方",
+              "1 个空油桶与 6 枚煤油单元在经典装罐机合成为 1 个装满的油桶"
+            ],
+            [
+              "单罐燃烧热值",
+              "15,288 刻（约合 9.55 块煤炭，燃尽返还空油桶）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:empty_fuel_can",
+          "title": "空油桶合成配方"
+        }
+      ]
+    }
+  ]
+}

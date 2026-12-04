@@ -1,0 +1,84 @@
+{
+  "id": "rci_rsh",
+  "category": "reactor_blocks",
+  "order": 70,
+  "title": "反应堆冷却液注入器(RSH)",
+  "summary": "消耗红石块与电能，自动将相邻核反应堆内高损耗红石冷凝模块的热量清零。",
+  "icon": "mhera:rci_rsh",
+  "tags": [
+    "nuclear",
+    "rci",
+    "rsh",
+    "condensator",
+    "redstone",
+    "冷却液注入器",
+    "红石冷凝模块"
+  ],
+  "item_bindings": [
+    "mhera:rci_rsh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与注入参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rci_rsh> 是面向 §<link;mhera:rsh_condensator#overview;红石冷凝模块> 的在线再生设备。将其背面紧贴 §<item;mhera:nuclear_reactor> 或已绑定的 §<item;mhera:reactor_chamber> 放置后，只要堆内任意红石冷凝模块累积热量超过 17,000 点（即超过 20,000 上限的 85%），注入器便会消耗 1 个红石块与 1,000 EU 将该模块热量立刻清零。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "默认电压等级",
+              "LV（最大输入包 32 EU/t，可安装高压升级提升至最高 Tier 5）"
+            ],
+            [
+              "内置储电容量",
+              "10,000 EU（每张储能升级额外增加 10,000 EU）"
+            ],
+            [
+              "目标元件与触发阈值",
+              "红石冷凝模块（当前热量 > 17,000 时触发）"
+            ],
+            [
+              "单次注入消耗",
+              "1 个红石块（#c:storage_blocks/redstone）+ 1,000 EU"
+            ],
+            [
+              "物品槽布局",
+              "9 格红石块输入槽 + 1 格电池放电槽 + 4 格升级槽"
+            ],
+            [
+              "支持升级模块",
+              "储能与高压升级，以及普通或高级抽入升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rci_rsh",
+          "title": "反应堆冷却液注入器(RSH)合成配方"
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "朝向与供料要点",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "注入端口固定在方块的背面（与正面面板相对的一侧），安装时需使背面对准核反应堆或核反应仓。",
+            "每次游戏刻最多为 1 个达到阈值的红石冷凝模块清零；若堆内同时装有多块冷凝模块，需保证电网持续供电不低于总清零功耗。",
+            "安装 §<item;mhera:pulling_upgrade> 后，机器每 8 刻按槽位轮询从相邻箱子自动抽入红石块。"
+          ]
+        }
+      ]
+    }
+  ]
+}

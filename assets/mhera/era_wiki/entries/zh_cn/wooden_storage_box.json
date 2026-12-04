@@ -1,0 +1,62 @@
+{
+  "id": "wooden_storage_box",
+  "category": "tanks_boxes",
+  "order": 10,
+  "title": "木质储物箱",
+  "summary": "27 格带物搬运储物箱，采用橡胶木合成，内置自动整理按钮与六面自动化权限面板。",
+  "icon": "mhera:wooden_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "木质储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:wooden_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与仓储参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:wooden_storage_box> 由 4 截橡胶原木与 4 块橡胶木板合成，提供与原版单箱相同的 27 格容量，但破坏或用扳手拆卸后会将内部全部物品保留在掉落方块中，可直接作为大号背包跨工地搬运建材。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "内部槽位容量",
+              "27 格（单页 3×9）"
+            ],
+            [
+              "拆卸保留机制",
+              "斧头或扳手（保留箱内全部物品）"
+            ],
+            [
+              "内置整理功能",
+              "界面右上角设有自动整理按钮，自动合并堆叠并按类别排序"
+            ],
+            [
+              "六面访问控制",
+              "右侧齿轮面板可为每个面设定全开或封锁，也可设为仅输入或仅输出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:wooden_storage_box",
+          "title": "木质储物箱合成配方"
+        }
+      ]
+    }
+  ]
+}

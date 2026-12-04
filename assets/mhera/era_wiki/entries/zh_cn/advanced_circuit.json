@@ -1,0 +1,54 @@
+{
+  "id": "advanced_circuit",
+  "category": "components_rotors",
+  "order": 40,
+  "title": "高级电路板",
+  "summary": "在基础电路板上集成红石、青金石与荧石粉的高级控制板，用于高压设备与扫描器，以及兰波顿水晶和量子装备。",
+  "icon": "mhera:advanced_circuit",
+  "tags": [
+    "高级电路板",
+    "青金石",
+    "荧石粉"
+  ],
+  "item_bindings": [
+    "mhera:advanced_circuit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_circuit>在§<item;mhera:circuit>外围排布红石粉、青金石与荧石粉制成（支持横纵两种对称摆法），是 Tier 2 至 Tier 4 精密机器与水晶储能器的必备控制核心。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:advanced_circuit"
+            ],
+            [
+              "核心原料",
+              "电路板 ×1 与红石粉 ×4，外加荧石粉 ×2 与青金石 ×2"
+            ],
+            [
+              "主要用途",
+              "兰波顿水晶与采矿镭射枪，以及OV扫描器、热能离心机与复制机系统"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_circuit",
+          "title": "高级电路板合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "advanced_scanner",
+  "category": "tools_weapons",
+  "order": 170,
+  "title": "OV扫描器",
+  "summary": "扫描周围 13×13×13 立方区域内矿石数量的 2 级广域探矿仪，容量 1,000,000 EU，单次耗电 250 EU。",
+  "icon": "mhera:advanced_scanner",
+  "tags": [
+    "OV扫描器",
+    "高级探矿",
+    "采矿机"
+  ],
+  "item_bindings": [
+    "mhera:advanced_scanner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_scanner>是§<link;mhera:scanner#overview;OD扫描器>的进阶型号。手持右击消耗 250 EU，一次性检索以玩家为中心半径 6 格（13×13×13 立方区域）内的全部矿石分布。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "1,000,000 EU"
+            ],
+            [
+              "充电等级 / 速率",
+              "Tier 2 (MV) / 512 EU/t"
+            ],
+            [
+              "手持扫描范围",
+              "半径 6 格（13×13×13 立方区域）"
+            ],
+            [
+              "单次扫描耗电",
+              "250 EU"
+            ],
+            [
+              "充电设备要求",
+              "§<link;mhera:cesu#overview;CESU储电箱>及更高等级储电设备"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_scanner",
+          "title": "OV扫描器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "探矿与采矿机配合",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电可执行 4,000 次广域扫描，适合深板岩层寻找铀矿与铅矿。",
+            "放入§<link;mhera:miner#overview;采矿机>时可提供比 OD扫描器更宽的单井横向采掘半径。"
+          ]
+        }
+      ]
+    }
+  ]
+}

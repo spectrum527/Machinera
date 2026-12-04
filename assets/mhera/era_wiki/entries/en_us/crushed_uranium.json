@@ -1,0 +1,60 @@
+{
+  "id": "crushed_uranium",
+  "category": "ores_metals_items",
+  "order": 90,
+  "title": "Crushed and purified uranium ore",
+  "summary": "Radioactive ore intermediates washed in an Ore Washing Plant and centrifuged at heat 3,000 into Uranium 235 and Uranium 238.",
+  "icon": "mhera:crushed_uranium",
+  "tags": [
+    "crushed uranium ore",
+    "purified crushed uranium ore",
+    "centrifuge"
+  ],
+  "item_bindings": [
+    "mhera:crushed_uranium",
+    "mhera:purified_uranium"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Uranium must pass through mechanical refining to separate fissile isotopes. Macerating Uranium Ore or Raw Uranium produces two §<item;mhera:crushed_uranium>, which wash into §<item;mhera:purified_uranium> before centrifuging into Uranium 235 and Uranium 238."
+        },
+        {
+          "type": "callout",
+          "style": "danger",
+          "title": "Radiation hazard",
+          "text": "Handle crushed and purified uranium only while wearing all four Hazmat pieces or inside a Containment Box."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Machine and condition",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Macerator",
+              "1x Raw Uranium or Uranium Ore",
+              "2x §<item;mhera:crushed_uranium>"
+            ],
+            [
+              "Ore Washing Plant",
+              "1x Crushed Uranium Ore + 100 mB Water",
+              "1x §<item;mhera:purified_uranium>, 2x §<item;mhera:small_lead_dust>, 1x Stone Dust"
+            ],
+            [
+              "Thermal Centrifuge",
+              "1x Purified Crushed Uranium Ore (min heat 3,000)",
+              "1x §<item;mhera:small_uranium_235>, 6x §<item;mhera:uranium_238>"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

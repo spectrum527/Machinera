@@ -1,0 +1,76 @@
+{
+  "id": "energy_pack",
+  "category": "batteries_packs",
+  "order": 120,
+  "title": "Energy Pack",
+  "summary": "Wearable Tier 3 (HV) power pack storing 2,000,000 EU (1,000 EU/t) that powers held tools and the Electric Boat.",
+  "icon": "mhera:energy_pack",
+  "tags": [
+    "energy pack",
+    "pack",
+    "wearable battery"
+  ],
+  "item_bindings": [
+    "mhera:energy_pack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:energy_pack> is a wearable Tier 3 (HV) battery pack with a 2,000,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "2,000,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 3 (HV)"
+            ],
+            [
+              "Transfer limit",
+              "1,000 EU/t"
+            ],
+            [
+              "Equip slot",
+              "Chest armor slot (or Curios back slot)"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:mfe#overview;MFE>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:energy_pack",
+          "title": "Energy Pack recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Tool and boat power",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Automatically recharges compatible tools held in the main hand and offhand every tick.",
+            "Supplies the 4 EU/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
+            "Accepts trickle charging from a worn §<link;mhera:solar_helmet#overview;Solar Helmet> or §<link;mhera:static_boots#overview;Static Boots>."
+          ]
+        }
+      ]
+    }
+  ]
+}

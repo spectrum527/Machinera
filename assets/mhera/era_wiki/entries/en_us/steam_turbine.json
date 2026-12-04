@@ -1,0 +1,60 @@
+{
+  "id": "steam_turbine",
+  "category": "components_rotors",
+  "order": 220,
+  "title": "Steam Turbine",
+  "summary": "Rotor assembly installed in a Steam Kinetic Generator to produce 200 KU/t from Steam or 400 KU/t from Superheated Steam.",
+  "icon": "mhera:steam_turbine",
+  "tags": [
+    "steam turbine",
+    "steam turbine blade",
+    "superheated steam"
+  ],
+  "item_bindings": [
+    "mhera:steam_turbine",
+    "mhera:steam_turbine_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft §<item;mhera:steam_turbine_blade> pieces from Steel Plates and mount them around an §<item;mhera:iron_shaft> to build a §<item;mhera:steam_turbine>. Installed inside a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> block, it consumes 100 mB/t of Steam for 200 KU/t, or 100 mB/t of Superheated Steam for 400 KU/t plus 90 mB/t of exhaust Steam."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound items",
+              "mhera:steam_turbine, mhera:steam_turbine_blade"
+            ],
+            [
+              "Standard Steam cycle",
+              "100 mB/t in, 200 KU/t out, plus 1 mB Distilled Water every 10 cycles"
+            ],
+            [
+              "Superheated Steam cycle",
+              "100 mB/t in, 400 KU/t out, 90 mB/t Steam exhaust, plus 1 mB Distilled Water every 10 cycles"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steam_turbine_blade",
+          "title": "Steam Turbine Blade recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steam_turbine",
+          "title": "Steam Turbine recipe"
+        }
+      ]
+    }
+  ]
+}

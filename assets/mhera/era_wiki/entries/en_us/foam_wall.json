@@ -1,0 +1,123 @@
+{
+  "id": "foam_wall",
+  "category": "crops_construction",
+  "order": 170,
+  "title": "Construction Foam and colored walls",
+  "summary": "Fast-curing structural walls (hardness 2.0, blast resistance 12.0) sprayed as wet Construction Foam, hardened with sand or time, and painted in 16 colors.",
+  "icon": "mhera:white_wall",
+  "tags": [
+    "construction foam wall",
+    "construction foam",
+    "obscured wall"
+  ],
+  "item_bindings": [
+    "mhera:foam",
+    "mhera:obscured_wall",
+    "mhera:white_wall",
+    "mhera:orange_wall",
+    "mhera:magenta_wall",
+    "mhera:light_blue_wall",
+    "mhera:yellow_wall",
+    "mhera:lime_wall",
+    "mhera:pink_wall",
+    "mhera:gray_wall",
+    "mhera:light_gray_wall",
+    "mhera:cyan_wall",
+    "mhera:purple_wall",
+    "mhera:blue_wall",
+    "mhera:brown_wall",
+    "mhera:green_wall",
+    "mhera:red_wall",
+    "mhera:black_wall"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Spraying liquid foam into air or plain scaffolds with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> places walk-through wet §<item;mhera:foam>. Wet foam cures over random ticks (1/3 chance per random tick) or hardens on click when right-clicked with sand, forming §<item;mhera:white_wall>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Wet block",
+              "§<item;mhera:foam> (no collision; hardens randomly or when clicked with sand)"
+            ],
+            [
+              "Cured wall stats",
+              "Hardness 2.0, blast resistance 12.0"
+            ],
+            [
+              "Customization",
+              "Repaint into 16 colors with a §<link;mhera:painter#overview;Painter> or disguise with an §<link;mhera:obscurator#overview;Obscurator>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Wet foam and 16 construction foam walls",
+          "items": [
+            {
+              "item": "mhera:foam"
+            },
+            {
+              "item": "mhera:white_wall"
+            },
+            {
+              "item": "mhera:orange_wall"
+            },
+            {
+              "item": "mhera:magenta_wall"
+            },
+            {
+              "item": "mhera:light_blue_wall"
+            },
+            {
+              "item": "mhera:yellow_wall"
+            },
+            {
+              "item": "mhera:lime_wall"
+            },
+            {
+              "item": "mhera:pink_wall"
+            },
+            {
+              "item": "mhera:gray_wall"
+            },
+            {
+              "item": "mhera:light_gray_wall"
+            },
+            {
+              "item": "mhera:cyan_wall"
+            },
+            {
+              "item": "mhera:purple_wall"
+            },
+            {
+              "item": "mhera:blue_wall"
+            },
+            {
+              "item": "mhera:brown_wall"
+            },
+            {
+              "item": "mhera:green_wall"
+            },
+            {
+              "item": "mhera:red_wall"
+            },
+            {
+              "item": "mhera:black_wall"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

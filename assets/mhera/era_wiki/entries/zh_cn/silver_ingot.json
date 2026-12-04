@@ -1,0 +1,88 @@
+{
+  "id": "silver_ingot",
+  "category": "ores_metals_items",
+  "order": 30,
+  "title": "银与伴生提纯体系",
+  "summary": "主要通过金矿热能离心伴生获取的贵金属，是合成玻璃纤维导线与高压变压部件的核心导电材料。",
+  "icon": "mhera:silver_ingot",
+  "tags": [
+    "银锭",
+    "银粉",
+    "玻璃纤维导线",
+    "金矿离心"
+  ],
+  "item_bindings": [
+    "mhera:crushed_silver",
+    "mhera:purified_silver",
+    "mhera:silver_dust",
+    "mhera:small_silver_dust",
+    "mhera:silver_ingot",
+    "mhera:silver_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主世界不直接生成独立银矿脉；在原版生产流程中，银主要通过对§<item;mhera:purified_gold>进行热能离心获得§<item;mhera:small_silver_dust>（9 份小撮合成 1 份§<item;mhera:silver_dust>并烧炼为§<item;mhera:silver_ingot>），同时完整兼容其他模组的银矿粉碎、水洗与离心产线。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "获取与加工环节",
+            "输入与条件",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "金矿伴生离心",
+              "热能离心机（温度 >= 2,000）处理纯净粉碎金矿石",
+              "金粉 ×1 + §<item;mhera:small_silver_dust> ×1"
+            ],
+            [
+              "银矿兼容产线",
+              "粉碎银矿经洗矿与离心（温度 >= 2,000）",
+              "银粉 ×1 + 小撮铅粉 ×1"
+            ],
+            [
+              "核心工业用途",
+              "银粉或银锭配合能量水晶粉与玻璃",
+              "制造高耐压§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:silver_ingot",
+          "title": "银锭合成与烧炼"
+        },
+        {
+          "type": "item_showcase",
+          "title": "银系粉末与锭块",
+          "items": [
+            {
+              "item": "mhera:crushed_silver"
+            },
+            {
+              "item": "mhera:purified_silver"
+            },
+            {
+              "item": "mhera:silver_dust"
+            },
+            {
+              "item": "mhera:small_silver_dust"
+            },
+            {
+              "item": "mhera:silver_ingot"
+            },
+            {
+              "item": "mhera:silver_block"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

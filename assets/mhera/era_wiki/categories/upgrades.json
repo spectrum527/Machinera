@@ -1,0 +1,10 @@
+{
+  "id": "upgrades",
+  "parent": "logistics_upgrades",
+  "order": 30,
+  "icon": "mhera:overclocker_upgrade",
+  "title": {
+    "zh_cn": "机器升级模块",
+    "en_us": "Machine upgrades"
+  }
+}

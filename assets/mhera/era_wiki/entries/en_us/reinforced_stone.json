@@ -1,0 +1,54 @@
+{
+  "id": "reinforced_stone",
+  "category": "crops_construction",
+  "order": 140,
+  "title": "Reinforced Stone",
+  "summary": "Heavy containment block with 12.0 hardness and 180.0 blast resistance, crafted with Advanced Alloy or cast by foaming reinforced scaffolds.",
+  "icon": "mhera:reinforced_stone",
+  "tags": [
+    "reinforced stone",
+    "blast resistance",
+    "containment"
+  ],
+  "item_bindings": [
+    "mhera:reinforced_stone"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reinforced_stone> has 12.0 hardness and 180.0 blast resistance for shielding nuclear reactor containment rooms. Build it directly in a crafting grid with Advanced Alloy, or cast it in bulk without alloy cost by spraying §<link;mhera:construction_foam#overview;Construction Foam> onto placed §<link;mhera:wooden_scaffold#overview;Reinforced Scaffolds> and hardening with sand."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:reinforced_stone"
+            ],
+            [
+              "Hardness / blast resistance",
+              "12.0 / 180.0 (pickaxe required)"
+            ],
+            [
+              "Acquisition",
+              "Crafted with Advanced Alloy, or cured from foam on Reinforced Scaffolds"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reinforced_stone",
+          "title": "Reinforced Stone recipe"
+        }
+      ]
+    }
+  ]
+}

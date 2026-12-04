@@ -1,0 +1,75 @@
+{
+  "id": "advanced_re_battery",
+  "category": "batteries_packs",
+  "order": 30,
+  "title": "高级充电电池",
+  "summary": "储电上限 100,000 EU 的 Tier 2 (MV) 可充放电单元，最大传输速率 256 EU/t。",
+  "icon": "mhera:advanced_re_battery",
+  "tags": [
+    "高级充电电池",
+    "电池",
+    "储能"
+  ],
+  "item_bindings": [
+    "mhera:advanced_re_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_re_battery>是采用铜质导线与青铜外壳，并填入硫粉和铅粉制造的中压充电电池，储电量为基础充电电池的 10 倍。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "100,000 EU"
+            ],
+            [
+              "充放电等级",
+              "Tier 2 (MV)"
+            ],
+            [
+              "单刻最大传输速率",
+              "256 EU/t"
+            ],
+            [
+              "空电最大堆叠 / 带电堆叠",
+              "16 / 1"
+            ],
+            [
+              "最低充电设备",
+              "§<link;mhera:cesu#overview;CESU储电箱>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_re_battery",
+          "title": "高级充电电池合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "充放电规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "可放入不低于自身等级的储电设备或机器放电槽供电，也可一手持电池、另一手持同级或低级耗电工具右击手动传电。",
+            "空电状态下可堆叠存放，一旦充入电量，最大堆叠数自动变为 1。"
+          ]
+        }
+      ]
+    }
+  ]
+}

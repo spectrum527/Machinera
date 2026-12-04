@@ -1,0 +1,77 @@
+{
+  "id": "rubber",
+  "category": "ores_metals_items",
+  "order": 160,
+  "title": "橡胶与黏性树脂",
+  "summary": "电网导线包覆绝缘与防化隔热部件的核心高分子材料，黏性树脂经熔炉产 1 份橡胶，经提取机产 3 份，经化学硫化产 4 份。",
+  "icon": "mhera:rubber",
+  "tags": [
+    "橡胶",
+    "黏性树脂",
+    "绝缘材料",
+    "硫化橡胶"
+  ],
+  "item_bindings": [
+    "mhera:rubber",
+    "mhera:resin"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:resin>采集自橡胶树树干树脂孔或杂交作物黏性芦苇，加工后转化为§<item;mhera:rubber>。随着工业设备升级，每份黏性树脂的橡胶产率可从 1 份逐步提高到 4 份。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "加工工艺",
+            "输入配比",
+            "单份树脂产出"
+          ],
+          "rows": [
+            [
+              "熔炉 / 电炉烧炼",
+              "§<item;mhera:resin> ×1",
+              "§<item;mhera:rubber> ×1（早期起步）"
+            ],
+            [
+              "§<link;mhera:extractor#overview;提取机>离心",
+              "§<item;mhera:resin> ×1（也可提取橡胶树苗/原木产 1 份橡胶）",
+              "§<item;mhera:rubber> ×3（标准产线）"
+            ],
+            [
+              "§<link;mhera:chemical_reaction_pool#overview;化学反应池>硫化",
+              "黏性树脂 ×1 + 硫粉 ×1 + 杂酚油 200 mB（8 EU/t，120 刻）",
+              "§<item;mhera:rubber> ×4（高产率硫化）"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机提炼橡胶",
+          "inputs": [
+            {
+              "item": "mhera:resin",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:rubber",
+              "count": 3
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

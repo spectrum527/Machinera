@@ -1,0 +1,60 @@
+{
+  "id": "triple_reactor_coolant_cell",
+  "category": "reactor_components",
+  "order": 150,
+  "title": "30k coolant cell",
+  "summary": "Mid-tier passive reactor heat sink with 30,000 heat capacity, used in pulsed reactors and Overclocker Upgrade crafting.",
+  "icon": "mhera:triple_reactor_coolant_cell",
+  "tags": [
+    "nuclear",
+    "coolant_cell",
+    "30k冷却单元",
+    "冷却单元",
+    "超频升级"
+  ],
+  "item_bindings": [
+    "mhera:triple_reactor_coolant_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Built from three §<item;mhera:reactor_coolant_cell> units and six Tin Plates, the §<item;mhera:triple_reactor_coolant_cell> stores up to 30,000 heat in a single reactor slot. Engineers use it to buffer heat bursts in timed-pulse cores or swap warmed cells into a dedicated cooling core."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "30,000 heat"
+            ],
+            [
+              "Self-cooling rate",
+              "0 (cooled via adjacent Component Heat Vents or Heat Exchangers)"
+            ],
+            [
+              "Overheat behavior",
+              "Destroyed if stored heat exceeds capacity"
+            ],
+            [
+              "Crafting use",
+              "3 cells craft 6 Overclocker Upgrades; 2 cells craft 1x 60k Coolant Cell"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:triple_reactor_coolant_cell",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

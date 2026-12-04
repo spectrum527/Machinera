@@ -1,0 +1,81 @@
+{
+  "id": "magnetizer",
+  "category": "world_machines",
+  "order": 40,
+  "title": "Magnetizer",
+  "summary": "Tier 1 (LV) electromagnetic field block that powers Iron Fence vertical elevators (±12 blocks) and drives wireless Magnetic Stirring for Chemical Reaction Pools.",
+  "icon": "mhera:magnetizer",
+  "tags": [
+    "magnetizer",
+    "iron fence",
+    "elevator",
+    "magnetic stirring",
+    "lv"
+  ],
+  "item_bindings": [
+    "mhera:magnetizer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:magnetizer> is a Tier 1 (LV, 32 EU/t base packet limit) magnetic field generator with two functions: propelling metal-booted players along vertical §<item;mhera:iron_fence> shafts and wirelessly powering a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> equipped with a Magnetic Stirring Upgrade."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t), upgradable up to Tier 5 via Transformer Upgrades"
+            ],
+            [
+              "Internal buffer",
+              "100 EU base (+10,000 EU per Energy Storage Upgrade)"
+            ],
+            [
+              "Operating draw",
+              "2 EU/t per lifted player; flat 2 EU/t during Magnetic Stirring"
+            ],
+            [
+              "Elevator range",
+              "12 blocks above and 12 blocks below the Magnetizer"
+            ],
+            [
+              "Wireless stirring depth",
+              "1 to 5 blocks directly below a Chemical Reaction Pool"
+            ],
+            [
+              "Inventory slots",
+              "1 player footwear mirror slot, 1 discharge, 4 upgrade (Storage / Transformer)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:magnetizer",
+          "title": "Magnetizer recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Iron Fence elevator and wireless stirring",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Iron Fence lift: place vertical §<item;mhera:iron_fence> posts within 1.2 blocks horizontally and 12 blocks vertically of the Magnetizer. Touching the posts while wearing metal or powered boots (Iron, Chainmail, Gold, Netherite, Bronze, Static, NanoSuit, or QuantumSuit Boots; Leather and Rubber Boots do not react) lifts you upward at 2 EU/t with zero fall damage, while sneaking slows descent.",
+            "Wireless Magnetic Stirring: place a powered Magnetizer 1 to 5 blocks straight beneath a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> holding a §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>. The Magnetizer pays a flat 2 EU/t regardless of the pool's overclocker count, and the pool consumes zero EU of its own."
+          ]
+        }
+      ]
+    }
+  ]
+}

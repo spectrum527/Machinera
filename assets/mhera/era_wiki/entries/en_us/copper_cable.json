@@ -1,0 +1,84 @@
+{
+  "id": "copper_cable",
+  "category": "cables",
+  "order": 20,
+  "title": "Copper Cable",
+  "summary": "Tier 2 (MV) 128 EU/p conductor family with 0.2 EU/block loss, used across grids and circuit crafting.",
+  "icon": "mhera:insulated_copper_cable",
+  "tags": [
+    "copper_cable",
+    "insulated_copper_cable",
+    "cable",
+    "mv",
+    "foam"
+  ],
+  "item_bindings": [
+    "mhera:copper_cable",
+    "mhera:insulated_copper_cable",
+    "mhera:copper_foam_cable",
+    "mhera:insulated_copper_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:copper_cable> and §<item;mhera:insulated_copper_cable> handle Tier 2 (MV) packets up to 128 EU/p at 0.2 EU loss per block (up to 4 blocks lossless under default rounding, 1 EU lost at 5 blocks). Insulated Copper Cable is also a core ingredient in §<link;mhera:circuit#overview;Electronic Circuits>, RE-Batteries, and Coils."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cable variant",
+            "Packet limit",
+            "Loss per block",
+            "Shock and painting"
+          ],
+          "rows": [
+            [
+              "Copper Cable",
+              "128 EU/p",
+              "0.2 EU",
+              "Shocks nearby entities while carrying current; unpainted"
+            ],
+            [
+              "Insulated Copper Cable",
+              "128 EU/p",
+              "0.2 EU",
+              "1 Rubber layer prevents shock; paintable in 16 colors"
+            ],
+            [
+              "Foam / Foam Insulated Copper Cable",
+              "128 EU/p",
+              "0.2 EU",
+              "Construction Foam casing prevents shock and hides wiring"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and extrusion yield",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:copper_cable",
+          "title": "Copper Cable cutting recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:insulated_copper_cable",
+          "title": "Insulated Copper Cable crafting recipe"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Cutting 1 Copper Plate yields 2 Copper Cables, whereas extruding 1 Copper Ingot directly in a §<link;mhera:metal_former#overview;Metal Former> produces 3 Copper Cables (+50% yield per ingot)."
+          ]
+        }
+      ]
+    }
+  ]
+}

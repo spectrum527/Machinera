@@ -1,0 +1,148 @@
+{
+  "id": "uranium_fuel_rod",
+  "category": "reactor_components",
+  "order": 10,
+  "title": "燃料棒(铀)系列",
+  "summary": "寿命 20,000 周期的裂变燃料棒，包含单棒至四联三种规格及枯竭棒离心回收。",
+  "icon": "mhera:uranium_fuel_rod",
+  "tags": [
+    "nuclear",
+    "uranium",
+    "fuel_rod",
+    "depleted",
+    "铀燃料棒",
+    "双联燃料棒",
+    "四联燃料棒",
+    "枯竭铀"
+  ],
+  "item_bindings": [
+    "mhera:uranium_fuel_rod",
+    "mhera:dual_uranium_fuel_rod",
+    "mhera:quad_uranium_fuel_rod",
+    "mhera:depleted_uranium_fuel_rod",
+    "mhera:depleted_dual_uranium_fuel_rod",
+    "mhera:depleted_quad_uranium_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "规格与发电产热公式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium_fuel_rod>、§<item;mhera:dual_uranium_fuel_rod> 与 §<item;mhera:quad_uranium_fuel_rod> 是核反应堆的基础裂变燃料组件，寿命均为 20,000 个反应周期（连续运行 20,000 秒，约 5 小时 33 分 20 秒）。未穿齐防化装备在物品栏携带时，会施加持续 200 刻（等级 100）的辐射效果。"
+        },
+        {
+          "type": "paragraph",
+          "text": "设燃料棒自身单元数为 C（单棒为 1，双联为 2，四联为 4），基础自脉冲数为 P₀（单棒为 1，双联为 2，四联为 3）。上下左右相邻格每存在 1 个燃料棒或中子反射板，发电与产热脉冲 P 各加 1；相邻格若为增殖棒（§<item;mhera:lithium_fuel_rod> 或 §<item;mhera:depleted_isotope_fuel_rod>），则仅使产热脉冲加 1。每周期产热为 2×C×P×(P+1)，发电功率为 5×C×P EU/t。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "燃料棒规格",
+            "单元数 C",
+            "孤立发电",
+            "孤立产热/秒",
+            "单根总发电量",
+            "耗尽产物"
+          ],
+          "rows": [
+            [
+              "燃料棒(铀)",
+              "1",
+              "5 EU/t",
+              "4 热/周期",
+              "2,000,000 EU",
+              "燃料棒(枯竭铀)"
+            ],
+            [
+              "双联燃料棒(铀)",
+              "2",
+              "20 EU/t",
+              "24 热/周期",
+              "8,000,000 EU",
+              "双联燃料棒(枯竭铀)"
+            ],
+            [
+              "四联燃料棒(铀)",
+              "4",
+              "60 EU/t",
+              "96 热/周期",
+              "24,000,000 EU",
+              "四联燃料棒(枯竭铀)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_recycling",
+      "title": "装罐制作与枯竭棒离心回收",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:solid_canner",
+          "machine_name": "固体装罐机 / 装罐机",
+          "inputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            },
+            {
+              "item": "mhera:uranium",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:uranium_fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 1,
+          "duration_ticks": 100,
+          "progress_style": "arrow"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:dual_uranium_fuel_rod",
+          "title": "双联燃料棒(铀)合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quad_uranium_fuel_rod",
+          "title": "四联燃料棒(铀)合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "除装罐外，1 个 §<item;mhera:re_enriched_uranium> 与 1 份煤粉无序合成也可制得 1 根 §<item;mhera:uranium_fuel_rod>。燃料棒耗尽后转化为对应的枯竭铀棒，送入预热至 4,000 热量的 §<link;mhera:centrifuge#overview;热能离心机>（48 EU/t，500 刻）可提取钚与铀-238。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "枯竭燃料棒输入",
+            "热能离心机最低热量",
+            "离心产物"
+          ],
+          "rows": [
+            [
+              "燃料棒(枯竭铀)",
+              "4,000",
+              "1×小撮钚 + 4×铀-238 + 1×铁粉"
+            ],
+            [
+              "双联燃料棒(枯竭铀)",
+              "4,000",
+              "2×小撮钚 + 8×铀-238 + 3×铁粉"
+            ],
+            [
+              "四联燃料棒(枯竭铀)",
+              "4,000",
+              "4×小撮钚 + 16×铀-238 + 7×铁粉"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ores_metals_items",
+  "parent": "materials_agriculture",
+  "order": 20,
+  "icon": "mhera:iridium",
+  "title": {
+    "zh_cn": "矿物、金属与材料",
+    "en_us": "Ores, metals, and materials"
+  }
+}

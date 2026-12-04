@@ -1,0 +1,54 @@
+{
+  "id": "carbon_boat",
+  "category": "armor_vehicles",
+  "order": 250,
+  "title": "碳纤维轻艇",
+  "summary": "采用碳板成型的轻量化无电快艇，提供 +0.016 额外推进加速度且损毁时完整掉落艇体。",
+  "icon": "mhera:carbon_boat",
+  "tags": [
+    "碳纤维轻艇",
+    "高速轻艇",
+    "碳板"
+  ],
+  "item_bindings": [
+    "mhera:carbon_boat"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:carbon_boat>以§<item;mhera:carbon_plate>制造，无需消耗任何电力即可在划行时提供 +0.016 的额外推进加速度，破坏或碰撞回收时始终掉落完整的碳纤维轻艇物品。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:carbon_boat"
+            ],
+            [
+              "附加推进系数",
+              "+0.016（无电力消耗）"
+            ],
+            [
+              "回收掉落",
+              "完整掉落§<item;mhera:carbon_boat>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:carbon_boat",
+          "title": "碳纤维轻艇合成配方"
+        }
+      ]
+    }
+  ]
+}

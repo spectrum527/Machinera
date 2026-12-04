@@ -1,0 +1,82 @@
+{
+  "id": "replicator",
+  "category": "uu_machines",
+  "order": 40,
+  "title": "Replicator",
+  "summary": "Tier 4 (EV) liquid UU-Matter fabricator that reads an adjacent Pattern Storage and replicates items in 3 ticks (96 EU) with microliter precision.",
+  "icon": "mhera:replicator",
+  "tags": [
+    "replicator",
+    "uu-matter",
+    "iridium",
+    "pattern storage",
+    "ev"
+  ],
+  "item_bindings": [
+    "mhera:replicator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:replicator> is the Tier 4 (EV, 2,048 EU/t packet limit) fabrication unit at the end of the liquid UU-Matter pipeline. Reading the active pattern from an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage>, it consumes liquid §<item;mhera:uu_matter> from its 16,000 mB tank and produces 1 item every 3 ticks (0.15 seconds) at 32 EU/t (96 EU per item)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 4 (EV, 2,048 EU/t packet limit)"
+            ],
+            [
+              "Working consumption and time",
+              "32 EU/t for 3 ticks (96 EU per replicated item)"
+            ],
+            [
+              "Internal buffer",
+              "2,000,000 EU"
+            ],
+            [
+              "UU-Matter inlet tank",
+              "16,000 mB (accepts liquid mhera:uu_matter)"
+            ],
+            [
+              "Matter accounting",
+              "1 mB converts to 1,000 uL internally with zero remainder loss"
+            ],
+            [
+              "Operating modes",
+              "3 (Stopped, Replicate once, Repeat)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:replicator",
+          "title": "Replicator recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Microliter accounting and mode controls",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Draining 1 mB of liquid UU-Matter credits 1,000 microliters (uL) to an internal sub-millibucket ledger, so replicating low-cost blocks such as cobblestone (10 uL) produces all 100 blocks from a single millibucket without rounding waste.",
+            "High-tier items draw multiple millibuckets per cycle, such as 40 mB (40,000 uL) per diamond or 120 mB (120,000 uL) per §<item;mhera:iridium_ore>.",
+            "Select Replicate once to produce a single item and return to Stopped automatically, or Repeat for continuous output while UU-Matter and output space last."
+          ]
+        }
+      ]
+    }
+  ]
+}

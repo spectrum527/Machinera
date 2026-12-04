@@ -1,0 +1,67 @@
+{
+  "id": "hot_coolant",
+  "category": "fluids_cells",
+  "order": 90,
+  "title": "Hot Coolant",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:hot_coolant_cell",
+  "tags": [
+    "hot coolant",
+    "hot coolant cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:hot_coolant_cell",
+    "mhera:hot_coolant_bucket",
+    "mhera:hot_coolant"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1,200 K thermal carrier fluid discharged when Coolant absorbs fission heat inside a fluid-mode Nuclear Reactor."
+        },
+        {
+          "type": "paragraph",
+          "text": "Routed into a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, where each 1 mB releases 10 HU and cools back into 1 mB of §<link;mhera:coolant#overview;Coolant> for closed-loop recirculation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:hot_coolant_cell>, §<item;mhera:hot_coolant_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "1,200 K / 3,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Hot Coolant containers",
+          "items": [
+            {
+              "item": "mhera:hot_coolant_cell"
+            },
+            {
+              "item": "mhera:hot_coolant_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

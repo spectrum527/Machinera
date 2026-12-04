@@ -1,0 +1,76 @@
+{
+  "id": "sorting_machine",
+  "category": "pipes_attachments",
+  "order": 90,
+  "title": "Electric sorting machine",
+  "summary": "LV six-way item sorter with 18 buffer slots, item and tag filter matching, and a default downward overflow output.",
+  "icon": "mhera:sorting_machine",
+  "tags": [
+    "logistics",
+    "sorting",
+    "filter",
+    "tag",
+    "电动分拣机",
+    "分拣",
+    "标签过滤"
+  ],
+  "item_bindings": [
+    "mhera:sorting_machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:sorting_machine> routes mixed items across all six world directions (Down, Up, North, South, West, East). Incoming automation fills its 18 buffer slots; every 8 ticks, it checks the first non-empty buffer stack against the six directional filter slots (slots 18 to 23) and pushes up to 16 items into the matching neighbor for 2 EU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "LV (32 EU/t max packet), 10,000 EU buffer + 1 battery discharge slot"
+            ],
+            [
+              "Cycle and energy cost",
+              "Every 8 ticks; spends 2 EU per successful push of up to 16 items"
+            ],
+            [
+              "Inventory layout",
+              "18 input slots (0 to 17), 6 side filter slots (18 to 23), 1 battery slot (24)"
+            ],
+            [
+              "Unmatched fallback",
+              "Items matching no filter exit through the bottom (Down) face"
+            ],
+            [
+              "Redstone behavior",
+              "Pauses while receiving a neighbor redstone signal"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:sorting_machine",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "tag_filter",
+      "title": "Item tag filter cards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Renaming any item on an Anvil to #namespace:path (such as #c:ingots or Tag:c:ores) and placing it in a direction's filter slot routes every item carrying that tag toward that side."
+        }
+      ]
+    }
+  ]
+}

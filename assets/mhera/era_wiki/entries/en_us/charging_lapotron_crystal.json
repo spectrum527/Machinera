@@ -1,0 +1,75 @@
+{
+  "id": "charging_lapotron_crystal",
+  "category": "batteries_packs",
+  "order": 90,
+  "title": "Charging Lapotron Crystal",
+  "summary": "Auto-feeding Tier 4 (EV) power cell holding 40,000,000 EU (32,768 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "icon": "mhera:charging_lapotron_crystal",
+  "tags": [
+    "charging lapotron crystal",
+    "auto-charge",
+    "hotbar"
+  ],
+  "item_bindings": [
+    "mhera:charging_lapotron_crystal"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:charging_lapotron_crystal> combines four §<item;mhera:lapotron_crystal> units into a 40,000,000 EU portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 32,768 EU/t each tick to compatible powered tools on the hotbar and offhand."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "40,000,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 4 (EV)"
+            ],
+            [
+              "Transfer limit",
+              "32,768 EU/t"
+            ],
+            [
+              "Empty stack size / charged stack",
+              "16 / 1"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:mfsu#overview;MFSU>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:charging_lapotron_crystal",
+          "title": "Charging Lapotron Crystal recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Hotbar auto-charging",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Active only when sitting in hotbar slots 0 to 8 or the offhand; storing it in the upper inventory pauses automatic transfer.",
+            "Charges non-provider EU tools at or below its tier while leaving your chest armor slot free for protective armor or a jetpack."
+          ]
+        }
+      ]
+    }
+  ]
+}

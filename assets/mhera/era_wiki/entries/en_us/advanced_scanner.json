@@ -1,0 +1,75 @@
+{
+  "id": "advanced_scanner",
+  "category": "tools_weapons",
+  "order": 170,
+  "title": "OV Scanner",
+  "summary": "Tier 2 wide-range ore scanner holding 1,000,000 EU that surveys a 13x13x13 cube around the player for 250 EU per scan.",
+  "icon": "mhera:advanced_scanner",
+  "tags": [
+    "ov scanner",
+    "ore scanner",
+    "miner"
+  ],
+  "item_bindings": [
+    "mhera:advanced_scanner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:advanced_scanner> upgrades the §<link;mhera:scanner#overview;OD Scanner> to Tier 2 capacity and doubles scan radius. Each right-click spends 250 EU to count ore blocks across a 6-block radius (13x13x13 cube)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "1,000,000 EU"
+            ],
+            [
+              "Charger tier / rate",
+              "Tier 2 (MV) / 512 EU/t"
+            ],
+            [
+              "Handheld scan area",
+              "Radius 6 (13x13x13 cube)"
+            ],
+            [
+              "Cost per scan",
+              "250 EU"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:cesu#overview;CESU> or higher"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_scanner",
+          "title": "OV Scanner recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Field and machine use",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Delivers 4,000 scans per full charge for locating deep uranium and lead veins.",
+            "Provides wider horizontal vein reach than an OD Scanner when installed in a §<link;mhera:miner#overview;Miner>."
+          ]
+        }
+      ]
+    }
+  ]
+}

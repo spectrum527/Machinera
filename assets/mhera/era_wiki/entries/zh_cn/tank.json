@@ -1,0 +1,66 @@
+{
+  "id": "tank",
+  "category": "tanks_boxes",
+  "order": 60,
+  "title": "流体储存器",
+  "summary": "容量 24,000 mB 且独有 4 个流体升级槽的功能型储罐，支持主动向邻格抽入或弹出液体。",
+  "icon": "mhera:tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "upgrade",
+    "流体储存器",
+    "储罐",
+    "主动推抽液"
+  ],
+  "item_bindings": [
+    "mhera:tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与主动升级槽特性",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:tank> 由 1 台 §<item;mhera:iron_tank>、1 个锡质外壳与 1 块玻璃板无序改装而成。虽然总容量由铁质储罐的 32,000 mB 调整为 24,000 mB，但它是全系五种储罐中唯一配备 4 个流体升级槽的型号，也是合成 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 的核心组件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "流体容量",
+              "24,000 mB（24 桶单一流体）"
+            ],
+            [
+              "内置升级槽",
+              "4 格（支持流体弹出升级与流体抽入升级）"
+            ],
+            [
+              "主动传输间隔与上限",
+              "每 8 刻执行 1 次，单槽按数量传输 100 / 400 / 1,000 mB"
+            ],
+            [
+              "手动与界面交互",
+              "支持手持桶或单元右击方块，或在界面内手持容器点击液柱直接存取"
+            ],
+            [
+              "拆卸注意",
+              "破坏或拆下储罐会掉落已安装的升级，但内部留存液体会清空，搬迁前需先排空"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tank",
+          "title": "流体储存器合成配方"
+        }
+      ]
+    }
+  ]
+}

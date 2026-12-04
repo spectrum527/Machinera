@@ -1,0 +1,10 @@
+{
+  "id": "tools_armor",
+  "parent": "",
+  "order": 70,
+  "icon": "mhera:diamond_drill",
+  "title": {
+    "zh_cn": "工具、储电与护甲",
+    "en_us": "Tools, batteries, and armor"
+  }
+}

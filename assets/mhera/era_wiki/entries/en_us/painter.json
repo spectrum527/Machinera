@@ -1,0 +1,143 @@
+{
+  "id": "painter",
+  "category": "tools_weapons",
+  "order": 190,
+  "title": "Painter",
+  "summary": "Painting tool crafted in 16 dye colors with 32 uses per refill to color-code insulated cables and tint Construction Foam Walls.",
+  "icon": "mhera:painter",
+  "tags": [
+    "painter",
+    "dye",
+    "cable",
+    "foam wall"
+  ],
+  "item_bindings": [
+    "mhera:painter",
+    "mhera:white_painter",
+    "mhera:orange_painter",
+    "mhera:magenta_painter",
+    "mhera:light_blue_painter",
+    "mhera:yellow_painter",
+    "mhera:lime_painter",
+    "mhera:pink_painter",
+    "mhera:gray_painter",
+    "mhera:light_gray_painter",
+    "mhera:cyan_painter",
+    "mhera:purple_painter",
+    "mhera:blue_painter",
+    "mhera:brown_painter",
+    "mhera:green_painter",
+    "mhera:red_painter",
+    "mhera:black_painter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combining a blank §<item;mhera:painter> with any of the 16 vanilla dyes produces a colored painter. Right-clicking insulated cables assigns a color channel that prevents adjacent differently colored lines from merging, and right-clicking §<link;mhera:foam_wall#overview;Construction Foam Walls> repaints them."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Blank tool ID",
+              "mhera:painter"
+            ],
+            [
+              "Color variants",
+              "All 16 vanilla dye colors"
+            ],
+            [
+              "Durability per dye fill",
+              "32 painted blocks"
+            ],
+            [
+              "Depletion behavior",
+              "Reverts to an empty §<item;mhera:painter>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:painter",
+          "title": "Painter recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Colored painters",
+          "items": [
+            {
+              "item": "mhera:white_painter"
+            },
+            {
+              "item": "mhera:orange_painter"
+            },
+            {
+              "item": "mhera:magenta_painter"
+            },
+            {
+              "item": "mhera:light_blue_painter"
+            },
+            {
+              "item": "mhera:yellow_painter"
+            },
+            {
+              "item": "mhera:lime_painter"
+            },
+            {
+              "item": "mhera:pink_painter"
+            },
+            {
+              "item": "mhera:gray_painter"
+            },
+            {
+              "item": "mhera:light_gray_painter"
+            },
+            {
+              "item": "mhera:cyan_painter"
+            },
+            {
+              "item": "mhera:purple_painter"
+            },
+            {
+              "item": "mhera:blue_painter"
+            },
+            {
+              "item": "mhera:brown_painter"
+            },
+            {
+              "item": "mhera:green_painter"
+            },
+            {
+              "item": "mhera:red_painter"
+            },
+            {
+              "item": "mhera:black_painter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Cable isolation and wall painting",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Cables painted in different colors stay electrically isolated side by side, simplifying compact multi-tier bus layouts.",
+            "Clicking a wall or cable that already matches the painter's color spends no durability.",
+            "Refill the returned handle with any dye in a crafting grid."
+          ]
+        }
+      ]
+    }
+  ]
+}

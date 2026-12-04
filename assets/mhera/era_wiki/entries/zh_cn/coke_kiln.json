@@ -1,0 +1,121 @@
+{
+  "id": "coke_kiln",
+  "category": "ore_material_machines",
+  "order": 180,
+  "title": "焦炭窑",
+  "summary": "无需通电的 3×3×3 中空多方块干馏窑，以耐火砖、焦炉窑口与焦炉炉篦搭建，将煤炭与原木转化为焦炭、木炭与杂酚油。",
+  "icon": "mhera:coke_kiln",
+  "tags": [
+    "焦炭窑",
+    "焦炉窑口",
+    "焦炉炉篦",
+    "耐火砖",
+    "杂酚油",
+    "焦炭"
+  ],
+  "item_bindings": [
+    "mhera:coke_kiln",
+    "mhera:coke_kiln_hatch",
+    "mhera:coke_kiln_grate",
+    "mhera:refractory_bricks"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与多方块材料清单",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:coke_kiln>是由 26 个耐火结构方块围绕中心 1 格空气搭建而成的 3×3×3 干馏多方块设备，全程无需消耗 EU 电能。成型后单次干馏耗时 1,200 刻（60 秒），将原木烧制为木炭，或将原版煤炭干馏为高热值§<item;mhera:coke>，同时在底部炉篦收集副产物§<item;mhera:creosote>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "组成方块或参数",
+            "数量与定位要求"
+          ],
+          "rows": [
+            [
+              "耐火砖（mhera:refractory_bricks）",
+              "23 块，填满 3×3×3 外壳其余全部位置"
+            ],
+            [
+              "焦炭窑（mhera:coke_kiln）",
+              "1 台，置于中层四面正中任一位置且正面朝外"
+            ],
+            [
+              "焦炉窑口（mhera:coke_kiln_hatch）",
+              "1 个，置于顶层正中（0, +1, 0）且朝向正上方"
+            ],
+            [
+              "焦炉炉篦（mhera:coke_kiln_grate）",
+              "1 个，置于底层正中（0, -1, 0）且朝向正下方（内置 10,000 mB 储罐）"
+            ],
+            [
+              "中心腔体（0, 0, 0）",
+              "必须保持 1 格空气（不得放置火把或流体）"
+            ],
+            [
+              "单次干馏周期",
+              "1,200 刻（60.0 秒，0 EU/t）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:refractory_bricks",
+          "title": "耐火砖合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln",
+          "title": "焦炭窑控制器合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln_hatch",
+          "title": "焦炉窑口合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:coke_kiln_grate",
+          "title": "焦炉炉篦合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "干馏产出与管线布置",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "干馏原料",
+            "固体主产物",
+            "杂酚油副产"
+          ],
+          "rows": [
+            [
+              "1 煤炭（minecraft:coal）",
+              "1 焦炭（mhera:coke）",
+              "500 mB 杂酚油（mhera:creosote）"
+            ],
+            [
+              "1 任意原木（#minecraft:logs）",
+              "1 木炭（minecraft:charcoal）",
+              "250 mB 杂酚油（mhera:creosote）"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "顶部§<item;mhera:coke_kiln_hatch>可接漏斗或物品管道自动向控制器补充煤炭与原木，固体产物由中层§<item;mhera:coke_kiln>抽出。",
+            "底部§<item;mhera:coke_kiln_grate>自带 10,000 mB 出口储罐，每刻自动向正下方流体管道或储罐推送最多 1,000 mB §<item;mhera:creosote>；玩家也可手持空桶或空流体单元右键点击已成型的焦炭窑控制器直接取油。",
+            "若控制器输出槽已满，或炉篦储罐剩余空间不足以容纳当批杂酚油（250 mB 或 500 mB），干馏会自动暂停直至排空。"
+          ]
+        }
+      ]
+    }
+  ]
+}

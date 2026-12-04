@@ -1,0 +1,65 @@
+{
+  "id": "rsh_condensator",
+  "category": "reactor_components",
+  "order": 170,
+  "title": "红石冷凝模块",
+  "summary": "储热上限 20,000 点的隔离式耗材吸热模块，配合反应堆冷却液注入器(RSH)在线清零热量。",
+  "icon": "mhera:rsh_condensator",
+  "tags": [
+    "nuclear",
+    "condensator",
+    "rsh",
+    "redstone",
+    "红石冷凝模块",
+    "冷凝"
+  ],
+  "item_bindings": [
+    "mhera:rsh_condensator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与隔离吸热机制",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rsh_condensator> 由 7 份红石粉、1 块 §<item;mhera:heat_vent> 与 1 块 §<item;mhera:heat_exchanger> 合成，具备 20,000 点储热容量。紧贴裂变燃料棒放置时，它会直接吸收燃料棒分摊的当期裂变热量，且完全不与相邻热交换器、元件散热片或供热包发生热量传递。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "储热容量",
+              "20,000 点热量"
+            ],
+            [
+              "热传导隔离",
+              "不与热交换器或元件散热片交互，仅吸收相邻燃料棒直排热量"
+            ],
+            [
+              "在线清零设备",
+              "反应堆冷却液注入器(RSH)（热量 > 17,000 时触发）"
+            ],
+            [
+              "单次清零耗材",
+              "1 个红石块 + 1,000 EU"
+            ],
+            [
+              "过载后果",
+              "未及时清零且热量超过 20,000 时直接损毁"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rsh_condensator",
+          "title": "红石冷凝模块合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "reactor_access_hatch",
+  "category": "reactor_blocks",
+  "order": 40,
+  "title": "反应堆访问接口",
+  "summary": "嵌入 5×5×5 压力容器外壳的检修与物品自动化接口，映射主堆 54 格元件槽。",
+  "icon": "mhera:reactor_access_hatch",
+  "tags": [
+    "nuclear",
+    "hatch",
+    "automation",
+    "访问接口",
+    "反应堆接口",
+    "换料"
+  ],
+  "item_bindings": [
+    "mhera:reactor_access_hatch"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与自动化规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:reactor_access_hatch> 用于替换 5×5×5 流体反应堆外壳上的任意一格 §<item;mhera:reactor_vessel>。外壳完整激活流体模式期间，玩家可直接右击该接口打开主堆界面，外部物品管道与漏斗也可通过该接口自动装卸反应堆燃料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "属性",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "映射槽位数",
+              "54 格反应堆元件槽（槽位 0 至 53）"
+            ],
+            [
+              "单格堆叠上限",
+              "常规元件上限 1 个，供热包上限 64 个"
+            ],
+            [
+              "允许自动输入物品",
+              "铀燃料棒与 MOX 燃料棒，以及近衰变铀棒和燃料棒(锂)"
+            ],
+            [
+              "允许自动输出物品",
+              "各类枯竭燃料棒、重新浓缩的铀及进度达 9,999 的燃料棒(锂)"
+            ],
+            [
+              "方向权限配置",
+              "继承主堆与接口自身的机器面访问控制设置"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:reactor_access_hatch",
+          "title": "反应堆访问接口合成配方"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "使用说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "压力容器外壳一旦出现缺口，访问接口会立刻与主堆解绑并停止响应外部容器读写，修复外壳后自动恢复连接。",
+            "散热片、热交换器与隔板不会被外部提取管道误抽出，因此可直接用物品管道配合抽吸嘴实现不停机自动换棒。"
+          ]
+        }
+      ]
+    }
+  ]
+}

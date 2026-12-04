@@ -1,0 +1,73 @@
+{
+  "id": "cesu",
+  "category": "energy_storage",
+  "order": 20,
+  "title": "CESU储电箱",
+  "summary": "容量 300,000 EU、单包 128 EU/p 的 2 级（MV）青铜级蓄电方块。",
+  "icon": "mhera:cesu",
+  "tags": [
+    "cesu",
+    "storage",
+    "mv",
+    "bronze",
+    "CESU储电箱",
+    "中压"
+  ],
+  "item_bindings": [
+    "mhera:cesu"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:cesu> 是衔接低压与高压阶段的 2 级（MV）蓄电方块，适合搭配 §<link;mhera:copper_cable#overview;绝缘铜质导线> 为洗矿机、热能离心机与电磁铁供电，并为 §<link;mhera:advanced_re_battery#overview;高级充电电池> 及电钻等 2 级工具充电。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "2 级 (MV)，输入上限 128 EU/p，圆点正面每刻输出 128 EU/p"
+            ],
+            [
+              "最大蓄电量",
+              "300,000 EU（拆下时默认保留 80% 已存电量）"
+            ],
+            [
+              "充放电槽位",
+              "1 个 2 级充电槽 + 1 个 2 级放电槽（向下兼容 1 级电力物品）"
+            ],
+            [
+              "红石与比较器",
+              "具备与储电箱一致的 7 档红石模式及比较器比例输出"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与降压提醒",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:cesu",
+          "title": "CESU储电箱合成配方"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "禁止直连低压机器",
+          "text": "CESU储电箱正面发出 128 EU/p 数据包，直接连通未装高压升级的打粉机、电炉或锡质导线会导致烧线炸机；供电给 1 级设备前必须串联 §<link;mhera:lv_transformer#overview;低压变压器>。"
+        }
+      ]
+    }
+  ]
+}

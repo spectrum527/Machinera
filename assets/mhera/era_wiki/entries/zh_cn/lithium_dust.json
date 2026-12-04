@@ -1,0 +1,70 @@
+{
+  "id": "lithium_dust",
+  "category": "ores_metals_items",
+  "order": 140,
+  "title": "锂粉与硫粉",
+  "summary": "电池化工与反应堆增殖所需的两类非金属粉体，分别由黏土粉或下界石英离心、铅矿水洗或灼热熔岩裂解制得。",
+  "icon": "mhera:lithium_dust",
+  "tags": [
+    "锂粉",
+    "硫粉",
+    "高级充电电池",
+    "硫化橡胶"
+  ],
+  "item_bindings": [
+    "mhera:lithium_dust",
+    "mhera:small_lithium_dust",
+    "mhera:sulfur_dust",
+    "mhera:small_sulfur_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:lithium_dust>与§<item;mhera:sulfur_dust>是中压电池与化学反应池高频消耗的化工原料。锂粉用于合成 100,000 EU 电池与反应堆§<link;mhera:lithium_fuel_rod#overview;燃料棒(锂)>；硫粉用于合成高级充电电池与除草剂，也用于配制火药和硫化橡胶。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "粉体",
+            "工业获取途径",
+            "典型用途"
+          ],
+          "rows": [
+            [
+              "§<item;mhera:small_lithium_dust> / §<item;mhera:lithium_dust>",
+              "热能离心机处理下界石英 ×2（温度 500）或黏土粉 ×4，9 小撮合成为 1 份锂粉",
+              "燃料棒(锂)、储能电池"
+            ],
+            [
+              "§<item;mhera:small_sulfur_dust> / §<item;mhera:sulfur_dust>",
+              "洗矿机洗粉碎铅矿产 3 份小撮硫粉；打粉机磨火药；或化学反应池裂解灼热熔岩直接产硫粉",
+              "高级充电电池、硫化橡胶（1 树脂产 4 橡胶）、除草剂与湿法火药"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "锂与硫系列粉末",
+          "items": [
+            {
+              "item": "mhera:lithium_dust"
+            },
+            {
+              "item": "mhera:small_lithium_dust"
+            },
+            {
+              "item": "mhera:sulfur_dust"
+            },
+            {
+              "item": "mhera:small_sulfur_dust"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

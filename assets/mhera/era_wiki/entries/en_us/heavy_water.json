@@ -1,0 +1,67 @@
+{
+  "id": "heavy_water",
+  "category": "fluids_cells",
+  "order": 140,
+  "title": "Heavy Water",
+  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "icon": "mhera:heavy_water_cell",
+  "tags": [
+    "heavy water",
+    "heavy water cell",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:heavy_water_cell",
+    "mhera:heavy_water_bucket",
+    "mhera:heavy_water"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Deuterium-enriched water synthesized in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 1,000 mB Distilled Water and 200 mB Hydrogen (16 EU/t for 200 ticks yields 100 mB Heavy Water and 500 mB Hot Water)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stored in Universal Fluid Cells, buckets, or tanks for advanced chemical and isotope workflows."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:heavy_water_cell>, §<item;mhera:heavy_water_bucket>"
+            ],
+            [
+              "Temperature / viscosity",
+              "300 K / 1,000"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Heavy Water containers",
+          "items": [
+            {
+              "item": "mhera:heavy_water_cell"
+            },
+            {
+              "item": "mhera:heavy_water_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

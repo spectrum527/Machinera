@@ -1,0 +1,10 @@
+{
+  "id": "fluids_cells",
+  "parent": "materials_agriculture",
+  "order": 30,
+  "icon": "mhera:fluid_cell",
+  "title": {
+    "zh_cn": "工业流体与液体单元",
+    "en_us": "Fluids and fluid cells"
+  }
+}

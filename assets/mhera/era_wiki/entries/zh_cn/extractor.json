@@ -1,0 +1,99 @@
+{
+  "id": "extractor",
+  "category": "ore_material_machines",
+  "order": 50,
+  "title": "提取机",
+  "summary": "低压（LV）提纯与退罐设备，可将单份黏性树脂提取为 3 份橡胶，基础功耗 2 EU/t。",
+  "icon": "mhera:extractor",
+  "tags": [
+    "提取机",
+    "橡胶",
+    "黏性树脂",
+    "LV"
+  ],
+  "item_bindings": [
+    "mhera:extractor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:extractor>是 1 级低压（LV，最大包 32 EU/t）离心萃取设备。它将 1 份§<item;mhera:resin>提取为 3 份§<item;mhera:rubber>（产量为熔炉烧炼的 3 倍），同时也能从§<item;mhera:rubber_log>与§<item;mhera:rubber_sapling>中各提取 1 份橡胶。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级",
+              "1 级（LV，最大输入包 32 EU/t）"
+            ],
+            [
+              "基础功耗",
+              "2 EU/t"
+            ],
+            [
+              "基础耗时",
+              "300 刻（15.0 秒，单次 600 EU）"
+            ],
+            [
+              "内置缓存",
+              "1,200 EU（600 EU 储备 + 600 EU 周期缓存）"
+            ],
+            [
+              "槽位配置",
+              "1 输入槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:extractor",
+          "title": "提取机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "提取与单元回收工艺",
+      "blocks": [
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "提取机",
+          "inputs": [
+            {
+              "item": "mhera:resin",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:rubber",
+              "count": 3
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "化工材料提取：火药提取为§<item;mhera:sulfur_dust>，下界岩或§<item;mhera:netherrack_dust>提取为§<item;mhera:small_sulfur_dust>，§<item;mhera:hydrated_tin_dust>提取为§<item;mhera:iodine>，§<item;mhera:bobs_yer_uncle_ranks_berry>提取为§<item;mhera:small_emerald_dust>。",
+            "经典燃料制备：将§<item;mhera:hydrated_coal_cell>转化为§<item;mhera:coalfuel_cell>，将§<item;mhera:bio_cell>转化为§<item;mhera:biofuel_cell>。",
+            "空容器与还原：可将§<item;mhera:air_cell>、§<item;mhera:water_cell>等满单元排空回收为§<item;mhera:fluid_cell>，将§<item;mhera:filled_tin_can>回收为§<item;mhera:tin_can>，以及将染色羊毛脱色为白色羊毛。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "heat_vent",
+  "category": "reactor_components",
+  "order": 50,
+  "title": "Heat vent",
+  "summary": "Basic reactor cooling vent with 1,000 heat capacity that dissipates 6 heat per cycle from itself.",
+  "icon": "mhera:heat_vent",
+  "tags": [
+    "nuclear",
+    "vent",
+    "cooling",
+    "散热片",
+    "散热",
+    "反应堆元件"
+  ],
+  "item_bindings": [
+    "mhera:heat_vent"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and cooling specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:heat_vent> is the baseline self-cooling component. Placed next to an isolated §<item;mhera:uranium_fuel_rod>, it absorbs all 4 heat per cycle directly and vents up to 6 heat per cycle from its own buffer, or dissipates heat delivered by adjacent heat exchangers. It does not pull heat from the reactor hull."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Heat capacity",
+              "1,000"
+            ],
+            [
+              "Self-venting rate",
+              "6 heat/cycle"
+            ],
+            [
+              "Hull heat draw",
+              "0"
+            ],
+            [
+              "Neighbor cooling",
+              "0"
+            ],
+            [
+              "Fluid mode conversion",
+              "2 mB Hot Coolant per 1 heat vented"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Used as a crafting ingredient for §<item;mhera:advanced_heat_vent>, §<item;mhera:reactor_heat_vent>, §<item;mhera:component_heat_vent>, and §<item;mhera:rsh_condensator>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heat_vent",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

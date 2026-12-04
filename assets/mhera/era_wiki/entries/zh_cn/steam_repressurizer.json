@@ -1,0 +1,66 @@
+{
+  "id": "steam_repressurizer",
+  "category": "heat_steam",
+  "order": 70,
+  "title": "蒸汽再加压机",
+  "summary": "消耗 16 EU/t 将过热蒸汽按 1:2 膨胀转换为两倍体积普通蒸汽的中压设备。",
+  "icon": "mhera:steam_repressurizer",
+  "tags": [
+    "steam_repressurizer",
+    "steam",
+    "superheated_steam",
+    "mv",
+    "蒸汽再加压机"
+  ],
+  "item_bindings": [
+    "mhera:steam_repressurizer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steam_repressurizer> 是 2 级（MV）蒸汽调压设备，可将高温高压的过热蒸汽按 1:2 比例还原为 2 倍体积的普通蒸汽，并从正面自动推出（每刻最多 1,000 mB）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "耐受电压与电缓存",
+              "2 级 (MV，最高 128 EU/p)，内置缓存 10,000 EU"
+            ],
+            [
+              "单批功耗与通量",
+              "每刻最多处理 100 mB 输入蒸汽，固定消耗 16 EU"
+            ],
+            [
+              "转换比例",
+              "过热蒸汽按 1:2 产出普通蒸汽（100 mB 转为 200 mB）；普通蒸汽 1:1 原样转送"
+            ],
+            [
+              "内置储罐",
+              "10,000 mB 输入罐，10,000 mB 蒸汽输出罐"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:steam_repressurizer",
+          "title": "蒸汽再加压机合成配方"
+        }
+      ]
+    }
+  ]
+}

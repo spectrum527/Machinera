@@ -1,0 +1,74 @@
+{
+  "id": "water_generator",
+  "category": "eu_generators",
+  "order": 60,
+  "title": "水力发电机",
+  "summary": "既可浸入水体被动微弱发电，也可消耗水桶或水单元按 1 EU/t 发电的低压设备。",
+  "icon": "mhera:water_generator",
+  "tags": [
+    "water_generator",
+    "water",
+    "renewable",
+    "lv",
+    "水力发电机",
+    "水电"
+  ],
+  "item_bindings": [
+    "mhera:water_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:water_generator> 是早期的 1 级（LV）水力发电方块，具备容器耗水与周围水体被动感应两种工作方式。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "1 级 (LV)，最高 32 EU/p，内置缓存 4 EU"
+            ],
+            [
+              "容器供水模式",
+              "每份 1,000 mB 水桶或水单元维持 500 刻，输出 1 EU/t（共 500 EU）"
+            ],
+            [
+              "环境水体模式",
+              "每 64 刻扫描周围 3×3×3 区域，每格水体提供 0.01 EU/t（最多 26 格水 = 0.26 EU/t）"
+            ],
+            [
+              "槽位配置",
+              "1 个水容器输入槽，1 个空容器返还槽，1 个 1 级充电槽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与使用提示",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:water_generator",
+          "title": "水力发电机合成配方（单次产出 2 台）"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "被动模式下系统会累加小数电量，凑满整点 EU 时向缓存结算；留出 1 格引出导线时周围最多容纳 25 格水（约 0.25 EU/t）。",
+            "若已在天然河流或海洋旁建厂，升级为安装转子的 §<link;mhera:water_kinetic_generator#overview;水力动能发生机> 可获得数十倍以上的电力产出。"
+          ]
+        }
+      ]
+    }
+  ]
+}

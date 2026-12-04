@@ -1,0 +1,79 @@
+{
+  "id": "depleted_isotope_fuel_rod",
+  "category": "reactor_components",
+  "order": 40,
+  "title": "近衰变铀棒",
+  "summary": "铀同位素增殖棒，吸收相邻裂变燃料棒中子辐射满 10,000 进度后转化为重新浓缩的铀。",
+  "icon": "mhera:depleted_isotope_fuel_rod",
+  "tags": [
+    "nuclear",
+    "breeder",
+    "isotope",
+    "uranium",
+    "近衰变铀棒",
+    "增殖",
+    "重新浓缩的铀"
+  ],
+  "item_bindings": [
+    "mhera:depleted_isotope_fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与增殖公式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:depleted_isotope_fuel_rod> 由 §<item;mhera:near_depleted_uranium> 与煤粉无序合成，是经典铀增殖路线的中子接收元件。与必须高温运行的锂棒不同，它在 0 堆温下即具备基础增殖速率，提高外壳温度可成倍缩短培育周期。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "每周期接收辐射量 R",
+              "上下左右相邻活跃燃料棒的单元数之和（单棒 1，双联 2，四联 4）"
+            ],
+            [
+              "每周期进度增量",
+              "R × (1 + ⌊堆壳热量 / 3,000⌋)"
+            ],
+            [
+              "增殖完成阈值",
+              "10,000 点进度，自动原位替换为重新浓缩的铀"
+            ],
+            [
+              "对相邻燃料棒的影响",
+              "使相邻裂变燃料棒的产热脉冲 +1，不增加其发电脉冲"
+            ],
+            [
+              "背包放射性",
+              "无辐射伤害（产物重新浓缩的铀具有强辐射）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:depleted_isotope_fuel_rod",
+          "title": "近衰变铀棒合成配方"
+        }
+      ]
+    },
+    {
+      "id": "breeding",
+      "title": "温度加速与后续加工",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "堆壳热量为 0 时每点辐射增加 1 点进度；堆热升至 3,000、6,000 与 9,000 档位时，每点辐射分别增加 2 点、3 点与 4 点进度。",
+            "满 10,000 进度后生成的 §<item;mhera:re_enriched_uranium> 可由管道自动抽出，与 1 份煤粉无序合成即可还原为全新的 §<item;mhera:uranium_fuel_rod>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

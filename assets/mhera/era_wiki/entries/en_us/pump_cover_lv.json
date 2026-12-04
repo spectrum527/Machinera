@@ -1,0 +1,63 @@
+{
+  "id": "pump_cover_lv",
+  "category": "pipes_attachments",
+  "order": 70,
+  "title": "Pump attachment (LV)",
+  "summary": "Fluid-pipe-only attachment that pulls up to 32 mB/t (640 mB/s) from an adjacent tank or machine without drawing EU.",
+  "icon": "mhera:pump_cover_lv",
+  "tags": [
+    "logistics",
+    "pump",
+    "cover",
+    "fluid",
+    "lv",
+    "低压泵覆盖板",
+    "流体泵",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pump_cover_lv"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and flow rate",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafted shapelessly from a Medium Bronze Fluid Pipe, a Piston, and an Insulated Copper Cable, the §<item;mhera:pump_cover_lv> mounts onto any open face of a fluid pipe. It draws up to 32 mB/t from an adjacent fluid source without requiring electrical power, bounded only by free space in the host pipe."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Compatible pipes",
+              "Bronze and Steel Fluid Pipes (requires an open, un-nozzled face)"
+            ],
+            [
+              "Extraction rate",
+              "Up to 32 mB/t (640 mB/s)"
+            ],
+            [
+              "One-way valve",
+              "Prevents fluid inside the pipe from draining back out through the covered face"
+            ],
+            [
+              "Removal tool",
+              "Right-click with a Crowbar to remove"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pump_cover_lv",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

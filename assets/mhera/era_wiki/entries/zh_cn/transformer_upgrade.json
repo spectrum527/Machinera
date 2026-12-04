@@ -1,0 +1,76 @@
+{
+  "id": "transformer_upgrade",
+  "category": "upgrades",
+  "order": 20,
+  "title": "高压升级",
+  "summary": "每枚将机器可承受的电网电压等级提高 1 级，使中低压设备安全接入更高等级供电干线。",
+  "icon": "mhera:transformer_upgrade",
+  "tags": [
+    "upgrade",
+    "transformer",
+    "voltage",
+    "tier",
+    "高压升级",
+    "电压等级",
+    "防烧毁"
+  ],
+  "item_bindings": [
+    "mhera:transformer_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与电压跃迁阶梯",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:transformer_upgrade> 由 1 台 §<item;mhera:mv_transformer> 与 2 根 §<item;mhera:double_insulated_gold_cable>，配合 1 块电路板和 5 块玻璃合成。每安装 1 枚，宿主机器所能承受的最大数据包电压等级（Tier）便加 1，省去在每台超频机器前单独摆放变压器的占地开销。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "在 LV（Tier 1）机器上安装数量",
+            "提升后电压等级",
+            "单包承受上限"
+          ],
+          "rows": [
+            [
+              "0 枚（默认）",
+              "Tier 1（LV）",
+              "32 EU/p"
+            ],
+            [
+              "1 枚",
+              "Tier 2（MV）",
+              "128 EU/p"
+            ],
+            [
+              "2 枚",
+              "Tier 3（HV）",
+              "512 EU/p"
+            ],
+            [
+              "3 枚",
+              "Tier 4（EV）",
+              "2,048 EU/p"
+            ],
+            [
+              "4 枚及以上",
+              "Tier 5（IV）",
+              "8,192 EU/p"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "除支持全部基础与进阶加工机器及化学反应池外，还可安装在 §<link;mhera:magnetizer#overview;磁化机>、§<link;mhera:rci_rsh#overview;反应堆冷却液注入器(RSH)> 与 §<link;mhera:rci_lzh#overview;反应堆冷却液注入器(LZH)> 中，同时提高电池放电槽允许放入的高级电池等级。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:transformer_upgrade",
+          "title": "高压升级合成配方"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "id": "machines",
   "parent": "",
-  "order": 30,
+  "order": 40,
   "icon": "mhera:macerator",
   "title": {
-    "zh_cn": "工业机器",
-    "en_us": "Industrial Machines"
+    "zh_cn": "工业加工与设备",
+    "en_us": "Industrial machines"
   }
 }

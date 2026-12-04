@@ -1,0 +1,55 @@
+{
+  "id": "rubber_boat",
+  "category": "armor_vehicles",
+  "order": 240,
+  "title": "Rubber Dinghy",
+  "summary": "Inflatable rubber watercraft that drops a recyclable Damaged Rubber Dinghy on wreck.",
+  "icon": "mhera:rubber_boat",
+  "tags": [
+    "rubber dinghy",
+    "damaged rubber dinghy",
+    "boat"
+  ],
+  "item_bindings": [
+    "mhera:rubber_boat",
+    "mhera:broken_rubber_boat"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:rubber_boat> is a basic watercraft crafted from §<item;mhera:rubber>. If wrecked, it drops a §<item;mhera:broken_rubber_boat> that can be recycled back into rubber."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound items",
+              "mhera:rubber_boat, mhera:broken_rubber_boat"
+            ],
+            [
+              "Extra hull thrust",
+              "None (unpowered paddling)"
+            ],
+            [
+              "Wreck drop",
+              "§<item;mhera:broken_rubber_boat>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_boat",
+          "title": "Rubber Dinghy recipe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "overclocker_upgrade",
+  "category": "upgrades",
+  "order": 10,
+  "title": "超频升级",
+  "summary": "每枚将机器单次加工耗时乘以 0.7、每刻耗电乘以 1.6，单刻以内自动折算为多倍并行批处理。",
+  "icon": "mhera:overclocker_upgrade",
+  "tags": [
+    "upgrade",
+    "overclocker",
+    "speed",
+    "超频升级",
+    "加速",
+    "机器升级"
+  ],
+  "item_bindings": [
+    "mhera:overclocker_upgrade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "数学公式与叠加表",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:overclocker_upgrade> 用于缩短电动加工设备的配方耗时，可在机器的 4 个升级槽内堆叠安装。设安装总数为 n，机器原始耗时为 T₀ 且原始功率为 E₀，则精确单次耗时为 T = T₀ × 0.7ⁿ，运行功率为 round(E₀ × 1.6ⁿ) EU/t，单件产物总耗电约为原来的 1.12ⁿ 倍。"
+        },
+        {
+          "type": "paragraph",
+          "text": "精确耗时 T 缩短至 1 游戏刻以内时，机器不会浪费溢出速度，自动将单次提交批量扩展为 B = ⌈1 / T⌉ 组配方并行结算，实际周期刻数取 max(1, round(T × B))。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "安装数量 n",
+            "打粉机耗时（基数 300 刻）",
+            "打粉机功耗（基数 2 EU/t）",
+            "电炉耗时（基数 100 刻）",
+            "电炉功耗（基数 3 EU/t）"
+          ],
+          "rows": [
+            [
+              "0 枚",
+              "300 刻（15.0 秒）",
+              "2 EU/t",
+              "100 刻（5.0 秒）",
+              "3 EU/t"
+            ],
+            [
+              "2 枚",
+              "147 刻（7.35 秒）",
+              "5 EU/t",
+              "49 刻（2.45 秒）",
+              "8 EU/t"
+            ],
+            [
+              "4 枚",
+              "72 刻（3.60 秒）",
+              "13 EU/t",
+              "24 刻（1.20 秒）",
+              "20 EU/t"
+            ],
+            [
+              "8 枚",
+              "17 刻（0.85 秒）",
+              "86 EU/t",
+              "6 刻（0.30 秒）",
+              "129 EU/t"
+            ],
+            [
+              "12 枚",
+              "4 刻（0.20 秒）",
+              "563 EU/t",
+              "1 刻（每刻 1 批）",
+              "844 EU/t"
+            ],
+            [
+              "16 枚",
+              "1 刻（每刻 1 批）",
+              "3,689 EU/t",
+              "1 刻（每刻 4 批）",
+              "5,534 EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:overclocker_upgrade",
+          "title": "超频升级合成配方"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "批量合成与适用机器",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "合成产量随冷却单元等级倍增：使用 3 个 §<item;mhera:reactor_coolant_cell> 产出 2 枚，使用 3 个 §<item;mhera:triple_reactor_coolant_cell> 产出 6 枚，使用 3 个 §<item;mhera:sextuple_reactor_coolant_cell> 一次产出 12 枚。",
+            "高叠加上限下每刻功耗往往超过机器默认储电上限，需同步加装 §<link;mhera:energy_storage_upgrade#overview;储能升级> 与 §<link;mhera:transformer_upgrade#overview;高压升级>。",
+            "适用于打粉机、提取机与压缩机，以及电炉、金属成型机和洗矿机；同样兼容热能离心机、回收机与切块机，还有装罐机、固体装罐机和流体灌装机，外加泵、UU 物质组装台与化学反应池（感应炉与电解机不支持超频升级）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

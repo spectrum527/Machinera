@@ -1,0 +1,58 @@
+{
+  "id": "iodine_tablet",
+  "category": "nuclear_materials",
+  "order": 100,
+  "title": "Iodine and iodine tablet",
+  "summary": "Anti-radiation consumable made from extracted Iodine and a Tin Plate; each tablet trims 20 ticks (1 second) off active Radiation.",
+  "icon": "mhera:iodine_tablet",
+  "tags": [
+    "nuclear",
+    "radiation",
+    "iodine",
+    "medicine",
+    "碘",
+    "碘片",
+    "消辐"
+  ],
+  "item_bindings": [
+    "mhera:iodine",
+    "mhera:iodine_tablet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Extraction and radiation treatment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to make an §<item;mhera:iodine_tablet>. Right-clicking while afflicted with Radiation consumes one tablet to subtract 20 ticks (1 second) from the remaining effect duration, clearing the effect completely once remaining ticks reach 0. Unexposed players cannot consume tablets by accident."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor",
+          "inputs": [
+            {
+              "item": "mhera:hydrated_tin_dust",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:iodine",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "progress_style": "extract"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iodine_tablet",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

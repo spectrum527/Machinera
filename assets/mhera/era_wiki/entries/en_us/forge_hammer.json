@@ -1,0 +1,71 @@
+{
+  "id": "forge_hammer",
+  "category": "tools_weapons",
+  "order": 30,
+  "title": "Forge Hammer",
+  "summary": "Crafting grid tool with 80 durability used to hammer metal ingots into plates and plates into item casings.",
+  "icon": "mhera:forge_hammer",
+  "tags": [
+    "forge hammer",
+    "plate",
+    "casing"
+  ],
+  "item_bindings": [
+    "mhera:forge_hammer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:forge_hammer> processes metal plates and item casings in a crafting grid before a §<link;mhera:metal_former#overview;Metal Former> is built. Combining it with ingots or plates returns the hammer with 1 durability point spent per craft."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:forge_hammer"
+            ],
+            [
+              "Durability",
+              "80 crafts"
+            ],
+            [
+              "Typical outputs",
+              "Copper, Tin, Iron, Lead, Bronze, and Gold plates and casings"
+            ],
+            [
+              "Machine replacement",
+              "§<link;mhera:metal_former#overview;Metal Former> in rolling mode"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:forge_hammer",
+          "title": "Forge Hammer recipe"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Crafting notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Remains in the crafting grid after each operation until all 80 uses are spent.",
+            "Switching to a Metal Former removes hammer replacement costs once LV power is available."
+          ]
+        }
+      ]
+    }
+  ]
+}

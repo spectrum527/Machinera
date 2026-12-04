@@ -1,0 +1,61 @@
+{
+  "id": "iridium_tank",
+  "category": "tanks_boxes",
+  "order": 100,
+  "title": "铱质流体储存器",
+  "summary": "容量 1,024,000 mB（1,024 桶）的大型被动储液罐，适合集中储存大宗流体与液态 UU物质。",
+  "icon": "mhera:iridium_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "铱质流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:iridium_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储罐参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iridium_tank> 由 4 块 §<item;mhera:iridium> 与 4 个 §<item;mhera:empty_cell> 合成，单格储量达 1,024,000 mB（是钢制储罐的 8 倍），适合集中储存液态 §<link;mhera:uu_matter#overview;UU物质>、重水或核电厂冷却液。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单罐容量",
+              "1,024,000 mB（1,024 桶）"
+            ],
+            [
+              "内置升级槽",
+              "0 格（需配合流体管道抽吸嘴或泵覆盖板抽液）"
+            ],
+            [
+              "容器与界面交互",
+              "支持世界内右击或打开界面用流体桶、通用流体单元存取，含六面权限面板"
+            ],
+            [
+              "拆卸注意",
+              "破坏方块后内部存液不会保留在物品上，拆移前请先用管道或单元排空"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iridium_tank",
+          "title": "铱质流体储存器合成配方"
+        }
+      ]
+    }
+  ]
+}

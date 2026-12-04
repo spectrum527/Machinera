@@ -1,0 +1,91 @@
+{
+  "id": "copper_plate",
+  "category": "ores_metals_items",
+  "order": 60,
+  "title": "Copper processing, plates, and casings",
+  "summary": "Copper ore multiplication chain (yielding Tiny Pile of Tin Dust in the Thermal Centrifuge) along with plates, dense plates, and item casings.",
+  "icon": "mhera:copper_plate",
+  "tags": [
+    "copper plate",
+    "copper dust",
+    "ore washing"
+  ],
+  "item_bindings": [
+    "mhera:crushed_copper",
+    "mhera:purified_copper",
+    "mhera:copper_dust",
+    "mhera:small_copper_dust",
+    "mhera:copper_plate",
+    "mhera:dense_copper_plate",
+    "mhera:copper_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Macerating vanilla Copper Ore or Raw Copper yields two Crushed Copper Ore, which can be washed and centrifuged for extra metal yield plus Tiny Pile of Tin Dust before rolling into plates, dense plates, and casings for Copper Cables, Coils, Heat Conductors, Copper Boilers, and Bronze Dust."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Step",
+            "Machine and condition",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Macerator",
+              "1x Copper Ore or Raw Copper",
+              "2x §<item;mhera:crushed_copper>"
+            ],
+            [
+              "Ore Washing Plant",
+              "1x Crushed Copper Ore + 100 mB Water",
+              "1x §<item;mhera:purified_copper>, 2x §<item;mhera:small_copper_dust>, 1x Stone Dust"
+            ],
+            [
+              "Thermal Centrifuge",
+              "1x Purified Crushed Copper Ore (min heat 500)",
+              "1x §<item;mhera:copper_dust>, 1x §<item;mhera:small_tin_dust>"
+            ],
+            [
+              "Forming",
+              "Metal Former (Rolling) and Compressor",
+              "§<item;mhera:copper_plate>, §<item;mhera:dense_copper_plate>, §<item;mhera:copper_casing>"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Copper processing items",
+          "items": [
+            {
+              "item": "mhera:crushed_copper"
+            },
+            {
+              "item": "mhera:purified_copper"
+            },
+            {
+              "item": "mhera:copper_dust"
+            },
+            {
+              "item": "mhera:small_copper_dust"
+            },
+            {
+              "item": "mhera:copper_plate"
+            },
+            {
+              "item": "mhera:dense_copper_plate"
+            },
+            {
+              "item": "mhera:copper_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

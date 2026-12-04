@@ -1,0 +1,68 @@
+{
+  "id": "detector_cable",
+  "category": "cables",
+  "order": 60,
+  "title": "EU检测导线",
+  "summary": "检测到电流通过时输出 15 级红石信号的 5 级（8,192 EU/p）监控导线。",
+  "icon": "mhera:detector_cable",
+  "tags": [
+    "detector_cable",
+    "cable",
+    "redstone",
+    "iv",
+    "EU检测导线",
+    "监控"
+  ],
+  "item_bindings": [
+    "mhera:detector_cable",
+    "mhera:detector_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "工作原理与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:detector_cable> 是内置电流传感器的 5 级（IV）特种导线。有 EU 数据包实际流经该格导线期间，它会激活并向周围输出满格（15 级）红石信号；线路停止输电超过检测周期后自动熄灭。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "5 级 (IV)，最高 8,192 EU/p，无触电伤害"
+            ],
+            [
+              "每格线路损耗",
+              "0.5 EU/格"
+            ],
+            [
+              "红石采样周期",
+              "每 32 游戏刻（1.6 秒）刷新一次通流状态，激活时输出 15 级红石信号"
+            ],
+            [
+              "泡沫变体",
+              "喷涂建筑泡沫可转为隐蔽式 §<item;mhera:detector_foam_cable>"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:detector_cable",
+          "title": "EU检测导线合成配方"
+        }
+      ]
+    }
+  ]
+}

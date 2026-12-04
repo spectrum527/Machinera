@@ -1,0 +1,81 @@
+{
+  "id": "electric_furnace",
+  "category": "ore_material_machines",
+  "order": 20,
+  "title": "Electric Furnace",
+  "summary": "Tier 1 (LV) electric smelting machine that smelts items in 100 ticks at 3 EU/t (300 EU per operation).",
+  "icon": "mhera:electric_furnace",
+  "tags": [
+    "electric furnace",
+    "smelting",
+    "lv",
+    "processing"
+  ],
+  "item_bindings": [
+    "mhera:electric_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_furnace> upgrades an §<item;mhera:iron_furnace> with an §<item;mhera:circuit> and redstone to run on EU instead of solid fuel. At base stats it draws 3 EU/t for 100 ticks (5.0 seconds), spending 300 EU per smelted item and consuming zero EU while idle."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier",
+              "Tier 1 (LV, 32 EU/t packet limit)"
+            ],
+            [
+              "Base consumption",
+              "3 EU/t"
+            ],
+            [
+              "Base duration",
+              "100 ticks (5.0 s, 300 EU per item)"
+            ],
+            [
+              "Internal buffer",
+              "600 EU (300 EU reserve + 300 EU cycle)"
+            ],
+            [
+              "Inventory slots",
+              "1 input, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_furnace",
+          "title": "Electric Furnace recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Power, upgrades, and automation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Electric Furnace handles all standard smelting recipes and commonly sits downstream of a §<link;mhera:macerator#overview;Macerator> or §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> to smelt dusts into ingots. Its discharge slot accepts compatible batteries and can also consume redstone dust for 800 EU whenever at least 800 EU of buffer space is free."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The four upgrade slots accept §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrade>, §<link;mhera:transformer_upgrade#overview;Transformer Upgrade>, and §<link;mhera:energy_storage_upgrade#overview;Energy Storage Upgrade>.",
+            "Installing §<link;mhera:pulling_upgrade#overview;Pulling Upgrade> or §<link;mhera:ejector_upgrade#overview;Ejector Upgrade> (or their advanced variants) automates item intake and output with adjacent containers.",
+            "Used to craft the Tier 2 §<link;mhera:induction_furnace#overview;Induction Furnace> for preheated two-slot smelting."
+          ]
+        }
+      ]
+    }
+  ]
+}

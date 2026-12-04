@@ -1,0 +1,72 @@
+{
+  "id": "batch_crafter",
+  "category": "world_machines",
+  "order": 120,
+  "title": "Batch Crafter",
+  "summary": "Tier 2 (MV) template-locked electric auto-crafter that completes one 3x3 crafting operation every 16 ticks for 32 EU.",
+  "icon": "mhera:batch_crafter",
+  "tags": [
+    "batch crafter",
+    "auto crafting",
+    "template",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:batch_crafter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:batch_crafter> is a Tier 2 (MV, 128 EU/t packet limit) automated crafting machine with a 10,000 EU buffer. After you lay out a recipe in its 3x3 template grid (slots 18 to 26), it crafts one operation every 16 ticks (0.8 seconds) at 32 EU per craft (2 EU/t average) whenever matching ingredients fill slots 0 to 8."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 2 (MV, 128 EU/t packet limit), 10,000 EU"
+            ],
+            [
+              "Craft interval and cost",
+              "1 craft every 16 ticks (0.8 s) at 32 EU per craft"
+            ],
+            [
+              "Redstone behavior",
+              "Pauses while receiving a neighbor redstone signal"
+            ],
+            [
+              "Inventory slots",
+              "9 Input (0 to 8), 8 Output (9 to 16), Battery (17), 9 Template (18 to 26)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:batch_crafter",
+          "title": "Batch Crafter recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Slot-matched automation and crafting remainders",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Automated pipes and hoppers can insert into input slot i (0 to 8) only when the incoming item matches template slot i + 18, so one ingredient cannot flood every slot.",
+            "Single-item durable remainders of the same item type (such as a §<item;mhera:forge_hammer> or §<item;mhera:cutter> at stack size 1) stay in their input slot for subsequent crafts, while buckets and other container remainders go to the 8 output slots."
+          ]
+        }
+      ]
+    }
+  ]
+}

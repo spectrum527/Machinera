@@ -1,0 +1,94 @@
+{
+  "id": "gold_cable",
+  "category": "cables",
+  "order": 30,
+  "title": "金质导线",
+  "summary": "耐受 512 EU/p、每格损耗 0.4 EU 的 3 级（HV）高压导线系列，最高可包覆两层橡胶绝缘。",
+  "icon": "mhera:double_insulated_gold_cable",
+  "tags": [
+    "gold_cable",
+    "insulated_gold_cable",
+    "double_insulated_gold_cable",
+    "cable",
+    "hv",
+    "金质导线",
+    "2x绝缘金质导线"
+  ],
+  "item_bindings": [
+    "mhera:gold_cable",
+    "mhera:insulated_gold_cable",
+    "mhera:double_insulated_gold_cable",
+    "mhera:gold_foam_cable",
+    "mhera:insulated_gold_foam_cable",
+    "mhera:double_insulated_gold_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "导线规格与绝缘层级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "金质导线系列用于传输 3 级（HV，最高 512 EU/p）高压电，每格损耗 0.4 EU（默认取整下 2 格内不扣损耗，第 3 格损耗 1 EU，每 5 格损耗 2 EU）。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "线材变体",
+            "耐压上限",
+            "每格损耗",
+            "绝缘与合成用途"
+          ],
+          "rows": [
+            [
+              "金质导线",
+              "512 EU/p",
+              "0.4 EU",
+              "裸线通电会电击周围生物，不可染色"
+            ],
+            [
+              "绝缘金质导线",
+              "512 EU/p",
+              "0.4 EU",
+              "包裹 1 层橡胶消除触电，可染色，用于制作中压泵盖等"
+            ],
+            [
+              "2x绝缘金质导线",
+              "512 EU/p",
+              "0.4 EU",
+              "包裹 2 层橡胶，可染色，是合成 MFE储电箱与高压变压器的必需材料"
+            ],
+            [
+              "对应三种泡沫金质导线",
+              "512 EU/p",
+              "0.4 EU",
+              "建筑泡沫包覆墙体形态，消除裸线触电并保留原有染色隔离"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "制作配方",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:gold_cable",
+          "title": "金质导线剪裁配方（1 金板产 4 根）"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:double_insulated_gold_cable",
+          "title": "2x绝缘金质导线合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "使用板材切割剪刀、金属成型机切割模式或挤压模式，每份金板或金锭均可产出 4 根金质导线；逐次与橡胶无序合成即可升级为 1 层和 2 层绝缘。"
+          ]
+        }
+      ]
+    }
+  ]
+}

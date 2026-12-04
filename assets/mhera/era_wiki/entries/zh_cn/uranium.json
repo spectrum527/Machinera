@@ -1,0 +1,70 @@
+{
+  "id": "uranium",
+  "category": "nuclear_materials",
+  "order": 50,
+  "title": "浓缩铀核燃料与靶丸",
+  "summary": "由铀-238（或铀锭）与小撮铀-235配制的成品铀装料，用于灌装铀燃料棒或填装核弹核心。",
+  "icon": "mhera:uranium",
+  "tags": [
+    "nuclear",
+    "enriched_uranium",
+    "fuel",
+    "浓缩铀核燃料",
+    "浓缩铀核燃料靶丸"
+  ],
+  "item_bindings": [
+    "mhera:uranium",
+    "mhera:uranium_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与制备方式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:uranium> 由上下两排共 6 个 §<item;mhera:uranium_238>（或 §<item;mhera:uranium_ingot>）夹中间一排 3 个 §<item;mhera:small_uranium_235> 合成，并可与 §<item;mhera:uranium_pellet> 按 1:1 无序互转。在 §<link;mhera:solid_canner#overview;固体装罐机> 或 §<link;mhera:canner#overview;装罐机> 中将其装入空燃料棒壳即可制得 §<item;mhera:uranium_fuel_rod>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "背包辐射时长与等级",
+              "1,200 刻（60 秒），放大等级 100"
+            ],
+            [
+              "合成配比",
+              "6×铀-238（或铀锭）加 3×小撮铀-235 合成 1×浓缩铀核燃料"
+            ],
+            [
+              "靶丸互转",
+              "1×浓缩铀核燃料与 1×浓缩铀核燃料靶丸可互相合成转换"
+            ],
+            [
+              "离心还原",
+              "20×浓缩铀核燃料在热能离心机（4,000 热量）分离为 112×铀-238 + 7×铀-235"
+            ],
+            [
+              "装填用途",
+              "装罐制造燃料棒(铀)，或作为核弹中心槽裂变装药（每份 +2.0 威力）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium",
+          "title": "浓缩铀核燃料合成配方"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uranium_pellet",
+          "title": "浓缩铀核燃料靶丸转换配方"
+        }
+      ]
+    }
+  ]
+}

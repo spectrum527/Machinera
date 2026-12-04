@@ -1,0 +1,121 @@
+{
+  "id": "lead_ore",
+  "category": "ores_metals_items",
+  "order": 20,
+  "title": "铅矿与铅冶金体系",
+  "summary": "生成于主世界 Y=-48 至 48 的重金属矿产，洗矿副产小撮硫粉，广泛用于高级充电电池、核反应仓及反应堆压力容器。",
+  "icon": "mhera:lead_ore",
+  "tags": [
+    "铅矿石",
+    "铅锭",
+    "致密铅板",
+    "辐射屏蔽"
+  ],
+  "item_bindings": [
+    "mhera:lead_ore",
+    "mhera:deepslate_lead_ore",
+    "mhera:raw_lead",
+    "mhera:raw_lead_block",
+    "mhera:crushed_lead",
+    "mhera:purified_lead",
+    "mhera:lead_dust",
+    "mhera:small_lead_dust",
+    "mhera:lead_ingot",
+    "mhera:lead_block",
+    "mhera:lead_plate",
+    "mhera:dense_lead_plate",
+    "mhera:lead_casing"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:lead_ore>与§<item;mhera:deepslate_lead_ore>分布于主世界 Y=-48 至 48（每区块 8 簇、簇规模 7）。铅材主要用于制造§<item;mhera:advanced_re_battery>与防辐射容纳盒，也是核反应仓和核反应堆压力容器的防护金属。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "加工环节",
+            "输入与设备",
+            "产出结果"
+          ],
+          "rows": [
+            [
+              "初级粉碎",
+              "打粉机处理粗铅或铅矿石",
+              "产出 2 份§<item;mhera:crushed_lead>"
+            ],
+            [
+              "水洗去杂",
+              "洗矿机（100 mB 水）处理粉碎铅矿",
+              "§<item;mhera:purified_lead> ×1 + §<item;mhera:small_sulfur_dust> ×3 + 石粉 ×1"
+            ],
+            [
+              "热能离心",
+              "热能离心机（最低温度 2,000）处理纯净粉碎铅矿",
+              "§<item;mhera:lead_dust> ×1 + §<item;mhera:small_copper_dust> ×1"
+            ],
+            [
+              "致密压制",
+              "压缩机压制 9 块§<item;mhera:lead_plate>",
+              "§<item;mhera:dense_lead_plate> ×1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lead_ingot",
+          "title": "铅锭烧炼与合成"
+        },
+        {
+          "type": "item_showcase",
+          "title": "铅系矿物与型材",
+          "items": [
+            {
+              "item": "mhera:lead_ore"
+            },
+            {
+              "item": "mhera:deepslate_lead_ore"
+            },
+            {
+              "item": "mhera:raw_lead"
+            },
+            {
+              "item": "mhera:raw_lead_block"
+            },
+            {
+              "item": "mhera:crushed_lead"
+            },
+            {
+              "item": "mhera:purified_lead"
+            },
+            {
+              "item": "mhera:lead_dust"
+            },
+            {
+              "item": "mhera:small_lead_dust"
+            },
+            {
+              "item": "mhera:lead_ingot"
+            },
+            {
+              "item": "mhera:lead_block"
+            },
+            {
+              "item": "mhera:lead_plate"
+            },
+            {
+              "item": "mhera:dense_lead_plate"
+            },
+            {
+              "item": "mhera:lead_casing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

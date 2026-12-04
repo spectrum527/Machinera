@@ -1,0 +1,74 @@
+{
+  "id": "wind_generator",
+  "category": "eu_generators",
+  "order": 50,
+  "title": "风力发电机",
+  "summary": "无需安装转子的小型低压风电设备，输出随海拔、净空与天气波动。",
+  "icon": "mhera:wind_generator",
+  "tags": [
+    "wind_generator",
+    "wind",
+    "renewable",
+    "lv",
+    "风力发电机",
+    "风电"
+  ],
+  "item_bindings": [
+    "mhera:wind_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:wind_generator> 是 1 级（LV）一体式风力发电方块，不需要额外装入转子。发电功率由所在高度响应曲线、周围净空比例以及当前天气风力共同决定。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值 / 规则"
+          ],
+          "rows": [
+            [
+              "电压等级与包上限",
+              "1 级 (LV)，最高 32 EU/p"
+            ],
+            [
+              "净空检测窗口",
+              "9×7×9 范围（水平 ±4，下方 2 格至上方 4 格，共 567 格），每 128 刻刷新"
+            ],
+            [
+              "天气倍率",
+              "晴天 1.0×，降雨 1.25×，雷暴 1.5×（风速每 1,024 刻平滑变化）"
+            ],
+            [
+              "最佳高度与缓存",
+              "主世界 Y = 223 附近达到高度响应峰值；内置缓存 32 EU，含 1 个 1 级充电槽"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与选址说明",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:wind_generator",
+          "title": "风力发电机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "检测范围内每多出 1 个非空气方块（含相邻导线与其他发电机），净空系数就会扣减 1/567，架设时建议仅从底部引出单根导线。",
+            "施工前可手持 §<link;mhera:wind_meter#overview;风力计> 测量目标高度的环境风力，中后期如需更高功率可改建安装转子的 §<link;mhera:wind_kinetic_generator#overview;风力动能发生机>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

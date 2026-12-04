@@ -1,0 +1,66 @@
+{
+  "id": "tank",
+  "category": "tanks_boxes",
+  "order": 60,
+  "title": "Tank",
+  "summary": "24,000 mB utility fluid tank equipped with 4 fluid upgrade slots for active fluid pulling and ejection.",
+  "icon": "mhera:tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "upgrade",
+    "流体储存器",
+    "储罐",
+    "主动推抽液"
+  ],
+  "item_bindings": [
+    "mhera:tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and upgrade bay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:tank> is crafted shapelessly from an §<item;mhera:iron_tank>, a Tin Casing, and a Glass Pane. Trading down from 32,000 mB to 24,000 mB capacity, it is the only tank in Machinera with a 4-slot upgrade bay for active fluid transfers and is also an ingredient for the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Fluid capacity",
+              "24,000 mB (24 buckets of a single fluid)"
+            ],
+            [
+              "Upgrade slots",
+              "4 slots accepting Fluid Ejector Upgrade and Fluid Pulling Upgrade"
+            ],
+            [
+              "Active transfer rate",
+              "Runs every 8 ticks; each slot moves 100, 400, or 1,000 mB (at 1, 2, or 3+ upgrades)"
+            ],
+            [
+              "Container interaction",
+              "Right-click in world or click the GUI tank gauge with buckets or fluid cells"
+            ],
+            [
+              "Relocation note",
+              "Breaking the block drops installed upgrades but clears stored fluid; drain before moving"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:tank",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

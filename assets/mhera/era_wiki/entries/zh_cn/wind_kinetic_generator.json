@@ -1,0 +1,97 @@
+{
+  "id": "wind_kinetic_generator",
+  "category": "kinetic_generators",
+  "order": 20,
+  "title": "风力动能发生机",
+  "summary": "装入转子后利用高空风力产出 KU 的动能发生设备，最高随海拔与转子等级倍增。",
+  "icon": "mhera:wind_kinetic_generator",
+  "tags": [
+    "wind_kinetic_generator",
+    "wind",
+    "rotor",
+    "ku",
+    "风力动能发生机",
+    "转子",
+    "风电"
+  ],
+  "item_bindings": [
+    "mhera:wind_kinetic_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备概述与转子参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:wind_kinetic_generator> 是中后期高空风力发电的动能来源。它要求水平放置：正面传动轴紧贴 §<link;mhera:kinetic_generator#overview;动能发电机> 输出 KU，背面轮毂外挂旋转叶轮。环境风强按轮毂高度 `clamp(Y - 64, 0, 200)` 叠加每 200 刻一次的 `-10` 至 `+20` 周期波动计算，再乘以转子效率百分比得出当刻 KU/t。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "适用转子",
+            "效率倍率",
+            "风轮直径",
+            "最大耐久 / 常规寿命",
+            "安全风强上限"
+          ],
+          "rows": [
+            [
+              "转子(木)",
+              "70%",
+              "5 格",
+              "10,800（约 3.0 小时）",
+              "60 MCW"
+            ],
+            [
+              "转子(青铜)",
+              "100%",
+              "7 格",
+              "86,400（约 24.0 小时）",
+              "75 MCW"
+            ],
+            [
+              "转子(铁)",
+              "100%",
+              "7 格",
+              "86,400（约 24.0 小时）",
+              "75 MCW"
+            ],
+            [
+              "转子(钢)",
+              "120%",
+              "9 格",
+              "172,800（约 48.0 小时）",
+              "90 MCW"
+            ],
+            [
+              "转子(碳)",
+              "150%",
+              "11 格",
+              "604,800（约 168.0 小时）",
+              "110 MCW"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与安装净空",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:wind_kinetic_generator",
+          "title": "风力动能发生机合成配方"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "叶轮扫掠圆盘内不得存在任何带碰撞箱的方块，且不得与邻近其他风力动能发生机的扫掠圆盘相交，否则输出归零。",
+            "运转时每秒（20 刻）消耗 1 点转子耐久；若当前风强超过转子的安全风强上限（如高空安装低阶转子），磨损速度会增至每秒 4 点。"
+          ]
+        }
+      ]
+    }
+  ]
+}

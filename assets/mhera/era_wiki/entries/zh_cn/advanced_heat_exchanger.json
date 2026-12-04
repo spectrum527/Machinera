@@ -1,0 +1,65 @@
+{
+  "id": "advanced_heat_exchanger",
+  "category": "reactor_components",
+  "order": 110,
+  "title": "高级热交换器",
+  "summary": "大容量热量均衡元件，储热上限 10,000，相邻导热上限 24/侧，堆壳导热上限 8/周期。",
+  "icon": "mhera:advanced_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "高级热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:advanced_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与导热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:advanced_heat_exchanger> 由 2 块 §<item;mhera:heat_exchanger> 与 4 张青金石板，配合 2 块电路板和 1 张铜板合成，储热容量增至 10,000 点，对邻接元件与堆壳的导热带宽均比普通热交换器翻倍，常用于连接多联燃料棒与散热片阵列。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "自身储热容量",
+              "10,000"
+            ],
+            [
+              "相邻元件导热上限",
+              "最多 24 热/侧"
+            ],
+            [
+              "反应堆外壳导热上限",
+              "最多 8 热/周期"
+            ],
+            [
+              "均热判据",
+              "按两侧当前热量占各自上限的百分比互相均衡，超过上限即烧毁"
+            ],
+            [
+              "豁免对象",
+              "不与红石冷凝模块或青金石冷凝模块交换热量"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_heat_exchanger",
+          "title": "高级热交换器合成配方"
+        }
+      ]
+    }
+  ]
+}

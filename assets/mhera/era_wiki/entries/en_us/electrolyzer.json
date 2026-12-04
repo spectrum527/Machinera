@@ -1,0 +1,90 @@
+{
+  "id": "electrolyzer",
+  "category": "ore_material_machines",
+  "order": 150,
+  "title": "Electrolyzer",
+  "summary": "Covers both the Tier 2 (MV) water-splitting Electrolyzer (producing Hydrogen and Oxygen) and the storage-coupled classic cell Electrolyzer.",
+  "icon": "mhera:electrolyzer",
+  "tags": [
+    "electrolyzer",
+    "hydrogen",
+    "oxygen",
+    "electrolyzed water cell",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:electrolyzer",
+    "mhera:classic_electrolyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This entry covers two variants linked by a shapeless conversion recipe. The industrial §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) fluid processor that splits water into §<item;mhera:hydrogen> and §<item;mhera:oxygen> for §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> syntheses. The classic variant (§<item;mhera:classic_electrolyzer>) couples directly to an adjacent EU storage block to store and recover EU in §<item;mhera:electrolyzed_water_cell> items."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Fluid Electrolyzer (mhera:electrolyzer)",
+            "Classic Electrolyzer (mhera:classic_electrolyzer)"
+          ],
+          "rows": [
+            [
+              "Power coupling",
+              "Tier 2 grid (MV, 128 EU/t) or battery slot",
+              "Faces an adjacent EU storage block directly"
+            ],
+            [
+              "Energy and duration",
+              "32 EU/t for 200 ticks (6,400 EU per batch)",
+              "Draws 20,000 EU or returns 18,000 EU over 200 ticks"
+            ],
+            [
+              "Internal buffer",
+              "32,000 EU",
+              "0 EU"
+            ],
+            [
+              "Fluid tanks",
+              "8,000 mB Water + 8,000 mB Hydrogen + 8,000 mB Oxygen",
+              "None (cell item I/O)"
+            ],
+            [
+              "Supported upgrades",
+              "Fluid Pulling Upgrade only",
+              "None"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electrolyzer",
+          "title": "Electrolyzer recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_electrolyzer",
+          "title": "Classic Electrolyzer conversion"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Directional gas outlets and classic cell storage",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Each 200-tick batch in the fluid Electrolyzer consumes 40 mB of water to produce 26 mB of §<item;mhera:hydrogen> and 13 mB of §<item;mhera:oxygen>.",
+            "Fluid ports are separated by block face: the four horizontal sides accept water input, the bottom face automatically pushes §<item;mhera:hydrogen>, and the top face automatically pushes §<item;mhera:oxygen>. Electrolysis pauses if either gas tank fills up.",
+            "Point the Classic Electrolyzer's front face at a §<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>. Electrolyze water mode spends 20,000 EU to turn 1 §<item;mhera:water_cell> into 1 §<item;mhera:electrolyzed_water_cell>; Restore stored EU mode converts it back into a Water Cell and returns 18,000 EU (90% efficiency)."
+          ]
+        }
+      ]
+    }
+  ]
+}

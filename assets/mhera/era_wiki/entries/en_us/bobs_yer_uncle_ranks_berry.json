@@ -1,0 +1,50 @@
+{
+  "id": "bobs_yer_uncle_ranks_berry",
+  "category": "crops_construction",
+  "order": 100,
+  "title": "Bobs-Yer-Uncle-Ranks Berry",
+  "summary": "Tier 4 crossbred berry that extracts into one Tiny Pile of Emerald Dust per berry inside an Extractor.",
+  "icon": "mhera:bobs_yer_uncle_ranks_berry",
+  "tags": [
+    "bobs-yer-uncle-ranks berry",
+    "emerald dust",
+    "extractor"
+  ],
+  "item_bindings": [
+    "mhera:bobs_yer_uncle_ranks_berry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:bobs_yer_uncle_ranks_berry> grows on Tier 4 crossbred berry crops (max age 3). Processing each berry in an §<link;mhera:extractor#overview;Extractor> yields one §<item;mhera:small_emerald_dust>."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:extractor",
+          "machine_name": "Extractor to Tiny Pile of Emerald Dust",
+          "inputs": [
+            {
+              "item": "mhera:bobs_yer_uncle_ranks_berry",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:small_emerald_dust",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extract"
+        }
+      ]
+    }
+  ]
+}

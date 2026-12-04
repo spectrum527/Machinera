@@ -1,0 +1,54 @@
+{
+  "id": "advanced_machine",
+  "category": "components_rotors",
+  "order": 20,
+  "title": "Advanced Machine Casing",
+  "summary": "Reinforced chassis built from a Basic Machine Casing, Carbon Plates, and Advanced Alloy for mid-tier and high-tier machines.",
+  "icon": "mhera:advanced_machine",
+  "tags": [
+    "advanced machine casing",
+    "carbon plate",
+    "advanced alloy"
+  ],
+  "item_bindings": [
+    "mhera:advanced_machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:advanced_machine> reinforces a §<item;mhera:machine> with §<item;mhera:carbon_plate> and §<item;mhera:alloy>. It is required for mid-tier and high-tier machines including the Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, Matter Fabricator, and Advanced Miner."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:advanced_machine"
+            ],
+            [
+              "Hardness / blast resistance",
+              "2.0 / 10.0"
+            ],
+            [
+              "Typical uses",
+              "Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, and Matter Fabricator"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_machine",
+          "title": "Advanced Machine Casing recipe"
+        }
+      ]
+    }
+  ]
+}

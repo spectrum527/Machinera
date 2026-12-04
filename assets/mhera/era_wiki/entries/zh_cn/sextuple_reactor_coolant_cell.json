@@ -1,0 +1,60 @@
+{
+  "id": "sextuple_reactor_coolant_cell",
+  "category": "reactor_components",
+  "order": 160,
+  "title": "60k冷却单元",
+  "summary": "储热容量 60,000 点的大型被动吸热元件，适用于高功率脉冲堆芯与批量合成超频升级。",
+  "icon": "mhera:sextuple_reactor_coolant_cell",
+  "tags": [
+    "nuclear",
+    "coolant_cell",
+    "60k冷却单元",
+    "冷却单元",
+    "超频升级"
+  ],
+  "item_bindings": [
+    "mhera:sextuple_reactor_coolant_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:sextuple_reactor_coolant_cell> 由 2 个 §<item;mhera:triple_reactor_coolant_cell>、6 张锡板与 1 张铁板合成，储热容量为 60,000 点。注意任何冷却单元一旦累积热量超过自身上限便会直接烧毁消失，脉冲堆需通过红石定时在吸满前停堆。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单格储热上限",
+              "60,000 点热量"
+            ],
+            [
+              "自冷速率",
+              "0（可由相邻元件散热片或热交换器导出热量）"
+            ],
+            [
+              "过载后果",
+              "储存热量超过上限时直接损毁消失"
+            ],
+            [
+              "衍生合成用途",
+              "3 个 60k冷却单元可一次合成 12 个超频升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:sextuple_reactor_coolant_cell",
+          "title": "60k冷却单元合成配方"
+        }
+      ]
+    }
+  ]
+}

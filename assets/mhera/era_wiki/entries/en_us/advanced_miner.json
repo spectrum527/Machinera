@@ -1,0 +1,79 @@
+{
+  "id": "advanced_miner",
+  "category": "world_machines",
+  "order": 20,
+  "title": "Advanced Miner",
+  "summary": "Tier 3 (HV) pipe-free selective ore miner that harvests ores across a 17x17 column at 128 EU per block with whitelist and blacklist filters.",
+  "icon": "mhera:advanced_miner",
+  "tags": [
+    "advanced miner",
+    "quarry",
+    "whitelist",
+    "blacklist",
+    "hv"
+  ],
+  "item_bindings": [
+    "mhera:advanced_miner"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:advanced_miner> is a Tier 3 (HV, 512 EU/t packet limit) selective mining machine with a 60,000 EU buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 3 (HV, 512 EU/t packet limit), 60,000 EU"
+            ],
+            [
+              "Scan cadence",
+              "Checks up to 48 positions every 8 ticks (0.4 s)"
+            ],
+            [
+              "Cost per ore block",
+              "128 EU (harvested at Netherite pickaxe tier)"
+            ],
+            [
+              "Coverage area",
+              "17x17 horizontal column (-8 to +8 on X and Z) down to minY"
+            ],
+            [
+              "Inventory slots",
+              "Scanner (0), 3 Filters (1 to 3), 4 Outputs (4 to 7), Battery (8), Redstone Inverter (9)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:advanced_miner",
+          "title": "Advanced Miner recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Filtering, redstone control, and auto-ejection",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Requires an §<item;mhera:scanner> or §<item;mhera:advanced_scanner> in slot 0 to run.",
+            "Slots 1 to 3 hold optional filter items (leaving all three empty in Whitelist mode harvests all ores). Shift-right-click the block to toggle between Whitelist and Blacklist modes, which also resets scan depth back to 1.",
+            "Slots 4 to 7 automatically push harvested drops into any adjacent chest, storage box, or pipe whose side access permits output.",
+            "Pauses on a redstone signal by default; placing a §<link;mhera:redstone_inverter_upgrade#overview;Redstone Signal Inverter Upgrade> in slot 9 reverses this behavior."
+          ]
+        }
+      ]
+    }
+  ]
+}

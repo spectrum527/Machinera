@@ -1,0 +1,61 @@
+{
+  "id": "steel_tank",
+  "category": "tanks_boxes",
+  "order": 90,
+  "title": "钢制流体储存器",
+  "summary": "容量 128,000 mB 的工业级被动储液罐，单罐容积为铁质与青铜储罐的 4 倍。",
+  "icon": "mhera:steel_tank",
+  "tags": [
+    "logistics",
+    "tank",
+    "fluid",
+    "钢制流体储存器",
+    "流体储存器",
+    "储罐"
+  ],
+  "item_bindings": [
+    "mhera:steel_tank"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与储罐参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:steel_tank> 由 4 张钢板与 4 个 §<item;mhera:empty_cell> 合成，单格方块即可储备 128,000 mB 液体，常用于大流量蒸馏水与冷却液回路，也可作为热冷却液和氢氧管网的稳压蓄水池。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "单罐容量",
+              "128,000 mB（128 桶）"
+            ],
+            [
+              "内置升级槽",
+              "0 格（需配合流体管道抽吸嘴或泵覆盖板抽液）"
+            ],
+            [
+              "容器与界面交互",
+              "支持世界内右击或打开界面用流体桶、通用流体单元存取，含六面权限面板"
+            ],
+            [
+              "拆卸注意",
+              "破坏方块后内部存液不会保留在物品上，拆移前请先用管道或单元排空"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:steel_tank",
+          "title": "钢制流体储存器合成配方"
+        }
+      ]
+    }
+  ]
+}

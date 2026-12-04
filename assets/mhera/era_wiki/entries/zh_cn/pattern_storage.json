@@ -1,0 +1,73 @@
+{
+  "id": "pattern_storage",
+  "category": "uu_machines",
+  "order": 30,
+  "title": "模式存储机",
+  "summary": "无需通电的 12 槽复制图样存储机，连接相邻的模式扫描机与复制机，支持将图样导入或导出模式存储水晶。",
+  "icon": "mhera:pattern_storage",
+  "tags": [
+    "模式存储机",
+    "图样库",
+    "模式存储水晶",
+    "复制"
+  ],
+  "item_bindings": [
+    "mhera:pattern_storage"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pattern_storage>是架设在§<link;mhera:uu_scanner#overview;模式扫描机>与§<link;mhera:replicator#overview;复制机>之间的无源图样档案库。单机可永久记录最多 12 种不重复的物品复制图样，无需接入电网。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "供能需求",
+              "无需通电（0 EU/t）"
+            ],
+            [
+              "图样存储容量",
+              "12 种不同物品图样（自动防重复录入）"
+            ],
+            [
+              "邻接识别方向",
+              "六个面均可与模式扫描机及复制机通信"
+            ],
+            [
+              "便携介质读写",
+              "支持模式存储水晶（mhera:crystal_memory）导入与导出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pattern_storage",
+          "title": "模式存储机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "图样切换与水晶归档",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "常用摆放方式是将模式扫描机、模式存储机与复制机依次紧贴放置：扫描机点击存入即写入存储机空位，复制机则实时读取存储机当前选中的图样。",
+            "在模式存储机界面内可通过前后翻页按钮切换当前激活的目标图样。",
+            "手持已记录图样的§<item;mhera:crystal_memory>与模式存储机交互可将图样导入机内；手持空白模式存储水晶交互则可将当前选中的图样备份至水晶，便于跨产线迁移稀有图样（如铱矿石或下界合金碎片）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

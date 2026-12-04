@@ -1,0 +1,99 @@
+{
+  "id": "bronze_fluid_pipes",
+  "category": "pipes_attachments",
+  "order": 10,
+  "title": "Bronze fluid pipes",
+  "summary": "Four-size baseline fluid pipe series rated from 20 mB/t (400 mB buffer) to 240 mB/t (4,800 mB buffer).",
+  "icon": "mhera:bronze_fluid_pipe_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "fluid",
+    "bronze",
+    "青铜流体管道",
+    "流体管道",
+    "液体传输"
+  ],
+  "item_bindings": [
+    "mhera:bronze_fluid_pipe_tiny",
+    "mhera:bronze_fluid_pipe_small",
+    "mhera:bronze_fluid_pipe_medium",
+    "mhera:bronze_fluid_pipe_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Specifications and crafting yields",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bronze fluid pipes come in tiny, small, medium, and large bores crafted from Bronze Casings or Bronze Plates. Each pipe block holds one fluid type at a time and routes it along shortest paths toward open downstream tanks and machines; when every outlet is full, connected segments equalize their fill percentages."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pipe size",
+            "Buffer capacity",
+            "Transfer rate",
+            "Per-second flow",
+            "Crafting yield"
+          ],
+          "rows": [
+            [
+              "Tiny Bronze Fluid Pipe",
+              "400 mB",
+              "20 mB/t",
+              "400 mB/s",
+              "6 pipes from 6x Bronze Casing"
+            ],
+            [
+              "Small Bronze Fluid Pipe",
+              "800 mB",
+              "40 mB/t",
+              "800 mB/s",
+              "3 pipes from 6x Bronze Casing"
+            ],
+            [
+              "Medium Bronze Fluid Pipe",
+              "2,400 mB",
+              "120 mB/t",
+              "2,400 mB/s",
+              "2 pipes from 6x Bronze Plate"
+            ],
+            [
+              "Large Bronze Fluid Pipe",
+              "4,800 mB",
+              "240 mB/t",
+              "4,800 mB/s",
+              "1 pipe from 6x Bronze Plate"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_fluid_pipe_small",
+          "title": "Small pipe recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:bronze_fluid_pipe_medium",
+          "title": "Medium pipe recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Extraction fittings and wrench valves",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Unmodified faces accept pushed fluids and deliver into adjacent fluid inputs. To pull from passive tanks or machine outputs, attach a §<link;mhera:pipe_extraction_nozzle#overview;Pipe Extraction Nozzle> (pulls at the pipe's own rate), §<link;mhera:pump_cover_lv#overview;Pump Attachment (LV)> (32 mB/t), or §<link;mhera:pump_cover_mv#overview;Pump Attachment (MV)> (128 mB/t).",
+            "Using a §<link;mhera:wrench#overview;Wrench> on any face toggles that side closed or open so parallel runs carrying different fluids stay separated.",
+            "All four sizes can be waterlogged."
+          ]
+        }
+      ]
+    }
+  ]
+}

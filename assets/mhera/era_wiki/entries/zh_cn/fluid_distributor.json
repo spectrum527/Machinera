@@ -1,0 +1,57 @@
+{
+  "id": "fluid_distributor",
+  "category": "pipes_attachments",
+  "order": 120,
+  "title": "流体分配机",
+  "summary": "无需供电的流体分流与汇流方块，支持单面进液五面轮询「分配」与五面进液单面「汇流」两种模式。",
+  "icon": "mhera:fluid_distributor",
+  "tags": [
+    "logistics",
+    "fluid",
+    "distributor",
+    "流体分配机",
+    "分流",
+    "汇流"
+  ],
+  "item_bindings": [
+    "mhera:fluid_distributor"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与工作模式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_distributor> 内置 1,000 mB 单一液槽，不消耗电能，可朝六个方向放置并用扳手调整朝向。在界面中可在「分配」与「汇流」两种模式间切换，用于将单路冷却液或蒸汽均分至多台设备，或将多路回水归并入单根干管。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "电力需求与内部容量",
+              "0 EU/t，内置缓存液槽 1,000 mB"
+            ],
+            [
+              "模式 0：分配（Distribute）",
+              "正面为进液面，每刻按轮转顺序向其余 5 个方向主动推出流体"
+            ],
+            [
+              "模式 1：汇流（Concentrate）",
+              "其余 5 个方向接收流体，每刻集中从正面主动推出最高 1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_distributor",
+          "title": "流体分配机合成配方"
+        }
+      ]
+    }
+  ]
+}

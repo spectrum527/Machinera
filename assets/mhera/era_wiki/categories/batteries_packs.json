@@ -1,0 +1,10 @@
+{
+  "id": "batteries_packs",
+  "parent": "tools_armor",
+  "order": 20,
+  "icon": "mhera:lapotron_crystal",
+  "title": {
+    "zh_cn": "便携电池与背包",
+    "en_us": "Batteries and wearable packs"
+  }
+}

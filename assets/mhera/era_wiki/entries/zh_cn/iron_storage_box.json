@@ -1,0 +1,62 @@
+{
+  "id": "iron_storage_box",
+  "category": "tanks_boxes",
+  "order": 20,
+  "title": "铁质储物箱",
+  "summary": "45 格带物搬运金属储物箱，单格方块容纳 5 行物品，支持自动整理并可合成物体托盘升级。",
+  "icon": "mhera:iron_storage_box",
+  "tags": [
+    "logistics",
+    "storage_box",
+    "portable",
+    "铁质储物箱",
+    "储物箱",
+    "带物搬运",
+    "自动整理"
+  ],
+  "item_bindings": [
+    "mhera:iron_storage_box"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与仓储参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:iron_storage_box> 由 4 张铁板与 4 个铁质外壳合成，单页即可展开 5×9 共 45 格栏位，同时也是合成 §<link;mhera:item_tray_upgrade#overview;物体托盘升级> 的材料。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "内部槽位容量",
+              "45 格（单页 5×9）"
+            ],
+            [
+              "拆卸保留机制",
+              "镐子或扳手（保留箱内全部物品）"
+            ],
+            [
+              "内置整理功能",
+              "界面右上角设有自动整理按钮，自动合并堆叠并按类别排序"
+            ],
+            [
+              "六面访问控制",
+              "右侧齿轮面板可为每个面设定全开或封锁，也可设为仅输入或仅输出"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iron_storage_box",
+          "title": "铁质储物箱合成配方"
+        }
+      ]
+    }
+  ]
+}

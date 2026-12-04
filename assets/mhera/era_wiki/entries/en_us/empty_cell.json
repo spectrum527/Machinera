@@ -1,0 +1,87 @@
+{
+  "id": "empty_cell",
+  "category": "fluids_cells",
+  "order": 20,
+  "title": "Basic Fluid Cell, Water Cell, and Lava Cell",
+  "summary": "Low-cost 1,000 mB shell (4 per craft) for Water and Lava, alongside universal Water/Lava Cells and camouflage sheets.",
+  "icon": "mhera:empty_cell",
+  "tags": [
+    "basic fluid cell",
+    "water cell",
+    "lava cell"
+  ],
+  "item_bindings": [
+    "mhera:empty_cell",
+    "mhera:basic_water_cell",
+    "mhera:basic_lava_cell",
+    "mhera:water_cell",
+    "mhera:lava_cell",
+    "mhera:water_sheet",
+    "mhera:lava_sheet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crafting two §<item;mhera:tin_casing> items on either side of a Glass Pane yields four §<item;mhera:empty_cell> shells for cheap Water and Lava handling, filling into §<item;mhera:basic_water_cell> and §<item;mhera:basic_lava_cell>. Filling a §<item;mhera:fluid_cell> instead produces §<item;mhera:water_cell> and §<item;mhera:lava_cell>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Group",
+            "Items and role"
+          ],
+          "rows": [
+            [
+              "Basic series",
+              "§<item;mhera:empty_cell> fills into §<item;mhera:basic_water_cell> and §<item;mhera:basic_lava_cell> (returns Basic Fluid Cell)"
+            ],
+            [
+              "Universal series",
+              "§<item;mhera:fluid_cell> fills into §<item;mhera:water_cell> and §<item;mhera:lava_cell> (used in Electrolyzer and Hydration Cell recipes)"
+            ],
+            [
+              "Camouflage sheets",
+              "§<item;mhera:water_sheet> and §<item;mhera:lava_sheet> apply water or lava textures onto Construction Foam Walls"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:empty_cell",
+          "title": "Basic Fluid Cell recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Water and lava cell variants",
+          "items": [
+            {
+              "item": "mhera:empty_cell"
+            },
+            {
+              "item": "mhera:basic_water_cell"
+            },
+            {
+              "item": "mhera:basic_lava_cell"
+            },
+            {
+              "item": "mhera:water_cell"
+            },
+            {
+              "item": "mhera:lava_cell"
+            },
+            {
+              "item": "mhera:water_sheet"
+            },
+            {
+              "item": "mhera:lava_sheet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

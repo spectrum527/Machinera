@@ -1,0 +1,75 @@
+{
+  "id": "lapotron_crystal",
+  "category": "batteries_packs",
+  "order": 50,
+  "title": "Lapotron Crystal",
+  "summary": "Rechargeable Tier 4 (EV) energy cell storing 10,000,000 EU with a 8,092 EU/t transfer limit.",
+  "icon": "mhera:lapotron_crystal",
+  "tags": [
+    "lapotron crystal",
+    "battery",
+    "eu storage"
+  ],
+  "item_bindings": [
+    "mhera:lapotron_crystal"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:lapotron_crystal> is a rechargeable Tier 4 (EV) portable power source with a capacity of 10,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Energy capacity",
+              "10,000,000 EU"
+            ],
+            [
+              "Electrical tier",
+              "Tier 4 (EV)"
+            ],
+            [
+              "Transfer limit",
+              "8,092 EU/t"
+            ],
+            [
+              "Empty stack size / charged stack",
+              "16 / 1"
+            ],
+            [
+              "Minimum charger",
+              "§<link;mhera:mfsu#overview;MFSU>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lapotron_crystal",
+          "title": "Lapotron Crystal recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Charging and discharging",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Supplies EU in machine discharge slots of equal or higher tier, or transfers power to a tool held in the opposite hand when right-clicked.",
+            "Stacks up to 16 when completely empty and switches to stack size 1 while holding any charge."
+          ]
+        }
+      ]
+    }
+  ]
+}

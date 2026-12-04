@@ -1,0 +1,71 @@
+{
+  "id": "fuel_rod",
+  "category": "components_rotors",
+  "order": 120,
+  "title": "Fuel Rod (Empty)",
+  "summary": "Hollow iron cladding extruded from one Iron Plate in a Metal Former and filled with Uranium, MOX, or Lithium.",
+  "icon": "mhera:fuel_rod",
+  "tags": [
+    "fuel rod (empty)",
+    "canning",
+    "uranium"
+  ],
+  "item_bindings": [
+    "mhera:fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fuel_rod> is the empty cladding tube for nuclear reactor rods, produced in a §<link;mhera:metal_former#overview;Metal Former> set to extruding mode from one Iron Plate."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:fuel_rod"
+            ],
+            [
+              "Production",
+              "Metal Former (Extruding): 1x Iron Plate to 1x Fuel Rod (Empty)"
+            ],
+            [
+              "Downstream uses",
+              "Canned with Enriched Uranium or MOX fuel, or crafted with Lithium Dust into a Lithium Fuel Rod"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "Metal Former (Extruding)",
+          "inputs": [
+            {
+              "item": "mhera:iron_plate",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "silver_ingot",
+  "category": "ores_metals_items",
+  "order": 30,
+  "title": "Silver metallurgy",
+  "summary": "Conductive precious metal recovered primarily by centrifuging Purified Crushed Gold Ore and used in Glass Fibre Cables.",
+  "icon": "mhera:silver_ingot",
+  "tags": [
+    "silver ingot",
+    "silver dust",
+    "glass fibre cable"
+  ],
+  "item_bindings": [
+    "mhera:crushed_silver",
+    "mhera:purified_silver",
+    "mhera:silver_dust",
+    "mhera:small_silver_dust",
+    "mhera:silver_ingot",
+    "mhera:silver_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Machinera does not generate standalone silver ore veins; in pure Machinera worlds, silver is recovered by processing §<item;mhera:purified_gold> in a Thermal Centrifuge to obtain §<item;mhera:small_silver_dust>, nine of which craft §<item;mhera:silver_dust> for smelting into §<item;mhera:silver_ingot>. External silver ores also process through crushed and purified stages."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Route",
+            "Input and machine",
+            "Output"
+          ],
+          "rows": [
+            [
+              "Gold byproduct",
+              "Thermal Centrifuge (min heat 2,000) on Purified Crushed Gold",
+              "1x Gold Dust, 1x §<item;mhera:small_silver_dust>"
+            ],
+            [
+              "Silver centrifuge",
+              "Thermal Centrifuge (min heat 2,000) on Purified Crushed Silver",
+              "1x §<item;mhera:silver_dust>, 1x Tiny Pile of Lead Dust"
+            ],
+            [
+              "Primary use",
+              "Combined with Energium Dust and glass",
+              "Crafts §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:silver_ingot",
+          "title": "Silver Ingot recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Silver items",
+          "items": [
+            {
+              "item": "mhera:crushed_silver"
+            },
+            {
+              "item": "mhera:purified_silver"
+            },
+            {
+              "item": "mhera:silver_dust"
+            },
+            {
+              "item": "mhera:small_silver_dust"
+            },
+            {
+              "item": "mhera:silver_ingot"
+            },
+            {
+              "item": "mhera:silver_block"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

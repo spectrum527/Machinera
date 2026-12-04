@@ -1,0 +1,58 @@
+{
+  "id": "static_boots",
+  "category": "armor_vehicles",
+  "order": 190,
+  "title": "静电靴",
+  "summary": "依靠地面步行摩擦产生静电的无损耗护靴，每累计水平行走 10 格向胸甲或背部电力装备充入 2 EU。",
+  "icon": "mhera:static_boots",
+  "tags": [
+    "静电靴",
+    "行走发电",
+    "随身充电"
+  ],
+  "item_bindings": [
+    "mhera:static_boots"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:static_boots>在玩家贴地行走或奔跑时收集摩擦静电，无耐久损耗且不受昼夜与地底环境限制。玩家在地面非骑乘状态下每累计水平移动 10 格，静电靴便向胸甲或背部槽位装备充入 2 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:static_boots"
+            ],
+            [
+              "发电效率",
+              "每地面水平移动 10 格充入 2 EU"
+            ],
+            [
+              "有效步幅限制",
+              "单刻水平位移 <= 3 格（传送或骑乘不计入里程）"
+            ],
+            [
+              "耐久损耗",
+              "无耐久损耗"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:static_boots",
+          "title": "静电靴合成配方"
+        }
+      ]
+    }
+  ]
+}

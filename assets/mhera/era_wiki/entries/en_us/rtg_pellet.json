@@ -1,0 +1,84 @@
+{
+  "id": "rtg_pellet",
+  "category": "nuclear_materials",
+  "order": 70,
+  "title": "Pellets of RTG fuel",
+  "summary": "Non-depleting plutonium fuel capsule that powers Radioisotope Thermoelectric Generators and Radioisotope Heat Generators.",
+  "icon": "mhera:rtg_pellet",
+  "tags": [
+    "nuclear",
+    "rtg",
+    "plutonium",
+    "pellet",
+    "放射性同位素燃料靶丸",
+    "同位素温差发电机",
+    "同位素热源机"
+  ],
+  "item_bindings": [
+    "mhera:rtg_pellet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and output scaling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:rtg_pellet> encapsulates three §<item;mhera:plutonium> between six Dense Iron Plates. Installed one per slot up to six slots inside a §<link;mhera:rt_generator#overview;Radioisotope Thermoelectric Generator> or §<link;mhera:rt_heat_generator#overview;Radioisotope Heat Generator>, pellets never wear out and deliver continuous maintenance-free EU or HU."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Installed pellets",
+            "RTG electrical output",
+            "RTG heat output"
+          ],
+          "rows": [
+            [
+              "1 pellet",
+              "1 EU/t",
+              "2 HU/t"
+            ],
+            [
+              "2 pellets",
+              "2 EU/t",
+              "4 HU/t"
+            ],
+            [
+              "3 pellets",
+              "4 EU/t",
+              "10 HU/t"
+            ],
+            [
+              "4 pellets",
+              "8 EU/t",
+              "20 HU/t"
+            ],
+            [
+              "5 pellets",
+              "16 EU/t",
+              "30 HU/t"
+            ],
+            [
+              "6 pellets (full)",
+              "32 EU/t",
+              "40 HU/t"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Inventory radiation: 40 ticks (2 seconds) at amplifier 90 when carried without hazmat protection.",
+            "Material recovery: centrifuging one pellet at 5,000 heat in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> recovers all 3x §<item;mhera:plutonium> and 54x Iron Dust."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rtg_pellet",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

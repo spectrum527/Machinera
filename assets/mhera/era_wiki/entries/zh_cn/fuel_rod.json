@@ -1,0 +1,71 @@
+{
+  "id": "fuel_rod",
+  "category": "components_rotors",
+  "order": 120,
+  "title": "燃料棒(空)",
+  "summary": "由铁板在金属成型机中挤压成型的中空金属包壳，用于在装罐设备中灌装铀、MOX 或锂粉。",
+  "icon": "mhera:fuel_rod",
+  "tags": [
+    "燃料棒(空)",
+    "铁板",
+    "装罐机"
+  ],
+  "item_bindings": [
+    "mhera:fuel_rod"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fuel_rod>是所有核反应堆燃料棒的空壳载体，通过§<link;mhera:metal_former#overview;金属成型机>的挤压模式将 1 块铁板加工为 1 根空燃料棒。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "注册 ID",
+              "mhera:fuel_rod"
+            ],
+            [
+              "制造方式",
+              "金属成型机（挤压模式）由 1 块铁板制成 1 根空燃料棒"
+            ],
+            [
+              "灌装产物",
+              "在装罐机装填浓缩铀核燃料、MOX 核燃料，或在工作台与锂粉合成为锂燃料棒"
+            ]
+          ]
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:metal_former",
+          "machine_name": "金属成型机（挤压）",
+          "inputs": [
+            {
+              "item": "mhera:iron_plate",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:fuel_rod",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 10,
+          "duration_ticks": 200,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "extrude"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "rci_rsh",
+  "category": "reactor_blocks",
+  "order": 70,
+  "title": "Reactor coolant injector (RSH)",
+  "summary": "Consumes Redstone Blocks and EU to reset heated RSH-Condensators inside an adjacent nuclear reactor.",
+  "icon": "mhera:rci_rsh",
+  "tags": [
+    "nuclear",
+    "rci",
+    "rsh",
+    "condensator",
+    "redstone",
+    "冷却液注入器",
+    "红石冷凝模块"
+  ],
+  "item_bindings": [
+    "mhera:rci_rsh"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:rci_rsh> services §<link;mhera:rsh_condensator#overview;RSH-Condensator> components inside a running reactor without removing them from the grid. When placed with its back face touching a §<item;mhera:nuclear_reactor> or attached §<item;mhera:reactor_chamber>, it scans all 54 slots and resets one RSH-Condensator whose stored heat exceeds 17,000 (85% of its 20,000 limit) back to 0."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Default voltage tier",
+              "LV (32 EU/t max packet, expandable up to Tier 5 with Transformer Upgrades)"
+            ],
+            [
+              "Internal EU buffer",
+              "10,000 EU (+10,000 EU per Energy Storage Upgrade)"
+            ],
+            [
+              "Target and threshold",
+              "RSH-Condensator with stored heat > 17,000"
+            ],
+            [
+              "Cost per injection",
+              "1 Block of Redstone (#c:storage_blocks/redstone) + 1,000 EU"
+            ],
+            [
+              "Inventory layout",
+              "9 Redstone Block slots, 1 discharge slot, 4 upgrade slots"
+            ],
+            [
+              "Accepted upgrades",
+              "Energy Storage, Transformer, Pulling, and Advanced Pulling Upgrades"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rci_rsh",
+          "title": "Crafting recipe"
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "title": "Placement and supply notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "The injection port is on the face opposite the front panel, so the back of the machine must touch the reactor core or one of its reactor chambers.",
+            "Each server tick resets at most one condensator above 17,000 heat; high-output cores using multiple condensators need steady EU delivery and an ample stock of Redstone Blocks.",
+            "Installed Pulling Upgrades cycle across the 9 input slots once every 8 ticks to restock Redstone Blocks from adjacent storage."
+          ]
+        }
+      ]
+    }
+  ]
+}

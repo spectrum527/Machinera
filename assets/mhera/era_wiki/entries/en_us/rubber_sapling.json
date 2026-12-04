@@ -1,0 +1,122 @@
+{
+  "id": "rubber_sapling",
+  "category": "ores_metals_items",
+  "order": 170,
+  "title": "Rubber tree and wood blocks",
+  "summary": "Resin-bearing tree that generates in forests, jungles, and plains and yields renewable Sticky Resin and rubberwood building blocks.",
+  "icon": "mhera:rubber_sapling",
+  "tags": [
+    "rubber tree sapling",
+    "rubber wood",
+    "rubber planks"
+  ],
+  "item_bindings": [
+    "mhera:rubber_sapling",
+    "mhera:rubber_leaves",
+    "mhera:rubber_log",
+    "mhera:rubber_wood",
+    "mhera:stripped_rubber_log",
+    "mhera:stripped_rubber_wood",
+    "mhera:rubber_planks",
+    "mhera:rubber_slab",
+    "mhera:rubber_stairs",
+    "mhera:rubber_fence",
+    "mhera:rubber_fence_gate",
+    "mhera:rubber_door",
+    "mhera:rubber_trapdoor",
+    "mhera:rubber_button",
+    "mhera:rubber_pressure_plate",
+    "mhera:rubber_sign"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rubber Trees generate across forest, jungle, plains, sunflower plains, snowy plains, and ice spikes biomes. Breaking §<item;mhera:rubber_leaves> drops §<item;mhera:rubber_sapling> for planting orchards whose §<item;mhera:rubber_log> trunks form regenerating resin holes."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Aspect",
+            "Mechanics"
+          ],
+          "rows": [
+            [
+              "Sapling drop rate",
+              "1/35 base chance from leaves (rising up to 1/14 with Fortune III)"
+            ],
+            [
+              "Resin regeneration",
+              "Tapped dry holes have a 1/8 chance per random tick to refill with resin"
+            ],
+            [
+              "Machine processing",
+              "Extractor yields 1x Rubber from logs or saplings; Block Cutter saws 1 log into 6x §<item;mhera:rubber_planks>"
+            ],
+            [
+              "Woodwork blocks",
+              "Includes stripped logs/wood, planks, slabs, stairs, fences, gates, doors, trapdoors, buttons, pressure plates, and signs"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Rubber tree and wood family",
+          "items": [
+            {
+              "item": "mhera:rubber_sapling"
+            },
+            {
+              "item": "mhera:rubber_leaves"
+            },
+            {
+              "item": "mhera:rubber_log"
+            },
+            {
+              "item": "mhera:rubber_wood"
+            },
+            {
+              "item": "mhera:stripped_rubber_log"
+            },
+            {
+              "item": "mhera:stripped_rubber_wood"
+            },
+            {
+              "item": "mhera:rubber_planks"
+            },
+            {
+              "item": "mhera:rubber_slab"
+            },
+            {
+              "item": "mhera:rubber_stairs"
+            },
+            {
+              "item": "mhera:rubber_fence"
+            },
+            {
+              "item": "mhera:rubber_fence_gate"
+            },
+            {
+              "item": "mhera:rubber_door"
+            },
+            {
+              "item": "mhera:rubber_trapdoor"
+            },
+            {
+              "item": "mhera:rubber_button"
+            },
+            {
+              "item": "mhera:rubber_pressure_plate"
+            },
+            {
+              "item": "mhera:rubber_sign"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

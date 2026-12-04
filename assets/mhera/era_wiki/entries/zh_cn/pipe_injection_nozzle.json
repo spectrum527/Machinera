@@ -1,0 +1,62 @@
+{
+  "id": "pipe_injection_nozzle",
+  "category": "pipes_attachments",
+  "order": 60,
+  "title": "管道注入嘴",
+  "summary": "通用单向投递管嘴，将管道侧面指定为显式注入出口并阻断来自目标机器的反向弹出。",
+  "icon": "mhera:pipe_injection_nozzle",
+  "tags": [
+    "logistics",
+    "nozzle",
+    "injection",
+    "pipe",
+    "管道注入嘴",
+    "注入",
+    "管道配件"
+  ],
+  "item_bindings": [
+    "mhera:pipe_injection_nozzle"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "安装方式与投递规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:pipe_injection_nozzle> 可安装在物品管道或流体管道连接外部容器的侧面。装有注入嘴的侧面仅允许管网向外部机器单向注入物料，不会从该机器反向吸取，也不会允许相邻机器上的弹出升级朝该管面回推。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "适用管道",
+              "所有青铜/钢制物品管道与流体管道（不可装在同种管道互连面）"
+            ],
+            [
+              "多面分流",
+              "同一节物品管道可在多个侧面安装注入嘴，关闭默认无管嘴出口环投递"
+            ],
+            [
+              "防回推保护",
+              "阻止外部自动化向该管面塞入物料，并屏蔽相邻机器弹出升级"
+            ],
+            [
+              "拆卸工具",
+              "手持撬棍右击对应支臂即可无损取下"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:pipe_injection_nozzle",
+          "title": "管道注入嘴合成配方"
+        }
+      ]
+    }
+  ]
+}

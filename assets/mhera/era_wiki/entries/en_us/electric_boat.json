@@ -1,0 +1,68 @@
+{
+  "id": "electric_boat",
+  "category": "armor_vehicles",
+  "order": 260,
+  "title": "Electric Boat",
+  "summary": "Powered speedboat drawing 4 EU/t from the rider's worn battery pack for +0.042 forward thrust.",
+  "icon": "mhera:electric_boat",
+  "tags": [
+    "electric boat",
+    "watercraft",
+    "batpack"
+  ],
+  "item_bindings": [
+    "mhera:electric_boat"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:electric_boat> is Machinera's fastest personal watercraft. It has no internal battery slot and draws 4 EU/t from a §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack> worn in the rider's chest or Curios back slot to deliver +0.042 thrust."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:electric_boat"
+            ],
+            [
+              "Power source",
+              "Rider's worn BatPack, Advanced BatPack, or Energy Pack"
+            ],
+            [
+              "Power draw / bonus thrust",
+              "4 EU/t / +0.042"
+            ],
+            [
+              "Unpowered fallback",
+              "Zero bonus thrust; drops intact §<item;mhera:electric_boat> when broken"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_boat",
+          "title": "Electric Boat recipe"
+        }
+      ]
+    },
+    {
+      "id": "logistics_tip",
+      "title": "Bulk sea freight",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Electric Boat carries players across water; for automated cross-ocean item shipping, see Transitera's Smart Port and Electric Cargo Boat."
+        }
+      ]
+    }
+  ]
+}

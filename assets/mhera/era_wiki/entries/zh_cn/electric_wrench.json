@@ -1,0 +1,76 @@
+{
+  "id": "electric_wrench",
+  "category": "tools_weapons",
+  "order": 60,
+  "title": "电动扳手",
+  "summary": "以电力驱动机器转向与无损拆卸的 1 级工具，容量 12,000 EU，转向耗电 100 EU，拆卸耗电 1,000 EU。",
+  "icon": "mhera:electric_wrench",
+  "tags": [
+    "电动扳手",
+    "拆卸",
+    "转向"
+  ],
+  "item_bindings": [
+    "mhera:electric_wrench"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:electric_wrench>共享与普通§<link;mhera:wrench#overview;扳手>相同的表面蓝红分区交互逻辑，并以电力替代耐久损耗。调整设备朝向消耗 100 EU，点击红色中心拆卸方块消耗 1,000 EU。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "12,000 EU"
+            ],
+            [
+              "充电等级",
+              "Tier 1 (LV)"
+            ],
+            [
+              "充电传输速率",
+              "250 EU/t"
+            ],
+            [
+              "蓝区转向耗电",
+              "100 EU"
+            ],
+            [
+              "红区拆卸耗电",
+              "1,000 EU"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:electric_wrench",
+          "title": "电动扳手合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "操作说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "满电状态下可执行 12 次整机拆卸或 120 次朝向调整。",
+            "剩余电量低于当前操作所需费用时点击无效，不会误拆或损坏方块。",
+            "支持主手持有，或在主手为空时置于副手触发表面预览。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "power_unit",
+  "category": "components_rotors",
+  "order": 70,
+  "title": "Power Unit",
+  "summary": "Standard motorized handle containing three RE-Batteries, an Electronic Circuit, and an Electric Motor for building the Mining Drill and Chainsaw.",
+  "icon": "mhera:power_unit",
+  "tags": [
+    "power unit",
+    "drill",
+    "chainsaw"
+  ],
+  "item_bindings": [
+    "mhera:power_unit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:power_unit> combines three §<item;mhera:re_battery> cells, copper cables, iron casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> into the 30,000 EU grip assembly for the §<link;mhera:drill#overview;Mining Drill> and §<link;mhera:chainsaw#overview;Chainsaw>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "mhera:power_unit"
+            ],
+            [
+              "Crafted tools",
+              "§<item;mhera:drill>, §<item;mhera:chainsaw>"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:power_unit",
+          "title": "Power Unit recipe"
+        }
+      ]
+    }
+  ]
+}

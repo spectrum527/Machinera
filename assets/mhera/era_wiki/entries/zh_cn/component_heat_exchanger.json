@@ -1,0 +1,65 @@
+{
+  "id": "component_heat_exchanger",
+  "category": "reactor_components",
+  "order": 130,
+  "title": "元件热交换器",
+  "summary": "仅在元件间导热的均热模块，储热上限 5,000，每侧导热上限 36 点/周期且完全隔离堆壳热量。",
+  "icon": "mhera:component_heat_exchanger",
+  "tags": [
+    "nuclear",
+    "exchanger",
+    "heat",
+    "元件热交换器",
+    "热交换器",
+    "导热"
+  ],
+  "item_bindings": [
+    "mhera:component_heat_exchanger"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与导热参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:component_heat_exchanger> 由 §<item;mhera:heat_exchanger> 与 4 张金板合成。它与相邻储热元件每侧导热上限达 36 点/周期，同时与反应堆外壳的导热速率为 0，是高温 MOX 反应堆在保持高堆温前提下将燃料棒热量分摊给多块高级散热片的关键组件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "自身储热容量",
+              "5,000"
+            ],
+            [
+              "相邻元件导热上限",
+              "最多 36 热/侧"
+            ],
+            [
+              "反应堆外壳导热上限",
+              "0（完全隔离堆壳）"
+            ],
+            [
+              "均热判据",
+              "按两侧当前热量占各自上限的百分比互相均衡，超过上限即烧毁"
+            ],
+            [
+              "豁免对象",
+              "不与红石冷凝模块或青金石冷凝模块交换热量"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:component_heat_exchanger",
+          "title": "元件热交换器合成配方"
+        }
+      ]
+    }
+  ]
+}

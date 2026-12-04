@@ -1,0 +1,70 @@
+{
+  "id": "creative_generator",
+  "category": "eu_generators",
+  "order": 90,
+  "title": "Creative Generator",
+  "summary": "Uncraftable creative-only infinite EU source switchable across Tiers 1 to 5.",
+  "icon": "mhera:creative_generator",
+  "tags": [
+    "creative_generator",
+    "creative",
+    "testing",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:creative_generator"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and voltage modes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:creative_generator> is an uncraftable creative-mode block for testing factory layouts, cable ratings, and transformer setups. It emits one unlimited EU packet per tick on all 6 faces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Voltage tier",
+            "Output (EU/t)"
+          ],
+          "rows": [
+            [
+              "Mode 1 (default)",
+              "Tier 1 (LV)",
+              "32 EU/t"
+            ],
+            [
+              "Mode 2",
+              "Tier 2 (MV)",
+              "128 EU/t"
+            ],
+            [
+              "Mode 3",
+              "Tier 3 (HV)",
+              "512 EU/t"
+            ],
+            [
+              "Mode 4",
+              "Tier 4 (EV)",
+              "2,048 EU/t"
+            ],
+            [
+              "Mode 5",
+              "Tier 5 (IV)",
+              "8,192 EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "Switching output tier",
+          "text": "Sneak-right-click the block to cycle through Tiers 1 to 5; a status message displays the active EU/t and tier."
+        }
+      ]
+    }
+  ]
+}

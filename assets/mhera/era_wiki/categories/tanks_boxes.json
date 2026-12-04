@@ -1,0 +1,10 @@
+{
+  "id": "tanks_boxes",
+  "parent": "logistics_upgrades",
+  "order": 20,
+  "icon": "mhera:iridium_storage_box",
+  "title": {
+    "zh_cn": "储物箱与流体储存器",
+    "en_us": "Storage boxes and fluid tanks"
+  }
+}
