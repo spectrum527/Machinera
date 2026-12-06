@@ -40,9 +40,12 @@ final class WorkshopChecks {
     private static final BlockPos BIO_HEATER = FERMENTER.west();
     private final FluidCellChecks fluidCells = new FluidCellChecks();
     private final CellMachineChecks cellMachines = new CellMachineChecks();
+    private WorkshopNode electricHeater;
+    private WorkshopNode solidHeater;
     private WorkshopMenu electricHeaterMenu;
     private WorkshopMenu solidHeaterMenu;
     private int elapsed;
+    private int heaterActiveTicks;
     private boolean heaterTelemetryVerified;
     private boolean advancedCold;
     private boolean fermentationVerified;
@@ -108,8 +111,9 @@ final class WorkshopChecks {
                 FURNACE,
                 world.getBlockState(FURNACE)
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
-        var heater = (WorkshopNode) world.getBlockEntity(HEATER);
-        electricHeaterMenu = (WorkshopMenu) heater.createMenu(1, player.getInventory(), player);
+        electricHeater = (WorkshopNode) world.getBlockEntity(HEATER);
+        electricHeaterMenu =
+                (WorkshopMenu) electricHeater.createMenu(1, player.getInventory(), player);
         var coils = new ItemStack(NativeGameplayFixture.item("coil"), 10);
         check.accept(
                 "native-heat-generator-accepts-coils",
@@ -200,8 +204,8 @@ final class WorkshopChecks {
                 FERMENTER,
                 world.getBlockState(FERMENTER)
                         .setValue(BlockStateProperties.FACING, Direction.WEST));
-        var bioHeater = (WorkshopNode) world.getBlockEntity(BIO_HEATER);
-        solidHeaterMenu = (WorkshopMenu) bioHeater.createMenu(2, player.getInventory(), player);
+        solidHeater = (WorkshopNode) world.getBlockEntity(BIO_HEATER);
+        solidHeaterMenu = (WorkshopMenu) solidHeater.createMenu(2, player.getInventory(), player);
         check.accept(
                 "native-fermentation-heater-accepts-coal",
                 NativeTransferAccess.insert(
@@ -308,7 +312,12 @@ final class WorkshopChecks {
                     NativeTransferAccess.fill(world, WASHER, Direction.NORTH, water, false)
                             == 1000);
         }
-        if (!heaterTelemetryVerified && elapsed >= 10) {
+        if (!heaterTelemetryVerified
+                && electricHeater != null
+                && solidHeater != null
+                && electricHeater.ranThisTick(world)
+                && solidHeater.ranThisTick(world)
+                && ++heaterActiveTicks >= 10) {
             boolean electricLive =
                     electricHeaterMenu != null
                             && electricHeaterMenu.heatOutput() > 0
@@ -317,7 +326,7 @@ final class WorkshopChecks {
                     solidHeaterMenu != null
                             && solidHeaterMenu.heatOutput() == 20
                             && solidHeaterMenu.maxHeatOutput() == 20;
-            if ((electricLive && solidLive) || elapsed >= 200) {
+            if ((electricLive && solidLive) || heaterActiveTicks >= 200) {
                 check.accept(
                         "native-heaters-sync-nonzero-heat-output-to-gui",
                         electricLive && solidLive);
@@ -428,7 +437,8 @@ final class WorkshopChecks {
             }
         }
         var steel = NativeTransferAccess.cargo(world, FURNACE, Direction.DOWN);
-        if (!advancedCold
+        if (!heaterTelemetryVerified
+                || !advancedCold
                 || !fermentationVerified
                 || !cellsReady
                 || !machinesReady
