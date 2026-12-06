@@ -1,7 +1,9 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.ProcessingUpgrades;
+import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -14,8 +16,8 @@ final class WorkshopDevices {
     static final String HYDROGEN = "mhera:hydrogen";
     static final String OXYGEN = "mhera:oxygen";
     static final int ELECTROLYSIS_WATER = 40;
-    static final int ELECTROLYSIS_HYDROGEN = 26;
-    static final int ELECTROLYSIS_OXYGEN = 13;
+    static final int ELECTROLYSIS_HYDROGEN = 40;
+    static final int ELECTROLYSIS_OXYGEN = 20;
 
     private WorkshopDevices() {}
 
@@ -158,31 +160,117 @@ final class WorkshopDevices {
     }
 
     private static boolean electrolyze(WorkshopNode node, ServerLevel level) {
-        push(node, node.outlet, level, Direction.DOWN, node.outlet.capacity);
-        push(node, node.byproduct, level, Direction.UP, node.byproduct.capacity);
+        var front = WorkshopBlock.direction(node.getBlockState());
+        for (int relFace = 0; relFace < ElectrolyzerFaceRouting.FACE_COUNT; relFace++) {
+            if (!node.faceRouting.isAutoPush(relFace)) {
+                continue;
+            }
+            var worldSide = MachineAccess.worldSide(front, relFace);
+            if (!MachineAccess.allowsOutput(node, worldSide)) {
+                continue;
+            }
+            int slot = node.faceRouting.outputSlot(relFace);
+            if (slot == ElectrolyzerFaceRouting.ANY_OUTPUT_SLOT) {
+                push(node, node.outlet, level, worldSide, node.outlet.capacity);
+                push(node, node.byproduct, level, worldSide, node.byproduct.capacity);
+                push(node, node.tertiary, level, worldSide, node.tertiary.capacity);
+            } else {
+                var target = node.electrolyzerProductTank(slot);
+                if (target != null) {
+                    push(node, target, level, worldSide, target.capacity);
+                }
+            }
+        }
+        if (node.inlet.amount <= 0) {
+            return false;
+        }
+        var recipe =
+                ThermalProcessRegistry.findElectrolyzer(
+                        node.inlet.id, tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag));
+        if (recipe == null) {
+            return false;
+        }
+        if (!recipe.id().equals(node.lastRecipe)) {
+            if (!node.lastRecipe.isEmpty()) {
+                node.progress = 0;
+                node.cycleDuration = 0;
+            }
+            node.lastRecipe = recipe.id();
+            node.setChanged();
+        }
         // 0.1.0 counted 16 EU per tick. Carry any half-paid tick into the next actual debit.
-        boolean legacy = node.cycleDuration == 0;
-        int debit = node.kind.workingEu - (legacy ? (node.progress % 2) * 16 : 0);
-        if (node.energy < debit
-                || node.inlet.amount < ELECTROLYSIS_WATER
-                || !WorkshopThermal.isWater(node.inlet.id)
-                || node.outlet.fill(HYDROGEN, ELECTROLYSIS_HYDROGEN, true) != ELECTROLYSIS_HYDROGEN
-                || node.byproduct.fill(OXYGEN, ELECTROLYSIS_OXYGEN, true) != ELECTROLYSIS_OXYGEN) {
+        boolean legacy = node.cycleDuration == 0 && node.progress > 0;
+        int baseDuration = recipe.durationTicks() > 0 ? recipe.durationTicks() : node.kind.duration;
+        int baseEu = recipe.energyPerTick() > 0 ? recipe.energyPerTick() : node.kind.workingEu;
+        var upgrades = WorkshopAutomation.basic(node);
+        var stats = WorkshopAutomation.stats(node, baseDuration, baseEu, upgrades);
+        int duration = stats.duration();
+        int workingEu = stats.energyPerTick();
+        int debit = legacy ? Math.max(0, workingEu - (node.progress % 2) * 16) : workingEu;
+        if (node.energy < debit || !canCommitElectrolyzer(node, recipe)) {
             return false;
         }
         if (legacy) {
             node.progress /= 2;
-            node.cycleDuration = node.kind.duration;
+            node.cycleDuration = baseDuration;
+        }
+        if (node.cycleDuration != duration) {
+            if (node.cycleDuration > 0) {
+                node.progress =
+                        ProcessingUpgrades.progress(node.progress, node.cycleDuration, duration);
+            }
+            node.cycleDuration = duration;
         }
         node.energy -= debit;
-        if (++node.progress >= node.kind.duration) {
-            node.inlet.drain(ELECTROLYSIS_WATER, false);
-            node.outlet.fill(HYDROGEN, ELECTROLYSIS_HYDROGEN, false);
-            node.byproduct.fill(OXYGEN, ELECTROLYSIS_OXYGEN, false);
+        if (++node.progress >= duration) {
+            int batches = Math.max(1, stats.operations());
+            for (int batch = 0; batch < batches; batch++) {
+                if (!canCommitElectrolyzer(node, recipe)) {
+                    break;
+                }
+                commitElectrolyzer(node, recipe);
+            }
             node.progress = 0;
         }
         node.setChanged();
         return true;
+    }
+
+    private static boolean canCommitElectrolyzer(
+            WorkshopNode node, ThermalProcessRegistry.ElectrolyzerRecipe recipe) {
+        if (node.inlet.amount < recipe.inputMb()) {
+            return false;
+        }
+        if (!WorkshopPlatform.fluidExists(recipe.primaryFluid())
+                || node.outlet.fill(recipe.primaryFluid(), recipe.primaryMb(), true)
+                        != recipe.primaryMb()) {
+            return false;
+        }
+        if (recipe.hasSecondary()
+                && (!WorkshopPlatform.fluidExists(recipe.secondaryFluid())
+                        || node.byproduct.fill(recipe.secondaryFluid(), recipe.secondaryMb(), true)
+                                != recipe.secondaryMb())) {
+            return false;
+        }
+        if (recipe.hasTertiary()
+                && (!WorkshopPlatform.fluidExists(recipe.tertiaryFluid())
+                        || node.tertiary.fill(recipe.tertiaryFluid(), recipe.tertiaryMb(), true)
+                                != recipe.tertiaryMb())) {
+            return false;
+        }
+        return true;
+    }
+
+    private static void commitElectrolyzer(
+            WorkshopNode node, ThermalProcessRegistry.ElectrolyzerRecipe recipe) {
+        node.inlet.drain(recipe.inputMb(), false);
+        node.outlet.fill(recipe.primaryFluid(), recipe.primaryMb(), false);
+        if (recipe.hasSecondary()) {
+            node.byproduct.fill(recipe.secondaryFluid(), recipe.secondaryMb(), false);
+        }
+        if (recipe.hasTertiary()) {
+            node.tertiary.fill(recipe.tertiaryFluid(), recipe.tertiaryMb(), false);
+        }
     }
 
     private static boolean stirling(WorkshopNode node, ServerLevel level, Direction facing) {
@@ -197,13 +285,7 @@ final class WorkshopDevices {
     }
 
     static int neighboringHeat(WorkshopNode node, ServerLevel level, Direction facing, int demand) {
-        var neighbor = node.getBlockPos().relative(facing);
-        if (demand <= 0
-                || !level.hasChunkAt(neighbor)
-                || !(level.getBlockEntity(neighbor) instanceof WorkshopNode source)) {
-            return 0;
-        }
-        return source.pullHeat(level, facing.getOpposite(), demand);
+        return com.machinera.mhera.power.WorldHeat.pull(level, node.getBlockPos(), facing, demand);
     }
 
     static int push(

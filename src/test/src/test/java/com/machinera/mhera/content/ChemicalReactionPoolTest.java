@@ -16,9 +16,9 @@ import org.junit.jupiter.api.Test;
 /** Unit and packaged-JAR contract tests for the Chemical Reaction Pool and its 4 upgrades. */
 class ChemicalReactionPoolTest {
     @Test
-    void builtinCatalogContainsAllNineteenRecipesWithExactWaterLavaRatios() {
+    void builtinCatalogContainsAllTwentyOneRecipesWithExactWaterLavaRatios() {
         var all = ChemicalReactionRecipes.builtin();
-        assertEquals(19, all.size(), "Expected 19 built-in chemical reaction recipes");
+        assertEquals(21, all.size(), "Expected 21 built-in chemical reaction recipes");
 
         var cobble = ChemicalReactionRecipes.byId("mhera:chemical_reaction/cobblestone");
         assertNotNull(cobble);
@@ -76,6 +76,32 @@ class ChemicalReactionPoolTest {
         assertNotNull(leaching);
         assertFalse(leaching.requiresFluidExpansion());
         assertTrue(leaching.requiresItemTray());
+
+        // Mineral salt dissolution into brine (salt item & salt block)
+        var brineFromSalt =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/mineral_brine_from_salt");
+        assertNotNull(brineFromSalt);
+        assertEquals("minecraft:water", brineFromSalt.fluidInputs().get(0).fluidId());
+        assertEquals(250, brineFromSalt.fluidInputs().get(0).amountMb());
+        assertEquals("#forge:dusts/salt", brineFromSalt.itemInputs().get(0).idOrTag());
+        assertEquals(1, brineFromSalt.itemInputs().get(0).count());
+        assertEquals("mhera:brine", brineFromSalt.fluidOutputs().get(0).fluidId());
+        assertEquals(250, brineFromSalt.fluidOutputs().get(0).amountMb());
+        assertEquals(40, brineFromSalt.duration());
+        assertEquals(4, brineFromSalt.energyPerTick());
+
+        var brineFromBlock =
+                ChemicalReactionRecipes.byId(
+                        "mhera:chemical_reaction/mineral_brine_from_salt_block");
+        assertNotNull(brineFromBlock);
+        assertEquals("minecraft:water", brineFromBlock.fluidInputs().get(0).fluidId());
+        assertEquals(1000, brineFromBlock.fluidInputs().get(0).amountMb());
+        assertEquals("mhera:mineral_salt_block", brineFromBlock.itemInputs().get(0).idOrTag());
+        assertEquals(1, brineFromBlock.itemInputs().get(0).count());
+        assertEquals("mhera:brine", brineFromBlock.fluidOutputs().get(0).fluidId());
+        assertEquals(1000, brineFromBlock.fluidOutputs().get(0).amountMb());
+        assertEquals(120, brineFromBlock.duration());
+        assertEquals(8, brineFromBlock.energyPerTick());
     }
 
     @Test
@@ -111,20 +137,20 @@ class ChemicalReactionPoolTest {
 
         try {
             ChemicalReactionRecipes.applyDatapack(List.of(parsed));
-            assertEquals(20, ChemicalReactionRecipes.all().size());
+            assertEquals(22, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
 
             var addon =
                     ChemicalReactionRecipes.parseJson(
                             "ecera:chemical_reaction/addon_test", customJson);
             ChemicalReactionRecipes.registerAddon(addon);
-            assertEquals(21, ChemicalReactionRecipes.all().size());
+            assertEquals(23, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
         } finally {
             ChemicalReactionRecipes.clearAddons();
             ChemicalReactionRecipes.resetToBuiltin();
         }
-        assertEquals(19, ChemicalReactionRecipes.all().size());
+        assertEquals(21, ChemicalReactionRecipes.all().size());
         assertNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
         assertNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
     }

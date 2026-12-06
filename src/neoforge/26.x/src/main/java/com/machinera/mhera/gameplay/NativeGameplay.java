@@ -73,6 +73,15 @@ import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
 public final class NativeGameplay {
     private NativeGameplay() {}
 
+    private static final TagKey<Block> CABLE_CONNECTABLE =
+            TagKey.create(
+                    Registries.BLOCK,
+                    Identifier.fromNamespaceAndPath("mhera", "cable_connectable"));
+
+    static boolean isCableConnectableTag(BlockState state) {
+        return state.is(CABLE_CONNECTABLE);
+    }
+
     static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> packetType(String path) {
         return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath("mhera", path));
     }

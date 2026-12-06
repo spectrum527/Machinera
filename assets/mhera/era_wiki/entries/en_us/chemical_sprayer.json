@@ -1,0 +1,97 @@
+{
+  "id": "chemical_sprayer",
+  "category": "tools_weapons",
+  "order": 136,
+  "title": "Chemical Sprayer",
+  "summary": "4,000 mB corrosion-resistant aerosol sprayer deploying lingering Chlorine gas or Sodium Hydroxide caustic mist clouds, counterable by full Hazmat or powered Nano/Quantum suits.",
+  "icon": "mhera:chemical_sprayer",
+  "tags": [
+    "chemical sprayer",
+    "chlorine",
+    "sodium hydroxide",
+    "hazmat",
+    "weapon"
+  ],
+  "item_bindings": [
+    "mhera:chemical_sprayer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:chemical_sprayer> sprays chlor-alkali fluids through an electric atomizing nozzle from a lead-lined corrosion-resistant tank. Load §<link;mhera:chlorine#overview;Chlorine> or §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> in a §<link;mhera:canner#overview;Canning Machine>, then hold Right-Click to spray 3-second lingering chemical clouds ahead."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Internal tank capacity",
+              "4,000 mB (refillable in Canning Machines)"
+            ],
+            [
+              "Lingering cloud mechanics",
+              "Spawns clouds with a 3.0 to 3.2 block radius lasting 60 ticks (3 s), pulsing every 5 ticks"
+            ],
+            [
+              "Safety",
+              "Skips caster, creative/spectator players, and caster's tamed pets; never breaks blocks"
+            ],
+            [
+              "Extensibility",
+              "Public PortableSprayRegistry API supports addon chemical spray agents"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chemical_sprayer",
+          "title": "Chemical Sprayer recipe"
+        }
+      ]
+    },
+    {
+      "id": "agents_protection",
+      "title": "Built-in agents and armor protection",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Agent",
+            "Rate / range",
+            "Against unprotected targets",
+            "Against full protective suits"
+          ],
+          "rows": [
+            [
+              "§<link;mhera:chlorine#overview;Chlorine>",
+              "10 mB/t / 8.5 blocks",
+              "6.0 magic damage + Poison II (6 s; falls back to Weakness II if poison-immune)",
+              "Completely blocked (0% damage, no debuffs)"
+            ],
+            [
+              "§<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>",
+              "12 mB/t / 8.0 blocks",
+              "3.5 physical + 3.5 magic mixed damage + Blindness (3 s); corrodes leather/fur armor by 20 durability per hit",
+              "Reduced to 25% damage and blindness negated"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Every direct spray hit or lingering cloud damage pulse from §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> removes 20 durability from worn vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves). Modpacks and addons can extend this list via the #mhera:alkali_corrodible_armor tag (or #c:armors/leather and #c:armors/fur) and PortableSprayRegistry."
+        },
+        {
+          "type": "paragraph",
+          "text": "Qualifying protective suits are a complete §<link;mhera:hazmat_chestplate#overview;Hazmat Suit> (including Rubber Boots), a fully powered §<link;mhera:nano_chestplate#overview;NanoSuit>, a fully powered §<link;mhera:quantum_chestplate#overview;QuantumSuit>, or equivalent complete addon armor sets."
+        }
+      ]
+    }
+  ]
+}

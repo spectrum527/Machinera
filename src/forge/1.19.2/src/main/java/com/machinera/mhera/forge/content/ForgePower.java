@@ -4,10 +4,12 @@ import com.machinera.mhera.config.ActiveConfig;
 import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.energy.graph.EnergyGraph;
 import com.machinera.mhera.energy.graph.EnergyGraph.Position;
+import com.machinera.mhera.equipment.ChemicalCloudManager;
 import com.machinera.mhera.equipment.MeterSampling;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.platform.ConfigFacade;
+import com.machinera.mhera.power.WorldEnergy;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -21,7 +23,6 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
@@ -48,6 +49,7 @@ public final class ForgePower {
                             grid.settle(level);
                         }
                         MeterSampling.finishTick(level);
+                        ChemicalCloudManager.tick(level);
                     }
                 });
         bus.addListener(
@@ -80,6 +82,7 @@ public final class ForgePower {
                 (LevelEvent.Unload event) -> {
                     if (event.getLevel() instanceof ServerLevel level) {
                         WORLDS.remove(level);
+                        ChemicalCloudManager.clear(level);
                     }
                 });
     }
@@ -159,6 +162,21 @@ public final class ForgePower {
         return grid != null && grid.nodes.containsKey(position(pos));
     }
 
+    static boolean connectsFace(ServerLevel level, BlockPos pos, Direction neighborFace) {
+        var grid = WORLDS.get(level);
+        if (grid == null) return false;
+        var node = grid.nodes.get(position(pos));
+        if (node == null || node.entity.isRemoved()) return false;
+        if (neighborFace == null) {
+            if (node.endpoint.conducts()) return true;
+            for (var side : Direction.values()) {
+                if (node.endpoint.accepts(side) || node.endpoint.emits(side)) return true;
+            }
+            return false;
+        }
+        return node.endpoint.accepts(neighborFace) || node.endpoint.emits(neighborFace);
+    }
+
     /** Checks whether the loaded position belongs to the native EU graph. */
     public static boolean metered(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return false;
@@ -198,7 +216,7 @@ public final class ForgePower {
                         setting("misc/enableEnetCableMeltdown", Boolean.class, true),
                         setting("misc/enableEnetExplosions", Boolean.class, true),
                         new LinkedHashSet<>(),
-                        new LinkedHashSet<>(),
+                        new LinkedHashMap<>(),
                         new CableShock());
         int first = level.getRandom().nextInt(offers.size());
         for (int offset = 0; offset < offers.size(); offset++) {
@@ -213,17 +231,17 @@ public final class ForgePower {
                 level.destroyBlock(cable.getBlockPos(), false);
             }
         }
-        for (var machine : round.overloadedMachines) {
+        for (var entry : round.overloadedMachines.entrySet()) {
+            var machine = entry.getKey();
             if (owns(machine)) {
-                var pos = machine.getBlockPos();
-                level.destroyBlock(pos, false);
-                level.explode(
-                        null,
-                        pos.getX() + 0.5,
-                        pos.getY() + 0.5,
-                        pos.getZ() + 0.5,
-                        2.5F,
-                        Explosion.BlockInteraction.DESTROY);
+                var node = nodes.get(position(machine.getBlockPos()));
+                if (node != null && node.endpoint instanceof AdditionalPort extra) {
+                    if (!extra.machine.onOverload(level, entry.getValue())) {
+                        WorldEnergy.defaultOverload(level, machine.getBlockPos());
+                    }
+                } else {
+                    WorldEnergy.defaultOverload(level, machine.getBlockPos());
+                }
             }
         }
     }
@@ -243,7 +261,7 @@ public final class ForgePower {
             var sink = nodes.get(route.sink());
             if (sink == null
                     || !sink.ticking(level)
-                    || round.overloadedMachines.contains(sink.entity)) {
+                    || round.overloadedMachines.containsKey(sink.entity)) {
                 continue;
             }
             double loss = round.rounded ? Math.floor(route.rawLoss()) : route.rawLoss();
@@ -259,7 +277,7 @@ public final class ForgePower {
                                         && round.explosions
                                         && accepted > 0
                                         && arrived > sink.endpoint.inputRating()) {
-                                    round.overloadedMachines.add(sink.entity);
+                                    round.overloadedMachines.putIfAbsent(sink.entity, arrived);
                                 }
                                 return accepted;
                             });
@@ -287,6 +305,18 @@ public final class ForgePower {
                         conductor.markTransfer(round.shocks, received);
                         if (round.meltdown && conductor.overCurrent(drawn)) {
                             round.burntCables.add(conductor);
+                        }
+                    } else if (node != null
+                            && node.endpoint instanceof AdditionalPort extra
+                            && extra.conducts()) {
+                        if (watched)
+                            MeterSampling.conductor(
+                                    level, node.entity.getBlockPos(), received, offer.eu);
+                        if (extra.machine.exposedConductor()) {
+                            round.shocks.record(node.entity.getBlockPos(), received);
+                        }
+                        if (round.meltdown && drawn > extra.inputRating() + 1) {
+                            round.burntCables.add(node.entity);
                         }
                     }
                 }
@@ -328,6 +358,16 @@ public final class ForgePower {
         @Override
         public double receive(double offered) {
             return machine.receive(offered);
+        }
+
+        @Override
+        public boolean conducts() {
+            return machine.conducts();
+        }
+
+        @Override
+        public double loss() {
+            return Math.max(0.0, machine.lineLoss());
         }
 
         @Override
@@ -379,6 +419,7 @@ public final class ForgePower {
             return !entity.isRemoved()
                     && level.isPositionEntityTicking(entity.getBlockPos())
                     && (!(endpoint instanceof AdditionalPort extra)
+                            || extra.machine.passiveNetworkNode()
                             || extra.machine.ranThisTick(level));
         }
     }
@@ -390,6 +431,6 @@ public final class ForgePower {
             boolean meltdown,
             boolean explosions,
             Set<BlockEntity> burntCables,
-            Set<BlockEntity> overloadedMachines,
+            Map<BlockEntity, Double> overloadedMachines,
             CableShock shocks) {}
 }

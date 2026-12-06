@@ -210,6 +210,13 @@ public final class TransportPlatform {
                 : new LiquidNetwork.Batch(new FluidKey(result), result.getAmount());
     }
 
+    /** Whether the stack belongs to a registered Machinera cell family (built-in or addon). */
+    public static boolean isCell(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        return stack.getItem() instanceof CellItem
+                || CellFamily.of(CellFamily.itemPath(itemId(stack))) != null;
+    }
+
     /** Whether a cell already contains any liquid, including saved legacy contents. */
     public static boolean cellContainsFluid(ItemStack cell) {
         return cellContents(cell).amount() > 0;
@@ -217,8 +224,7 @@ public final class TransportPlatform {
 
     /** Reads one cell's liquid without changing the stack or requiring an empty destination. */
     public static CellFamily.Contents cellContents(ItemStack cell) {
-        var liquid =
-                cell.getItem() instanceof CellItem ? CellItem.contents(cell) : FluidStack.EMPTY;
+        var liquid = isCell(cell) ? CellItem.contents(cell) : FluidStack.EMPTY;
         return measure(liquid);
     }
 
@@ -256,9 +262,11 @@ public final class TransportPlatform {
         return result;
     }
 
-    /** Builds the reusable shell from one native fluid cell while retaining its item data. */
+    /**
+     * Builds the reusable shell from one native or addon fluid cell while retaining its item data.
+     */
     public static ItemStack emptyCellRemainder(ItemStack cell) {
-        if (!(cell.getItem() instanceof CellItem)) return ItemStack.EMPTY;
+        if (!isCell(cell)) return ItemStack.EMPTY;
         var copy = cell.copy();
         copy.setCount(1);
         return CellItem.withContents(copy, FluidStack.EMPTY);

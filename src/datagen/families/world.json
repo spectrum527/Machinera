@@ -83,6 +83,9 @@
       "texture": "items/tool/foam_sprayer",
       "handheld": true
     },
+    "mineral_salt": {
+      "texture": "items/material/mineral_salt"
+    },
     "raw_lead": {
       "customModel": true
     },
@@ -345,6 +348,9 @@
       "customModel": true
     },
     "deepslate_uranium_ore": {
+      "customModel": true
+    },
+    "mineral_salt_block": {
       "customModel": true
     },
     "iron_fence": {

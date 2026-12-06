@@ -39,6 +39,8 @@
     "quantum_leggings": {},
     "quantum_boots": {},
     "mining_laser": {"handheld": true},
+    "high_pressure_flamethrower": {"texture": "items/tool/high_pressure_flamethrower", "handheld": true},
+    "chemical_sprayer": {"texture": "items/tool/chemical_sprayer", "handheld": true},
     "nano_saber": {"handheld": true, "texture": "items/tool/electric/nano_saber/inactive"},
     "electric_treetap": {"handheld": true},
     "electric_wrench": {"handheld": true},

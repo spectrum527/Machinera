@@ -516,12 +516,24 @@ public final class WorkshopPlatform {
         return neighborFluid(level, pos, side) != null;
     }
 
-    static int pushFluid(
+    public static int pushFluid(
             ServerLevel level, BlockPos pos, Direction side, String fluid, int amount) {
         var handler = neighborFluid(level, pos, side);
         return handler == null
                 ? 0
                 : handler.fill(fluid(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    public static com.machinera.mhera.world.MachineAutomation.FluidTransfer pullFluidTransfer(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            String fluid,
+            int amount,
+            boolean simulate) {
+        var liquid = pullFluid(level, pos, side, fluid, amount, simulate);
+        return new com.machinera.mhera.world.MachineAutomation.FluidTransfer(
+                liquid.id(), liquid.amount());
     }
 
     static Liquid pullFluid(
@@ -579,14 +591,29 @@ public final class WorkshopPlatform {
     }
 
     static boolean canSupplyContainer(ItemStack item, boolean filling) {
+        if (item.isEmpty()) {
+            return false;
+        }
         var single = item.copy();
         single.setCount(1);
         return FluidUtil.getFluidHandler(single)
                 .map(
-                        handler ->
-                                handler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE)
-                                                .isEmpty()
-                                        == filling)
+                        handler -> {
+                            if (filling) {
+                                for (int slot = 0; slot < handler.getTanks(); slot++) {
+                                    int capacity = handler.getTankCapacity(slot);
+                                    if (capacity > 0
+                                            && handler.getFluidInTank(slot).getAmount()
+                                                    < capacity) {
+                                        return true;
+                                    }
+                                }
+                                return false;
+                            }
+                            return !handler.drain(
+                                            Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE)
+                                    .isEmpty();
+                        })
                 .orElse(false);
     }
 
@@ -722,7 +749,9 @@ public final class WorkshopPlatform {
         @Override
         public FluidStack drain(int requested, FluidAction action) {
             var output = access.output();
-            return output == null ? FluidStack.EMPTY : drain(output.id, requested, action);
+            return output == null || output.amount <= 0
+                    ? FluidStack.EMPTY
+                    : drain(output.id, requested, action);
         }
 
         private FluidStack drain(String id, int requested, FluidAction action) {

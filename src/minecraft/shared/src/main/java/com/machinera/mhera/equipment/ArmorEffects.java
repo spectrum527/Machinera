@@ -28,10 +28,81 @@ public final class ArmorEffects {
             int durability,
             PortableEquipment electric) {}
 
+    /** Protective suit tier recognized by Machinera's complete-suit bonuses. */
+    public enum SuitTier {
+        NONE,
+        HAZMAT,
+        NANO,
+        QUANTUM
+    }
+
+    /**
+     * Implemented by addon armor items that count toward Machinera's Hazmat, Nano, or Quantum
+     * complete-suit sets (supporting arbitrary mixed-mod armor combinations).
+     */
+    public interface SuitPiece {
+        /** Returns the suit tier contributed by this armor piece. */
+        SuitTier suitTier(ItemStack stack);
+
+        /** Returns the equipment slot this piece occupies. */
+        EquipmentSlot suitSlot(ItemStack stack);
+    }
+
     /** Supplies the held stack's exact equipment identity across item API generations. */
     public interface Wearable {
         /** {@return the definition associated with this native item} */
         Piece piece();
+    }
+
+    /**
+     * Returns the Machinera suit tier recognized for {@code stack} (built-in or {@link SuitPiece}).
+     */
+    public static SuitTier suitTier(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return SuitTier.NONE;
+        if (stack.getItem() instanceof SuitPiece piece) {
+            var tier = piece.suitTier(stack);
+            return tier == null ? SuitTier.NONE : tier;
+        }
+        if (stack.getItem() instanceof Wearable wearable) {
+            String path = wearable.piece().path();
+            if (path.startsWith("quantum_")) return SuitTier.QUANTUM;
+            if (path.startsWith("nano_")) return SuitTier.NANO;
+            if (path.equals("hazmat_helmet")
+                    || path.equals("hazmat_chestplate")
+                    || path.equals("hazmat_leggings")
+                    || path.equals("rubber_boots")) {
+                return SuitTier.HAZMAT;
+            }
+        }
+        return SuitTier.NONE;
+    }
+
+    /**
+     * Evaluates whether {@code wearer} is wearing a complete 4-piece Hazmat, Nano, or Quantum suit
+     * across built-in Machinera wearables and any addon {@link SuitPiece} items.
+     */
+    public static SuitTier wornCompleteSuit(LivingEntity wearer) {
+        if (wearer == null) return SuitTier.NONE;
+        SuitTier expected = suitTier(wearer.getItemBySlot(HEAD));
+        if (expected == SuitTier.NONE) return SuitTier.NONE;
+        for (var slot : ARMOR) {
+            var stack = wearer.getItemBySlot(slot);
+            if (suitTier(stack) != expected || declaredSuitSlot(stack) != slot) {
+                return SuitTier.NONE;
+            }
+        }
+        return expected;
+    }
+
+    private static EquipmentSlot declaredSuitSlot(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return null;
+        if (stack.getItem() instanceof SuitPiece piece) {
+            return piece.suitSlot(stack);
+        }
+        if (stack.getItem() instanceof Wearable wearable) {
+            return wearable.piece().slot();
+        }
+        return null;
     }
 
     /** Reads the portable EU definition from an electric armor stack. */
@@ -90,12 +161,11 @@ public final class ArmorEffects {
         return new Piece(equipment.path, material, slot, 0, equipment);
     }
 
-    /** Reports whether all four protective Hazmat pieces are worn. */
+    /**
+     * Reports whether all four protective Hazmat pieces (built-in or {@link SuitPiece}) are worn.
+     */
     public static boolean fullHazmat(LivingEntity wearer) {
-        return wears(wearer, HEAD, "hazmat_helmet")
-                && wears(wearer, CHEST, "hazmat_chestplate")
-                && wears(wearer, LEGS, "hazmat_leggings")
-                && wears(wearer, FEET, "rubber_boots");
+        return wornCompleteSuit(wearer) == SuitTier.HAZMAT;
     }
 
     private static boolean wears(LivingEntity wearer, EquipmentSlot slot, String path) {
@@ -225,6 +295,15 @@ public final class ArmorEffects {
         }
     }
 
+    /** Whether the four matching nano pieces currently contain usable charge. */
+    public static boolean poweredNano(LivingEntity wearer) {
+        if (wearer == null || wornCompleteSuit(wearer) != SuitTier.NANO) return false;
+        for (var slot : ARMOR) {
+            if (ArmorPlatform.energy(wearer.getItemBySlot(slot)) <= 0) return false;
+        }
+        return true;
+    }
+
     /** Whether the four matching quantum pieces currently contain usable charge. */
     public static boolean poweredQuantum(LivingEntity wearer) {
         if (wearer == null || completeSuit(wearer) != Suit.QUANTUM) return false;
@@ -234,16 +313,21 @@ public final class ArmorEffects {
         return true;
     }
 
+    /**
+     * Reports whether {@code wearer} has complete chemical protection (full Hazmat suit with rubber
+     * boots, powered full Nano suit, or powered full Quantum suit, including addon {@link
+     * SuitPiece} sets).
+     */
+    public static boolean hasChemicalProtection(LivingEntity wearer) {
+        return fullHazmat(wearer) || poweredNano(wearer) || poweredQuantum(wearer);
+    }
+
     private static Suit completeSuit(LivingEntity wearer) {
-        Suit material = suit(wearer.getItemBySlot(HEAD));
-        if (material == null) return null;
-        for (var slot : ARMOR) {
-            var stack = wearer.getItemBySlot(slot);
-            if (suit(stack) != material
-                    || !(stack.getItem() instanceof Wearable piece)
-                    || piece.piece().slot() != slot) return null;
-        }
-        return material;
+        return switch (wornCompleteSuit(wearer)) {
+            case QUANTUM -> Suit.QUANTUM;
+            case NANO -> Suit.NANO;
+            default -> null;
+        };
     }
 
     /** Charges only the proportion of the impact that the worn electric armor actually absorbs. */
@@ -282,10 +366,11 @@ public final class ArmorEffects {
     }
 
     private static Suit suit(ItemStack stack) {
-        var type = electric(stack);
-        if (type == null) return null;
-        if (type.path.startsWith("quantum_")) return Suit.QUANTUM;
-        return type.path.startsWith("nano_") ? Suit.NANO : null;
+        return switch (suitTier(stack)) {
+            case QUANTUM -> Suit.QUANTUM;
+            case NANO -> Suit.NANO;
+            default -> null;
+        };
     }
 
     private record Suit(int minimum, int perDamage) {

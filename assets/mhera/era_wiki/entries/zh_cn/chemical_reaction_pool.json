@@ -128,6 +128,16 @@
               "矿渣浸出（需 6 物槽）",
               "500 mB 蒸馏水 + 100 mB 氧气 + 2 矿渣 + 2 石粉 + 1 煤粉 + 1 硫粉 + 1 沙子",
               "铁粉 + 铜粉 + 锡粉 + 铅粉 + 小撮金粉 + 二氧化硅粉（200 刻，16 EU/t）"
+            ],
+            [
+              "矿物盐溶盐",
+              "250 mB 水 + 1 §<item;mhera:mineral_salt>",
+              "250 mB §<item;mhera:brine>（40 刻，4 EU/t）"
+            ],
+            [
+              "盐块批量溶盐",
+              "1,000 mB 水 + 1 §<item;mhera:mineral_salt_block>",
+              "1,000 mB §<item;mhera:brine>（120 刻，8 EU/t）"
             ]
           ]
         }

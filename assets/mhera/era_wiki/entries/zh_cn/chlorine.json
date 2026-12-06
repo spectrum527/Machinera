@@ -1,0 +1,73 @@
+{
+  "id": "chlorine",
+  "category": "fluids_cells",
+  "order": 166,
+  "title": "氯气",
+  "summary": "氯碱法电解矿物盐水产出的黄绿色剧毒气体，装填入化学喷射器可制造滞留毒气云，造成法术伤害并施加中毒或虚弱效果。",
+  "icon": "mhera:chlorine_cell",
+  "tags": [
+    "氯气",
+    "氯气单元",
+    "氯气桶",
+    "化学喷射器",
+    "毒气"
+  ],
+  "item_bindings": [
+    "mhera:chlorine_cell",
+    "mhera:chlorine_bucket",
+    "mhera:chlorine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "氯气是§<link;mhera:electrolyzer#overview;电解机>电解§<link;mhera:brine#overview;矿物盐水>的 2 号产物（每 200 mB 盐水产出 100 mB，默认由顶面自动推出）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "将其在流体/固体装罐机中灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>后，可喷洒大片滞留黄绿毒云：对范围内无防护目标造成法术伤害并施加中毒 II；面对免疫中毒的亡灵或特殊生物时自动转为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:chlorine_cell>、§<item;mhera:chlorine_bucket>"
+            ],
+            [
+              "密度 / 黏度 / 温度",
+              "0 / 500 / 300 K"
+            ],
+            [
+              "流体标签",
+              "#c:chlorine（1.19.2 为 #forge:chlorine）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "氯气容器形态",
+          "items": [
+            {
+              "item": "mhera:chlorine_cell"
+            },
+            {
+              "item": "mhera:chlorine_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

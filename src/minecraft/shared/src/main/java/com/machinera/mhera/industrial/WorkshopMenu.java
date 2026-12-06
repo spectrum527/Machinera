@@ -1,6 +1,9 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.gui.DeviceAccessMenu;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -17,6 +20,13 @@ import net.minecraft.world.item.ItemStack;
  * Workshop slots and synchronized quantities, using separate halves for values that exceed a short.
  */
 public final class WorkshopMenu extends DeviceAccessMenu {
+    static final int BTN_ELEC_ROLE_NEXT_BASE = 60; // 60..65
+    static final int BTN_ELEC_ROLE_PREV_BASE = 66; // 66..71
+    static final int BTN_ELEC_PUSH_TOGGLE_BASE = 72; // 72..77
+    static final int BTN_ELEC_RESET_ROUTING = 78;
+    static final int BTN_ELEC_TANK_INTERACT_BASE = 80; // 80..83
+    static final int BTN_ELEC_TANK_DUMP_BASE = 84; // 84..87
+
     private static final int MACHINE_SLOTS = WorkshopInventory.SIZE;
     private static final int DATA_SIZE = Metric.values().length * 2;
 
@@ -149,15 +159,17 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             return WorkshopInventory.acceptsFluidFuel(kind, item);
         }
         if (kind == WorkshopKind.WIND_KINETIC && slot == 0) {
-            return WorkshopKinetic.ROTOR_RATINGS.containsKey(WorkshopPlatform.itemId(item));
+            return com.machinera.mhera.power.RotorRegistry.isRegistered(
+                    WorkshopPlatform.itemId(item));
         }
         if (kind == WorkshopKind.WATER_KINETIC && slot == 0) {
             return WorkshopKinetic.validWaterRotor(item);
         }
-        if (kind == WorkshopKind.ELECTROLYZER
-                && slot >= WorkshopInventory.UPGRADE_START
-                && slot < WorkshopInventory.UPGRADE_END) {
-            return WorkshopAutomation.acceptsElectrolyzerUpgrade(item);
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            if (slot >= WorkshopInventory.UPGRADE_START && slot < WorkshopInventory.UPGRADE_END) {
+                return WorkshopAutomation.canInstall(kind, item);
+            }
+            return WorkshopInventory.acceptsElectrolyzerInput(slot, item);
         }
         return slot >= 2
                 || (kind != WorkshopKind.CANNER && kind != WorkshopKind.SOLID_CANNER)
@@ -213,6 +225,15 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         }
         if (kind == WorkshopKind.BLAST_FURNACE && slot == WorkshopInventory.RETURN_SLOT) {
             return Role.RETURN;
+        }
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            if (slot == 0) return Role.DRAIN;
+            if (slot >= 1 && slot <= 3) return Role.FILL;
+            if (slot == WorkshopInventory.OUTPUT_START) return Role.RETURN;
+            if (slot >= WorkshopInventory.OUTPUT_START + 1
+                    && slot <= WorkshopInventory.OUTPUT_START + 3) {
+                return Role.OUTPUT;
+            }
         }
         if (slot >= WorkshopInventory.OUTPUT_START
                 && slot < WorkshopInventory.OUTPUT_START + kind.outputSlots()) {
@@ -290,6 +311,15 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             case OUT_AMOUNT -> WorkshopCokeKiln.displayedOutlet(machine).amount;
                             case BY_FLUID -> WorkshopPlatform.previewFluidId(machine.byproduct.id);
                             case BY_AMOUNT -> machine.byproduct.amount;
+                            case TERT_FLUID -> WorkshopPlatform.previewFluidId(machine.tertiary.id);
+                            case TERT_AMOUNT -> machine.tertiary.amount;
+                            case FACE_ROUTING ->
+                                    machine.kind == WorkshopKind.ELECTROLYZER
+                                            ? machine.faceRouting.pack()
+                                            : ElectrolyzerFaceRouting.DEFAULT_PACKED;
+                            case FACING ->
+                                    WorkshopBlock.direction(machine.getBlockState())
+                                            .get3DDataValue();
                             case TIER -> machine.energyTier();
                             case HEAT_OUTPUT -> machine.currentHeatOutput();
                             case HEAT_MAX -> machine.maxHeatOutput();
@@ -389,6 +419,25 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                 active() ? "gui.mhera.workshop.running" : "gui.mhera.workshop.waiting");
     }
 
+    /** Whether this menu represents the industrial fluid Electrolyzer. */
+    public boolean isElectrolyzer() {
+        return kind == WorkshopKind.ELECTROLYZER;
+    }
+
+    /** Synchronized six-face fluid routing state for the industrial Electrolyzer. */
+    public ElectrolyzerFaceRouting electrolyzerRouting() {
+        return ElectrolyzerFaceRouting.fromPacked(get(Metric.FACE_ROUTING));
+    }
+
+    /** Synchronized world facing direction of this placed workshop machine. */
+    public Direction facing() {
+        int raw = get(Metric.FACING);
+        if (raw < 0 || raw >= 6 || (!kind.sixDirections() && raw < 2)) {
+            return Direction.NORTH;
+        }
+        return Direction.from3DDataValue(raw);
+    }
+
     /** Number and contents of the visibly distinct tanks in this machine. */
     public TankReadout tank(int row) {
         return switch (row) {
@@ -412,6 +461,12 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             kind.byproductVolume(),
                             get(Metric.BY_AMOUNT),
                             WorkshopPlatform.previewFluid(get(Metric.BY_FLUID)));
+            case 3 ->
+                    new TankReadout(
+                            "fluid_tertiary",
+                            kind.tertiaryVolume(),
+                            get(Metric.TERT_AMOUNT),
+                            WorkshopPlatform.previewFluid(get(Metric.TERT_FLUID)));
             default -> throw new IndexOutOfBoundsException(row);
         };
     }
@@ -422,6 +477,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                     case 0 -> Metric.IN_FLUID;
                     case 1 -> Metric.OUT_FLUID;
                     case 2 -> Metric.BY_FLUID;
+                    case 3 -> Metric.TERT_FLUID;
                     default -> throw new IndexOutOfBoundsException(row);
                 });
     }
@@ -454,9 +510,13 @@ public final class WorkshopMenu extends DeviceAccessMenu {
 
     @Override
     protected boolean clickDeviceButton(Player player, int action) {
-        if (machine == null
-                || !stillValid(player)
-                || layout.controls.stream().noneMatch(control -> control.action() == action)) {
+        if (machine == null || !stillValid(player)) {
+            return false;
+        }
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            return clickElectrolyzerButton(player, action);
+        }
+        if (layout.controls.stream().noneMatch(control -> control.action() == action)) {
             return false;
         }
         if (kind == WorkshopKind.REPLICATOR) {
@@ -467,6 +527,49 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             WorkshopMatter.recordOrSelect(machine, level, player, action == 1 ? -1 : 1);
         }
         return true;
+    }
+
+    private boolean clickElectrolyzerButton(Player player, int action) {
+        if (player.isSpectator()) {
+            return false;
+        }
+        if (action >= BTN_ELEC_ROLE_NEXT_BASE && action < BTN_ELEC_ROLE_NEXT_BASE + 6) {
+            if (machine.faceRouting.cycleRole(action - BTN_ELEC_ROLE_NEXT_BASE, 1)) {
+                machine.setChanged();
+                MachineAccess.refresh(machine);
+            }
+            return true;
+        }
+        if (action >= BTN_ELEC_ROLE_PREV_BASE && action < BTN_ELEC_ROLE_PREV_BASE + 6) {
+            if (machine.faceRouting.cycleRole(action - BTN_ELEC_ROLE_PREV_BASE, -1)) {
+                machine.setChanged();
+                MachineAccess.refresh(machine);
+            }
+            return true;
+        }
+        if (action >= BTN_ELEC_PUSH_TOGGLE_BASE && action < BTN_ELEC_PUSH_TOGGLE_BASE + 6) {
+            if (machine.faceRouting.toggleAutoPush(action - BTN_ELEC_PUSH_TOGGLE_BASE)) {
+                machine.setChanged();
+                MachineAccess.refresh(machine);
+            }
+            return true;
+        }
+        if (action == BTN_ELEC_RESET_ROUTING) {
+            if (!machine.faceRouting.isDefault()) {
+                machine.faceRouting.resetDefaults();
+                machine.setChanged();
+                MachineAccess.refresh(machine);
+            }
+            return true;
+        }
+        if (action >= BTN_ELEC_TANK_INTERACT_BASE && action < BTN_ELEC_TANK_INTERACT_BASE + 4) {
+            return machine.interactElectrolyzerTank(
+                    player, action - BTN_ELEC_TANK_INTERACT_BASE, false);
+        }
+        if (action >= BTN_ELEC_TANK_DUMP_BASE && action < BTN_ELEC_TANK_DUMP_BASE + 4) {
+            return machine.interactElectrolyzerTank(player, action - BTN_ELEC_TANK_DUMP_BASE, true);
+        }
+        return false;
     }
 
     @Override
@@ -529,6 +632,18 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                         stack, WorkshopInventory.AUX_SLOT, WorkshopInventory.AUX_SLOT + 1, false)) {
             return true;
         }
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            if (slots.get(0).mayPlace(stack) && moveItemStackTo(stack, 0, 1, false)) {
+                return true;
+            }
+            for (int slot = 1; slot <= 3; slot++) {
+                if (slots.get(slot).mayPlace(stack)
+                        && moveItemStackTo(stack, slot, slot + 1, false)) {
+                    return true;
+                }
+            }
+            return false;
+        }
         int inputs = kind.inputs(get(Metric.MODE));
         if (kind == WorkshopKind.CANNER || kind == WorkshopKind.SOLID_CANNER) {
             for (int slot = 0; slot < inputs; slot++) {
@@ -560,6 +675,10 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         OUT_AMOUNT,
         BY_FLUID,
         BY_AMOUNT,
+        TERT_FLUID,
+        TERT_AMOUNT,
+        FACE_ROUTING,
+        FACING,
         TIER,
         HEAT_OUTPUT,
         HEAT_MAX,

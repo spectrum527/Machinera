@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine. Beyond its 19 built-in reactions for vulcanized rubber, coolant, heavy water, biogas cracking, and slag leaching, its public recipe registry hosts chemical reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine. It includes 21 built-in reactions such as vulcanized rubber, coolant, heavy water, biogas cracking, slag leaching, and brine dissolution, and its public recipe registry accepts reactions added by Ecolera and Advera."
         },
         {
           "type": "table",
@@ -128,6 +128,16 @@
               "Slag leaching (6 item slots)",
               "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
               "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 16 EU/t)"
+            ],
+            [
+              "Mineral salt dissolution",
+              "250 mB Water + 1 §<item;mhera:mineral_salt>",
+              "250 mB §<item;mhera:brine> (40 ticks, 4 EU/t)"
+            ],
+            [
+              "Bulk salt-block dissolution",
+              "1,000 mB Water + 1 §<item;mhera:mineral_salt_block>",
+              "1,000 mB §<item;mhera:brine> (120 ticks, 8 EU/t)"
             ]
           ]
         }

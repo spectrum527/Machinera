@@ -1,10 +1,10 @@
 package com.machinera.mhera.reactor;
 
-import java.util.List;
-import java.util.Set;
-
 /**
  * The Machinera electric reactor's component grid. Each cycle represents twenty loaded game ticks.
+ *
+ * <p>Component behaviors are resolved through {@link ReactorComponentRegistry}, allowing addons to
+ * register custom fuel rods, reflectors, vents, coolant cells, exchangers, plating, and breeders.
  */
 public final class ElectricReactor {
     /** Fixed save-file row width; chambers expose additional columns on each of six rows. */
@@ -12,23 +12,13 @@ public final class ElectricReactor {
 
     public static final int ROWS = 6;
     public static final int SLOTS = STRIDE * ROWS;
-    private static final Set<String> REFLECTORS =
-            Set.of("neutron_reflector", "thick_neutron_reflector", "iridium_neutron_reflector");
-    private static final List<String> RODS =
-            List.of(
-                    "uranium_fuel_rod",
-                    "dual_uranium_fuel_rod",
-                    "quad_uranium_fuel_rod",
-                    "mox_fuel_rod",
-                    "dual_mox_fuel_rod",
-                    "quad_mox_fuel_rod");
 
     /**
      * Inventory methods operate on the native stacks so components keep their names and custom
      * data.
      */
     public interface Grid {
-        /** Unqualified Machinera component path at a fixed storage index, or the empty string. */
+        /** Component path (bare {@code mhera} path or full {@code ns:path}), or empty string. */
         String part(int slot);
 
         /** Returns fuel use, reflector wear, or stored component heat. */
@@ -71,85 +61,79 @@ public final class ElectricReactor {
         maxHeat = 10_000;
         for (int s = 0; s < SLOTS; s++) {
             if (s % STRIDE >= width) continue;
-            String id = grid.part(s);
-            maxHeat +=
-                    switch (id) {
-                        case "reactor_plating" -> 1000;
-                        case "reactor_heat_plating" -> 2000;
-                        case "containment_reactor_plating" -> 500;
-                        default -> 0;
-                    };
-            if (!powered || multiplier <= 0 || !RODS.contains(id)) continue;
-            int cells = cells(id);
-            int pulses = basePulses(cells);
+            var spec = ReactorComponentRegistry.get(grid.part(s));
+            if (spec == null) continue;
+            maxHeat += spec.hullHeatBonus();
+            if (!powered || multiplier <= 0 || !spec.isFuelRod()) continue;
+            int cells = spec.fuelCells();
+            int pulses = spec.basePulses();
             for (int n : adjacent(s, width)) {
-                String part = grid.part(n);
-                if (RODS.contains(part) || REFLECTORS.contains(part) || breeder(part)) pulses++;
-                if (REFLECTORS.contains(part) || breeder(part)) radiation[n] += cells;
+                var neighbor = ReactorComponentRegistry.get(grid.part(n));
+                if (neighbor == null) continue;
+                if (neighbor.reflectsHeatPulse()) pulses++;
+                if (neighbor.isReflector() || neighbor.isBreeder()) radiation[n] += cells;
             }
-            int generated = 2 * cells * pulses * (pulses + 1);
+            int generated = (int) Math.round(spec.heatMultiplier() * cells * pulses * (pulses + 1));
             heat += distributeHeat(grid, s, width, generated);
         }
         for (int s = 0; s < SLOTS; s++) {
             if (radiation[s] == 0) continue;
-            String id = grid.part(s);
-            if (breeder(id)) {
-                if (id.equals("lithium_fuel_rod")) {
-                    if (grid.wear(s) < 9999)
-                        grid.wear(s, Math.min(9999, grid.wear(s) + radiation[s] * (heat / 3000)));
+            var spec = ReactorComponentRegistry.get(grid.part(s));
+            if (spec == null) continue;
+            if (spec.isBreeder()) {
+                int limit = spec.maxDurability();
+                if (spec.capsBreederProgressWithoutReplace()) {
+                    if (grid.wear(s) < limit) {
+                        grid.wear(s, Math.min(limit, grid.wear(s) + radiation[s] * (heat / 3000)));
+                    }
                 } else {
                     int progress = grid.wear(s) + radiation[s] * (1 + heat / 3000);
-                    if (progress >= 10_000) grid.replace(s, "re_enriched_uranium");
+                    if (progress >= limit) grid.replace(s, spec.depletedResultId());
                     else grid.wear(s, progress);
                 }
                 continue;
             }
-            if (id.equals("iridium_neutron_reflector")) continue;
+            if (!spec.isReflector()) continue;
+            int limit = spec.maxDurability();
+            if (limit <= 0) continue;
             int wear = grid.wear(s) + radiation[s];
-            int limit = id.equals("thick_neutron_reflector") ? 120_000 : 30_000;
-            if (wear >= limit) grid.replace(s, "");
+            if (wear >= limit) grid.replace(s, spec.depletedResultId());
             else grid.wear(s, wear);
         }
         rate = 0;
-        boolean[] spent = new boolean[SLOTS];
+        String[] spentResult = new String[SLOTS];
         for (int s = 0; s < SLOTS; s++) {
             if (s % STRIDE >= width) continue;
-            String id = grid.part(s);
-            if (powered && multiplier > 0 && RODS.contains(id)) {
-                int cells = cells(id);
-                int pulses = basePulses(cells);
+            var spec = ReactorComponentRegistry.get(grid.part(s));
+            if (spec != null && powered && multiplier > 0 && spec.isFuelRod()) {
+                int cells = spec.fuelCells();
+                int pulses = spec.basePulses();
                 for (int n : adjacent(s, width)) {
-                    String part = grid.part(n);
-                    if (RODS.contains(part) || REFLECTORS.contains(part)) pulses++;
+                    var neighbor = ReactorComponentRegistry.get(grid.part(n));
+                    if (neighbor != null && neighbor.reflectsOutputPulse()) pulses++;
                 }
-                boolean mox = id.contains("mox");
-                rate += 5.0 * cells * pulses * multiplier * (mox ? 1 + 4.0 * heat / maxHeat : 1);
-                int wear = grid.wear(s) + 1;
-                if (wear >= (mox ? 10_000 : 20_000)) spent[s] = true;
-                else grid.wear(s, wear);
+                double moxScale =
+                        spec.moxHeatScale() > 0 ? 1.0 + spec.moxHeatScale() * heat / maxHeat : 1.0;
+                rate += spec.euPerPulse() * cells * pulses * multiplier * moxScale;
+                int limit = spec.maxDurability();
+                if (limit > 0) {
+                    int wear = grid.wear(s) + 1;
+                    if (wear >= limit) spentResult[s] = spec.depletedResultId();
+                    else grid.wear(s, wear);
+                }
             }
-            cool(grid, s, width, powered);
+            if (spec != null) {
+                cool(grid, s, width, powered, spec);
+            }
         }
         for (int s = 0; s < SLOTS; s++) {
-            if (spent[s]) grid.replace(s, "depleted_" + grid.part(s));
+            if (spentResult[s] != null) grid.replace(s, spentResult[s]);
         }
     }
 
-    /** A component path is suitable for the reactor's slots on this electrical implementation. */
+    /** A component path or full item ID is suitable for the reactor's slots. */
     public static boolean accepts(String id) {
-        return RODS.contains(id)
-                || REFLECTORS.contains(id)
-                || heatCapacity(id) > 0
-                || breeder(id)
-                || id.equals("heatpack")
-                || id.equals("component_heat_vent")
-                || id.equals("reactor_plating")
-                || id.equals("reactor_heat_plating")
-                || id.equals("containment_reactor_plating");
-    }
-
-    private static boolean breeder(String id) {
-        return id.equals("depleted_isotope_fuel_rod") || id.equals("lithium_fuel_rod");
+        return ReactorComponentRegistry.isRegistered(id);
     }
 
     /** Identifies parts whose use value stores heat. */
@@ -167,15 +151,6 @@ public final class ElectricReactor {
         heat += Math.max(0, amount);
     }
 
-    private static int cells(String id) {
-        if (id.startsWith("quad_")) return 4;
-        return id.startsWith("dual_") ? 2 : 1;
-    }
-
-    private static int basePulses(int cells) {
-        return cells == 4 ? 3 : cells;
-    }
-
     private static int[] adjacent(int s, int width) {
         int count = 0;
         int[] adjacent = new int[4];
@@ -187,19 +162,8 @@ public final class ElectricReactor {
     }
 
     private static int heatCapacity(String id) {
-        return switch (id) {
-            case "heat_vent", "advanced_heat_vent", "reactor_heat_vent", "overclocked_heat_vent" ->
-                    1000;
-            case "reactor_coolant_cell" -> 10_000;
-            case "triple_reactor_coolant_cell" -> 30_000;
-            case "sextuple_reactor_coolant_cell" -> 60_000;
-            case "heat_exchanger" -> 2500;
-            case "advanced_heat_exchanger" -> 10_000;
-            case "component_heat_exchanger", "reactor_heat_exchanger" -> 5000;
-            case "rsh_condensator" -> 20_000;
-            case "lzh_condensator" -> 100_000;
-            default -> 0;
-        };
+        var spec = ReactorComponentRegistry.get(id);
+        return spec == null ? 0 : spec.maxHeat();
     }
 
     private static int distributeHeat(Grid grid, int slot, int width, int added) {
@@ -232,82 +196,71 @@ public final class ElectricReactor {
                 : -Math.min(other, Math.min(capacity - stored, amount));
     }
 
-    private void exchange(Grid grid, int slot, int width, String id) {
-        int cap = heatCapacity(id);
+    private void exchange(Grid grid, int slot, int width, ReactorComponent spec) {
+        int cap = spec.maxHeat();
         int own = grid.wear(slot);
-        int sideLimit =
-                switch (id) {
-                    case "heat_exchanger" -> 12;
-                    case "advanced_heat_exchanger" -> 24;
-                    case "component_heat_exchanger" -> 36;
-                    default -> 0;
-                };
-        for (int other : adjacent(slot, width)) {
-            String part = grid.part(other);
-            int capacity = heatCapacity(part);
-            if (capacity == 0 || part.endsWith("condensator")) continue;
-            int previous = grid.wear(other);
-            int sent = balance(own, cap, previous, capacity, sideLimit);
-            if (sent != 0) {
-                grid.wear(other, previous + sent);
-                own -= sent;
+        int sideLimit = spec.sideExchangeLimit();
+        if (sideLimit > 0) {
+            for (int other : adjacent(slot, width)) {
+                var neighbor = ReactorComponentRegistry.get(grid.part(other));
+                if (neighbor == null || !neighbor.acceptsAdjacentThermalTransfer()) continue;
+                int capacity = neighbor.maxHeat();
+                int previous = grid.wear(other);
+                int sent = balance(own, cap, previous, capacity, sideLimit);
+                if (sent != 0) {
+                    grid.wear(other, previous + sent);
+                    own -= sent;
+                }
             }
         }
-        int hullLimit =
-                switch (id) {
-                    case "heat_exchanger" -> 4;
-                    case "advanced_heat_exchanger" -> 8;
-                    case "reactor_heat_exchanger" -> 72;
-                    default -> 0;
-                };
-        int toHull = balance(own, cap, heat, maxHeat, hullLimit);
-        heat += toHull;
-        grid.wear(slot, own - toHull);
+        int hullLimit = spec.hullExchangeLimit();
+        if (hullLimit > 0) {
+            int toHull = balance(own, cap, heat, maxHeat, hullLimit);
+            heat += toHull;
+            own -= toHull;
+        }
+        grid.wear(slot, own);
     }
 
-    private void cool(Grid grid, int s, int width, boolean powered) {
-        String id = grid.part(s);
-        if (id.endsWith("heat_exchanger")) {
-            exchange(grid, s, width, id);
+    private void cool(Grid grid, int s, int width, boolean powered, ReactorComponent spec) {
+        if (spec.sideExchangeLimit() > 0 || spec.hullExchangeLimit() > 0) {
+            exchange(grid, s, width, spec);
             return;
         }
-        if (powered && id.equals("heatpack")) {
+        if (powered && spec.isHeatpack()) {
             int count = grid.count(s);
             for (int n : adjacent(s, width)) {
-                int cap = heatCapacity(grid.part(n));
-                if (cap > 0
-                        && !grid.part(n).endsWith("condensator")
-                        && grid.wear(n) < Math.min(cap, count * 1000))
-                    grid.wear(n, Math.min(cap, grid.wear(n) + count));
+                var neighbor = ReactorComponentRegistry.get(grid.part(n));
+                if (neighbor != null && neighbor.acceptsAdjacentThermalTransfer()) {
+                    int cap = neighbor.maxHeat();
+                    if (grid.wear(n) < Math.min(cap, count * 1000)) {
+                        grid.wear(n, Math.min(cap, grid.wear(n) + count));
+                    }
+                }
             }
             return;
         }
-        if (id.equals("component_heat_vent")) {
+        if (spec.adjacentVent() > 0) {
+            int amount = spec.adjacentVent();
             for (int n : adjacent(s, width)) {
-                if (heatCapacity(grid.part(n)) > 0 && !grid.part(n).endsWith("condensator")) {
-                    int removed = Math.min(4, grid.wear(n));
+                var neighbor = ReactorComponentRegistry.get(grid.part(n));
+                if (neighbor != null && neighbor.acceptsAdjacentThermalTransfer()) {
+                    int removed = Math.min(amount, grid.wear(n));
                     vented += removed;
                     grid.wear(n, grid.wear(n) - removed);
                 }
             }
             return;
         }
-        int cooling =
-                switch (id) {
-                    case "heat_vent" -> 6;
-                    case "advanced_heat_vent" -> 12;
-                    case "reactor_heat_vent" -> 5;
-                    case "overclocked_heat_vent" -> 20;
-                    default -> 0;
-                };
-        if (cooling == 0) return;
-        int suction =
-                id.equals("reactor_heat_vent") ? 5 : id.equals("overclocked_heat_vent") ? 36 : 0;
+        int cooling = spec.selfVent();
+        if (cooling <= 0) return;
+        int suction = spec.hullDraw();
         int moved = Math.min(heat, suction);
         heat -= moved;
         int hot = grid.wear(s) + moved;
-        if (hot > heatCapacity(id)) grid.replace(s, "");
-        else {
+        if (hot > spec.maxHeat()) {
+            grid.replace(s, "");
+        } else {
             int removed = Math.min(hot, cooling);
             vented += removed;
             grid.wear(s, hot - removed);
@@ -320,15 +273,10 @@ public final class ElectricReactor {
         float attenuation = 1;
         for (int slot = 0; slot < SLOTS; slot++) {
             if (!exposed(slot, chambers)) continue;
-            String part = grid.part(slot);
-            if (RODS.contains(part)) fuelContribution += 2 * cells(part);
-            attenuation *=
-                    switch (part) {
-                        case "reactor_plating" -> .95F;
-                        case "reactor_heat_plating" -> .99F;
-                        case "containment_reactor_plating" -> .9F;
-                        default -> 1F;
-                    };
+            var spec = ReactorComponentRegistry.get(grid.part(slot));
+            if (spec == null) continue;
+            if (spec.isFuelRod()) fuelContribution += 2 * spec.fuelCells();
+            attenuation *= spec.explosionAttenuation();
         }
         return fuelContribution * attenuation;
     }

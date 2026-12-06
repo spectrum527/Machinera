@@ -57,7 +57,7 @@ final class CellCrafting {
         boolean found = false;
         for (var input : inputs) {
             if (input.is(Items.BUCKET)) continue;
-            boolean cell = input.getItem() instanceof CellItem;
+            boolean cell = TransportPlatform.isCell(input);
             boolean bucket = input.getItem() instanceof BucketItem;
             if (!cell && !bucket) continue;
             var contents =
@@ -90,7 +90,7 @@ final class CellCrafting {
         }
         if (use == Use.BIND_WATER) {
             for (var input : inputs) {
-                if (input.getItem() instanceof CellItem)
+                if (TransportPlatform.isCell(input))
                     return TransportPlatform.bindCell(input, result);
             }
         }
@@ -98,8 +98,7 @@ final class CellCrafting {
     }
 
     static ItemStack recover(ItemStack source) {
-        if (source.getItem() instanceof CellItem)
-            return TransportPlatform.emptyCellRemainder(source);
+        if (TransportPlatform.isCell(source)) return TransportPlatform.emptyCellRemainder(source);
         return CAPSULES.contains(TransportPlatform.itemId(source))
                 ? TransportPlatform.emptyUniversalCell(source)
                 : ItemStack.EMPTY;
@@ -111,7 +110,7 @@ final class CellCrafting {
         if (use.fluid.isEmpty() || use == Use.BIND_WATER) return vanilla;
         for (int i = 0; i < inputs.size(); i++) {
             var input = inputs.get(i);
-            if (input.getItem() instanceof CellItem) {
+            if (TransportPlatform.isCell(input)) {
                 vanilla.set(i, TransportPlatform.emptyCellRemainder(input));
             }
         }
@@ -133,7 +132,7 @@ final class CellCrafting {
         ItemStack bucket = ItemStack.EMPTY;
         for (var input : inputs) {
             if (input.isEmpty()) continue;
-            if (input.getItem() instanceof CellItem && cell.isEmpty()) cell = input;
+            if (TransportPlatform.isCell(input) && cell.isEmpty()) cell = input;
             else if (input.getItem() instanceof BucketItem && bucket.isEmpty()) bucket = input;
             else return ItemStack.EMPTY;
         }

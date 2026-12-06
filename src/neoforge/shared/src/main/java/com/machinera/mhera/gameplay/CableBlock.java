@@ -5,6 +5,9 @@ import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
+import com.machinera.mhera.platform.CapabilityFacade.Face;
+import com.machinera.mhera.power.CableConnectable;
+import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.world.CableColors;
 import com.machinera.mhera.world.FoamCasing;
 import com.machinera.mhera.world.WorldMachineBlock;
@@ -169,6 +172,9 @@ public class CableBlock extends NativeGameplay.CableBlockBase
         var block = neighbor.getBlock();
         boolean connected =
                 block instanceof CableBlock && CableColors.compatible(state, neighbor)
+                        || block instanceof CableConnectable connectable
+                                && connectable.connectsCable(neighbor, side.getOpposite())
+                        || NativeGameplay.isCableConnectableTag(neighbor)
                         || block instanceof PowerBlock power && power.acceptsPower()
                         || block instanceof WorldMachineBlock world && world.acceptsPower()
                         || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
@@ -189,15 +195,17 @@ public class CableBlock extends NativeGameplay.CableBlockBase
         var updated = updateConnection(state, side, neighbor);
         var property = CONNECTIONS.get(side);
         if (updated.getValue(property) || level == null) return updated;
-        if (level.getBlockEntity(neighborPos)
-                        instanceof com.machinera.mhera.power.WorldPowerPort port
-                && !port.isRemoved()) {
+        Direction neighborFace = side.getOpposite();
+        if (level.getBlockEntity(neighborPos) instanceof WorldPowerPort port && !port.isRemoved()) {
             var ports = port.energyPorts();
-            if (!ports.inputs().isEmpty() || !ports.outputs().isEmpty()) {
+            var face = Face.valueOf(neighborFace.name());
+            if (ports.inputs().contains(face) || ports.outputs().contains(face)) {
                 return updated.setValue(property, true);
             }
+            return updated;
         }
-        if (level instanceof ServerLevel server && EnergyNetwork.contains(server, neighborPos)) {
+        if (level instanceof ServerLevel server
+                && EnergyNetwork.connectsFace(server, neighborPos, neighborFace)) {
             return updated.setValue(property, true);
         }
         return updated;

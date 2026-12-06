@@ -1,0 +1,72 @@
+{
+  "id": "brine",
+  "category": "fluids_cells",
+  "order": 162,
+  "title": "矿物盐水",
+  "summary": "在化学反应池中溶解矿物盐或矿物盐块制得的饱和盐水溶液，作为工业电解机氯碱法制取氢氧化钠、氯气与氢气的核心原料。",
+  "icon": "mhera:brine_cell",
+  "tags": [
+    "矿物盐水",
+    "矿物盐水单元",
+    "矿物盐水桶",
+    "氯碱法"
+  ],
+  "item_bindings": [
+    "mhera:brine_cell",
+    "mhera:brine_bucket",
+    "mhera:brine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:brine_cell>所盛装的矿物盐水由§<link;mhera:mineral_salt#overview;矿物盐>或矿物盐块在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中溶于普通水制得（250 mB 水 ＋ 1 矿物盐 → 250 mB 矿物盐水；1,000 mB 水 ＋ 1 矿物盐块 → 1,000 mB 矿物盐水）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "将矿物盐水通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱法电解，每消耗 200 mB 矿物盐水（200 刻，32 EU/t）可同时生成 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、100 mB §<link;mhera:chlorine#overview;氯气>与 100 mB §<link;mhera:hydrogen#overview;氢气>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:brine_cell>、§<item;mhera:brine_bucket>"
+            ],
+            [
+              "密度 / 黏度 / 温度",
+              "1,150 / 1,400 / 300 K"
+            ],
+            [
+              "流体标签",
+              "#c:brine（1.19.2 为 #forge:brine）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "矿物盐水容器形态",
+          "items": [
+            {
+              "item": "mhera:brine_cell"
+            },
+            {
+              "item": "mhera:brine_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

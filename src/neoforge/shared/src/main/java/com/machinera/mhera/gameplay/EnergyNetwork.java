@@ -6,6 +6,7 @@ import com.machinera.mhera.energy.graph.EnergyGraph;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.EnergyGraph.Position;
 import com.machinera.mhera.energy.graph.EnergyGraph.Route;
+import com.machinera.mhera.equipment.ChemicalCloudManager;
 import com.machinera.mhera.equipment.MeterSampling;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.machine.FuelGenerator;
@@ -25,7 +26,6 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -65,6 +65,7 @@ public final class EnergyNetwork {
                 event -> {
                     if (event.getLevel() instanceof ServerLevel level) {
                         WORLDS.remove(level);
+                        ChemicalCloudManager.clear(level);
                     }
                 });
         gameBus.addListener(
@@ -90,6 +91,7 @@ public final class EnergyNetwork {
                             network.settle(level);
                         }
                         MeterSampling.finishTick(level);
+                        ChemicalCloudManager.tick(level);
                     }
                 });
     }
@@ -104,7 +106,10 @@ public final class EnergyNetwork {
 
     /** Attaches or refreshes a native electricity endpoint in a loaded level. */
     public static void load(ServerLevel level, WorldPowerPort machine) {
-        if (machine.energyPorts().inputs().isEmpty() && machine.energyPorts().outputs().isEmpty()) {
+        var ports = machine.energyPorts();
+        if (ports.inputs().isEmpty() && ports.outputs().isEmpty() && !machine.conducts()) {
+            unload(level, machine);
+            CableBlock.refreshNeighbors(level, machine.getBlockPos());
             return;
         }
         var network = WORLDS.computeIfAbsent(level, ignored -> new EnergyNetwork());
@@ -131,6 +136,19 @@ public final class EnergyNetwork {
     public static boolean contains(ServerLevel level, BlockPos pos) {
         var network = WORLDS.get(level);
         return network != null && network.machines.containsKey(position(pos));
+    }
+
+    static boolean connectsFace(ServerLevel level, BlockPos pos, Direction neighborFace) {
+        var network = WORLDS.get(level);
+        if (network == null) return false;
+        var machine = network.machines.get(position(pos));
+        if (machine == null || machine.isRemoved()) return false;
+        var ports = machine.energyPorts();
+        if (neighborFace == null) {
+            return !ports.inputs().isEmpty() || !ports.outputs().isEmpty() || machine.conducts();
+        }
+        var face = Face.valueOf(neighborFace.name());
+        return ports.inputs().contains(face) || ports.outputs().contains(face);
     }
 
     static void invalidate(ServerLevel level) {
@@ -167,7 +185,11 @@ public final class EnergyNetwork {
         if (!(level.getBlockEntity(pos) instanceof WorldPowerPort port) || port.isRemoved())
             return false;
         var ports = port.energyPorts();
-        return !ports.inputs().isEmpty() || !ports.outputs().isEmpty();
+        return port.conducts() || !ports.inputs().isEmpty() || !ports.outputs().isEmpty();
+    }
+
+    private static boolean activeForNetwork(WorldPowerPort machine, ServerLevel level) {
+        return !machine.isRemoved() && (machine.passiveNetworkNode() || machine.ranThisTick(level));
     }
 
     private void settle(ServerLevel level) {
@@ -178,7 +200,7 @@ public final class EnergyNetwork {
         var sources = new ArrayList<Source>();
         for (var entry : machines.entrySet()) {
             var machine = entry.getValue();
-            if (machine.source() && machine.ranThisTick(level)) {
+            if (machine.source() && activeForNetwork(machine, level)) {
                 double offer = machine.offer();
                 int packets = Math.max(0, Math.min(machine.packetsPerTick(), MAX_PACKETS_PER_TICK));
                 if (Double.isFinite(offer) && offer > 0 && packets > 0) {
@@ -219,7 +241,7 @@ public final class EnergyNetwork {
         for (int i = 0; i < destinations.size() && budget > 0; i++) {
             var route = destinations.get((i + offset) % destinations.size());
             var sink = machines.get(route.sink());
-            if (sink != null && sink.ranThisTick(level)) {
+            if (sink != null && activeForNetwork(sink, level)) {
                 double debit =
                         PowerGrid.transfer(budget, route.rawLoss(), round.roundLoss, sink::receive);
                 if (debit > 0) {
@@ -276,19 +298,29 @@ public final class EnergyNetwork {
                     level.destroyBlock(pos, false);
                     dirty = true;
                 }
+            } else {
+                var custom = machines.get(conductor);
+                if (custom == null
+                        && level.hasChunkAt(pos)
+                        && level.getBlockEntity(pos) instanceof WorldPowerPort worldPort) {
+                    custom = worldPort;
+                }
+                if (custom != null && !custom.isRemoved() && custom.conducts()) {
+                    if (custom.exposedConductor()) {
+                        round.shocks.record(pos, debit - loss);
+                    }
+                    if (round.meltdown && debit > custom.packetLimit() + 1) {
+                        level.destroyBlock(pos, false);
+                        dirty = true;
+                    }
+                }
             }
         }
         double arrivedVoltage = packetVoltage - loss;
         if (round.overload && arrivedVoltage > sink.packetLimit() && !sink.isRemoved()) {
-            var pos = sink.getBlockPos();
-            level.destroyBlock(pos, false);
-            level.explode(
-                    null,
-                    pos.getX() + 0.5,
-                    pos.getY() + 0.5,
-                    pos.getZ() + 0.5,
-                    2.5F,
-                    Level.ExplosionInteraction.BLOCK);
+            if (!sink.onOverload(level, arrivedVoltage)) {
+                com.machinera.mhera.power.WorldEnergy.defaultOverload(level, sink.getBlockPos());
+            }
             dirty = true;
         }
     }
@@ -301,7 +333,17 @@ public final class EnergyNetwork {
         trackedChunks.clear();
         for (var entry : machines.entrySet()) {
             var machine = entry.getValue();
-            graph.put(entry.getKey(), machine.energyPorts());
+            var ports = machine.energyPorts();
+            if (machine.conducts()) {
+                var conductorPorts =
+                        ports.conductor()
+                                ? ports
+                                : new Ports(ports.inputs(), ports.outputs(), true, ports.color());
+                graph.put(entry.getKey(), conductorPorts);
+                losses.put(entry.getKey(), Math.max(0.0, machine.lineLoss()));
+            } else {
+                graph.put(entry.getKey(), ports);
+            }
             trackPosition(machine.getBlockPos());
             addNeighbors(machine.getBlockPos(), pending, visited);
         }
@@ -315,6 +357,19 @@ public final class EnergyNetwork {
                 var node = position(pos);
                 graph.put(node, CABLE_PORTS.get(CableColors.color(state)));
                 losses.put(node, PowerGrid.cableLoss(cable.path));
+                trackPosition(pos);
+                addNeighbors(pos, pending, visited);
+            } else if (level.getBlockEntity(pos) instanceof WorldPowerPort port
+                    && !port.isRemoved()
+                    && port.conducts()) {
+                var node = position(pos);
+                var ports = port.energyPorts();
+                var conductorPorts =
+                        ports.conductor()
+                                ? ports
+                                : new Ports(ports.inputs(), ports.outputs(), true, ports.color());
+                graph.put(node, conductorPorts);
+                losses.put(node, Math.max(0.0, port.lineLoss()));
                 trackPosition(pos);
                 addNeighbors(pos, pending, visited);
             }

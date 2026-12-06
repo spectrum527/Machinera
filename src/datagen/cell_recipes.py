@@ -15,6 +15,7 @@ RECOVERABLE = (
     "distilled_water_cell", "heavy_water_cell", "hot_coolant_cell", "hot_water_cell",
     "hydrogen_cell", "oxygen_cell", "pahoehoe_lava_cell", "steam_cell",
     "superheated_steam_cell", "uu_matter_cell",
+    "brine_cell", "sodium_hydroxide_cell", "chlorine_cell",
     "electrolyzed_water_cell",
     "hydration_cell", "bio_cell", "hydrated_coal_cell", "biofuel_cell", "coalfuel_cell",
 )

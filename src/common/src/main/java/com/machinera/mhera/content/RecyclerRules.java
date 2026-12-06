@@ -3,6 +3,7 @@ package com.machinera.mhera.content;
 import com.machinera.mhera.config.ActiveConfig;
 import com.machinera.mhera.platform.ConfigFacade;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
 /**
@@ -31,7 +32,33 @@ public final class RecyclerRules {
                     "minecraft:snow_block",
                     "mhera:wooden_scaffold");
 
+    private static final List<String> ADDON_BLACKLIST = new CopyOnWriteArrayList<>();
+
     private RecyclerRules() {}
+
+    /**
+     * Registers an additional item ID or tag ({@code #ns:path} / {@code Tag:ns:path}) excluded from
+     * recycling.
+     */
+    public static void registerBlacklist(String entry) {
+        if (entry == null || entry.isBlank()) {
+            throw new IllegalArgumentException("Recycler blacklist entry must not be blank");
+        }
+        String trimmed = entry.trim();
+        if (!ADDON_BLACKLIST.contains(trimmed)) {
+            ADDON_BLACKLIST.add(trimmed);
+        }
+    }
+
+    /** Returns an immutable snapshot of addon-registered recycler blacklist entries. */
+    public static List<String> addonBlacklist() {
+        return List.copyOf(ADDON_BLACKLIST);
+    }
+
+    /** Clears addon recycler blacklist entries; intended strictly for isolated unit tests. */
+    public static void clearAddonBlacklistForTest() {
+        ADDON_BLACKLIST.clear();
+    }
 
     /**
      * Evaluates whether an item is excluded from producing scrap in the Recycler.
@@ -52,7 +79,8 @@ public final class RecyclerRules {
         if (whitelist != null && !whitelist.isEmpty()) {
             return !matchesAny(itemId, matchesTag, whitelist);
         }
-        if (matchesAny(itemId, matchesTag, blacklist)) {
+        if (matchesAny(itemId, matchesTag, blacklist)
+                || matchesAny(itemId, matchesTag, ADDON_BLACKLIST)) {
             return true;
         }
         return matchesTag != null

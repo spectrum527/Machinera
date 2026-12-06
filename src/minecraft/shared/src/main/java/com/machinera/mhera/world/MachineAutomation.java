@@ -2,8 +2,11 @@ package com.machinera.mhera.world;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ProcessingUpgrades;
+import com.machinera.mhera.content.UpgradeIds;
+import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.List;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,6 +46,47 @@ public final class MachineAutomation {
         return WorldNative.itemId(stack);
     }
 
+    /**
+     * Nominal EU packet voltage for an energy tier (tier 1 = 32, tier 2 = 128, tier 3 = 512...).
+     */
+    public static int tierVoltage(int tier) {
+        double packet = PacketBudget.packetSize(Math.max(1, tier));
+        return packet >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) Math.round(packet);
+    }
+
+    /** Counts total items matching {@code upgradeId} across {@code installed}. */
+    public static int countUpgrade(List<ItemStack> installed, String upgradeId) {
+        if (installed == null || installed.isEmpty() || upgradeId == null || upgradeId.isEmpty()) {
+            return 0;
+        }
+        String normalized = upgradeId.contains(":") ? upgradeId : "mhera:" + upgradeId;
+        int sum = 0;
+        for (var stack : installed) {
+            if (stack != null && !stack.isEmpty() && normalized.equals(WorldNative.itemId(stack))) {
+                sum += stack.getCount();
+            }
+        }
+        return sum;
+    }
+
+    /** Whether at least one upgrade matching {@code upgradeId} is present in {@code installed}. */
+    public static boolean hasUpgrade(List<ItemStack> installed, String upgradeId) {
+        return countUpgrade(installed, upgradeId) > 0;
+    }
+
+    /**
+     * Evaluates the effective redstone signal at {@code pos}, inverting it when {@code
+     * mhera:redstone_inverter_upgrade} is present in {@code installed}.
+     */
+    public static boolean isRedstoneSuppressed(
+            ServerLevel level, BlockPos pos, List<ItemStack> installed) {
+        if (level == null || pos == null) {
+            return false;
+        }
+        boolean signal = level.hasNeighborSignal(pos);
+        return hasUpgrade(installed, UpgradeIds.REDSTONE_INVERTER) ? !signal : signal;
+    }
+
     /** Executes the item upgrades in slot order after the hosted process has worked. */
     public static boolean transfer(
             ServerLevel level,
@@ -58,11 +102,9 @@ public final class MachineAutomation {
         for (var stack : installed) {
             var type = WorldNative.itemId(stack);
             boolean eject =
-                    type.equals("mhera:ejector_upgrade")
-                            || type.equals("mhera:advanced_ejector_upgrade");
+                    type.equals(UpgradeIds.EJECTOR) || type.equals(UpgradeIds.ADVANCED_EJECTOR);
             boolean pull =
-                    type.equals("mhera:pulling_upgrade")
-                            || type.equals("mhera:advanced_pulling_upgrade");
+                    type.equals(UpgradeIds.PULLING) || type.equals(UpgradeIds.ADVANCED_PULLING);
             if (!eject && !pull) continue;
             var settings = settings(stack);
             int limit = ProcessingUpgrades.transferLimit(stack.getCount());
@@ -95,6 +137,188 @@ public final class MachineAutomation {
             }
         }
         return changed;
+    }
+
+    /**
+     * Multi-slot variant of {@link #transfer} executing installed ejector and pulling upgrades
+     * across multiple input/output slots.
+     */
+    public static boolean transfer(
+            ServerLevel level,
+            BlockPos position,
+            Container inventory,
+            int[] inputSlots,
+            int[] outputSlots,
+            List<ItemStack> installed,
+            BiPredicate<Integer, ItemStack> validInput) {
+        if (level == null || position == null || inventory == null || installed == null) {
+            return false;
+        }
+        var machine = level.getBlockEntity(position);
+        if (machine == null) return false;
+        boolean changed = false;
+        for (var stack : installed) {
+            if (stack == null || stack.isEmpty()) continue;
+            var type = WorldNative.itemId(stack);
+            boolean eject =
+                    type.equals(UpgradeIds.EJECTOR) || type.equals(UpgradeIds.ADVANCED_EJECTOR);
+            boolean pull =
+                    type.equals(UpgradeIds.PULLING) || type.equals(UpgradeIds.ADVANCED_PULLING);
+            if (!eject && !pull) continue;
+            var settings = settings(stack);
+            int limit = ProcessingUpgrades.transferLimit(stack.getCount());
+            for (var face : settings.faces()) {
+                if (!MachineAccess.allowsUpgrade(machine, face, eject, false)) continue;
+                var neighbor = position.relative(face);
+                if (!level.hasChunkAt(neighbor)) continue;
+                if (eject && outputSlots != null) {
+                    for (int slot : outputSlots) {
+                        if (eject(
+                                level,
+                                neighbor,
+                                face.getOpposite(),
+                                inventory,
+                                slot,
+                                settings,
+                                limit)) {
+                            changed = true;
+                            break;
+                        }
+                    }
+                } else if (pull && inputSlots != null) {
+                    for (int slot : inputSlots) {
+                        Predicate<ItemStack> slotFilter =
+                                candidate -> validInput == null || validInput.test(slot, candidate);
+                        if (pull(
+                                level,
+                                neighbor,
+                                face.getOpposite(),
+                                inventory,
+                                slot,
+                                settings,
+                                limit,
+                                slotFilter)) {
+                            changed = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
+    /** Fluid transfer rate in mB/t for a stack of fluid ejector or fluid pulling upgrades. */
+    public static int fluidTransferRate(int upgradeCount) {
+        return upgradeCount <= 0
+                ? 0
+                : Math.min(1000, 100 * ProcessingUpgrades.transferLimit(upgradeCount));
+    }
+
+    /** Result of a world fluid extraction query via {@link #pullFluid}. */
+    public record FluidTransfer(String fluidId, int amount) {
+        public static final FluidTransfer EMPTY = new FluidTransfer("", 0);
+    }
+
+    /** Callback interface for executing fluid ejector and pulling upgrades on a machine. */
+    public interface FluidTransferTarget {
+        /**
+         * Attempts to push up to {@code maxMb} of fluid from this machine out of {@code
+         * machineFace} into {@code neighborPos} through {@code neighborFace}.
+         *
+         * @return millibuckets transferred
+         */
+        default int pushFluid(
+                ServerLevel level,
+                Direction machineFace,
+                BlockPos neighborPos,
+                Direction neighborFace,
+                int maxMb) {
+            return 0;
+        }
+
+        /**
+         * Attempts to pull up to {@code maxMb} of fluid into this machine through {@code
+         * machineFace} from {@code neighborPos} via {@code neighborFace}.
+         *
+         * @return millibuckets transferred
+         */
+        default int pullFluid(
+                ServerLevel level,
+                Direction machineFace,
+                BlockPos neighborPos,
+                Direction neighborFace,
+                int maxMb) {
+            return 0;
+        }
+    }
+
+    /** Executes installed fluid ejector and fluid pulling upgrades respecting face access rules. */
+    public static boolean transferFluids(
+            ServerLevel level,
+            BlockPos position,
+            List<ItemStack> installed,
+            FluidTransferTarget target) {
+        if (level == null || position == null || installed == null || target == null) {
+            return false;
+        }
+        var machine = level.getBlockEntity(position);
+        if (machine == null) return false;
+        boolean changed = false;
+        for (var upgrade : installed) {
+            if (upgrade == null || upgrade.isEmpty()) continue;
+            var type = WorldNative.itemId(upgrade);
+            boolean eject = type.equals(UpgradeIds.FLUID_EJECTOR);
+            boolean pull = type.equals(UpgradeIds.FLUID_PULLING);
+            if (!eject && !pull) continue;
+            int rate = fluidTransferRate(upgrade.getCount());
+            if (rate <= 0) continue;
+            for (var face : faces(upgrade)) {
+                if (!MachineAccess.allowsUpgrade(machine, face, eject, true)) continue;
+                var neighbor = position.relative(face);
+                if (!level.hasChunkAt(neighbor)) continue;
+                int moved =
+                        eject
+                                ? target.pushFluid(level, face, neighbor, face.getOpposite(), rate)
+                                : target.pullFluid(level, face, neighbor, face.getOpposite(), rate);
+                if (moved > 0) {
+                    changed = true;
+                }
+            }
+        }
+        return changed;
+    }
+
+    /** Pushes up to {@code amount} mB of {@code fluidId} into the neighbor at {@code target}. */
+    public static int pushFluid(
+            ServerLevel level, BlockPos target, Direction face, String fluidId, int amount) {
+        if (level == null || target == null || face == null || fluidId == null || amount <= 0) {
+            return 0;
+        }
+        return WorkshopPlatform.pushFluid(level, target, face, fluidId, amount);
+    }
+
+    /**
+     * Pulls up to {@code amount} mB of fluid (matching {@code expectedFluidId}, or any fluid if
+     * empty) from the neighbor at {@code from} through {@code face}.
+     */
+    public static FluidTransfer pullFluid(
+            ServerLevel level,
+            BlockPos from,
+            Direction face,
+            String expectedFluidId,
+            int amount,
+            boolean simulate) {
+        if (level == null || from == null || face == null || amount <= 0) {
+            return FluidTransfer.EMPTY;
+        }
+        return WorkshopPlatform.pullFluidTransfer(
+                level,
+                from,
+                face,
+                expectedFluidId == null ? "" : expectedFluidId,
+                amount,
+                simulate);
     }
 
     private static boolean eject(
@@ -236,6 +460,36 @@ public final class MachineAutomation {
     public static int pushItem(
             ServerLevel level, BlockPos target, Direction face, ItemStack offer) {
         return WorldItemAccess.push(level, target, face, offer);
+    }
+
+    /**
+     * Pulls up to {@code maxCount} items from the neighbor inventory at {@code from} via {@code
+     * face}.
+     */
+    public static ItemStack pullItem(
+            ServerLevel level, BlockPos from, Direction face, int maxCount) {
+        if (level == null || from == null || face == null || maxCount <= 0) {
+            return ItemStack.EMPTY;
+        }
+        return WorldItemAccess.pull(level, from, face, maxCount);
+    }
+
+    /**
+     * Pulls up to {@code maxCount} items matching {@code filter} from the neighbor inventory at
+     * {@code from} via {@code face}.
+     */
+    public static ItemStack pullItem(
+            ServerLevel level,
+            BlockPos from,
+            Direction face,
+            int maxCount,
+            Predicate<ItemStack> filter) {
+        if (level == null || from == null || face == null || maxCount <= 0) {
+            return ItemStack.EMPTY;
+        }
+        return filter == null
+                ? WorldItemAccess.pull(level, from, face, maxCount)
+                : WorldItemAccess.pullMatching(level, from, face, maxCount, filter);
     }
 
     static Settings settings(ItemStack stack) {

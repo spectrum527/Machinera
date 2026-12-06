@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 110,
   "title": "Biogas",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "Clean fuel gas for Semifluid Generators, Liquid Fuel Fireboxes, the Jetpack, and the High-Pressure Flamethrower.",
   "icon": "mhera:biogas_cell",
   "tags": [
     "biogas",
@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Generates 16 EU/mB (16,000 EU per bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, delivers up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and fuels the §<link;mhera:jetpack#overview;Jetpack>."
+          "text": "Generates 16 EU/mB (16,000 EU per bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, outputs up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and fuels the §<link;mhera:jetpack#overview;Jetpack>. It also fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (12 mB/t, 7.0-block range, 5.0 fire damage)."
         },
         {
           "type": "table",

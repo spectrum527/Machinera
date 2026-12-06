@@ -167,11 +167,12 @@ def generate(repo, out, target, write):
         write("assets/mhera/blockstates/" + name, {"variants":{"":{"model":"mhera:block/" + name}}})
         model("block/" + name, {"parent":"minecraft:block/block", "textures":{"particle":still}})
         bucket = name + "_bucket"
+        # Older resource packs target items/bucket for ten fluids. Both
+        # directories supply only the surface drawn inside the vanilla pail.
         sprite = "items/bucket/" + name
-        if (assets / (sprite + ".png")).is_file():
-            layers = {"layer0":checked(sprite)}
-        else:
-            layers = {"layer0":"minecraft:item/bucket", "layer1":checked("items/bucket_contents/" + name)}
+        if not (assets / (sprite + ".png")).is_file():
+            sprite = "items/bucket_contents/" + name
+        layers = {"layer0": "minecraft:item/bucket", "layer1": checked(sprite)}
         model("item/" + bucket, {"parent":"minecraft:item/generated","textures":layers})
         item_definition(bucket)
 

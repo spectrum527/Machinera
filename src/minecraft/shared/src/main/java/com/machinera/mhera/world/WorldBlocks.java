@@ -56,6 +56,14 @@ final class WorldBlocks {
                                         .sound(SoundType.BASALT)
                                         .requiresCorrectToolForDrops()));
         ordinary(
+                "mineral_salt_block",
+                p ->
+                        new Block(
+                                p.strength(2.0F, 3.0F)
+                                        .sound(SoundType.STONE)
+                                        .requiresCorrectToolForDrops()));
+        WorldPlatform.registerItem("mineral_salt", Item::new);
+        ordinary(
                 "reinforced_stone",
                 p ->
                         new Block(

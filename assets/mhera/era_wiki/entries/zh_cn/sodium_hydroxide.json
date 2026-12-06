@@ -1,0 +1,72 @@
+{
+  "id": "sodium_hydroxide",
+  "category": "fluids_cells",
+  "order": 164,
+  "title": "氢氧化钠溶液",
+  "summary": "氯碱法电解矿物盐水的主产物，强碱性工业化工液，可装填入化学喷射器形成物理+法术混合腐蚀与致盲碱雾。",
+  "icon": "mhera:sodium_hydroxide_cell",
+  "tags": [
+    "氢氧化钠溶液",
+    "烧碱",
+    "化学喷射器",
+    "氯碱法"
+  ],
+  "item_bindings": [
+    "mhera:sodium_hydroxide_cell",
+    "mhera:sodium_hydroxide_bucket",
+    "mhera:sodium_hydroxide"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "氢氧化钠溶液（苛性钠/烧碱液）是§<link;mhera:electrolyzer#overview;电解机>电解§<link;mhera:brine#overview;矿物盐水>的 1 号主产物（每 200 mB 盐水产出 200 mB，默认由底面自动推出）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "通过流体/固体装罐机将其灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>后，喷射形成的滞留强碱白雾会对范围内目标造成物理与法术混合腐蚀伤害，并施加短暂失明；同时强碱会腐蚀原版皮革盔甲（含皮革马铠）以及冒险纪元联动模组中的皮毛类盔甲（如暮色森林极地/雪怪毛皮套、冰与火巨魔皮革与绵羊毛皮套以及天境皮革手套等），每次伤害判定扣除 20 点护甲耐久（支持通过数据标签 #mhera:alkali_corrodible_armor 扩展）。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可将碱雾伤害降至 25% 并免疫失明。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:sodium_hydroxide_cell>、§<item;mhera:sodium_hydroxide_bucket>"
+            ],
+            [
+              "密度 / 黏度 / 温度",
+              "1,200 / 1,600 / 300 K"
+            ],
+            [
+              "流体标签",
+              "#c:sodium_hydroxide（1.19.2 为 #forge:sodium_hydroxide）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "氢氧化钠溶液容器形态",
+          "items": [
+            {
+              "item": "mhera:sodium_hydroxide_cell"
+            },
+            {
+              "item": "mhera:sodium_hydroxide_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

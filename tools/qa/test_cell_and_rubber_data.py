@@ -60,6 +60,14 @@ class CellAndRubberDataTest(unittest.TestCase):
                         self.assertEqual(restored["cell_use"], "recover")
                         self.assertEqual(restored["result"][field], "mhera:"+shell)
                 for fluid in fluids:
+                    bucket = fluid + "_bucket"
+                    model = read(output / "assets/mhera/models/item", bucket)
+                    self.assertEqual(model["textures"]["layer0"], "minecraft:item/bucket", bucket)
+                    self.assertIn(model["textures"]["layer1"],
+                                  (f"mhera:items/bucket/{fluid}", f"mhera:items/bucket_contents/{fluid}"))
+                    if target.startswith("neoforge-26."):
+                        item_def = read(output / "assets/mhera/items", bucket)
+                        self.assertEqual(item_def["model"]["model"], f"mhera:item/{bucket}")
                     fill = read(recipes, "cells/fill_"+fluid)
                     self.assertEqual(fill["cell_use"], "fill")
                     self.assertIn("mhera:fluid_cell", [item(i) for i in fill["ingredients"]])

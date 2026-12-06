@@ -12,8 +12,10 @@ import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.PowerOutputProvider;
 import com.machinera.mhera.power.WorldEnergy;
 import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.world.MachineAutomation;
@@ -43,6 +45,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         implements com.machinera.mhera.access.MachineAccessTarget,
                 WorldPowerPort,
+                FluidContentsProvider,
+                PowerOutputProvider,
                 EuBuffer,
                 MenuProvider {
     private static final Set<Face> ALL_FACES = Set.copyOf(EnumSet.allOf(Face.class));
@@ -79,6 +83,11 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             inputTanks[i] = new WorkshopNode.Tank(ChemicalPoolLogic.TANK_CAPACITY_MB);
             outputTanks[i] = new WorkshopNode.Tank(ChemicalPoolLogic.TANK_CAPACITY_MB);
         }
+    }
+
+    @Override
+    public java.util.OptionalDouble displayedEuOutput(ServerLevel level) {
+        return java.util.OptionalDouble.empty();
     }
 
     boolean hasFluidExpansion() {

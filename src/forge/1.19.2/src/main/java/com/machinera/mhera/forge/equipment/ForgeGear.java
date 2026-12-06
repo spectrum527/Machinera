@@ -10,8 +10,10 @@ import com.machinera.mhera.equipment.ArmorEffects;
 import com.machinera.mhera.equipment.ArmorPlatform;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.equipment.MountPlatform;
+import com.machinera.mhera.equipment.SprayPlatform;
 import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.forge.content.ForgeContent;
+import com.machinera.mhera.power.EuItem;
 import com.machinera.mhera.progress.IndustrialProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -139,6 +141,7 @@ public final class ForgeGear {
         ITEMS.register("jetpack", FuelJetpack::new);
         ArmorPlatform.install(ITEMS, gameBus);
         MountPlatform.install(ITEMS, modBus, gameBus);
+        SprayPlatform.install(ITEMS);
         ITEMS.register(modBus);
         ForgeBoats.install(modBus);
         ForgeLaser.install(modBus);
@@ -179,8 +182,7 @@ public final class ForgeGear {
     }
 
     private static void chargeFromHotbarCharger(ItemStack stack, ServerPlayer player) {
-        var device = type(stack);
-        if (device == null || device.kind != Kind.CHARGER || stored(stack) <= 0) return;
+        if (!isHotbarCharger(stack) || stored(stack) <= 0) return;
         var inv = player.getInventory();
         for (int slot = 0; slot < 9 && stored(stack) > 0; slot++) {
             var candidate = inv.getItem(slot);
@@ -245,13 +247,14 @@ public final class ForgeGear {
             event.setCanceled(true);
             return;
         }
-        if (device == null
-                || consumer == null
-                || !device.canProvide()
-                || consumer.canProvide()
-                || device.tier < consumer.tier
+        if (!canActAsProvider(source) || !canReceiveDirectTransfer(target)) {
+            return;
+        }
+        int providerTier = tier(source);
+        int consumerTier = tier(target);
+        if (providerTier < consumerTier
                 || stored(source) <= 0
-                || stored(target) >= consumer.capacity) {
+                || stored(target) >= capacity(target)) {
             return;
         }
         if (player.getLevel() instanceof ServerLevel level) {
@@ -266,25 +269,87 @@ public final class ForgeGear {
     }
 
     private static void transfer(ItemStack source, ItemStack target) {
-        var provider = type(source);
-        var consumer = type(target);
-        if (provider != null && consumer != null && !consumer.canProvide()) {
-            if (provider.kind == Kind.DISPOSABLE) {
-                if (provider.tier >= consumer.tier
-                        && consumer.capacity - stored(target) >= provider.capacity) {
-                    setStored(target, stored(target) + provider.capacity);
-                    source.shrink(1);
-                }
-                return;
+        transferEnergy(source, target);
+    }
+
+    /**
+     * Transfers EU from any built-in or {@link EuItem} provider to any consumer; returns EU moved.
+     */
+    public static double transferEnergy(ItemStack source, ItemStack target) {
+        if (source.isEmpty() || target.isEmpty()) return 0;
+        if (!canActAsProvider(source) || !canReceiveDirectTransfer(target)) return 0;
+        int providerTier = tier(source);
+        int consumerTier = tier(target);
+        if (providerTier < consumerTier) return 0;
+
+        if (isDisposableProvider(source)) {
+            double packet = capacity(source);
+            double room = capacity(target) - stored(target);
+            if (packet > 0 && room >= packet && target.getCount() == 1) {
+                restoreEnergy(target, stored(target) + packet);
+                source.shrink(1);
+                return packet;
             }
-            double accepted =
-                    charge(target, Math.min(provider.rate, stored(source)), provider.tier);
-            if (accepted > 0) setStored(source, stored(source) - accepted);
+            return 0;
         }
+
+        double available = Math.min(transferRate(source), stored(source));
+        if (available <= 0) return 0;
+        double accepted = charge(target, available, providerTier);
+        if (accepted > 0) {
+            double remaining = Math.max(0, stored(source) - accepted);
+            if (source.getItem() instanceof EuItem euItem) {
+                euItem.setStoredEu(source, remaining);
+            } else {
+                setStored(source, remaining);
+            }
+        }
+        return accepted;
+    }
+
+    private static EuItem euItem(ItemStack stack) {
+        return stack.isEmpty() || !(stack.getItem() instanceof EuItem item) ? null : item;
+    }
+
+    private static boolean canActAsProvider(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.canProvideEu(stack);
+        var device = type(stack);
+        return device != null && device.canProvide();
+    }
+
+    private static boolean canReceiveDirectTransfer(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return !custom.canProvideEu(stack) && custom.acceptsEuCharge(stack);
+        var device = type(stack);
+        return device != null && !device.canProvide();
+    }
+
+    private static boolean isDisposableProvider(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.isEuDisposable(stack);
+        var device = type(stack);
+        return device != null && device.kind == Kind.DISPOSABLE;
+    }
+
+    private static double transferRate(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return Math.max(0, custom.getTransferLimit(stack));
+        var device = type(stack);
+        return device == null ? 0 : device.rate;
+    }
+
+    private static boolean isHotbarCharger(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.isEuHotbarCharger(stack);
+        var device = type(stack);
+        return device != null && device.kind == Kind.CHARGER;
     }
 
     /** Stack limit in a powered equipment slot, including stacks of single-use batteries. */
     public static int powerSlotLimit(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.euPowerSlotLimit(stack);
         return type(stack) == PortableEquipment.SINGLE_USE_BATTERY || !electricalItem(stack)
                 ? stack.getMaxStackSize()
                 : 1;
@@ -292,6 +357,11 @@ public final class ForgeGear {
 
     /** Whether this equipment fits a charging slot of the given tier. */
     public static boolean acceptsCharge(ItemStack stack, int tier) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            return (custom.acceptsEuCharge(stack) && custom.getEuTier(stack) <= tier)
+                    || tier >= 1 && JetpackMount.installed(stack);
+        }
         var device = type(stack);
         return (device != null && device.tier <= tier && device.kind != Kind.DISPOSABLE)
                 || tier >= 1 && JetpackMount.installed(stack);
@@ -299,18 +369,35 @@ public final class ForgeGear {
 
     /** Whether this equipment supplies a machine's discharging slot. */
     public static boolean canDischarge(ItemStack stack, int tier) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            return custom.canProvideEu(stack) && custom.getEuTier(stack) <= tier;
+        }
         var device = type(stack);
         return device != null && device.canProvide() && device.tier <= tier;
     }
 
     /** Whether this stack can deliver energy to an automation-fed discharge slot now. */
     public static boolean canSupplyCharge(ItemStack stack, int tier) {
-        return canDischarge(stack, tier)
-                && (type(stack).kind == Kind.DISPOSABLE || stored(stack) > 0);
+        if (!canDischarge(stack, tier)) return false;
+        var custom = euItem(stack);
+        if (custom != null) {
+            return custom.isEuDisposable(stack) || custom.getStoredEu(stack) > 0;
+        }
+        return type(stack).kind == Kind.DISPOSABLE || stored(stack) > 0;
     }
 
     /** Whether every chargeable energy reservoir of this item has reached its capacity. */
     public static boolean chargeComplete(ItemStack stack, int tier) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            boolean main = custom.acceptsEuCharge(stack) && custom.getEuTier(stack) <= tier;
+            var pack = PortableEquipment.ELECTRIC_JETPACK;
+            boolean mount = tier >= pack.tier && JetpackMount.installed(stack);
+            return (main || mount)
+                    && (!main || custom.getStoredEu(stack) >= custom.getMaxEu(stack))
+                    && (!mount || JetpackMount.energy(stack) >= pack.capacity);
+        }
         var device = type(stack);
         boolean main = device != null && device.tier <= tier && device.kind != Kind.DISPOSABLE;
         var pack = PortableEquipment.ELECTRIC_JETPACK;
@@ -322,8 +409,13 @@ public final class ForgeGear {
 
     /** Charges the equipment at its transfer rate and returns the accepted EU. */
     public static double charge(ItemStack stack, double offered, int tier) {
-        var device = type(stack);
         if (stack.getCount() != 1) return 0;
+        var custom = euItem(stack);
+        if (custom != null) {
+            double moved = custom.chargeEu(stack, offered, tier);
+            return moved + JetpackMount.charge(stack, offered - moved, tier);
+        }
+        var device = type(stack);
         if (device == null) return JetpackMount.charge(stack, offered, tier);
         double before = stored(stack);
         double moved = device.chargeAmount(offered, before, tier);
@@ -339,6 +431,10 @@ public final class ForgeGear {
     /** Debits one battery only for EU the machine can retain under its buffer rules. */
     public static double discharge(
             ItemStack stack, double requested, double bufferCapacity, int tier) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            return custom.dischargeEu(stack, requested, bufferCapacity, tier);
+        }
         var device = type(stack);
         if (device != null && device.kind == Kind.DISPOSABLE) {
             double accepted = device.disposableCharge(requested, bufferCapacity, tier);
@@ -361,6 +457,12 @@ public final class ForgeGear {
 
     /** Exact stored EU read from this version's item save. */
     public static double stored(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            return custom.isEuDisposable(stack)
+                    ? custom.getMaxEu(stack)
+                    : Math.max(0, Math.min(custom.getMaxEu(stack), custom.getStoredEu(stack)));
+        }
         var device = type(stack);
         if (device != null && device.kind == Kind.DISPOSABLE) return device.capacity;
         if (device == null) return JetpackMount.energy(stack);
@@ -369,11 +471,15 @@ public final class ForgeGear {
 
     /** Recognizes a stack with electrical behavior, charged or empty. */
     public static boolean electricalItem(ItemStack stack) {
-        return type(stack) != null || JetpackMount.installed(stack);
+        return euItem(stack) != null || type(stack) != null || JetpackMount.installed(stack);
     }
 
     /** Pays the exact EU cost of using a powered item. */
     public static boolean spend(ItemStack stack, double amount) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            return custom.spendEu(stack, amount);
+        }
         var device = type(stack);
         if (device == null || device.canProvide() || !Double.isFinite(amount) || amount <= 0)
             return false;
@@ -384,12 +490,26 @@ public final class ForgeGear {
     }
 
     static void setStored(ItemStack stack, double amount) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            custom.setStoredEu(stack, Math.max(0, Math.min(custom.getMaxEu(stack), amount)));
+            return;
+        }
         if (amount > 0) stack.getOrCreateTag().putDouble(ENERGY, amount);
         else stack.removeTagKey(ENERGY);
     }
 
     /** Restores a transferred portable item's original charge. */
     public static void restoreEnergy(ItemStack stack, double amount) {
+        var custom = euItem(stack);
+        if (custom != null) {
+            double clamped =
+                    Double.isFinite(amount)
+                            ? Math.max(0, Math.min(custom.getMaxEu(stack), amount))
+                            : 0;
+            custom.setStoredEu(stack, clamped);
+            return;
+        }
         var device = type(stack);
         if (device != null) setStored(stack, device.stored(amount));
     }
@@ -407,6 +527,8 @@ public final class ForgeGear {
     }
 
     private static boolean isPack(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.isEuPack(stack);
         var device = type(stack);
         return device != null && device.kind == Kind.PACK;
     }
@@ -417,10 +539,21 @@ public final class ForgeGear {
         return working.isEmpty() ? CuriosBack.preferChest(rider, ForgeGear::isPack) : working;
     }
 
-    /** Nameplate EU capacity of a native portable electrical device. */
+    /** Nameplate EU capacity of a native or {@link EuItem} portable electrical device. */
     public static double capacity(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return Math.max(0, custom.getMaxEu(stack));
         var device = type(stack);
         return device == null ? 0 : device.capacity;
+    }
+
+    /** Voltage tier of a native or {@link EuItem} portable electrical device, or {@code 0}. */
+    public static int tier(ItemStack stack) {
+        var custom = euItem(stack);
+        if (custom != null) return custom.getEuTier(stack);
+        var device = type(stack);
+        if (device != null) return device.tier;
+        return JetpackMount.installed(stack) ? PortableEquipment.ELECTRIC_JETPACK.tier : 0;
     }
 
     static boolean boatPower(LivingEntity rider, boolean draw) {

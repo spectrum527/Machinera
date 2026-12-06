@@ -1,10 +1,5 @@
 package com.machinera.mhera.compat;
 
-import com.machinera.mhera.gameplay.IndustrialMachine;
-import com.machinera.mhera.industrial.ChemicalPoolNode;
-import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopNode;
-import com.machinera.mhera.logistics.TransportNode;
 import mcp.mobius.waila.api.ICommonRegistrar;
 import mcp.mobius.waila.api.IDataProvider;
 import mcp.mobius.waila.api.IDataWriter;
@@ -15,17 +10,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/**
- * Shared NeoForge WTHIT common plugin syncing Machinera EU, fluid, reactor, and electric boat data.
- */
+/** Shared NeoForge WTHIT common plugin syncing Machinera and Era-addon telemetry dynamically. */
 public final class MheraWthitCommonPlugin implements IWailaCommonPlugin {
     @Override
     public void register(ICommonRegistrar registrar) {
-        registrar.blockData(BlockData.INSTANCE, IndustrialMachine.class);
-        registrar.blockData(BlockData.INSTANCE, WorkshopNode.class);
-        registrar.blockData(BlockData.INSTANCE, ChemicalPoolNode.class);
-        registrar.blockData(BlockData.INSTANCE, PowerNode.class);
-        registrar.blockData(BlockData.INSTANCE, TransportNode.class);
+        registrar.blockData(BlockData.INSTANCE, BlockEntity.class);
         registrar.entityData(EntityData.INSTANCE, Entity.class);
     }
 

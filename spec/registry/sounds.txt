@@ -57,3 +57,5 @@ machine.recycler.operate
 machine.teleporter.charge
 machine.teleporter.use
 machine.terraformer.loop
+item.flamethrower.spray
+item.chemical_sprayer.spray

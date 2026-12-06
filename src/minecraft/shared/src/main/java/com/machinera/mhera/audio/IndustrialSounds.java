@@ -1,7 +1,9 @@
 package com.machinera.mhera.audio;
 
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,6 +16,7 @@ public final class IndustrialSounds {
         void tick(Level level, BlockPos pos, BlockState state);
     }
 
+    private static final ConcurrentHashMap<String, String> ADDON_LOOPS = new ConcurrentHashMap<>();
     private static Observer listener;
 
     private IndustrialSounds() {}
@@ -22,9 +25,42 @@ public final class IndustrialSounds {
         listener = observer;
     }
 
-    /** Plays one registered Machinera sound on all nearby clients. The path is unqualified. */
+    /**
+     * Registers a looping machine sound for an addon block ID.
+     *
+     * @param blockId full namespaced block ID (bare paths default to {@code mhera:})
+     * @param soundEventId sound event ID (bare paths default to {@code mhera:})
+     */
+    public static void registerLoop(String blockId, String soundEventId) {
+        if (blockId == null || blockId.isBlank()) {
+            throw new IllegalArgumentException("blockId must not be blank");
+        }
+        if (soundEventId == null || soundEventId.isBlank()) {
+            throw new IllegalArgumentException("soundEventId must not be blank");
+        }
+        String normalizedBlock = blockId.contains(":") ? blockId : "mhera:" + blockId;
+        ADDON_LOOPS.put(normalizedBlock, soundEventId);
+    }
+
+    /** Looks up the configured loop sound event ID for a full {@code ns:path} or bare block ID. */
+    public static String loopForBlock(String blockId) {
+        return loop(blockId);
+    }
+
+    /** Clears addon loop registrations; intended strictly for isolated unit tests. */
+    public static void clearAddonLoopsForTest() {
+        ADDON_LOOPS.clear();
+    }
+
+    /**
+     * Plays one registered sound on all nearby clients. Unqualified paths resolve under {@code
+     * mhera:}; full {@code ns:path} IDs resolve via the game's sound event registry.
+     */
     public static void play(ServerLevel level, BlockPos pos, String path) {
-        level.playSound(null, pos, SoundPlatform.event(path), SoundSource.BLOCKS, 0.65F, 1F);
+        SoundEvent sound = SoundPlatform.event(path);
+        if (sound != null) {
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.65F, 1F);
+        }
     }
 
     /**
@@ -36,7 +72,19 @@ public final class IndustrialSounds {
     }
 
     static String loop(String machine) {
-        return switch (machine) {
+        if (machine == null || machine.isEmpty()) {
+            return null;
+        }
+        String normalized = machine.contains(":") ? machine : "mhera:" + machine;
+        String custom = ADDON_LOOPS.get(normalized);
+        if (custom != null) {
+            return custom;
+        }
+        if (!normalized.startsWith("mhera:")) {
+            return null;
+        }
+        String local = normalized.substring("mhera:".length());
+        return switch (local) {
             case "generator" -> "generator.generator.loop";
             case "geo_generator" -> "generator.geothermal.loop";
             case "nuclear_reactor" -> "generator.nuclear.loop";

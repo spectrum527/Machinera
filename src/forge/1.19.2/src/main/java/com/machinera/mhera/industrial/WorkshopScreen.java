@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -56,6 +57,31 @@ public final class WorkshopScreen extends AuthoredScreen<WorkshopMenu> {
     @Override
     protected void paint(PanelCanvas canvas) {
         WorkshopPanel.background(menu, canvas);
+    }
+
+    @Override
+    protected void paint(PanelCanvas canvas, int mouseX, int mouseY) {
+        WorkshopPanel.background(menu, canvas, mouseX, mouseY);
+    }
+
+    @Override
+    protected boolean panelMouseClicked(double mouseX, double mouseY, int button) {
+        int localX = panelLocalX((int) Math.floor(mouseX));
+        int localY = panelLocalY((int) Math.floor(mouseY));
+        if (WorkshopPanel.mouseClicked(
+                menu,
+                localX,
+                localY,
+                button,
+                Screen.hasShiftDown(),
+                id -> {
+                    if (minecraft != null && minecraft.gameMode != null) {
+                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                    }
+                })) {
+            return true;
+        }
+        return super.panelMouseClicked(mouseX, mouseY, button);
     }
 
     @Override

@@ -170,6 +170,24 @@ def generate(repo, out, target, write):
         {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
          "state": {"Name": "mhera:basalt"}}])
 
+    cube("mineral_salt_block", "blocks/world/mineral_salt_block")
+    variant("mineral_salt_block")
+    item_model("mineral_salt_block")
+    salt_table = {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [
+        {"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": "mhera:mineral_salt_block", "conditions": [silk]},
+            {"type": "minecraft:item", "name": "mhera:mineral_salt", "functions": [
+                {"function": "minecraft:set_count", "count": 4},
+                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
+                {"function": "minecraft:explosion_decay"}]}]}]}]}
+    write(f"data/mhera/{loot}/blocks/mineral_salt_block", salt_table)
+    generate_vein(write, loader, "mineral_salt_vein", 12, 6, -32, 64, [
+        {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:stone_ore_replaceables"},
+         "state": {"Name": "mhera:mineral_salt_block"}},
+        {"target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"},
+         "state": {"Name": "mhera:mineral_salt_block"}},
+    ], height_type="trapezoid")
+
     def geom(name, parts, side, end=None, cutout=False):
         art = {"side": texture(side), "end": texture(end or side), "particle": texture(side)}
         data = {"parent": "minecraft:block/block", "textures": art, "elements": [
@@ -410,6 +428,16 @@ def generate(repo, out, target, write):
     craft("empty_mug", ["S S", " S "], {"S": "minecraft:stone"}, [], "mhera:empty_mug")
     craft("reinforced_wooden_scaffold", None, {}, ["mhera:wooden_scaffold", "mhera:iron_fence"], "mhera:reinforced_wooden_scaffold")
     craft("reinforced_iron_scaffold", None, {}, ["mhera:iron_scaffold", "mhera:iron_fence"], "mhera:reinforced_iron_scaffold")
+    craft("mineral_salt_block", ["SS", "SS"], {"S": "mhera:mineral_salt"}, [], "mhera:mineral_salt_block", 1)
+    craft("mineral_salt_from_block", None, {}, ["mhera:mineral_salt_block"], "mhera:mineral_salt", 4)
+    craft("high_pressure_flamethrower", ["PAF", "STC", "PSP"], {
+        "P": "mhera:steel_plate", "A": "mhera:alloy", "F": "minecraft:flint_and_steel",
+        "S": "mhera:steel_casing", "T": "mhera:fluid_cell", "C": "mhera:circuit",
+    }, [], "mhera:high_pressure_flamethrower")
+    craft("chemical_sprayer", ["LSR", "MTC", "LRL"], {
+        "L": "mhera:lead_plate", "S": "mhera:steel_plate", "R": "mhera:rubber",
+        "M": "mhera:electric_motor", "T": "mhera:fluid_cell", "C": "mhera:circuit",
+    }, [], "mhera:chemical_sprayer")
 
 
 def iridium_chests(target, write):
@@ -455,12 +483,12 @@ def iridium_chests(target, write):
         write("data/neoforge/loot_modifiers/global_loot_modifiers", {"replace": False, "entries": entries})
 
 
-def generate_vein(write, loader, name, size, count, minimum, maximum, targets):
+def generate_vein(write, loader, name, size, count, minimum, maximum, targets, height_type="uniform"):
     write("data/mhera/worldgen/configured_feature/" + name, {"type": "minecraft:ore", "config": {
         "size": size, "discard_chance_on_air_exposure": 0.0, "targets": targets}})
     write("data/mhera/worldgen/placed_feature/" + name, {"feature": "mhera:" + name, "placement": [
         {"type": "minecraft:count", "count": count}, {"type": "minecraft:in_square"}, {"type": "minecraft:height_range",
-         "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": minimum},
+         "height": {"type": "minecraft:" + height_type, "min_inclusive": {"absolute": minimum},
                     "max_inclusive": {"absolute": maximum}}}, {"type": "minecraft:biome"}]})
     write(f"data/mhera/{loader}/biome_modifier/add_" + name,
           {"type": loader + ":add_features", "biomes": "#minecraft:is_overworld", "features": "mhera:" + name,

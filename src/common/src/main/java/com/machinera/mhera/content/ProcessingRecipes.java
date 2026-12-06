@@ -5,10 +5,14 @@ import com.machinera.mhera.content.ProcessingMachine.WeightedCount;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 /** Single-result machine recipes and reference tag members, resolved once when first used. */
@@ -56,6 +60,14 @@ final class ProcessingRecipes {
     private final Map<String, Map<String, Recipe>> direct = new HashMap<>();
     private final Map<String, List<Ingredient>> tagged = new HashMap<>();
     private final Map<String, Map<String, Recipe>> reference = new HashMap<>();
+    private final Object addonLock = new Object();
+    private final Map<String, List<Ingredient>> staticAddonDirect = new LinkedHashMap<>();
+    private final Map<String, List<Ingredient>> staticAddonTagged = new LinkedHashMap<>();
+    private final Map<String, Map<String, List<Ingredient>>> dynamicAddonDirect =
+            new LinkedHashMap<>();
+    private final Map<String, Map<String, List<Ingredient>>> dynamicAddonTagged =
+            new LinkedHashMap<>();
+    private final List<BiPredicate<String, Recipe>> filters = new CopyOnWriteArrayList<>();
     static final ProcessingRecipes BUILTIN = new ProcessingRecipes();
 
     private ProcessingRecipes() {
@@ -153,17 +165,162 @@ final class ProcessingRecipes {
         }
     }
 
-    Recipe find(String machine, String input, Predicate<String> matchesTag) {
-        var exact = direct.getOrDefault(machine, Map.of()).get(input);
-        if (exact != null) return exact;
-        if (matchesTag != null) {
-            for (var ingredient : tagged.getOrDefault(machine, List.of())) {
-                if (matchesTagAlias(ingredient.id().substring(1), matchesTag)) {
-                    return ingredient.match(input);
+    void registerAddon(String machine, Recipe recipe) {
+        Objects.requireNonNull(machine, "machine");
+        Objects.requireNonNull(recipe, "recipe");
+        if (machine.isBlank()) {
+            throw new IllegalArgumentException("Machine path must not be blank");
+        }
+        var ingredient = toIngredient(recipe);
+        synchronized (addonLock) {
+            if (ingredient.id().startsWith("#")) {
+                var list = staticAddonTagged.computeIfAbsent(machine, ignored -> new ArrayList<>());
+                list.add(ingredient);
+                list.sort(Comparator.comparingInt(ProcessingRecipes::tagPriority));
+            } else {
+                staticAddonDirect
+                        .computeIfAbsent(machine, ignored -> new ArrayList<>())
+                        .add(ingredient);
+            }
+        }
+    }
+
+    void replaceDynamic(String ownerId, String machine, List<Recipe> recipes) {
+        Objects.requireNonNull(ownerId, "ownerId");
+        Objects.requireNonNull(machine, "machine");
+        if (ownerId.isBlank() || machine.isBlank()) {
+            throw new IllegalArgumentException("ownerId and machine must not be blank");
+        }
+        var directList = new ArrayList<Ingredient>();
+        var taggedList = new ArrayList<Ingredient>();
+        if (recipes != null) {
+            for (var recipe : recipes) {
+                if (recipe == null) continue;
+                var ingredient = toIngredient(recipe);
+                if (ingredient.id().startsWith("#")) {
+                    taggedList.add(ingredient);
+                } else {
+                    directList.add(ingredient);
                 }
             }
         }
-        return reference.getOrDefault(machine, Map.of()).get(input);
+        taggedList.sort(Comparator.comparingInt(ProcessingRecipes::tagPriority));
+        synchronized (addonLock) {
+            if (directList.isEmpty()) {
+                var ownerMap = dynamicAddonDirect.get(ownerId);
+                if (ownerMap != null) ownerMap.remove(machine);
+            } else {
+                dynamicAddonDirect
+                        .computeIfAbsent(ownerId, ignored -> new LinkedHashMap<>())
+                        .put(machine, List.copyOf(directList));
+            }
+            if (taggedList.isEmpty()) {
+                var ownerMap = dynamicAddonTagged.get(ownerId);
+                if (ownerMap != null) ownerMap.remove(machine);
+            } else {
+                dynamicAddonTagged
+                        .computeIfAbsent(ownerId, ignored -> new LinkedHashMap<>())
+                        .put(machine, List.copyOf(taggedList));
+            }
+        }
+    }
+
+    void clearDynamic(String ownerId) {
+        if (ownerId == null || ownerId.isBlank()) return;
+        synchronized (addonLock) {
+            dynamicAddonDirect.remove(ownerId);
+            dynamicAddonTagged.remove(ownerId);
+        }
+    }
+
+    void registerFilter(BiPredicate<String, Recipe> filter) {
+        filters.add(Objects.requireNonNull(filter, "filter"));
+    }
+
+    void clearAddonsForTest() {
+        synchronized (addonLock) {
+            staticAddonDirect.clear();
+            staticAddonTagged.clear();
+            dynamicAddonDirect.clear();
+            dynamicAddonTagged.clear();
+        }
+        filters.clear();
+    }
+
+    private static Ingredient toIngredient(Recipe recipe) {
+        return new Ingredient(
+                recipe.input(),
+                recipe.inputCount(),
+                recipe.output(),
+                recipe.outputCount(),
+                recipe.weightedCounts());
+    }
+
+    private boolean allowed(String machine, Recipe recipe) {
+        if (recipe == null) return false;
+        for (var filter : filters) {
+            if (!filter.test(machine, recipe)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    Recipe find(String machine, String input, Predicate<String> matchesTag) {
+        var exact = direct.getOrDefault(machine, Map.of()).get(input);
+        if (allowed(machine, exact)) return exact;
+
+        List<Ingredient> addonDirect = List.of();
+        List<Ingredient> addonTagged = List.of();
+        synchronized (addonLock) {
+            var statD = staticAddonDirect.get(machine);
+            if (statD != null && !statD.isEmpty()) {
+                addonDirect = new ArrayList<>(statD);
+            }
+            for (var ownerMap : dynamicAddonDirect.values()) {
+                var dynD = ownerMap.get(machine);
+                if (dynD != null && !dynD.isEmpty()) {
+                    if (addonDirect.isEmpty()) addonDirect = new ArrayList<>(dynD);
+                    else addonDirect.addAll(dynD);
+                }
+            }
+            if (matchesTag != null) {
+                var statT = staticAddonTagged.get(machine);
+                if (statT != null && !statT.isEmpty()) {
+                    addonTagged = new ArrayList<>(statT);
+                }
+                for (var ownerMap : dynamicAddonTagged.values()) {
+                    var dynT = ownerMap.get(machine);
+                    if (dynT != null && !dynT.isEmpty()) {
+                        if (addonTagged.isEmpty()) addonTagged = new ArrayList<>(dynT);
+                        else addonTagged.addAll(dynT);
+                    }
+                }
+            }
+        }
+
+        for (var ingredient : addonDirect) {
+            if (ingredient.id().equals(input)) {
+                var candidate = ingredient.match(input);
+                if (allowed(machine, candidate)) return candidate;
+            }
+        }
+        if (matchesTag != null) {
+            for (var ingredient : tagged.getOrDefault(machine, List.of())) {
+                if (matchesTagAlias(ingredient.id().substring(1), matchesTag)) {
+                    var candidate = ingredient.match(input);
+                    if (allowed(machine, candidate)) return candidate;
+                }
+            }
+            for (var ingredient : addonTagged) {
+                if (matchesTagAlias(ingredient.id().substring(1), matchesTag)) {
+                    var candidate = ingredient.match(input);
+                    if (allowed(machine, candidate)) return candidate;
+                }
+            }
+        }
+        var ref = reference.getOrDefault(machine, Map.of()).get(input);
+        return allowed(machine, ref) ? ref : null;
     }
 
     static boolean matchesTagAlias(String tag, Predicate<String> matchesTag) {
@@ -280,16 +437,44 @@ final class ProcessingRecipes {
 
     List<Recipe> all(String machine) {
         var list = new ArrayList<Recipe>();
-        list.addAll(direct.getOrDefault(machine, Map.of()).values());
+        for (var recipe : direct.getOrDefault(machine, Map.of()).values()) {
+            if (allowed(machine, recipe)) list.add(recipe);
+        }
         for (var ingredient : tagged.getOrDefault(machine, List.of())) {
-            list.add(
+            var recipe =
                     new Recipe(
                             ingredient.id(),
                             ingredient.count(),
                             ingredient.output(),
                             ingredient.resultSize(),
-                            ingredient.weightedCounts()));
+                            ingredient.weightedCounts());
+            if (allowed(machine, recipe)) list.add(recipe);
+        }
+        synchronized (addonLock) {
+            addAllowedIngredients(machine, staticAddonDirect.get(machine), list);
+            addAllowedIngredients(machine, staticAddonTagged.get(machine), list);
+            for (var ownerMap : dynamicAddonDirect.values()) {
+                addAllowedIngredients(machine, ownerMap.get(machine), list);
+            }
+            for (var ownerMap : dynamicAddonTagged.values()) {
+                addAllowedIngredients(machine, ownerMap.get(machine), list);
+            }
         }
         return List.copyOf(list);
+    }
+
+    private void addAllowedIngredients(
+            String machine, List<Ingredient> source, List<Recipe> target) {
+        if (source == null || source.isEmpty()) return;
+        for (var ingredient : source) {
+            var recipe =
+                    new Recipe(
+                            ingredient.id(),
+                            ingredient.count(),
+                            ingredient.output(),
+                            ingredient.resultSize(),
+                            ingredient.weightedCounts());
+            if (allowed(machine, recipe)) target.add(recipe);
+        }
     }
 }

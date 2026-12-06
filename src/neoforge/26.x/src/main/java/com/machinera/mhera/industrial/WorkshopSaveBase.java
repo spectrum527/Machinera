@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 
 abstract class WorkshopSaveBase extends BlockEntity {
-    record Tanks(Liquid inlet, Liquid outlet, Liquid byproduct) {}
+    record Tanks(Liquid inlet, Liquid outlet, Liquid byproduct, Liquid tertiary) {}
 
     final SnapshotJournal<Tanks> fluidJournal =
             new SnapshotJournal<>() {
@@ -28,7 +29,8 @@ abstract class WorkshopSaveBase extends BlockEntity {
                     return new Tanks(
                             new Liquid(node.inlet.id, node.inlet.amount),
                             new Liquid(node.outlet.id, node.outlet.amount),
-                            new Liquid(node.byproduct.id, node.byproduct.amount));
+                            new Liquid(node.byproduct.id, node.byproduct.amount),
+                            new Liquid(node.tertiary.id, node.tertiary.amount));
                 }
 
                 @Override
@@ -37,6 +39,7 @@ abstract class WorkshopSaveBase extends BlockEntity {
                     node.inlet.restore(snapshot.inlet.id(), snapshot.inlet.amount());
                     node.outlet.restore(snapshot.outlet.id(), snapshot.outlet.amount());
                     node.byproduct.restore(snapshot.byproduct.id(), snapshot.byproduct.amount());
+                    node.tertiary.restore(snapshot.tertiary.id(), snapshot.tertiary.amount());
                 }
             };
 
@@ -108,6 +111,11 @@ abstract class WorkshopSaveBase extends BlockEntity {
         }
         output.putString("mhera_byproduct_fluid", node.byproduct.id);
         output.putInt("mhera_byproduct_amount", node.byproduct.amount);
+        output.putString("mhera_tertiary_fluid", node.tertiary.id);
+        output.putInt("mhera_tertiary_amount", node.tertiary.amount);
+        if (node.kind == WorkshopKind.ELECTROLYZER && !node.faceRouting.isDefault()) {
+            output.putInt("mhera_face_routing", node.faceRouting.pack());
+        }
     }
 
     @Override
@@ -150,6 +158,13 @@ abstract class WorkshopSaveBase extends BlockEntity {
         node.byproduct.restore(
                 input.getStringOr("mhera_byproduct_fluid", ""),
                 input.getIntOr("mhera_byproduct_amount", 0));
+        node.tertiary.restore(
+                input.getStringOr("mhera_tertiary_fluid", ""),
+                input.getIntOr("mhera_tertiary_amount", 0));
+        if (node.kind == WorkshopKind.ELECTROLYZER) {
+            node.faceRouting.unpack(
+                    input.getIntOr("mhera_face_routing", ElectrolyzerFaceRouting.DEFAULT_PACKED));
+        }
     }
 
     @Override

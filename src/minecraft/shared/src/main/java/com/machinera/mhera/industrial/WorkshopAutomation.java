@@ -31,36 +31,48 @@ final class WorkshopAutomation {
     }
 
     static boolean canInstall(WorkshopNode node, ItemStack item) {
-        if (!supported(node.kind)) {
+        return canInstall(node.kind, item);
+    }
+
+    static boolean canInstall(WorkshopKind kind, ItemStack item) {
+        if (!supported(kind)) {
             return false;
-        }
-        if (node.kind == WorkshopKind.ELECTROLYZER) {
-            return acceptsElectrolyzerUpgrade(item);
         }
         return switch (WorkshopPlatform.itemId(item)) {
             case "mhera:fluid_pulling_upgrade" ->
-                    node.kind != WorkshopKind.PUMP && node.inlet.capacity > 0;
-            case "mhera:fluid_ejector_upgrade" -> node.outlet.capacity > 0;
-            case "mhera:redstone_inverter_upgrade" -> node.kind == WorkshopKind.INDUCTION;
-            case "mhera:overclocker_upgrade" -> node.kind != WorkshopKind.INDUCTION;
+                    kind != WorkshopKind.PUMP && kind.inputVolume() > 0;
+            case "mhera:fluid_ejector_upgrade" ->
+                    kind.outputVolume() > 0 || (kind.singleTank() && kind.inputVolume() > 0);
+            case "mhera:redstone_inverter_upgrade" -> kind == WorkshopKind.INDUCTION;
+            case "mhera:overclocker_upgrade" -> kind != WorkshopKind.INDUCTION;
             default -> MachineAutomation.isProcessingUpgrade(item);
         };
     }
 
-    static boolean acceptsElectrolyzerUpgrade(ItemStack item) {
-        return WorkshopPlatform.itemId(item).equals("mhera:fluid_pulling_upgrade");
-    }
-
     static ProcessingUpgrades basic(WorkshopNode node) {
-        return supported(node.kind) && node.kind != WorkshopKind.ELECTROLYZER
+        return supported(node.kind)
                 ? MachineAutomation.installed(stacks(node))
                 : ProcessingUpgrades.NONE;
     }
 
     static ProcessingUpgrades.Stats stats(
             WorkshopNode node, int duration, ProcessingUpgrades upgrades) {
-        int reserve = Math.max(0, node.kind.capacity - duration * node.kind.workingEu);
-        return upgrades.stats(duration, node.kind.workingEu, reserve, node.kind.tier);
+        return stats(node, duration, node.kind.workingEu, upgrades);
+    }
+
+    static ProcessingUpgrades.Stats stats(
+            WorkshopNode node, int duration, int baseEu, ProcessingUpgrades upgrades) {
+        int reserve = Math.max(0, node.kind.capacity - duration * baseEu);
+        if (!supported(node.kind)) {
+            return upgrades.stats(duration, baseEu, reserve, node.kind.tier);
+        }
+        var installed = stacks(node);
+        return upgrades.stats(
+                duration,
+                baseEu,
+                reserve,
+                node.kind.tier,
+                id -> MachineAutomation.countUpgrade(installed, id));
     }
 
     static void tick(WorkshopNode node, ServerLevel level) {
@@ -73,8 +85,9 @@ final class WorkshopAutomation {
         }
         long tick = level.getGameTime();
         boolean washer = node.kind == WorkshopKind.ORE_WASHER;
-        int inputs = node.kind.inputs(node.mode) + (washer ? 1 : 0);
-        int outputs = node.kind.outputSlots() + (washer ? 1 : 0);
+        boolean electrolyzer = node.kind == WorkshopKind.ELECTROLYZER;
+        int inputs = electrolyzer ? 4 : node.kind.inputs(node.mode) + (washer ? 1 : 0);
+        int outputs = electrolyzer ? 4 : node.kind.outputSlots() + (washer ? 1 : 0);
         int inputLane = inputs == 0 ? -1 : Math.floorMod(tick, inputs);
         int outputLane = outputs == 0 ? -1 : Math.floorMod(tick, outputs);
         int feed =
@@ -102,8 +115,7 @@ final class WorkshopAutomation {
             String path = WorkshopPlatform.itemId(upgrade);
             if (path.equals("mhera:fluid_pulling_upgrade")) {
                 fluid(node, level, upgrade, false);
-            } else if (node.kind != WorkshopKind.ELECTROLYZER
-                    && path.equals("mhera:fluid_ejector_upgrade")) {
+            } else if (path.equals("mhera:fluid_ejector_upgrade")) {
                 fluid(node, level, upgrade, true);
             }
         }
@@ -138,9 +150,11 @@ final class WorkshopAutomation {
         for (var side : MachineAutomation.faces(upgrade)) {
             if (!MachineAccess.allowsUpgrade(node, side, eject, true)) continue;
             if (eject) {
-                var tank = node.accessibleOutput(side);
-                if (tank != null) {
-                    WorkshopDevices.push(node, tank, level, side, rate);
+                for (var tank : node.accessibleOutputs(side)) {
+                    if (tank.amount > 0
+                            && WorkshopDevices.push(node, tank, level, side, rate) > 0) {
+                        break;
+                    }
                 }
             } else if (node.exposesIntake(side)) {
                 var adjacent = node.getBlockPos().relative(side);

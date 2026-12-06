@@ -207,7 +207,7 @@ public final class PowerPlatform {
     }
 
     static ItemStack item(String path) {
-        return WorkshopPlatform.stack("mhera:" + path, 1);
+        return WorkshopPlatform.stack(path.indexOf(':') >= 0 ? path : "mhera:" + path, 1);
     }
 
     static int use(ItemStack stack) {

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 30,
   "title": "压缩空气（单元与桶）",
-  "summary": "由压缩机压入通用流体单元的助燃气体（300 K），主要供高炉吹氧冶炼钢锭。",
+  "summary": "压缩机把空气压入通用流体单元后制得的气体（300 K），供高炉配合铁锭或铁粉炼钢。",
   "icon": "mhera:air_cell",
   "tags": [
     "压缩空气单元",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>即可压入空气制得§<item;mhera:air_cell>（流体形态亦对应§<item;mhera:air_bucket>）。压缩空气可供入§<link;mhera:blast_furnace#overview;高炉>将铁锭或铁粉冶炼为§<item;mhera:steel_ingot>（每炉耗时 4,000 刻、消耗 4,000 mB）。"
+          "text": "把空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>可制得§<item;mhera:air_cell>（流体桶形态为§<item;mhera:air_bucket>）。通入§<link;mhera:blast_furnace#overview;高炉>后可配合铁锭或铁粉炼出§<item;mhera:steel_ingot>，每炉耗时 4,000 刻并消耗 4,000 mB 空气；铁矿类原料不能使用空气。"
         },
         {
           "type": "table",
@@ -40,8 +40,8 @@
               "300 K / 500（气体密度 0）"
             ],
             [
-              "核心用途",
-              "供入高炉驱动 4,000 刻铁锭/铁粉炼钢周期（每锭耗 4,000 mB），排空后返还通用流体单元"
+              "用途",
+              "供入高炉配合铁锭或铁粉炼钢（每锭耗 4,000 mB，4,000 刻），用完返还空通用流体单元"
             ]
           ]
         },

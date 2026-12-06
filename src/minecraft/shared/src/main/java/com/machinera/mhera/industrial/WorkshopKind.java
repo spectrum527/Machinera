@@ -244,6 +244,10 @@ enum WorkshopKind {
         return this == ELECTROLYZER || this == STEAM_TURBINE ? outputVolume() : 0;
     }
 
+    int tertiaryVolume() {
+        return this == ELECTROLYZER ? outputVolume() : 0;
+    }
+
     boolean heatSource() {
         return switch (this) {
             case ELECTRIC_HEAT, SOLID_HEAT, FLUID_HEAT, RADIOISOTOPE_HEAT, HEAT_EXCHANGER -> true;

@@ -1,5 +1,7 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.FluidFuelRegistry;
+import com.machinera.mhera.content.ThermalProcessRegistry;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
@@ -101,6 +103,18 @@ public final class WorkshopThermal {
         return WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.HYDROGEN, "c:hydrogen");
     }
 
+    static boolean isBrine(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:brine", "c:brine");
+    }
+
+    static boolean isSodiumHydroxide(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:sodium_hydroxide", "c:sodium_hydroxide");
+    }
+
+    static boolean isChlorine(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, "mhera:chlorine", "c:chlorine");
+    }
+
     static boolean isBlastGas(String fluid) {
         return isAir(fluid) || isOxygen(fluid) || isHydrogen(fluid);
     }
@@ -141,23 +155,39 @@ public final class WorkshopThermal {
                             fluid, "mhera:construction_foam", "c:construction_foam");
             case WorkshopDevices.HYDROGEN -> isHydrogen(fluid);
             case WorkshopDevices.OXYGEN -> isOxygen(fluid);
+            case "mhera:brine" -> isBrine(fluid);
+            case "mhera:sodium_hydroxide" -> isSodiumHydroxide(fluid);
+            case "mhera:chlorine" -> isChlorine(fluid);
             default -> false;
         };
     }
 
     static boolean validFuel(WorkshopKind kind, String fluid) {
-        return isBiogas(fluid)
-                || isCreosote(fluid)
-                || kind == WorkshopKind.FLUID_HEAT && (isLava(fluid) || isPahoehoeLava(fluid));
+        if (fluid == null || fluid.isEmpty()) return false;
+        if (kind == WorkshopKind.FLUID_HEAT) {
+            return FluidFuelRegistry.findFluidHeat(
+                            fluid, tag -> WorkshopPlatform.fluidTagged(fluid, tag))
+                    != null;
+        }
+        return FluidFuelRegistry.findSemifluid(
+                        fluid, tag -> WorkshopPlatform.fluidTagged(fluid, tag))
+                != null;
     }
 
     private static boolean semifluid(WorkshopNode node) {
         node.refillContainers(0, WorkshopInventory.OUTPUT_START);
-        int produced = isBiogas(node.inlet.id) ? 16 : 8;
-        if (node.inlet.amount == 0 || node.energy + produced > node.kind.capacity) {
+        if (node.inlet.amount <= 0) return false;
+        var fuel =
+                FluidFuelRegistry.findSemifluid(
+                        node.inlet.id, tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag));
+        if (fuel == null || node.inlet.amount < fuel.mbPerTick()) {
             return false;
         }
-        node.inlet.drain(1, false);
+        int produced = fuel.euPerTick();
+        if (node.energy + produced > node.kind.capacity) {
+            return false;
+        }
+        node.inlet.drain(fuel.mbPerTick(), false);
         node.energy += produced;
         node.setChanged();
         return true;
@@ -191,7 +221,14 @@ public final class WorkshopThermal {
                         case 6 -> 40;
                         default -> 0;
                     };
-            case FLUID_HEAT -> node.inlet.amount == 0 ? 0 : isBiogas(node.inlet.id) ? 40 : 20;
+            case FLUID_HEAT -> {
+                if (node.inlet.amount <= 0) yield 0;
+                var fuel =
+                        FluidFuelRegistry.findFluidHeat(
+                                node.inlet.id,
+                                tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag));
+                yield fuel == null || node.inlet.amount < fuel.mbPerTick() ? 0 : fuel.huPerTick();
+            }
             case HEAT_EXCHANGER -> {
                 int convertible =
                         isHotCoolant(node.inlet.id)
@@ -215,7 +252,11 @@ public final class WorkshopThermal {
         int offered = Math.max(0, Math.min(maximum, nativeHeat - node.auxiliaryUnits));
         if (offered > 0) {
             if (node.kind == WorkshopKind.FLUID_HEAT && node.auxiliaryUnits == 0) {
-                node.inlet.drain(1, false);
+                var fuel =
+                        FluidFuelRegistry.findFluidHeat(
+                                node.inlet.id,
+                                tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag));
+                node.inlet.drain(fuel == null ? 1 : fuel.mbPerTick(), false);
             }
             node.auxiliaryUnits += offered;
             node.setChanged();
@@ -225,13 +266,27 @@ public final class WorkshopThermal {
 
     private static boolean ferment(WorkshopNode node, ServerLevel level, Direction facing) {
         WorkshopDevices.push(node, node.outlet, level, facing.getOpposite(), 400);
-        if (node.inlet.amount < 20
-                || !isBiomass(node.inlet.id)
-                || node.outlet.fill(BIOGAS, 400, true) != 400) {
+        if (node.inlet.amount <= 0) {
             return false;
         }
-        boolean fertilize = node.cycles == 24;
-        var fertilizer = WorkshopPlatform.stack("mhera:fertilizer", 1);
+        var recipe =
+                ThermalProcessRegistry.findFermenter(
+                        node.inlet.id, tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag));
+        if (recipe == null
+                || node.inlet.amount < recipe.inputMb()
+                || node.outlet.fill(recipe.outputFluid(), recipe.outputMb(), true)
+                        != recipe.outputMb()) {
+            return false;
+        }
+        boolean hasByproduct =
+                !recipe.byproductItemId().isEmpty()
+                        && recipe.byproductCount() > 0
+                        && recipe.byproductIntervalCycles() > 0;
+        boolean fertilize = hasByproduct && node.cycles >= recipe.byproductIntervalCycles() - 1;
+        var fertilizer =
+                fertilize
+                        ? WorkshopPlatform.stack(recipe.byproductItemId(), recipe.byproductCount())
+                        : net.minecraft.world.item.ItemStack.EMPTY;
         if (fertilize && (fertilizer.isEmpty() || !node.canOutputTo(0, fertilizer))) {
             return false;
         }
@@ -240,13 +295,15 @@ public final class WorkshopThermal {
             return false;
         }
         node.heat += obtained;
-        if (node.heat >= 800) {
-            node.heat -= 800;
-            node.inlet.drain(20, false);
-            node.outlet.fill(BIOGAS, 400, false);
-            node.cycles = (node.cycles + 1) % 25;
-            if (fertilize) {
-                node.appendOutput(fertilizer);
+        if (node.heat >= recipe.heatCost()) {
+            node.heat -= recipe.heatCost();
+            node.inlet.drain(recipe.inputMb(), false);
+            node.outlet.fill(recipe.outputFluid(), recipe.outputMb(), false);
+            if (hasByproduct) {
+                node.cycles = (node.cycles + 1) % recipe.byproductIntervalCycles();
+                if (fertilize) {
+                    node.appendOutput(fertilizer);
+                }
             }
         }
         node.setChanged();

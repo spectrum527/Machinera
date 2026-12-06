@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 110,
   "title": "沼气",
-  "summary": "由生物质发酵或催化裂解产出的洁净燃气，供半流质发电机、流体加热机与燃气喷气背包使用。",
+  "summary": "由生物质发酵或催化裂解产出的洁净燃气，可用于半流质发电机与流体加热机，也可供燃气喷气背包和高压火焰喷射器使用。",
   "icon": "mhera:biogas_cell",
   "tags": [
     "沼气",
@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中每 mB 发电 16 EU（1,000 mB 共 16,000 EU），在§<link;mhera:fluid_heat_generator#overview;流体加热机>中提供最高 40 HU/t 出力，同时是燃气§<link;mhera:jetpack#overview;喷气背包>的唯一指定飞行燃料。"
+          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中每 mB 发电 16 EU（1,000 mB 共 16,000 EU），在§<link;mhera:fluid_heat_generator#overview;流体加热机>中提供最高 40 HU/t 出力，同时是燃气§<link;mhera:jetpack#overview;喷气背包>的唯一指定飞行燃料；也可灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（12 mB/t，7.0 格射程，5.0 火焰伤害）。"
         },
         {
           "type": "table",

@@ -46,8 +46,12 @@ final class WorkshopRecipes {
         }
     }
 
-    static List<Recipe> forType(String name) {
+    static List<Recipe> builtinForType(String name) {
         return RECIPES.getOrDefault(name, List.of());
+    }
+
+    static List<Recipe> forType(String name) {
+        return WorkshopRecipeRegistry.internalRecipesFor(name);
     }
 
     static boolean knownMember(String tag, String item) {

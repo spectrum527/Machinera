@@ -1,8 +1,10 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorSpec;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.EnumMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -27,14 +29,15 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class WindRotorRenderer
         implements BlockEntityRenderer<WorkshopNode, WindRotorRenderer.State> {
     private final WindRotorModel model = new WindRotorModel();
-    private final EnumMap<WindRotorMount.Material, RenderType> layers =
-            new EnumMap<>(WindRotorMount.Material.class);
+    private final Map<String, RenderType> layers = new ConcurrentHashMap<>();
 
-    private WindRotorRenderer() {
-        for (var material : WindRotorMount.Material.values()) {
-            var texture = Identifier.fromNamespaceAndPath("mhera", material.texture);
-            layers.put(material, RenderTypes.entityCutoutCull(texture));
-        }
+    private RenderType layerFor(RotorSpec spec) {
+        return layers.computeIfAbsent(
+                spec.itemId() + "|" + spec.texture(),
+                ignored ->
+                        RenderTypes.entityCutoutCull(
+                                Identifier.fromNamespaceAndPath(
+                                        spec.textureNamespace(), spec.texturePath())));
     }
 
     @SubscribeEvent
@@ -57,9 +60,9 @@ public final class WindRotorRenderer
             CrumblingOverlay crumbling) {
         BlockEntityRenderer.super.extractRenderState(node, state, partialTick, camera, crumbling);
         state.kind = node.kind;
-        state.material = WindRotorMount.material(node.visualRotorType());
-        state.angle = model.angle(node, state.material, partialTick);
-        if (state.material != null) {
+        state.spec = WindRotorMount.spec(node.visualRotorType());
+        state.angle = model.angle(node, state.spec, partialTick);
+        if (state.spec != null) {
             state.face = WindRotorMount.face(node);
             var level = node.getLevel();
             if (level != null) {
@@ -75,9 +78,9 @@ public final class WindRotorRenderer
     @Override
     public void submit(
             State state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (state.material == null) return;
-        var parts = model.parts(state.kind, state.material);
-        var layer = layers.get(state.material);
+        if (state.spec == null) return;
+        var parts = model.parts(state.kind, state.spec);
+        var layer = layerFor(state.spec);
 
         pose.pushPose();
         WindRotorModel.translateToHub(pose, state.face);
@@ -112,7 +115,7 @@ public final class WindRotorRenderer
 
     static final class State extends BlockEntityRenderState {
         WorkshopKind kind;
-        WindRotorMount.Material material;
+        RotorSpec spec;
         Direction face;
         float angle;
     }

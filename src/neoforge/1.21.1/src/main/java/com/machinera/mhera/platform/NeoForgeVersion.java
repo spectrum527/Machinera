@@ -88,6 +88,16 @@ public final class NeoForgeVersion {
         return level.dimension().location().toString();
     }
 
+    /** Resolves a registered {@link net.minecraft.sounds.SoundEvent} by full {@code ns:path} ID. */
+    public static net.minecraft.sounds.SoundEvent soundEvent(String fullId) {
+        var key = ResourceLocation.tryParse(fullId);
+        return key == null
+                ? null
+                : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT
+                        .getOptional(key)
+                        .orElse(null);
+    }
+
     static void installPayloadRegistration(
             IEventBus modBus, Dist side, Supplier<NeoForgeNetwork.Bindings> bindings) {
         modBus.addListener(

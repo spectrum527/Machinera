@@ -46,8 +46,8 @@ public final class ChemicalPoolGameTests {
     public static void waterLavaSwitchingAndRatios(GameTestHelper helper) {
         check(
                 helper,
-                ChemicalReactionRecipes.all().size() >= 19,
-                "Expected at least 19 chemical reaction recipes on Forge 1.19.2");
+                ChemicalReactionRecipes.all().size() >= 21,
+                "Expected at least 21 chemical reaction recipes on Forge 1.19.2");
         var level = helper.getLevel();
         var genPos = helper.absolutePos(new BlockPos(0, 2, 0));
         var cablePos = genPos.east();

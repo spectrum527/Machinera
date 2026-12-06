@@ -82,6 +82,11 @@ final class NeoTransport {
                 .orElse(ItemStack.EMPTY);
     }
 
+    static net.minecraft.world.item.Item item(String fullId) {
+        var id = ResourceLocation.tryParse(fullId);
+        return id == null ? null : BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+    }
+
     static boolean hasItemPort(ServerLevel level, BlockPos pos, Direction side) {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side) != null;
     }

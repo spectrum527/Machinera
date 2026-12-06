@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 30,
   "title": "Compressed Air",
-  "summary": "Compressed gas produced from empty Universal Fluid Cells in a Compressor to supply Blast Furnace steelmaking.",
+  "summary": "Compressed gas made from empty Universal Fluid Cells in a Compressor, used in the Blast Furnace with Iron Ingots or Iron Dust.",
   "icon": "mhera:air_cell",
   "tags": [
     "compressed air cell",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compressing an empty §<item;mhera:fluid_cell> inside a §<link;mhera:compressor#overview;Compressor> produces a §<item;mhera:air_cell> (also represented as §<item;mhera:air_bucket>). Compressed Air feeds the §<link;mhera:blast_furnace#overview;Blast Furnace> to smelt Iron Ingots or Iron Dust over a 4,000-tick (4,000 mB) cycle and returns the empty cell afterward."
+          "text": "Compressing an empty §<item;mhera:fluid_cell> in a §<link;mhera:compressor#overview;Compressor> yields a §<item;mhera:air_cell> (fluid form also carried in §<item;mhera:air_bucket>). In the §<link;mhera:blast_furnace#overview;Blast Furnace>, Compressed Air smelts Iron Ingots or Iron Dust in 4,000 ticks (4,000 mB per ingot) and returns the empty cell; iron ores do not accept Air."
         },
         {
           "type": "table",
@@ -40,8 +40,8 @@
               "300 K / 500 (density 0)"
             ],
             [
-              "Primary use",
-              "Oxidizer for Blast Furnace smelting of Iron Ingots and Iron Dust (4,000 mB / 4,000 ticks per ingot)"
+              "Use",
+              "Smelts Iron Ingots and Iron Dust in the Blast Furnace (4,000 mB, 4,000 ticks per ingot)"
             ]
           ]
         },

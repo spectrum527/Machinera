@@ -1,0 +1,72 @@
+{
+  "id": "brine",
+  "category": "fluids_cells",
+  "order": 162,
+  "title": "Brine",
+  "summary": "Saturated mineral salt solution mixed in the Chemical Reaction Pool and electrolyzed via the chlor-alkali process into Sodium Hydroxide, Chlorine, and Hydrogen.",
+  "icon": "mhera:brine_cell",
+  "tags": [
+    "brine",
+    "brine cell",
+    "brine bucket",
+    "chlor-alkali"
+  ],
+  "item_bindings": [
+    "mhera:brine_cell",
+    "mhera:brine_bucket",
+    "mhera:brine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Brine is synthesized in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> by dissolving §<link;mhera:mineral_salt#overview;Mineral Salt> (250 mB Water + 1 salt -> 250 mB Brine) or a Mineral Salt Block (1,000 mB Water + 1 block -> 1,000 mB Brine)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Feeding Brine into an industrial §<link;mhera:electrolyzer#overview;Electrolyzer> runs the 2:1:1 chlor-alkali process: every 200 mB Brine (200 ticks at 32 EU/t) produces 200 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, 100 mB §<link;mhera:chlorine#overview;Chlorine>, and 100 mB §<link;mhera:hydrogen#overview;Hydrogen>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:brine_cell>, §<item;mhera:brine_bucket>"
+            ],
+            [
+              "Density / viscosity / temp",
+              "1,150 / 1,400 / 300 K"
+            ],
+            [
+              "Fluid tag",
+              "#c:brine (#forge:brine on 1.19.2)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Brine containers",
+          "items": [
+            {
+              "item": "mhera:brine_cell"
+            },
+            {
+              "item": "mhera:brine_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

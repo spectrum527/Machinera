@@ -317,19 +317,32 @@ final class WorkshopNative {
     }
 
     static boolean canSupplyContainer(ItemStack item, boolean filling) {
+        if (item.isEmpty()) {
+            return false;
+        }
         var scratch = new net.minecraft.world.SimpleContainer(item.copyWithCount(1));
         var access = ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(scratch), 0);
         var handler = access.getCapability(Capabilities.Fluid.ITEM);
         if (handler == null) {
             return false;
         }
-        boolean full =
-                java.util.stream.IntStream.range(0, handler.size())
-                        .anyMatch(
-                                slot ->
-                                        !handler.getResource(slot).isEmpty()
-                                                && handler.getAmountAsLong(slot) > 0);
-        return full != filling;
+        if (filling) {
+            for (int slot = 0; slot < handler.size(); slot++) {
+                var resource = handler.getResource(slot);
+                long capacity = handler.getCapacityAsLong(slot, resource);
+                long amount = resource.isEmpty() ? 0 : handler.getAmountAsLong(slot);
+                if (capacity > 0 && amount < capacity) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        for (int slot = 0; slot < handler.size(); slot++) {
+            if (!handler.getResource(slot).isEmpty() && handler.getAmountAsLong(slot) > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static ContainerResult fillContainer(WorkshopNode.Tank tank, ItemStack item) {
@@ -439,16 +452,15 @@ final class WorkshopNative {
         public int extract(
                 int slot, FluidResource resource, int amount, TransactionContext transaction) {
             if (resource.isEmpty()
-                    || access.output() == null
-                    || access.output() != access.tank(slot)
+                    || !access.isOutputSlot(slot)
                     || !resource.equals(getResource(slot))) {
                 return 0;
             }
             String id = WorkshopPlatform.fluidId(resource.toStack(1));
-            int drained = access.extract(id, amount, true);
+            int drained = access.extractSlot(slot, id, amount, true);
             if (drained > 0) {
                 access.node().fluidJournal.updateSnapshots(transaction);
-                return access.extract(id, drained, false);
+                return access.extractSlot(slot, id, drained, false);
             }
             return 0;
         }

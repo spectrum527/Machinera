@@ -83,6 +83,12 @@
     ],
     "subtitle": "subtitles.mhera.item.chainsaw.use2"
   },
+  "item.chemical_sprayer.spray": {
+    "sounds": [
+      "mhera:item/chemical_sprayer/spray"
+    ],
+    "subtitle": "subtitles.mhera.item.chemical_sprayer.spray"
+  },
   "item.crowbar.use": {
     "sounds": [
       "mhera:item/crowbar/use"
@@ -118,6 +124,12 @@
       "mhera:item/electric/shutdown"
     ],
     "subtitle": "subtitles.mhera.item.electric.shutdown"
+  },
+  "item.flamethrower.spray": {
+    "sounds": [
+      "mhera:item/flamethrower/spray"
+    ],
+    "subtitle": "subtitles.mhera.item.flamethrower.spray"
   },
   "item.laser.explosive": {
     "sounds": [

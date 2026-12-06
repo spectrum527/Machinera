@@ -67,6 +67,12 @@ final class WorldInteractions {
             int color = CableColors.dye(dye);
             if (color < 0) return false;
             boolean painted = WorldNative.paintCable(level, pos, state, color);
+            if (!painted && state.getBlock() instanceof PaintableTarget target) {
+                painted = target.paint(level, pos, state, face, player, color);
+            }
+            if (!painted && level.getBlockEntity(pos) instanceof PaintableTarget target) {
+                painted = target.paint(level, pos, state, face, player, color);
+            }
             if (!painted
                     && (state.getBlock() instanceof WorldBlocks.PaintedWall
                             || state.getBlock() instanceof ObscuredWall)) {

@@ -44,10 +44,12 @@ final class ClientMachineAudio {
         if (player == null
                 || player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)
                         > 32 * 32) return;
-        String path = IndustrialSounds.loop(SoundPlatform.blockPath(state));
+        String path = IndustrialSounds.loop(SoundPlatform.blockId(state));
         if (path != null) {
+            var sound = SoundPlatform.event(path);
+            if (sound == null) return;
             current = level;
-            var loop = new Loop(level, pos.immutable(), state, path);
+            var loop = new Loop(level, pos.immutable(), state, sound);
             PLAYING.put(pos.immutable(), loop);
             Minecraft.getInstance().getSoundManager().play(loop);
         }
@@ -58,11 +60,8 @@ final class ClientMachineAudio {
         final BlockPos pos;
         final BlockState initial;
 
-        Loop(Level world, BlockPos pos, BlockState state, String path) {
-            super(
-                    SoundPlatform.event(path),
-                    SoundSource.BLOCKS,
-                    SoundInstance.createUnseededRandom());
+        Loop(Level world, BlockPos pos, BlockState state, net.minecraft.sounds.SoundEvent sound) {
+            super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
             this.world = world;
             this.pos = pos;
             this.initial = state;

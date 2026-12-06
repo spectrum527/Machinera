@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 120,
   "title": "Creosote",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "Coal-tar liquid from Coke Kilns used for Semifluid power, fluid heat, rubber vulcanization, and the High-Pressure Flamethrower.",
   "icon": "mhera:creosote_cell",
   "tags": [
     "creosote",
@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Generates 8 EU/mB in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, supplies 20 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and vulcanizes Sticky Resin with Sulfur Dust into 4x Rubber."
+          "text": "Generates 8 EU/mB in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, supplies 20 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and vulcanizes Sticky Resin with Sulfur Dust into 4x Rubber. It also fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (15 mB/t, 6.5-block range, 5.5 fire damage, 8 s ignite)."
         },
         {
           "type": "table",

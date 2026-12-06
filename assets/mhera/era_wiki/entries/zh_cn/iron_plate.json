@@ -56,6 +56,11 @@
               "成型与压密",
               "铁锭碾压成板；9 板压制致密板；1 板碾压 2 外壳",
               "§<item;mhera:iron_plate> / §<item;mhera:dense_iron_plate> / §<item;mhera:iron_casing>"
+            ],
+            [
+              "高炉炼钢",
+              "粉碎铁矿石配 200 mB 氢气（200 刻）；纯净的粉碎铁矿石配 150 mB 氢气（150 刻）；铁粉配 4,000 mB 空气（4,000 刻）或 800 mB 氧气（800 刻）",
+              "§<item;mhera:steel_ingot> ×1 + §<item;mhera:slag> ×1"
             ]
           ]
         },

@@ -3,12 +3,13 @@
   "category": "fluids_cells",
   "order": 160,
   "title": "Oxygen and Electrolyzed Water Cell",
-  "summary": "Top-port Oxygen gas from the fluid Electrolyzer alongside reversible Electrolyzed Water Cells used with adjacent storage units.",
+  "summary": "Industrial Oxygen from 2:1 water electrolysis alongside reversible Electrolyzed Water Cells used with the Electrolytic Storage Unit.",
   "icon": "mhera:oxygen_cell",
   "tags": [
     "oxygen",
     "electrolyzed water cell",
-    "electrolyzer"
+    "electrolyzer",
+    "electrolytic storage unit"
   ],
   "item_bindings": [
     "mhera:oxygen_cell",
@@ -23,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The modern fluid §<link;mhera:electrolyzer#overview;Electrolyzer> splits 40 mB Water into 26 mB Hydrogen (bottom) and 13 mB Oxygen (top, carried in §<item;mhera:oxygen_cell> and §<item;mhera:oxygen_bucket>). Meanwhile, the classic Electrolyzer exchanges energy with an adjacent storage block, spending 20,000 EU to convert a §<item;mhera:water_cell> into an §<item;mhera:electrolyzed_water_cell> and returning 18,000 EU when reversed."
+          "text": "The industrial §<link;mhera:electrolyzer#overview;Electrolyzer> splits 40 mB Water at an exact 2:1 ratio into 40 mB Hydrogen and 20 mB Oxygen (pushed from the top face by default, reconfigurable via 6-face routing, carried in §<item;mhera:oxygen_cell> and §<item;mhera:oxygen_bucket>). The §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit> exchanges energy with an adjacent storage block, spending 20,000 EU to convert a §<item;mhera:water_cell> into an §<item;mhera:electrolyzed_water_cell> and returning 18,000 EU when reversed."
         },
         {
           "type": "table",
@@ -34,11 +35,11 @@
           "rows": [
             [
               "§<item;mhera:oxygen_cell> / Bucket",
-              "Accelerates §<link;mhera:blast_furnace#overview;Blast Furnace> smelting of Iron Ingots and Iron Dust (800 ticks / 800 mB per ingot), and feeds Chemical Reaction Pool distilled water/steam synthesis, catalytic Biogas cracking, and slag leaching"
+              "Smelts Iron Ingots and Iron Dust in the §<link;mhera:blast_furnace#overview;Blast Furnace> (800 ticks, 800 mB per ingot), and feeds Chemical Reaction Pool synthesis of Distilled Water or Steam, Biogas cracking, and slag leaching"
             ],
             [
               "§<item;mhera:electrolyzed_water_cell>",
-              "Reversible 20,000 EU / 18,000 EU chemical buffer for classic Electrolyzers; empties in an Extractor"
+              "Reversible 20,000 EU / 18,000 EU chemical buffer for the §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>; empties in an Extractor"
             ]
           ]
         },

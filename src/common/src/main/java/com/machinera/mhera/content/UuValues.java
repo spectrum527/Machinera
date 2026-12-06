@@ -3,6 +3,9 @@ package com.machinera.mhera.content;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
 /**
@@ -81,22 +84,114 @@ public final class UuValues {
                     new TagAssembly("c:stones", 1, 16),
                     new TagAssembly("c:cobblestones", 1, 16));
 
+    private static final Map<String, Integer> ADDON_EXACT_SCAN_COSTS = new ConcurrentHashMap<>();
+    private static final List<TagCost> ADDON_TAG_SCAN_COSTS = new CopyOnWriteArrayList<>();
+    private static final Map<String, AssemblyRecipe> ADDON_EXACT_ASSEMBLY =
+            new ConcurrentHashMap<>();
+    private static final List<String> ADDON_ASSEMBLY_ORDER = new CopyOnWriteArrayList<>();
+    private static final List<TagAssembly> ADDON_TAG_ASSEMBLY = new CopyOnWriteArrayList<>();
+
     private UuValues() {}
 
     /**
+     * Registers or updates a UU-Matter scan/replication cost in microliters for an exact item ID.
+     */
+    public static void registerScanCost(String itemId, int microliters) {
+        if (itemId == null || itemId.isBlank() || microliters <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid UU scan cost: itemId=" + itemId + ", microliters=" + microliters);
+        }
+        ADDON_EXACT_SCAN_COSTS.put(itemId.trim(), microliters);
+    }
+
+    /** Registers a fallback UU-Matter scan/replication cost in microliters for an item tag. */
+    public static void registerTagScanCost(String tag, int microliters) {
+        String normalized = normalizeTag(tag);
+        if (normalized.isEmpty() || microliters <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid UU tag scan cost: tag=" + tag + ", microliters=" + microliters);
+        }
+        ADDON_TAG_SCAN_COSTS.add(new TagCost(normalized, microliters));
+    }
+
+    /** Registers a UU Assembly Bench recipe mapping a template item and UU cost to an output. */
+    public static void registerAssemblyRecipe(
+            String templateId, int uuCost, String outputId, int outputCount) {
+        registerAssemblyRecipe(new AssemblyRecipe(templateId, uuCost, outputId, outputCount));
+    }
+
+    /** Registers a UU Assembly Bench recipe. */
+    public static void registerAssemblyRecipe(AssemblyRecipe recipe) {
+        Objects.requireNonNull(recipe, "recipe");
+        if (recipe.templateId() == null
+                || recipe.templateId().isBlank()
+                || recipe.outputId() == null
+                || recipe.outputId().isBlank()
+                || recipe.uuCost() <= 0
+                || recipe.outputCount() <= 0) {
+            throw new IllegalArgumentException("Invalid UU assembly recipe: " + recipe);
+        }
+        if (!ADDON_EXACT_ASSEMBLY.containsKey(recipe.templateId())) {
+            ADDON_ASSEMBLY_ORDER.add(recipe.templateId());
+        }
+        ADDON_EXACT_ASSEMBLY.put(recipe.templateId(), recipe);
+    }
+
+    /**
+     * Registers a tag-based UU Assembly Bench fallback producing the placed template item itself.
+     */
+    public static void registerTagAssembly(String tag, int uuCost, int outputCount) {
+        String normalized = normalizeTag(tag);
+        if (normalized.isEmpty() || uuCost <= 0 || outputCount <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid UU tag assembly: tag="
+                            + tag
+                            + ", uuCost="
+                            + uuCost
+                            + ", outputCount="
+                            + outputCount);
+        }
+        ADDON_TAG_ASSEMBLY.add(new TagAssembly(normalized, uuCost, outputCount));
+    }
+
+    private static String normalizeTag(String tag) {
+        if (tag == null) return "";
+        String trimmed = tag.trim();
+        return trimmed.startsWith("#") ? trimmed.substring(1) : trimmed;
+    }
+
+    /** Clears addon UU scan/assembly entries; intended strictly for isolated unit tests. */
+    public static void clearAddonsForTest() {
+        ADDON_EXACT_SCAN_COSTS.clear();
+        ADDON_TAG_SCAN_COSTS.clear();
+        ADDON_EXACT_ASSEMBLY.clear();
+        ADDON_ASSEMBLY_ORDER.clear();
+        ADDON_TAG_ASSEMBLY.clear();
+    }
+
+    /**
      * Resolves the UU-Matter scan/replication cost in microliters for {@code itemId}, checking
-     * built-in exact items first and falling back to common-tag equivalence when {@code matchesTag}
-     * is supplied.
+     * addon and built-in exact items first and falling back to common-tag equivalence when {@code
+     * matchesTag} is supplied.
      */
     public static int scanCostMicroliters(String itemId, Predicate<String> matchesTag) {
         if (itemId == null || itemId.isEmpty()) {
             return 0;
+        }
+        Integer addonExact = ADDON_EXACT_SCAN_COSTS.get(itemId);
+        if (addonExact != null) {
+            return addonExact;
         }
         Integer exact = EXACT_SCAN_COSTS.get(itemId);
         if (exact != null) {
             return exact;
         }
         if (matchesTag != null) {
+            for (var entry : ADDON_TAG_SCAN_COSTS) {
+                if (ProcessingMachine.matchesTagAlias(entry.tag(), matchesTag)) {
+                    return entry.microliters();
+                }
+            }
             for (var entry : TAG_SCAN_COSTS) {
                 if (ProcessingMachine.matchesTagAlias(entry.tag(), matchesTag)) {
                     return entry.microliters();
@@ -107,18 +202,29 @@ public final class UuValues {
     }
 
     /**
-     * Resolves the UU Assembly Bench recipe for a template item, checking exact templates first and
-     * falling back to common-tag equivalents (producing the placed template item itself).
+     * Resolves the UU Assembly Bench recipe for a template item, checking addon and built-in exact
+     * templates first and falling back to common-tag equivalents (producing the placed template
+     * item itself).
      */
     public static AssemblyRecipe assemblyRecipe(String templateId, Predicate<String> matchesTag) {
         if (templateId == null || templateId.isEmpty()) {
             return null;
+        }
+        var addonExact = ADDON_EXACT_ASSEMBLY.get(templateId);
+        if (addonExact != null) {
+            return addonExact;
         }
         var exact = EXACT_ASSEMBLY.get(templateId);
         if (exact != null) {
             return exact;
         }
         if (matchesTag != null) {
+            for (var entry : ADDON_TAG_ASSEMBLY) {
+                if (ProcessingMachine.matchesTagAlias(entry.tag(), matchesTag)) {
+                    return new AssemblyRecipe(
+                            templateId, entry.uuCost(), templateId, entry.outputCount());
+                }
+            }
             for (var entry : TAG_ASSEMBLY) {
                 if (ProcessingMachine.matchesTagAlias(entry.tag(), matchesTag)) {
                     return new AssemblyRecipe(
@@ -129,9 +235,16 @@ public final class UuValues {
         return null;
     }
 
-    /** Returns all canonical UU Assembly Bench recipes in display order. */
+    /** Returns all canonical and addon UU Assembly Bench recipes in display order. */
     public static List<AssemblyRecipe> allAssemblyRecipes() {
-        return List.copyOf(EXACT_ASSEMBLY.values());
+        var merged = new LinkedHashMap<String, AssemblyRecipe>(EXACT_ASSEMBLY);
+        for (String id : ADDON_ASSEMBLY_ORDER) {
+            var recipe = ADDON_EXACT_ASSEMBLY.get(id);
+            if (recipe != null) {
+                merged.put(id, recipe);
+            }
+        }
+        return List.copyOf(merged.values());
     }
 
     private static Map<String, Integer> exactScanCosts() {

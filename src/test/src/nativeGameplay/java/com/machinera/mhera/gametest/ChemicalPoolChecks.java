@@ -101,7 +101,7 @@ final class ChemicalPoolChecks {
 
     private void setupStandaloneWrite(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
-        check("chem-builtin-19-loaded", ChemicalReactionRecipes.all().size() == 19);
+        check("chem-builtin-21-loaded", ChemicalReactionRecipes.all().size() == 21);
 
         // Scene 1: Real EU power line (Generator -> Insulated Copper Cable -> Chemical Reaction
         // Pool)
@@ -297,8 +297,8 @@ final class ChemicalPoolChecks {
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         check("ecolera-mod-loaded", ModList.get().isLoaded("ecera"));
         check(
-                "ecolera-34-recipes-loaded",
-                ChemicalReactionRecipes.all().size() == 34
+                "ecolera-36-recipes-loaded",
+                ChemicalReactionRecipes.all().size() == 36
                         && ChemicalReactionRecipes.byId(
                                         "ecera:chemical_reaction/sabatier_methanation")
                                 != null

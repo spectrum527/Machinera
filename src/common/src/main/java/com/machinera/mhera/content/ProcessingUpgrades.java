@@ -16,24 +16,48 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
 
     /** Reads upgrade counts from a host inventory by qualified item ID. */
     public static ProcessingUpgrades count(ToIntFunction<String> total) {
-        return new ProcessingUpgrades(
-                total.applyAsInt("mhera:overclocker_upgrade"),
-                total.applyAsInt("mhera:transformer_upgrade"),
-                total.applyAsInt("mhera:energy_storage_upgrade"));
+        int overclockers = total.applyAsInt(UpgradeIds.OVERCLOCKER);
+        int transformers = total.applyAsInt(UpgradeIds.TRANSFORMER);
+        int storage = total.applyAsInt(UpgradeIds.ENERGY_STORAGE);
+        for (var spec : UpgradeRegistry.all()) {
+            if (spec.overclockerEquivalent() == 0
+                    && spec.transformerEquivalent() == 0
+                    && spec.storageEquivalent() == 0) {
+                continue;
+            }
+            int installed = Math.max(0, total.applyAsInt(spec.itemId()));
+            if (installed > 0) {
+                overclockers = saturatedAdd(overclockers, installed, spec.overclockerEquivalent());
+                transformers = saturatedAdd(transformers, installed, spec.transformerEquivalent());
+                storage = saturatedAdd(storage, installed, spec.storageEquivalent());
+            }
+        }
+        return new ProcessingUpgrades(overclockers, transformers, storage);
+    }
+
+    private static int saturatedAdd(int current, int count, int weight) {
+        if (weight <= 0 || count <= 0) {
+            return current;
+        }
+        long sum = (long) current + (long) count * weight;
+        return sum > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) sum;
     }
 
     /** Whether a basic single-item electric processor accepts this upgrade type. */
     public static boolean accepts(String id) {
+        if (id == null || id.isEmpty()) {
+            return false;
+        }
         return switch (id) {
-            case "mhera:overclocker_upgrade",
-                    "mhera:transformer_upgrade",
-                    "mhera:energy_storage_upgrade",
-                    "mhera:ejector_upgrade",
-                    "mhera:advanced_ejector_upgrade",
-                    "mhera:pulling_upgrade",
-                    "mhera:advanced_pulling_upgrade" ->
+            case UpgradeIds.OVERCLOCKER,
+                    UpgradeIds.TRANSFORMER,
+                    UpgradeIds.ENERGY_STORAGE,
+                    UpgradeIds.EJECTOR,
+                    UpgradeIds.ADVANCED_EJECTOR,
+                    UpgradeIds.PULLING,
+                    UpgradeIds.ADVANCED_PULLING ->
                     true;
-            default -> false;
+            default -> UpgradeRegistry.isProcessingUpgrade(id);
         };
     }
 
@@ -53,6 +77,16 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
                                 Integer.MAX_VALUE,
                                 reserve + 10_000L * storage + (long) duration * energy);
         return new Stats(duration, energy, capacity, operations, tier + transformers);
+    }
+
+    /**
+     * Computes operating statistics and applies any registered {@link UpgradeRegistry} custom
+     * modifiers present in {@code total}.
+     */
+    public Stats stats(
+            int baseDuration, int baseEnergy, int reserve, int tier, ToIntFunction<String> total) {
+        Stats base = stats(baseDuration, baseEnergy, reserve, tier);
+        return UpgradeRegistry.applyModifiers(base, total, baseDuration, baseEnergy, reserve, tier);
     }
 
     /** Convert paid progress from an old operating length to a new operating length. */
