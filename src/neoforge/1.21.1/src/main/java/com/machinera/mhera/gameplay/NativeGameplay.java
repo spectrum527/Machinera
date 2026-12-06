@@ -68,6 +68,15 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class NativeGameplay {
     private NativeGameplay() {}
 
+    private static final TagKey<Block> CABLE_CONNECTABLE =
+            TagKey.create(
+                    Registries.BLOCK,
+                    ResourceLocation.fromNamespaceAndPath("mhera", "cable_connectable"));
+
+    static boolean isCableConnectableTag(BlockState state) {
+        return state.is(CABLE_CONNECTABLE);
+    }
+
     static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> packetType(String path) {
         return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("mhera", path));
     }

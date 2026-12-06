@@ -44,7 +44,7 @@
             ],
             [
               "Full-suit protection",
-              "Blocks nuclear radiation and cancels fire, magma block, and lightning damage"
+              "Blocks nuclear radiation, fire, magma block, and lightning damage; blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> Chlorine completely and cuts Sodium Hydroxide damage to 25% without Blindness"
             ]
           ]
         },
@@ -63,7 +63,7 @@
           "type": "callout",
           "style": "danger",
           "title": "All four slots must stay equipped",
-          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation immunity immediately."
+          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation and chemical protection immediately."
         }
       ]
     }

@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UuValues;
 import com.machinera.mhera.power.WorldPowerStorage;
 import net.minecraft.core.Direction;
@@ -36,28 +37,32 @@ final class WorkshopMatter {
     private static boolean classicElectrolyzer(
             WorkshopNode node, ServerLevel level, Direction direction) {
         var pos = node.getBlockPos().relative(direction);
-        String inputId = node.mode == 0 ? "mhera:water_cell" : "mhera:electrolyzed_water_cell";
         var input = node.inventory.getItem(0);
-        if (!WorkshopPlatform.itemId(input).equals(inputId)) {
+        var recipe =
+                input.isEmpty()
+                        ? null
+                        : ThermalProcessRegistry.findClassicElectrolyzer(
+                                node.mode != 0, WorkshopPlatform.itemId(input));
+        if (recipe == null) {
             if (node.progress != 0) {
                 node.progress = 0;
                 node.setChanged();
             }
             return false;
         }
-        var result =
-                WorkshopPlatform.stack(
-                        node.mode == 0 ? "mhera:electrolyzed_water_cell" : "mhera:water_cell", 1);
-        if (!node.canOutputTo(0, result)
+        var result = WorkshopPlatform.stack(recipe.outputItemId(), 1);
+        if (result.isEmpty()
+                || !node.canOutputTo(0, result)
                 || !level.hasChunkAt(pos)
                 || !(level.getBlockEntity(pos) instanceof WorldPowerStorage storage)) {
             return false;
         }
-        int delta = node.mode == 0 ? -20_000 : 18_000;
+        int delta = recipe.energyDeltaEu();
         if (!storage.exchangeStoredEnergy(delta, true)) {
             return false;
         }
-        if (++node.progress >= node.kind.duration) {
+        int duration = recipe.durationTicks() > 0 ? recipe.durationTicks() : node.kind.duration;
+        if (++node.progress >= duration) {
             storage.exchangeStoredEnergy(delta, false);
             node.inventory.removeItem(0, 1);
             node.appendOutput(result);
@@ -68,11 +73,7 @@ final class WorkshopMatter {
     }
 
     static int scrap(String id) {
-        return switch (id) {
-            case "mhera:scrap" -> 150000;
-            case "mhera:scrap_box" -> 1350000;
-            default -> 0;
-        };
+        return ThermalProcessRegistry.amplifierValue(id);
     }
 
     static void applyAmplifier(WorkshopNode node, double received) {

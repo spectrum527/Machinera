@@ -375,9 +375,21 @@ public final class WorkshopPlatform {
         return WorkshopNative.hasExternalFluidPort(level, pos, side);
     }
 
-    static int pushFluid(
+    public static int pushFluid(
             ServerLevel level, BlockPos pos, Direction side, String fluid, int amount) {
         return WorkshopNative.pushFluid(level, pos, side, fluid, amount);
+    }
+
+    public static com.machinera.mhera.world.MachineAutomation.FluidTransfer pullFluidTransfer(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            String fluid,
+            int amount,
+            boolean simulate) {
+        var liquid = pullFluid(level, pos, side, fluid, amount, simulate);
+        return new com.machinera.mhera.world.MachineAutomation.FluidTransfer(
+                liquid.id(), liquid.amount());
     }
 
     static Liquid pullFluid(

@@ -1,13 +1,22 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectricHeaterPhysics;
+import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
+import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.PowerOutputProvider;
+import com.machinera.mhera.power.RotorRegistry;
+import com.machinera.mhera.power.WindMeterTarget;
 import com.machinera.mhera.power.WorldEnergy;
+import com.machinera.mhera.power.WorldHeatSource;
+import com.machinera.mhera.power.WorldKineticSource;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -18,6 +27,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,6 +43,11 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class WorkshopNode extends WorkshopSaveBase
         implements com.machinera.mhera.access.MachineAccessTarget,
                 WorldPowerPort,
+                WorldHeatSource,
+                WorldKineticSource,
+                WindMeterTarget,
+                FluidContentsProvider,
+                PowerOutputProvider,
                 EuBuffer,
                 MenuProvider {
     private static final int BLAST_FURNACE_WORK_HEAT = 50_000;
@@ -43,6 +58,8 @@ public final class WorkshopNode extends WorkshopSaveBase
     final Tank inlet;
     final Tank outlet;
     final Tank byproduct;
+    final Tank tertiary;
+    final ElectrolyzerFaceRouting faceRouting = new ElectrolyzerFaceRouting();
     double energy;
     int heat;
     int heatFuelTicks;
@@ -90,6 +107,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                         kind == WorkshopKind.ELECTROLYZER || kind == WorkshopKind.STEAM_TURBINE
                                 ? kind.outputVolume()
                                 : 0);
+        tertiary = new Tank(kind.tertiaryVolume());
     }
 
     void tick(ServerLevel level) {
@@ -104,6 +122,11 @@ public final class WorkshopNode extends WorkshopSaveBase
             refillContainers(WorkshopInventory.AUX_SLOT, WorkshopInventory.RETURN_SLOT);
         } else if (kind == WorkshopKind.PUMP) {
             transferContainer(0, WorkshopInventory.OUTPUT_START, true);
+        } else if (kind == WorkshopKind.ELECTROLYZER) {
+            refillContainers(0, WorkshopInventory.OUTPUT_START);
+            fillFromTank(outlet, 1, WorkshopInventory.OUTPUT_START + 1);
+            fillFromTank(byproduct, 2, WorkshopInventory.OUTPUT_START + 2);
+            fillFromTank(tertiary, 3, WorkshopInventory.OUTPUT_START + 3);
         }
         if (kind == WorkshopKind.SOLID_HEAT) {
             clearStaleDeliveredHeat();
@@ -350,12 +373,8 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     int bladeHardness() {
-        return switch (WorkshopPlatform.itemId(inventory.getItem(WorkshopInventory.AUX_SLOT))) {
-            case "mhera:iron_cutting_blade" -> 3;
-            case "mhera:steel_cutting_blade" -> 6;
-            case "mhera:diamond_cutting_blade" -> 9;
-            default -> 0;
-        };
+        return WorkshopRecipeRegistry.bladeHardness(
+                WorkshopPlatform.itemId(inventory.getItem(WorkshopInventory.AUX_SLOT)));
     }
 
     void cycleMode() {
@@ -424,6 +443,168 @@ public final class WorkshopNode extends WorkshopSaveBase
         return true;
     }
 
+    void fillFromTank(Tank tank, int inputSlot, int returnSlot) {
+        if (tank == null || tank.amount <= 0) {
+            return;
+        }
+        for (int queued = inventory.getItem(inputSlot).getCount();
+                queued > 0 && tank.amount > 0;
+                queued--) {
+            if (!fillSingleFromTank(tank, inputSlot, returnSlot)) {
+                return;
+            }
+        }
+    }
+
+    private boolean fillSingleFromTank(Tank tank, int inputSlot, int returnSlot) {
+        var input = inventory.getItem(inputSlot);
+        if (input.isEmpty() || tank.amount <= 0) {
+            return false;
+        }
+        var moved = WorkshopPlatform.fillContainer(tank, input);
+        if (moved == null || moved.stack().isEmpty()) {
+            return false;
+        }
+        int amount = moved.liquid().amount();
+        String fluid = moved.liquid().id();
+        if (amount <= 0 || !tank.has(fluid, amount)) {
+            return false;
+        }
+        var result = moved.stack();
+        boolean stillNeedsMore = canAcceptMoreFluid(result, fluid);
+        if (stillNeedsMore) {
+            // Keep stackable cells waiting for a full batch; top up unstackable containers in-place
+            // until full so partially filled items never jam the output slot.
+            if (input.getCount() != 1 || input.getMaxStackSize() != 1) {
+                return false;
+            }
+            tank.drain(amount, false);
+            inventory.setItem(inputSlot, result);
+            setChanged();
+            return false;
+        }
+        var previous = inventory.getItem(returnSlot);
+        if (!previous.isEmpty()
+                && (!WorkshopPlatform.sameItem(previous, result)
+                        || previous.getCount() + result.getCount() > previous.getMaxStackSize())) {
+            return false;
+        }
+        tank.drain(amount, false);
+        inventory.removeItem(inputSlot, 1);
+        if (previous.isEmpty()) {
+            inventory.setItem(returnSlot, result);
+        } else {
+            previous.grow(result.getCount());
+        }
+        setChanged();
+        return true;
+    }
+
+    private static boolean canAcceptMoreFluid(ItemStack stack, String fluidId) {
+        if (!WorkshopPlatform.canSupplyContainer(stack, true)) {
+            return false;
+        }
+        var probe = new Tank(WorkshopCells.VOLUME);
+        probe.fill(fluidId, WorkshopCells.VOLUME, false);
+        return WorkshopPlatform.fillContainer(probe, stack) != null;
+    }
+
+    int relativeFace(Direction worldSide) {
+        if (worldSide == null) {
+            return -1;
+        }
+        var front = WorkshopBlock.direction(getBlockState());
+        for (int face = 0; face < ElectrolyzerFaceRouting.FACE_COUNT; face++) {
+            if (MachineAccess.worldSide(front, face) == worldSide) {
+                return face;
+            }
+        }
+        return -1;
+    }
+
+    Tank electrolyzerTank(int index) {
+        return switch (index) {
+            case 0 -> inlet;
+            case 1 -> outlet;
+            case 2 -> byproduct;
+            case 3 -> tertiary;
+            default -> null;
+        };
+    }
+
+    Tank electrolyzerProductTank(int productSlot) {
+        return switch (productSlot) {
+            case 0 -> outlet;
+            case 1 -> byproduct;
+            case 2 -> tertiary;
+            default -> null;
+        };
+    }
+
+    boolean interactElectrolyzerTank(Player player, int tankIndex, boolean dump) {
+        if (kind != WorkshopKind.ELECTROLYZER || !(player instanceof ServerPlayer serverPlayer)) {
+            return false;
+        }
+        var tank = electrolyzerTank(tankIndex);
+        if (tank == null || tank.capacity <= 0) {
+            return false;
+        }
+        if (dump) {
+            if (tank.amount > 0) {
+                tank.drain(tank.amount, false);
+                if (tankIndex == 0) {
+                    resetProgress();
+                }
+                setChanged();
+            }
+            return true;
+        }
+        var carried = serverPlayer.containerMenu.getCarried();
+        if (carried.isEmpty()) {
+            return false;
+        }
+        var single = carried.copy();
+        single.setCount(1);
+        if (tankIndex == 0) {
+            var drained = WorkshopPlatform.drainWholeContainer(inlet, single);
+            if (drained != null
+                    && drained.liquid().amount() > 0
+                    && receiveFluid(drained.liquid().id(), drained.liquid().amount(), true)
+                            == drained.liquid().amount()) {
+                inlet.fill(drained.liquid().id(), drained.liquid().amount(), false);
+                applyCarriedContainerResult(serverPlayer, carried, drained.stack());
+                setChanged();
+                return true;
+            }
+        }
+        if (tank.amount > 0) {
+            var filled = WorkshopPlatform.fillContainer(tank, single);
+            if (filled != null && filled.liquid().amount() > 0) {
+                tank.drain(filled.liquid().amount(), false);
+                applyCarriedContainerResult(serverPlayer, carried, filled.stack());
+                setChanged();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void applyCarriedContainerResult(
+            ServerPlayer player, ItemStack carried, ItemStack remainder) {
+        if (player.getAbilities().instabuild) {
+            return;
+        }
+        if (carried.getCount() == 1) {
+            player.containerMenu.setCarried(remainder);
+        } else {
+            carried.shrink(1);
+            if (!remainder.isEmpty() && !player.getInventory().add(remainder)) {
+                player.drop(remainder, false);
+            }
+        }
+        player.containerMenu.broadcastChanges();
+    }
+
     String modeKey() {
         return "gui.mhera.workshop." + kind.path + "." + mode;
     }
@@ -464,22 +645,66 @@ public final class WorkshopNode extends WorkshopSaveBase
             case FLUID_REGULATOR -> side != direction;
             case FLUID_DISTRIBUTOR -> (side == direction) == (mode == 0);
             case WEIGHTED_DISTRIBUTOR -> side == direction;
-            case ELECTROLYZER -> side.getAxis().isHorizontal();
+            case ELECTROLYZER -> faceRouting.allowsInput(relativeFace(side));
             default -> inlet.capacity > 0;
         };
     }
 
+    List<Tank> accessibleOutputs(Direction side) {
+        if (outlet.capacity == 0) {
+            return List.of();
+        }
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            if (side == null) {
+                return List.of(outlet, byproduct, tertiary);
+            }
+            int slot = faceRouting.outputSlot(relativeFace(side));
+            return switch (slot) {
+                case 0 -> List.of(outlet);
+                case 1 -> List.of(byproduct);
+                case 2 -> List.of(tertiary);
+                case ElectrolyzerFaceRouting.ANY_OUTPUT_SLOT ->
+                        List.of(outlet, byproduct, tertiary);
+                default -> List.of();
+            };
+        }
+        var single = accessibleOutputTank(side, "");
+        return single == null ? List.of() : List.of(single);
+    }
+
     Tank accessibleOutput(Direction side) {
+        return accessibleOutputTank(side, "");
+    }
+
+    Tank accessibleOutputTank(Direction side, String expected) {
         if (outlet.capacity == 0) {
             return null;
+        }
+        if (kind == WorkshopKind.ELECTROLYZER) {
+            var candidates = accessibleOutputs(side);
+            if (candidates.isEmpty()) {
+                return null;
+            }
+            if (expected != null && !expected.isEmpty()) {
+                for (var tank : candidates) {
+                    if (tank.amount > 0 && tank.id.equals(expected)) {
+                        return tank;
+                    }
+                }
+                return null;
+            }
+            for (var tank : candidates) {
+                if (tank.amount > 0) {
+                    return tank;
+                }
+            }
+            return candidates.get(0);
         }
         if (side == null) {
             return outlet;
         }
         Direction direction = WorkshopBlock.direction(getBlockState());
         return switch (kind) {
-            case ELECTROLYZER ->
-                    side == Direction.UP ? byproduct : side == Direction.DOWN ? outlet : null;
             case FLUID_DISTRIBUTOR -> (side != direction) == (mode == 0) ? outlet : null;
             case WEIGHTED_DISTRIBUTOR -> side != direction ? outlet : null;
             case PUMP -> side == direction ? null : outlet;
@@ -491,9 +716,16 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     boolean canReceiveFluid(String id) {
         return switch (kind) {
-            case ORE_WASHER, ELECTROLYZER, SOLAR_DISTILLER -> WorkshopThermal.isWater(id);
+            case ORE_WASHER, SOLAR_DISTILLER -> WorkshopThermal.isWater(id);
+            case ELECTROLYZER ->
+                    com.machinera.mhera.content.ThermalProcessRegistry.findElectrolyzer(
+                                    id, tag -> WorkshopPlatform.fluidTagged(id, tag))
+                            != null;
             case BLAST_FURNACE -> WorkshopThermal.isBlastGas(id);
-            case FERMENTER -> WorkshopThermal.isBiomass(id);
+            case FERMENTER ->
+                    com.machinera.mhera.content.ThermalProcessRegistry.findFermenter(
+                                    id, tag -> WorkshopPlatform.fluidTagged(id, tag))
+                            != null;
             case HEAT_EXCHANGER -> WorkshopThermal.isHotCoolant(id);
             case REPLICATOR -> WorkshopThermal.isUuMatter(id);
             case SEMIFLUID, FLUID_HEAT -> WorkshopThermal.validFuel(kind, id);
@@ -527,7 +759,8 @@ public final class WorkshopNode extends WorkshopSaveBase
         return drained;
     }
 
-    int pullHeat(ServerLevel level, Direction side, int maximum) {
+    @Override
+    public int pullHeat(ServerLevel level, Direction side, int maximum) {
         if (isRemoved() || maximum <= 0 || side != WorkshopBlock.direction(getBlockState())) {
             return 0;
         }
@@ -574,11 +807,13 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     /** Whether this workshop block is a heat generator or heat exchanger. */
+    @Override
     public boolean isHeatSource() {
         return kind.heatSource();
     }
 
     /** Live heat output in HU/t delivered on the active or most recently completed server tick. */
+    @Override
     public int currentHeatOutput() {
         if (!kind.heatSource() || !(getLevel() instanceof ServerLevel level)) {
             return 0;
@@ -603,6 +838,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     /** Maximum heat output in HU/t currently available from installed parts, fuel, or coolant. */
+    @Override
     public int maxHeatOutput() {
         return switch (kind) {
             case ELECTRIC_HEAT ->
@@ -616,6 +852,53 @@ public final class WorkshopNode extends WorkshopSaveBase
                     Math.max(currentHeatOutput(), WorkshopThermal.maxHeatOutput(this));
             default -> 0;
         };
+    }
+
+    @Override
+    public int drawKinetic(ServerLevel level, Direction side, int maxKu) {
+        return maxKu <= 0 ? 0 : WorkshopKinetic.draw(this, level, side, maxKu);
+    }
+
+    @Override
+    public boolean isKineticSource() {
+        return switch (kind) {
+            case ELECTRIC_KINETIC,
+                    MANUAL_KINETIC,
+                    WATER_KINETIC,
+                    WIND_KINETIC,
+                    STIRLING_KINETIC,
+                    STEAM_TURBINE ->
+                    true;
+            default -> false;
+        };
+    }
+
+    @Override
+    public int currentKineticOutput() {
+        if (!isKineticSource()) {
+            return 0;
+        }
+        return switch (kind) {
+            case WIND_KINETIC, WATER_KINETIC -> Math.max(0, auxiliaryUnits);
+            default ->
+                    getLevel() instanceof ServerLevel level && kineticAt >= level.getGameTime() - 1
+                            ? Math.max(0, auxiliaryUnits)
+                            : 0;
+        };
+    }
+
+    @Override
+    public WindMeter.Reading readWindMeter(ServerLevel level) {
+        if (windRotor() < 0) {
+            return null;
+        }
+        return windRotor() == 0
+                ? new WindMeter.Reading(
+                        Component.translatable("item.mhera.wind_meter.missing_rotor"), false)
+                : new WindMeter.Reading(
+                        Component.translatable(
+                                "item.mhera.wind_meter.kinetic", windPotential(level)),
+                        true);
     }
 
     int installedHeaterCoils() {
@@ -702,7 +985,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     void acceptRotorVisual(int rotor, int speed) {
-        visualRotorMaterial = rotor >= 1 && rotor <= 5 ? rotor : 0;
+        visualRotorMaterial = RotorRegistry.byNetworkId(rotor) != null ? rotor : 0;
         visualRotorRate = Math.max(0, speed);
     }
 
@@ -802,13 +1085,20 @@ public final class WorkshopNode extends WorkshopSaveBase
         return new EuBuffer.Reading(energy, energyCapacity());
     }
 
-    /** Physical input, output, and byproduct tanks, each listed once. */
+    /** Physical input, output, byproduct, and tertiary tanks, each listed once. */
+    @Override
     public List<FluidContents> fluidContents() {
-        var tanks = new ArrayList<FluidContents>(3);
+        var tanks = new ArrayList<FluidContents>(4);
         if (inlet.capacity > 0) tanks.add(readTank(inlet));
         if (outlet != inlet && outlet.capacity > 0) tanks.add(readTank(outlet));
         if (byproduct.capacity > 0) tanks.add(readTank(byproduct));
+        if (tertiary.capacity > 0) tanks.add(readTank(tertiary));
         return tanks;
+    }
+
+    @Override
+    public java.util.OptionalDouble displayedEuOutput(ServerLevel level) {
+        return java.util.OptionalDouble.empty();
     }
 
     private static FluidContents readTank(Tank tank) {

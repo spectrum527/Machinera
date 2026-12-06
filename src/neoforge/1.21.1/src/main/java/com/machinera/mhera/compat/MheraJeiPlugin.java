@@ -29,8 +29,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * NeoForge 1.21.1 JEI plugin exposing all 18 Machinera machine recipe categories and furnace
- * catalysts.
+ * NeoForge 1.21.1 JEI plugin exposing Machinera machine recipe categories and furnace catalysts.
  */
 @JeiPlugin
 public final class MheraJeiPlugin implements IModPlugin {
@@ -75,14 +74,8 @@ public final class MheraJeiPlugin implements IModPlugin {
                 registration.addRecipeCatalyst(catalyst, type);
             }
         }
-        for (String furnace :
-                new String[] {
-                    "mhera:iron_furnace", "mhera:electric_furnace", "mhera:induction_furnace"
-                }) {
-            var stack = WorkshopPlatform.itemStack(furnace, 1);
-            if (!stack.isEmpty()) {
-                registration.addRecipeCatalyst(stack, RecipeTypes.SMELTING);
-            }
+        for (ItemStack stack : MheraRecipeCatalog.smeltingCatalysts()) {
+            registration.addRecipeCatalyst(stack, RecipeTypes.SMELTING);
         }
     }
 

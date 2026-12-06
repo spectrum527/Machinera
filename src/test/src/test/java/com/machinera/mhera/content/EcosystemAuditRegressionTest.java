@@ -635,7 +635,8 @@ class EcosystemAuditRegressionTest {
                 assertNull(jar.getJarEntry("assets/mhera/items/copper_ingot.json"), target);
                 assertNull(jar.getJarEntry(recipeDir + "classic/copper_ingot.json"), target);
 
-                // All 17 industrial fluid cells present with fill + recover recipes
+                // All 20 industrial fluid cells present with fill + recover recipes
+                assertEquals(20, IndustrialFluid.ALL.size(), target + ": industrial fluid count");
                 for (var fluid : IndustrialFluid.ALL) {
                     String cellPath = fluid.path() + "_cell";
                     assertNotNull(
@@ -660,6 +661,15 @@ class EcosystemAuditRegressionTest {
                 assertNotNull(
                         jar.getJarEntry("assets/mhera/textures/items/cell/biogas_cell.png"),
                         target);
+                for (String cellTex :
+                        List.of(
+                                "brine_cell.png",
+                                "sodium_hydroxide_cell.png",
+                                "chlorine_cell.png")) {
+                    assertNotNull(
+                            jar.getJarEntry("assets/mhera/textures/items/cell/" + cellTex),
+                            target + ": missing " + cellTex);
+                }
 
                 // Bilingual lang keys
                 for (String lang : Set.of("en_us", "zh_cn")) {
@@ -683,6 +693,17 @@ class EcosystemAuditRegressionTest {
                     String sortLabel = lang.equals("zh_cn") ? "自动整理" : "Sort";
                     assertTrue(
                             text.contains("\"gui.mhera.box.sort\": \"" + sortLabel + "\""),
+                            target + " " + lang);
+                    String storageUnitLabel =
+                            lang.equals("zh_cn") ? "电解储能器" : "Electrolytic Storage Unit";
+                    assertTrue(
+                            text.contains(
+                                    "\"block.mhera.classic_electrolyzer\": \""
+                                            + storageUnitLabel
+                                            + "\""),
+                            target + " " + lang);
+                    assertTrue(
+                            text.contains("\"gui.mhera.jei.classic_electrolyzer\""),
                             target + " " + lang);
                 }
 

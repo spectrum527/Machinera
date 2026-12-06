@@ -3,6 +3,8 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.content.UuValues;
 import com.machinera.mhera.industrial.WorkshopRecipes.Recipe;
 import com.machinera.mhera.industrial.WorkshopRecipes.Stack;
+import com.machinera.mhera.logistics.CellFamily;
+import com.machinera.mhera.logistics.TransportPlatform;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiPredicate;
@@ -384,8 +386,16 @@ final class WorkshopPlans {
                                         && matches(item, recipe.inputs().get(ingredient)));
     }
 
-    private static boolean matches(ItemStack item, Stack expected) {
+    static boolean rejectsFilledEmptyCell(String itemId, String expectedId, boolean containsFluid) {
+        return containsFluid
+                && (CellFamily.isEmptyShell(itemId) || CellFamily.isEmptyShell(expectedId));
+    }
+
+    static boolean matches(ItemStack item, Stack expected) {
         String id = WorkshopPlatform.itemId(item);
+        if (rejectsFilledEmptyCell(id, expected.id(), TransportPlatform.cellContainsFluid(item))) {
+            return false;
+        }
         if (expected.id().startsWith("#")) {
             String tag = expected.id().substring(1);
             return WorkshopPlatform.tagged(item, tag) || WorkshopRecipes.knownMember(tag, id);
@@ -402,6 +412,7 @@ final class WorkshopPlans {
             case INDUCTION -> !WorkshopPlatform.smelt(level, item).isEmpty();
             case PUMP,
                     FLUID_BOTTLER,
+                    ELECTROLYZER,
                     RECYCLER,
                     UU_ASSEMBLY,
                     ORE_WASHER,
@@ -494,9 +505,7 @@ final class WorkshopPlans {
                         + "/"
                         + WorkshopPlatform.itemId(item)
                         + "/"
-                        + moved.liquid().id()
-                        + "/"
-                        + moved.liquid().amount(),
+                        + moved.liquid().id(),
                 List.of(new Input(slot, 1)),
                 List.of(moved.stack()),
                 filling ? moved.liquid() : Liquid.EMPTY,

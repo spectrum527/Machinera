@@ -3,12 +3,13 @@
   "category": "fluids_cells",
   "order": 160,
   "title": "氧气与电解水单元",
-  "summary": "现代电解机顶部输出的工业氧气以及经典电解机可逆储能用的电解水单元。",
+  "summary": "工业电解机严格 2:1 电解水产出的工业氧气，以及电解储能器可逆化学储能使用的电解水单元。",
   "icon": "mhera:oxygen_cell",
   "tags": [
     "氧气",
     "电解水单元",
-    "电解机"
+    "电解机",
+    "电解储能器"
   ],
   "item_bindings": [
     "mhera:oxygen_cell",
@@ -23,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "本词条收录水电解产线中的两类产物。现代流体§<link;mhera:electrolyzer#overview;电解机>每消耗 40 mB 水向顶部端口产出 13 mB 氧气（装入容器为§<item;mhera:oxygen_cell>或§<item;mhera:oxygen_bucket>）；经典电解机紧贴储电箱运行时，则在储电满额时消耗 20,000 EU 将§<item;mhera:water_cell>转化为§<item;mhera:electrolyzed_water_cell>，并在储电亏空时反向释放 18,000 EU 还原为水单元。"
+          "text": "本词条收录水电解体系中的两类产物。工业§<link;mhera:electrolyzer#overview;电解机>每消耗 40 mB 水按严格 2:1 比例产出 40 mB 氢气与 20 mB 氧气（默认由顶面推出，可经六面路由自由重配，装入容器为§<item;mhera:oxygen_cell>或§<item;mhera:oxygen_bucket>）；§<link;mhera:classic_electrolyzer#overview;电解储能器>紧贴储电箱运行时，则消耗 20,000 EU 将§<item;mhera:water_cell>转化为§<item;mhera:electrolyzed_water_cell>，并在需要时反向释放 18,000 EU 还原为水单元。"
         },
         {
           "type": "table",
@@ -34,11 +35,11 @@
           "rows": [
             [
               "§<item;mhera:oxygen_cell> / 氧气桶",
-              "驱动§<link;mhera:blast_furnace#overview;高炉>纯氧快速炼钢（铁锭/铁粉 800 刻、800 mB），并参与化学反应池氢氧合成、催化沼气裂解及矿渣氧化浸出"
+              "供入§<link;mhera:blast_furnace#overview;高炉>配合铁锭或铁粉炼钢（每炉 800 刻，800 mB），也用于化学反应池合成蒸馏水或蒸汽、裂解沼气和浸出矿渣"
             ],
             [
               "§<item;mhera:electrolyzed_water_cell>",
-              "贴邻储电设备的经典电解机削峰填谷载体（充入耗 20,000 EU，逆向放电回 18,000 EU）；提取机可直接退回通用流体单元"
+              "贴邻储电设备的§<link;mhera:classic_electrolyzer#overview;电解储能器>削峰填谷载体（充入耗 20,000 EU，逆向放电回 18,000 EU）；提取机可直接退回通用流体单元"
             ]
           ]
         },

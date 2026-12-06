@@ -1,0 +1,108 @@
+{
+  "id": "high_pressure_flamethrower",
+  "category": "tools_weapons",
+  "order": 134,
+  "title": "High-Pressure Flamethrower",
+  "summary": "4,000 mB pressurized handheld flame weapon fueled via a Canning Machine with Hydrogen, Biogas, Creosote, or Ecolera Natural Gas / Water Gas; never ignites blocks.",
+  "icon": "mhera:high_pressure_flamethrower",
+  "tags": [
+    "high-pressure flamethrower",
+    "flamethrower",
+    "weapon",
+    "hydrogen",
+    "biogas",
+    "creosote"
+  ],
+  "item_bindings": [
+    "mhera:high_pressure_flamethrower"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:high_pressure_flamethrower> is a pressurized flame weapon unlocked during MV chemical processing. Fill its 4,000 mB tank in a §<link;mhera:canner#overview;Canning Machine> with any registered flammable fluid, then hold Right-Click to project a continuous flame cone that burns and ignites targets ahead without igniting blocks or harming the user or tamed pets."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Internal tank capacity",
+              "4,000 mB (refillable in Canning Machines)"
+            ],
+            [
+              "Damage cadence",
+              "Applies cone-area fire damage and ignition every 4 ticks with line-of-sight checks"
+            ],
+            [
+              "Safety",
+              "Never sets blocks on fire or breaks terrain; skips caster and tamed pets"
+            ],
+            [
+              "Extensibility",
+              "Public PortableSprayRegistry API supports addon flammable fuels"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_pressure_flamethrower",
+          "title": "High-Pressure Flamethrower recipe"
+        }
+      ]
+    },
+    {
+      "id": "fuels",
+      "title": "Built-in compatible fuels",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Fuel fluid",
+            "Burn rate",
+            "Range / cone half-angle",
+            "Fire damage / ignite"
+          ],
+          "rows": [
+            [
+              "§<link;mhera:hydrogen#overview;Hydrogen> (#c:hydrogen)",
+              "10 mB/t",
+              "8.5 blocks / 24°",
+              "6.5 / 6 s"
+            ],
+            [
+              "Ecolera Natural Gas (#c:natural_gas)",
+              "10 mB/t",
+              "8.0 blocks / 24°",
+              "6.0 / 6 s"
+            ],
+            [
+              "Ecolera Water Gas (#c:water_gas)",
+              "12 mB/t",
+              "7.5 blocks / 22°",
+              "5.5 / 5 s"
+            ],
+            [
+              "§<link;mhera:biogas#overview;Biogas> (#c:biogas)",
+              "12 mB/t",
+              "7.0 blocks / 22°",
+              "5.0 / 5 s"
+            ],
+            [
+              "§<link;mhera:creosote#overview;Creosote> (#c:creosote)",
+              "15 mB/t",
+              "6.5 blocks / 20°",
+              "5.5 / 8 s"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

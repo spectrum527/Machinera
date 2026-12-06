@@ -1,0 +1,97 @@
+{
+  "id": "chemical_sprayer",
+  "category": "tools_weapons",
+  "order": 136,
+  "title": "化学喷射器",
+  "summary": "内置 4,000 mB 耐腐蚀储罐的广角雾化化学武器，装填氯气或氢氧化钠溶液可布设滞留毒雾/碱雾，配合防化服或有电纳米/量子护甲可抵御对应危害。",
+  "icon": "mhera:chemical_sprayer",
+  "tags": [
+    "化学喷射器",
+    "氯气",
+    "氢氧化钠溶液",
+    "防化服",
+    "武器"
+  ],
+  "item_bindings": [
+    "mhera:chemical_sprayer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:chemical_sprayer>采用铅钢防腐蚀腔体与电动雾化喷嘴，是氯碱化工产物的核心战术装备。在§<link;mhera:canner#overview;流体/固体装罐机>中装填§<link;mhera:chlorine#overview;氯气>或§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>后，长按右键可在前方与落点区域播撒持续 3 秒的滞留气雾云，持续压制范围内敌对目标。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "内置药剂罐容量",
+              "4,000 mB（支持装罐机持续补液）"
+            ],
+            [
+              "滞留气雾机制",
+              "单次喷洒生成半径 3.0 至 3.2 格、持续 60 刻（3 秒）的滞留化学云，每 5 刻结算一次范围效果"
+            ],
+            [
+              "安全豁免",
+              "跳过施放者本人、创造/旁观玩家与施放者的驯服宠物；不破坏地形方块"
+            ],
+            [
+              "扩展注册表",
+              "通过 PortableSprayRegistry 公开 API 支持附属模组注册自定义化学喷射剂"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:chemical_sprayer",
+          "title": "化学喷射器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "agents_protection",
+      "title": "内置化学剂效果与护甲防护",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "化学剂",
+            "消耗 / 射程",
+            "无防护效果",
+            "穿戴完整防护套装时"
+          ],
+          "rows": [
+            [
+              "§<link;mhera:chlorine#overview;氯气>",
+              "10 mB/t / 8.5 格",
+              "6.0 法术伤害 ＋ 中毒 II（6 秒；免疫中毒目标自动转为虚弱 II）",
+              "完全免疫伤害与全部状态效果（0% 伤害）"
+            ],
+            [
+              "§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>",
+              "12 mB/t / 8.0 格",
+              "3.5 物理 ＋ 3.5 法术混合腐蚀伤害 ＋ 失明（3 秒）；每次伤害判定扣除皮革/皮毛类盔甲 20 点耐久",
+              "混合伤害降至 25%，且免疫失明"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>的直接喷射命中与滞留碱雾云的每一次伤害判定，都会对目标穿戴的原版皮革套（含皮革马铠）以及冒险纪元联动模组皮毛类盔甲（暮色森林极地毛皮、雪怪毛皮；冰与火巨魔皮革、绵羊毛皮；天境皮革手套等）额外扣除 20 点耐久。整合包与附属模组可通过物品标签 #mhera:alkali_corrodible_armor（或 #c:armors/leather、#c:armors/fur）及 PortableSprayRegistry 扩展可腐蚀盔甲清单。"
+        },
+        {
+          "type": "paragraph",
+          "text": "有效防护套装包括完整四件套§<link;mhera:hazmat_chestplate#overview;防化服>（含橡胶靴）、四件均有电量的§<link;mhera:nano_chestplate#overview;纳米盔甲>和§<link;mhera:quantum_chestplate#overview;量子盔甲>，以及附属模组中实现等效防护等级的完整套装。"
+        }
+      ]
+    }
+  ]
+}

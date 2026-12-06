@@ -1,0 +1,272 @@
+# 机电纪元（Machinera / `mhera` 3.0.0）附属模组与零 Mixin 扩展接入指南
+
+> 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 3.0.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
+
+---
+
+## 1. 版本依赖与四端编译配置
+
+### 1.1 前置版本声明
+
+在附属模组的元数据文件中声明 `mhera` 最低版本 `[3.0.0,)`（示例）：
+
+- **Forge 1.19.2 (`META-INF/mods.toml`)**：
+  ```toml
+  [[dependencies.your_mod]]
+  modId = "mhera"
+  mandatory = true
+  versionRange = "[3.0.0,)"
+  ordering = "AFTER"
+  side = "BOTH"
+  ```
+- **NeoForge 1.21.1 / 26.1.2 / 26.2 (`META-INF/neoforge.mods.toml`)**：
+  ```toml
+  [[dependencies.your_mod]]
+  modId = "mhera"
+  type = "required"
+  versionRange = "[3.0.0,)"
+  ordering = "AFTER"
+  side = "BOTH"
+  ```
+
+### 1.2 本地依赖同步工具
+
+仓库内置 [`tools/sync_mhera_libs.py`](../tools/sync_mhera_libs.py)，可将四端构建产物（`mhera-forge-1.19.2-<ver>.jar`、`mhera-neoforge-{1.21.1,26.1.2,26.2}-<ver>.jar`）一键复制到本地共享依赖目录（默认 `../Ecolera/.mhera-libs/`，支持 `--targets` 指定多个目标目录，不会删除旧版 JAR）：
+
+```bash
+python3 tools/sync_mhera_libs.py --targets ../Ecolera/.mhera-libs
+```
+
+### 1.3 跨版本兼容承诺
+
+`Machinera 3.0.0` 仅以纯新增接口、公开注册表与 `default` 方法方式演进，对同生态 `2.2.2` 模组（物流纪元 `Transitera`、经贸纪元 `Monetera`、计算纪元 `Computera`）保持 100% 二进制向后兼容。
+
+---
+
+## 2. 启动自动发现 SPI（`MachineraExtensionProvider`）
+
+- **包名与接口**：`com.machinera.mhera.api.MachineraExtensionProvider`（`:common` 纯 Java 17）
+- **调度器**：`com.machinera.mhera.api.MachineraExtensions`
+
+在附属 JAR 内声明服务文件 `META-INF/services/com.machinera.mhera.api.MachineraExtensionProvider`，内容为实现类全限定名：
+
+```java
+package com.example.addon;
+
+import com.machinera.mhera.api.MachineraExtensionProvider;
+import com.machinera.mhera.compat.MheraRecipeViewerApi;
+import com.machinera.mhera.content.FluidFuelRegistry;
+import com.machinera.mhera.content.ProcessingMachine;
+import com.machinera.mhera.logistics.CellFamily;
+
+public final class ExampleMachineraExtension implements MachineraExtensionProvider {
+    @Override
+    public String id() {
+        return "example_addon";
+    }
+
+    @Override
+    public void register() {
+        // 1. 注册命名流体单元（在 NeoForge RegisterCapabilitiesEvent 之前完成）
+        CellFamily.registerNamedCell(
+                CellFamily.UNIVERSAL, "example_addon:arcane_cell", "example_addon:arcane_fluid");
+
+        // 2. 注册静态加工配方与半流体燃料
+        ProcessingMachine.registerAddon(
+                "macerator",
+                new ProcessingMachine.Recipe(
+                        "example_addon:arcane_ore", 1, "example_addon:arcane_dust", 2));
+        FluidFuelRegistry.registerSemifluidFuel("example_addon:arcane_fluid", 32, 1);
+
+        // 3. 将附属工作站注册为 Machinera JEI/EMI 类别催化剂
+        MheraRecipeViewerApi.registerCatalyst("macerator", "example_addon:arcane_macerator");
+    }
+}
+```
+
+> **调用时机**：四端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
+
+---
+
+## 3. 公开扩展点总览
+
+### 3.1 命名流体单元与跨端门面
+
+| 类 | 模块 | 核心方法 | 说明 |
+|---|---|---|---|
+| `com.machinera.mhera.logistics.CellFamily` | `:common` | `registerNamedCell(CellFamily, itemId, fluidId)`<br>`namedCellIdForFluid(CellFamily, fluidId)`<br>`fluidForNamedCell(itemId)`<br>`allNamedCellIds()`<br>`isEmptyShell(id)`、`of(id)`、`itemPath(id)`、`admits(fluid)`、`resultingPath(fluid, amount)` | 原生支持完整 `ns:path` 与省略 `mhera:` 简写。内置 `namedLiquids()` 不受污染，NeoForge `TransportPlatform.cells()` 自动囊括外部命名单元并绑定流体能力。 |
+| `com.machinera.mhera.logistics.CellPlatform` | 四端同名门面 | `isCell(stack)`、`contents(stack)`、`containsFluid(stack)`、`hasEncodedFluid(stack)`<br>`withContents(stack, fluidId, amount)`、`admits(stack, fluidId)`、`emptyRemainder(stack)`、`retype(stack, targetItemId)`<br>`createFluidCapability(stack)`（Forge）/ `createFluidHandler(stack)`（NF） | 满液且匹配已注册命名单元、无额外数据时自动剥离冗余流体组件/NBT，保持 64 堆叠；同时 `WorkshopPlans` 原生拒绝将已装液单元/已装液 `mhera:fluid_cell` 当作空容器消耗。 |
+
+### 3.2 全机器配方、燃料、热工艺、化学池、UU 与查看器
+
+| 类 | 模块 | 核心方法 | 说明 |
+|---|---|---|---|
+| `com.machinera.mhera.content.ProcessingMachine` | `:common` | `new ProcessingMachine(baseDuration, baseEnergy, reserve, baseTier)`<br>`registerAddon(machinePath, Recipe)`<br>`replaceDynamicRecipes(ownerId, machinePath, List<Recipe>)`<br>`clearDynamicRecipes(ownerId, machinePath)`<br>`registerRecipeFilter(BiPredicate<String, Recipe>)` | 支持任意电压档基础加工机；静态、按 `ownerId` 隔离的动态重载（适配 `/reload` 数据包）及全局过滤器同时作用于机器执行与 JEI/EMI。 |
+| `com.machinera.mhera.industrial.WorkshopRecipeRegistry` | `minecraft/shared` | `registerAddon(machineType, WorkshopRecipe)`<br>`replaceDynamicRecipes(ownerId, machineType, List<WorkshopRecipe>)`<br>`clearDynamicRecipes(ownerId, machineType)`<br>`registerFilter(BiPredicate<String, WorkshopRecipe>)`<br>`recipesFor(machineType)`、`isExcludedFromRecycling(stack)`<br>`registerRecyclerBlacklist(itemId)`<br>`registerBladeHardness(itemId, hardness)`、`bladeHardness(itemId)` | 配套 `:common` 不可变 DTO：`WorkshopRecipe`、`WorkshopIngredient`、`WorkshopOutput`。覆盖洗矿机、热力离心机、高炉、切块机、金属成型机、装罐机、回收机等全部工坊机与配方查看器。 |
+| `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同步接入半流体发电机、液体燃料燃烧室与 JEI/EMI。 |
+| `com.machinera.mhera.content.ThermalProcessRegistry` | `:common` | `registerFermenter(FermenterRecipe)`、`findFermenter(...)`<br>`registerCokeKiln(CokeKilnRecipe)`、`findCokeKiln(...)`<br>`registerElectrolyzer(ElectrolyzerRecipe)`、`findElectrolyzer(...)`<br>`registerClassicElectrolyzer(ClassicElectrolyzerRecipe)`、`findClassicElectrolyzer(...)`<br>`registerAmplifier(itemId, value)`、`amplifierValue(itemId)` | 开放发酵机、焦炭窑、工业电解机（支持最多 3 种流体产物，保留 9 参二产物兼容重载构造）、电解储能器（`classic_electrolyzer`）配方及质量发生器催化物数值注册，同步反映在机器运行与 JEI/EMI。 |
+| `com.machinera.mhera.content.PortableSprayRegistry` | `:common` | `registerFlammableFuel(FlammableSprayFuel)`、`findFlammableFuel(fluidId, tagPred)`、`allFlammableFuels()`<br>`registerChemicalAgent(ChemicalSprayAgent)`、`findChemicalAgent(fluidId, tagPred)`、`allChemicalAgents()`<br>`DEFAULT_CAPACITY_MB`（`4000`） | 开放高压火焰喷射器易燃燃料与化学喷射器药剂注册（精确 ID 优先于 `#c:`/`#forge:` 标签）。内置氢气、沼气、环保纪元天然气（`ecera:natural_gas`）、水煤气（`ecera:water_gas`）、杂酚油及氯气、氢氧化钠溶液。 |
+| `com.machinera.mhera.content.ChemicalReactionRecipes` | `:common` | `registerAddon(ChemicalReactionRecipe)` | 化学反应池公开注册入口（`Machinera >= 2.2.0`）。建议在双端启动阶段或 `MachineraExtensionProvider` 中注册以保持服务端与客户端一致；现有 `MessageChannel` 仅用于 `EchoProtocol` 协议校验，不承担化学配方广播。 |
+| `com.machinera.mhera.content.UuValues` | `:common` | `registerScanCost(itemId, uL)`、`registerTagScanCost(tag, uL)`<br>`registerAssemblyRecipe(templateId, uuCost, outputId, count)`<br>`registerTagAssembly(tag, uuCost, count)` | 开放 UU 扫描仪成本与 UU 组装台模板注册，支持 `c:`/`forge:` 标签别名。 |
+| `com.machinera.mhera.content.RecyclerRules` | `:common` | `registerBlacklist(itemIdOrTag)` | 注册不可回收物品黑名单，同步作用于回收机与 JEI/EMI。 |
+| `com.machinera.mhera.compat.MheraRecipeViewerApi` | `:common` | `registerCatalyst(categoryId, itemId)`<br>`registerCatalysts(categoryId, List<String>)`<br>`catalystsFor(categoryId)` | 零 JEI/EMI 依赖地为 Machinera 全部分类（含 `semifluid_generator`、`fluid_heat_generator`、`chemical_reaction_pool`、`smelting`）注册额外工作站图标。 |
+
+#### 三产物电解配方与便携喷射装备扩展样例
+
+```java
+// 1. 注册 3 产物电解配方（11 参全量构造；旧版 9 参二产物构造完全二进制兼容）
+ThermalProcessRegistry.registerElectrolyzer(
+        new ThermalProcessRegistry.ElectrolyzerRecipe(
+                "example_addon:acid_electrolysis",
+                "example_addon:salt_acid",
+                200,
+                "example_addon:alkali_solution",
+                200,
+                "mhera:chlorine",
+                100,
+                "mhera:hydrogen",
+                100,
+                200,
+                32));
+
+// 2. 注册火焰喷射器易燃燃料（支持精确 ID 或 #c:/#forge: 流体标签）
+PortableSprayRegistry.registerFlammableFuel(
+        new PortableSprayRegistry.FlammableSprayFuel(
+                "example_addon:syngas_flame",
+                "#c:syngas",
+                10,
+                8.0,
+                24.0,
+                6.0f,
+                6,
+                0x70E0FF));
+
+// 3. 注册化学喷射器药剂（可选第 15 参指定每次伤害判定对皮革/皮毛类盔甲的耐久腐蚀值，默认 0；氢氧化钠溶液内置为 20）
+PortableSprayRegistry.registerChemicalAgent(
+        new PortableSprayRegistry.ChemicalSprayAgent(
+                "example_addon:acid_mist",
+                "example_addon:acid",
+                12,
+                8.0,
+                26.0,
+                3.0f,
+                4.0f,
+                60,
+                3.0,
+                0xC8F050,
+                PortableSprayRegistry.SprayEffectMode.BLINDNESS,
+                80,
+                0,
+                0.25f,
+                20));
+
+// 4. 登记额外的强碱可腐蚀皮革/皮毛盔甲（也支持直接通过数据包物品标签 #mhera:alkali_corrodible_armor 扩展）
+PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_chestplate");
+```
+
+### 3.3 核反应堆组件 SPI 与辐射规则
+
+- **`com.machinera.mhera.reactor.ReactorComponent`** & **`ReactorComponentRegistry`**（`:common`）：
+  - 提供标准工厂：`fuelRod(...)`、`reflector(...)`、`heatVent(...)`、`componentHeatVent(...)`、`coolantCell(...)`、`condensator(...)`、`heatExchanger(...)`、`plating(...)`、`breeder(...)`、`heatpack()`，亦可直接实现接口自定义逻辑。
+  - 通过 `ReactorComponentRegistry.register(String itemId, ReactorComponent component)` 注册（兼容完整 `ns:path` 与省略 `mhera:` 路径），`ElectricReactor` 网格、堆叠限制、自动装填与耗尽产物（`isDepletedOutput`）全链路原生支持。
+- **`com.machinera.mhera.content.RadiationRules`**（`:common`）：
+  - `registerExposure(String itemId, int durationTicks, int amplifier)` 注册自定义放射性物品暴露剂量。
+
+### 3.4 能源网、导线、电动物品与动力套装
+
+- **导线视觉连接**：
+  - 实现 `com.machinera.mhera.power.CableConnectable`（`boolean connectsCable(BlockState state, Direction side)`），或将方块加入方块标签 `#mhera:cable_connectable`（Forge 1.19.2 位于 `data/mhera/tags/blocks/cable_connectable.json`，NeoForge 位于 `data/mhera/tags/block/cable_connectable.json`）。
+  - 四端 `CableBlock` 亦会自动按具体接触面 `side.getOpposite()` 校验相邻 `WorldPowerPort.energyPorts()`。
+- **自定义导体与过压钩子（`com.machinera.mhera.power.WorldPowerPort`）**：
+  - 新增零值安全的 `default` 方法（原生兼容 `Computera 2.2.2` 等 JDK 动态代理）：`conducts()`（默认 `false`）、`lineLoss()`（默认 `0`）、`exposedConductor()`（默认 `false`）、`boolean onOverload(ServerLevel level, double arrivedVoltage)`（默认返回 `false`，交由能源网执行 `WorldEnergy.defaultOverload`；返回 `true` 表示自定义拦截过压）、`boolean passiveNetworkNode()`（默认 `false`，被动导体或无 tick 节点可覆写返回 `true` 以豁免 `ranThisTick` 校验）。
+- **电动物品（`com.machinera.mhera.power.EuItem` & `EuItems`）**：
+  - 物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
+  - 实现后自动接入机器充/放电槽、充电座、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
+  - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
+- **跨模组动力套装（`com.machinera.mhera.equipment.ArmorEffects`）**：
+  - 护甲物品实现 `ArmorEffects.SuitPiece`（`suitTier(ItemStack)` 返回 `SuitTier.HAZMAT` / `NANO` / `QUANTUM`，`suitSlot(ItemStack)` 返回对应 `EquipmentSlot`），即可与机电纪元及其它生态附属护甲任意混穿触发完整套装效果。
+
+### 3.5 热能（HU）、动能（KU）、共享转子与风速计
+
+- **热能总线**：
+  - 热源方块实体实现 `com.machinera.mhera.power.WorldHeatSource`（`pullHeat(ServerLevel, Direction, int)` + 可选 `isHeatSource()`、`currentHeatOutput()`、`maxHeatOutput()`）。
+  - 热能消费端调用 `com.machinera.mhera.power.WorldHeat.pull(level, pos, side, maxHu)` 或 `pullFromNeighbors(level, pos, maxHu)`，自动对接机电纪元内置热源与任意第三方附属热源。
+- **动能总线**：
+  - 动能发生器方块实体实现 `com.machinera.mhera.power.WorldKineticSource`（`drawKinetic(ServerLevel, Direction, int)` + 可选 `isKineticSource()`、`currentKineticOutput()`、`maxKineticOutput()`）。
+  - 机电纪元的动能发电机原生从相邻 `WorldKineticSource` 抽能并按 `4 KU = 1 EU` 结算。
+- **共享转子与风速计**：
+  - 通过 `com.machinera.mhera.power.RotorRegistry.register(RotorSpec)` 注册自定义风/水力转子（`RotorSpec` 支持任意 `ns:texture` 路径，自动分配网络同步 ID >= 6；四端 `WindRotorModel`/`WindRotorRenderer` 按需惰性烘焙并渲染）。
+  - 方块实体实现 `com.machinera.mhera.power.WindMeterTarget`（`readWindMeter(ServerLevel)`）即可响应风速计右键测风。
+
+### 3.6 升级 SPI、自动化工具、零代码 HUD 与辅助扩展
+
+- **升级常量与 SPI**：
+  - `com.machinera.mhera.content.UpgradeIds` 提供经校验的全部 built-in 升级 ID 常量（含 `OVERCLOCKER`、`TRANSFORMER`、`ENERGY_STORAGE`、`EJECTOR`、`ADVANCED_EJECTOR`、`PULLING`、`ADVANCED_PULLING`、`FLUID_EJECTOR`、`FLUID_PULLING`、`REDSTONE_INVERTER`（`mhera:redstone_inverter_upgrade`）、`REMOTE_INTERFACE` 及 4 项化学池专用升级）。
+  - `com.machinera.mhera.content.UpgradeRegistry.register(UpgradeSpec)` 允许注册自定义机器升级（等效超频/变压/储能计数及自定义 `UpgradeModifier`），自动注入 `ProcessingUpgrades`。
+- **四端对称自动化（`com.machinera.mhera.world.MachineAutomation`）**：
+  - `tierVoltage(int)`、`pullItem(...)`、多槽 `transfer(..., int[] inputSlots, int[] outputSlots, ...)`、`fluidTransferRate(int)`、`FluidTransferTarget` + `transferFluids(...)`、`pushFluid(...)`、`pullFluid(...)`、`isRedstoneSuppressed(level, pos, installed)`、`hasUpgrade(...)`、`countUpgrade(...)`。
+  - 六面访问权限统一由 `MachineAccess.allowsUpgrade(machine, face, eject, fluid)` 判定（第 3 参数统一为 `eject`：`true` 表示推出/输出，`false` 表示拉入/输入）。
+- **零代码 HUD 遥测（Jade / WTHIT / The One Probe）**：
+  - 四端探针插件统一注册在 `BlockEntity.class` / `Block.class` 上，按接口自动探测并渲染：`EuBuffer`、`FluidContentsProvider`（`com.machinera.mhera.logistics.FluidContentsProvider`）、`PowerOutputProvider`（`com.machinera.mhera.power.PowerOutputProvider`）、`WorldHeatSource`、`WorldKineticSource` 及 `WorldPowerPort#conducts`。
+  - 附属模组若同时拥有自有探针插件，请对已实现 `EuBuffer` / `FluidContentsProvider` 等接口的行跳过重复输出，避免双份显示。
+- **GUI、音效与喷漆**：
+  - `com.machinera.mhera.gui.PanelGraphics.texture(String)` 原生支持 `ns:path`（无冒号默认 `mhera`）。
+  - `com.machinera.mhera.audio.IndustrialSounds.registerLoop(String blockId, String soundEventId)` 支持跨命名空间机器循环音效；`play(...)` 亦支持 `ns:sound`。
+  - 方块或方块实体实现 `com.machinera.mhera.world.PaintableTarget` 即可响应机电纪元 16 色喷漆器。
+- **轻量机器组合助手（`com.machinera.mhera.power.EraMachineSupport`）**：
+  - 无需继承机电纪元内部类，通过组合字段封装 `connect`/`disconnect`、`markTicked`/`ranThisTick`、`bufferedEu`、`upgrades`/`stats`/`packetLimit`、`isRedstoneSuppressed`、`transferItems`、`transferFluids`。
+
+---
+
+## 4. 跨附属互联示范（如环保纪元 ↔ 冒险纪元 ↔ 机电纪元）
+
+通过共享公共总线，任意两个彼此无编译期依赖的生态附属模组也能自动互通：
+
+```java
+// 示例：热能机器 BlockEntity（组合 EraMachineSupport + 零代码 HUD + 通用热源消费）
+public class ExampleThermalMachineBE extends BlockEntity
+        implements WorldPowerPort, EuBuffer, FluidContentsProvider {
+    private final EraMachineSupport era = new EraMachineSupport();
+    private double storedEu;
+
+    public void serverTick(ServerLevel level) {
+        era.markTicked(level);
+        if (EraMachineSupport.isRedstoneSuppressed(level, worldPosition, upgradeStacks())) {
+            return;
+        }
+        // 自动兼容 Machinera 固体/电力/流体/放射性热源，以及任何第三方 WorldHeatSource
+        int heat = WorldHeat.pull(level, worldPosition, getFacing().getOpposite(), 40);
+        if (heat > 0) {
+            processWithHeat(heat);
+        }
+        EraMachineSupport.transferFluids(level, worldPosition, upgradeStacks(), fluidTarget());
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        era.connect(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        era.disconnect(this);
+        super.setRemoved();
+    }
+
+    @Override
+    public boolean ranThisTick(ServerLevel level) {
+        return era.ranThisTick(this, level);
+    }
+
+    @Override
+    public EuBuffer.Reading bufferedEu() {
+        return EraMachineSupport.bufferedEu(storedEu, 20_000);
+    }
+
+    @Override
+    public List<FluidContents> fluidContents() {
+        return List.of(/* 自动在 Jade / WTHIT / TOP 展示 */);
+    }
+}
+```

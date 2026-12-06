@@ -1,0 +1,77 @@
+{
+  "id": "classic_electrolyzer",
+  "category": "energy_storage",
+  "order": 90,
+  "title": "Electrolytic Storage Unit",
+  "summary": "Reversible chemical energy storage block that couples directly to an adjacent EU storage unit, spending 20,000 EU to charge a Water Cell and returning 18,000 EU when reversed.",
+  "icon": "mhera:classic_electrolyzer",
+  "tags": [
+    "electrolytic storage unit",
+    "electrolyzed water cell",
+    "energy storage",
+    "classic electrolyzer"
+  ],
+  "item_bindings": [
+    "mhera:classic_electrolyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:classic_electrolyzer> is crafted shapelessly from an industrial §<link;mhera:electrolyzer#overview;Electrolyzer>. It has no fluid tanks or cable ports; its front face touches an adjacent EU storage block directly to store and recover electrical energy in stackable §<item;mhera:electrolyzed_water_cell> items."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power coupling",
+              "Front face directly touches a §<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>"
+            ],
+            [
+              "Charge mode (Mode 0)",
+              "Draws 20,000 EU (200 ticks): 1 §<item;mhera:water_cell> -> 1 §<item;mhera:electrolyzed_water_cell>"
+            ],
+            [
+              "Discharge mode (Mode 1)",
+              "Returns 18,000 EU (200 ticks): 1 §<item;mhera:electrolyzed_water_cell> -> 1 §<item;mhera:water_cell>"
+            ],
+            [
+              "Round-trip efficiency",
+              "90% (18,000 / 20,000 EU)"
+            ],
+            [
+              "Upgrade support",
+              "None"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_electrolyzer",
+          "title": "Electrolytic Storage Unit conversion"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Operation notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Orient the front face against an EU storage block (rotate with a §<link;mhera:wrench#overview;Wrench> if needed).",
+            "Click the center mode button in the GUI to switch between charging Water Cells and discharging Electrolyzed Water Cells back into the storage block.",
+            "Stackable Electrolyzed Water Cells make compact portable power reserves; process one in an Extractor if you only want the empty Universal Fluid Cell back."
+          ]
+        }
+      ]
+    }
+  ]
+}

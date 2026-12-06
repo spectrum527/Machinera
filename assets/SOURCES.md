@@ -1416,16 +1416,16 @@
 | `assets/mhera/textures/items/brewing/mug_cold_coffee.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/brewing/mug_dark_coffee.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/brewing/mug_empty.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/biomass.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/construction_foam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/coolant.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/creosote.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/heavy_water.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/hot_coolant.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/hot_water.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/pahoehoe_lava.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/uu_matter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket/weed_ex.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/bucket/biomass.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xB63D7A28 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/construction_foam.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4222222 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/coolant.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/coolant_still 与注册流体色 0xFF145A6A 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/creosote.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xEC45400C 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/heavy_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xFD4E6FE4 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/hot_coolant.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/hot_coolant_still 与注册流体色 0xFFB52834 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/hot_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_water_still 与注册流体色 0xDA46F1F5 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/pahoehoe_lava.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/pahoehoe_lava_still 与注册流体色 0xFF7B746C 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/uu_matter.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/uu_matter_still 与注册流体色 0xFF3B0533 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket/weed_ex.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/weed_ex_still 与注册流体色 0xFF074F14 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/cell/air_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/bio_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/basic_lava_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 1.0.4 沿用项目作者的基础空单元外框，手工绘制 16×16 彩色液面 | 2026-11-21 |
@@ -1691,13 +1691,13 @@
 | `assets/mhera/textures/models/beam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/models/laser.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/models/newsafe.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/air.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/biogas.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/distilled_water.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/hydrogen.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/oxygen.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/steam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
-| `assets/mhera/textures/items/bucket_contents/superheated_steam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创流体纹理桶口裁切与着色 | 2026-11-20 |
+| `assets/mhera/textures/items/bucket_contents/air.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_2_still 与注册流体色 0x5FFDFDFD 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/biogas.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4C4B259 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/distilled_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_water_still 与注册流体色 0xDA4F61F7 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/hydrogen.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_2_still 与注册流体色 0x86BDD4D5 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/oxygen.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_2_still 与注册流体色 0x86BABFD5 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/steam.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4DCDCDC 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/superheated_steam.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4ECF5F5 绘制 | 2026-12-06 |
 | `assets/mhera/sounds.json` | new | Machinera 项目 | CC BY-SA 4.0 | 独立工业音效合成，音源脚本 synthesize_audio.py | 2026-11-20 |
 | `assets/mhera/sounds/block/nuke/explode.ogg` | new | Machinera 项目 | CC BY-SA 4.0 | 独立工业音效合成，音源脚本 synthesize_audio.py | 2026-11-20 |
 | `assets/mhera/sounds/generator/generator/loop.ogg` | new | Machinera 项目 | CC BY-SA 4.0 | 独立工业音效合成，音源脚本 synthesize_audio.py | 2026-11-20 |
@@ -2546,3 +2546,42 @@
 | `assets/mhera/era_wiki/entries/zh_cn/wooden_scaffold.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/wooden_storage_box.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/wrench.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
+
+## 化学纪元第二期原创资产与百科（2026-12-06）
+
+含翻新电解机 GUI（`guielectrolyzer.png` 修订）、工业电解机六面纹理、矿物盐块与矿物盐、氯碱三流体单元与桶液层、高压火焰喷射器与化学喷射器像素图标及程序合成喷射音效（均为 CC BY-SA 4.0），以及新增中英双语百科词条（LGPL-3.0-only）。
+
+| resource_path | status | author | license | source | date |
+|---|---|---|---|---|---|
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机底面像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机顶面电极母线像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机正面电解槽像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机正面电弧激活态像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机侧面接口像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/industrial_electrolyzer_sides_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创工业电解机侧面激活态像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/blocks/world/mineral_salt_block.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创地下层状矿物盐块像素纹理 | 2026-12-06 |
+| `assets/mhera/textures/items/material/mineral_salt.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创立方岩盐结晶矿物盐物品图标 | 2026-12-06 |
+| `assets/mhera/textures/items/cell/brine_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创矿物盐水通用流体单元图标 | 2026-12-06 |
+| `assets/mhera/textures/items/cell/sodium_hydroxide_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创氢氧化钠溶液通用流体单元图标 | 2026-12-06 |
+| `assets/mhera/textures/items/cell/chlorine_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创氯气通用流体单元图标 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/brine.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创矿物盐水桶液层纹理，原创桶口像素纹理，按 blocks/fluid/fluid_water_still 与注册流体色 0xE2C8D9CE 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/sodium_hydroxide.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创氢氧化钠溶液桶液层纹理，原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xF0EBF2F8 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/bucket_contents/chlorine.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创氯气桶液层纹理，原创桶口像素纹理，按 blocks/fluid/fluid_2_still 与注册流体色 0x9ED6E84C 绘制 | 2026-12-06 |
+| `assets/mhera/textures/items/tool/high_pressure_flamethrower.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创高压火焰喷射器像素图标 | 2026-12-06 |
+| `assets/mhera/textures/items/tool/chemical_sprayer.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期原创化学喷射器像素图标 | 2026-12-06 |
+| `assets/mhera/sounds/item/flamethrower/spray.ogg` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期程序合成高压火焰喷射器喷火音效（22050Hz 单声道 Vorbis） | 2026-12-06 |
+| `assets/mhera/sounds/item/chemical_sprayer/spray.ogg` | new | Machinera 项目 | CC BY-SA 4.0 | 化学纪元第二期程序合成化学喷射器雾化喷气音效（22050Hz 单声道 Vorbis） | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/brine.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/chemical_sprayer.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/chlorine.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/classic_electrolyzer.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/high_pressure_flamethrower.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/mineral_salt.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/en_us/sodium_hydroxide.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写英文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/brine.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/chemical_sprayer.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/chlorine.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/classic_electrolyzer.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/high_pressure_flamethrower.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/mineral_salt.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/era_wiki/entries/zh_cn/sodium_hydroxide.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |

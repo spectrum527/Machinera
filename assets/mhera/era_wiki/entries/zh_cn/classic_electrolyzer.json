@@ -1,0 +1,77 @@
+{
+  "id": "classic_electrolyzer",
+  "category": "energy_storage",
+  "order": 90,
+  "title": "电解储能器",
+  "summary": "紧贴储电箱运行的可逆化学储能设备，消耗 20,000 EU 将水单元充能为电解水单元，并可在供电不足时逆向返还 18,000 EU。",
+  "icon": "mhera:classic_electrolyzer",
+  "tags": [
+    "电解储能器",
+    "电解水单元",
+    "可逆储能",
+    "储电箱"
+  ],
+  "item_bindings": [
+    "mhera:classic_electrolyzer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:classic_electrolyzer>是一种可逆化学储能装置，由工业§<link;mhera:electrolyzer#overview;电解机>在工作台无序单格转换而来。它没有流体储罐，也不直接接导线，将正面紧贴相邻储电方块即可在富余电能与§<item;mhera:electrolyzed_water_cell>之间进行双向转换，适合便携储电与削峰填谷。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "供电耦合方式",
+              "正面紧邻§<link;mhera:batbox#overview;储电箱>、§<link;mhera:cesu#overview;CESU储电箱>、§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>直接读写 EU"
+            ],
+            [
+              "充能模式（模式 0）",
+              "消耗相邻储电方块 20,000 EU（200 刻），1 §<item;mhera:water_cell> → 1 §<item;mhera:electrolyzed_water_cell>"
+            ],
+            [
+              "放电模式（模式 1）",
+              "向相邻储电方块充入 18,000 EU（200 刻），1 §<item;mhera:electrolyzed_water_cell> → 1 §<item;mhera:water_cell>"
+            ],
+            [
+              "往返储能效率",
+              "90%（18,000 / 20,000 EU）"
+            ],
+            [
+              "升级兼容性",
+              "不支持升级"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:classic_electrolyzer",
+          "title": "电解储能器转换配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "使用方式与注意事项",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "放置时请确保电解储能器的正面朝向相邻储电方块；可用§<link;mhera:wrench#overview;扳手>调整朝向。",
+            "点击界面中央模式按钮可在「电解储能」与「逆向放电」之间即时切换。",
+            "§<item;mhera:electrolyzed_water_cell>本身可堆叠携带，便于远程基建应急补电；若只需回收容器，可放入提取机还原为通用流体单元。"
+          ]
+        }
+      ]
+    }
+  ]
+}

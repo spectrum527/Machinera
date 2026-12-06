@@ -3,18 +3,20 @@
   "category": "ore_material_machines",
   "order": 150,
   "title": "Electrolyzer",
-  "summary": "Covers both the Tier 2 (MV) water-splitting Electrolyzer (producing Hydrogen and Oxygen) and the storage-coupled classic cell Electrolyzer.",
+  "summary": "Tier 2 (MV) four-tank industrial fluid Electrolyzer with 6-face output routing, built-in container slots, standard upgrade support, 2:1 water splitting, and 2:1:1 chlor-alkali brine electrolysis.",
   "icon": "mhera:electrolyzer",
   "tags": [
     "electrolyzer",
+    "chlor-alkali",
     "hydrogen",
     "oxygen",
-    "electrolyzed water cell",
+    "chlorine",
+    "sodium hydroxide",
+    "routing",
     "mv"
   ],
   "item_bindings": [
-    "mhera:electrolyzer",
-    "mhera:classic_electrolyzer"
+    "mhera:electrolyzer"
   ],
   "sections": [
     {
@@ -23,40 +25,38 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "This entry covers two variants linked by a shapeless conversion recipe. The industrial §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) fluid processor that splits water into §<item;mhera:hydrogen> and §<item;mhera:oxygen> for high-speed §<link;mhera:blast_furnace#overview;Blast Furnace> steelmaking and §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> syntheses. The classic variant (§<item;mhera:classic_electrolyzer>) couples directly to an adjacent EU storage block to store and recover EU in §<item;mhera:electrolyzed_water_cell> items."
+          "text": "The §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) industrial fluid electrolysis machine, separate from the reversible §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>. It splits Water at an exact 2:1 ratio into §<link;mhera:hydrogen#overview;Hydrogen> and §<link;mhera:oxygen#overview;Oxygen>, and performs chlor-alkali electrolysis of §<link;mhera:brine#overview;Brine> into §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
         },
         {
           "type": "table",
           "headers": [
             "Parameter",
-            "Fluid Electrolyzer (mhera:electrolyzer)",
-            "Classic Electrolyzer (mhera:classic_electrolyzer)"
+            "Value"
           ],
           "rows": [
             [
-              "Power coupling",
-              "Tier 2 grid (MV, 128 EU/t) or battery slot",
-              "Faces an adjacent EU storage block directly"
+              "Power tier and buffer",
+              "Tier 2 (MV, 128 EU/t max packet), 32,000 EU + battery slot"
             ],
             [
-              "Energy and duration",
-              "32 EU/t for 200 ticks (6,400 EU per batch)",
-              "Draws 20,000 EU or returns 18,000 EU over 200 ticks"
+              "Base draw and cycle",
+              "32 EU/t for 200 ticks (6,400 EU per batch)"
             ],
             [
-              "Internal buffer",
-              "32,000 EU",
-              "0 EU"
+              "Internal fluid tanks",
+              "1 Input Tank + 3 Product Tanks (8,000 mB each)"
             ],
             [
-              "Fluid tanks",
-              "8,000 mB Water + 8,000 mB Hydrogen + 8,000 mB Oxygen",
-              "None (cell item I/O)"
+              "Container I/O slots",
+              "4 pairs (8 slots): 1 inlet drain pair + 3 product fill pairs"
             ],
             [
-              "Supported upgrades",
-              "Fluid Pulling Upgrade only",
-              "None"
+              "Upgrade support",
+              "4 slots: Overclocker, Transformer, Energy Storage, Fluid Pulling/Ejector, and Item Pulling/Ejector"
+            ],
+            [
+              "Default 6-face routing",
+              "Down=Product 1, Up=Product 2, Back=Product 3 (auto-push ON); Left/Right/Front=Input"
             ]
           ]
         },
@@ -64,24 +64,49 @@
           "type": "recipe",
           "item": "mhera:electrolyzer",
           "title": "Electrolyzer recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:classic_electrolyzer",
-          "title": "Classic Electrolyzer conversion"
         }
       ]
     },
     {
-      "id": "operation",
-      "title": "Directional gas outlets and classic cell storage",
+      "id": "routing_and_cells",
+      "title": "Six-face routing and container automation",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Each 200-tick batch in the fluid Electrolyzer consumes 40 mB of water to produce 26 mB of §<item;mhera:hydrogen> and 13 mB of §<item;mhera:oxygen>.",
-            "Fluid ports are separated by block face: the four horizontal sides accept water input, the bottom face automatically pushes §<item;mhera:hydrogen>, and the top face automatically pushes §<item;mhera:oxygen>. Electrolysis pauses if either gas tank fills up.",
-            "Point the Classic Electrolyzer's front face at a §<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>. Electrolyze water mode spends 20,000 EU to turn 1 §<item;mhera:water_cell> into 1 §<item;mhera:electrolyzed_water_cell>; Restore stored EU mode converts it back into a Water Cell and returns 18,000 EU (90% efficiency)."
+            "The central lower routing deck exposes all six relative block faces (U/D/L/R/F/B) plus a Reset button. Left- or right-click any face to cycle its role (Input, Product 1, Product 2, Product 3, Any Output, or Disabled); Shift-click an output face to toggle automatic pushing (cyan LED dot indicates active auto-push).",
+            "Each of the four tanks sits directly above its own container slot pair: insert full cells or buckets under the Input tank to drain into the machine (empties return below), and insert empty cells or buckets under Product 1 to 3 to bottle products automatically.",
+            "You can also left-click any tank directly in the GUI with a held cell/bucket to fill or drain it, or Shift-right-click a tank to void its contents.",
+            "The four right-hand upgrade slots accept standard Machinera upgrades, so you can speed up electrolysis with Overclocker Upgrades and raise the input tier with Transformer and Energy Storage Upgrades."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Built-in electrolysis processes",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Process",
+            "Input",
+            "Outputs and ratio",
+            "Duration and draw"
+          ],
+          "rows": [
+            [
+              "Water electrolysis (2:1)",
+              "40 mB Water",
+              "P1: 40 mB §<item;mhera:hydrogen> + P2: 20 mB §<item;mhera:oxygen>",
+              "200 ticks, 32 EU/t"
+            ],
+            [
+              "Chlor-alkali brine electrolysis (2:1:1)",
+              "200 mB §<item;mhera:brine>",
+              "P1: 200 mB §<item;mhera:sodium_hydroxide> + P2: 100 mB §<item;mhera:chlorine> + P3: 100 mB §<item;mhera:hydrogen>",
+              "200 ticks, 32 EU/t"
+            ]
           ]
         }
       ]

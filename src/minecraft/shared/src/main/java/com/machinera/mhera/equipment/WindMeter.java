@@ -1,7 +1,7 @@
 package com.machinera.mhera.equipment;
 
 import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopNode;
+import com.machinera.mhera.power.WindMeterTarget;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -17,14 +17,11 @@ public final class WindMeter {
     /** Formats ambient, generating, or missing-rotor feedback for the selected position. */
     public static Reading read(ServerLevel level, BlockPos position) {
         var device = level.getBlockEntity(position);
-        if (device instanceof WorkshopNode kinetic && kinetic.windRotor() >= 0) {
-            return kinetic.windRotor() == 0
-                    ? new Reading(
-                            Component.translatable("item.mhera.wind_meter.missing_rotor"), false)
-                    : new Reading(
-                            Component.translatable(
-                                    "item.mhera.wind_meter.kinetic", kinetic.windPotential(level)),
-                            true);
+        if (device instanceof WindMeterTarget target) {
+            var custom = target.readWindMeter(level);
+            if (custom != null) {
+                return custom;
+            }
         }
         if (device instanceof PowerNode generator) {
             double output = generator.measuredWind(level);

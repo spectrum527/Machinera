@@ -57,11 +57,27 @@ public final class SoundPlatform {
         }
     }
 
-    static SoundEvent event(String path) {
-        return Objects.requireNonNull(EVENTS.get(path), path).get();
+    static SoundEvent event(String id) {
+        if (id == null || id.isEmpty()) {
+            return null;
+        }
+        String local = id.startsWith("mhera:") ? id.substring("mhera:".length()) : id;
+        var builtin = EVENTS.get(local);
+        if (builtin != null) {
+            return builtin.get();
+        }
+        String full = id.contains(":") ? id : "mhera:" + id;
+        var key = ResourceLocation.tryParse(full);
+        return key == null ? null : ForgeRegistries.SOUND_EVENTS.getValue(key);
     }
 
     static String blockPath(BlockState state) {
-        return ForgeRegistries.BLOCKS.getKey(state.getBlock()).getPath();
+        var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return key == null ? "" : key.getPath();
+    }
+
+    static String blockId(BlockState state) {
+        var key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        return key == null ? "" : key.toString();
     }
 }

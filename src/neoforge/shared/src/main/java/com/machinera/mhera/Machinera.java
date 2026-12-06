@@ -1,5 +1,6 @@
 package com.machinera.mhera;
 
+import com.machinera.mhera.api.MachineraExtensions;
 import com.machinera.mhera.audio.SoundPlatform;
 import com.machinera.mhera.compat.OptionalMods;
 import com.machinera.mhera.fluids.FluidContent;
@@ -52,6 +53,16 @@ public final class Machinera {
         }
         Radiation.install(modBus, net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         SoundPlatform.install(modBus, dist == Dist.CLIENT);
+        var extensions =
+                MachineraExtensions.loadOnce(
+                        (providerId, error) ->
+                                LOG.error(
+                                        "Failed to initialize MachineraExtensionProvider {}",
+                                        providerId,
+                                        error));
+        if (!extensions.isEmpty()) {
+            LOG.info("Loaded Machinera extension providers: {}", extensions);
+        }
         container.registerExtensionPoint(NeoForgePlatform.class, platform);
         bindServerEvents(NeoForge.EVENT_BUS, platform);
 

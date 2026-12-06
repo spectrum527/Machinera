@@ -81,6 +81,10 @@ abstract class WorkshopSaveBase extends BlockEntity {
             saveTank(tag, "mhera_output_fluid", node.outlet);
         }
         saveTank(tag, "mhera_byproduct_fluid", node.byproduct);
+        saveTank(tag, "mhera_tertiary_fluid", node.tertiary);
+        if (node.kind == WorkshopKind.ELECTROLYZER && !node.faceRouting.isDefault()) {
+            tag.putInt("mhera_face_routing", node.faceRouting.pack());
+        }
     }
 
     private static void saveTank(CompoundTag tag, String field, WorkshopNode.Tank tank) {
@@ -125,6 +129,14 @@ abstract class WorkshopSaveBase extends BlockEntity {
             loadTank(tag, "mhera_output_fluid", node.outlet);
         }
         loadTank(tag, "mhera_byproduct_fluid", node.byproduct);
+        loadTank(tag, "mhera_tertiary_fluid", node.tertiary);
+        if (node.kind == WorkshopKind.ELECTROLYZER) {
+            if (tag.contains("mhera_face_routing")) {
+                node.faceRouting.unpack(tag.getInt("mhera_face_routing"));
+            } else {
+                node.faceRouting.resetDefaults();
+            }
+        }
     }
 
     private static void loadTank(CompoundTag root, String field, WorkshopNode.Tank tank) {

@@ -1,11 +1,13 @@
 package com.machinera.mhera.compat;
 
-import com.machinera.mhera.industrial.ChemicalPoolNode;
-import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportNode;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.PowerOutputProvider;
+import com.machinera.mhera.power.WorldHeatSource;
+import com.machinera.mhera.power.WorldKineticSource;
+import com.machinera.mhera.power.WorldPowerPort;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
@@ -56,30 +58,34 @@ final class TopProbe {
                                     eu(reading.capacity())));
                 }
             }
-            if (TopHost.isCable(state)) {
+            if (TopHost.isCable(state)
+                    || (device instanceof WorldPowerPort port && port.conducts())) {
                 info.text(Component.translatable("top.mhera.conductor"));
             }
-            if (device instanceof TransportNode transport) {
+            if (device instanceof FluidContentsProvider fluids) {
+                fluids.fluidContents().forEach(contents -> fluid(info, contents));
+            } else if (device instanceof TransportNode transport) {
                 transport.fluidContents().ifPresent(contents -> fluid(info, contents));
-            } else if (device instanceof WorkshopNode workshop) {
-                workshop.fluidContents().forEach(contents -> fluid(info, contents));
-                if (workshop.isHeatSource()) {
-                    info.text(
-                            Component.translatable(
-                                    "top.mhera.heat_output",
-                                    workshop.currentHeatOutput(),
-                                    workshop.maxHeatOutput()));
-                }
-            } else if (device instanceof ChemicalPoolNode pool) {
-                pool.fluidContents().forEach(contents -> fluid(info, contents));
-            } else if (device instanceof PowerNode power) {
-                power.fluidContents().forEach(contents -> fluid(info, contents));
-                power.electricalReactorOutput(server)
+            }
+            if (device instanceof PowerOutputProvider powerOut) {
+                powerOut.displayedEuOutput(server)
                         .ifPresent(
                                 output ->
                                         info.text(
                                                 Component.translatable(
                                                         "top.mhera.output", eu(output))));
+            }
+            if (device instanceof WorldHeatSource heat && heat.isHeatSource()) {
+                info.text(
+                        Component.translatable(
+                                "top.mhera.heat_output",
+                                heat.currentHeatOutput(),
+                                heat.maxHeatOutput()));
+            }
+            if (device instanceof WorldKineticSource kinetic && kinetic.isKineticSource()) {
+                info.text(
+                        Component.translatable(
+                                "top.mhera.kinetic_output", kinetic.currentKineticOutput()));
             }
         }
     }

@@ -1,0 +1,108 @@
+{
+  "id": "high_pressure_flamethrower",
+  "category": "tools_weapons",
+  "order": 134,
+  "title": "高压火焰喷射器",
+  "summary": "内置 4,000 mB 高压储罐的便携喷火武器，由流体装罐机灌装氢气、沼气、杂酚油或环保纪元天然气/水煤气，长按右键喷射不破坏方块的锥形火焰束。",
+  "icon": "mhera:high_pressure_flamethrower",
+  "tags": [
+    "高压火焰喷射器",
+    "喷火器",
+    "武器",
+    "氢气",
+    "沼气",
+    "杂酚油"
+  ],
+  "item_bindings": [
+    "mhera:high_pressure_flamethrower"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:high_pressure_flamethrower>是近中距离群体火焰武器，在中压化工阶段解锁。在§<link;mhera:canner#overview;流体/固体装罐机>或装瓶设备中灌入兼容易燃流体后，长按右键即可持续向前喷出锥形焰流，灼烧并点燃锥体内敌对目标，同时豁免施放者本人与已驯服宠物，不会点燃或破坏地形方块。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "内置燃料罐容量",
+              "4,000 mB（支持装罐机持续补液）"
+            ],
+            [
+              "伤害机制",
+              "每 4 刻对锥形范围内未遮挡目标结算火焰伤害与点燃时间"
+            ],
+            [
+              "地形安全性",
+              "仅作用于生物，不会引燃或破坏方块；不伤害施放者与驯服宠物"
+            ],
+            [
+              "扩展注册表",
+              "通过 PortableSprayRegistry 公开 API 原生支持附属模组追加易燃燃料"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_pressure_flamethrower",
+          "title": "高压火焰喷射器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "fuels",
+      "title": "内置兼容燃料性能对比",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "燃料流体",
+            "消耗速率",
+            "有效射程 / 半角",
+            "火焰伤害 / 点燃时长"
+          ],
+          "rows": [
+            [
+              "§<link;mhera:hydrogen#overview;氢气>（#c:hydrogen）",
+              "10 mB/t",
+              "8.5 格 / 24°",
+              "6.5 / 6 秒"
+            ],
+            [
+              "环保纪元天然气（#c:natural_gas）",
+              "10 mB/t",
+              "8.0 格 / 24°",
+              "6.0 / 6 秒"
+            ],
+            [
+              "环保纪元水煤气（#c:water_gas）",
+              "12 mB/t",
+              "7.5 格 / 22°",
+              "5.5 / 5 秒"
+            ],
+            [
+              "§<link;mhera:biogas#overview;沼气>（#c:biogas）",
+              "12 mB/t",
+              "7.0 格 / 22°",
+              "5.0 / 5 秒"
+            ],
+            [
+              "§<link;mhera:creosote#overview;杂酚油>（#c:creosote）",
+              "15 mB/t",
+              "6.5 格 / 20°",
+              "5.5 / 8 秒"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,12 +3,13 @@
   "category": "fluids_cells",
   "order": 150,
   "title": "Hydrogen",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "High-energy gas produced by 2:1 water electrolysis and chlor-alkali Brine electrolysis; fuels Blast Furnace ore steelmaking, Chemical Reaction Pool recipes, and the High-Pressure Flamethrower.",
   "icon": "mhera:hydrogen_cell",
   "tags": [
     "hydrogen",
     "hydrogen cell",
-    "fluid"
+    "fluid",
+    "flamethrower"
   ],
   "item_bindings": [
     "mhera:hydrogen_cell",
@@ -22,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Light gas produced at the bottom port of the §<link;mhera:electrolyzer#overview;Electrolyzer> (40 mB Water yields 26 mB Hydrogen bottom and 13 mB Oxygen top)."
+          "text": "Produced by the industrial §<link;mhera:electrolyzer#overview;Electrolyzer>: splitting 40 mB Water yields 40 mB Hydrogen and 20 mB Oxygen (exact 2:1 ratio), while chlor-alkali electrolysis of 200 mB §<link;mhera:brine#overview;Brine> also co-produces 100 mB Hydrogen as Product 3."
         },
         {
           "type": "paragraph",
-          "text": "Directly reduces iron ores into steel inside a heated §<link;mhera:blast_furnace#overview;Blast Furnace> (200 ticks / 200 mB for Iron Ore, Raw Iron, or Crushed Iron; 150 ticks / 150 mB for Purified Crushed Iron). Also recombines with Oxygen in the Chemical Reaction Pool to synthesize Distilled Water or Steam, and enriches Distilled Water into §<link;mhera:heavy_water#overview;Heavy Water>."
+          "text": "In a §<link;mhera:blast_furnace#overview;Blast Furnace> at 50,000 HU or above, Hydrogen smelts Iron Ore, Raw Iron, or Crushed Iron Ore into steel in 200 ticks (200 mB), and Purified Crushed Iron Ore in 150 ticks (150 mB). Iron Ingots and Iron Dust cannot run on Hydrogen. Hydrogen also reacts with Oxygen in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make Distilled Water, Steam, or §<link;mhera:heavy_water#overview;Heavy Water>, and fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (8.5-block range, 6.5 fire damage)."
         },
         {
           "type": "table",

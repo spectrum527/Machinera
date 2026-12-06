@@ -1,0 +1,91 @@
+{
+  "id": "mineral_salt",
+  "category": "ores_metals_items",
+  "order": 155,
+  "title": "矿物盐与矿物盐块",
+  "summary": "生成于主世界 Y=-32 至 64 的地下层状岩盐矿脉，挖掘掉落 4 份矿物盐（受时运加成），是化学反应池制备矿物盐水与氯碱工业的源头原料。",
+  "icon": "mhera:mineral_salt",
+  "tags": [
+    "矿物盐",
+    "矿物盐块",
+    "岩盐",
+    "矿物盐水",
+    "氯碱法"
+  ],
+  "item_bindings": [
+    "mhera:mineral_salt",
+    "mhera:mineral_salt_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "矿脉分布与开采",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mineral_salt_block>以层状岩盐矿脉的形式自然生成于主世界地下岩石与深板岩层中。它是机电纪元氯碱化工体系的起点，开采获得§<item;mhera:mineral_salt>后，送入§<link;mhera:chemical_reaction_pool#overview;化学反应池>溶于水即可制得§<link;mhera:brine#overview;矿物盐水>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "属性",
+            "数值"
+          ],
+          "rows": [
+            [
+              "生成维度与高度",
+              "主世界地下（Y=-32 至 64，梯形分布，峰值在 Y=16 附近）"
+            ],
+            [
+              "矿脉规模与频次",
+              "每区块 6 簇，每簇最大 12 格（替换石头与深板岩）"
+            ],
+            [
+              "开采工具与掉落",
+              "任意镐采集；常规掉落 4 份§<item;mhera:mineral_salt>（受时运附魔加成），精准采集掉落原方块"
+            ],
+            [
+              "合成换算",
+              "2×2 §<item;mhera:mineral_salt> ↔ 1 §<item;mhera:mineral_salt_block>"
+            ],
+            [
+              "通用生态标签",
+              "#c:dusts/salt、#c:salts、#c:storage_blocks/salt（1.19.2 对应 #forge: 标签）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mineral_salt_block",
+          "title": "矿物盐块压缩合成"
+        },
+        {
+          "type": "item_showcase",
+          "title": "矿物盐与矿块",
+          "items": [
+            {
+              "item": "mhera:mineral_salt"
+            },
+            {
+              "item": "mhera:mineral_salt_block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "title": "下游化工路线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "单份溶盐：在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中用 250 mB 水 ＋ 1 §<item;mhera:mineral_salt>（兼容 #c:dusts/salt）→ 250 mB §<item;mhera:brine>（40 刻，4 EU/t）。",
+            "整块批量溶盐：用 1,000 mB 水 ＋ 1 §<item;mhera:mineral_salt_block> → 1,000 mB §<item;mhera:brine>（120 刻，8 EU/t）。",
+            "制得的矿物盐水送入§<link;mhera:electrolyzer#overview;电解机>进行氯碱电解，一次性产出§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

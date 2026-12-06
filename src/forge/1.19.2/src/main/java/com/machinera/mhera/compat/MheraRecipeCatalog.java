@@ -1,8 +1,10 @@
 package com.machinera.mhera.compat;
 
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.FluidFuelRegistry;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.RecyclerRules;
+import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UuValues;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.ArrayList;
@@ -17,8 +19,8 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * Shared recipe catalog for Machinera's 18 machine processing categories on Forge 1.19.2, consumed
- * by both JEI and EMI plugins without importing any viewer API.
+ * Shared recipe catalog for Machinera's machine processing categories on Forge 1.19.2, consumed by
+ * both JEI and EMI plugins without importing any viewer API.
  */
 final class MheraRecipeCatalog {
     enum SourceKind {
@@ -28,10 +30,13 @@ final class MheraRecipeCatalog {
         COKE_KILN,
         RECYCLER,
         ELECTROLYZER,
+        CLASSIC_ELECTROLYZER,
         FERMENTER,
         MASS_FABRICATOR,
         UU_ASSEMBLY,
-        CHEMICAL_REACTION_POOL
+        CHEMICAL_REACTION_POOL,
+        SEMIFLUID_GENERATOR,
+        FLUID_HEAT_GENERATOR
     }
 
     record CategorySpec(
@@ -138,8 +143,15 @@ final class MheraRecipeCatalog {
                     blockCategory(
                             "electrolyzer",
                             "electrolyzer",
-                            List.of("mhera:electrolyzer", "mhera:classic_electrolyzer"),
+                            List.of("mhera:electrolyzer"),
                             SourceKind.ELECTROLYZER),
+                    new CategorySpec(
+                            "classic_electrolyzer",
+                            "gui.mhera.jei.classic_electrolyzer",
+                            true,
+                            "mhera:classic_electrolyzer",
+                            List.of("mhera:classic_electrolyzer"),
+                            SourceKind.CLASSIC_ELECTROLYZER),
                     blockCategory(
                             "fermenter",
                             "fermenter",
@@ -162,7 +174,17 @@ final class MheraRecipeCatalog {
                             "chemical_reaction_pool",
                             "chemical_reaction_pool",
                             List.of("mhera:chemical_reaction_pool"),
-                            SourceKind.CHEMICAL_REACTION_POOL));
+                            SourceKind.CHEMICAL_REACTION_POOL),
+                    blockCategory(
+                            "semifluid_generator",
+                            "semifluid_generator",
+                            List.of("mhera:semifluid_generator"),
+                            SourceKind.SEMIFLUID_GENERATOR),
+                    blockCategory(
+                            "fluid_heat_generator",
+                            "fluid_heat_generator",
+                            List.of("mhera:fluid_heat_generator"),
+                            SourceKind.FLUID_HEAT_GENERATOR));
 
     private MheraRecipeCatalog() {}
 
@@ -200,10 +222,13 @@ final class MheraRecipeCatalog {
             case COKE_KILN -> cokeKilnRecipes(tagCache);
             case RECYCLER -> recyclerRecipes(tagCache);
             case ELECTROLYZER -> electrolyzerRecipes();
+            case CLASSIC_ELECTROLYZER -> classicElectrolyzerRecipes();
             case FERMENTER -> fermenterRecipes();
             case MASS_FABRICATOR -> massFabricatorRecipes();
             case UU_ASSEMBLY -> uuAssemblyRecipes();
             case CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache);
+            case SEMIFLUID_GENERATOR -> semifluidGeneratorRecipes();
+            case FLUID_HEAT_GENERATOR -> fluidHeatGeneratorRecipes();
         };
     }
 
@@ -324,33 +349,25 @@ final class MheraRecipeCatalog {
 
     private static List<MachineRecipe> cokeKilnRecipes(Map<String, List<Item>> tagCache) {
         var result = new ArrayList<MachineRecipe>();
-        var coal = resolveInput("minecraft:coal", 1, tagCache);
-        var coke = WorkshopPlatform.itemStack("mhera:coke", 1);
-        if (coal != null
-                && !coke.isEmpty()
-                && !WorkshopPlatform.fluid("mhera:creosote", 500).isEmpty()) {
+        int idx = 0;
+        for (var entry : ThermalProcessRegistry.allCokeKilnRecipes()) {
+            var input = resolveInput(entry.inputIdOrTag(), 1, tagCache);
+            var output = WorkshopPlatform.itemStack(entry.outputItemId(), entry.outputCount());
+            if (input == null || output.isEmpty()) continue;
+            var fluidOutputs = new ArrayList<FluidAmount>();
+            if (entry.byproductMb() > 0) {
+                addFluidIfRegistered(fluidOutputs, entry.byproductFluid(), entry.byproductMb());
+                if (fluidOutputs.isEmpty()) continue;
+            }
+            int duration = entry.durationTicks() > 0 ? entry.durationTicks() : 1200;
             result.add(
                     new MachineRecipe(
-                            "coke_kiln_coal",
-                            List.of(coal),
+                            "coke_kiln_" + (idx++),
+                            List.of(input),
                             List.of(),
-                            List.of(coke),
-                            List.of(new FluidAmount("mhera:creosote", 500)),
-                            "1200t"));
-        }
-        var logs = resolveInput("#minecraft:logs", 1, tagCache);
-        var charcoal = WorkshopPlatform.itemStack("minecraft:charcoal", 1);
-        if (logs != null
-                && !charcoal.isEmpty()
-                && !WorkshopPlatform.fluid("mhera:creosote", 250).isEmpty()) {
-            result.add(
-                    new MachineRecipe(
-                            "coke_kiln_logs",
-                            List.of(logs),
-                            List.of(),
-                            List.of(charcoal),
-                            List.of(new FluidAmount("mhera:creosote", 250)),
-                            "1200t"));
+                            List.of(output),
+                            List.copyOf(fluidOutputs),
+                            duration + "t"));
         }
         return result;
     }
@@ -374,6 +391,16 @@ final class MheraRecipeCatalog {
             var stack = WorkshopPlatform.itemStack(id, 1);
             if (!stack.isEmpty()) excluded.add(stack.getItem());
         }
+        for (String entry : RecyclerRules.addonBlacklist()) {
+            if (entry.startsWith("#")) {
+                excluded.addAll(resolveTagItems(entry.substring(1), tagCache));
+            } else if (entry.startsWith("Tag:")) {
+                excluded.addAll(resolveTagItems(entry.substring(4), tagCache));
+            } else {
+                var stack = WorkshopPlatform.itemStack(entry, 1);
+                if (!stack.isEmpty()) excluded.add(stack.getItem());
+            }
+        }
         for (String tag :
                 List.of("mhera:recycler_blacklist", "forge:glass_panes", "forge:rods/wooden")) {
             excluded.addAll(resolveTagItems(tag, tagCache));
@@ -394,65 +421,99 @@ final class MheraRecipeCatalog {
 
     private static List<MachineRecipe> electrolyzerRecipes() {
         var result = new ArrayList<MachineRecipe>();
-        if (!WorkshopPlatform.fluid("minecraft:water", 40).isEmpty()
-                && !WorkshopPlatform.fluid("mhera:hydrogen", 26).isEmpty()
-                && !WorkshopPlatform.fluid("mhera:oxygen", 13).isEmpty()) {
-            result.add(
-                    new MachineRecipe(
-                            "electrolyzer_water",
-                            List.of(),
-                            List.of(new FluidAmount("minecraft:water", 40)),
-                            List.of(),
-                            List.of(
-                                    new FluidAmount("mhera:hydrogen", 26),
-                                    new FluidAmount("mhera:oxygen", 13)),
-                            ""));
+        int idx = 0;
+        for (var entry : ThermalProcessRegistry.allElectrolyzerRecipes()) {
+            var fluidIn = new ArrayList<FluidAmount>();
+            var fluidOut = new ArrayList<FluidAmount>();
+            addFluidIfRegistered(fluidIn, entry.inputFluid(), entry.inputMb());
+            addFluidIfRegistered(fluidOut, entry.primaryFluid(), entry.primaryMb());
+            if (entry.hasSecondary()) {
+                addFluidIfRegistered(fluidOut, entry.secondaryFluid(), entry.secondaryMb());
+            }
+            if (entry.hasTertiary()) {
+                addFluidIfRegistered(fluidOut, entry.tertiaryFluid(), entry.tertiaryMb());
+            }
+            if (!fluidIn.isEmpty() && !fluidOut.isEmpty()) {
+                int euPerTick = entry.energyPerTick() > 0 ? entry.energyPerTick() : 32;
+                int duration = entry.durationTicks() > 0 ? entry.durationTicks() : 200;
+                String note = euPerTick + " EU/t · " + duration + "t";
+                result.add(
+                        new MachineRecipe(
+                                "electrolyzer_fluid_" + (idx++),
+                                List.of(),
+                                List.copyOf(fluidIn),
+                                List.of(),
+                                List.copyOf(fluidOut),
+                                note));
+            }
         }
-        var waterCell = WorkshopPlatform.itemStack("mhera:water_cell", 1);
-        var elecCell = WorkshopPlatform.itemStack("mhera:electrolyzed_water_cell", 1);
-        if (!waterCell.isEmpty() && !elecCell.isEmpty()) {
-            result.add(
-                    new MachineRecipe(
-                            "electrolyzer_charge_cell",
-                            List.of(new ItemInput(null, 1, List.of(waterCell))),
-                            List.of(),
-                            List.of(elecCell),
-                            List.of(),
-                            "-20k EU"));
-            result.add(
-                    new MachineRecipe(
-                            "electrolyzer_discharge_cell",
-                            List.of(new ItemInput(null, 1, List.of(elecCell.copy()))),
-                            List.of(),
-                            List.of(waterCell.copy()),
-                            List.of(),
-                            "+18k EU"));
+        return result;
+    }
+
+    private static List<MachineRecipe> classicElectrolyzerRecipes() {
+        var result = new ArrayList<MachineRecipe>();
+        int cellIdx = 0;
+        for (var entry : ThermalProcessRegistry.allClassicElectrolyzerRecipes()) {
+            var inStack = WorkshopPlatform.itemStack(entry.inputItemId(), 1);
+            var outStack = WorkshopPlatform.itemStack(entry.outputItemId(), 1);
+            if (!inStack.isEmpty() && !outStack.isEmpty()) {
+                int delta = entry.energyDeltaEu();
+                String note =
+                        (delta > 0 ? "+" : "")
+                                + (Math.abs(delta) >= 1000
+                                        ? (delta / 1000) + "k EU"
+                                        : delta + " EU");
+                result.add(
+                        new MachineRecipe(
+                                "classic_electrolyzer_" + (cellIdx++),
+                                List.of(new ItemInput(null, 1, List.of(inStack))),
+                                List.of(),
+                                List.of(outStack),
+                                List.of(),
+                                note));
+            }
         }
         return result;
     }
 
     private static List<MachineRecipe> fermenterRecipes() {
         var result = new ArrayList<MachineRecipe>();
-        if (!WorkshopPlatform.fluid("mhera:biomass", 20).isEmpty()
-                && !WorkshopPlatform.fluid("mhera:biogas", 400).isEmpty()) {
+        int idx = 0;
+        for (var entry : ThermalProcessRegistry.allFermenterRecipes()) {
+            var fluidIn = new ArrayList<FluidAmount>();
+            var fluidOut = new ArrayList<FluidAmount>();
+            addFluidIfRegistered(fluidIn, entry.inputFluid(), entry.inputMb());
+            addFluidIfRegistered(fluidOut, entry.outputFluid(), entry.outputMb());
+            if (fluidIn.isEmpty() || fluidOut.isEmpty()) continue;
             result.add(
                     new MachineRecipe(
-                            "fermenter_biogas",
+                            "fermenter_" + (idx++),
                             List.of(),
-                            List.of(new FluidAmount("mhera:biomass", 20)),
+                            List.copyOf(fluidIn),
                             List.of(),
-                            List.of(new FluidAmount("mhera:biogas", 400)),
-                            "800 hU"));
-            var fertilizer = WorkshopPlatform.itemStack("mhera:fertilizer", 1);
-            if (!fertilizer.isEmpty()) {
-                result.add(
-                        new MachineRecipe(
-                                "fermenter_fertilizer",
-                                List.of(),
-                                List.of(new FluidAmount("mhera:biomass", 500)),
-                                List.of(fertilizer),
-                                List.of(new FluidAmount("mhera:biogas", 10_000)),
-                                "25x"));
+                            List.copyOf(fluidOut),
+                            entry.heatCost() + " hU"));
+            if (!entry.byproductItemId().isEmpty()
+                    && entry.byproductCount() > 0
+                    && entry.byproductIntervalCycles() > 0) {
+                var byproduct =
+                        WorkshopPlatform.itemStack(entry.byproductItemId(), entry.byproductCount());
+                if (!byproduct.isEmpty()) {
+                    int cycles = entry.byproductIntervalCycles();
+                    result.add(
+                            new MachineRecipe(
+                                    "fermenter_byproduct_" + (idx++),
+                                    List.of(),
+                                    List.of(
+                                            new FluidAmount(
+                                                    entry.inputFluid(), entry.inputMb() * cycles)),
+                                    List.of(byproduct),
+                                    List.of(
+                                            new FluidAmount(
+                                                    entry.outputFluid(),
+                                                    entry.outputMb() * cycles)),
+                                    cycles + "x"));
+                }
             }
         }
         return result;
@@ -460,49 +521,86 @@ final class MheraRecipeCatalog {
 
     private static List<MachineRecipe> massFabricatorRecipes() {
         var result = new ArrayList<MachineRecipe>();
-        var scrap = WorkshopPlatform.itemStack("mhera:scrap", 1);
-        var scrapBox = WorkshopPlatform.itemStack("mhera:scrap_box", 1);
         var uuItem = WorkshopPlatform.itemStack("mhera:uu_matter", 1);
         boolean hasUuFluid = !WorkshopPlatform.fluid("mhera:uu_matter", 1).isEmpty();
-        if (!scrap.isEmpty() && !uuItem.isEmpty()) {
-            result.add(
-                    new MachineRecipe(
-                            "mass_fab_scrap",
-                            List.of(new ItemInput(null, 1, List.of(scrap))),
-                            List.of(),
-                            List.of(uuItem),
-                            List.of(),
-                            "150k amp"));
+        int idx = 0;
+        for (var entry : ThermalProcessRegistry.allAmplifiers().entrySet()) {
+            var catalyst = WorkshopPlatform.itemStack(entry.getKey(), 1);
+            if (catalyst.isEmpty()) continue;
+            String note = formatAmplifier(entry.getValue());
+            if (!uuItem.isEmpty()) {
+                result.add(
+                        new MachineRecipe(
+                                "mass_fab_amp_" + (idx++),
+                                List.of(new ItemInput(null, 1, List.of(catalyst))),
+                                List.of(),
+                                List.of(uuItem.copy()),
+                                List.of(),
+                                note));
+            }
+            if (hasUuFluid) {
+                result.add(
+                        new MachineRecipe(
+                                "matter_gen_amp_" + (idx++),
+                                List.of(new ItemInput(null, 1, List.of(catalyst.copy()))),
+                                List.of(),
+                                List.of(),
+                                List.of(new FluidAmount("mhera:uu_matter", 1)),
+                                note));
+            }
         }
-        if (!scrapBox.isEmpty() && !uuItem.isEmpty()) {
-            result.add(
-                    new MachineRecipe(
-                            "mass_fab_scrap_box",
-                            List.of(new ItemInput(null, 1, List.of(scrapBox))),
-                            List.of(),
-                            List.of(uuItem.copy()),
-                            List.of(),
-                            "1.35M amp"));
+        return result;
+    }
+
+    private static String formatAmplifier(int value) {
+        if (value >= 1_000_000) {
+            return (value % 1_000_000 == 0
+                            ? String.valueOf(value / 1_000_000)
+                            : String.format(java.util.Locale.ROOT, "%.2f", value / 1_000_000.0))
+                    + "M amp";
         }
-        if (!scrap.isEmpty() && hasUuFluid) {
-            result.add(
-                    new MachineRecipe(
-                            "matter_gen_scrap",
-                            List.of(new ItemInput(null, 1, List.of(scrap.copy()))),
-                            List.of(),
-                            List.of(),
-                            List.of(new FluidAmount("mhera:uu_matter", 1)),
-                            "150k amp"));
+        if (value >= 1_000) {
+            return (value / 1_000) + "k amp";
         }
-        if (!scrapBox.isEmpty() && hasUuFluid) {
+        return value + " amp";
+    }
+
+    private static List<MachineRecipe> semifluidGeneratorRecipes() {
+        var result = new ArrayList<MachineRecipe>();
+        int idx = 0;
+        for (var fuel : FluidFuelRegistry.allSemifluidFuels()) {
+            if (fuel.isTag()) continue;
+            var fluids = new ArrayList<FluidAmount>();
+            addFluidIfRegistered(fluids, fuel.idOrTag(), 1000);
+            if (fluids.isEmpty()) continue;
             result.add(
                     new MachineRecipe(
-                            "matter_gen_scrap_box",
-                            List.of(new ItemInput(null, 1, List.of(scrapBox.copy()))),
+                            "semifluid_fuel_" + (idx++),
+                            List.of(),
+                            List.copyOf(fluids),
                             List.of(),
                             List.of(),
-                            List.of(new FluidAmount("mhera:uu_matter", 1)),
-                            "1.35M amp"));
+                            fuel.euPerTick() + " EU/t (" + (fuel.euPerMb() * 1000L) + " EU/B)"));
+        }
+        return result;
+    }
+
+    private static List<MachineRecipe> fluidHeatGeneratorRecipes() {
+        var result = new ArrayList<MachineRecipe>();
+        int idx = 0;
+        for (var fuel : FluidFuelRegistry.allFluidHeatFuels()) {
+            if (fuel.isTag()) continue;
+            var fluids = new ArrayList<FluidAmount>();
+            addFluidIfRegistered(fluids, fuel.idOrTag(), 1000);
+            if (fluids.isEmpty()) continue;
+            result.add(
+                    new MachineRecipe(
+                            "fluid_heat_fuel_" + (idx++),
+                            List.of(),
+                            List.copyOf(fluids),
+                            List.of(),
+                            List.of(),
+                            fuel.huPerTick() + " hU/t"));
         }
         return result;
     }
@@ -589,8 +687,24 @@ final class MheraRecipeCatalog {
     }
 
     static List<ItemStack> catalysts(CategorySpec category) {
+        var ids = new LinkedHashSet<String>(category.catalystItemIds());
+        ids.addAll(MheraRecipeViewerApi.catalystsFor(category.id()));
         var list = new ArrayList<ItemStack>();
-        for (String id : category.catalystItemIds()) {
+        for (String id : ids) {
+            var stack = WorkshopPlatform.itemStack(id, 1);
+            if (!stack.isEmpty()) list.add(stack);
+        }
+        return list;
+    }
+
+    static List<ItemStack> smeltingCatalysts() {
+        var ids = new LinkedHashSet<String>();
+        ids.add("mhera:iron_furnace");
+        ids.add("mhera:electric_furnace");
+        ids.add("mhera:induction_furnace");
+        ids.addAll(MheraRecipeViewerApi.catalystsFor("smelting"));
+        var list = new ArrayList<ItemStack>();
+        for (String id : ids) {
             var stack = WorkshopPlatform.itemStack(id, 1);
             if (!stack.isEmpty()) list.add(stack);
         }

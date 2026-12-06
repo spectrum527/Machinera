@@ -50,4 +50,40 @@ public interface WorldPowerPort {
     default double packetLimit() {
         return Double.POSITIVE_INFINITY;
     }
+
+    /** Whether this endpoint acts as a pass-through conductor in the EU network graph. */
+    default boolean conducts() {
+        return false;
+    }
+
+    /** Per-block EU line loss applied when {@link #conducts()} returns {@code true}. */
+    default double lineLoss() {
+        return 0;
+    }
+
+    /** Whether this conductor shocks nearby living entities while carrying power. */
+    default boolean exposedConductor() {
+        return false;
+    }
+
+    /**
+     * Optional overload hook invoked when an arrived packet exceeds {@link #packetLimit()} and
+     * overvoltage explosions are enabled.
+     *
+     * @return {@code true} if this endpoint handled the overload itself; {@code false} (default,
+     *     zero-value safe for dynamic proxies) to run Machinera's standard {@link
+     *     WorldEnergy#defaultOverload(ServerLevel, BlockPos)} explosion
+     */
+    default boolean onOverload(ServerLevel level, double arrivedVoltage) {
+        return false;
+    }
+
+    /**
+     * Whether this node is a passive (non-ticking) network participant that should join EU
+     * settlement without reporting {@link #ranThisTick(ServerLevel)} as {@code true}. Defaults to
+     * {@code false} (zero-value safe for dynamic proxies).
+     */
+    default boolean passiveNetworkNode() {
+        return false;
+    }
 }

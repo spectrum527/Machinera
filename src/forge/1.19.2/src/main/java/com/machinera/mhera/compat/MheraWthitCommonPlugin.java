@@ -1,12 +1,5 @@
 package com.machinera.mhera.compat;
 
-import com.machinera.mhera.forge.content.GeneratorDevice;
-import com.machinera.mhera.forge.content.InventoryDevice;
-import com.machinera.mhera.industrial.ChemicalPoolNode;
-import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopNode;
-import com.machinera.mhera.logistics.TransportNode;
-import com.machinera.mhera.world.WorldMachine;
 import mcp.mobius.waila.api.ICommonRegistrar;
 import mcp.mobius.waila.api.IDataProvider;
 import mcp.mobius.waila.api.IDataWriter;
@@ -16,19 +9,11 @@ import mcp.mobius.waila.api.IWailaCommonPlugin;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/**
- * Forge 1.19.2 WTHIT common plugin syncing Machinera EU, fluid, reactor, and electric boat data.
- */
+/** Forge 1.19.2 WTHIT common plugin syncing Machinera and Era-addon telemetry dynamically. */
 public final class MheraWthitCommonPlugin implements IWailaCommonPlugin {
     @Override
     public void register(ICommonRegistrar registrar) {
-        registrar.blockData(BlockData.INSTANCE, InventoryDevice.class);
-        registrar.blockData(BlockData.INSTANCE, GeneratorDevice.class);
-        registrar.blockData(BlockData.INSTANCE, WorkshopNode.class);
-        registrar.blockData(BlockData.INSTANCE, ChemicalPoolNode.class);
-        registrar.blockData(BlockData.INSTANCE, PowerNode.class);
-        registrar.blockData(BlockData.INSTANCE, TransportNode.class);
-        registrar.blockData(BlockData.INSTANCE, WorldMachine.class);
+        registrar.blockData(BlockData.INSTANCE, BlockEntity.class);
         registrar.entityData(EntityData.INSTANCE, Entity.class);
     }
 

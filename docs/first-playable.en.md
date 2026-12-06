@@ -1,4 +1,4 @@
-# Machinera (机电纪元) 2.2.2 player guide
+# Machinera (机电纪元) 3.0.0 player guide
 
 [简体中文](first-playable.md) · **English**
 
@@ -8,10 +8,10 @@ Pick the loader build that matches your Minecraft version, put the same JAR into
 
 | Minecraft | Tested loader | Java | File |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.2.2.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.2.2.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.2.2.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.2.2.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
 
 Creative mode has eight tabs covering machines, power and wiring, nuclear engineering, tools and armor, materials and components, fluids and containers, transport and storage, and agriculture and building. The vanilla search tab also lists these items.
 
@@ -81,7 +81,7 @@ Once the Macerator and Wrench are ready, add the other three starter LV machines
 
 - Extractor (4 Treetaps, 1 Basic Machine Casing, 1 Electronic Circuit; 2 EU/t, 300 ticks): turns 1 Sticky Resin into 3 Rubber, and converts Rubber Wood or Rubber Tree Saplings into 1 Rubber each. Build this early so rubber stops slowing you down.
 - Electric Furnace (1 Electronic Circuit, 2 redstone, 1 Iron Furnace; 3 EU/t, 100 ticks, 300 EU total): smelts an item in 5 seconds (twice as fast as a vanilla furnace) on electricity, with no coal needed.
-- Compressor (6 stone, 1 Basic Machine Casing, 1 Electronic Circuit; 2 EU/t, 300 ticks): turns empty Universal Fluid Cells into Compressed Air Cells for steelmaking, compresses 9 tiny piles of dust into 1 full dust, and presses carbon mesh, alloys, and energy crystals.
+- Compressor (6 stone, 1 Basic Machine Casing, 1 Electronic Circuit; 2 EU/t, 300 ticks): turns empty Universal Fluid Cells into Compressed Air Cells for early Blast Furnace steelmaking, compresses 9 tiny piles of dust into 1 full dust, and presses carbon mesh, alloys, and energy crystals.
 
 ## Understanding EU: voltage tiers, cables, and explosions
 
@@ -169,16 +169,18 @@ Watch the Thermal Centrifuge's preheat requirement. Each material needs a minimu
 Steel pipes, advanced tools, and several late-game machines require Steel Ingots from a Blast Furnace.
 
 1. Aim a heat source at it: place a Solid Fuel Firebox (burns coal for +20 net heat per tick) or an Electric Heater right next to the Blast Furnace, and use a Wrench so the heat source's orange output face presses directly against the Blast Furnace's heat-receiving face. Misaligned heat faces are the most common reason a Blast Furnace stays cold.
-2. Supply compressed air: compress empty Universal Fluid Cells into Compressed Air Cells and load them into the Blast Furnace. Its internal air tank holds 8,000 mB and automatically ejects empty cells into the return slot. Each steel ingot uses 6,000 mB of air (6 cells).
-3. Feed iron: iron ingots, iron dust, crushed iron, purified iron, or iron ore all work.
+2. Match the gas to the iron input: the Blast Furnace has an 8,000 mB tank (one gas at a time) that accepts Compressed Air, Oxygen, or Hydrogen via cells, buckets, or pipes, and returns empty containers to the return slot.
+   - Iron Ingots or Iron Dust: use Compressed Air (4,000 ticks, 4,000 mB, or 4 Compressed Air Cells) or Oxygen (800 ticks, 800 mB), not Hydrogen.
+   - Iron Ore, Raw Iron, or Crushed Iron Ore: use Hydrogen (200 ticks, 200 mB), not Air or Oxygen.
+   - Purified Crushed Iron Ore: use Hydrogen (150 ticks, 150 mB).
 
-From cold, the Blast Furnace heats up to 50,000 heat before counting progress, then works for 6,000 ticks (5 minutes) per ingot to produce 1 Steel Ingot and 1 Slag. Keep both output slots from filling up; if either slot blocks output, progress resets. Do not throw away Slag, because centrifuging 1 Slag gives 1 Tiny Pile of Gold Dust and 5 Coal Dust.
+From cold, the Blast Furnace heats up to 50,000 heat before counting progress, then consumes gas at 1 mB/t to produce 1 Steel Ingot and 1 Slag per batch. Keep both output slots from filling up; if either slot blocks output, progress resets. Do not throw away Slag, because centrifuging 1 Slag gives 1 Tiny Pile of Gold Dust and 5 Coal Dust.
 
 ### Canning machines and the Electrolyzer
 
 The Fluid/Solid Canning Machine places containers in the top-left slot, ingredients in the center slot, and outputs on the right. Its mode button cycles four modes: canning solids (packing food into tin cans or loading uranium and MOX into empty fuel rods), filling fluid from its tank into cells or buckets, draining fluid from containers into the tank, and Fluid Enriching. Fluid Enriching makes Coolant (1,000 mB water plus 8 Lapis Dust, or 1,000 mB Distilled Water plus just 1 Lapis Dust), Biomass (water plus Bio Chaff), and Construction Foam (water plus CF Powder). A standalone Solid Canning Machine is also available if you only need solid canning.
 
-The Electrolyzer splits 40 mB of water over 200 ticks using 6,400 EU (32 EU/t), sending 26 mB of Hydrogen downward and 13 mB of Oxygen upward. Paid progress survives power cuts. Its four right-hand upgrade slots accept Fluid Pulling Upgrades to draw water from an adjacent tank; it rejects overclocker, transformer, energy storage, and item upgrades.
+The Electrolyzer has one input tank and three product tanks (8,000 mB each), built-in fluid container slots, and a six-face output router on its panel. It splits 40 mB of water over 200 ticks using 6,400 EU (32 EU/t) into 40 mB of Hydrogen and 20 mB of Oxygen (2:1), and splits 200 mB of Brine (dissolved from underground Mineral Salt or Mineral Salt Blocks in the Chemical Reaction Pool) into 200 mB of Sodium Hydroxide Solution, 100 mB of Chlorine, and 100 mB of Hydrogen. By default, Down outputs Product 1, Up outputs Product 2, Back outputs Product 3, and Left/Right/Front accept input, and you can reassign any face on the panel. Paid progress survives power cuts, and its four upgrade slots accept Overclocker, Transformer, Energy Storage, and Fluid or Item Pulling and Ejector upgrades. (The classic storage-adjacent block that charges and discharges Electrolyzed Water Cells is now the Electrolytic Storage Unit.)
 
 ### Machine upgrades
 

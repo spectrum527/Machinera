@@ -1,8 +1,10 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorSpec;
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.EnumMap;
+import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -10,28 +12,20 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.core.Direction;
 
-/** Bakes the author's rotor textures onto a stationary shaft and four pitched blades. */
+/**
+ * Bakes rotor textures onto a stationary shaft and four pitched blades for built-in and addon
+ * rotors.
+ */
 final class WindRotorModel {
-    private final EnumMap<WindRotorMount.Material, Parts> wind =
-            new EnumMap<>(WindRotorMount.Material.class);
-    private final EnumMap<WindRotorMount.Material, Parts> water =
-            new EnumMap<>(WindRotorMount.Material.class);
+    private final Map<String, Parts> wind = new ConcurrentHashMap<>();
+    private final Map<String, Parts> water = new ConcurrentHashMap<>();
     private final WeakHashMap<WorkshopNode, Motion> motions = new WeakHashMap<>();
 
-    WindRotorModel() {
-        for (var material : WindRotorMount.Material.values()) {
-            var windDiameter = WindRotorMount.diameter(WorkshopKind.WIND_KINETIC, material);
-            var waterDiameter = WindRotorMount.diameter(WorkshopKind.WATER_KINETIC, material);
-            var windModel = bake(material, windDiameter);
-            wind.put(material, windModel);
-            water.put(
-                    material,
-                    windDiameter == waterDiameter ? windModel : bake(material, waterDiameter));
-        }
-    }
-
-    Parts parts(WorkshopKind kind, WindRotorMount.Material material) {
-        return (kind == WorkshopKind.WATER_KINETIC ? water : wind).get(material);
+    Parts parts(WorkshopKind kind, RotorSpec spec) {
+        int diameter = WindRotorMount.diameter(kind, spec);
+        String key = spec.itemId() + "@" + diameter + "x" + spec.bladeWidth();
+        var cache = kind == WorkshopKind.WATER_KINETIC ? water : wind;
+        return cache.computeIfAbsent(key, ignored -> bake(spec.bladeWidth(), diameter));
     }
 
     static void translateToHub(PoseStack pose, Direction face) {
@@ -42,20 +36,20 @@ final class WindRotorModel {
                 0.5 + face.getStepZ() * offset);
     }
 
-    float angle(WorkshopNode node, WindRotorMount.Material material, float partialTick) {
-        if (material == null || node.getLevel() == null) {
+    float angle(WorkshopNode node, RotorSpec spec, float partialTick) {
+        if (spec == null || node.getLevel() == null) {
             motions.remove(node);
             return 0;
         }
         var motion = motions.get(node);
-        if (motion == null || motion.material != material) {
-            motion = new Motion(material, node.getLevel().getGameTime(), partialTick);
+        if (motion == null || !motion.rotorId.equals(spec.itemId())) {
+            motion = new Motion(spec.itemId(), node.getLevel().getGameTime(), partialTick);
             motions.put(node, motion);
         }
         return motion.advance(node.getLevel().getGameTime(), partialTick, node.visualRotorSpeed());
     }
 
-    private static Parts bake(WindRotorMount.Material material, int diameter) {
+    private static Parts bake(int bladeWidth, int diameter) {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         root.addOrReplaceChild(
@@ -71,7 +65,7 @@ final class WindRotorModel {
                                 .texOffs(0, 232)
                                 .addBox(-2.5F, -2.5F, 2.5F, 5, 5, 2),
                         PartPose.ZERO);
-        float width = material.bladeWidth;
+        float width = bladeWidth;
         float radius = diameter * 8 - 0.5F;
         float tip = (float) Math.sqrt(radius * radius - width * width * 0.25F);
         for (int blade = 0; blade < 4; blade++) {
@@ -91,14 +85,14 @@ final class WindRotorModel {
     record Parts(ModelPart shaft, ModelPart wheel) {}
 
     private static final class Motion {
-        private final WindRotorMount.Material material;
+        private final String rotorId;
         private long tick;
         private float partialTick;
         private float angle;
         private float degreesPerTick;
 
-        Motion(WindRotorMount.Material material, long tick, float partialTick) {
-            this.material = material;
+        Motion(String rotorId, long tick, float partialTick) {
+            this.rotorId = rotorId;
             this.tick = tick;
             this.partialTick = partialTick;
         }

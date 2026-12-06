@@ -36,6 +36,11 @@ public final class CellItem extends Item {
 
     @Override
     public ICapabilityProvider initCapabilities(ItemStack carried, CompoundTag ignored) {
+        return createFluidCapability(carried);
+    }
+
+    /** Creates the fluid item capability provider for any built-in or external named cell stack. */
+    public static ICapabilityProvider createFluidCapability(ItemStack carried) {
         return new FluidHandlerItemStack(carried, CellFamily.CAPACITY) {
             @Override
             public FluidStack getFluid() {
@@ -44,7 +49,8 @@ public final class CellItem extends Item {
 
             @Override
             public boolean canFillFluidType(FluidStack resource) {
-                return CellFamily.of(path(container)).admits(fluidId(resource));
+                var family = CellFamily.of(path(container));
+                return family != null && family.admits(fluidId(resource));
             }
 
             @Override
@@ -116,27 +122,36 @@ public final class CellItem extends Item {
         }
     }
 
+    static boolean hasEncodedFluid(ItemStack stack) {
+        var data = stack.getTagElement(CONTENTS);
+        return data != null && !FluidStack.loadFluidStackFromNBT(data).isEmpty();
+    }
+
     static FluidStack contents(ItemStack stack) {
         var data = stack.getTagElement(CONTENTS);
         var stored = data == null ? FluidStack.EMPTY : FluidStack.loadFluidStackFromNBT(data);
         if (!stored.isEmpty()) return stored;
         String path = path(stack);
-        var fixed = CellFamily.of(path).namedLiquids().get(path);
+        var fixed = CellFamily.fluidForNamedCell(path);
         if (fixed == null) return FluidStack.EMPTY;
-        var fluid = ForgeRegistries.FLUIDS.getValue(ResourceLocation.parse(fixed));
+        var fluid = ForgeRegistries.FLUIDS.getValue(ResourceLocation.tryParse(fixed));
         return fluid == null ? FluidStack.EMPTY : new FluidStack(fluid, CellFamily.CAPACITY);
     }
 
     static ItemStack withContents(ItemStack stack, FluidStack fluid) {
         String current = path(stack);
         var family = CellFamily.of(current);
-        String liquid = fluidId(fluid);
+        if (family == null) {
+            return stack;
+        }
+        String liquid = fluid.isEmpty() ? "" : fluidId(fluid);
         String target = family.resultingPath(liquid, fluid.getAmount());
         if (!current.equals(target)) {
             stack = retype(stack, target);
         }
+        String actual = path(stack);
         if (!fluid.isEmpty()
-                && (fluid.hasTag() || !liquid.equals(family.namedLiquids().get(target)))) {
+                && (fluid.hasTag() || !liquid.equals(CellFamily.fluidForNamedCell(actual)))) {
             stack.addTagElement(CONTENTS, fluid.writeToNBT(new CompoundTag()));
         } else if (stack.getTag() != null) {
             stack.removeTagKey(CONTENTS);
@@ -145,12 +160,25 @@ public final class CellItem extends Item {
     }
 
     private static String path(ItemStack stack) {
-        return ((CellItem) stack.getItem()).path;
+        if (stack.getItem() instanceof CellItem cell) {
+            return cell.path;
+        }
+        return CellFamily.itemPath(TransportPlatform.itemId(stack));
     }
 
     static ItemStack retype(ItemStack stack, String target) {
+        if (stack.isEmpty() || target == null || target.isBlank()) {
+            return stack.copy();
+        }
+        String fullId = CellFamily.normalizeId(target);
+        var id = ResourceLocation.tryParse(fullId);
+        if (id == null || !ForgeRegistries.ITEMS.containsKey(id)) {
+            var copy = stack.copy();
+            copy.setCount(1);
+            return copy;
+        }
         var saved = stack.save(new CompoundTag());
-        saved.putString("id", "mhera:" + target);
+        saved.putString("id", fullId);
         saved.putByte("Count", (byte) 1);
         return ItemStack.of(saved);
     }

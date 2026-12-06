@@ -1,11 +1,12 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorRegistry;
+import com.machinera.mhera.power.RotorSpec;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -19,18 +20,14 @@ import net.minecraft.world.phys.Vec3;
 final class WindRotorMount {
     static final double OFFSET = 0.875;
     private static final Material[] BY_TYPE = new Material[Material.values().length + 1];
-    private static final Map<String, Material> BY_ITEM;
     private static final Map<String, Material> BY_PATH;
 
     static {
-        Map<String, Material> byItem = new HashMap<>();
         Map<String, Material> byPath = new HashMap<>();
         for (var material : Material.values()) {
             BY_TYPE[material.type] = material;
-            byItem.put("mhera:" + material.path + "_rotor", material);
             byPath.put(material.path, material);
         }
-        BY_ITEM = Map.copyOf(byItem);
         BY_PATH = Map.copyOf(byPath);
     }
 
@@ -81,24 +78,28 @@ final class WindRotorMount {
 
     static int durability(String materialPath) {
         var material = BY_PATH.get(materialPath);
-        return material == null ? 0 : material.maxDurability;
+        if (material != null) {
+            return material.maxDurability;
+        }
+        var spec = RotorRegistry.get(materialPath);
+        return spec == null ? 0 : spec.maxDurability();
     }
 
     static int maxDurability(ItemStack stack) {
-        var material = material(stack);
-        if (material == null) return 0;
+        var spec = spec(stack);
+        if (spec == null) return 0;
         int itemMax = stack.getMaxDamage();
-        return itemMax > 0 ? itemMax : material.maxDurability;
+        return itemMax > 0 ? itemMax : spec.maxDurability();
     }
 
     static int maxSafeWind(ItemStack stack) {
-        var material = material(stack);
-        return material == null ? 0 : material.maxSafeWind;
+        var spec = spec(stack);
+        return spec == null ? 0 : spec.maxSafeWind();
     }
 
     static void appendTooltip(ItemStack stack, List<Component> tooltip) {
-        var material = material(stack);
-        if (material == null) return;
+        var spec = spec(stack);
+        if (spec == null) return;
         int max = maxDurability(stack);
         int remaining = Math.max(0, max - stack.getDamageValue());
         double percent = max > 0 ? (remaining * 100.0) / max : 0.0;
@@ -116,34 +117,34 @@ final class WindRotorMount {
                                 String.format(Locale.ROOT, "%.1f", remainingHours))
                         .withStyle(ChatFormatting.AQUA));
         tooltip.add(
-                Component.translatable("tooltip.mhera.rotor.max_safe_wind", material.maxSafeWind)
+                Component.translatable("tooltip.mhera.rotor.max_safe_wind", spec.maxSafeWind())
                         .withStyle(ChatFormatting.DARK_AQUA));
         tooltip.add(
                 Component.translatable(
-                                material.waterAllowed
+                                spec.waterAllowed()
                                         ? "tooltip.mhera.rotor.water_allowed"
                                         : "tooltip.mhera.rotor.wind_only")
                         .withStyle(ChatFormatting.DARK_GRAY));
     }
 
     static Map<String, Integer> ratings() {
-        return BY_ITEM.entrySet().stream()
-                .collect(
-                        Collectors.toUnmodifiableMap(
-                                Map.Entry::getKey, entry -> entry.getValue().rating));
+        return RotorRegistry.ratings();
     }
 
     static List<String> names() {
         return Arrays.stream(Material.values()).map(material -> material.path).toList();
     }
 
-    private static Material material(ItemStack stack) {
-        return stack.isEmpty() ? null : BY_ITEM.get(WorkshopPlatform.itemId(stack));
+    static RotorSpec spec(ItemStack stack) {
+        return stack.isEmpty() ? null : RotorRegistry.get(WorkshopPlatform.itemId(stack));
+    }
+
+    static RotorSpec spec(int type) {
+        return RotorRegistry.byNetworkId(type);
     }
 
     static int type(ItemStack stack) {
-        var material = material(stack);
-        return material == null ? 0 : material.type;
+        return stack.isEmpty() ? 0 : RotorRegistry.networkId(WorkshopPlatform.itemId(stack));
     }
 
     static Material material(int type) {
@@ -155,8 +156,16 @@ final class WindRotorMount {
     }
 
     static int diameter(WorkshopKind kind, ItemStack stack) {
-        var material = material(stack);
-        return material == null ? 0 : diameter(kind, material);
+        var spec = spec(stack);
+        return spec == null ? 0 : diameter(kind, spec);
+    }
+
+    static int diameter(WorkshopKind kind, RotorSpec spec) {
+        return switch (kind) {
+            case WIND_KINETIC -> spec.windDiameter();
+            case WATER_KINETIC -> spec.waterDiameter();
+            default -> 0;
+        };
     }
 
     static int diameter(WorkshopKind kind, Material material) {
@@ -174,8 +183,8 @@ final class WindRotorMount {
     static AABB bounds(WorkshopNode node) {
         var pos = node.getBlockPos();
         var housing = new AABB(pos);
-        var material = material(node.visualRotorType());
-        if (material == null) return housing;
+        var spec = spec(node.visualRotorType());
+        if (spec == null) return housing;
 
         var face = face(node);
         var hub =
@@ -185,7 +194,7 @@ final class WindRotorMount {
                                 face.getStepY() * OFFSET,
                                 face.getStepZ() * OFFSET);
         var axis = face.getAxis();
-        double span = diameter(node.kind, material);
+        double span = diameter(node.kind, spec);
         return housing.minmax(
                 AABB.ofSize(
                         hub,

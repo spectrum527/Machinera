@@ -1,0 +1,72 @@
+{
+  "id": "sodium_hydroxide",
+  "category": "fluids_cells",
+  "order": 164,
+  "title": "Sodium Hydroxide Solution",
+  "summary": "Primary caustic alkali product from chlor-alkali Brine electrolysis, usable in the Chemical Sprayer to deploy blinding, mixed-damage caustic mist.",
+  "icon": "mhera:sodium_hydroxide_cell",
+  "tags": [
+    "sodium hydroxide",
+    "caustic soda",
+    "chemical sprayer",
+    "chlor-alkali"
+  ],
+  "item_bindings": [
+    "mhera:sodium_hydroxide_cell",
+    "mhera:sodium_hydroxide_bucket",
+    "mhera:sodium_hydroxide"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sodium Hydroxide Solution is Product 1 of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer> (200 mB per 200 mB Brine batch, auto-pushed from the bottom face by default)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> in a Canning Machine, it creates lingering caustic white mist that deals mixed physical and magic damage and applies brief Blindness. It also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Wearing full Hazmat or powered Nano/Quantum armor reduces caustic damage to 25% and prevents Blindness."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:sodium_hydroxide_cell>, §<item;mhera:sodium_hydroxide_bucket>"
+            ],
+            [
+              "Density / viscosity / temp",
+              "1,200 / 1,600 / 300 K"
+            ],
+            [
+              "Fluid tag",
+              "#c:sodium_hydroxide (#forge:sodium_hydroxide on 1.19.2)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Sodium Hydroxide containers",
+          "items": [
+            {
+              "item": "mhera:sodium_hydroxide_cell"
+            },
+            {
+              "item": "mhera:sodium_hydroxide_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

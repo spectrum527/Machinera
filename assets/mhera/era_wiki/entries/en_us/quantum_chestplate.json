@@ -66,6 +66,7 @@
           "type": "bullets",
           "items": [
             "Wearing all four charged QuantumSuit pieces enables full-suit absorption, potion-free low-light visibility, and a 1.4x mining speed multiplier.",
+            "With all four pieces powered, the suit also blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> Chlorine completely and reduces Sodium Hydroxide damage to 25% without Blindness.",
             "An attached Electric Jetpack tracks its 30,000 EU flight tank separately alongside the chestplate's 10,000,000 EU reserve."
           ]
         }

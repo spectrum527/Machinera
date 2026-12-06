@@ -1,8 +1,11 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorRegistry;
+import com.machinera.mhera.power.RotorSpec;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
-import java.util.EnumMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -20,24 +23,24 @@ import net.minecraftforge.fml.common.Mod;
 /** Draws the shaft and installed wind or water rotor in the world. */
 @Mod.EventBusSubscriber(modid = "mhera", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode> {
-    private static final EnumMap<WindRotorMount.Material, ResourceLocation> SPRITES =
-            new EnumMap<>(WindRotorMount.Material.class);
-
-    static {
-        for (var material : WindRotorMount.Material.values()) {
-            var texture = material.texture;
-            var sprite =
-                    texture.substring("textures/".length(), texture.length() - ".png".length());
-            SPRITES.put(material, ResourceLocation.parse("mhera:" + sprite));
-        }
-    }
+    private static final Map<String, ResourceLocation> SPRITES = new ConcurrentHashMap<>();
 
     private final WindRotorModel model = new WindRotorModel();
+
+    private static ResourceLocation spriteFor(RotorSpec spec) {
+        return SPRITES.computeIfAbsent(
+                spec.itemId() + "|" + spec.texture(),
+                ignored ->
+                        ResourceLocation.fromNamespaceAndPath(
+                                spec.textureNamespace(), spec.spritePath()));
+    }
 
     @SubscribeEvent
     public static void stitch(TextureStitchEvent.Pre event) {
         if (TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
-            SPRITES.values().forEach(event::addSprite);
+            for (var spec : RotorRegistry.all()) {
+                event.addSprite(spriteFor(spec));
+            }
         }
     }
 
@@ -56,16 +59,16 @@ public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode
             int packedLight,
             int overlay) {
         if (!node.kind.hasWorldRotor()) return;
-        var material = WindRotorMount.material(node.visualRotorType());
-        var angle = model.angle(node, material, partialTick);
-        if (material == null || node.getLevel() == null) return;
+        var spec = WindRotorMount.spec(node.visualRotorType());
+        var angle = model.angle(node, spec, partialTick);
+        if (spec == null || node.getLevel() == null) return;
 
         var face = WindRotorMount.face(node);
-        var parts = model.parts(node.kind, material);
+        var parts = model.parts(node.kind, spec);
         var sprite =
                 Minecraft.getInstance()
                         .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
-                        .apply(SPRITES.get(material));
+                        .apply(spriteFor(spec));
         // Forge 1.19.2 flushes this atlas batch before drawing translucent terrain such as water.
         var vertices = sprite.wrap(buffers.getBuffer(Sheets.cutoutBlockSheet()));
         int light = LevelRenderer.getLightColor(node.getLevel(), node.getBlockPos().relative(face));

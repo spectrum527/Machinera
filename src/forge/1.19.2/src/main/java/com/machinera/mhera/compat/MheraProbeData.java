@@ -1,11 +1,13 @@
 package com.machinera.mhera.compat;
 
-import com.machinera.mhera.industrial.ChemicalPoolNode;
-import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportNode;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.PowerOutputProvider;
+import com.machinera.mhera.power.WorldHeatSource;
+import com.machinera.mhera.power.WorldKineticSource;
+import com.machinera.mhera.power.WorldPowerPort;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
@@ -22,8 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Shared server-to-client telemetry serialization for Machinera blocks and electric vehicles,
- * consumed by Jade and WTHIT without linking any optional mod APIs.
+ * Shared server-to-client telemetry serialization for Machinera and Era-addon blocks and electric
+ * vehicles, consumed by Jade and WTHIT without linking any optional mod APIs.
  */
 final class MheraProbeData {
     private static final String PRESENT = "mhera_probe";
@@ -35,6 +37,8 @@ final class MheraProbeData {
     private static final String HEAT_OUT = "mhera_heat_out";
     private static final String HEAT_MAX = "mhera_heat_max";
     private static final String HAS_HEAT_OUT = "mhera_has_heat_out";
+    private static final String KINETIC_OUT = "mhera_kinetic_out";
+    private static final String HAS_KINETIC_OUT = "mhera_has_kinetic_out";
     private static final String FLUIDS = "mhera_fluids";
     private static final String ENTITY_BOAT = "mhera_boat";
     private static final String HAS_BATTERY = "mhera_has_bat";
@@ -53,32 +57,36 @@ final class MheraProbeData {
                 any = true;
             }
         }
-        if (state != null && TopHost.isCable(state)) {
+        if ((state != null && TopHost.isCable(state))
+                || (device instanceof WorldPowerPort port && port.conducts())) {
             tag.putBoolean(CONDUCTOR, true);
             any = true;
         }
         var fluidList = new ListTag();
-        if (device instanceof TransportNode transport) {
+        if (device instanceof FluidContentsProvider fluids) {
+            fluids.fluidContents().forEach(c -> addFluid(fluidList, c));
+        } else if (device instanceof TransportNode transport) {
             transport.fluidContents().ifPresent(c -> addFluid(fluidList, c));
-        } else if (device instanceof WorkshopNode workshop) {
-            workshop.fluidContents().forEach(c -> addFluid(fluidList, c));
-            if (workshop.isHeatSource()) {
-                tag.putBoolean(HAS_HEAT_OUT, true);
-                tag.putInt(HEAT_OUT, workshop.currentHeatOutput());
-                tag.putInt(HEAT_MAX, workshop.maxHeatOutput());
-                any = true;
-            }
-        } else if (device instanceof ChemicalPoolNode pool) {
-            pool.fluidContents().forEach(c -> addFluid(fluidList, c));
-        } else if (device instanceof PowerNode power) {
-            power.fluidContents().forEach(c -> addFluid(fluidList, c));
-            power.electricalReactorOutput(level)
+        }
+        if (device instanceof PowerOutputProvider powerOut) {
+            powerOut.displayedEuOutput(level)
                     .ifPresent(
                             out -> {
                                 tag.putBoolean(HAS_OUTPUT, true);
                                 tag.putDouble(OUTPUT, out);
                             });
             if (ProbeNbt.getBoolean(tag, HAS_OUTPUT)) any = true;
+        }
+        if (device instanceof WorldHeatSource heat && heat.isHeatSource()) {
+            tag.putBoolean(HAS_HEAT_OUT, true);
+            tag.putInt(HEAT_OUT, heat.currentHeatOutput());
+            tag.putInt(HEAT_MAX, heat.maxHeatOutput());
+            any = true;
+        }
+        if (device instanceof WorldKineticSource kinetic && kinetic.isKineticSource()) {
+            tag.putBoolean(HAS_KINETIC_OUT, true);
+            tag.putInt(KINETIC_OUT, kinetic.currentKineticOutput());
+            any = true;
         }
         if (!fluidList.isEmpty()) {
             tag.put(FLUIDS, fluidList);
@@ -120,6 +128,11 @@ final class MheraProbeData {
                             "top.mhera.heat_output",
                             ProbeNbt.getInt(tag, HEAT_OUT),
                             ProbeNbt.getInt(tag, HEAT_MAX)));
+        }
+        if (ProbeNbt.getBoolean(tag, HAS_KINETIC_OUT)) {
+            lines.add(
+                    Component.translatable(
+                            "top.mhera.kinetic_output", ProbeNbt.getInt(tag, KINETIC_OUT)));
         }
         return lines;
     }

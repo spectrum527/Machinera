@@ -55,6 +55,11 @@
               "Forming",
               "Metal Former (Rolling) and Compressor",
               "§<item;mhera:iron_plate>, §<item;mhera:dense_iron_plate>, §<item;mhera:iron_casing>"
+            ],
+            [
+              "Blast Furnace",
+              "Crushed Iron + 200 mB Hydrogen (200t); Purified Crushed Iron + 150 mB Hydrogen (150t); Iron Dust + 4,000 mB Air (4,000t) or 800 mB Oxygen (800t)",
+              "1x §<item;mhera:steel_ingot>, 1x §<item;mhera:slag>"
             ]
           ]
         },

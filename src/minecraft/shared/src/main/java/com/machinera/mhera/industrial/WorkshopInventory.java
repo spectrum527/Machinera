@@ -96,10 +96,7 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (slot == AUX_SLOT && node.kind.auxiliarySlot()) {
             String id = WorkshopPlatform.itemId(stack);
             return switch (node.kind) {
-                case BLOCK_CUTTER ->
-                        id.equals("mhera:iron_cutting_blade")
-                                || id.equals("mhera:steel_cutting_blade")
-                                || id.equals("mhera:diamond_cutting_blade");
+                case BLOCK_CUTTER -> WorkshopRecipeRegistry.bladeHardness(id) > 0;
                 case ELECTRIC_HEAT -> id.equals("mhera:coil");
                 case BLAST_FURNACE -> acceptsBlastGas(stack);
                 default -> false;
@@ -110,6 +107,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         }
         if (node.kind == WorkshopKind.PUMP && slot == 0) {
             return WorkshopPlatform.canSupplyContainer(stack, true);
+        }
+        if (node.kind == WorkshopKind.ELECTROLYZER) {
+            return acceptsElectrolyzerInput(slot, stack);
         }
         if (node.kind == WorkshopKind.CANNER || node.kind == WorkshopKind.SOLID_CANNER) {
             return WorkshopPlans.acceptsCanningInput(node.kind, node.mode, slot, stack);
@@ -132,8 +132,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                     return acceptsFluidFuel(node.kind, stack);
                 }
                 case CLASSIC_ELECTROLYZER -> {
-                    return id.equals(
-                            node.mode == 0 ? "mhera:water_cell" : "mhera:electrolyzed_water_cell");
+                    return com.machinera.mhera.content.ThermalProcessRegistry
+                                    .findClassicElectrolyzer(node.mode != 0, id)
+                            != null;
                 }
                 case MASS_FABRICATOR, CLASSIC_MASS, MATTER_GENERATOR -> {
                     return WorkshopMatter.scrap(id) > 0;
@@ -148,7 +149,7 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                     return id.equals("mhera:steam_turbine");
                 }
                 case WIND_KINETIC -> {
-                    return WorkshopKinetic.ROTOR_RATINGS.containsKey(id);
+                    return com.machinera.mhera.power.RotorRegistry.isRegistered(id);
                 }
                 case WATER_KINETIC -> {
                     return WorkshopKinetic.validWaterRotor(stack);
@@ -190,12 +191,29 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                 stack, WorkshopKind.BLAST_FURNACE.inputVolume(), WorkshopThermal::isBlastGas);
     }
 
+    static boolean acceptsElectrolyzerInput(int slot, ItemStack stack) {
+        if (slot == 0) {
+            return WorkshopCells.canDrain(
+                    stack,
+                    WorkshopKind.ELECTROLYZER.inputVolume(),
+                    fluid ->
+                            com.machinera.mhera.content.ThermalProcessRegistry.findElectrolyzer(
+                                            fluid, tag -> WorkshopPlatform.fluidTagged(fluid, tag))
+                                    != null);
+        }
+        if (slot >= 1 && slot <= 3) {
+            return WorkshopPlatform.canSupplyContainer(stack, true);
+        }
+        return false;
+    }
+
     @Override
     public int[] getSlotsForFace(Direction direction) {
         var input =
                 switch (node.kind) {
                     case BLAST_FURNACE -> IntStream.of(0, AUX_SLOT);
                     case ORE_WASHER -> IntStream.of(0, WASHER_WATER_SLOT);
+                    case ELECTROLYZER -> IntStream.of(0, 1, 2, 3);
                     case UU_ASSEMBLY -> IntStream.of(1);
                     case ELECTRIC_HEAT,
                             ELECTRIC_KINETIC,
@@ -209,7 +227,11 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (node.kind.chargesItem() || node.kind.dischargesItem()) {
             input = IntStream.concat(input, IntStream.of(POWER_ITEM_SLOT));
         }
-        var output = IntStream.range(OUTPUT_START, OUTPUT_START + node.kind.outputSlots());
+        var output =
+                node.kind == WorkshopKind.ELECTROLYZER
+                        ? IntStream.of(
+                                OUTPUT_START, OUTPUT_START + 1, OUTPUT_START + 2, OUTPUT_START + 3)
+                        : IntStream.range(OUTPUT_START, OUTPUT_START + node.kind.outputSlots());
         if (node.kind == WorkshopKind.BLAST_FURNACE) {
             output = IntStream.concat(output, IntStream.of(RETURN_SLOT));
         } else if (node.kind == WorkshopKind.ORE_WASHER) {
@@ -225,6 +247,7 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         return switch (node.kind) {
             case BLAST_FURNACE -> slot == 0 || slot == AUX_SLOT;
             case ORE_WASHER -> slot == 0 || slot == WASHER_WATER_SLOT;
+            case ELECTROLYZER -> slot >= 0 && slot <= 3;
             case UU_ASSEMBLY -> slot == 1;
             case ELECTRIC_HEAT,
                     ELECTRIC_KINETIC,
@@ -262,6 +285,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction direction) {
         if (stack.isEmpty() || !MachineAccess.allowsOutput(node, direction)) return false;
         return (slot >= OUTPUT_START && slot < OUTPUT_START + node.kind.outputSlots())
+                || (node.kind == WorkshopKind.ELECTROLYZER
+                        && slot >= OUTPUT_START
+                        && slot < OUTPUT_START + 4)
                 || (node.kind == WorkshopKind.BLAST_FURNACE && slot == RETURN_SLOT)
                 || (node.kind == WorkshopKind.ORE_WASHER && slot == WASHER_CONTAINER_RETURN_SLOT)
                 || (slot == POWER_ITEM_SLOT

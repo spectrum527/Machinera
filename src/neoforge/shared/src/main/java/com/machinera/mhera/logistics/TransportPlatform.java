@@ -5,6 +5,7 @@ import com.machinera.mhera.content.TransportSpec.Kind;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -93,6 +94,13 @@ public final class TransportPlatform {
         NeoTransport.registerCapabilities(bus);
     }
 
+    /** Whether the stack belongs to a registered Machinera cell family (built-in or addon). */
+    public static boolean isCell(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        return stack.getItem() instanceof CellItem
+                || CellFamily.of(CellFamily.itemPath(itemId(stack))) != null;
+    }
+
     /** Whether a cell already contains any liquid, including saved legacy contents. */
     public static boolean cellContainsFluid(ItemStack stack) {
         return cellContents(stack).amount() > 0;
@@ -100,7 +108,7 @@ public final class TransportPlatform {
 
     /** Reads one cell's liquid without changing the stack or requiring an empty destination. */
     public static CellFamily.Contents cellContents(ItemStack cell) {
-        return measure(cell.getItem() instanceof CellItem ? readCellFluid(cell) : FluidStack.EMPTY);
+        return measure(isCell(cell) ? readCellFluid(cell) : FluidStack.EMPTY);
     }
 
     static CellFamily.Contents bucketContents(ItemStack stack) {
@@ -131,9 +139,11 @@ public final class TransportPlatform {
         return result;
     }
 
-    /** Builds the reusable shell from one native fluid cell while retaining its item data. */
+    /**
+     * Builds the reusable shell from one native or addon fluid cell while retaining its item data.
+     */
     public static ItemStack emptyCellRemainder(ItemStack cell) {
-        return cell.getItem() instanceof CellItem
+        return isCell(cell)
                 ? withCellContents(cell.copyWithCount(1), FluidStack.EMPTY)
                 : ItemStack.EMPTY;
     }
@@ -145,26 +155,38 @@ public final class TransportPlatform {
                 retype(capsule, CellFamily.UNIVERSAL.emptyPath()), FluidStack.EMPTY);
     }
 
-    static boolean hasEncodedFluid(ItemStack stack) {
+    /** Returns whether the stack carries an explicit encoded fluid data component. */
+    public static boolean hasEncodedFluid(ItemStack stack) {
         var stored = stack.get(CELL_FLUID.get());
         return stored != null && !stored.isEmpty();
     }
 
     static Item[] cells() {
-        return CELLS.values().stream().map(DeferredHolder::get).toArray(Item[]::new);
+        var items = new LinkedHashSet<Item>();
+        CELLS.values().forEach(holder -> items.add(holder.get()));
+        for (String cellId : CellFamily.allNamedCellIds()) {
+            var item = NeoTransport.item(cellId);
+            if (item != null) {
+                items.add(item);
+            }
+        }
+        return items.toArray(Item[]::new);
     }
 
     static boolean cellAdmits(ItemStack stack, FluidStack fluid) {
+        return cellAdmits(stack, fluid.isEmpty() ? "" : fluidId(fluid));
+    }
+
+    static boolean cellAdmits(ItemStack stack, String liquid) {
         var family = CellFamily.of(CellFamily.itemPath(itemId(stack)));
-        return family != null && family.admits(fluidId(fluid));
+        return family != null && family.admits(liquid);
     }
 
     static FluidStack readCellFluid(ItemStack stack) {
         var stored = stack.get(CELL_FLUID.get());
         if (stored != null && !stored.isEmpty()) return stored.copy();
         String path = CellFamily.itemPath(itemId(stack));
-        var family = CellFamily.of(path);
-        var liquid = family == null ? null : family.namedLiquids().get(path);
+        var liquid = CellFamily.fluidForNamedCell(path);
         return liquid == null
                 ? FluidStack.EMPTY
                 : WorkshopPlatform.fluid(liquid, CellFamily.CAPACITY);
@@ -173,14 +195,18 @@ public final class TransportPlatform {
     static ItemStack withCellContents(ItemStack stack, FluidStack fluid) {
         String current = CellFamily.itemPath(itemId(stack));
         var family = CellFamily.of(current);
-        String liquid = fluidId(fluid);
+        if (family == null) {
+            return stack;
+        }
+        String liquid = fluid.isEmpty() ? "" : fluidId(fluid);
         String target = family.resultingPath(liquid, fluid.getAmount());
         if (!current.equals(target)) {
             stack = retype(stack, target);
         }
+        String actual = CellFamily.itemPath(itemId(stack));
         if (!fluid.isEmpty()
                 && (!fluid.getComponentsPatch().isEmpty()
-                        || !liquid.equals(family.namedLiquids().get(target)))) {
+                        || !liquid.equals(CellFamily.fluidForNamedCell(actual)))) {
             stack.set(CELL_FLUID.get(), SimpleFluidContent.copyOf(fluid));
         } else {
             stack.remove(CELL_FLUID.get());
@@ -188,8 +214,32 @@ public final class TransportPlatform {
         return stack;
     }
 
-    private static ItemStack retype(ItemStack stack, String target) {
-        var replacement = new ItemStack(CELLS.get(target).get());
+    static ItemStack withCellContents(ItemStack stack, String fluidId, int amount) {
+        if (fluidId == null || fluidId.isBlank() || amount <= 0) {
+            return withCellContents(stack, FluidStack.EMPTY);
+        }
+        var fluid = WorkshopPlatform.fluid(CellFamily.normalizeId(fluidId), amount);
+        return withCellContents(stack, fluid);
+    }
+
+    static ItemStack retype(ItemStack stack, String target) {
+        if (stack.isEmpty() || target == null || target.isBlank()) {
+            return stack.copy();
+        }
+        Item targetItem = null;
+        if (target.indexOf(':') < 0) {
+            var builtIn = CELLS.get(target);
+            if (builtIn != null) {
+                targetItem = builtIn.get();
+            }
+        }
+        if (targetItem == null) {
+            targetItem = NeoTransport.item(CellFamily.normalizeId(target));
+        }
+        if (targetItem == null) {
+            return stack.copyWithCount(1);
+        }
+        var replacement = new ItemStack(targetItem);
         replacement.applyComponents(stack.getComponentsPatch());
         return replacement;
     }

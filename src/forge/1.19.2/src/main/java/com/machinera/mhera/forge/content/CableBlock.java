@@ -5,13 +5,19 @@ import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
+import com.machinera.mhera.platform.CapabilityFacade.Face;
+import com.machinera.mhera.power.CableConnectable;
+import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.world.CableColors;
 import com.machinera.mhera.world.FoamCasing;
 import com.machinera.mhera.world.WorldMachineBlock;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -41,6 +47,10 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         return true;
     }
 
+    private static final TagKey<Block> CABLE_CONNECTABLE =
+            TagKey.create(
+                    Registry.BLOCK_REGISTRY,
+                    ResourceLocation.fromNamespaceAndPath("mhera", "cable_connectable"));
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     private static final VoxelShape CORE = box(6, 6, 6, 10, 10, 10);
     private static final VoxelShape[] SHAPES = buildShapes();
@@ -92,7 +102,11 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
                     painted.setValue(
                             arm(side),
                             cable.connectsInWorld(
-                                    level, painted, neighborPos, level.getBlockState(neighborPos)));
+                                    level,
+                                    painted,
+                                    side,
+                                    neighborPos,
+                                    level.getBlockState(neighborPos)));
         }
         if (!server.setBlockAndUpdate(pos, painted)) return false;
         var conductor = server.getBlockEntity(pos);
@@ -130,7 +144,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         for (Direction side : Direction.values()) {
             var neighborPos = pos.relative(side);
             var neighbor = level.getBlockState(neighborPos);
-            state = state.setValue(arm(side), connectsInWorld(level, state, neighborPos, neighbor));
+            state =
+                    state.setValue(
+                            arm(side), connectsInWorld(level, state, side, neighborPos, neighbor));
         }
         return state;
     }
@@ -146,32 +162,53 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return state.setValue(arm(side), connectsInWorld(level, state, neighborPos, neighbor));
+        return state.setValue(
+                arm(side), connectsInWorld(level, state, side, neighborPos, neighbor));
     }
 
     final boolean connects(BlockState state, BlockState neighbor) {
-        return neighbor.getBlock() instanceof CableBlock && CableColors.compatible(state, neighbor)
-                || neighbor.getBlock() instanceof PowerBlock power && power.acceptsPower()
-                || neighbor.getBlock() instanceof WorldMachineBlock world && world.acceptsPower()
-                || neighbor.getBlock() instanceof WorkshopBlock workshop && workshop.acceptsPower()
-                || neighbor.getBlock() instanceof ChemicalPoolBlock pool && pool.acceptsPower()
-                || neighbor.getBlock() instanceof MachineBlock machine
+        var block = neighbor.getBlock();
+        return block instanceof CableBlock && CableColors.compatible(state, neighbor)
+                || neighbor.is(CABLE_CONNECTABLE)
+                || block instanceof PowerBlock power && power.acceptsPower()
+                || block instanceof WorldMachineBlock world && world.acceptsPower()
+                || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
+                || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()
+                || block instanceof MachineBlock machine
                         && machine.kind != MachineKind.IRON_FURNACE;
+    }
+
+    final boolean connectsSide(BlockState state, Direction side, BlockState neighbor) {
+        if (connects(state, neighbor)) return true;
+        Direction neighborFace = side == null ? null : side.getOpposite();
+        return neighbor.getBlock() instanceof CableConnectable connectable
+                && connectable.connectsCable(neighbor, neighborFace);
     }
 
     final boolean connectsInWorld(
             BlockGetter level, BlockState state, BlockPos neighborPos, BlockState neighbor) {
-        if (connects(state, neighbor)) return true;
+        return connectsInWorld(level, state, null, neighborPos, neighbor);
+    }
+
+    final boolean connectsInWorld(
+            BlockGetter level,
+            BlockState state,
+            Direction side,
+            BlockPos neighborPos,
+            BlockState neighbor) {
+        if (connectsSide(state, side, neighbor)) return true;
         if (level == null) return false;
-        if (level.getBlockEntity(neighborPos)
-                        instanceof com.machinera.mhera.power.WorldPowerPort port
-                && !port.isRemoved()) {
+        Direction neighborFace = side == null ? null : side.getOpposite();
+        if (level.getBlockEntity(neighborPos) instanceof WorldPowerPort port && !port.isRemoved()) {
             var ports = port.energyPorts();
-            if (!ports.inputs().isEmpty() || !ports.outputs().isEmpty()) {
-                return true;
+            if (neighborFace == null) {
+                return !ports.inputs().isEmpty() || !ports.outputs().isEmpty() || port.conducts();
             }
+            var face = Face.valueOf(neighborFace.name());
+            return ports.inputs().contains(face) || ports.outputs().contains(face);
         }
-        return level instanceof ServerLevel server && ForgePower.contains(server, neighborPos);
+        return level instanceof ServerLevel server
+                && ForgePower.connectsFace(server, neighborPos, neighborFace);
     }
 
     static void refreshNeighbors(ServerLevel level, BlockPos pos) {
@@ -182,8 +219,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             if (!level.hasChunkAt(cablePos)) continue;
             var cableState = level.getBlockState(cablePos);
             if (cableState.getBlock() instanceof CableBlock cable) {
-                var property = arm(side.getOpposite());
-                boolean connected = cable.connectsInWorld(level, cableState, pos, self);
+                Direction cableSide = side.getOpposite();
+                var property = arm(cableSide);
+                boolean connected = cable.connectsInWorld(level, cableState, cableSide, pos, self);
                 if (cableState.getValue(property) != connected) {
                     level.setBlock(
                             cablePos,

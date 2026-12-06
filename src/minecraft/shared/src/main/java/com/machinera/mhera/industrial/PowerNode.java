@@ -4,8 +4,10 @@ import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.PowerOutputProvider;
 import com.machinera.mhera.power.WorldEnergy;
 import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.reactor.ElectricReactor;
@@ -37,6 +39,8 @@ public final class PowerNode extends PowerSaveBase
         implements com.machinera.mhera.access.MachineAccessTarget,
                 WorldPowerPort,
                 EuBuffer,
+                FluidContentsProvider,
+                PowerOutputProvider,
                 com.machinera.mhera.power.WorldPowerStorage,
                 MenuProvider {
     private static final Set<Face> ALL = Set.of(Face.values());
@@ -744,6 +748,11 @@ public final class PowerNode extends PowerSaveBase
         linked = false;
         lastTick = Long.MIN_VALUE;
         super.onChunkUnloaded();
+    }
+
+    @Override
+    public OptionalDouble displayedEuOutput(ServerLevel level) {
+        return electricalReactorOutput(level);
     }
 
     @Override

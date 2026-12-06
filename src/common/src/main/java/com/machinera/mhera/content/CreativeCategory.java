@@ -75,9 +75,10 @@ public enum CreativeCategory {
             bronze_helmet bronze_chestplate bronze_leggings bronze_boots nano_helmet nano_chestplate
             nano_leggings nano_boots quantum_helmet quantum_chestplate quantum_leggings quantum_boots
             advanced_batpack alloy_chestplate batpack black_painter blue_painter bronze_axe bronze_hoe
-            bronze_pickaxe bronze_shovel bronze_sword brown_painter cf_pack crowbar cyan_painter
-            debug_item electric_jetpack electric_treetap energy_pack foam_sprayer frequency_transmitter
-            gray_painter green_painter hazmat_chestplate hazmat_helmet hazmat_leggings heatpack jetpack
+            bronze_pickaxe bronze_shovel bronze_sword brown_painter cf_pack chemical_sprayer crowbar
+            cyan_painter debug_item electric_jetpack electric_treetap energy_pack foam_sprayer
+            frequency_transmitter gray_painter green_painter hazmat_chestplate hazmat_helmet
+            hazmat_leggings heatpack high_pressure_flamethrower jetpack
             jetpack_attachment_plate light_blue_painter light_gray_painter lime_painter magenta_painter
             night_vision_goggles obscurator orange_painter painter pink_painter purple_painter
             red_painter rubber_boots solar_helmet static_boots white_painter yellow_painter
@@ -100,7 +101,8 @@ public enum CreativeCategory {
             energium_dust gold_casing gold_dust gold_plate grin_powder heat_conductor hydrated_tin_dust
             industrial_diamond iridium iridium_ore iridium_shard iron_cutting_blade iron_dust lapis_dust
             lapis_plate lead_block lead_casing lead_dust lead_ore lead_plate lithium_dust
-            mixed_metal_ingot netherrack_dust obsidian_dust obsidian_plate pellet plant_ball power_unit
+            mineral_salt mineral_salt_block mixed_metal_ingot netherrack_dust obsidian_dust
+            obsidian_plate pellet plant_ball power_unit
             purified_copper purified_gold purified_iron purified_lead purified_silver purified_tin
             raw_crystal_memory raw_lead raw_lead_block raw_tin_block refined_iron_ingot scrap scrap_box
             silicon_dioxide_dust silver_block silver_dust slag small_bronze_dust small_copper_dust
@@ -115,15 +117,16 @@ public enum CreativeCategory {
             "fluid_cell",
             """
             empty_cell basic_water_cell basic_lava_cell fluid_cell water_cell lava_cell air_cell
-            biogas_cell biomass_cell construction_foam_cell coolant_cell creosote_cell
-            distilled_water_cell heavy_water_cell hot_coolant_cell hot_water_cell hydrogen_cell
-            oxygen_cell pahoehoe_lava_cell steam_cell superheated_steam_cell uu_matter_cell
-            electrolyzed_water_cell tin_can filled_tin_can empty_fuel_can filled_fuel_can air_bucket
-            bio_cell biofuel_cell biogas_bucket biomass_bucket coalfuel_cell construction_foam_bucket
+            biogas_cell biomass_cell brine_cell chlorine_cell construction_foam_cell coolant_cell
+            creosote_cell distilled_water_cell heavy_water_cell hot_coolant_cell hot_water_cell
+            hydrogen_cell oxygen_cell pahoehoe_lava_cell sodium_hydroxide_cell steam_cell
+            superheated_steam_cell uu_matter_cell electrolyzed_water_cell tin_can filled_tin_can
+            empty_fuel_can filled_fuel_can air_bucket bio_cell biofuel_cell biogas_bucket
+            biomass_bucket brine_bucket chlorine_bucket coalfuel_cell construction_foam_bucket
             coolant_bucket creosote_bucket distilled_water_bucket heavy_water_bucket hot_coolant_bucket
             hot_water_bucket hydrated_coal_cell hydration_cell hydrogen_bucket oxygen_bucket
-            pahoehoe_lava_bucket steam_bucket superheated_steam_bucket uu_matter uu_matter_bucket
-            weed_ex_bucket weed_ex_cell
+            pahoehoe_lava_bucket sodium_hydroxide_bucket steam_bucket superheated_steam_bucket
+            uu_matter uu_matter_bucket weed_ex_bucket weed_ex_cell
             """),
     LOGISTICS(
             "logistics",

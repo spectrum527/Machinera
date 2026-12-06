@@ -4,7 +4,7 @@ import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.reactor.ElectricReactor;
-import java.util.Set;
+import com.machinera.mhera.reactor.ReactorComponentRegistry;
 import java.util.stream.IntStream;
 import net.minecraft.core.Direction;
 import net.minecraft.world.SimpleContainer;
@@ -18,26 +18,6 @@ import net.minecraft.world.item.Items;
  */
 final class PowerInventory extends SimpleContainer
         implements WorldlyContainer, ElectricReactor.Grid {
-    private static final Set<String> REACTOR_FEED =
-            Set.of(
-                    "uranium_fuel_rod",
-                    "dual_uranium_fuel_rod",
-                    "quad_uranium_fuel_rod",
-                    "mox_fuel_rod",
-                    "dual_mox_fuel_rod",
-                    "quad_mox_fuel_rod",
-                    "depleted_isotope_fuel_rod",
-                    "lithium_fuel_rod");
-    private static final Set<String> REACTOR_PRODUCTS =
-            Set.of(
-                    "depleted_uranium_fuel_rod",
-                    "depleted_dual_uranium_fuel_rod",
-                    "depleted_quad_uranium_fuel_rod",
-                    "depleted_mox_fuel_rod",
-                    "depleted_dual_mox_fuel_rod",
-                    "depleted_quad_mox_fuel_rod",
-                    "re_enriched_uranium");
-
     final PowerNode device;
 
     PowerInventory(PowerNode node) {
@@ -81,12 +61,14 @@ final class PowerInventory extends SimpleContainer
                                         || part.equals("advanced_pulling_upgrade"));
         }
         return switch (device.kind) {
-            case NUCLEAR_REACTOR ->
-                    ElectricReactor.exposed(slot, device.chambers)
-                            && ElectricReactor.accepts(part)
-                            && (!device.fluidMode
-                                    || !ElectricReactor.heatStore(part)
-                                    || PowerPlatform.use(stack) == 0);
+            case NUCLEAR_REACTOR -> {
+                String reactorPart = reactorPartId(stack);
+                yield ElectricReactor.exposed(slot, device.chambers)
+                        && ElectricReactor.accepts(reactorPart)
+                        && (!device.fluidMode
+                                || !ElectricReactor.heatStore(reactorPart)
+                                || PowerPlatform.use(stack) == 0);
+            }
             case NUKE ->
                     slot == 0 && GameCharges.cartridge(stack)
                             || slot >= 1 && slot < 9 && GameCharges.primingItem(stack);
@@ -138,10 +120,11 @@ final class PowerInventory extends SimpleContainer
         if (slot == dischargeSlot()) return PowerPlatform.storedEnergy(stack) > 0;
         return switch (device.kind) {
             case GEO_GENERATOR, WATER_GENERATOR, NUKE -> true;
-            case NUCLEAR_REACTOR ->
-                    slot >= 54
-                            || REACTOR_FEED.contains(PowerPlatform.path(stack))
-                                    && !reactorProduct(stack);
+            case NUCLEAR_REACTOR -> {
+                if (slot >= 54) yield true;
+                var spec = ReactorComponentRegistry.get(reactorPartId(stack));
+                yield spec != null && spec.isAutomationFeed() && !reactorProduct(stack);
+            }
             case RCI_RSH, RCI_LZH -> slot < 9;
             case TRADE_O_MAT, ENERGY_O_MAT ->
                     slot == 2 && WorkshopPlatform.sameItem(getItem(0), stack);
@@ -168,9 +151,20 @@ final class PowerInventory extends SimpleContainer
     }
 
     private static boolean reactorProduct(ItemStack stack) {
-        String part = PowerPlatform.path(stack);
-        return REACTOR_PRODUCTS.contains(part)
-                || part.equals("lithium_fuel_rod") && PowerPlatform.use(stack) >= 9_999;
+        String part = reactorPartId(stack);
+        if (ReactorComponentRegistry.isDepletedOutput(part)) {
+            return true;
+        }
+        var spec = ReactorComponentRegistry.get(part);
+        return spec != null
+                && spec.isBreeder()
+                && spec.capsBreederProgressWithoutReplace()
+                && PowerPlatform.use(stack) >= spec.maxDurability();
+    }
+
+    private static String reactorPartId(ItemStack stack) {
+        if (stack.isEmpty()) return "";
+        return ReactorComponentRegistry.normalizeKey(WorkshopPlatform.itemId(stack));
     }
 
     int automationLimit(int slot, ItemStack stack) {
@@ -213,11 +207,13 @@ final class PowerInventory extends SimpleContainer
     }
 
     int limit(int slot, ItemStack stack) {
-        return device.kind == PowerKind.NUCLEAR_REACTOR
-                        && slot < 54
-                        && !PowerPlatform.path(stack).equals("heatpack")
-                ? 1
-                : getMaxStackSize();
+        if (device.kind == PowerKind.NUCLEAR_REACTOR && slot < 54) {
+            var spec = ReactorComponentRegistry.get(reactorPartId(stack));
+            if (spec == null || !spec.isStackableInReactor()) {
+                return 1;
+            }
+        }
+        return getMaxStackSize();
     }
 
     @Override
@@ -247,7 +243,7 @@ final class PowerInventory extends SimpleContainer
 
     @Override
     public String part(int slot) {
-        return PowerPlatform.path(getItem(slot));
+        return reactorPartId(getItem(slot));
     }
 
     @Override

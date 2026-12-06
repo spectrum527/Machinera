@@ -23,10 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * NeoForge 1.21.1 EMI plugin exposing all 18 Machinera machine recipe categories and furnace
- * stations.
- */
+/** NeoForge 1.21.1 EMI plugin exposing Machinera machine recipe categories and furnace stations. */
 @EmiEntrypoint
 public final class MheraEmiPlugin implements EmiPlugin {
     @Override
@@ -42,14 +39,8 @@ public final class MheraEmiPlugin implements EmiPlugin {
                 registry.addRecipe(new MheraMachineEmiRecipe(category, recipe));
             }
         }
-        for (String furnace :
-                new String[] {
-                    "mhera:iron_furnace", "mhera:electric_furnace", "mhera:induction_furnace"
-                }) {
-            var stack = WorkshopPlatform.itemStack(furnace, 1);
-            if (!stack.isEmpty()) {
-                registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(stack));
-            }
+        for (ItemStack stack : MheraRecipeCatalog.smeltingCatalysts()) {
+            registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(stack));
         }
     }
 
@@ -112,7 +103,7 @@ public final class MheraEmiPlugin implements EmiPlugin {
                     recipe.id().startsWith("chemical_reaction_pool_")
                             ? 166
                             : Math.max(
-                                    154, 38 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
+                                    154, 44 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
                     recipe.id().startsWith("chemical_reaction_pool_")
                             ? 72
                             : recipe.note().isEmpty() ? 34 : 42);

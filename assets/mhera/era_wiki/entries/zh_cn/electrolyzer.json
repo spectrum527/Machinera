@@ -3,18 +3,20 @@
   "category": "ore_material_machines",
   "order": 150,
   "title": "电解机",
-  "summary": "涵盖中压（MV）工业流体电解水制氢氧设备（下方排氢、上方排氧）与紧邻储电箱工作的经典水单元储能电解机。",
+  "summary": "中压（MV）工业四槽流体电解设备，配备六面自由输出路由、全套流体单元灌排槽与标准升级兼容，支持严格 2:1 电解水与 2:1:1 氯碱法电解矿物盐水。",
   "icon": "mhera:electrolyzer",
   "tags": [
     "电解机",
+    "氯碱法",
     "氢气",
     "氧气",
-    "电解水单元",
+    "氯气",
+    "氢氧化钠溶液",
+    "六面路由",
     "MV"
   ],
   "item_bindings": [
-    "mhera:electrolyzer",
-    "mhera:classic_electrolyzer"
+    "mhera:electrolyzer"
   ],
   "sections": [
     {
@@ -23,40 +25,38 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "本词条包含两种同名同源设备（工作台无序单格即可把§<item;mhera:electrolyzer>转换为经典型号）。工业流体版§<item;mhera:electrolyzer>是 2 级中压（MV，最大包 128 EU/t）水电解制气机，将水分解为§<item;mhera:hydrogen>与§<item;mhera:oxygen>，供§<link;mhera:blast_furnace#overview;高炉>高速炼钢及§<link;mhera:chemical_reaction_pool#overview;化学反应池>合成重水、蒸馏水或催化裂解沼气；经典版则紧贴储电箱对§<item;mhera:water_cell>进行可逆化学储能。"
+          "text": "§<item;mhera:electrolyzer>是机电纪元的核心工业流体电解设备（2 级中压 MV，最大包 128 EU/t），采用独立冷钢双电极槽体设计（与可逆储能设备§<link;mhera:classic_electrolyzer#overview;电解储能器>完全区分）。它既能将普通水严格按 2:1 比例分解为§<link;mhera:hydrogen#overview;氢气>与§<link;mhera:oxygen#overview;氧气>，也能以工业氯碱法将§<link;mhera:brine#overview;矿物盐水>分解为§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
         },
         {
           "type": "table",
           "headers": [
             "参数",
-            "工业电解机（mhera:electrolyzer）",
-            "经典电解机（mhera:classic_electrolyzer）"
+            "数值"
           ],
           "rows": [
             [
-              "供电方式",
-              "2 级电网（MV，最大包 128 EU/t）或放电槽",
-              "无内置电网口，正面紧贴储电箱直接读写 EU"
+              "供电等级与电缓存",
+              "2 级（MV，最大包 128 EU/t），内置 32,000 EU + 放电槽"
             ],
             [
-              "功耗或电交换",
-              "32 EU/t，耗时 200 刻（单批 6,400 EU）",
-              "电解耗电 20,000 EU；逆向放电返还 18,000 EU（200 刻）"
+              "基础功耗与耗时",
+              "32 EU/t，200 刻/批（单批 6,400 EU）"
             ],
             [
-              "内置电缓存",
-              "32,000 EU",
-              "0 EU"
+              "内置流体储罐",
+              "1 原料进液槽 + 3 产物输出槽（每槽 8,000 mB）"
             ],
             [
-              "流体储罐",
-              "进水 8,000 mB + 氢气 8,000 mB + 氧气 8,000 mB",
-              "无流体储罐（处理单元物品）"
+              "内置容器槽位",
+              "4 组共 8 格流体单元/桶灌排槽（1 进液排空组 + 3 产物灌装组）"
             ],
             [
               "升级兼容性",
-              "仅支持流体抽入升级（mhera:fluid_pulling_upgrade）",
-              "不支持升级"
+              "4 格升级槽，可装超频与高压升级、储能升级，以及流体和物品的抽入/弹出升级"
+            ],
+            [
+              "默认六面路由",
+              "底面=产物 1、顶面=产物 2、背面=产物 3（均自动推出）；左/右/正面=原料进液"
             ]
           ]
         },
@@ -64,24 +64,49 @@
           "type": "recipe",
           "item": "mhera:electrolyzer",
           "title": "电解机合成配方"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:classic_electrolyzer",
-          "title": "经典电解机转换配方"
         }
       ]
     },
     {
-      "id": "operation",
-      "title": "上下分向排气管路与经典储能模式",
+      "id": "routing_and_cells",
+      "title": "六面流体路由与容器槽操作",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "工业电解机每 200 刻消耗 40 mB 水，生成 26 mB §<item;mhera:hydrogen>与 13 mB §<item;mhera:oxygen>。",
-            "工业电解机的流体端口按方位严格分离：四个水平侧面（东、南、西、北）连接进水罐，底面（下）自动推出§<item;mhera:hydrogen>，顶面（上）自动推出§<item;mhera:oxygen>。任一气体罐满载都会暂停电解。",
-            "经典电解机必须将正面朝向相邻的§<link;mhera:batbox#overview;储电箱>、§<link;mhera:cesu#overview;CESU储电箱>、§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>。模式 0 消耗储电箱 20,000 EU 将§<item;mhera:water_cell>制成§<item;mhera:electrolyzed_water_cell>；模式 1 将电解水单元还原为水单元并向储电箱充入 18,000 EU（往返效率 90%）。"
+            "界面中央下方内置六面展开式路由控制板（上/下/左/右/前/后 + 重置按钮）：左键或右键点击任意面可循环切换端口角色（原料进液、产物槽 1、产物槽 2、产物槽 3、任意产物输出、关闭）；Shift+点击产物面可独立开关自动推出（右下角亮青点表示开启）。",
+            "四个储罐下方均配备专属容器灌排槽：左列上方放入装有可电解流体的单元或桶自动排入原料槽，空容器返还至下方槽位；右侧三列上方放入空通用流体单元或空桶自动灌装对应产物，成品输出至下方槽位。",
+            "也可直接手持满/空流体容器在界面中左键点击任意储罐即时灌排，或 Shift+右键快速清空指定储罐。",
+            "右侧 4 格升级槽支持机电纪元标准升级：安装超频升级可缩短单批耗时，配合高压升级与储能升级可接入更高电压电网。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "内置工业电解工艺",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "工艺",
+            "原料输入",
+            "产物输出与配比",
+            "耗时与功耗"
+          ],
+          "rows": [
+            [
+              "水电解（2:1）",
+              "40 mB 水",
+              "产物 1：40 mB §<item;mhera:hydrogen> ＋ 产物 2：20 mB §<item;mhera:oxygen>",
+              "200 刻，32 EU/t"
+            ],
+            [
+              "氯碱法电解盐水（2:1:1）",
+              "200 mB §<item;mhera:brine>",
+              "产物 1：200 mB §<item;mhera:sodium_hydroxide> ＋ 产物 2：100 mB §<item;mhera:chlorine> ＋ 产物 3：100 mB §<item;mhera:hydrogen>",
+              "200 刻，32 EU/t"
+            ]
           ]
         }
       ]

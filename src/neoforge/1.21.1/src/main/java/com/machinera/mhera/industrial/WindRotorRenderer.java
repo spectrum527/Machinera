@@ -1,8 +1,10 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorSpec;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import java.util.EnumMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -19,14 +21,15 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 @EventBusSubscriber(modid = "mhera", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode> {
     private final WindRotorModel model = new WindRotorModel();
-    private final EnumMap<WindRotorMount.Material, RenderType> layers =
-            new EnumMap<>(WindRotorMount.Material.class);
+    private final Map<String, RenderType> layers = new ConcurrentHashMap<>();
 
-    private WindRotorRenderer() {
-        for (var material : WindRotorMount.Material.values()) {
-            var texture = ResourceLocation.fromNamespaceAndPath("mhera", material.texture);
-            layers.put(material, RenderType.entityCutout(texture));
-        }
+    private RenderType layerFor(RotorSpec spec) {
+        return layers.computeIfAbsent(
+                spec.itemId() + "|" + spec.texture(),
+                ignored ->
+                        RenderType.entityCutout(
+                                ResourceLocation.fromNamespaceAndPath(
+                                        spec.textureNamespace(), spec.texturePath())));
     }
 
     @SubscribeEvent
@@ -44,13 +47,13 @@ public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode
             int packedLight,
             int overlay) {
         if (!node.kind.hasWorldRotor()) return;
-        var material = WindRotorMount.material(node.visualRotorType());
-        var angle = model.angle(node, material, partialTick);
-        if (material == null || node.getLevel() == null) return;
+        var spec = WindRotorMount.spec(node.visualRotorType());
+        var angle = model.angle(node, spec, partialTick);
+        if (spec == null || node.getLevel() == null) return;
 
         var face = WindRotorMount.face(node);
-        var parts = model.parts(node.kind, material);
-        var vertices = buffers.getBuffer(layers.get(material));
+        var parts = model.parts(node.kind, spec);
+        var vertices = buffers.getBuffer(layerFor(spec));
         int light = LevelRenderer.getLightColor(node.getLevel(), node.getBlockPos().relative(face));
         pose.pushPose();
         WindRotorModel.translateToHub(pose, face);

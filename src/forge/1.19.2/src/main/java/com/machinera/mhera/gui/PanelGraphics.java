@@ -1,21 +1,37 @@
 package com.machinera.mhera.gui;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 /** Client-version binding for the native item and machine panel drawing operations. */
 public final class PanelGraphics {
-    private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
+    private static final Map<String, ResourceLocation> TEXTURES = new ConcurrentHashMap<>();
 
     private PanelGraphics() {}
 
-    private static ResourceLocation texture(String path) {
+    /**
+     * Resolves a panel texture path, supporting {@code ns:path} (defaulting to {@code mhera} when
+     * unqualified). Paths not already starting with {@code textures/} resolve under {@code
+     * textures/gui/<name>.png}.
+     */
+    public static ResourceLocation texture(String path) {
         return TEXTURES.computeIfAbsent(
-                path, name -> new ResourceLocation("mhera", "textures/gui/" + name + ".png"));
+                path,
+                raw -> {
+                    int colon = raw.indexOf(':');
+                    String namespace = colon > 0 ? raw.substring(0, colon) : "mhera";
+                    String local = colon >= 0 ? raw.substring(colon + 1) : raw;
+                    String normalized =
+                            local.startsWith("textures/")
+                                    ? (local.endsWith(".png") ? local : local + ".png")
+                                    : "textures/gui/"
+                                            + (local.endsWith(".png") ? local : local + ".png");
+                    return ResourceLocation.fromNamespaceAndPath(namespace, normalized);
+                });
     }
 
     /** Bind a Machinera panel to a translated origin in a live native screen. */

@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.ThermalProcessRegistry;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -95,8 +96,10 @@ final class WorkshopCokeKiln {
     }
 
     static boolean suitable(ItemStack item) {
-        return WorkshopPlatform.itemId(item).equals("minecraft:coal")
-                || WorkshopPlatform.tagged(item, "minecraft:logs");
+        if (item.isEmpty()) return false;
+        return ThermalProcessRegistry.findCokeKiln(
+                        WorkshopPlatform.itemId(item), tag -> WorkshopPlatform.tagged(item, tag))
+                != null;
     }
 
     private static boolean run(WorkshopNode node, WorkshopNode hatch, WorkshopNode grate) {
@@ -115,27 +118,38 @@ final class WorkshopCokeKiln {
                 node.setChanged();
             }
         }
-        input = node.inventory.getItem(0);
-        if (input.isEmpty() || !suitable(input)) {
+        final var feed = node.inventory.getItem(0);
+        if (feed.isEmpty()) {
             return false;
         }
-        String recipe = WorkshopPlatform.itemId(input);
-        boolean coal = recipe.equals("minecraft:coal");
-        int byproduct = coal ? 500 : 250;
-        var result = WorkshopPlatform.stack(coal ? "mhera:coke" : "minecraft:charcoal", 1);
-        if (!node.canOutputTo(0, result)
-                || grate.outlet.fill(CREOSOTE, byproduct, true) != byproduct) {
+        String inputId = WorkshopPlatform.itemId(feed);
+        var spec =
+                ThermalProcessRegistry.findCokeKiln(
+                        inputId, tag -> WorkshopPlatform.tagged(feed, tag));
+        if (spec == null) {
             return false;
         }
-        if (!node.lastRecipe.equals(recipe)) {
-            node.lastRecipe = recipe;
+        int byproduct = spec.byproductMb();
+        var result = WorkshopPlatform.stack(spec.outputItemId(), spec.outputCount());
+        if (result.isEmpty()
+                || !node.canOutputTo(0, result)
+                || (byproduct > 0
+                        && grate.outlet.fill(spec.byproductFluid(), byproduct, true)
+                                != byproduct)) {
+            return false;
+        }
+        if (!node.lastRecipe.equals(inputId)) {
+            node.lastRecipe = inputId;
             node.progress = 0;
         }
-        if (++node.progress >= node.kind.duration) {
+        int duration = spec.durationTicks() > 0 ? spec.durationTicks() : node.kind.duration;
+        if (++node.progress >= duration) {
             node.inventory.removeItem(0, 1);
             node.appendOutput(result);
-            grate.outlet.fill(CREOSOTE, byproduct, false);
-            grate.setChanged();
+            if (byproduct > 0) {
+                grate.outlet.fill(spec.byproductFluid(), byproduct, false);
+                grate.setChanged();
+            }
             node.progress = 0;
         }
         node.setChanged();

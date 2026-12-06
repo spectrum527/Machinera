@@ -16,3 +16,6 @@ steam	blocks/fluid/fluid_3_still	blocks/fluid/fluid_3_still	F4DCDCDC	-800	300	42
 superheated_steam	blocks/fluid/fluid_3_still	blocks/fluid/fluid_3_still	F4ECF5F5	-3000	100	600	0	5
 uu_matter	blocks/fluid/uu_matter_still	blocks/fluid/uu_matter_flow	FF3B0533	3000	3000	300	0	5
 weed_ex	blocks/fluid/weed_ex_still	blocks/fluid/weed_ex_still	FF074F14	1000	1000	300	0	5
+brine	blocks/fluid/fluid_water_still	blocks/fluid/fluid_water_flow	E2C8D9CE	1150	1400	300	0	6
+sodium_hydroxide	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	F0EBF2F8	1200	1600	300	0	6
+chlorine	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	9ED6E84C	0	500	300	0	5

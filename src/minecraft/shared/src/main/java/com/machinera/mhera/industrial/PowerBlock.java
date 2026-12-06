@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.logistics.CellItem;
+import com.machinera.mhera.logistics.CellPlatform;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -159,7 +160,7 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
                             "mhera.trade.offer", device.saleSize));
             return true;
         }
-        if ((stack.getItem() instanceof CellItem
+        if ((CellPlatform.isCell(stack)
                         || stack.getItem() instanceof net.minecraft.world.item.BucketItem)
                 && CellItem.interactWithBlock(server, pos, side, player, hand)) return true;
         if (kind == PowerKind.CREATIVE_GENERATOR && player.isShiftKeyDown()) {

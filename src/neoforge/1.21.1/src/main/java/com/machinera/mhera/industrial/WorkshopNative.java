@@ -298,10 +298,23 @@ final class WorkshopNative {
     }
 
     static boolean canSupplyContainer(ItemStack item, boolean filling) {
+        if (item.isEmpty()) {
+            return false;
+        }
         var handler = item.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
-        return handler != null
-                && handler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty()
-                        == filling;
+        if (handler == null) {
+            return false;
+        }
+        if (filling) {
+            for (int slot = 0; slot < handler.getTanks(); slot++) {
+                int capacity = handler.getTankCapacity(slot);
+                if (capacity > 0 && handler.getFluidInTank(slot).getAmount() < capacity) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return !handler.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty();
     }
 
     static ContainerResult fillContainer(WorkshopNode.Tank tank, ItemStack item) {
@@ -397,7 +410,9 @@ final class WorkshopNative {
         @Override
         public FluidStack drain(int requested, FluidAction action) {
             var output = access.output();
-            return output == null ? FluidStack.EMPTY : drain(output.id, requested, action);
+            return output == null || output.amount <= 0
+                    ? FluidStack.EMPTY
+                    : drain(output.id, requested, action);
         }
 
         private FluidStack drain(String id, int requested, FluidAction action) {

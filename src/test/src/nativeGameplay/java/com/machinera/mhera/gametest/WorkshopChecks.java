@@ -412,11 +412,11 @@ final class WorkshopChecks {
         }
         if (elapsed == 1350) {
             check.accept(
-                    "native-electrolysis-outputs-26-mb-below-and-13-mb-above",
-                    NativeTransferAccess.volume(world, ELECTROLYZER.below(), Direction.UP) == 26
+                    "native-electrolysis-outputs-40-mb-below-and-20-mb-above",
+                    NativeTransferAccess.volume(world, ELECTROLYZER.below(), Direction.UP) == 40
                             && NativeTransferAccess.volume(
                                             world, ELECTROLYZER.above(), Direction.DOWN)
-                                    == 13);
+                                    == 20);
             var electrolyzer = (WorkshopNode) world.getBlockEntity(ELECTROLYZER);
             check.accept(
                     "native-electrolysis-used-exactly-6400-eu-and-40-mb",

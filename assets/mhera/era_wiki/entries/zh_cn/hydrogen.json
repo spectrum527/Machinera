@@ -3,12 +3,13 @@
   "category": "fluids_cells",
   "order": 150,
   "title": "氢气",
-  "summary": "现代电解机电解普通水在底部端口产出的轻质工业气体，用于合成蒸馏水、蒸汽及浓缩重水。",
+  "summary": "电解机电解水（2:1）与氯碱法电解矿物盐水（2:1:1）产出的高能工业气体，可用于高炉炼铁矿、化学反应池及高压火焰喷射器。",
   "icon": "mhera:hydrogen_cell",
   "tags": [
     "氢气",
     "氢气单元",
-    "氢气桶"
+    "氢气桶",
+    "高压火焰喷射器"
   ],
   "item_bindings": [
     "mhera:hydrogen_cell",
@@ -22,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "由现代§<link;mhera:electrolyzer#overview;电解机>电解普通水产出（每消耗 40 mB 水向底部端口输出 26 mB 氢气，向顶部输出 13 mB 氧气）。"
+          "text": "由工业§<link;mhera:electrolyzer#overview;电解机>产出：电解普通水时每消耗 40 mB 水生成 40 mB 氢气与 20 mB 氧气（严格 2:1 比例）；氯碱法电解§<link;mhera:brine#overview;矿物盐水>时每消耗 200 mB 盐水同时生成 100 mB 氢气（第 3 产物）。"
         },
         {
           "type": "paragraph",
-          "text": "在升温后的§<link;mhera:blast_furnace#overview;高炉>中直接还原铁矿系炼钢（铁矿石、粗铁、粉碎铁矿石耗 200 刻 / 200 mB；纯净粉碎铁矿石耗 150 刻 / 150 mB）；亦可在化学反应池中与氧气化合制备蒸馏水或蒸汽，或与蒸馏水反应浓缩提纯§<link;mhera:heavy_water#overview;重水>。"
+          "text": "在达到 50,000 HU 的§<link;mhera:blast_furnace#overview;高炉>中，氢气可配合铁矿炼钢（铁矿石、粗铁或粉碎铁矿石每炉耗 200 mB，纯净粉碎铁矿石耗 150 mB；铁锭和铁粉不能用氢气）。它也可在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中与氧气合成蒸馏水或蒸汽、浓缩§<link;mhera:heavy_water#overview;重水>，或灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（8.5 格射程、6.5 火焰伤害）。"
         },
         {
           "type": "table",

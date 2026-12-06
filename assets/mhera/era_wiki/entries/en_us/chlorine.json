@@ -1,0 +1,73 @@
+{
+  "id": "chlorine",
+  "category": "fluids_cells",
+  "order": 166,
+  "title": "Chlorine",
+  "summary": "Toxic yellow-green gas produced by chlor-alkali Brine electrolysis; fuels the Chemical Sprayer to deploy lingering poison/weakness clouds.",
+  "icon": "mhera:chlorine_cell",
+  "tags": [
+    "chlorine",
+    "chlorine cell",
+    "chlorine bucket",
+    "chemical sprayer",
+    "gas"
+  ],
+  "item_bindings": [
+    "mhera:chlorine_cell",
+    "mhera:chlorine_bucket",
+    "mhera:chlorine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chlorine is Product 2 of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer> (100 mB per 200 mB Brine batch, auto-pushed from the top face by default)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> in a Canning Machine, Chlorine sprays lingering yellow-green gas clouds that deal magic damage and apply Poison II (falling back to Weakness II on poison-immune undead or bosses). Full Hazmat or powered Nano/Quantum suits block Chlorine damage and effects."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Bound containers",
+              "§<item;mhera:chlorine_cell>, §<item;mhera:chlorine_bucket>"
+            ],
+            [
+              "Density / viscosity / temp",
+              "0 / 500 / 300 K"
+            ],
+            [
+              "Fluid tag",
+              "#c:chlorine (#forge:chlorine on 1.19.2)"
+            ],
+            [
+              "Volume per cell or bucket",
+              "1,000 mB"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Chlorine containers",
+          "items": [
+            {
+              "item": "mhera:chlorine_cell"
+            },
+            {
+              "item": "mhera:chlorine_bucket"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -52,11 +52,24 @@ public final class SoundPlatform {
         }
     }
 
-    static SoundEvent event(String path) {
-        return Objects.requireNonNull(EVENTS.get(path), path).get();
+    static SoundEvent event(String id) {
+        if (id == null || id.isEmpty()) {
+            return null;
+        }
+        String local = id.startsWith("mhera:") ? id.substring("mhera:".length()) : id;
+        var builtin = EVENTS.get(local);
+        if (builtin != null) {
+            return builtin.get();
+        }
+        String full = id.contains(":") ? id : "mhera:" + id;
+        return com.machinera.mhera.platform.NeoForgeVersion.soundEvent(full);
     }
 
     static String blockPath(BlockState state) {
         return BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+    }
+
+    static String blockId(BlockState state) {
+        return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
     }
 }

@@ -1,5 +1,7 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.power.RotorRegistry;
+import com.machinera.mhera.power.WorldKineticSource;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.Direction;
@@ -66,11 +68,12 @@ final class WorkshopKinetic {
         int room = (int) ((node.kind.capacity - node.energy) * 4);
         if (room <= 0
                 || !level.hasChunkAt(pos)
-                || !(level.getBlockEntity(pos) instanceof WorkshopNode input)) {
+                || !(level.getBlockEntity(pos) instanceof WorldKineticSource input)) {
             node.auxiliaryUnits = 0;
             return false;
         }
-        int obtained = draw(input, level, facing.getOpposite(), room);
+        int obtained =
+                Math.max(0, Math.min(room, input.drawKinetic(level, facing.getOpposite(), room)));
         node.auxiliaryUnits = obtained;
         if (obtained <= 0) {
             return false;
@@ -90,7 +93,7 @@ final class WorkshopKinetic {
         node.setChanged();
     }
 
-    private static int draw(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
+    static int draw(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
         if (node.isRemoved() || WorkshopBlock.direction(node.getBlockState()) != side) {
             return 0;
         }
@@ -114,6 +117,9 @@ final class WorkshopKinetic {
                 };
         if (delivered > 0) {
             node.kineticAt = tick;
+            if (node.kind != WorkshopKind.WIND_KINETIC && node.kind != WorkshopKind.WATER_KINETIC) {
+                node.auxiliaryUnits = delivered;
+            }
             node.setChanged();
         }
         return delivered;
@@ -127,7 +133,7 @@ final class WorkshopKinetic {
     }
 
     static boolean validWaterRotor(net.minecraft.world.item.ItemStack stack) {
-        return WindRotorMount.type(stack) >= 2;
+        return !stack.isEmpty() && RotorRegistry.isWaterAllowed(WorkshopPlatform.itemId(stack));
     }
 
     private static int water(WorkshopNode node, ServerLevel level) {
@@ -221,7 +227,8 @@ final class WorkshopKinetic {
     }
 
     static int rotor(WorkshopNode node) {
-        return ROTOR_RATINGS.getOrDefault(WorkshopPlatform.itemId(node.inventory.getItem(0)), 0);
+        var spec = RotorRegistry.get(WorkshopPlatform.itemId(node.inventory.getItem(0)));
+        return spec == null ? 0 : spec.rating();
     }
 
     private static int stirling(WorkshopNode node, ServerLevel level, Direction side, int maximum) {

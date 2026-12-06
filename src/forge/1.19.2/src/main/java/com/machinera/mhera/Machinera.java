@@ -1,5 +1,6 @@
 package com.machinera.mhera;
 
+import com.machinera.mhera.api.MachineraExtensions;
 import com.machinera.mhera.audio.SoundPlatform;
 import com.machinera.mhera.compat.OptionalMods;
 import com.machinera.mhera.fluids.FluidContent;
@@ -51,6 +52,16 @@ public final class Machinera {
         Radiation.install(
                 context.getModEventBus(), net.minecraftforge.common.MinecraftForge.EVENT_BUS);
         SoundPlatform.install(context.getModEventBus(), FMLEnvironment.dist.isClient());
+        var extensions =
+                MachineraExtensions.loadOnce(
+                        (providerId, error) ->
+                                LOG.error(
+                                        "Failed to initialize MachineraExtensionProvider {}",
+                                        providerId,
+                                        error));
+        if (!extensions.isEmpty()) {
+            LOG.info("Loaded Machinera extension providers: {}", extensions);
+        }
         var lifecycle = new ServerLifecycle(platform.services().events());
         lifecycle.initialize();
         LOG.info("Machinera (mhera) platform initialized");

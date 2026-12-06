@@ -1,6 +1,8 @@
 package com.machinera.mhera.content;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 /**
@@ -10,6 +12,7 @@ public final class ProcessingMachine {
     private final int baseDuration;
     private final int baseEnergy;
     private final int reserve;
+    private final int baseTier;
     private ProcessingUpgrades upgrades = ProcessingUpgrades.NONE;
     private ProcessingUpgrades.Stats stats;
     private int completedOperations;
@@ -35,7 +38,31 @@ public final class ProcessingMachine {
                     throw new IllegalArgumentException(
                             "Unknown electric processor: " + machinePath);
         }
-        stats = upgrades.stats(baseDuration, baseEnergy, reserve, 1);
+        baseTier = 1;
+        stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
+    }
+
+    /**
+     * Constructs a custom electric processor with explicit base operation duration, energy draw per
+     * tick, internal reserve capacity, and base voltage tier.
+     */
+    public ProcessingMachine(int baseDuration, int baseEnergy, int reserve, int baseTier) {
+        if (baseDuration < 1 || baseEnergy < 1 || reserve < 1 || baseTier < 1) {
+            throw new IllegalArgumentException(
+                    "Invalid processing machine parameters: duration="
+                            + baseDuration
+                            + ", energy="
+                            + baseEnergy
+                            + ", reserve="
+                            + reserve
+                            + ", tier="
+                            + baseTier);
+        }
+        this.baseDuration = baseDuration;
+        this.baseEnergy = baseEnergy;
+        this.reserve = reserve;
+        this.baseTier = baseTier;
+        this.stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
     }
 
     /** Recalculates speed, throughput and EU capacity while retaining the paid progress ratio. */
@@ -43,7 +70,7 @@ public final class ProcessingMachine {
         if (upgrades.equals(installed)) return false;
         int oldDuration = stats.duration();
         upgrades = Objects.requireNonNull(installed);
-        stats = upgrades.stats(baseDuration, baseEnergy, reserve, 1);
+        stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
         progress = ProcessingUpgrades.progress(progress, oldDuration, stats.duration());
         return true;
     }
@@ -147,9 +174,56 @@ public final class ProcessingMachine {
         return ProcessingRecipes.BUILTIN.find(machinePath, fullInputId, matchesTag);
     }
 
-    /** Returns all built-in recipes registered for {@code machinePath} (direct and tag-backed). */
+    /**
+     * Returns all active recipes registered for {@code machinePath} (built-in, addon, and
+     * filtered).
+     */
     public static java.util.List<Recipe> allRecipes(String machinePath) {
         return ProcessingRecipes.BUILTIN.all(machinePath);
+    }
+
+    /**
+     * Registers a static addon recipe for {@code machinePath} (visible to execution and JEI/EMI).
+     */
+    public static void registerAddon(String machinePath, Recipe recipe) {
+        ProcessingRecipes.BUILTIN.registerAddon(machinePath, recipe);
+    }
+
+    /** Registers static addon recipes for {@code machinePath}. */
+    public static void registerAddon(String machinePath, List<Recipe> recipes) {
+        if (recipes == null) return;
+        for (var recipe : recipes) {
+            if (recipe != null) {
+                ProcessingRecipes.BUILTIN.registerAddon(machinePath, recipe);
+            }
+        }
+    }
+
+    /**
+     * Replaces all dynamic recipes owned by {@code ownerId} for {@code machinePath} (e.g. on
+     * datapack reload) without disturbing other addons or static registrations.
+     */
+    public static void replaceDynamicRecipes(
+            String ownerId, String machinePath, List<Recipe> recipes) {
+        ProcessingRecipes.BUILTIN.replaceDynamic(ownerId, machinePath, recipes);
+    }
+
+    /** Clears all dynamic recipes previously registered under {@code ownerId}. */
+    public static void clearDynamicRecipes(String ownerId) {
+        ProcessingRecipes.BUILTIN.clearDynamic(ownerId);
+    }
+
+    /**
+     * Registers a global recipe filter evaluated for both execution and recipe viewers. Return
+     * {@code true} to keep/allow the recipe or {@code false} to suppress it.
+     */
+    public static void registerRecipeFilter(BiPredicate<String, Recipe> filter) {
+        ProcessingRecipes.BUILTIN.registerFilter(filter);
+    }
+
+    /** Clears addon recipe and filter registrations; intended strictly for isolated unit tests. */
+    public static void clearAddonRegistrationsForTest() {
+        ProcessingRecipes.BUILTIN.clearAddonsForTest();
     }
 
     /**

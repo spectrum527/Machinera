@@ -7,6 +7,7 @@ import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.ArmorPlatform;
 import com.machinera.mhera.equipment.MeterPlatform;
 import com.machinera.mhera.equipment.MountPlatform;
+import com.machinera.mhera.equipment.SprayPlatform;
 import com.machinera.mhera.logistics.TransportNode.Nozzle;
 import com.machinera.mhera.platform.ConfigFacade;
 import com.mojang.serialization.Codec;
@@ -163,6 +164,7 @@ public final class IndustrialContent {
         MeterPlatform.install(ITEMS, MENUS, modBus, dist);
         MountPlatform.install(ITEMS, COMPONENTS, modBus, gameBus);
         FuelJetpack.install(modBus, ITEMS, COMPONENTS);
+        SprayPlatform.install(modBus, ITEMS, COMPONENTS);
         JetpackControls.install(modBus, gameBus, dist);
         NeoLaser.install(modBus, COMPONENTS, dist);
         NeoSaber.install(modBus, gameBus, COMPONENTS, dist);

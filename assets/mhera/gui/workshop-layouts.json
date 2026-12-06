@@ -195,12 +195,12 @@
     },
     "electrolyzer": {
       "atlas": "guielectrolyzer",
-      "panel": [176,166],
-      "inventory": [8,84,142],
-      "inventoryTitle": false,
-      "source": "Machinera original guielectrolyzer.png",
-      "slots": {"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [8,62]},
-      "meters": [{"value": "energy","rect": [12,44,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [45,45,84,2],"direction": "right","color": "ff3175c4"}]
+      "panel": [250,210],
+      "inventory": [44,128,186],
+      "inventoryTitle": true,
+      "source": "Machinera refurbished 250x210 brushed-steel guielectrolyzer.png with 4 fluid tanks, cell slots, 6-face routing bay, and 4 upgrade slots",
+      "slots": {"0": [36,79],"1": [142,79],"2": [166,79],"3": [190,79],"9": [36,99],"10": [142,99],"11": [166,99],"12": [190,99],"18": [223,25],"19": [223,45],"20": [223,65],"21": [223,85],"26": [10,99]},
+      "meters": []
     },
     "stirling_generator": {
       "atlas": "guistirlinggenerator",

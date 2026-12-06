@@ -13,9 +13,9 @@ _AUX_ITEM_MODELS = frozenset({
 })
 
 _FLUID_NAMES = (
-    "air", "biogas", "biomass", "construction_foam", "coolant", "creosote",
+    "air", "biogas", "biomass", "brine", "chlorine", "construction_foam", "coolant", "creosote",
     "distilled_water", "heavy_water", "hot_coolant", "hot_water", "hydrogen",
-    "oxygen", "pahoehoe_lava", "steam", "superheated_steam", "uu_matter", "weed_ex",
+    "oxygen", "pahoehoe_lava", "sodium_hydroxide", "steam", "superheated_steam", "uu_matter", "weed_ex",
 )
 
 # Vanilla materials that map directly to vanilla #minecraft:* tags on all loaders.
@@ -88,6 +88,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:lapis_dust": "dusts/lapis",
     "mhera:lead_dust": "dusts/lead",
     "mhera:lithium_dust": "dusts/lithium",
+    "mhera:mineral_salt": "dusts/salt",
     "mhera:netherrack_dust": "dusts/netherrack",
     "mhera:obsidian_dust": "dusts/obsidian",
     "mhera:silicon_dioxide_dust": "dusts/silicon_dioxide",
@@ -149,6 +150,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:silver_block": "storage_blocks/silver",
     "mhera:steel_block": "storage_blocks/steel",
     "mhera:uranium_block": "storage_blocks/uranium",
+    "mhera:mineral_salt_block": "storage_blocks/salt",
     "mhera:raw_tin_block": "storage_blocks/raw_tin",
     "mhera:raw_lead_block": "storage_blocks/raw_lead",
     "mhera:raw_uranium_block": "storage_blocks/raw_uranium",
@@ -373,6 +375,7 @@ def generate(repo, out, forge, modern, write):
         "lithium": ["mhera:lithium_dust"],
         "netherrack": ["mhera:netherrack_dust"],
         "obsidian": ["mhera:obsidian_dust"],
+        "salt": ["mhera:mineral_salt"],
         "silicon_dioxide": ["mhera:silicon_dioxide_dust"],
         "silver": ["mhera:silver_dust"],
         "stone": ["mhera:stone_dust"],
@@ -499,6 +502,7 @@ def generate(repo, out, forge, modern, write):
         "silver": ["mhera:silver_block"],
         "steel": ["mhera:steel_block"],
         "uranium": ["mhera:uranium_block"],
+        "salt": ["mhera:mineral_salt_block"],
         "raw_tin": ["mhera:raw_tin_block"],
         "raw_lead": ["mhera:raw_lead_block"],
         "raw_uranium": ["mhera:raw_uranium_block"],
@@ -539,6 +543,7 @@ def generate(repo, out, forge, modern, write):
     emit_group(item_dir, "gems", {"diamond": ["mhera:industrial_diamond"]})
     emit_group(item_dir, "nuggets", {"iridium": ["mhera:iridium_shard"]})
     emit(item_dir, "slag", ["mhera:slag"])
+    emit(item_dir, "salts", ["mhera:mineral_salt", {"id": f"#{ns}:dusts/salt", "required": False}])
     emit(item_dir, "fertilizers", ["mhera:fertilizer"])
 
     emit_group(item_dir, "crops", {
@@ -568,6 +573,7 @@ def generate(repo, out, forge, modern, write):
         "mhera:mining_laser", "mhera:forge_hammer", "mhera:cutter", "mhera:crowbar",
         "mhera:treetap", "mhera:electric_treetap", "mhera:meter", "mhera:wind_meter",
         "mhera:scanner", "mhera:advanced_scanner", "mhera:cropnalyzer", "mhera:obscurator", "mhera:foam_sprayer",
+        "mhera:high_pressure_flamethrower", "mhera:chemical_sprayer",
     ]
     mining_tools = pickaxes + axes + shovels + hoes
     melee_weapons = swords + axes
@@ -683,6 +689,30 @@ def generate(repo, out, forge, modern, write):
         "mhera:alloy", {"id": f"#{ns}:plates/advanced_alloy", "required": False},
     ], namespace="mhera", allow_empty=True)
     emit(item_dir, "recycler_blacklist", [], namespace="mhera", allow_empty=True)
+    emit(block_dir, "cable_connectable", [], namespace="mhera", allow_empty=True)
+
+    armor_pieces = ("helmet", "chestplate", "leggings", "boots")
+    alkali_corrodible_armor = [
+        *(f"minecraft:leather_{piece}" for piece in armor_pieces),
+        "minecraft:leather_horse_armor",
+        *(
+            {"id": f"twilightforest:{prefix}_{piece}", "required": False}
+            for prefix in ("arctic", "yeti")
+            for piece in armor_pieces
+        ),
+        *(
+            {"id": f"iceandfire:{prefix}_{variant}_{piece}", "required": False}
+            for prefix in ("armor_troll", "troll_leather")
+            for variant in ("forest", "frost", "mountain")
+            for piece in armor_pieces
+        ),
+        *(
+            {"id": f"iceandfire:sheep_{piece}", "required": False}
+            for piece in armor_pieces
+        ),
+        {"id": "aether:leather_gloves", "required": False},
+    ]
+    emit(item_dir, "alkali_corrodible_armor", alkali_corrodible_armor, namespace="mhera")
 
     # ---- Fluids (including dual-published c:/forge: interop fluids) & Fluid Buckets ----
     emitted_buckets = []

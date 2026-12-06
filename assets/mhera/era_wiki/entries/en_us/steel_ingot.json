@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 50,
   "title": "Steel and refined iron",
-  "summary": "High-strength metal smelted in a heated Blast Furnace using Air, Oxygen, or Hydrogen for turbines, steel pipes, and HV frames.",
+  "summary": "Metal smelted in a heated Blast Furnace with Air, Oxygen, or Hydrogen, used for turbines, steel pipes, and HV machine parts.",
   "icon": "mhera:steel_ingot",
   "tags": [
     "steel ingot",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steel_ingot> is produced in a heated §<link;mhera:blast_furnace#overview;Blast Furnace> (>= 50,000 HU), yielding 1 Steel Ingot and 1 §<item;mhera:slag> per batch. Iron Ingots and Iron Dust smelt with Compressed Air (4,000 ticks / 4,000 mB) or Oxygen (800 ticks / 800 mB), while Iron Ore, Raw Iron, Crushed Iron (200 ticks / 200 mB) and Purified Crushed Iron (150 ticks / 150 mB) reduce directly with Hydrogen. §<item;mhera:refined_iron_ingot> is also bound here for classic progression compatibility."
+          "text": "§<item;mhera:steel_ingot> is smelted in a §<link;mhera:blast_furnace#overview;Blast Furnace> at 50,000 HU or above, yielding 1 Steel Ingot and 1 §<item;mhera:slag> per batch. Iron Ingots and Iron Dust use Compressed Air (4,000 ticks, 4,000 mB) or Oxygen (800 ticks, 800 mB). Iron Ore, Raw Iron, and Crushed Iron Ore use Hydrogen (200 ticks, 200 mB), and Purified Crushed Iron Ore uses 150 ticks (150 mB) of Hydrogen. §<item;mhera:refined_iron_ingot> shares this entry for classic progression compatibility."
         },
         {
           "type": "table",
@@ -37,7 +37,7 @@
           "rows": [
             [
               "Blast Furnace smelting",
-              "Ingot/Dust + Air (4,000t) or Oxygen (800t); Ore/Raw/Crushed + Hydrogen (200t) or Purified + Hydrogen (150t) -> 1x Steel Ingot + 1x Slag"
+              "Ingot or dust + Air (4,000t, 4,000 mB) or Oxygen (800t, 800 mB); ore, raw iron, or crushed iron + Hydrogen (200t, 200 mB); purified crushed iron + Hydrogen (150t, 150 mB). Each batch outputs 1 Steel Ingot and 1 Slag."
             ],
             [
               "§<item;mhera:steel_plate>",

@@ -1,0 +1,91 @@
+{
+  "id": "mineral_salt",
+  "category": "ores_metals_items",
+  "order": 155,
+  "title": "Mineral Salt and Mineral Salt Block",
+  "summary": "Underground Overworld rock-salt veins spanning Y=-32 to 64 that drop 4 Mineral Salt (Fortune-compatible) and feed Chemical Reaction Pool brine dissolution for chlor-alkali processing.",
+  "icon": "mhera:mineral_salt",
+  "tags": [
+    "mineral salt",
+    "salt",
+    "mineral salt block",
+    "brine",
+    "chlor-alkali"
+  ],
+  "item_bindings": [
+    "mhera:mineral_salt",
+    "mhera:mineral_salt_block"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "World generation and mining",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:mineral_salt_block> spawns naturally as sedimentary rock-salt veins throughout Overworld stone and deepslate layers. Mining it yields §<item;mhera:mineral_salt>, the primary solid feedstock for producing §<link;mhera:brine#overview;Brine> in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Distribution",
+              "Overworld underground, Y=-32 to 64 (trapezoid peaking around Y=16)"
+            ],
+            [
+              "Vein size and frequency",
+              "Up to 12 blocks per vein, 6 attempts per chunk (replaces stone and deepslate)"
+            ],
+            [
+              "Mining and loot",
+              "Mineable with any Pickaxe; drops 4 §<item;mhera:mineral_salt> (boosted by Fortune) or itself with Silk Touch"
+            ],
+            [
+              "Storage compression",
+              "2x2 §<item;mhera:mineral_salt> <-> 1 §<item;mhera:mineral_salt_block>"
+            ],
+            [
+              "Common tags",
+              "#c:dusts/salt, #c:salts, #c:storage_blocks/salt (#forge: equivalents on 1.19.2)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:mineral_salt_block",
+          "title": "Mineral Salt Block recipe"
+        },
+        {
+          "type": "item_showcase",
+          "title": "Mineral salt forms",
+          "items": [
+            {
+              "item": "mhera:mineral_salt"
+            },
+            {
+              "item": "mhera:mineral_salt_block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "title": "Chemical processing chain",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Single dissolution: 250 mB Water + 1 §<item;mhera:mineral_salt> (or any #c:dusts/salt) in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> yields 250 mB §<item;mhera:brine> (40 ticks, 4 EU/t).",
+            "Bulk block dissolution: 1,000 mB Water + 1 §<item;mhera:mineral_salt_block> yields 1,000 mB §<item;mhera:brine> (120 ticks, 8 EU/t).",
+            "Electrolyze Brine in the §<link;mhera:electrolyzer#overview;Electrolyzer> to obtain §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
+          ]
+        }
+      ]
+    }
+  ]
+}

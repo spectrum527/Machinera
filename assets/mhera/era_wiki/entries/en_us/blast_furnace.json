@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 100,
   "title": "Blast Furnace",
-  "summary": "Heat-driven steelmaking furnace that consumes Heat Units (HU) above 50,000 HU with Compressed Air, Oxygen, or Hydrogen to smelt iron feedstocks into Steel Ingots and Slag.",
+  "summary": "Heat-driven furnace that turns iron feedstocks into Steel Ingots and Slag above 50,000 HU using Compressed Air, Oxygen, or Hydrogen.",
   "icon": "mhera:blast_furnace",
   "tags": [
     "blast furnace",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:blast_furnace> is Machinera's dedicated steelmaking furnace. It uses zero EU directly, instead pulling Heat Units (HU) through its front thermal port from an adjacent firebox, heater, or heat exchanger. Once internal heat reaches 50,000 HU and a matching process gas is supplied at 1 mB/t, each cycle converts 1 iron feedstock into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Compressed Air and Oxygen refine Iron Ingots and Iron Dust, while Hydrogen directly reduces Iron Ore, Raw Iron, Crushed Iron Ore, and Purified Crushed Iron Ore."
+          "text": "The §<item;mhera:blast_furnace> smelts iron into steel without using EU. It draws Heat Units (HU) through its front thermal face from an adjacent heater or heat exchanger. At 50,000 HU or above, supplying the matching gas at 1 mB/t turns 1 iron input into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Compressed Air and Oxygen work with Iron Ingots and Iron Dust; Hydrogen works with Iron Ore, Raw Iron, Crushed Iron Ore, and Purified Crushed Iron Ore."
         },
         {
           "type": "table",
@@ -38,32 +38,32 @@
               "Heat Units (HU) through front thermal face (0 EU/t)"
             ],
             [
-              "Heat buffer and threshold",
-              "100,000 HU max; operates at 50,000 HU or above (-1 HU/t when unheated)"
+              "Heat capacity and threshold",
+              "100,000 HU max; works at 50,000 HU or above (-1 HU/t when unheated)"
             ],
             [
               "Gas consumption rate",
-              "1 mB/t of the active recipe's gas (Air, Oxygen, or Hydrogen)"
+              "1 mB/t (Air, Oxygen, or Hydrogen)"
             ],
             [
-              "Compressed Air route",
-              "Iron Ingot / Iron Dust only — 4,000 ticks (200 s, 4,000 mB / 4 Air Cells)"
+              "Compressed Air",
+              "Iron Ingot or Iron Dust only: 4,000 ticks (200 s), 4,000 mB (4 Air Cells)"
             ],
             [
-              "Oxygen route",
-              "Iron Ingot / Iron Dust only — 800 ticks (40 s, 800 mB)"
+              "Oxygen",
+              "Iron Ingot or Iron Dust only: 800 ticks (40 s), 800 mB"
             ],
             [
-              "Hydrogen route",
-              "Iron Ore / Raw Iron / Crushed Iron — 200 ticks (10 s, 200 mB); Purified Iron — 150 ticks (7.5 s, 150 mB)"
+              "Hydrogen",
+              "Iron ores only: Iron Ore, Raw Iron, or Crushed Iron take 200 ticks (10 s, 200 mB); Purified Crushed Iron takes 150 ticks (7.5 s, 150 mB)"
             ],
             [
               "Gas inlet tank",
-              "8,000 mB (single gas at a time; accepts Air, Oxygen, or Hydrogen)"
+              "8,000 mB (holds Air, Oxygen, or Hydrogen; one gas at a time)"
             ],
             [
               "Inventory slots",
-              "1 iron input, 1 gas container aux, 1 empty container return, 2 output"
+              "1 iron input, 1 gas container slot, 1 empty container return, 2 outputs"
             ]
           ]
         },
@@ -76,7 +76,7 @@
     },
     {
       "id": "operation",
-      "title": "Heat coupling and multi-gas supply",
+      "title": "Heat coupling and gas supply",
       "blocks": [
         {
           "type": "machine_recipe",
@@ -141,7 +141,7 @@
         {
           "type": "machine_recipe",
           "machine": "mhera:blast_furnace",
-          "machine_name": "Blast Furnace (Hydrogen Direct Reduction)",
+          "machine_name": "Blast Furnace (Hydrogen)",
           "inputs": [
             {
               "item": "mhera:purified_iron",
@@ -171,10 +171,10 @@
         {
           "type": "bullets",
           "items": [
-            "Strict feedstock-gas pairing applies: §<item;minecraft:iron_ingot> and §<item;mhera:iron_dust> accept §<item;mhera:air> (4,000 ticks) or §<item;mhera:oxygen> (800 ticks) and cannot run on Hydrogen; iron ores (§<item;minecraft:iron_ore>, §<item;minecraft:raw_iron>, §<item;mhera:crushed_iron> at 200 ticks, and §<item;mhera:purified_iron> at 150 ticks) require §<item;mhera:hydrogen> and cannot run on Air or Oxygen.",
-            "Every route outputs 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Byproduct Slag can be centrifuged for gold and coal dust or leached in the Chemical Reaction Pool.",
-            "Align the Blast Furnace's front heat port face-to-face with the output port of a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>, §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, §<link;mhera:electric_heat_generator#overview;Electric Heater>, or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>.",
-            "Feed §<item;mhera:air_cell>, §<item;mhera:oxygen_cell>, §<item;mhera:hydrogen_cell>, gas buckets, or filled universal fluid cells into the auxiliary slot to automatically return empty containers to the return slot, or pipe gas directly from an §<link;mhera:electrolyzer#overview;Electrolyzer> or tank into the 8,000 mB inlet. Overclocker upgrades are not supported."
+            "§<item;minecraft:iron_ingot> and §<item;mhera:iron_dust> accept §<item;mhera:air> (4,000 ticks, 4,000 mB) or §<item;mhera:oxygen> (800 ticks, 800 mB), not Hydrogen. Iron ores (§<item;minecraft:iron_ore>, §<item;minecraft:raw_iron>, and §<item;mhera:crushed_iron> at 200 ticks / 200 mB; §<item;mhera:purified_iron> at 150 ticks / 150 mB) accept only §<item;mhera:hydrogen>, not Air or Oxygen.",
+            "Each batch produces 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Slag can be centrifuged for gold and coal dust or leached in the Chemical Reaction Pool.",
+            "Place the Blast Furnace's front heat port flush against the output face of a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>, §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, §<link;mhera:electric_heat_generator#overview;Electric Heater>, or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, and use a Wrench to rotate either block if needed.",
+            "Put §<item;mhera:air_cell>, §<item;mhera:oxygen_cell>, §<item;mhera:hydrogen_cell>, gas buckets, or filled universal fluid cells into the auxiliary slot to refill the 8,000 mB tank; empty containers move to the return slot. You can also pipe gas directly from an §<link;mhera:electrolyzer#overview;Electrolyzer> or tank. Overclocker upgrades do not fit in the Blast Furnace."
           ]
         }
       ]

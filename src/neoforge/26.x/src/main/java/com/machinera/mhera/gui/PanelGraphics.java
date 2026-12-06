@@ -1,7 +1,7 @@
 package com.machinera.mhera.gui;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -9,14 +9,29 @@ import net.minecraft.resources.Identifier;
 
 /** Client-version binding for the native item and machine panel drawing operations. */
 public final class PanelGraphics {
-    private static final Map<String, Identifier> TEXTURES = new HashMap<>();
+    private static final Map<String, Identifier> TEXTURES = new ConcurrentHashMap<>();
 
     private PanelGraphics() {}
 
-    private static Identifier texture(String path) {
+    /**
+     * Resolves a panel texture path, supporting {@code ns:path} (defaulting to {@code mhera} when
+     * unqualified). Paths not already starting with {@code textures/} resolve under {@code
+     * textures/gui/<name>.png}.
+     */
+    public static Identifier texture(String path) {
         return TEXTURES.computeIfAbsent(
                 path,
-                name -> Identifier.fromNamespaceAndPath("mhera", "textures/gui/" + name + ".png"));
+                raw -> {
+                    int colon = raw.indexOf(':');
+                    String namespace = colon > 0 ? raw.substring(0, colon) : "mhera";
+                    String local = colon >= 0 ? raw.substring(colon + 1) : raw;
+                    String normalized =
+                            local.startsWith("textures/")
+                                    ? (local.endsWith(".png") ? local : local + ".png")
+                                    : "textures/gui/"
+                                            + (local.endsWith(".png") ? local : local + ".png");
+                    return Identifier.fromNamespaceAndPath(namespace, normalized);
+                });
     }
 
     /** Bind a Machinera panel to a translated origin in a live native screen. */

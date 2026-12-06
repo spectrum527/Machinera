@@ -1,21 +1,13 @@
 package com.machinera.mhera.compat;
 
 import com.machinera.mhera.gameplay.CableBlock;
-import com.machinera.mhera.gameplay.IndustrialMachine;
-import com.machinera.mhera.gameplay.MachineBlock;
-import com.machinera.mhera.industrial.ChemicalPoolBlock;
-import com.machinera.mhera.industrial.ChemicalPoolNode;
-import com.machinera.mhera.industrial.PowerBlock;
-import com.machinera.mhera.industrial.PowerNode;
-import com.machinera.mhera.industrial.WorkshopBlock;
-import com.machinera.mhera.industrial.WorkshopNode;
-import com.machinera.mhera.logistics.TransportBlock;
-import com.machinera.mhera.logistics.TransportNode;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IBlockComponentProvider;
@@ -29,7 +21,8 @@ import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
 /**
- * NeoForge 26.x Jade plugin displaying Machinera EU, fluid, reactor, and electric boat telemetry.
+ * NeoForge 26.x Jade plugin displaying Machinera and Era-addon EU, fluid, heat, kinetic, and
+ * electric boat telemetry via dynamic interface probing.
  */
 @WailaPlugin
 public final class MheraJadePlugin implements IWailaPlugin {
@@ -39,23 +32,13 @@ public final class MheraJadePlugin implements IWailaPlugin {
 
     @Override
     public void register(IWailaCommonRegistration registration) {
-        registration.registerBlockDataProvider(
-                DeviceServerProvider.INSTANCE, IndustrialMachine.class);
-        registration.registerBlockDataProvider(DeviceServerProvider.INSTANCE, WorkshopNode.class);
-        registration.registerBlockDataProvider(
-                DeviceServerProvider.INSTANCE, ChemicalPoolNode.class);
-        registration.registerBlockDataProvider(DeviceServerProvider.INSTANCE, PowerNode.class);
-        registration.registerBlockDataProvider(DeviceServerProvider.INSTANCE, TransportNode.class);
+        registration.registerBlockDataProvider(DeviceServerProvider.INSTANCE, BlockEntity.class);
         registration.registerEntityDataProvider(EntityServerProvider.INSTANCE, Entity.class);
     }
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
-        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, MachineBlock.class);
-        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, WorkshopBlock.class);
-        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, ChemicalPoolBlock.class);
-        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, PowerBlock.class);
-        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, TransportBlock.class);
+        registration.registerBlockComponent(DeviceClientProvider.INSTANCE, Block.class);
         registration.registerBlockComponent(CableProvider.INSTANCE, CableBlock.class);
         registration.registerEntityComponent(EntityClientProvider.INSTANCE, Entity.class);
     }
