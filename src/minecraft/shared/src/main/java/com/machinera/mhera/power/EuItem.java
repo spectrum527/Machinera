@@ -6,7 +6,9 @@ import net.minecraft.world.item.ItemStack;
  * Public cross-loader contract implemented by addon {@link net.minecraft.world.item.Item} classes
  * that store, consume, or supply Machinera EU.
  *
- * <p>Implementing {@code EuItem} automatically integrates an item with Machinera
+ * <p>Implementing {@code EuItem} — or registering an external {@code EuItem} adapter for an
+ * ordinary {@link net.minecraft.world.item.Item} via {@code EuItems.registerAdapter(Item, EuItem)}
+ * when Machinera is an optional soft dependency — automatically integrates an item with Machinera
  * charging/discharging slots, charge pads, batpacks, hotbar charging crystals, right-click
  * hand-to-hand charging, powered armor energy absorption, and electric wrench consumption without
  * any Mixin.

@@ -2,7 +2,7 @@ package com.machinera.mhera.wrench;
 
 import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import com.machinera.mhera.power.EuItem;
+import com.machinera.mhera.power.EuItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -56,8 +56,8 @@ public final class WrenchNative {
     }
 
     private static boolean electric(ItemStack tool) {
-        return ELECTRIC.equals(ForgeRegistries.ITEMS.getKey(tool.getItem()))
-                || tool.getItem() instanceof EuItem;
+        if (EuItems.resolve(tool) != null) return true;
+        return ELECTRIC.equals(ForgeRegistries.ITEMS.getKey(tool.getItem()));
     }
 
     static boolean canPay(ItemStack tool, int cost) {

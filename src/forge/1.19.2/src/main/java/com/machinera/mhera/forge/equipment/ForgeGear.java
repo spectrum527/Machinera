@@ -14,6 +14,7 @@ import com.machinera.mhera.equipment.SprayPlatform;
 import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.forge.content.ForgeContent;
 import com.machinera.mhera.power.EuItem;
+import com.machinera.mhera.power.EuItems;
 import com.machinera.mhera.progress.IndustrialProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -298,7 +299,8 @@ public final class ForgeGear {
         double accepted = charge(target, available, providerTier);
         if (accepted > 0) {
             double remaining = Math.max(0, stored(source) - accepted);
-            if (source.getItem() instanceof EuItem euItem) {
+            var euItem = EuItems.resolve(source);
+            if (euItem != null) {
                 euItem.setStoredEu(source, remaining);
             } else {
                 setStored(source, remaining);
@@ -308,7 +310,7 @@ public final class ForgeGear {
     }
 
     private static EuItem euItem(ItemStack stack) {
-        return stack.isEmpty() || !(stack.getItem() instanceof EuItem item) ? null : item;
+        return EuItems.resolve(stack);
     }
 
     private static boolean canActAsProvider(ItemStack stack) {

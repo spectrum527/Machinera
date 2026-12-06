@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -232,6 +233,93 @@ class BuildContractTest {
                             platform.path().toString());
                 }
             }
+        }
+    }
+
+    @Test
+    void softLinkApiMethodsExistInAllFourTargetJars() throws Exception {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                var euItemsMethods =
+                        readClassMethods(jar, "com/machinera/mhera/power/EuItems.class");
+                assertTrue(
+                        euItemsMethods.contains(
+                                "registerAdapter(Lnet/minecraft/world/item/Item;Lcom/machinera/mhera/power/EuItem;)V"),
+                        platform.target() + ": missing EuItems.registerAdapter");
+                assertTrue(
+                        euItemsMethods.contains(
+                                "unregisterAdapter(Lnet/minecraft/world/item/Item;)V"),
+                        platform.target() + ": missing EuItems.unregisterAdapter");
+                assertTrue(
+                        euItemsMethods.contains(
+                                "resolve(Lnet/minecraft/world/item/ItemStack;)Lcom/machinera/mhera/power/EuItem;"),
+                        platform.target() + ": missing EuItems.resolve");
+
+                var workshopMethods =
+                        readClassMethods(
+                                jar, "com/machinera/mhera/industrial/WorkshopRecipeRegistry.class");
+                assertTrue(
+                        workshopMethods.contains("invalidateCache()V"),
+                        platform.target() + ": missing WorkshopRecipeRegistry.invalidateCache");
+            }
+        }
+    }
+
+    private static Set<String> readClassMethods(JarFile jar, String classEntry) throws IOException {
+        var entry = jar.getJarEntry(classEntry);
+        assertNotNull(entry, "Missing class entry: " + classEntry);
+        byte[] raw;
+        try (var stream = jar.getInputStream(entry)) {
+            raw = stream.readAllBytes();
+        }
+        try (var in = new DataInputStream(new ByteArrayInputStream(raw))) {
+            assertEquals(0xCAFEBABE, in.readInt(), classEntry);
+            in.readUnsignedShort(); // minor
+            in.readUnsignedShort(); // major
+            int cpCount = in.readUnsignedShort();
+            String[] utf8 = new String[cpCount];
+            for (int i = 1; i < cpCount; i++) {
+                int tag = in.readUnsignedByte();
+                switch (tag) {
+                    case 1 -> utf8[i] = in.readUTF();
+                    case 3, 4, 9, 10, 11, 12, 17, 18 -> in.skipBytes(4);
+                    case 5, 6 -> {
+                        in.skipBytes(8);
+                        i++; // long/double occupy 2 slots
+                    }
+                    case 7, 8, 16, 19, 20 -> in.skipBytes(2);
+                    case 15 -> in.skipBytes(3);
+                    default -> throw new IOException("Unsupported constant pool tag " + tag);
+                }
+            }
+            in.skipBytes(6); // access_flags, this_class, super_class
+            int interfacesCount = in.readUnsignedShort();
+            in.skipBytes(interfacesCount * 2);
+            int fieldsCount = in.readUnsignedShort();
+            for (int i = 0; i < fieldsCount; i++) {
+                in.skipBytes(6); // access, name, descriptor
+                int attrs = in.readUnsignedShort();
+                for (int a = 0; a < attrs; a++) {
+                    in.skipBytes(2);
+                    in.skipBytes(in.readInt());
+                }
+            }
+            int methodsCount = in.readUnsignedShort();
+            var methods = new HashSet<String>();
+            for (int i = 0; i < methodsCount; i++) {
+                int access = in.readUnsignedShort();
+                int nameIndex = in.readUnsignedShort();
+                int descIndex = in.readUnsignedShort();
+                int attrs = in.readUnsignedShort();
+                for (int a = 0; a < attrs; a++) {
+                    in.skipBytes(2);
+                    in.skipBytes(in.readInt());
+                }
+                if ((access & 0x0001) != 0 && (access & 0x0008) != 0) { // public static
+                    methods.add(utf8[nameIndex] + utf8[descIndex]);
+                }
+            }
+            return methods;
         }
     }
 

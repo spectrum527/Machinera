@@ -102,7 +102,7 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 | 类 | 模块 | 核心方法 | 说明 |
 |---|---|---|---|
 | `com.machinera.mhera.content.ProcessingMachine` | `:common` | `new ProcessingMachine(baseDuration, baseEnergy, reserve, baseTier)`<br>`registerAddon(machinePath, Recipe)`<br>`replaceDynamicRecipes(ownerId, machinePath, List<Recipe>)`<br>`clearDynamicRecipes(ownerId, machinePath)`<br>`registerRecipeFilter(BiPredicate<String, Recipe>)` | 支持任意电压档基础加工机；静态、按 `ownerId` 隔离的动态重载（适配 `/reload` 数据包）及全局过滤器同时作用于机器执行与 JEI/EMI。 |
-| `com.machinera.mhera.industrial.WorkshopRecipeRegistry` | `minecraft/shared` | `registerAddon(machineType, WorkshopRecipe)`<br>`replaceDynamicRecipes(ownerId, machineType, List<WorkshopRecipe>)`<br>`clearDynamicRecipes(ownerId, machineType)`<br>`registerFilter(BiPredicate<String, WorkshopRecipe>)`<br>`recipesFor(machineType)`、`isExcludedFromRecycling(stack)`<br>`registerRecyclerBlacklist(itemId)`<br>`registerBladeHardness(itemId, hardness)`、`bladeHardness(itemId)` | 配套 `:common` 不可变 DTO：`WorkshopRecipe`、`WorkshopIngredient`、`WorkshopOutput`。覆盖洗矿机、热力离心机、高炉、切块机、金属成型机、装罐机、回收机等全部工坊机与配方查看器。 |
+| `com.machinera.mhera.industrial.WorkshopRecipeRegistry` | `minecraft/shared` | `registerAddon(machineType, WorkshopRecipe)`<br>`replaceDynamicRecipes(ownerId, machineType, List<WorkshopRecipe>)`<br>`clearDynamicRecipes(ownerId, machineType)`<br>`registerFilter(BiPredicate<String, WorkshopRecipe>)`<br>`invalidateCache()`<br>`recipesFor(machineType)`、`isExcludedFromRecycling(stack)`<br>`registerRecyclerBlacklist(itemId)`<br>`registerBladeHardness(itemId, hardness)`、`bladeHardness(itemId)` | 配套 `:common` 不可变 DTO：`WorkshopRecipe`、`WorkshopIngredient`、`WorkshopOutput`。覆盖洗矿机、热力离心机、高炉、切块机、金属成型机、装罐机、回收机等全部工坊机与配方查看器；动态条件过滤器在配置 `/reload` 变更后调用 `invalidateCache()` 即可立即刷新缓存。 |
 | `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同步接入半流体发电机、液体燃料燃烧室与 JEI/EMI。 |
 | `com.machinera.mhera.content.ThermalProcessRegistry` | `:common` | `registerFermenter(FermenterRecipe)`、`findFermenter(...)`<br>`registerCokeKiln(CokeKilnRecipe)`、`findCokeKiln(...)`<br>`registerElectrolyzer(ElectrolyzerRecipe)`、`findElectrolyzer(...)`<br>`registerClassicElectrolyzer(ClassicElectrolyzerRecipe)`、`findClassicElectrolyzer(...)`<br>`registerAmplifier(itemId, value)`、`amplifierValue(itemId)` | 开放发酵机、焦炭窑、工业电解机（支持最多 3 种流体产物，保留 9 参二产物兼容重载构造）、电解储能器（`classic_electrolyzer`）配方及质量发生器催化物数值注册，同步反映在机器运行与 JEI/EMI。 |
 | `com.machinera.mhera.content.PortableSprayRegistry` | `:common` | `registerFlammableFuel(FlammableSprayFuel)`、`findFlammableFuel(fluidId, tagPred)`、`allFlammableFuels()`<br>`registerChemicalAgent(ChemicalSprayAgent)`、`findChemicalAgent(fluidId, tagPred)`、`allChemicalAgents()`<br>`DEFAULT_CAPACITY_MB`（`4000`） | 开放高压火焰喷射器易燃燃料与化学喷射器药剂注册（精确 ID 优先于 `#c:`/`#forge:` 标签）。内置氢气、沼气、环保纪元天然气（`ecera:natural_gas`）、水煤气（`ecera:water_gas`）、杂酚油及氯气、氢氧化钠溶液。 |
@@ -180,9 +180,10 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
 - **自定义导体与过压钩子（`com.machinera.mhera.power.WorldPowerPort`）**：
   - 新增零值安全的 `default` 方法（原生兼容 `Computera 2.2.2` 等 JDK 动态代理）：`conducts()`（默认 `false`）、`lineLoss()`（默认 `0`）、`exposedConductor()`（默认 `false`）、`boolean onOverload(ServerLevel level, double arrivedVoltage)`（默认返回 `false`，交由能源网执行 `WorldEnergy.defaultOverload`；返回 `true` 表示自定义拦截过压）、`boolean passiveNetworkNode()`（默认 `false`，被动导体或无 tick 节点可覆写返回 `true` 以豁免 `ranThisTick` 校验）。
 - **电动物品（`com.machinera.mhera.power.EuItem` & `EuItems`）**：
-  - 物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
-  - 实现后自动接入机器充/放电槽、充电座、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
-  - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
+  - 强前置附属可直接让物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
+  - 可选软联动模组无需让 `Item` 直接 `implements EuItem`，可在隔离的兼容桥接类中调用 `EuItems.registerAdapter(Item, EuItem)` 注册外部适配器（测试清理可调用 `EuItems.unregisterAdapter(Item)`），运行时统一由 `EuItems.resolve(ItemStack)` 解析（直连实现优先，未实现时回退至注册表）。
+  - 两种方式均自动接入 BatBox/CESU/MFE/MFSU、充电板、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
+  - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`registerAdapter`、`unregisterAdapter`、`resolve`、`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
 - **跨模组动力套装（`com.machinera.mhera.equipment.ArmorEffects`）**：
   - 护甲物品实现 `ArmorEffects.SuitPiece`（`suitTier(ItemStack)` 返回 `SuitTier.HAZMAT` / `NANO` / `QUANTUM`，`suitSlot(ItemStack)` 返回对应 `EquipmentSlot`），即可与机电纪元及其它生态附属护甲任意混穿触发完整套装效果。
 
@@ -267,6 +268,87 @@ public class ExampleThermalMachineBE extends BlockEntity
     @Override
     public List<FluidContents> fluidContents() {
         return List.of(/* 自动在 Jade / WTHIT / TOP 展示 */);
+    }
+}
+```
+
+---
+
+## 5. 可选软联动模组零 Mixin 接入指南
+
+对于支持 **独立游玩**、仅将机电纪元（`mhera`）声明为可选依赖的模组（如经贸纪元 `Monetera` / `mnera`），如果直接让 `Item` 实现 `EuItem` 或让 `Block` 实现 `CableConnectable`，在未安装 `mhera` 的环境下加载类时会触发 `NoClassDefFoundError`。推荐使用以下三件套实现 **100% 零 Mixin、零强依赖** 的软联动：
+
+1. **方块标签 `#mhera:cable_connectable`（导线视觉连接）**
+   - Forge 1.19.2 置于 `data/mhera/tags/blocks/cable_connectable.json`，NeoForge 1.21.1 / 26.x 置于 `data/mhera/tags/block/cable_connectable.json`：
+     ```json
+     {
+       "replace": false,
+       "values": [
+         { "id": "your_mod:electric_terminal", "required": false }
+       ]
+     }
+     ```
+2. **外部电动物品适配器（`EuItems.registerAdapter`）**
+   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入 BatBox/CESU/MFE/MFSU、充电板、机器充放电槽、电池互充与电动扳手扣 EU。
+3. **动态条件工坊配方过滤与缓存刷新（`WorkshopRecipeRegistry.registerFilter` + `invalidateCache`）**
+   - 注册基于配置布尔开关的动态过滤器，并在配置重载（`/reload` 或配置变更回调）时调用 `WorkshopRecipeRegistry.invalidateCache()`，立即同步更新机器执行与 JEI/EMI 显示。
+
+```java
+package com.example.softaddon.compat;
+
+import com.machinera.mhera.industrial.WorkshopRecipeRegistry;
+import com.machinera.mhera.power.EuItem;
+import com.machinera.mhera.power.EuItems;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/** 仅在 ModList.get().isLoaded("mhera") 时由软联动入口反射/延迟调用。 */
+public final class MheraSoftBridge {
+    private static volatile boolean disableCoinRollingRecipe = true;
+
+    public static void init(Item handheldTerminal) {
+        // 1. 为未实现 EuItem 的普通物品注册适配器，接入全套充放电与电动扳手扣电生态
+        EuItems.registerAdapter(
+                handheldTerminal,
+                new EuItem() {
+                    @Override
+                    public double getStoredEu(ItemStack stack) {
+                        return SoftAddonEnergy.readEu(stack);
+                    }
+
+                    @Override
+                    public void setStoredEu(ItemStack stack, double eu) {
+                        SoftAddonEnergy.writeEu(stack, eu);
+                    }
+
+                    @Override
+                    public double getMaxEu(ItemStack stack) {
+                        return 40_000.0;
+                    }
+
+                    @Override
+                    public double getTransferLimit(ItemStack stack) {
+                        return 128.0;
+                    }
+
+                    @Override
+                    public int getEuTier(ItemStack stack) {
+                        return 2; // MV
+                    }
+                });
+
+        // 2. 注册受配置开关控制的工坊配方过滤器
+        WorkshopRecipeRegistry.registerFilter(
+                (machineType, recipe) ->
+                        !(disableCoinRollingRecipe
+                                && WorkshopRecipeRegistry.METAL_FORMER_ROLLING.equals(machineType)
+                                && recipe.id().contains("coin")));
+    }
+
+    /** 在配置加载或 /reload 变更开关后调用，立即刷新工坊机器与 JEI/EMI 缓存。 */
+    public static void onConfigReload(boolean disableCoinRecipe) {
+        disableCoinRollingRecipe = disableCoinRecipe;
+        WorkshopRecipeRegistry.invalidateCache();
     }
 }
 ```

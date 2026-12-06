@@ -133,6 +133,15 @@ public final class WorkshopRecipeRegistry {
     }
 
     /**
+     * Invalidates the cached public and internal workshop recipe lists so dynamic condition filters
+     * (such as config-driven toggles reloaded via {@code /reload}) take effect immediately across
+     * machine execution and JEI/EMI.
+     */
+    public static void invalidateCache() {
+        bumpRevision();
+    }
+
+    /**
      * Returns all active recipes for {@code machineType} (built-in + static + dynamic, filtered).
      */
     public static List<WorkshopRecipe> recipesFor(String machineType) {

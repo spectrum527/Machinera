@@ -8,6 +8,7 @@ import com.machinera.mhera.equipment.ArmorEffects;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.power.EuItem;
+import com.machinera.mhera.power.EuItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -175,7 +176,8 @@ public final class PortableGear {
         double accepted = charge(target, available, providerTier);
         if (accepted > 0) {
             double remaining = Math.max(0, stored(source) - accepted);
-            if (source.getItem() instanceof EuItem euItem) {
+            var euItem = EuItems.resolve(source);
+            if (euItem != null) {
                 euItem.setStoredEu(source, remaining);
             } else {
                 setStored(source, remaining);
@@ -185,7 +187,7 @@ public final class PortableGear {
     }
 
     private static EuItem euItem(ItemStack stack) {
-        return stack.isEmpty() || !(stack.getItem() instanceof EuItem item) ? null : item;
+        return EuItems.resolve(stack);
     }
 
     private static boolean canActAsProvider(ItemStack stack) {
