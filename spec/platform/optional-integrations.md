@@ -6,7 +6,7 @@
 
 ## §2 The One Probe、Jade 与 WTHIT 动态探测
 
-读数取自玩家指向的服务端方块或实体。自 `2.3.0` 起，The One Probe、Jade 与 WTHIT 统一注册在 `BlockEntity.class` / `Block.class` 上，按公开接口动态探测：`EuBuffer`（当前储能与容量）、`FluidContentsProvider`（各储槽液体种类、存量与容量，含空罐容量）、`PowerOutputProvider`（发电速率 EU/t）、`WorldHeatSource`（热输出 HU/t）、`WorldKineticSource`（动能输出 KU/t）以及 `WorldPowerPort#conducts` / 导线标识。第三方或生态附属方块实体实现对应接口即可零代码获得一致 HUD 遥测。
+读数取自玩家指向的服务端方块或实体。自 `3.0.0` 起，The One Probe、Jade 与 WTHIT 统一注册在 `BlockEntity.class` / `Block.class` 上，按公开接口动态探测：`EuBuffer`（当前储能与容量）、`FluidContentsProvider`（各储槽液体种类、存量与容量，含空罐容量）、`PowerOutputProvider`（发电速率 EU/t）、`WorldHeatSource`（热输出 HU/t）、`WorldKineticSource`（动能输出 KU/t）以及 `WorldPowerPort#conducts` / 导线标识。第三方或生态附属方块实体实现对应接口即可零代码获得一致 HUD 遥测。
 
 电动船使用骑手装备的电池供电时，读数标明这份电量属于骑手电源。设备内部储能、发电速率和通过导线的能量使用各自的含义和单位。
 

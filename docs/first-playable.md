@@ -1,4 +1,4 @@
-# 机电纪元 (Machinera) 2.2.2 玩家指南与入门教程
+# 机电纪元 (Machinera) 3.0.0 玩家指南与入门教程
 
 **简体中文** · [English](first-playable.en.md)
 
@@ -8,10 +8,10 @@
 
 | Minecraft | 加载器实测版本 | Java | 文件名 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-2.2.2.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-2.2.2.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-2.2.2.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-2.2.2.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
 
 创造模式按用途分为八个标签页，可分别浏览机器、供电与布线、核工业、工具与护甲、材料与部件、流体与容器、运输与储存、农业与建筑。用原版搜索栏也能找到这些物品。
 

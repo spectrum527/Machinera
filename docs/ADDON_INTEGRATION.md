@@ -1,6 +1,6 @@
-# 机电纪元（Machinera / `mhera` 2.3.0）附属模组与零 Mixin 扩展接入指南
+# 机电纪元（Machinera / `mhera` 3.0.0）附属模组与零 Mixin 扩展接入指南
 
-> 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 2.3.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
+> 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 3.0.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
 
 ---
 
@@ -8,14 +8,14 @@
 
 ### 1.1 前置版本声明
 
-在附属模组的元数据文件中声明 `mhera` 最低版本 `[2.3.0,)`（示例）：
+在附属模组的元数据文件中声明 `mhera` 最低版本 `[3.0.0,)`（示例）：
 
 - **Forge 1.19.2 (`META-INF/mods.toml`)**：
   ```toml
   [[dependencies.your_mod]]
   modId = "mhera"
   mandatory = true
-  versionRange = "[2.3.0,)"
+  versionRange = "[3.0.0,)"
   ordering = "AFTER"
   side = "BOTH"
   ```
@@ -24,7 +24,7 @@
   [[dependencies.your_mod]]
   modId = "mhera"
   type = "required"
-  versionRange = "[2.3.0,)"
+  versionRange = "[3.0.0,)"
   ordering = "AFTER"
   side = "BOTH"
   ```
@@ -39,7 +39,7 @@ python3 tools/sync_mhera_libs.py --targets ../Ecolera/.mhera-libs
 
 ### 1.3 跨版本兼容承诺
 
-`Machinera 2.3.0` 仅以纯新增接口、公开注册表与 `default` 方法方式演进，对同生态 `2.2.2` 模组（物流纪元 `Transitera`、经贸纪元 `Monetera`、计算纪元 `Computera`）保持 100% 二进制向后兼容。
+`Machinera 3.0.0` 仅以纯新增接口、公开注册表与 `default` 方法方式演进，对同生态 `2.2.2` 模组（物流纪元 `Transitera`、经贸纪元 `Monetera`、计算纪元 `Computera`）保持 100% 二进制向后兼容。
 
 ---
 

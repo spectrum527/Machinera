@@ -17,6 +17,6 @@
 
 39 项基础切片的输入、期望值和负例见[逐项规格](registry/mvp-39.md)。统一仓库中 `:forge:1.19.2`（Forge 43.5.0 / Java 17）的平台与基础机器契约分别见[Forge 1.19.2 平台契约](platform/forge-1.19.2.md)与[Forge 1.19.2 基础火力机宿主契约](machines/forge-1.19.2.md)。四端统一验证体系见[四目标统一构建与测试框架](platform/verification.md)。
 
-## 2.3.0 零 Mixin 扩展体系
+## 3.0.0 零 Mixin 扩展体系
 
-自 `2.3.0` 起，机电纪元向生态附属与第三方模组开放全套零 Mixin / 零私有反射扩展总线（`MachineraExtensionProvider` SPI、命名流体单元 `CellFamily`/`CellPlatform`、全机器与热工/燃料/UU/查看器注册表、核反应堆 `ReactorComponentRegistry`、电网/导体/过压/电动物品 `EuItem` & `EuItems`/混穿套装 `ArmorEffects.SuitPiece`、热能 `WorldHeatSource`/动能 `WorldKineticSource`/共享转子 `RotorRegistry`、升级 SPI `UpgradeIds` & `UpgradeRegistry`、对称 `MachineAutomation`、`EraMachineSupport` 及 `BlockEntity.class` 动态 HUD 探针），同时 100% 向下兼容 `2.2.2` 二进制契约。详见[附属模组与零 Mixin 扩展接入指南](../docs/ADDON_INTEGRATION.md)。
+自 `3.0.0` 起，机电纪元向生态附属与第三方模组开放全套零 Mixin / 零私有反射扩展总线（`MachineraExtensionProvider` SPI、命名流体单元 `CellFamily`/`CellPlatform`、全机器与热工/燃料/UU/查看器注册表、核反应堆 `ReactorComponentRegistry`、电网/导体/过压/电动物品 `EuItem` & `EuItems`/混穿套装 `ArmorEffects.SuitPiece`、热能 `WorldHeatSource`/动能 `WorldKineticSource`/共享转子 `RotorRegistry`、升级 SPI `UpgradeIds` & `UpgradeRegistry`、对称 `MachineAutomation`、`EraMachineSupport` 及 `BlockEntity.class` 动态 HUD 探针），同时 100% 向下兼容 `2.2.2` 二进制契约。详见[附属模组与零 Mixin 扩展接入指南](../docs/ADDON_INTEGRATION.md)。
