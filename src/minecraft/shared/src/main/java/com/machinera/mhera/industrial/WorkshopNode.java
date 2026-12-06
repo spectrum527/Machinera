@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
@@ -105,11 +106,13 @@ public final class WorkshopNode extends WorkshopSaveBase
             transferContainer(0, WorkshopInventory.OUTPUT_START, true);
         }
         if (kind == WorkshopKind.SOLID_HEAT) {
+            clearStaleDeliveredHeat();
             tickSolidHeat(level);
             return;
         }
         if (kind == WorkshopKind.ELECTRIC_HEAT) {
-            setActive(level, generatedHeatAt >= lastServerTick - 1);
+            clearStaleDeliveredHeat();
+            setActive(level, generatedHeatAt >= lastServerTick - 1 && deliveredHeat > 0);
             return;
         }
         if (WorkshopDevices.tick(this, level)
@@ -140,6 +143,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         }
         if (!job.key().equals(lastRecipe)) {
             progress = 0;
+            cycleDuration = 0;
             lastRecipe = job.key();
             setChanged();
         }
@@ -162,8 +166,8 @@ public final class WorkshopNode extends WorkshopSaveBase
                     && energy >= 1) {
                 energy -= 1;
             }
-            if (job.airPerTick() > 0) {
-                inlet.drain(job.airPerTick(), false);
+            if (job.gasPerTick().amount() > 0) {
+                inlet.drain(job.gasPerTick().amount(), false);
             }
             int advances = kind == WorkshopKind.INDUCTION ? Math.max(1, heat / 500) : 1;
             progress += advances;
@@ -203,10 +207,11 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     private boolean canWork(WorkshopPlans.Job job, int operatingEu) {
         var required = job.requested();
+        var gas = job.gasPerTick();
         var product = job.product();
         return energy >= operatingEu
                 && (required.amount() == 0 || inlet.has(required.id(), required.amount()))
-                && (job.airPerTick() == 0 || inlet.has("mhera:air", job.airPerTick()))
+                && (gas.amount() == 0 || inlet.has(gas.id(), gas.amount()))
                 && (product.amount() == 0
                         || WorkshopPlatform.fluidExists(product.id())
                                 && outlet.fill(product.id(), product.amount(), true)
@@ -487,7 +492,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     boolean canReceiveFluid(String id) {
         return switch (kind) {
             case ORE_WASHER, ELECTROLYZER, SOLAR_DISTILLER -> WorkshopThermal.isWater(id);
-            case BLAST_FURNACE -> WorkshopThermal.isAir(id);
+            case BLAST_FURNACE -> WorkshopThermal.isBlastGas(id);
             case FERMENTER -> WorkshopThermal.isBiomass(id);
             case HEAT_EXCHANGER -> WorkshopThermal.isHotCoolant(id);
             case REPLICATOR -> WorkshopThermal.isUuMatter(id);
@@ -541,23 +546,83 @@ public final class WorkshopNode extends WorkshopSaveBase
                 return 0;
             }
         }
-        int coils = inventory.installedComponents("mhera:coil");
-        if (coils == 0) return 0;
-        if (generatedHeatAt != level.getGameTime()) {
+        long time = level.getGameTime();
+        if (generatedHeatAt != time) {
             deliveredHeat = 0;
         }
-        int units = Math.min(maximum, Math.min((int) (energy * 2), 10 * coils - deliveredHeat));
-        if (units > 0) {
-            generatedHeatAt = level.getGameTime();
-            deliveredHeat += units;
-            energy -= units * 0.5;
+        int coils = installedHeaterCoils();
+        if (coils == 0) {
+            return 0;
+        }
+        var transfer =
+                ElectricHeaterPhysics.calculateTransfer(
+                        coils, mode, energy, deliveredHeat, maximum);
+        if (transfer.heatUnits() > 0) {
+            generatedHeatAt = time;
+            deliveredHeat += transfer.heatUnits();
+            energy = transfer.remainingEu();
             setChanged();
-            return units;
+            return transfer.heatUnits();
         }
         return 0;
     }
 
-    private static final int SOLID_HEAT_BUFFER = 8_000;
+    private void clearStaleDeliveredHeat() {
+        if (generatedHeatAt < lastServerTick - 1 && deliveredHeat != 0) {
+            deliveredHeat = 0;
+        }
+    }
+
+    /** Whether this workshop block is a heat generator or heat exchanger. */
+    public boolean isHeatSource() {
+        return kind.heatSource();
+    }
+
+    /** Live heat output in HU/t delivered on the active or most recently completed server tick. */
+    public int currentHeatOutput() {
+        if (!kind.heatSource() || !(getLevel() instanceof ServerLevel level)) {
+            return 0;
+        }
+        long now = level.getGameTime();
+        return switch (kind) {
+            case ELECTRIC_HEAT -> {
+                int delivered = generatedHeatAt >= now - 1 ? Math.max(0, deliveredHeat) : 0;
+                yield Math.min(
+                        ElectricHeaterPhysics.ratedHeatPerTick(installedHeaterCoils(), mode),
+                        delivered);
+            }
+            case SOLID_HEAT -> generatedHeatAt >= now - 1 ? Math.max(0, deliveredHeat) : 0;
+            case RADIOISOTOPE_HEAT -> {
+                int delivered = handledAt >= now - 1 ? Math.max(0, auxiliaryUnits) : 0;
+                yield Math.min(WorkshopThermal.maxHeatOutput(this), delivered);
+            }
+            case FLUID_HEAT, HEAT_EXCHANGER ->
+                    handledAt >= now - 1 ? Math.max(0, auxiliaryUnits) : 0;
+            default -> 0;
+        };
+    }
+
+    /** Maximum heat output in HU/t currently available from installed parts, fuel, or coolant. */
+    public int maxHeatOutput() {
+        return switch (kind) {
+            case ELECTRIC_HEAT ->
+                    ElectricHeaterPhysics.ratedHeatPerTick(installedHeaterCoils(), mode);
+            case SOLID_HEAT ->
+                    Math.max(
+                            currentHeatOutput(),
+                            heatFuelTicks > 0 ? 20 : Math.min(20, Math.max(0, heat)));
+            case RADIOISOTOPE_HEAT -> WorkshopThermal.maxHeatOutput(this);
+            case FLUID_HEAT, HEAT_EXCHANGER ->
+                    Math.max(currentHeatOutput(), WorkshopThermal.maxHeatOutput(this));
+            default -> 0;
+        };
+    }
+
+    int installedHeaterCoils() {
+        return kind == WorkshopKind.ELECTRIC_HEAT ? inventory.installedComponents("mhera:coil") : 0;
+    }
+
+    static final int SOLID_HEAT_BUFFER = 8_000;
 
     private void tickSolidHeat(ServerLevel level) {
         if (heatFuelTicks > 0) {

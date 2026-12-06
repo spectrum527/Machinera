@@ -145,6 +145,8 @@ final class WorkshopLayout {
         PROGRESS,
         ENERGY,
         HEAT,
+        HEAT_OUTPUT,
+        HEATER_RESISTANCE,
         INLET,
         OUTLET,
         BYPRODUCT,

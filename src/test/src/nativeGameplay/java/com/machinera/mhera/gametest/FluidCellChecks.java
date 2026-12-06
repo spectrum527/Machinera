@@ -134,6 +134,24 @@ final class FluidCellChecks {
                         == 7000);
         geoFuelledMenu.getSlot(0).set(new ItemStack(NativeGameplayFixture.item("lava_cell")));
         heaterMenu.getSlot(0).set(new ItemStack(NativeGameplayFixture.item("lava_cell"), 3));
+        check.accept(
+                "blast-furnace-aux-accepts-air-oxygen-hydrogen-cells-rejects-water",
+                furnaceMenu
+                                .getSlot(4)
+                                .mayPlace(new ItemStack(NativeGameplayFixture.item("air_cell")))
+                        && furnaceMenu
+                                .getSlot(4)
+                                .mayPlace(new ItemStack(NativeGameplayFixture.item("oxygen_cell")))
+                        && furnaceMenu
+                                .getSlot(4)
+                                .mayPlace(
+                                        new ItemStack(NativeGameplayFixture.item("hydrogen_cell")))
+                        && !furnaceMenu
+                                .getSlot(4)
+                                .mayPlace(new ItemStack(NativeGameplayFixture.item("water_cell")))
+                        && !furnaceMenu
+                                .getSlot(4)
+                                .mayPlace(new ItemStack(NativeGameplayFixture.item("lava_cell"))));
         furnaceMenu.getSlot(4).set(new ItemStack(NativeGameplayFixture.item("air_cell"), 2));
         var biogas =
                 BuiltInRegistries.FLUID.stream()

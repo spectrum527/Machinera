@@ -34,7 +34,7 @@
           "rows": [
             [
               "§<item;mhera:oxygen_cell> / 氧气桶",
-              "参与化学反应池氢氧合成（制蒸馏水或蒸汽）、催化沼气裂解及矿渣氧化浸出"
+              "驱动§<link;mhera:blast_furnace#overview;高炉>纯氧快速炼钢（铁锭/铁粉 800 刻、800 mB），并参与化学反应池氢氧合成、催化沼气裂解及矿渣氧化浸出"
             ],
             [
               "§<item;mhera:electrolyzed_water_cell>",

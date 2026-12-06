@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "本词条包含两种同名同源设备（工作台无序单格即可把§<item;mhera:electrolyzer>转换为经典型号）。工业流体版§<item;mhera:electrolyzer>是 2 级中压（MV，最大包 128 EU/t）水电解制气机，将水分解为§<item;mhera:hydrogen>与§<item;mhera:oxygen>供§<link;mhera:chemical_reaction_pool#overview;化学反应池>合成重水、蒸馏水或催化裂解沼气；经典版则紧贴储电箱对§<item;mhera:water_cell>进行可逆化学储能。"
+          "text": "本词条包含两种同名同源设备（工作台无序单格即可把§<item;mhera:electrolyzer>转换为经典型号）。工业流体版§<item;mhera:electrolyzer>是 2 级中压（MV，最大包 128 EU/t）水电解制气机，将水分解为§<item;mhera:hydrogen>与§<item;mhera:oxygen>，供§<link;mhera:blast_furnace#overview;高炉>高速炼钢及§<link;mhera:chemical_reaction_pool#overview;化学反应池>合成重水、蒸馏水或催化裂解沼气；经典版则紧贴储电箱对§<item;mhera:water_cell>进行可逆化学储能。"
         },
         {
           "type": "table",

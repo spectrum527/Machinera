@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Recombines with Oxygen in the Chemical Reaction Pool to synthesize Distilled Water or Steam, and enriches Distilled Water into §<link;mhera:heavy_water#overview;Heavy Water>."
+          "text": "Directly reduces iron ores into steel inside a heated §<link;mhera:blast_furnace#overview;Blast Furnace> (200 ticks / 200 mB for Iron Ore, Raw Iron, or Crushed Iron; 150 ticks / 150 mB for Purified Crushed Iron). Also recombines with Oxygen in the Chemical Reaction Pool to synthesize Distilled Water or Steam, and enriches Distilled Water into §<link;mhera:heavy_water#overview;Heavy Water>."
         },
         {
           "type": "table",

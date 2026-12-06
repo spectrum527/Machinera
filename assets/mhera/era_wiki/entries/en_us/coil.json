@@ -39,7 +39,7 @@
             ],
             [
               "Primary uses",
-              "§<item;mhera:electric_motor>, §<link;mhera:lv_transformer#overview;LV-Transformer>, §<link;mhera:metal_former#overview;Metal Former>, and §<link;mhera:electric_heat_generator#overview;Electric Heater>"
+              "§<item;mhera:electric_motor>, §<link;mhera:lv_transformer#overview;LV-Transformer>, §<link;mhera:metal_former#overview;Metal Former>, and §<link;mhera:electric_heat_generator#overview;Electric Heater> (2 Ω series resistance each)"
             ]
           ]
         },

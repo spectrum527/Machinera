@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>即可压入空气制得§<item;mhera:air_cell>（流体形态亦对应§<item;mhera:air_bucket>）。压缩空气是§<link;mhera:blast_furnace#overview;高炉>将铁矿、铁锭或铁粉冶炼为§<item;mhera:steel_ingot>的必需助燃介质。"
+          "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>即可压入空气制得§<item;mhera:air_cell>（流体形态亦对应§<item;mhera:air_bucket>）。压缩空气可供入§<link;mhera:blast_furnace#overview;高炉>将铁锭或铁粉冶炼为§<item;mhera:steel_ingot>（每炉耗时 4,000 刻、消耗 4,000 mB）。"
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
             ],
             [
               "核心用途",
-              "供入高炉驱动 6,000 刻炼钢周期，排空后返还通用流体单元"
+              "供入高炉驱动 4,000 刻铁锭/铁粉炼钢周期（每锭耗 4,000 mB），排空后返还通用流体单元"
             ]
           ]
         },

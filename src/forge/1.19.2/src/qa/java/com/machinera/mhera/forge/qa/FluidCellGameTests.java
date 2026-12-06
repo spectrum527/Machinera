@@ -567,6 +567,13 @@ public final class FluidCellGameTests {
         var furnace = machine(helper, pos);
         var menu = ((MenuProvider) furnace).createMenu(1, owner.getInventory(), owner);
         var air = stack("air_cell");
+        check(
+                helper,
+                menu.getSlot(4).mayPlace(air)
+                        && menu.getSlot(4).mayPlace(stack("oxygen_cell"))
+                        && menu.getSlot(4).mayPlace(stack("hydrogen_cell"))
+                        && !menu.getSlot(4).mayPlace(stack("water_cell")),
+                "Blast furnace auxiliary slot accepts air, oxygen, and hydrogen cells only");
         air.setCount(9);
         menu.getSlot(4).set(air);
         helper.runAfterDelay(
@@ -598,6 +605,97 @@ public final class FluidCellGameTests {
                                     && remaining < 8000
                                     && current.getInt("mhera_progress") > 0,
                             "Furnace consumed prefilled air");
+                    helper.succeed();
+                });
+    }
+
+    /** Verifies oxygen/hydrogen Blast Furnace routes and strict rejection of mismatched gases. */
+    @GameTest(template = "smoke", timeoutTicks = 210)
+    public static void blastFurnaceMultiGasRoutesAndStrictRejection(GameTestHelper helper) {
+        var hydroPos = helper.absolutePos(new BlockPos(0, 2, 0));
+        var oxyPos = helper.absolutePos(new BlockPos(2, 2, 0));
+        var oreAirPos = helper.absolutePos(new BlockPos(0, 2, 2));
+        var ingotHydroPos = helper.absolutePos(new BlockPos(2, 2, 2));
+        var owner = player(helper, hydroPos);
+
+        place(helper, owner, hydroPos, stack("blast_furnace"));
+        place(helper, owner, oxyPos, stack("blast_furnace"));
+        place(helper, owner, oreAirPos, stack("blast_furnace"));
+        place(helper, owner, ingotHydroPos, stack("blast_furnace"));
+
+        var hydroFurnace = machine(helper, hydroPos);
+        var oxyFurnace = machine(helper, oxyPos);
+        var oreAirFurnace = machine(helper, oreAirPos);
+        var ingotHydroFurnace = machine(helper, ingotHydroPos);
+
+        var hydroMenu = ((MenuProvider) hydroFurnace).createMenu(1, owner.getInventory(), owner);
+        var oxyMenu = ((MenuProvider) oxyFurnace).createMenu(2, owner.getInventory(), owner);
+        var oreAirMenu = ((MenuProvider) oreAirFurnace).createMenu(3, owner.getInventory(), owner);
+        var ingotHydroMenu =
+                ((MenuProvider) ingotHydroFurnace).createMenu(4, owner.getInventory(), owner);
+
+        hydroMenu.getSlot(0).set(stack("purified_iron"));
+        hydroMenu.getSlot(4).set(stack("hydrogen_cell"));
+        oxyMenu.getSlot(0).set(new ItemStack(Items.IRON_INGOT));
+        oxyMenu.getSlot(4).set(stack("oxygen_cell"));
+        oreAirMenu.getSlot(0).set(new ItemStack(Items.IRON_ORE));
+        oreAirMenu.getSlot(4).set(stack("air_cell"));
+        ingotHydroMenu.getSlot(0).set(new ItemStack(Items.IRON_INGOT));
+        ingotHydroMenu.getSlot(4).set(stack("hydrogen_cell"));
+
+        for (var furnace :
+                new net.minecraft.world.level.block.entity.BlockEntity[] {
+                    hydroFurnace, oxyFurnace, oreAirFurnace, ingotHydroFurnace
+                }) {
+            var state = furnace.saveWithoutMetadata();
+            state.putInt("mhera_heat", 60000);
+            furnace.load(state);
+        }
+
+        helper.runAfterDelay(
+                15,
+                () -> {
+                    var oxyState = oxyFurnace.saveWithoutMetadata();
+                    check(
+                            helper,
+                            oxyState.getInt("mhera_progress") > 0
+                                    && oxyState.getInt("mhera_work_duration") == 800
+                                    && oxyState.getCompound("mhera_input_fluid").getInt("Amount")
+                                            < 1000,
+                            "Iron ingot with oxygen runs an 800-tick cycle and consumes oxygen");
+                    var oreAirState = oreAirFurnace.saveWithoutMetadata();
+                    check(
+                            helper,
+                            oreAirState.getInt("mhera_progress") == 0
+                                    && oreAirState.getCompound("mhera_input_fluid").getInt("Amount")
+                                            == 1000,
+                            "Iron ore with compressed air is strictly rejected without consuming"
+                                    + " gas");
+                    var ingotHydroState = ingotHydroFurnace.saveWithoutMetadata();
+                    check(
+                            helper,
+                            ingotHydroState.getInt("mhera_progress") == 0
+                                    && ingotHydroState
+                                                    .getCompound("mhera_input_fluid")
+                                                    .getInt("Amount")
+                                            == 1000,
+                            "Iron ingot with hydrogen is strictly rejected without consuming gas");
+                });
+
+        helper.runAfterDelay(
+                165,
+                () -> {
+                    var hydroState = hydroFurnace.saveWithoutMetadata();
+                    check(
+                            helper,
+                            hydroMenu.getSlot(9).getItem().is(stack("steel_ingot").getItem())
+                                    && hydroMenu.getSlot(9).getItem().getCount() == 1
+                                    && hydroMenu.getSlot(10).getItem().is(stack("slag").getItem())
+                                    && hydroMenu.getSlot(10).getItem().getCount() == 1
+                                    && hydroState.getCompound("mhera_input_fluid").getInt("Amount")
+                                            == 850,
+                            "Purified iron with hydrogen finishes in 150 ticks using exactly 150"
+                                    + " mB");
                     helper.succeed();
                 });
     }

@@ -1,10 +1,12 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.ElectricHeaterPhysics;
+
 enum WorkshopKind {
     METAL_FORMER("metal_former", 200, 10, 4000, 1),
     ORE_WASHER("ore_washing_plant", 500, 16, 16000, 1),
     CENTRIFUGE("centrifuge", 500, 48, 48000, 2),
-    BLAST_FURNACE("blast_furnace", 6000, 0, 0, 0),
+    BLAST_FURNACE("blast_furnace", 4000, 0, 0, 0),
     INDUCTION("induction_furnace", 200, 16, 10000, 2),
     RECYCLER("recycler", 45, 1, 180, 1),
     BLOCK_CUTTER("block_cutter", 500, 32, 32000, 2),
@@ -70,6 +72,7 @@ enum WorkshopKind {
         return switch (this) {
             case METAL_FORMER -> 3;
             case CANNER -> 4;
+            case ELECTRIC_HEAT -> ElectricHeaterPhysics.MODE_COUNT;
             case FLUID_REGULATOR, FLUID_DISTRIBUTOR, STEAM_BOILER, CLASSIC_ELECTROLYZER -> 2;
             case REPLICATOR -> 3;
             default -> 1;
@@ -239,6 +242,13 @@ enum WorkshopKind {
 
     int byproductVolume() {
         return this == ELECTROLYZER || this == STEAM_TURBINE ? outputVolume() : 0;
+    }
+
+    boolean heatSource() {
+        return switch (this) {
+            case ELECTRIC_HEAT, SOLID_HEAT, FLUID_HEAT, RADIOISOTOPE_HEAT, HEAT_EXCHANGER -> true;
+            default -> false;
+        };
     }
 
     boolean heatMeter() {

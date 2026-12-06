@@ -54,7 +54,7 @@ def workshop(server):
                 block(furnace, "mhera:blast_furnace[facing=west]"),
                 merge(heater, '{Items:[{Slot:4b,id:"mhera:coil",Count:10b}]}'),
                 seed_eu("6 158 1", 32000), *feed(furnace, "minecraft:iron_ingot", 1),
-                *pumped_input(furnace, "mhera:air", 6000))
+                *pumped_input(furnace, "mhera:air", 4000))
 
     server.require("native_air_and_heat_started_steel", f"if block {furnace} mhera:blast_furnace[active=true]",
                    f"unless data block {furnace} {{mhera_progress:0}}", seconds=120)
@@ -69,7 +69,7 @@ def workshop(server):
     server.require("pumped_washer_made_three_products", items(washer, "mhera:purified_tin", 1, 9),
                    items(washer, "mhera:small_tin_dust", 2, 10), items(washer, "mhera:stone_dust", 1, 11),
                    f'if data block {washer} {{mhera_input_fluid:{{FluidName:"minecraft:water",Amount:900}}}}')
-    server.require("heated_iron_completed_6000_ticks_to_steel", items(furnace, "mhera:steel_ingot", 1, 9),
+    server.require("heated_iron_completed_4000_ticks_to_steel", items(furnace, "mhera:steel_ingot", 1, 9),
                    items(furnace, "mhera:slag", 1, 10), f"unless data block {furnace} mhera_input_fluid",
                    seconds=380)
     server.state(heater, furnace, washer, canner)

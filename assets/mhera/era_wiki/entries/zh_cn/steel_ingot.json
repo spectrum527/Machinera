@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 50,
   "title": "钢铁冶炼与精炼铁",
-  "summary": "经高炉吹氧耗时 6,000 刻冶炼的高强度合金钢，用于制造高压管道与蒸汽涡轮，以及钢转子和高级机械。",
+  "summary": "经高炉配压缩空气、氧气或氢气冶炼而成的高强度合金钢，用于制造高压管道与蒸汽涡轮，以及钢转子和高级机械。",
   "icon": "mhera:steel_ingot",
   "tags": [
     "钢锭",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steel_ingot>由铁锭或铁粉（含粗铁与铁矿）在§<link;mhera:blast_furnace#overview;高炉>中通入压缩空气并持续供热 6,000 刻（5 分钟）冶炼而成，每炉同时副产 1 份§<item;mhera:slag>。条目同时收录经典路线遗留金属§<item;mhera:refined_iron_ingot>。"
+          "text": "§<item;mhera:steel_ingot>在持续供热至 50,000 HU 以上的§<link;mhera:blast_furnace#overview;高炉>中冶炼而成，每炉固定副产 1 份§<item;mhera:slag>：铁锭或铁粉可配压缩空气（4,000 刻 / 4,000 mB）或氧气（800 刻 / 800 mB）精炼，铁矿石、粗铁、粉碎铁矿石（200 刻 / 200 mB）与纯净粉碎铁矿石（150 刻 / 150 mB）则配氢气直接还原。条目同时收录经典路线遗留金属§<item;mhera:refined_iron_ingot>。"
         },
         {
           "type": "table",
@@ -37,7 +37,7 @@
           "rows": [
             [
               "高炉炼钢",
-              "1 份铁原料加压缩空气冶炼 6,000 刻产出钢锭 ×1 与矿渣 ×1"
+              "铁锭/铁粉配空气（4,000 刻）或氧气（800 刻）；铁矿/粗铁/粉碎矿配氢气（200 刻）或纯净矿配氢气（150 刻），均产钢锭 ×1 与矿渣 ×1"
             ],
             [
               "§<item;mhera:steel_plate>",

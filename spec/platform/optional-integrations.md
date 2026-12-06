@@ -21,7 +21,7 @@
 安装 JEI 或 EMI 后，Machinera 通过统一配方目录（`MheraRecipeCatalog`）向配方查看器注册全部 18 类机器分类：
 
 - 基础加工（4 类）：打粉机（`macerator`）、压缩机（`compressor`）、提取机（`extractor`）、金属成型机三模式（`metal_former_rolling`、`metal_former_cutting`、`metal_former_extruding`）。
-- 车间与装罐（6 类）：洗矿机（`ore_washer`，含水流体输入）、热力离心机（`centrifuge`）、高炉（`blast_furnace`，含压缩空气流体输入）、切块机（`block_cutter`）、装罐机灌装（`canner_bottle`）与流体浓缩（`canner_enrich`，含输入流体、固相添加物与输出流体）。
+- 车间与装罐（6 类）：洗矿机（`ore_washer`，含水流体输入）、热力离心机（`centrifuge`）、高炉（`blast_furnace`，含压缩空气/氧气/氢气流体输入与耗时标注）、切块机（`block_cutter`）、装罐机灌装（`canner_bottle`）与流体浓缩（`canner_enrich`，含输入流体、固相添加物与输出流体）。
 - 热工、废料与物质（6 类）：焦炭窑（`coke_kiln`，煤与原木分别产出焦炭/木炭与杂酚油）、回收机（`recycler`，标注 12.5% 废料概率与黑名单语义）、电解机（`electrolyzer`，水电解产出氢气与氧气）、发酵机（`fermenter`，生物质转沼气与肥料）、质量发生器（`mass_fabricator`，废料/废料箱增幅与 UU 物质产出）、UU 组装台（`uu_assembly`，模板与 UU 物质消耗）。
 
 标签输入规则：配方目录保留 `#tag` 元数据；在 JEI 中通过 `addRichTooltipCallback` 显示原标签标识，在 EMI 中优先以带数量的 `TagKey` 或保留堆叠数的多候选项构造 `EmiIngredient` 并附加标签提示。单次注册构建内共享标签成员缓存，避免重复全表扫描。

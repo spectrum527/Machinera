@@ -139,7 +139,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             if (slot < kind.inputs(mode())) return WorkshopPlans.storedInput(kind, mode(), item);
         }
         if (kind == WorkshopKind.BLAST_FURNACE) {
-            if (slot == WorkshopInventory.AUX_SLOT) return WorkshopInventory.acceptsBlastAir(item);
+            if (slot == WorkshopInventory.AUX_SLOT) return WorkshopInventory.acceptsBlastGas(item);
             if (slot < kind.inputs(mode())) return WorkshopPlans.storedInput(kind, mode(), item);
         }
         if (kind == WorkshopKind.FLUID_BOTTLER && slot < 2) {
@@ -291,6 +291,9 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             case BY_FLUID -> WorkshopPlatform.previewFluidId(machine.byproduct.id);
                             case BY_AMOUNT -> machine.byproduct.amount;
                             case TIER -> machine.energyTier();
+                            case HEAT_OUTPUT -> machine.currentHeatOutput();
+                            case HEAT_MAX -> machine.maxHeatOutput();
+                            case HEATER_COILS -> machine.installedHeaterCoils();
                         };
                 return index % 2 == 0 ? value & 0xffff : value >>> 16;
             }
@@ -329,6 +332,26 @@ public final class WorkshopMenu extends DeviceAccessMenu {
 
     public int heat() {
         return get(Metric.HEAT);
+    }
+
+    /** Live heat output in HU/t synchronized for heat generators and exchangers. */
+    public int heatOutput() {
+        return get(Metric.HEAT_OUTPUT);
+    }
+
+    /** Maximum available heat output in HU/t synchronized for heat generators and exchangers. */
+    public int maxHeatOutput() {
+        return get(Metric.HEAT_MAX);
+    }
+
+    /** Installed coil count synchronized for the Electric Heater. */
+    public int heaterCoils() {
+        return get(Metric.HEATER_COILS);
+    }
+
+    /** Whether this machine is a heat generator or heat exchanger. */
+    public boolean heatSource() {
+        return kind.heatSource();
     }
 
     public boolean active() {
@@ -537,7 +560,10 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         OUT_AMOUNT,
         BY_FLUID,
         BY_AMOUNT,
-        TIER
+        TIER,
+        HEAT_OUTPUT,
+        HEAT_MAX,
+        HEATER_COILS
     }
 
     private enum Role {

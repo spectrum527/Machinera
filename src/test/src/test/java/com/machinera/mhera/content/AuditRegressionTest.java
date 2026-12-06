@@ -129,16 +129,27 @@ class AuditRegressionTest {
 
     @Test
     void steamBoilerAndTurbineLoopCannotGenerateNetFreeEnergy() {
-        // Electric Heat Generator: 0.5 EU per hU.
-        // Normal steam: boiler costs 110 hU (55 EU) per 100 mB -> turbine yields 200 kU (50 EU).
-        double normalInputEu = 110 * 0.5;
+        // Electric Heat Generator (Q = I^2 * R * t, max 10 coils -> 95.2% efficiency, 0.525 EU/HU):
+        // Even at the 100% theoretical ceiling (0.5 EU/HU), neither Stirling nor Steam loops gain
+        // net energy; with real 1-ohm internal resistance every loop is strictly net-negative.
+        double stirlingReturnPerHu = 0.5;
+        for (int coils = 1; coils <= ElectricHeaterPhysics.MAX_COILS; coils++) {
+            assertTrue(
+                    stirlingReturnPerHu < ElectricHeaterPhysics.euCost(coils, 1),
+                    "Stirling loop must be strictly net-loss for " + coils + " coils");
+        }
+
+        // Normal steam: boiler costs 110 HU -> turbine yields 200 KU (50 EU).
+        double normalInputEu = ElectricHeaterPhysics.euCost(ElectricHeaterPhysics.MAX_COILS, 110);
         double normalOutputEu = 200 * 0.25;
+        assertTrue(normalInputEu > 110 * 0.5);
         assertTrue(normalOutputEu < normalInputEu);
 
-        // Superheated steam: boiler costs 300 hU (150 EU) per 100 mB ->
-        // first turbine yields 400 kU (100 EU) + 90 mB normal steam (<= 180 kU = 45 EU) = 145 EU.
-        double superInputEu = 300 * 0.5;
+        // Superheated steam: boiler costs 300 HU ->
+        // first turbine yields 400 KU (100 EU) + 90 mB normal steam (<= 180 KU = 45 EU) = 145 EU.
+        double superInputEu = ElectricHeaterPhysics.euCost(ElectricHeaterPhysics.MAX_COILS, 300);
         double superOutputEu = 400 * 0.25 + (90.0 / 100.0) * 200 * 0.25;
+        assertTrue(superInputEu > 300 * 0.5);
         assertTrue(superOutputEu < superInputEu);
     }
 
