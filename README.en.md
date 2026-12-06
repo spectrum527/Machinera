@@ -34,7 +34,7 @@ Machinera (`mhera`) provides the industrial and EU energy foundation for these a
 | 农厨纪元 (farming and kitchen) | Central-kitchen production lines for prepared dishes, with Farmer's Delight integration | In development |
 | [Ecolera (`ecera`)](https://github.com/Alexme9125/Ecolera) | Advanced solar gameplay inspired by the classic IndustrialCraft² add-on, plus original advanced clean-energy systems | Actively maintained |
 | 动力纪元 (power) | Integration with the Create mod | Planned |
-| 冒险纪元 (adventure) | Integrates industry into progression through adventure mods | Planned |
+| [Advera (`avera`)](https://github.com/spectrum527/Advera) | Integrates industry into progression through adventure mods | Planned |
 | [Wikiera (`wikiera`)](https://github.com/spectrum527/Wikiera) | An in-game encyclopedia for Machinera and all existing add-ons | Actively maintained |
 
 **Note:** “Basically playable” indicates an earlier stage than “actively maintained”: balancing or some mechanics are still incomplete, and gameplay may not yet be smooth.
