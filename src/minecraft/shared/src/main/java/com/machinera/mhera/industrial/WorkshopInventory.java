@@ -101,7 +101,7 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                                 || id.equals("mhera:steel_cutting_blade")
                                 || id.equals("mhera:diamond_cutting_blade");
                 case ELECTRIC_HEAT -> id.equals("mhera:coil");
-                case BLAST_FURNACE -> acceptsBlastAir(stack);
+                case BLAST_FURNACE -> acceptsBlastGas(stack);
                 default -> false;
             };
         }
@@ -185,9 +185,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                 stack, kind.inputVolume(), fluid -> WorkshopThermal.validFuel(kind, fluid));
     }
 
-    static boolean acceptsBlastAir(ItemStack stack) {
+    static boolean acceptsBlastGas(ItemStack stack) {
         return WorkshopCells.canDrain(
-                stack, WorkshopKind.BLAST_FURNACE.inputVolume(), WorkshopThermal::isAir);
+                stack, WorkshopKind.BLAST_FURNACE.inputVolume(), WorkshopThermal::isBlastGas);
     }
 
     @Override

@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "This entry covers two variants linked by a shapeless conversion recipe. The industrial §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) fluid processor that splits water into §<item;mhera:hydrogen> and §<item;mhera:oxygen> for §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> syntheses. The classic variant (§<item;mhera:classic_electrolyzer>) couples directly to an adjacent EU storage block to store and recover EU in §<item;mhera:electrolyzed_water_cell> items."
+          "text": "This entry covers two variants linked by a shapeless conversion recipe. The industrial §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) fluid processor that splits water into §<item;mhera:hydrogen> and §<item;mhera:oxygen> for high-speed §<link;mhera:blast_furnace#overview;Blast Furnace> steelmaking and §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> syntheses. The classic variant (§<item;mhera:classic_electrolyzer>) couples directly to an adjacent EU storage block to store and recover EU in §<item;mhera:electrolyzed_water_cell> items."
         },
         {
           "type": "table",

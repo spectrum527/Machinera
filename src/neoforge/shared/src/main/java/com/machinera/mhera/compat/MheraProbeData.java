@@ -32,6 +32,9 @@ final class MheraProbeData {
     private static final String CONDUCTOR = "mhera_cable";
     private static final String OUTPUT = "mhera_out";
     private static final String HAS_OUTPUT = "mhera_has_out";
+    private static final String HEAT_OUT = "mhera_heat_out";
+    private static final String HEAT_MAX = "mhera_heat_max";
+    private static final String HAS_HEAT_OUT = "mhera_has_heat_out";
     private static final String FLUIDS = "mhera_fluids";
     private static final String ENTITY_BOAT = "mhera_boat";
     private static final String HAS_BATTERY = "mhera_has_bat";
@@ -59,6 +62,12 @@ final class MheraProbeData {
             transport.fluidContents().ifPresent(c -> addFluid(fluidList, c));
         } else if (device instanceof WorkshopNode workshop) {
             workshop.fluidContents().forEach(c -> addFluid(fluidList, c));
+            if (workshop.isHeatSource()) {
+                tag.putBoolean(HAS_HEAT_OUT, true);
+                tag.putInt(HEAT_OUT, workshop.currentHeatOutput());
+                tag.putInt(HEAT_MAX, workshop.maxHeatOutput());
+                any = true;
+            }
         } else if (device instanceof ChemicalPoolNode pool) {
             pool.fluidContents().forEach(c -> addFluid(fluidList, c));
         } else if (device instanceof PowerNode power) {
@@ -104,6 +113,13 @@ final class MheraProbeData {
             lines.add(
                     Component.translatable(
                             "top.mhera.output", eu(ProbeNbt.getDouble(tag, OUTPUT))));
+        }
+        if (ProbeNbt.getBoolean(tag, HAS_HEAT_OUT)) {
+            lines.add(
+                    Component.translatable(
+                            "top.mhera.heat_output",
+                            ProbeNbt.getInt(tag, HEAT_OUT),
+                            ProbeNbt.getInt(tag, HEAT_MAX)));
         }
         return lines;
     }

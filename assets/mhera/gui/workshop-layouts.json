@@ -139,7 +139,7 @@
       "source": "Machinera original guiheatsourcefluid.png",
       "slots": {},
       "meters": [{"value": "inlet","rect": [18,46,13,45],"direction": "up"},{"value": "outlet","rect": [144,46,13,45],"direction": "up"}],
-      "labels": [{"text": "heat","rect": [18,30,139,9]}]
+      "labels": [{"text": "heat_output","rect": [18,30,139,9]}]
     },
     "weighted_fluid_distributor": {
       "atlas": "guiweightedfluiddistributor",
@@ -220,7 +220,7 @@
       "source": "Machinera original guifluidheatgenerator.png",
       "slots": {"0": [16,18],"9": [16,54]},
       "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up"}],
-      "labels": [{"text": "heat","rect": [95,32,72,9]}]
+      "labels": [{"text": "heat_output","rect": [95,32,72,9]}]
     },
     "rt_heat_generator": {
       "atlas": "guirtheatgenerator",
@@ -229,7 +229,7 @@
       "inventoryTitle": false,
       "source": "Machinera original guirtheatgenerator.png",
       "slots": {"0": [61,26],"1": [79,26],"2": [97,26],"3": [61,44],"4": [79,44],"5": [97,44]},
-      "labels": [{"text": "heat","rect": [51,67,72,10]}]
+      "labels": [{"text": "heat_output","rect": [51,67,72,10]}]
     },
     "fermenter": {
       "atlas": "guifermenter",
@@ -431,7 +431,8 @@
       "source": "Machinera original guielectricheatgenerator.png",
       "slots": {"4": [41,26],"0": [59,26],"1": [77,26],"2": [95,26],"3": [113,26],"5": [41,44],"6": [59,44],"7": [77,44],"8": [95,44],"9": [113,44],"26": [8,62]},
       "meters": [{"value": "energy","rect": [11,44,7,13],"direction": "up","sprite": ["common",116,65]}],
-      "labels": [{"text": "heat","rect": [33,67,108,10]}]
+      "controls": [{"action": 0,"label": "mode","rect": [135,38,34,14],"icon": "heater_current"}],
+      "labels": [{"text": "heat_output","rect": [35,68,106,10]},{"text": "heater_resistance","rect": [135,26,34,9],"light": false}]
     },
     "solid_heat_generator": {
       "atlas": "guisolidheatgenerator",
@@ -441,7 +442,7 @@
       "source": "Machinera original guisolidheatgenerator.png panel with fuel, ash, and heat readout layout",
       "slots": {"0": [81,46],"9": [114,46]},
       "meters": [{"value": "active","rect": [81,29,13,13],"direction": "right","sprite": ["common",112,80]}],
-      "labels": [{"text": "heat","rect": [49,66,77,10]}]
+      "labels": [{"text": "heat_output","rect": [49,66,77,10]}]
     }
   }
 }

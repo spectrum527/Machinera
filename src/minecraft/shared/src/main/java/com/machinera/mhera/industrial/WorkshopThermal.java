@@ -18,8 +18,12 @@ public final class WorkshopThermal {
         var facing = WorkshopBlock.direction(node.getBlockState());
         switch (node.kind) {
             case SEMIFLUID -> active = semifluid(node);
-            case RADIOISOTOPE_HEAT -> active = pellets(node) > 0;
+            case RADIOISOTOPE_HEAT -> {
+                clearStaleHeatDelivery(node, level);
+                active = pellets(node) > 0;
+            }
             case FLUID_HEAT -> {
+                clearStaleHeatDelivery(node, level);
                 node.refillContainers(0, WorkshopInventory.OUTPUT_START);
                 active = node.inlet.amount > 0;
             }
@@ -29,8 +33,9 @@ public final class WorkshopThermal {
             case STEAM_REPRESSURIZER -> active = repressurize(node, level, facing);
             case SOLAR_DISTILLER -> active = distill(node, level, facing);
             case HEAT_EXCHANGER -> {
+                clearStaleHeatDelivery(node, level);
                 WorkshopDevices.push(node, node.outlet, level, facing.getOpposite(), 1000);
-                active = node.handledAt >= level.getGameTime() - 1;
+                active = node.handledAt >= level.getGameTime() - 1 && node.auxiliaryUnits > 0;
             }
             default -> {
                 return false;
@@ -88,6 +93,18 @@ public final class WorkshopThermal {
         return WorkshopPlatform.fluidMatches(fluid, "mhera:air", "c:air");
     }
 
+    static boolean isOxygen(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.OXYGEN, "c:oxygen");
+    }
+
+    static boolean isHydrogen(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.HYDROGEN, "c:hydrogen");
+    }
+
+    static boolean isBlastGas(String fluid) {
+        return isAir(fluid) || isOxygen(fluid) || isHydrogen(fluid);
+    }
+
     static boolean isUuMatter(String fluid) {
         return WorkshopPlatform.fluidMatches(fluid, "mhera:uu_matter", "c:uu_matter");
     }
@@ -122,10 +139,8 @@ public final class WorkshopThermal {
             case "mhera:construction_foam" ->
                     WorkshopPlatform.fluidMatches(
                             fluid, "mhera:construction_foam", "c:construction_foam");
-            case WorkshopDevices.HYDROGEN ->
-                    WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.HYDROGEN, "c:hydrogen");
-            case WorkshopDevices.OXYGEN ->
-                    WorkshopPlatform.fluidMatches(fluid, WorkshopDevices.OXYGEN, "c:oxygen");
+            case WorkshopDevices.HYDROGEN -> isHydrogen(fluid);
+            case WorkshopDevices.OXYGEN -> isOxygen(fluid);
             default -> false;
         };
     }
@@ -158,15 +173,15 @@ public final class WorkshopThermal {
         return pellets;
     }
 
-    static int drawHeat(WorkshopNode node, ServerLevel level, int maximum) {
-        long time = level.getGameTime();
-        if (node.handledAt != time) {
-            node.handledAt = time;
+    private static void clearStaleHeatDelivery(WorkshopNode node, ServerLevel level) {
+        if (node.handledAt < level.getGameTime() - 1 && node.auxiliaryUnits != 0) {
             node.auxiliaryUnits = 0;
         }
-        int nativeHeat;
-        if (node.kind == WorkshopKind.RADIOISOTOPE_HEAT) {
-            nativeHeat =
+    }
+
+    static int maxHeatOutput(WorkshopNode node) {
+        return switch (node.kind) {
+            case RADIOISOTOPE_HEAT ->
                     switch (pellets(node)) {
                         case 1 -> 2;
                         case 2 -> 4;
@@ -176,9 +191,27 @@ public final class WorkshopThermal {
                         case 6 -> 40;
                         default -> 0;
                     };
-        } else {
-            nativeHeat = node.inlet.amount == 0 ? 0 : isBiogas(node.inlet.id) ? 40 : 20;
+            case FLUID_HEAT -> node.inlet.amount == 0 ? 0 : isBiogas(node.inlet.id) ? 40 : 20;
+            case HEAT_EXCHANGER -> {
+                int convertible =
+                        isHotCoolant(node.inlet.id)
+                                ? Math.min(
+                                        node.inlet.amount,
+                                        node.outlet.fill("mhera:coolant", 10, true))
+                                : 0;
+                yield Math.min(100, Math.max(0, node.heat) + convertible * 10);
+            }
+            default -> 0;
+        };
+    }
+
+    static int drawHeat(WorkshopNode node, ServerLevel level, int maximum) {
+        long time = level.getGameTime();
+        if (node.handledAt != time) {
+            node.handledAt = time;
+            node.auxiliaryUnits = 0;
         }
+        int nativeHeat = maxHeatOutput(node);
         int offered = Math.max(0, Math.min(maximum, nativeHeat - node.auxiliaryUnits));
         if (offered > 0) {
             if (node.kind == WorkshopKind.FLUID_HEAT && node.auxiliaryUnits == 0) {

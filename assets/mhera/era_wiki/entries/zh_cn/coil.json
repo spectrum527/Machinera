@@ -39,7 +39,7 @@
             ],
             [
               "主要用途",
-              "§<item;mhera:electric_motor>与§<link;mhera:lv_transformer#overview;低压变压器>；§<link;mhera:metal_former#overview;金属成型机>与§<link;mhera:electric_heat_generator#overview;电力加热机>"
+              "§<item;mhera:electric_motor>与§<link;mhera:lv_transformer#overview;低压变压器>；§<link;mhera:metal_former#overview;金属成型机>与§<link;mhera:electric_heat_generator#overview;电力加热机>（每个提供 2 Ω 串联发热电阻）"
             ]
           ]
         },

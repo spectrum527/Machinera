@@ -63,6 +63,13 @@ final class TopProbe {
                 transport.fluidContents().ifPresent(contents -> fluid(info, contents));
             } else if (device instanceof WorkshopNode workshop) {
                 workshop.fluidContents().forEach(contents -> fluid(info, contents));
+                if (workshop.isHeatSource()) {
+                    info.text(
+                            Component.translatable(
+                                    "top.mhera.heat_output",
+                                    workshop.currentHeatOutput(),
+                                    workshop.maxHeatOutput()));
+                }
             } else if (device instanceof ChemicalPoolNode pool) {
                 pool.fluidContents().forEach(contents -> fluid(info, contents));
             } else if (device instanceof PowerNode power) {

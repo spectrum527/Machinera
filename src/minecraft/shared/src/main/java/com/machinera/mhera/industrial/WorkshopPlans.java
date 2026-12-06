@@ -5,6 +5,8 @@ import com.machinera.mhera.industrial.WorkshopRecipes.Recipe;
 import com.machinera.mhera.industrial.WorkshopRecipes.Stack;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 
@@ -33,7 +35,7 @@ final class WorkshopPlans {
             Liquid product,
             int duration,
             int heat,
-            int airPerTick) {}
+            Liquid gasPerTick) {}
 
     static Job plan(WorkshopNode node, ServerLevel level) {
         var kind = node.kind;
@@ -53,7 +55,7 @@ final class WorkshopPlans {
                         Liquid.EMPTY,
                         kind.duration,
                         0,
-                        0);
+                        Liquid.EMPTY);
             }
             return null;
         }
@@ -83,7 +85,7 @@ final class WorkshopPlans {
                             Liquid.EMPTY,
                             kind.duration,
                             0,
-                            0);
+                            Liquid.EMPTY);
         }
         if (kind == WorkshopKind.CLASSIC_CANNER) {
             var fuel = classicFuel(node);
@@ -94,6 +96,9 @@ final class WorkshopPlans {
         if (kind == WorkshopKind.FLUID_BOTTLER) {
             var filling = container(node, 0, true);
             return filling == null ? container(node, 1, false) : filling;
+        }
+        if (kind == WorkshopKind.BLAST_FURNACE) {
+            return blastFurnace(node);
         }
         for (var recipe : WorkshopRecipes.forType(kind.recipes(node.mode))) {
             var job = parsed(node, recipe);
@@ -143,7 +148,7 @@ final class WorkshopPlans {
                         Liquid.EMPTY,
                         node.kind.duration,
                         0,
-                        0);
+                        Liquid.EMPTY);
     }
 
     static int cannedServings(ItemStack item) {
@@ -181,8 +186,91 @@ final class WorkshopPlans {
                         Liquid.EMPTY,
                         node.kind.duration,
                         0,
-                        0)
+                        Liquid.EMPTY)
                 : null;
+    }
+
+    static String blastGasId(Recipe recipe) {
+        return recipe.inputs().size() >= 2 ? recipe.inputs().get(0).id() : "mhera:air";
+    }
+
+    static int blastItemStart(Recipe recipe) {
+        return recipe.inputs().size() >= 2 ? 1 : 0;
+    }
+
+    static Recipe selectBlastRecipe(
+            List<Recipe> recipes,
+            Predicate<Stack> itemMatches,
+            String tankFluid,
+            int tankAmount,
+            int progress,
+            String lastRecipe,
+            BiPredicate<String, String> fluidMatches) {
+        if (tankAmount > 0) {
+            for (var recipe : recipes) {
+                int start = blastItemStart(recipe);
+                if (start >= recipe.inputs().size()) {
+                    continue;
+                }
+                if (!fluidMatches.test(tankFluid, blastGasId(recipe))) {
+                    continue;
+                }
+                if (itemMatches.test(recipe.inputs().get(start))) {
+                    return recipe;
+                }
+            }
+            return null;
+        }
+        if (progress > 0 && lastRecipe != null && !lastRecipe.isEmpty()) {
+            for (var recipe : recipes) {
+                if (!recipe.id().equals(lastRecipe)) {
+                    continue;
+                }
+                int start = blastItemStart(recipe);
+                if (start < recipe.inputs().size()
+                        && itemMatches.test(recipe.inputs().get(start))) {
+                    return recipe;
+                }
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Job blastFurnace(WorkshopNode node) {
+        var feed = node.inventory.getItem(0);
+        if (feed.isEmpty()) {
+            return null;
+        }
+        var recipe =
+                selectBlastRecipe(
+                        WorkshopRecipes.forType(node.kind.recipes(node.mode)),
+                        expected -> feed.getCount() >= expected.count() && matches(feed, expected),
+                        node.inlet.id,
+                        node.inlet.amount,
+                        node.progress,
+                        node.lastRecipe,
+                        WorkshopThermal::matchesCanonical);
+        if (recipe == null) {
+            return null;
+        }
+        var expected = recipe.inputs().get(blastItemStart(recipe));
+        var products =
+                recipe.outputs().stream()
+                        .map(stack -> WorkshopPlatform.stack(stack.id(), stack.count()))
+                        .toList();
+        int duration = recipe.value("duration");
+        int perTick = recipe.value("fluid");
+        var gas = perTick > 0 ? new Liquid(blastGasId(recipe), perTick) : Liquid.EMPTY;
+        return new Job(
+                recipe.id(),
+                List.of(new Input(0, expected.count())),
+                products,
+                Liquid.EMPTY,
+                Liquid.EMPTY,
+                duration > 0 ? duration : node.kind.duration,
+                recipe.value("minHeat"),
+                gas);
     }
 
     private static Job parsed(WorkshopNode node, Recipe recipe) {
@@ -220,7 +308,7 @@ final class WorkshopPlans {
                 product,
                 duration > 0 ? duration : kind.duration,
                 recipe.value("minHeat"),
-                recipe.value("fluid"));
+                Liquid.EMPTY);
     }
 
     private static Job enrichContainer(
@@ -242,7 +330,7 @@ final class WorkshopPlans {
                 Liquid.EMPTY,
                 node.kind.duration,
                 0,
-                0);
+                Liquid.EMPTY);
     }
 
     private static List<Input> inputs(WorkshopNode node, Recipe recipe, int start) {
@@ -345,8 +433,14 @@ final class WorkshopPlans {
     }
 
     static boolean storedInput(WorkshopKind kind, int mode, ItemStack item) {
+        boolean skipLeadingFluid =
+                kind == WorkshopKind.BLAST_FURNACE || (kind == WorkshopKind.CANNER && mode == 3);
         return WorkshopRecipes.forType(kind.recipes(mode)).stream()
-                .flatMap(recipe -> recipe.inputs().stream())
+                .flatMap(
+                        recipe ->
+                                skipLeadingFluid && recipe.inputs().size() >= 2
+                                        ? recipe.inputs().stream().skip(1)
+                                        : recipe.inputs().stream())
                 .anyMatch(input -> matches(item, input));
     }
 
@@ -377,7 +471,7 @@ final class WorkshopPlans {
                         Liquid.EMPTY,
                         node.kind.duration,
                         0,
-                        0);
+                        Liquid.EMPTY);
     }
 
     private static Job container(WorkshopNode node, int slot, boolean filling) {
@@ -409,7 +503,7 @@ final class WorkshopPlans {
                 filling ? Liquid.EMPTY : moved.liquid(),
                 node.kind.duration,
                 0,
-                0);
+                Liquid.EMPTY);
     }
 
     record ContainerResult(ItemStack stack, Liquid liquid) {}

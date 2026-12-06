@@ -304,6 +304,66 @@ public final class WorkshopGameTests {
                 });
     }
 
+    /** Verifies live GUI heat output synchronization and Q = I^2 * R * t current gear scaling. */
+    @GameTest(template = "smoke", timeoutTicks = 40)
+    public static void electricHeaterJouleModesAndLiveGuiSync(GameTestHelper helper) {
+        var heaterPos = helper.absolutePos(new BlockPos(1, 2, 1));
+        var furnacePos = heaterPos.east();
+        var owner = player(helper, heaterPos);
+        var world = helper.getLevel();
+        place(helper, owner, heaterPos, stack("electric_heat_generator"));
+        place(helper, owner, furnacePos, stack("blast_furnace"));
+        world.setBlockAndUpdate(
+                heaterPos,
+                world.getBlockState(heaterPos)
+                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        world.setBlockAndUpdate(
+                furnacePos,
+                world.getBlockState(furnacePos)
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
+        setEnergy(helper, heaterPos, 10_000);
+        var menu =
+                (WorkshopMenu)
+                        ((MenuProvider) machine(helper, heaterPos))
+                                .createMenu(1, owner.getInventory(), owner);
+        check(
+                helper,
+                menu.heatOutput() == 0 && menu.maxHeatOutput() == 0 && menu.heaterCoils() == 0,
+                "Open-circuit heater with zero coils reports 0 / 0 HU/t");
+        var coils = stack("coil");
+        coils.setCount(5);
+        menu.getSlot(4).set(coils);
+        check(
+                helper,
+                menu.heaterCoils() == 5 && menu.maxHeatOutput() == 40,
+                "5 coils (10 ohms) at default 2 A report 40 HU/t rated output");
+        helper.runAfterDelay(
+                4,
+                () -> {
+                    check(
+                            helper,
+                            menu.heatOutput() == 40 && menu.maxHeatOutput() == 40,
+                            "Active 2 A heater syncs 40 / 40 HU/t to its GUI menu");
+                    check(
+                            helper,
+                            menu.clickMenuButton(owner, 0),
+                            "Mode button switches current gear from 2 A to 3 A");
+                    check(
+                            helper,
+                            menu.maxHeatOutput() == 90,
+                            "5 coils (10 ohms) at 3 A report 90 HU/t rated output");
+                    helper.runAfterDelay(
+                            4,
+                            () -> {
+                                check(
+                                        helper,
+                                        menu.heatOutput() == 90 && menu.maxHeatOutput() == 90,
+                                        "Active 3 A heater syncs 90 / 90 HU/t to its GUI menu");
+                                helper.succeed();
+                            });
+                });
+    }
+
     /** Exercises the actual discharge and generator charge slots, including tier and capacity. */
     @GameTest(template = "smoke")
     public static void portableEnergyThroughWorkshopMenus(GameTestHelper helper) {

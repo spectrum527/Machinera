@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 30,
   "title": "电力加热机",
-  "summary": "装入最多 10 个线圈，按 1 EU = 2 HU 将电力按需转化为最高 100 HU/t 热量的电热设备。",
+  "summary": "基于焦耳定律 Q = I²Rt 的 4 级电热设备：串联最多 10 个线圈（每个 2 Ω）并可切换 1–4 A 电流档位，最高输出 320 HU/t。",
   "icon": "mhera:electric_heat_generator",
   "tags": [
     "electric_heat_generator",
@@ -11,7 +11,9 @@
     "heat",
     "hu",
     "ev",
+    "joule",
     "电力加热机",
+    "焦耳定律",
     "电热"
   ],
   "item_bindings": [
@@ -20,11 +22,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与参数",
+      "title": "焦耳加热机制与参数",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_heat_generator> 是最灵活的可控热源。内部设有 10 个组件槽用于安装 §<link;mhera:coil#overview;线圈>，仅在正面紧贴的机器请求热量时才按实际供热量扣减 EU，无热需求时完全零功耗。"
+          "text": "§<item;mhera:electric_heat_generator> 采用焦耳定律 Q = I²Rt 建模。内部 10 个组件槽用于串联安装 §<link;mhera:coil#overview;线圈>（每个提供 2 Ω 发热电阻，总阻值 R = 2N Ω），并包含固定的 1 Ω 内部导线内阻 r。仅在正面紧贴的受热设备请求热量时才按占空比消耗 EU，无热需求时完全零功耗。"
         },
         {
           "type": "table",
@@ -42,12 +44,61 @@
               "10,000 EU（附带 1 个 4 级电池放电槽）"
             ],
             [
-              "电热转换比",
-              "0.5 EU = 1 HU（即 1 EU 转化 2 HU）"
+              "额定产热公式",
+              "Q = I²Rt（每刻上限 I²R HU/t，其中 R = 2N Ω）"
             ],
             [
-              "线圈扩容",
-              "每装入 1 个线圈增加 10 HU/t 上限；装满 10 个最高输出 100 HU/t（耗电 50 EU/t）"
+              "电流档位 I",
+              "4 档恒流：2 A（标准，默认）/ 3 A（高功率）/ 4 A（过载）/ 1 A（低功率），界面按钮或潜行右键切换"
+            ],
+            [
+              "电耗与热效率",
+              "热效率 η = R / (R + 1)（1 线圈 66.7% → 10 线圈 95.2%），每 HU 耗电 (R + 1) / (2R) EU"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "线圈数 N (R)",
+            "热效率 η",
+            "1 A 输出 (满载耗电)",
+            "2 A 输出 [默认]",
+            "3 A 输出",
+            "4 A 输出"
+          ],
+          "rows": [
+            [
+              "1 个 (2 Ω)",
+              "66.7%",
+              "2 HU/t (1.5 EU/t)",
+              "8 HU/t (6 EU/t)",
+              "18 HU/t (13.5 EU/t)",
+              "32 HU/t (24 EU/t)"
+            ],
+            [
+              "2 个 (4 Ω)",
+              "80.0%",
+              "4 HU/t (2.5 EU/t)",
+              "16 HU/t (10 EU/t)",
+              "36 HU/t (22.5 EU/t)",
+              "64 HU/t (40 EU/t)"
+            ],
+            [
+              "5 个 (10 Ω)",
+              "90.9%",
+              "10 HU/t (5.5 EU/t)",
+              "40 HU/t (22 EU/t)",
+              "90 HU/t (49.5 EU/t)",
+              "160 HU/t (88 EU/t)"
+            ],
+            [
+              "10 个 (20 Ω)",
+              "95.2%",
+              "20 HU/t (10.5 EU/t)",
+              "80 HU/t (42 EU/t)",
+              "180 HU/t (94.5 EU/t)",
+              "320 HU/t (168 EU/t)"
             ]
           ]
         }
@@ -65,7 +116,9 @@
         {
           "type": "bullets",
           "items": [
-            "未装入线圈时无法产热。利用装入线圈的数量即可精确设定供热上限，适合驱动 §<link;mhera:blast_furnace#overview;高炉>、§<link;mhera:fermenter#overview;发酵机> 或多台组合驱动过热蒸汽锅炉。"
+            "未装入线圈时回路断开（R = 0 Ω），无法产热；建议尽量装满 10 个线圈将热效率提升至 95.2%，再通过右侧电流按钮（或潜行右键方块）按电网等级选择 1–4 A 档位。",
+            "界面底部液晶屏实时显示「当前输出 / 额定上限 HU/t」，右侧同步显示当前串联电阻 R 与电流档位 I，悬停可查看完整焦耳回路效率与满载 EU/t 功耗。",
+            "1 A（2–20 HU/t）适合低功耗保温，2 A（8–80 HU/t）适配低压/中压电网常规冶炼，3 A（18–180 HU/t）与 4 A（32–320 HU/t）可在中高压电网下为 §<link;mhera:blast_furnace#overview;高炉>、§<link;mhera:fermenter#overview;发酵机> 或 §<link;mhera:steam_generator#overview;蒸汽机> 提供极速升温与满额供热。"
           ]
         }
       ]

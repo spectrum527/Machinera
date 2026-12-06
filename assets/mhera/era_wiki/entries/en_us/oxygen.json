@@ -34,7 +34,7 @@
           "rows": [
             [
               "§<item;mhera:oxygen_cell> / Bucket",
-              "Feeds Chemical Reaction Pool distilled water/steam synthesis, catalytic Biogas cracking, and slag leaching"
+              "Accelerates §<link;mhera:blast_furnace#overview;Blast Furnace> smelting of Iron Ingots and Iron Dust (800 ticks / 800 mB per ingot), and feeds Chemical Reaction Pool distilled water/steam synthesis, catalytic Biogas cracking, and slag leaching"
             ],
             [
               "§<item;mhera:electrolyzed_water_cell>",

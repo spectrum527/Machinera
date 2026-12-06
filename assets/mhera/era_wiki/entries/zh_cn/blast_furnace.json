@@ -3,14 +3,16 @@
   "category": "ore_material_machines",
   "order": 100,
   "title": "高炉",
-  "summary": "依靠热能（HU）与压缩空气驱动的炼钢设备，炉温达到 50,000 HU 后将铁原料冶炼为钢锭与矿渣。",
+  "summary": "依靠热能（HU）与多种工业气体驱动的炼钢设备，炉温达到 50,000 HU 后可按压缩空气、氧气或氢气路线将铁原料冶炼为钢锭与矿渣。",
   "icon": "mhera:blast_furnace",
   "tags": [
     "高炉",
     "炼钢",
     "钢锭",
     "矿渣",
-    "热能"
+    "热能",
+    "氧气",
+    "氢气"
   ],
   "item_bindings": [
     "mhera:blast_furnace"
@@ -22,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:blast_furnace>是机电纪元唯一的钢材冶炼炉。它本身不消耗 EU 电能，通过正面热接口贴合相邻热源机吸收热量（HU），并在炉温达到 50,000 HU 且持续通入§<item;mhera:air>时，以 6,000 刻（300 秒）单批的周期将铁质原料转化为 1 枚§<item;mhera:steel_ingot>与 1 份§<item;mhera:slag>。"
+          "text": "§<item;mhera:blast_furnace>是机电纪元唯一的钢材冶炼炉。它本身不消耗 EU 电能，通过正面热接口贴合相邻热源机吸收热量（HU），并在炉温达到 50,000 HU 且持续通入匹配工艺气体（1 mB/t）时，将 1 份铁原料转化为 1 枚§<item;mhera:steel_ingot>与 1 份§<item;mhera:slag>。压缩空气与氧气用于精炼铁锭和铁粉，氢气则用于直接还原铁矿石、粗铁、粉碎铁矿石与纯净粉碎铁矿石。"
         },
         {
           "type": "table",
@@ -40,20 +42,28 @@
               "最大 100,000 HU，工作阈值 ≥ 50,000 HU（断热每刻 -1 HU）"
             ],
             [
-              "单炉耗时",
-              "6,000 刻（300 秒 / 5 分钟）"
+              "耗气速率",
+              "1 mB/t 对应工艺气体（压缩空气、氧气或氢气）"
             ],
             [
-              "空气消耗",
-              "1 mB/t 空气（每锭共需 6,000 mB，折合 6 枚压缩空气单元）"
+              "压缩空气路线",
+              "仅限铁锭 / 铁粉：4,000 刻（200 秒，共耗 4,000 mB / 4 枚压缩空气单元）"
+            ],
+            [
+              "纯氧吹炼路线",
+              "仅限铁锭 / 铁粉：800 刻（40 秒，共耗 800 mB 氧气）"
+            ],
+            [
+              "氢基直接还原路线",
+              "仅限铁矿系：铁矿石 / 粗铁 / 粉碎铁矿石 200 刻（10 秒，200 mB）；纯净粉碎铁矿石 150 刻（7.5 秒，150 mB）"
             ],
             [
               "进气储罐容量",
-              "8,000 mB"
+              "8,000 mB（单罐不可混气，可接收空气、氧气或氢气）"
             ],
             [
               "槽位配置",
-              "1 铁原料槽 + 1 空气单元辅料槽 + 1 空单元返还槽 + 2 产物槽"
+              "1 铁原料槽 + 1 气体容器辅料槽 + 1 空容器返还槽 + 2 产物槽"
             ]
           ]
         },
@@ -66,12 +76,12 @@
     },
     {
       "id": "operation",
-      "title": "热源对接与供气配置",
+      "title": "热源对接与多气体工艺配置",
       "blocks": [
         {
           "type": "machine_recipe",
           "machine": "mhera:blast_furnace",
-          "machine_name": "高炉",
+          "machine_name": "高炉（压缩空气）",
           "inputs": [
             {
               "item": "minecraft:iron_ingot",
@@ -79,7 +89,7 @@
             },
             {
               "item": "mhera:air_cell",
-              "count": 6
+              "count": 4
             }
           ],
           "outputs": [
@@ -93,17 +103,78 @@
             }
           ],
           "energy_per_tick": 0,
-          "duration_ticks": 6000,
-          "fluid_input": "6,000 mB 空气",
+          "duration_ticks": 4000,
+          "fluid_input": "4,000 mB 空气",
+          "fluid_output": "",
+          "progress_style": "smelt"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:blast_furnace",
+          "machine_name": "高炉（纯氧吹炼）",
+          "inputs": [
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:oxygen_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:slag",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 800,
+          "fluid_input": "800 mB 氧气",
+          "fluid_output": "",
+          "progress_style": "smelt"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:blast_furnace",
+          "machine_name": "高炉（氢基直接还原）",
+          "inputs": [
+            {
+              "item": "mhera:purified_iron",
+              "count": 1
+            },
+            {
+              "item": "mhera:hydrogen_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:slag",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 150,
+          "fluid_input": "150 mB 氢气",
           "fluid_output": "",
           "progress_style": "smelt"
         },
         {
           "type": "bullets",
           "items": [
-            "合格铁原料涵盖铁锭、铁粉、粗铁、铁矿石、§<item;mhera:crushed_iron>与§<item;mhera:purified_iron>，单次均产 1 枚钢锭与 1 份矿渣（矿渣可入热能离心机提金粉与煤粉，或入化学反应池浸出多种金属粉）。",
+            "原料与气体严格匹配：§<item;minecraft:iron_ingot>与§<item;mhera:iron_dust>仅可使用§<item;mhera:air>（4,000 刻）或§<item;mhera:oxygen>（800 刻），不可通入氢气；铁矿石、粗铁、§<item;mhera:crushed_iron>（200 刻）及§<item;mhera:purified_iron>（150 刻）仅可使用§<item;mhera:hydrogen>直接还原，不可通入空气或氧气。",
+            "各路线单炉均固定产出 1 枚§<item;mhera:steel_ingot>与 1 份§<item;mhera:slag>（矿渣可入热能离心机提金粉与煤粉，或入化学反应池浸出多种金属粉）。",
             "高炉的正面朝向热接口必须与§<link;mhera:solid_heat_generator#overview;固体加热机>、§<link;mhera:fluid_heat_generator#overview;流体加热机>、§<link;mhera:electric_heat_generator#overview;电力加热机>或§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>的导热铜口面对面紧贴；可用扳手调整朝向。",
-            "辅料槽放入由§<link;mhera:compressor#overview;压缩机>制得的§<item;mhera:air_cell>（排空后自动退回§<item;mhera:fluid_cell>至返还槽），也可通过流体管网直接注入空气。高炉不支持安装电力超频升级，扩产需并联多座高炉。"
+            "辅料槽可放入§<item;mhera:air_cell>、§<item;mhera:oxygen_cell>、§<item;mhera:hydrogen_cell>、气体桶或盛气通用流体单元（排空后自动退回空容器至返还槽），也可通过流体管网从§<link;mhera:electrolyzer#overview;电解机>或储罐直接供气。高炉不支持安装电力超频升级，扩产需升级纯氧/氢还原路线或并联多座高炉。"
           ]
         }
       ]

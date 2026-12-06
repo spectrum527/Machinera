@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 30,
   "title": "Electric Heater",
-  "summary": "Tier 4 (EV) electric heat source delivering up to 100 HU/t at 0.5 EU per HU across 10 Coil bays.",
+  "summary": "Tier 4 (EV) Joule-heating source (Q = I²Rt) holding up to 10 Coils (2 Ω each) with 4 selectable current gears (1–4 A) up to 320 HU/t.",
   "icon": "mhera:electric_heat_generator",
   "tags": [
     "electric_heat_generator",
@@ -11,7 +11,8 @@
     "coil",
     "heat",
     "hu",
-    "ev"
+    "ev",
+    "joule"
   ],
   "item_bindings": [
     "mhera:electric_heat_generator"
@@ -19,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Joule heating mechanics and specifications",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_heat_generator> converts EU into Heat Units (HU) on demand through its front heat port. It holds up to 10 §<link;mhera:coil#overview;Coil> items and spends zero energy whenever the adjacent machine stops requesting heat."
+          "text": "The §<item;mhera:electric_heat_generator> follows Joule's law (Q = I²Rt). Up to 10 §<link;mhera:coil#overview;Coil> items are wired in series at 2 Ω each (R = 2N Ω) alongside a fixed 1 Ω internal lead resistance (r = 1 Ω). It delivers HU on demand out its front heat port and draws zero EU whenever no adjacent machine requests heat."
         },
         {
           "type": "table",
@@ -41,12 +42,61 @@
               "10,000 EU (includes 1 Tier 4 battery discharge slot)"
             ],
             [
-              "Conversion cost",
-              "0.5 EU per 1 HU (1 EU = 2 HU)"
+              "Rated thermal output",
+              "Q = I²Rt (up to I²R HU/t per tick, where R = 2N Ω)"
             ],
             [
-              "Coil scaling",
-              "10 HU/t per installed Coil, up to 100 HU/t (50 EU/t) with 10 Coils"
+              "Current gears (I)",
+              "4 selectable settings: 2 A (Standard, default), 3 A (High), 4 A (Overdrive), 1 A (Low) via GUI button or Shift+Right-Click"
+            ],
+            [
+              "Efficiency & EU cost",
+              "Thermal efficiency η = R / (R + 1) (66.7% at 1 Coil up to 95.2% at 10 Coils); costs (R + 1) / (2R) EU per HU"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Coils N (R)",
+            "Efficiency η",
+            "1 A (max EU/t)",
+            "2 A [default]",
+            "3 A",
+            "4 A"
+          ],
+          "rows": [
+            [
+              "1 (2 Ω)",
+              "66.7%",
+              "2 HU/t (1.5 EU/t)",
+              "8 HU/t (6 EU/t)",
+              "18 HU/t (13.5 EU/t)",
+              "32 HU/t (24 EU/t)"
+            ],
+            [
+              "2 (4 Ω)",
+              "80.0%",
+              "4 HU/t (2.5 EU/t)",
+              "16 HU/t (10 EU/t)",
+              "36 HU/t (22.5 EU/t)",
+              "64 HU/t (40 EU/t)"
+            ],
+            [
+              "5 (10 Ω)",
+              "90.9%",
+              "10 HU/t (5.5 EU/t)",
+              "40 HU/t (22 EU/t)",
+              "90 HU/t (49.5 EU/t)",
+              "160 HU/t (88 EU/t)"
+            ],
+            [
+              "10 (20 Ω)",
+              "95.2%",
+              "20 HU/t (10.5 EU/t)",
+              "80 HU/t (42 EU/t)",
+              "180 HU/t (94.5 EU/t)",
+              "320 HU/t (168 EU/t)"
             ]
           ]
         }
@@ -64,7 +114,9 @@
         {
           "type": "bullets",
           "items": [
-            "Install 1 to 10 Coils to cap maximum HU/t for §<link;mhera:blast_furnace#overview;Blast Furnaces>, §<link;mhera:fermenter#overview;Fermenters>, or §<link;mhera:steam_generator#overview;Steam Boilers>."
+            "With 0 Coils installed the circuit is open (R = 0 Ω) and outputs no heat. Installing all 10 Coils maximizes thermal efficiency at 95.2%, while switching current gears (1–4 A) scales output quadratically as I².",
+            "The LCD bar reports live delivered output against rated capacity (current / max HU/t), while the right panel displays series resistance R and the clickable current-gear button with full Q = I²Rt hover telemetry.",
+            "Use 1 A (2–20 HU/t) for efficient temperature holding, 2 A (8–80 HU/t) on LV/MV power lines, and 3–4 A (up to 180–320 HU/t) on MV/HV grids to rapidly preheat §<link;mhera:blast_furnace#overview;Blast Furnaces>, saturate §<link;mhera:fermenter#overview;Fermenters>, or drive §<link;mhera:steam_generator#overview;Steam Boilers>."
           ]
         }
       ]

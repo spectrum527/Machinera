@@ -1,11 +1,13 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.gui.PanelCanvas;
 import com.machinera.mhera.industrial.WorkshopLayout.Area;
 import com.machinera.mhera.industrial.WorkshopLayout.Meter;
 import com.machinera.mhera.industrial.WorkshopLayout.Readout;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.BiFunction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +15,10 @@ import net.minecraft.world.item.ItemStack;
 final class WorkshopPanel {
     private static final int DARK = 0xff323b48;
     private static final int LCD = 0xff8de6ee;
+    private static final int BUTTON_BORDER = 0xff373b42;
+    private static final int BUTTON_HIGHLIGHT = 0xffdce2ea;
+    private static final int BUTTON_SHADOW = 0xff6a727e;
+    private static final int BUTTON_FACE = 0xffa6aeb9;
     private static final Area CANNER_MODE = new Area(63, 81, 50, 14);
     private static final Area ELECTROLYSIS_IN = new Area(78, 16, 18, 18);
     private static final List<Area> ELECTROLYSIS_BRANCHES =
@@ -63,6 +69,12 @@ final class WorkshopPanel {
         for (var meter : layout.meters) {
             meter(menu, canvas, meter);
         }
+        for (var control : layout.controls) {
+            if (control.icon().equals("heater_current")) {
+                var area = control.area();
+                drawBeveledButton(canvas, area.x(), area.y(), area.width(), area.height());
+            }
+        }
         if (menu.device().equals("canner")) {
             var mode = CANNER_MODE;
             canvas.blit(
@@ -101,6 +113,9 @@ final class WorkshopPanel {
                     && label.value() != Readout.PATTERN) {
                 canvas.fittedText(
                         text, area.x() + area.width() / 2, area.y(), area.width() - 2, ink);
+            } else if (label.value() == Readout.HEAT_OUTPUT
+                    || label.value() == Readout.HEATER_RESISTANCE) {
+                canvas.text(fitted, area.x() + area.width() / 2, area.y(), ink, true);
             } else {
                 canvas.text(fitted, area.x() + 1, area.y(), ink, false);
             }
@@ -114,6 +129,17 @@ final class WorkshopPanel {
                         area.y() + 2,
                         DARK,
                         true);
+            } else if (control.icon().equals("heater_current")) {
+                var current =
+                        label(
+                                "heater_current_short",
+                                ElectricHeaterPhysics.currentAmps(menu.mode()));
+                canvas.text(
+                        fit.apply(current, area.width() - 4),
+                        area.x() + area.width() / 2,
+                        area.y() + 3,
+                        DARK,
+                        true);
             }
         }
     }
@@ -125,14 +151,27 @@ final class WorkshopPanel {
             lines.add(menu.job());
             if (menu.duration() > 0) lines.add(readout(menu, Readout.PROGRESS));
             if (menu.capacity() > 0) lines.add(readout(menu, Readout.ENERGY));
-            if (menu.heatMeter()) lines.add(readout(menu, Readout.HEAT));
+            if (menu.heatSource()) {
+                lines.addAll(heatSourceTooltip(menu));
+            } else if (menu.heatMeter()) {
+                lines.add(readout(menu, Readout.HEAT));
+            }
             for (int i = 0; i < 3; i++) {
                 if (menu.tank(i).maximum() > 0) lines.add(tankReadout(menu.tank(i)));
             }
             return lines;
         }
         for (var control : layout.controls) {
-            if (control.area().contains(x, y)) return List.of(control.caption(menu));
+            if (control.area().contains(x, y)) {
+                if (control.icon().equals("heater_current")) {
+                    var lines = new ArrayList<Component>();
+                    lines.add(control.caption(menu));
+                    lines.add(label("heater_current_hint"));
+                    lines.addAll(electricHeaterTelemetry(menu));
+                    return lines;
+                }
+                return List.of(control.caption(menu));
+            }
         }
         if (!hasItem && slot >= 0 && slot < WorkshopInventory.SIZE) {
             return List.of(menu.slotLabel(slot));
@@ -154,7 +193,15 @@ final class WorkshopPanel {
             }
         }
         for (var display : layout.labels) {
-            if (display.area().contains(x, y)) return List.of(readout(menu, display.value()));
+            if (display.area().contains(x, y)) {
+                if (display.value() == Readout.HEAT_OUTPUT) {
+                    return heatSourceTooltip(menu);
+                }
+                if (display.value() == Readout.HEATER_RESISTANCE) {
+                    return electricHeaterTelemetry(menu);
+                }
+                return List.of(readout(menu, display.value()));
+            }
         }
         return List.of();
     }
@@ -185,6 +232,11 @@ final class WorkshopPanel {
             case PROGRESS -> label("progress", menu.progress(), menu.duration());
             case ENERGY -> label("energy", menu.energy(), menu.capacity());
             case HEAT -> label("heat", menu.heat());
+            case HEAT_OUTPUT -> label("heat_output", menu.heatOutput(), menu.maxHeatOutput());
+            case HEATER_RESISTANCE ->
+                    label(
+                            "heater_resistance_short",
+                            ElectricHeaterPhysics.resistanceOhms(menu.heaterCoils()));
             case KINETIC -> label("kinetic", menu.motion());
             case KINETIC_AVAILABLE -> label("kinetic_available", menu.motion());
             case KINETIC_INPUT -> label("kinetic_input", menu.motion());
@@ -305,8 +357,11 @@ final class WorkshopPanel {
                     meter.uv().y() + dy,
                     width,
                     height);
-        } else if (menu.device().equals("canner")
-                && (meter.value() == Readout.INLET || meter.value() == Readout.OUTLET)) {
+        } else if ((menu.device().equals("canner")
+                        && (meter.value() == Readout.INLET || meter.value() == Readout.OUTLET))
+                || (menu.device().equals("blast_furnace")
+                        && meter.value() == Readout.INLET
+                        && menu.tankFluid(0) != 0)) {
             canvas.fluid(
                     menu.tankFluid(meter.value() == Readout.INLET ? 0 : 1),
                     area.x(),
@@ -330,6 +385,60 @@ final class WorkshopPanel {
             };
         }
         return value == Readout.HEAT ? 0xbbb45126 : 0xb065d6e4;
+    }
+
+    private static void drawBeveledButton(PanelCanvas canvas, int x, int y, int width, int height) {
+        canvas.fill(x, y, x + width, y + height, BUTTON_BORDER);
+        canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, BUTTON_HIGHLIGHT);
+        canvas.fill(x + 2, y + 2, x + width - 1, y + height - 1, BUTTON_SHADOW);
+        canvas.fill(x + 2, y + 2, x + width - 2, y + height - 2, BUTTON_FACE);
+    }
+
+    private static List<Component> heatSourceTooltip(WorkshopMenu menu) {
+        var lines = new ArrayList<Component>();
+        lines.add(label("heat_output_detail", menu.heatOutput(), menu.maxHeatOutput()));
+        if (menu.device().equals("solid_heat_generator")) {
+            lines.add(label("heat_buffer", menu.heat(), WorkshopNode.SOLID_HEAT_BUFFER));
+        } else if (menu.device().equals("electric_heat_generator")) {
+            lines.addAll(electricHeaterTelemetry(menu));
+        }
+        return lines;
+    }
+
+    private static List<Component> electricHeaterTelemetry(WorkshopMenu menu) {
+        int coils = menu.heaterCoils();
+        int current = ElectricHeaterPhysics.currentAmps(menu.mode());
+        int resistance = ElectricHeaterPhysics.resistanceOhms(coils);
+        int rated = ElectricHeaterPhysics.ratedHeatPerTick(coils, menu.mode());
+        var lines = new ArrayList<Component>(2);
+        lines.add(
+                label(
+                        "heater_joule",
+                        current,
+                        resistance,
+                        ElectricHeaterPhysics.INTERNAL_RESISTANCE_OHMS,
+                        rated));
+        if (coils == 0) {
+            lines.add(label("heater_no_coils"));
+        } else {
+            lines.add(
+                    label(
+                            "heater_efficiency",
+                            formatTenths(ElectricHeaterPhysics.efficiency(coils) * 100.0),
+                            formatEu(ElectricHeaterPhysics.ratedEuPerTick(coils, menu.mode()))));
+        }
+        return lines;
+    }
+
+    private static String formatTenths(double value) {
+        return String.format(Locale.ROOT, "%.1f", value);
+    }
+
+    private static String formatEu(double value) {
+        long rounded = Math.round(value);
+        return Math.abs(value - rounded) < 1e-6
+                ? Long.toString(rounded)
+                : String.format(Locale.ROOT, "%.1f", value);
     }
 
     private static Component label(String key, Object... args) {

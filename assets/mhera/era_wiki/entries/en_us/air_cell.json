@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compressing an empty §<item;mhera:fluid_cell> inside a §<link;mhera:compressor#overview;Compressor> produces a §<item;mhera:air_cell> (also represented as §<item;mhera:air_bucket>). Compressed Air feeds the §<link;mhera:blast_furnace#overview;Blast Furnace> during its 6,000-tick steel smelting cycle and returns the empty cell afterward."
+          "text": "Compressing an empty §<item;mhera:fluid_cell> inside a §<link;mhera:compressor#overview;Compressor> produces a §<item;mhera:air_cell> (also represented as §<item;mhera:air_bucket>). Compressed Air feeds the §<link;mhera:blast_furnace#overview;Blast Furnace> to smelt Iron Ingots or Iron Dust over a 4,000-tick (4,000 mB) cycle and returns the empty cell afterward."
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
             ],
             [
               "Primary use",
-              "Oxidizer for Blast Furnace steel production"
+              "Oxidizer for Blast Furnace smelting of Iron Ingots and Iron Dust (4,000 mB / 4,000 ticks per ingot)"
             ]
           ]
         },

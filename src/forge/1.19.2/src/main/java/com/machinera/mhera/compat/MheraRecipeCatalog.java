@@ -237,9 +237,13 @@ final class MheraRecipeCatalog {
         var result = new ArrayList<MachineRecipe>();
         int idx = 0;
         for (var recipe : WorkshopPlatform.workshopRecipes(categoryId)) {
+            boolean blastWithGas =
+                    categoryId.equals("blast_furnace") && recipe.inputs().size() >= 2;
+            int itemStart = blastWithGas ? 1 : 0;
             var inputs = new ArrayList<ItemInput>();
             boolean valid = true;
-            for (var in : recipe.inputs()) {
+            for (int i = itemStart; i < recipe.inputs().size(); i++) {
+                var in = recipe.inputs().get(i);
                 var resolved = resolveInput(in.id(), in.count(), tagCache);
                 if (resolved == null) {
                     valid = false;
@@ -255,13 +259,21 @@ final class MheraRecipeCatalog {
             }
             if (outputs.isEmpty()) continue;
             var fluidInputs = new ArrayList<FluidAmount>();
+            String note = "";
             if (categoryId.equals("ore_washer")) {
                 int water = recipe.requirements().getOrDefault("amount", 100);
                 addFluidIfRegistered(fluidInputs, "minecraft:water", water);
             } else if (categoryId.equals("blast_furnace")) {
-                int duration = recipe.requirements().getOrDefault("duration", 6000);
+                int duration = recipe.requirements().getOrDefault("duration", 4000);
                 int perTick = recipe.requirements().getOrDefault("fluid", 1);
-                addFluidIfRegistered(fluidInputs, "mhera:air", Math.max(1, duration * perTick));
+                String gasId = blastWithGas ? recipe.inputs().get(0).id() : "mhera:air";
+                int gasAmount =
+                        blastWithGas
+                                ? recipe.inputs().get(0).count()
+                                : Math.max(1, duration * perTick);
+                addFluidIfRegistered(fluidInputs, gasId, gasAmount);
+                if (fluidInputs.isEmpty()) continue;
+                note = duration + "t";
             }
             result.add(
                     new MachineRecipe(
@@ -270,7 +282,7 @@ final class MheraRecipeCatalog {
                             List.copyOf(fluidInputs),
                             List.copyOf(outputs),
                             List.of(),
-                            ""));
+                            note));
         }
         return result;
     }

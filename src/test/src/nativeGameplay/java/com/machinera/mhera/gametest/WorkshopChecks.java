@@ -1,6 +1,7 @@
 package com.machinera.mhera.gametest;
 
 import com.machinera.mhera.gameplay.IndustrialMachine;
+import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -39,7 +40,10 @@ final class WorkshopChecks {
     private static final BlockPos BIO_HEATER = FERMENTER.west();
     private final FluidCellChecks fluidCells = new FluidCellChecks();
     private final CellMachineChecks cellMachines = new CellMachineChecks();
+    private WorkshopMenu electricHeaterMenu;
+    private WorkshopMenu solidHeaterMenu;
     private int elapsed;
+    private boolean heaterTelemetryVerified;
     private boolean advancedCold;
     private boolean fermentationVerified;
     private boolean scrapVerified;
@@ -105,10 +109,15 @@ final class WorkshopChecks {
                 world.getBlockState(FURNACE)
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
         var heater = (WorkshopNode) world.getBlockEntity(HEATER);
-        var menu = heater.createMenu(1, player.getInventory(), player);
+        electricHeaterMenu = (WorkshopMenu) heater.createMenu(1, player.getInventory(), player);
         var coils = new ItemStack(NativeGameplayFixture.item("coil"), 10);
-        check.accept("native-heat-generator-accepts-coils", menu.getSlot(4).mayPlace(coils));
-        menu.getSlot(4).set(coils);
+        check.accept(
+                "native-heat-generator-accepts-coils",
+                electricHeaterMenu.getSlot(4).mayPlace(coils));
+        electricHeaterMenu.getSlot(4).set(coils);
+        check.accept(
+                "native-electric-heater-reports-rated-joule-output",
+                electricHeaterMenu.heaterCoils() == 10 && electricHeaterMenu.maxHeatOutput() == 80);
         check.accept(
                 "native-blast-furnace-accepts-iron",
                 NativeTransferAccess.insert(
@@ -129,10 +138,10 @@ final class WorkshopChecks {
                         .findFirst()
                         .orElseThrow();
         check.accept(
-                "native-blast-furnace-filled-with-6000-mb-air",
+                "native-blast-furnace-filled-with-4000-mb-air",
                 NativeTransferAccess.fill(
-                                world, FURNACE, Direction.NORTH, new FluidStack(air, 6000), false)
-                        == 6000);
+                                world, FURNACE, Direction.NORTH, new FluidStack(air, 4000), false)
+                        == 4000);
         NativeGameplayFixture.place(world, player, "fluid_bottler", BOTTLER);
         var bottler = (WorkshopNode) world.getBlockEntity(BOTTLER);
         check.accept("native-bottler-receives-400-eu", bottler.receive(400) == 400);
@@ -191,6 +200,8 @@ final class WorkshopChecks {
                 FERMENTER,
                 world.getBlockState(FERMENTER)
                         .setValue(BlockStateProperties.FACING, Direction.WEST));
+        var bioHeater = (WorkshopNode) world.getBlockEntity(BIO_HEATER);
+        solidHeaterMenu = (WorkshopMenu) bioHeater.createMenu(2, player.getInventory(), player);
         check.accept(
                 "native-fermentation-heater-accepts-coal",
                 NativeTransferAccess.insert(
@@ -296,6 +307,22 @@ final class WorkshopChecks {
                     "native-ore-washer-mb-supplied",
                     NativeTransferAccess.fill(world, WASHER, Direction.NORTH, water, false)
                             == 1000);
+        }
+        if (!heaterTelemetryVerified && elapsed >= 10) {
+            boolean electricLive =
+                    electricHeaterMenu != null
+                            && electricHeaterMenu.heatOutput() > 0
+                            && electricHeaterMenu.maxHeatOutput() == 80;
+            boolean solidLive =
+                    solidHeaterMenu != null
+                            && solidHeaterMenu.heatOutput() == 20
+                            && solidHeaterMenu.maxHeatOutput() == 20;
+            if ((electricLive && solidLive) || elapsed >= 200) {
+                check.accept(
+                        "native-heaters-sync-nonzero-heat-output-to-gui",
+                        electricLive && solidLive);
+                heaterTelemetryVerified = true;
+            }
         }
         var extruded = NativeTransferAccess.cargo(world, FORMER, Direction.DOWN);
         var washed = NativeTransferAccess.cargo(world, WASHER, Direction.DOWN);
@@ -413,7 +440,7 @@ final class WorkshopChecks {
                 steel.is(NativeGameplayFixture.item("steel_ingot"))
                         && steel.getCount() == 1
                         && NativeTransferAccess.volume(world, FURNACE, Direction.NORTH) == 0);
-        check.accept("native-steel-no-shortcut-before-6000-ticks", elapsed >= 6000);
+        check.accept("native-steel-no-shortcut-before-4000-ticks", elapsed >= 4000);
         complete = true;
         return true;
     }

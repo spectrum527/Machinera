@@ -3,14 +3,16 @@
   "category": "ore_material_machines",
   "order": 100,
   "title": "Blast Furnace",
-  "summary": "Heat-driven steelmaking furnace that consumes Heat Units (HU) and Compressed Air above 50,000 HU to smelt iron into Steel Ingots and Slag.",
+  "summary": "Heat-driven steelmaking furnace that consumes Heat Units (HU) above 50,000 HU with Compressed Air, Oxygen, or Hydrogen to smelt iron feedstocks into Steel Ingots and Slag.",
   "icon": "mhera:blast_furnace",
   "tags": [
     "blast furnace",
     "steel",
     "slag",
     "heat",
-    "compressed air"
+    "compressed air",
+    "oxygen",
+    "hydrogen"
   ],
   "item_bindings": [
     "mhera:blast_furnace"
@@ -22,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:blast_furnace> is Machinera's dedicated steelmaking furnace. It uses zero EU directly, instead pulling Heat Units (HU) through its front thermal port from an adjacent firebox, heater, or heat exchanger. Once internal heat reaches 50,000 HU and §<item;mhera:air> is available, each 6,000-tick (300-second) cycle converts 1 iron item into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>."
+          "text": "The §<item;mhera:blast_furnace> is Machinera's dedicated steelmaking furnace. It uses zero EU directly, instead pulling Heat Units (HU) through its front thermal port from an adjacent firebox, heater, or heat exchanger. Once internal heat reaches 50,000 HU and a matching process gas is supplied at 1 mB/t, each cycle converts 1 iron feedstock into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Compressed Air and Oxygen refine Iron Ingots and Iron Dust, while Hydrogen directly reduces Iron Ore, Raw Iron, Crushed Iron Ore, and Purified Crushed Iron Ore."
         },
         {
           "type": "table",
@@ -40,20 +42,28 @@
               "100,000 HU max; operates at 50,000 HU or above (-1 HU/t when unheated)"
             ],
             [
-              "Cycle duration",
-              "6,000 ticks (300 s / 5 minutes)"
+              "Gas consumption rate",
+              "1 mB/t of the active recipe's gas (Air, Oxygen, or Hydrogen)"
             ],
             [
-              "Air consumption",
-              "1 mB/t of Air (6,000 mB or 6 Compressed Air Cells per ingot)"
+              "Compressed Air route",
+              "Iron Ingot / Iron Dust only — 4,000 ticks (200 s, 4,000 mB / 4 Air Cells)"
             ],
             [
-              "Air inlet tank",
-              "8,000 mB"
+              "Oxygen route",
+              "Iron Ingot / Iron Dust only — 800 ticks (40 s, 800 mB)"
+            ],
+            [
+              "Hydrogen route",
+              "Iron Ore / Raw Iron / Crushed Iron — 200 ticks (10 s, 200 mB); Purified Iron — 150 ticks (7.5 s, 150 mB)"
+            ],
+            [
+              "Gas inlet tank",
+              "8,000 mB (single gas at a time; accepts Air, Oxygen, or Hydrogen)"
             ],
             [
               "Inventory slots",
-              "1 iron input, 1 air cell aux, 1 empty cell return, 2 output"
+              "1 iron input, 1 gas container aux, 1 empty container return, 2 output"
             ]
           ]
         },
@@ -66,12 +76,12 @@
     },
     {
       "id": "operation",
-      "title": "Heat coupling and air supply",
+      "title": "Heat coupling and multi-gas supply",
       "blocks": [
         {
           "type": "machine_recipe",
           "machine": "mhera:blast_furnace",
-          "machine_name": "Blast Furnace",
+          "machine_name": "Blast Furnace (Compressed Air)",
           "inputs": [
             {
               "item": "minecraft:iron_ingot",
@@ -79,7 +89,7 @@
             },
             {
               "item": "mhera:air_cell",
-              "count": 6
+              "count": 4
             }
           ],
           "outputs": [
@@ -93,17 +103,78 @@
             }
           ],
           "energy_per_tick": 0,
-          "duration_ticks": 6000,
-          "fluid_input": "6,000 mB Air",
+          "duration_ticks": 4000,
+          "fluid_input": "4,000 mB Air",
+          "fluid_output": "",
+          "progress_style": "smelt"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:blast_furnace",
+          "machine_name": "Blast Furnace (Oxygen)",
+          "inputs": [
+            {
+              "item": "minecraft:iron_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:oxygen_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:slag",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 800,
+          "fluid_input": "800 mB Oxygen",
+          "fluid_output": "",
+          "progress_style": "smelt"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:blast_furnace",
+          "machine_name": "Blast Furnace (Hydrogen Direct Reduction)",
+          "inputs": [
+            {
+              "item": "mhera:purified_iron",
+              "count": 1
+            },
+            {
+              "item": "mhera:hydrogen_cell",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:steel_ingot",
+              "count": 1
+            },
+            {
+              "item": "mhera:slag",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 150,
+          "fluid_input": "150 mB Hydrogen",
           "fluid_output": "",
           "progress_style": "smelt"
         },
         {
           "type": "bullets",
           "items": [
-            "Accepts iron ingots, iron dust, raw iron, iron ore, §<item;mhera:crushed_iron>, or §<item;mhera:purified_iron>. Byproduct §<item;mhera:slag> can be centrifuged for gold and coal dust or leached in the Chemical Reaction Pool.",
+            "Strict feedstock-gas pairing applies: §<item;minecraft:iron_ingot> and §<item;mhera:iron_dust> accept §<item;mhera:air> (4,000 ticks) or §<item;mhera:oxygen> (800 ticks) and cannot run on Hydrogen; iron ores (§<item;minecraft:iron_ore>, §<item;minecraft:raw_iron>, §<item;mhera:crushed_iron> at 200 ticks, and §<item;mhera:purified_iron> at 150 ticks) require §<item;mhera:hydrogen> and cannot run on Air or Oxygen.",
+            "Every route outputs 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Byproduct Slag can be centrifuged for gold and coal dust or leached in the Chemical Reaction Pool.",
             "Align the Blast Furnace's front heat port face-to-face with the output port of a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>, §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, §<link;mhera:electric_heat_generator#overview;Electric Heater>, or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>.",
-            "Feed §<item;mhera:air_cell> (made in a §<link;mhera:compressor#overview;Compressor>) into the auxiliary slot to automatically return empty §<item;mhera:fluid_cell> to the return slot, or pipe Air directly into the 8,000 mB tank. Overclocker upgrades are not supported."
+            "Feed §<item;mhera:air_cell>, §<item;mhera:oxygen_cell>, §<item;mhera:hydrogen_cell>, gas buckets, or filled universal fluid cells into the auxiliary slot to automatically return empty containers to the return slot, or pipe gas directly from an §<link;mhera:electrolyzer#overview;Electrolyzer> or tank into the 8,000 mB inlet. Overclocker upgrades are not supported."
           ]
         }
       ]
