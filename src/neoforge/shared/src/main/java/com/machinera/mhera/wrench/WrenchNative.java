@@ -2,7 +2,7 @@ package com.machinera.mhera.wrench;
 
 import com.machinera.mhera.gameplay.PortableGear;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import com.machinera.mhera.power.EuItem;
+import com.machinera.mhera.power.EuItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -50,7 +50,7 @@ public final class WrenchNative {
     }
 
     private static boolean electric(ItemStack tool) {
-        if (tool.getItem() instanceof EuItem) return true;
+        if (EuItems.resolve(tool) != null) return true;
         var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
         return id.getNamespace().equals("mhera") && id.getPath().equals("electric_wrench");
     }

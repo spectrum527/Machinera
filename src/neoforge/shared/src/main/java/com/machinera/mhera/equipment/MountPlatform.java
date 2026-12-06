@@ -86,6 +86,7 @@ public final class MountPlatform {
     }
 
     static double read(ItemStack stack) {
+        if (mounted == null) return -1.0;
         return stack.getOrDefault(mounted.get(), -1.0);
     }
 

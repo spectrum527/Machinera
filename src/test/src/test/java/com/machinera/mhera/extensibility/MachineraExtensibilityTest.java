@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -119,6 +120,28 @@ class MachineraExtensibilityTest {
         assertTrue(
                 ProcessingMachine.allRecipes("macerator").stream()
                         .anyMatch(r -> r.input().equals("ecera:solar_scrap")));
+    }
+
+    @Test
+    void processingMachineDynamicFilterToggleSwitchesImmediately() {
+        ProcessingMachine.registerAddon(
+                "macerator",
+                new ProcessingMachine.Recipe("mnera:test_coin_blank", 1, "mnera:coin_dust", 1));
+        var suppressed = new AtomicBoolean(false);
+        ProcessingMachine.registerRecipeFilter(
+                (machine, recipe) ->
+                        !(suppressed.get()
+                                && "macerator".equals(machine)
+                                && "mnera:test_coin_blank".equals(recipe.input())));
+
+        assertNotNull(ProcessingMachine.recipe("macerator", "mnera:test_coin_blank"));
+        suppressed.set(true);
+        assertNull(ProcessingMachine.recipe("macerator", "mnera:test_coin_blank"));
+        assertFalse(
+                ProcessingMachine.allRecipes("macerator").stream()
+                        .anyMatch(r -> r.input().equals("mnera:test_coin_blank")));
+        suppressed.set(false);
+        assertNotNull(ProcessingMachine.recipe("macerator", "mnera:test_coin_blank"));
     }
 
     @Test

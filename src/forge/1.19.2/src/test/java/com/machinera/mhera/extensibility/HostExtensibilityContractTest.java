@@ -29,6 +29,7 @@ import com.machinera.mhera.power.WorldKineticSource;
 import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.world.MachineAutomation;
 import com.machinera.mhera.world.PaintableTarget;
+import com.machinera.mhera.wrench.WrenchNative;
 import com.machinera.mhera.wrench.WrenchTarget;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -36,16 +37,25 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.Bootstrap;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.GameData;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -125,6 +135,194 @@ class HostExtensibilityContractTest {
     }
 
     @Test
+    void workshopRecipeRegistryInvalidateCacheRefreshesDynamicFilterImmediately() throws Exception {
+        WorkshopRecipeRegistry.registerAddon(
+                WorkshopRecipeRegistry.METAL_FORMER_ROLLING,
+                new WorkshopRecipe(
+                        "mnera:coin_rolling",
+                        List.of(new WorkshopIngredient("minecraft:gold_ingot", 1)),
+                        List.of(new WorkshopOutput("mnera:gold_coin", 4)),
+                        Map.of()));
+
+        var disableCoinRecipe = new AtomicBoolean(false);
+        WorkshopRecipeRegistry.registerFilter(
+                (machine, recipe) ->
+                        !(disableCoinRecipe.get()
+                                && WorkshopRecipeRegistry.METAL_FORMER_ROLLING.equals(machine)
+                                && recipe.id().equals("mnera:coin_rolling")));
+
+        Method internalRecipesFor =
+                WorkshopRecipeRegistry.class.getDeclaredMethod("internalRecipesFor", String.class);
+        internalRecipesFor.setAccessible(true);
+
+        // Prime both public and internal caches with the dynamic toggle off.
+        assertTrue(
+                WorkshopRecipeRegistry.recipesFor(WorkshopRecipeRegistry.METAL_FORMER_ROLLING)
+                        .stream()
+                        .anyMatch(r -> r.id().equals("mnera:coin_rolling")));
+        int baseInternalCount =
+                ((List<?>)
+                                internalRecipesFor.invoke(
+                                        null, WorkshopRecipeRegistry.METAL_FORMER_ROLLING))
+                        .size();
+
+        // Flip dynamic toggle and invalidate cache: recipe disappears immediately.
+        disableCoinRecipe.set(true);
+        WorkshopRecipeRegistry.invalidateCache();
+        assertFalse(
+                WorkshopRecipeRegistry.recipesFor(WorkshopRecipeRegistry.METAL_FORMER_ROLLING)
+                        .stream()
+                        .anyMatch(r -> r.id().equals("mnera:coin_rolling")));
+        int filteredInternalCount =
+                ((List<?>)
+                                internalRecipesFor.invoke(
+                                        null, WorkshopRecipeRegistry.METAL_FORMER_ROLLING))
+                        .size();
+        assertEquals(baseInternalCount - 1, filteredInternalCount);
+
+        // Flip back and invalidate cache: recipe returns immediately.
+        disableCoinRecipe.set(false);
+        WorkshopRecipeRegistry.invalidateCache();
+        assertTrue(
+                WorkshopRecipeRegistry.recipesFor(WorkshopRecipeRegistry.METAL_FORMER_ROLLING)
+                        .stream()
+                        .anyMatch(r -> r.id().equals("mnera:coin_rolling")));
+        assertEquals(
+                baseInternalCount,
+                ((List<?>)
+                                internalRecipesFor.invoke(
+                                        null, WorkshopRecipeRegistry.METAL_FORMER_ROLLING))
+                        .size());
+    }
+
+    @Test
+    void externalEuItemAdapterIntegratesWithForgeGearEuItemsAndWrench() throws Exception {
+        SharedConstants.tryDetectVersion();
+        try {
+            Bootstrap.bootStrap();
+        } catch (ExceptionInInitializerError ignored) {
+            // NetworkHooks.init() is the last call in Bootstrap.bootStrap() and needs ModLauncher;
+            // vanilla registries and GameData.vanillaSnapshot() are already initialized before it.
+        }
+        GameData.unfreezeData();
+
+        Item plainTool = new Item(new Item.Properties().stacksTo(1));
+        Item plainBattery = new Item(new Item.Properties().stacksTo(1));
+        DirectEuTestItem directItem = new DirectEuTestItem(5_000, 1, 32, false);
+        ForgeRegistries.ITEMS.register(
+                ResourceLocation.fromNamespaceAndPath("mhera_test", "adapted_tool"), plainTool);
+        ForgeRegistries.ITEMS.register(
+                ResourceLocation.fromNamespaceAndPath("mhera_test", "adapted_battery"),
+                plainBattery);
+        ForgeRegistries.ITEMS.register(
+                ResourceLocation.fromNamespaceAndPath("mhera_test", "direct_eu_tool"), directItem);
+        var toolAdapter = new PureEuItem(20_000, 2, 128, false);
+        var batteryAdapter = new PureEuItem(40_000, 2, 256, true);
+        var shadowAdapter = new PureEuItem(99_999, 4, 2048, true);
+
+        ItemStack toolStack = new ItemStack(plainTool);
+        ItemStack batteryStack = new ItemStack(plainBattery);
+        ItemStack directStack = new ItemStack(directItem);
+
+        // Null/empty safety and unregistered ordinary item behavior.
+        assertNull(EuItems.resolve(null));
+        assertNull(EuItems.resolve(ItemStack.EMPTY));
+        EuItems.unregisterAdapter(null);
+        assertNull(EuItems.resolve(toolStack));
+        assertFalse(EuItems.isElectric(toolStack));
+        assertFalse(ForgeGear.electricalItem(toolStack));
+        assertEquals(0.0, EuItems.stored(toolStack), 1e-6);
+        assertEquals(0.0, EuItems.capacity(toolStack), 1e-6);
+        assertEquals(0, EuItems.tier(toolStack));
+        assertEquals(0.0, EuItems.charge(toolStack, 100.0, 2), 1e-6);
+        assertFalse(EuItems.spend(toolStack, 10.0));
+
+        try {
+            EuItems.registerAdapter(plainTool, toolAdapter);
+            EuItems.registerAdapter(plainBattery, batteryAdapter);
+            EuItems.registerAdapter(directItem, shadowAdapter);
+
+            // Direct EuItem implementation takes precedence over registered adapter.
+            assertSame(directItem, EuItems.resolve(directStack));
+            assertSame(toolAdapter, EuItems.resolve(toolStack));
+            assertSame(batteryAdapter, EuItems.resolve(batteryStack));
+
+            // Recognition, capacity, tier, and tier-gated charge acceptance.
+            assertTrue(EuItems.isElectric(toolStack));
+            assertTrue(ForgeGear.electricalItem(toolStack));
+            assertEquals(20_000.0, EuItems.capacity(toolStack), 1e-6);
+            assertEquals(20_000.0, ForgeGear.capacity(toolStack), 1e-6);
+            assertEquals(2, EuItems.tier(toolStack));
+            assertEquals(2, ForgeGear.tier(toolStack));
+            assertFalse(EuItems.acceptsCharge(toolStack, 1));
+            assertTrue(EuItems.acceptsCharge(toolStack, 2));
+            assertFalse(EuItems.chargeComplete(toolStack, 2));
+
+            // Charging via EuItems and ForgeGear respects tier and transfer limit.
+            assertEquals(0.0, EuItems.charge(toolStack, 500.0, 1), 1e-6);
+            assertEquals(128.0, EuItems.charge(toolStack, 500.0, 2), 1e-6);
+            assertEquals(128.0, EuItems.stored(toolStack), 1e-6);
+            assertEquals(128.0, ForgeGear.stored(toolStack), 1e-6);
+            assertEquals(100.0, ForgeGear.charge(toolStack, 100.0, 2), 1e-6);
+            assertEquals(228.0, EuItems.stored(toolStack), 1e-6);
+
+            // Restore energy + full-charge detection + EU spending.
+            EuItems.restoreEnergy(toolStack, 20_000.0);
+            assertTrue(EuItems.chargeComplete(toolStack, 2));
+            assertTrue(EuItems.spend(toolStack, 250.0));
+            assertEquals(19_750.0, EuItems.stored(toolStack), 1e-6);
+            assertTrue(ForgeGear.spend(toolStack, 250.0));
+            assertEquals(19_500.0, ForgeGear.stored(toolStack), 1e-6);
+            assertFalse(EuItems.spend(toolStack, 50_000.0));
+            assertEquals(19_500.0, EuItems.stored(toolStack), 1e-6);
+
+            // Discharging adapted provider battery via EuItems and ForgeGear.
+            assertFalse(EuItems.canDischarge(toolStack, 4));
+            assertFalse(EuItems.canDischarge(batteryStack, 1));
+            assertTrue(EuItems.canDischarge(batteryStack, 2));
+            assertFalse(EuItems.canSupplyCharge(batteryStack, 2));
+            EuItems.restoreEnergy(batteryStack, 1_000.0);
+            assertTrue(EuItems.canSupplyCharge(batteryStack, 2));
+            assertEquals(256.0, EuItems.discharge(batteryStack, 500.0, 2), 1e-6);
+            assertEquals(744.0, EuItems.stored(batteryStack), 1e-6);
+            assertEquals(200.0, ForgeGear.discharge(batteryStack, 200.0, 2), 1e-6);
+            assertEquals(544.0, ForgeGear.stored(batteryStack), 1e-6);
+
+            // Direct battery-to-tool transfer deducts EU from adapted provider.
+            EuItems.restoreEnergy(toolStack, 0.0);
+            assertEquals(128.0, EuItems.transfer(batteryStack, toolStack), 1e-6);
+            assertEquals(128.0, EuItems.stored(toolStack), 1e-6);
+            assertEquals(416.0, EuItems.stored(batteryStack), 1e-6);
+
+            // WrenchNative recognizes adapted electric tools and deducts EU.
+            Method canPay =
+                    WrenchNative.class.getDeclaredMethod("canPay", ItemStack.class, int.class);
+            canPay.setAccessible(true);
+            Method pay =
+                    WrenchNative.class.getDeclaredMethod(
+                            "pay",
+                            ItemStack.class,
+                            ServerPlayer.class,
+                            InteractionHand.class,
+                            int.class);
+            pay.setAccessible(true);
+            assertTrue((Boolean) canPay.invoke(null, toolStack, 100));
+            pay.invoke(null, toolStack, null, InteractionHand.MAIN_HAND, 100);
+            assertEquals(28.0, EuItems.stored(toolStack), 1e-6);
+            assertFalse((Boolean) canPay.invoke(null, toolStack, 100));
+        } finally {
+            EuItems.unregisterAdapter(plainTool);
+            EuItems.unregisterAdapter(plainBattery);
+            EuItems.unregisterAdapter(directItem);
+        }
+
+        // Unregister cleanly restores non-electric behavior.
+        assertNull(EuItems.resolve(toolStack));
+        assertFalse(EuItems.isElectric(toolStack));
+        assertFalse(ForgeGear.electricalItem(toolStack));
+    }
+
+    @Test
     void euItemAndArmorSuitPieceContractsAreNullSafeAndComplete() throws Exception {
         var customEu = new PureEuItem(100_000, 3, 512, true);
         assertEquals(100_000.0, customEu.getMaxEu(null), 1e-6);
@@ -134,6 +332,9 @@ class HostExtensibilityContractTest {
         assertTrue(customEu.acceptsEuCharge(null));
         assertFalse(customEu.isEuDisposable(null));
 
+        assertNotNull(EuItems.class.getMethod("registerAdapter", Item.class, EuItem.class));
+        assertNotNull(EuItems.class.getMethod("unregisterAdapter", Item.class));
+        assertNotNull(EuItems.class.getMethod("resolve", ItemStack.class));
         assertNotNull(EuItems.class.getMethod("isElectric", ItemStack.class));
         assertNotNull(EuItems.class.getMethod("stored", ItemStack.class));
         assertNotNull(EuItems.class.getMethod("capacity", ItemStack.class));
@@ -143,6 +344,7 @@ class HostExtensibilityContractTest {
                 EuItems.class.getMethod("discharge", ItemStack.class, double.class, int.class));
         assertNotNull(EuItems.class.getMethod("spend", ItemStack.class, double.class));
         assertNotNull(EuItems.class.getMethod("transfer", ItemStack.class, ItemStack.class));
+        assertNotNull(WorkshopRecipeRegistry.class.getMethod("invalidateCache"));
 
         var suitPiece =
                 new ArmorEffects.SuitPiece() {
@@ -406,6 +608,45 @@ class HostExtensibilityContractTest {
         @Override
         public boolean canProvideEu(ItemStack stack) {
             return canSupply;
+        }
+    }
+
+    private static final class DirectEuTestItem extends Item implements EuItem {
+        private final PureEuItem delegate;
+
+        DirectEuTestItem(double capacity, int tier, double transferLimit, boolean canSupply) {
+            super(new Item.Properties().stacksTo(1));
+            this.delegate = new PureEuItem(capacity, tier, transferLimit, canSupply);
+        }
+
+        @Override
+        public double getStoredEu(ItemStack stack) {
+            return delegate.getStoredEu(stack);
+        }
+
+        @Override
+        public void setStoredEu(ItemStack stack, double eu) {
+            delegate.setStoredEu(stack, eu);
+        }
+
+        @Override
+        public double getMaxEu(ItemStack stack) {
+            return delegate.getMaxEu(stack);
+        }
+
+        @Override
+        public double getTransferLimit(ItemStack stack) {
+            return delegate.getTransferLimit(stack);
+        }
+
+        @Override
+        public int getEuTier(ItemStack stack) {
+            return delegate.getEuTier(stack);
+        }
+
+        @Override
+        public boolean canProvideEu(ItemStack stack) {
+            return delegate.canProvideEu(stack);
         }
     }
 }

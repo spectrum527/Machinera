@@ -1,6 +1,10 @@
 package com.machinera.mhera.power;
 
 import com.machinera.mhera.gameplay.PortableGear;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -8,7 +12,48 @@ import net.minecraft.world.item.ItemStack;
  * Machinera or addon {@link EuItem} stack (NeoForge).
  */
 public final class EuItems {
+    private static final Map<Item, EuItem> ADAPTERS = new ConcurrentHashMap<>();
+
     private EuItems() {}
+
+    /**
+     * Registers an external {@link EuItem} adapter for an ordinary {@link Item} without requiring
+     * the item class to directly implement {@link EuItem}.
+     *
+     * <p>Soft-linked optional mods can call this when Machinera is loaded so their {@link Item}
+     * subclasses remain loadable without {@code NoClassDefFoundError} when Machinera is absent.
+     */
+    public static void registerAdapter(Item item, EuItem adapter) {
+        Objects.requireNonNull(item, "item");
+        Objects.requireNonNull(adapter, "adapter");
+        ADAPTERS.put(item, adapter);
+    }
+
+    /**
+     * Unregisters a previously registered external {@link EuItem} adapter for {@code item} (for
+     * example during test cleanup).
+     */
+    public static void unregisterAdapter(Item item) {
+        if (item != null) {
+            ADAPTERS.remove(item);
+        }
+    }
+
+    /**
+     * Resolves the {@link EuItem} handler for {@code stack}, checking direct {@link EuItem}
+     * implementations first and falling back to adapters registered via {@link
+     * #registerAdapter(Item, EuItem)}.
+     */
+    public static EuItem resolve(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return null;
+        }
+        Item item = stack.getItem();
+        if (item instanceof EuItem eu) {
+            return eu;
+        }
+        return item == null ? null : ADAPTERS.get(item);
+    }
 
     /** Returns whether {@code stack} is any built-in or addon electrical item. */
     public static boolean isElectric(ItemStack stack) {
