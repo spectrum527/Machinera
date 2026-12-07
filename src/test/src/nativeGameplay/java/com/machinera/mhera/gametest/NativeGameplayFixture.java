@@ -409,14 +409,25 @@ public final class NativeGameplayFixture {
         }
         var server = event.getServer();
         try {
-            if (++ticks
-                    > ("workshop".equals(phase)
-                            ? 8_400
-                            : phase.startsWith("soloLine")
-                                    ? 3_400
-                                    : (naturalWater != null || "read".equals(phase))
-                                            ? 4_000
-                                            : 1_250)) {
+            ++ticks;
+            boolean timedOut;
+            if (water != null) {
+                timedOut =
+                        water.chunkWaitTicks() > 4_000
+                                || water.activeTicks() > 1_250
+                                || ticks > 5_500;
+            } else {
+                timedOut =
+                        ticks
+                                > ("workshop".equals(phase)
+                                        ? 8_400
+                                        : phase.startsWith("soloLine")
+                                                ? 3_400
+                                                : (naturalWater != null || "read".equals(phase))
+                                                        ? 4_000
+                                                        : 1_250);
+            }
+            if (timedOut) {
                 var details =
                         "read".equals(phase)
                                 ? "; "
@@ -425,7 +436,9 @@ public final class NativeGameplayFixture {
                                         + GearChecks.coldBoatDiagnostic(server.overworld())
                                 : phase.startsWith("soloLine")
                                         ? "; " + soloLine.diagnostic(server.overworld())
-                                        : "";
+                                        : water != null
+                                                ? "; " + water.diagnostic(server.overworld())
+                                                : "";
                 throw new AssertionError("Native production line timed out" + details);
             }
             boolean done =
@@ -604,6 +617,9 @@ public final class NativeGameplayFixture {
         finished = true;
         checks.setProperty("pid", Long.toString(ProcessHandle.current().pid()));
         checks.setProperty("ticks", Integer.toString(ticks));
+        if (water != null) {
+            water.recordDiagnostics(server.overworld(), checks);
+        }
         checks.setProperty("status", failure == null ? "passed" : "failed");
         if (failure != null) {
             checks.setProperty("problem", failure.toString());

@@ -171,16 +171,18 @@ public class CableBlock extends NativeGameplay.CableBlockBase
     BlockState updateConnection(BlockState state, Direction side, BlockState neighbor) {
         var block = neighbor.getBlock();
         boolean connected =
-                block instanceof CableBlock && CableColors.compatible(state, neighbor)
-                        || block instanceof CableConnectable connectable
-                                && connectable.connectsCable(neighbor, side.getOpposite())
-                        || NativeGameplay.isCableConnectableTag(neighbor)
-                        || block instanceof PowerBlock power && power.acceptsPower()
-                        || block instanceof WorldMachineBlock world && world.acceptsPower()
-                        || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
-                        || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()
-                        || block instanceof MachineBlock machine
-                                && machine.kind != MachineKind.IRON_FURNACE;
+                block instanceof CableBlock
+                        ? CableColors.compatible(state, neighbor)
+                        : block instanceof CableConnectable connectable
+                                        && connectable.connectsCable(neighbor, side.getOpposite())
+                                || NativeGameplay.isCableConnectableTag(neighbor)
+                                || block instanceof PowerBlock power && power.acceptsPower()
+                                || block instanceof WorldMachineBlock world && world.acceptsPower()
+                                || block instanceof WorkshopBlock workshop
+                                        && workshop.acceptsPower()
+                                || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()
+                                || block instanceof MachineBlock machine
+                                        && machine.kind != MachineKind.IRON_FURNACE;
         return state.setValue(CONNECTIONS.get(side), connected);
     }
 
@@ -193,6 +195,7 @@ public class CableBlock extends NativeGameplay.CableBlockBase
             BlockPos neighborPos,
             BlockState neighbor) {
         var updated = updateConnection(state, side, neighbor);
+        if (neighbor.getBlock() instanceof CableBlock) return updated;
         var property = CONNECTIONS.get(side);
         if (updated.getValue(property) || level == null) return updated;
         Direction neighborFace = side.getOpposite();

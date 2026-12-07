@@ -166,8 +166,10 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
 
     final boolean connects(BlockState state, BlockState neighbor) {
         var block = neighbor.getBlock();
-        return block instanceof CableBlock && CableColors.compatible(state, neighbor)
-                || neighbor.is(CABLE_CONNECTABLE)
+        if (block instanceof CableBlock) {
+            return CableColors.compatible(state, neighbor);
+        }
+        return neighbor.is(CABLE_CONNECTABLE)
                 || block instanceof PowerBlock power && power.acceptsPower()
                 || block instanceof WorldMachineBlock world && world.acceptsPower()
                 || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
@@ -177,6 +179,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
     }
 
     final boolean connectsSide(BlockState state, Direction side, BlockState neighbor) {
+        if (neighbor.getBlock() instanceof CableBlock) {
+            return CableColors.compatible(state, neighbor);
+        }
         if (connects(state, neighbor)) return true;
         Direction neighborFace = side == null ? null : side.getOpposite();
         return neighbor.getBlock() instanceof CableConnectable connectable
@@ -194,6 +199,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             Direction side,
             BlockPos neighborPos,
             BlockState neighbor) {
+        if (neighbor.getBlock() instanceof CableBlock) {
+            return CableColors.compatible(state, neighbor);
+        }
         if (connectsSide(state, side, neighbor)) return true;
         if (level == null) return false;
         Direction neighborFace = side == null ? null : side.getOpposite();
