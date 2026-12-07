@@ -13,6 +13,7 @@
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
 | 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.0.jar` |
 | 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
 | 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
 | 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
@@ -54,16 +55,16 @@ The maintainers are committed to keeping the project **open source and non-profi
 
 [Report an issue](https://github.com/spectrum527/Machinera/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/Machinera/compare) · [Apply to collaborate](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
 
-All four targets (Forge 1.19.2, NeoForge 1.21.1, NeoForge 26.1.2, and NeoForge 26.2) are maintained in a single unified Gradle build on the `main` branch. Run the following commands from the repository root (on Windows, use `gradlew.bat`):
+All five targets (Forge 1.19.2, Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2, and NeoForge 26.2) are maintained in a single unified Gradle build on the `main` branch. Run the following commands from the repository root (on Windows, use `gradlew.bat`):
 
 ```sh
 # Format, run static gates, and execute unit tests
 ./gradlew spotlessApply check
 
-# Build all four release JARs (three NeoForge targets + reobfuscated Forge 1.19.2)
-./gradlew build :forge:1.19.2:reobfJar
+# Build all five release JARs (three NeoForge targets + reobfuscated Forge 1.19.2 & 1.20.1)
+./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 
-# Or build NeoForge targets / Forge 1.19.2 separately
+# Or build NeoForge targets / Forge targets separately
 ./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
-./gradlew :forge:1.19.2:reobfJar
+./gradlew :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 ```

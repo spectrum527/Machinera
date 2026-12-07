@@ -20,13 +20,14 @@ from generated_pack import publish
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--target', required=True, choices=('forge-1.19.2', 'neoforge-1.21.1', 'neoforge-26.1.2', 'neoforge-26.2'))
+parser.add_argument('--target', required=True, choices=('forge-1.19.2', 'forge-1.20.1', 'neoforge-1.21.1', 'neoforge-26.1.2', 'neoforge-26.2'))
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--logistics', action='store_true', help='Include the separately registered pipe/tank batch')
 parser.add_argument('--extended-energy', action='store_true', help='Include the registered storage and cable expansion')
 parser.add_argument('--materials', action='store_true', help='Include the registered passive materials')
 args = parser.parse_args()
-forge = args.target == 'forge-1.19.2'
+forge = args.target.startswith('forge-')
+legacy_1192 = args.target == 'forge-1.19.2'
 newest = args.target in ('neoforge-26.1.2', 'neoforge-26.2')
 extended_energy = args.extended_energy or args.logistics
 materials_enabled = args.materials or args.logistics
@@ -588,7 +589,7 @@ for name in ('tin_ore','deepslate_tin_ore'):
             'enchantment':'minecraft:fortune','formula':'minecraft:ore_drops'}, {'function':'minecraft:explosion_decay'}]}]}]}]})
 shears = {'condition':'minecraft:match_tool','predicate':{'tag':'forge:shears'} if forge else {'items':'#c:tools/shear'}}
 data(loot_dir + 'rubber_leaves', {'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:alternatives','children':[
-    {'type':'minecraft:item','name':mod('rubber_leaves'),'conditions':[{'condition':'minecraft:alternative' if forge else 'minecraft:any_of','terms':[shears,silk]}]},
+    {'type':'minecraft:item','name':mod('rubber_leaves'),'conditions':[{'condition':'minecraft:alternative' if legacy_1192 else 'minecraft:any_of','terms':[shears,silk]}]},
     {'type':'minecraft:item','name':mod('rubber_sapling'),'conditions':[survives,{'condition':'minecraft:table_bonus',
       'enchantment':'minecraft:fortune','chances':[1/35, 1/28, 1/21, 1/14, 1/7]}]}]}]}]})
 def minecraft_tag(path, values):
@@ -652,13 +653,31 @@ for name,biomes,step in [('tin_ore','#minecraft:is_overworld','underground_ores'
 
 repo = Path(__file__).resolve().parents[2]
 # The game stitches Machinera sprite names only when its atlas definition explicitly includes them.
+# Minecraft 1.19.3+ (including Forge 1.20.1) requires directory sources for plural blocks/ and items/.
 # Since Minecraft 26 the item atlas is separate; block models used in inventories keep block sprites.
-if not forge:
+if not legacy_1192:
     blocks = {"type":"minecraft:directory", "source":"blocks", "prefix":"blocks/"}
     items = {"type":"minecraft:directory", "source":"items", "prefix":"items/"}
     write("assets/minecraft/atlases/blocks", {"sources":[blocks] if newest else [blocks, items]})
     if newest:
         write("assets/minecraft/atlases/items", {"sources":[items]})
+
+# Curios 5.x on Forge 1.20.1 uses data-driven entity slot bindings alongside plural item tags.
+if args.target == 'forge-1.20.1':
+    write("data/curios/tags/items/back", {
+        "replace": False,
+        "values": [
+            "mhera:batpack",
+            "mhera:advanced_batpack",
+            "mhera:energy_pack",
+            "mhera:electric_jetpack",
+            "mhera:jetpack",
+        ],
+    })
+    write("data/mhera/curios/entities/back", {
+        "entities": ["minecraft:player"],
+        "slots": ["back"],
+    })
 
 generate_world(repo, out, args.target, write)
 generate_advancements(repo, args.target, write)

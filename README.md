@@ -13,6 +13,7 @@
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
 | 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.0.jar` |
 | 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
 | 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
 | 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
@@ -54,16 +55,16 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 
 [提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 PR](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
 
-四个平台（Forge 1.19.2、NeoForge 1.21.1、NeoForge 26.1.2、NeoForge 26.2）均在同一 `main` 分支的单一 Gradle 工程下统一维护。在仓库根目录运行以下命令（Windows 使用 `gradlew.bat`）：
+五个平台（Forge 1.19.2、Forge 1.20.1、NeoForge 1.21.1、NeoForge 26.1.2、NeoForge 26.2）均在同一 `main` 分支的单一 Gradle 工程下统一维护。在仓库根目录运行以下命令（Windows 使用 `gradlew.bat`）：
 
 ```sh
 # 格式化与静态门禁检查 + 单元测试
 ./gradlew spotlessApply check
 
-# 统一构建全部四端发行包（NeoForge 三端 + Forge 1.19.2 SRG 重混淆）
-./gradlew build :forge:1.19.2:reobfJar
+# 统一构建全部五端发行包（NeoForge 三端 + Forge 1.19.2 / 1.20.1 SRG 重混淆）
+./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 
-# 按需单独构建 NeoForge 三端或 Forge 1.19.2
+# 按需单独构建 NeoForge 三端或 Forge 两端
 ./gradlew :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar
-./gradlew :forge:1.19.2:reobfJar
+./gradlew :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 ```

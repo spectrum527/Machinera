@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/spectrum527/Machinera/issues"
+
+[[mods]]
+modId="mhera"
+version="${version}"
+displayName="Machinera"
+displayURL="https://github.com/spectrum527/Machinera"
+authors="Machinera Contributors"
+description="Machinera (机电纪元) — an independent electromechanical industrial mod (core of the Era tech ecosystem) featuring EU power networks, machines, logistics, and nuclear technology."
+
+[[dependencies.mhera]]
+modId="forge"
+mandatory=true
+versionRange="[47.3.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mhera]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

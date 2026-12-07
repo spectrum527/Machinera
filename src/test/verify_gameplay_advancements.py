@@ -18,7 +18,8 @@ def require(condition, message):
 
 
 def verify(target, path):
-    forge = target == '1.19.2'
+    forge = target in ('1.19.2', '1.20.1')
+    legacy_placed = target == '1.19.2'
     base = 'data/mhera/' + ('advancements/' if forge else 'advancement/')
     expected_paths = {base + node['id'].split(':', 1)[1] + '.json' for node in NODES}
     with ZipFile(path) as jar:
@@ -58,7 +59,7 @@ def verify(target, path):
                 require(set(criteria) == wanted, f'{target}: {aid} placement criteria')
                 for block in trigger['blocks']:
                     condition = criteria['place_' + block.split(':', 1)[1]]['conditions']
-                    if forge:
+                    if legacy_placed:
                         require(condition == {'block': block}, f'{target}: {aid} placed block')
                     else:
                         require(condition == {'location': [{'condition': 'minecraft:block_state_property', 'block': block}]},
