@@ -5,6 +5,7 @@ import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.power.EuBuffer;
 import com.machinera.mhera.wrenchtest.WrenchHits;
+import java.util.Properties;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
@@ -35,6 +36,11 @@ public final class WaterKineticChecks {
     private ServerPlayer player;
     private int stage;
     private int stageTicks;
+    private int chunkWaitTicks;
+    private int activeTicks;
+    private int waterSkipTicks;
+    private int converterSkipTicks;
+    private boolean chunkReady;
     private double previousEu;
     private double receivedKu;
     private double blockedEu;
@@ -54,6 +60,72 @@ public final class WaterKineticChecks {
         this.phase = phase;
     }
 
+    public boolean isChunkReady() {
+        return chunkReady;
+    }
+
+    public int chunkWaitTicks() {
+        return chunkWaitTicks;
+    }
+
+    public int activeTicks() {
+        return activeTicks;
+    }
+
+    public void recordDiagnostics(ServerLevel level, Properties target) {
+        boolean ticking = level.isPositionEntityTicking(water);
+        boolean hasChunk = level.hasChunkAt(water);
+        boolean waterRan =
+                level.getBlockEntity(water) instanceof WorkshopNode source
+                        && source.ranThisTick(level);
+        boolean converterRan =
+                level.getBlockEntity(converter) instanceof WorkshopNode sink
+                        && sink.ranThisTick(level);
+        target.setProperty("water.chunkReadyTicks", Integer.toString(chunkWaitTicks));
+        target.setProperty("water.activeTicks", Integer.toString(activeTicks));
+        target.setProperty("water.stage", Integer.toString(stage));
+        target.setProperty("water.stageTicks", Integer.toString(stageTicks));
+        target.setProperty("water.waterSkipTicks", Integer.toString(waterSkipTicks));
+        target.setProperty("water.converterSkipTicks", Integer.toString(converterSkipTicks));
+        target.setProperty("water.entityTicking", Boolean.toString(ticking));
+        target.setProperty("water.hasChunk", Boolean.toString(hasChunk));
+        target.setProperty("water.waterRan", Boolean.toString(waterRan));
+        target.setProperty("water.converterRan", Boolean.toString(converterRan));
+    }
+
+    public String diagnostic(ServerLevel level) {
+        boolean ticking = level.isPositionEntityTicking(water);
+        boolean hasChunk = level.hasChunkAt(water);
+        boolean waterRan =
+                level.getBlockEntity(water) instanceof WorkshopNode source
+                        && source.ranThisTick(level);
+        boolean converterRan =
+                level.getBlockEntity(converter) instanceof WorkshopNode sink
+                        && sink.ranThisTick(level);
+        return "phase="
+                + phase
+                + ", stage="
+                + stage
+                + ", stageTicks="
+                + stageTicks
+                + ", chunkWaitTicks="
+                + chunkWaitTicks
+                + ", activeTicks="
+                + activeTicks
+                + ", waterSkipTicks="
+                + waterSkipTicks
+                + ", converterSkipTicks="
+                + converterSkipTicks
+                + ", entityTicking="
+                + ticking
+                + ", hasChunk="
+                + hasChunk
+                + ", waterRan="
+                + waterRan
+                + ", converterRan="
+                + converterRan;
+    }
+
     public void start(ServerLevel level, ServerPlayer player) {
         this.player = player;
         int cx = water.getX() >> 4;
@@ -67,11 +139,22 @@ public final class WaterKineticChecks {
     }
 
     public boolean tick(ServerLevel level) {
-        if (!level.isPositionEntityTicking(water)) return false;
-        if (stage != 0 && stage != 200 && !node(level, water).ranThisTick(level)) return false;
+        if (!level.isPositionEntityTicking(water)) {
+            chunkWaitTicks++;
+            return false;
+        }
+        chunkReady = true;
+        activeTicks++;
+        if (stage != 0 && stage != 200 && !node(level, water).ranThisTick(level)) {
+            waterSkipTicks++;
+            return false;
+        }
         if ((stage >= 4 && stage <= 30 || stage >= 100 && stage <= 102 || stage >= 201)
                 && level.getBlockEntity(converter) instanceof WorkshopNode sink
-                && !sink.ranThisTick(level)) return false;
+                && !sink.ranThisTick(level)) {
+            converterSkipTicks++;
+            return false;
+        }
         switch (stage) {
             case 0 -> {
                 check.accept("registered-river-biome", level.getBiome(water).is(Biomes.RIVER));
