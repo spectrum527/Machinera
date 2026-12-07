@@ -12,7 +12,11 @@ base.archivesName = "mhera-forge-${mcVersion}"
 
 sourceSets {
     main {
+        java.srcDir rootProject.file('src/forge/shared/src/main/java')
         java.srcDir rootProject.file('src/minecraft/shared/src/main/java')
+    }
+    test {
+        java.srcDir rootProject.file('src/forge/shared/src/test/java')
     }
     qa {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath

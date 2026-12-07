@@ -21,6 +21,12 @@ final class ForgeCreativeTabs {
 
     private ForgeCreativeTabs() {}
 
+    static void register(net.minecraftforge.eventbus.api.IEventBus modBus) {}
+
+    static Item.Properties itemProperties(String path) {
+        return new Item.Properties().tab(forItem(path));
+    }
+
     static CreativeModeTab forItem(String path) {
         return TABS.get(CreativeCategory.forItem(path));
     }

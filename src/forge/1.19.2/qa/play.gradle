@@ -2,7 +2,7 @@ import groovy.json.JsonOutput
 
 // Produce a private client whose only source change is the protocol advertised to Forge.
 def output = layout.buildDirectory.dir('qa-play')
-def registrar = file('src/main/java/com/machinera/mhera/forge/ForgeNetwork.java')
+def registrar = rootProject.file('src/forge/shared/src/main/java/com/machinera/mhera/forge/ForgeNetwork.java')
 def generated = output.map { it.file('variant-source/ForgeNetwork.java') }
 def mismatch = tasks.register('generateQaProtocolMismatch') {
     inputs.file(registrar)

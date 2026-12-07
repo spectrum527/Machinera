@@ -11,8 +11,9 @@ pluginManagement {
 }
 rootProject.name = 'machinera'
 def minecraftTargets = ['1.21.1', '26.1.2', '26.2']
-include 'common', 'datagen', 'test', 'forge:1.19.2'
+include 'common', 'datagen', 'test', 'forge:1.19.2', 'forge:1.20.1'
 minecraftTargets.each { include "neoforge:$it" }
 ['common', 'neoforge', 'forge', 'datagen', 'test'].each { project(":$it").projectDir = file("src/$it") }
 minecraftTargets.each { project(":neoforge:$it").projectDir = file("src/neoforge/$it") }
 project(':forge:1.19.2').projectDir = file('src/forge/1.19.2')
+project(':forge:1.20.1').projectDir = file('src/forge/1.20.1')

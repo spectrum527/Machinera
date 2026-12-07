@@ -626,7 +626,7 @@ class EcosystemAuditRegressionTest {
                         "wthit_plugins.json");
 
         for (String target : targets) {
-            boolean forge = target.equals("1.19.2");
+            boolean forge = target.equals("1.19.2") || target.equals("1.20.1");
             String recipeDir = forge ? "data/mhera/recipes/" : "data/mhera/recipe/";
             Path jarPath = Path.of(requiredProperty("mhera.target." + target + ".jar"));
             try (var jar = new JarFile(jarPath.toFile())) {

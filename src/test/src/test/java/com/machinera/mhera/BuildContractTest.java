@@ -68,20 +68,24 @@ class BuildContractTest {
                 assertFalse(text.contains("${"), platform.target());
 
                 var dependencies = dependencies(text, platform.target());
+                var expectedMcRange =
+                        "1.20.1".equals(platform.target())
+                                ? "[1.20.1,1.21)"
+                                : "[" + platform.target() + "]";
                 assertDependency(
                         dependencies,
                         "minecraft",
-                        "[" + platform.target() + "]",
+                        expectedMcRange,
                         platform.target(),
                         platform.isForge());
                 if (platform.isForge()) {
                     assertTrue(text.contains("modLoader=\"javafml\""), platform.target());
+                    var expectedForgeRange =
+                            "1.20.1".equals(platform.target())
+                                    ? "[47.3.0,)"
+                                    : "[" + platform.loaderVersion() + ",44)";
                     assertDependency(
-                            dependencies,
-                            "forge",
-                            "[" + platform.loaderVersion() + ",44)",
-                            platform.target(),
-                            true);
+                            dependencies, "forge", expectedForgeRange, platform.target(), true);
                     var manifest = jar.getManifest();
                     assertNotNull(manifest, platform.target() + ": MANIFEST.MF");
                     assertEquals(
@@ -342,7 +346,7 @@ class BuildContractTest {
                         name -> {
                             var bytecodeVersion =
                                     switch (name) {
-                                        case "1.19.2" -> 61;
+                                        case "1.19.2", "1.20.1" -> 61;
                                         case "1.21.1" -> 65;
                                         case "26.1.2", "26.2" -> 69;
                                         default ->

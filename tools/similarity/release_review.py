@@ -18,6 +18,7 @@ PROJECTS = {
     "neoforge-26.1.2": (":common", ":neoforge:26.1.2"),
     "neoforge-26.2": (":common", ":neoforge:26.2"),
     "forge-1.19.2": (":common", ":forge:1.19.2"),
+    "forge-1.20.1": (":common", ":forge:1.20.1"),
 }
 INVENTORY_PREFIX = "ORIGINALITY_INVENTORY "
 SEED_LENGTH = 16
@@ -494,7 +495,8 @@ gradle.projectsEvaluated {
                 ':neoforge:1.21.1': [':common', ':neoforge:1.21.1'],
                 ':neoforge:26.1.2': [':common', ':neoforge:26.1.2'],
                 ':neoforge:26.2': [':common', ':neoforge:26.2'],
-                ':forge:1.19.2': [':common', ':forge:1.19.2']
+                ':forge:1.19.2': [':common', ':forge:1.19.2'],
+                ':forge:1.20.1': [':common', ':forge:1.20.1']
             ]
             def sourceSetsByTarget = targets.findAll { target, projects -> root.findProject(target) != null }.collectEntries { target, projects ->
                 def sources = projects.collectEntries { name ->

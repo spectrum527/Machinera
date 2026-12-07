@@ -13,10 +13,11 @@ def main():
     parser.add_argument("--server", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["both", "none", "top", "curios"], required=True)
+    parser.add_argument("--forge-version", default="1.19.2-43.5.0")
     parser.add_argument("artifacts", type=Path, nargs="+")
     args = parser.parse_args()
 
-    launcher = Path("libraries/net/minecraftforge/forge/1.19.2-43.5.0/unix_args.txt")
+    launcher = Path(f"libraries/net/minecraftforge/forge/{args.forge_version}/unix_args.txt")
     if not (args.server / launcher).is_file():
         parser.error(f"Missing Forge launcher at {args.server / launcher}")
     if not all(jar.is_file() for jar in args.artifacts):

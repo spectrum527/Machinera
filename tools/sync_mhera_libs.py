@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync built Machinera (mhera) 4-target JARs to local shared dependency directories.
+"""Sync built Machinera (mhera) 5-target JARs to local shared dependency directories.
 
 Default target: ../Ecolera/.mhera-libs/ (preserving existing older version JARs).
 Supports --targets dir1 [dir2 ...] and --version <ver>.
@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 ARTIFACTS = (
     ("forge-1.19.2", Path("src/forge/1.19.2/build/libs"), "mhera-forge-1.19.2-{version}.jar"),
+    ("forge-1.20.1", Path("src/forge/1.20.1/build/libs"), "mhera-forge-1.20.1-{version}.jar"),
     ("neoforge-1.21.1", Path("src/neoforge/1.21.1/build/libs"), "mhera-neoforge-1.21.1-{version}.jar"),
     ("neoforge-26.1.2", Path("src/neoforge/26.1.2/build/libs"), "mhera-neoforge-26.1.2-{version}.jar"),
     ("neoforge-26.2", Path("src/neoforge/26.2/build/libs"), "mhera-neoforge-26.2-{version}.jar"),
@@ -42,7 +43,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         "--targets",
         nargs="+",
         default=[str((REPO_ROOT.parent / "Ecolera" / ".mhera-libs").resolve())],
-        help="Destination directories to copy the 4-target JARs into",
+        help="Destination directories to copy the 5-target JARs into",
     )
     parser.add_argument(
         "--dry-run",
@@ -70,7 +71,7 @@ def main(argv: list[str]) -> int:
         for path in missing:
             print(f"  - {path}", file=sys.stderr)
         print(
-            "Run `./gradlew build :forge:1.19.2:reobfJar` before syncing.",
+            "Run `./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar` before syncing.",
             file=sys.stderr,
         )
         return 1

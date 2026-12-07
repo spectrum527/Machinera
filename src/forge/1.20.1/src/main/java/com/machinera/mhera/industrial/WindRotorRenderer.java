@@ -1,0 +1,78 @@
+package com.machinera.mhera.industrial;
+
+import com.machinera.mhera.power.RotorSpec;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** Draws the shaft and installed wind or water rotor in the world on Forge 1.20.1. */
+@Mod.EventBusSubscriber(modid = "mhera", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class WindRotorRenderer implements BlockEntityRenderer<WorkshopNode> {
+    private final WindRotorModel model = new WindRotorModel();
+    private final Map<String, RenderType> layers = new ConcurrentHashMap<>();
+
+    private RenderType layerFor(RotorSpec spec) {
+        return layers.computeIfAbsent(
+                spec.itemId() + "|" + spec.texture(),
+                ignored ->
+                        RenderType.entityCutout(
+                                ResourceLocation.fromNamespaceAndPath(
+                                        spec.textureNamespace(), spec.texturePath())));
+    }
+
+    @SubscribeEvent
+    public static void register(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(
+                WorkshopPlatform.type(), context -> new WindRotorRenderer());
+    }
+
+    @Override
+    public void render(
+            WorkshopNode node,
+            float partialTick,
+            PoseStack pose,
+            MultiBufferSource buffers,
+            int packedLight,
+            int overlay) {
+        if (!node.kind.hasWorldRotor()) return;
+        var spec = WindRotorMount.spec(node.visualRotorType());
+        var angle = model.angle(node, spec, partialTick);
+        if (spec == null || node.getLevel() == null) return;
+
+        var face = WindRotorMount.face(node);
+        var parts = model.parts(node.kind, spec);
+        var vertices = buffers.getBuffer(layerFor(spec));
+        int light = LevelRenderer.getLightColor(node.getLevel(), node.getBlockPos().relative(face));
+        pose.pushPose();
+        WindRotorModel.translateToHub(pose, face);
+        pose.mulPose(
+                face.getAxis().isVertical()
+                        ? Axis.XP.rotationDegrees(-90 * face.getStepY())
+                        : Axis.YP.rotationDegrees(-face.toYRot()));
+        parts.shaft().render(pose, vertices, light, overlay);
+        pose.mulPose(Axis.ZP.rotationDegrees(angle));
+        parts.wheel().render(pose, vertices, light, overlay);
+        pose.popPose();
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(WorkshopNode node) {
+        return node.kind.hasWorldRotor();
+    }
+
+    @Override
+    public boolean shouldRender(WorkshopNode node, Vec3 camera) {
+        return node.kind.hasWorldRotor() && BlockEntityRenderer.super.shouldRender(node, camera);
+    }
+}

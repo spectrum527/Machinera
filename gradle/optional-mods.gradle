@@ -2,6 +2,7 @@
 // JAR goes into the production runtime classpath or the Machinera distribution.
 def versions = [
         '1.19.2': [top: 'KCnKC3d7', curios: 'uUAY30IE', jade: 'kp0HjPre', wthit: 'FuMynGus', jei: 'yr59GtS6', emiSlug: 'emi', emi: 'lvh62wOB'],
+        '1.20.1': [top: 'jmZqfVS9', curios: 'IPQlZkz1', jade: 'xJQHCmWJ', wthit: '1wSs1E4W', jei: '8v3RFqan', emiSlug: 'emi', emi: 'Axuu9I9R'],
         '1.21.1': [top: 'kxB9y8zd', curios: 'KJsZIQrT', jade: 'eYz2YBGT', wthit: 'xmRpwbgr', jei: 'lDv3cHMp', emiSlug: 'emi', emi: '5sIPA1To'],
         '26.1.2': [top: 'xD8Yvxod', curios: 'dRnRThvD', jade: 'Pr1h4azo', wthit: '86roxNra', jei: 'dptdI3yM', emiSlug: 'TfSvU3a3', emi: 'N2tHzL14'],
         '26.2':   [top: 'igbuHaA1', curios: 'BI7D0sbK', jade: 'GBES6etT', wthit: '6TB1L4QG', jei: 'lU7Sz0zI', emiSlug: 'TfSvU3a3', emi: 'jlaivqox']

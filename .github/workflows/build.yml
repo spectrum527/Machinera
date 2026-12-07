@@ -2,6 +2,7 @@ name: Build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request: {}
   workflow_dispatch: {}
 permissions:
@@ -226,3 +227,61 @@ jobs:
             build/evidence-*/**/process-exits.json
             build/evidence-*/**/*.log
             build/evidence-*/**/*checks*.json
+
+  forge-1-20-1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+      - name: Verify wrapper checksum
+        run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Forge 1.20.1 production JAR, run unit tests, and verify contracts
+        run: >-
+          ./gradlew :forge:1.20.1:build :forge:1.20.1:reobfJar :forge:1.20.1:test
+          :test:test -Pmhera.testTarget=1.20.1 --console=plain
+      - name: Run Forge 1.20.1 dedicated server smoke
+        timeout-minutes: 10
+        run: python3 tools/qa/forge_server_smoke.py --target 1.20.1
+      - name: Cache Forge 47.4.28 dedicated server (release / dispatch heavy tier)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        id: forge-1201-server-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/mhera-optional-forge-1201
+          key: forge-server-1.20.1-47.4.28-v1
+      - name: Install Forge 47.4.28 dedicated server (release / dispatch heavy tier)
+        if: >-
+          (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) &&
+          steps.forge-1201-server-cache.outputs.cache-hit != 'true'
+        run: |
+          installer="$RUNNER_TEMP/forge-1.20.1-47.4.28-installer.jar"
+          server_dir="$RUNNER_TEMP/mhera-optional-forge-1201"
+          mkdir -p "$server_dir"
+          curl --fail --location --retry 3 --output "$installer" https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.28/forge-1.20.1-47.4.28-installer.jar
+          "${JAVA_HOME_17_X64:-$JAVA_HOME}/bin/java" -jar "$installer" --installServer "$server_dir"
+      - name: Verify packaged Forge 1.20.1 JAR with optional mods (release / dispatch heavy tier)
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        timeout-minutes: 15
+        run: |
+          for mode in none top curios both; do
+            ./gradlew :forge:1.20.1:runPackagedSmoke "-Pmhera.compat.mode=$mode" "-Pmhera.compat.forgeServer=$RUNNER_TEMP/mhera-optional-forge-1201" --console=plain
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-forge-1.20.1
+          path: |
+            src/forge/1.20.1/build/libs/*.jar
+            src/forge/1.20.1/build/test-results/test/TEST-*.xml
+            src/forge/1.20.1/build/run/server-smoke/smoke-console.log
+            src/forge/1.20.1/build/run/server-smoke/logs/latest.log
+            src/forge/1.20.1/build/run/packaged-smoke-*/run-*/run.log
+            src/test/build/reports/tests/
+            src/test/build/test-results/test/TEST-*.xml

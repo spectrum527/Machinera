@@ -383,7 +383,7 @@ class ChemicalReactionPoolTest {
                         "com/machinera/mhera/industrial/ChemicalPoolScreen.class");
 
         for (String target : targets) {
-            boolean forge = target.equals("1.19.2");
+            boolean forge = target.equals("1.19.2") || target.equals("1.20.1");
             String recipeDir = forge ? "data/mhera/recipes/" : "data/mhera/recipe/";
             String lootDir = forge ? "data/mhera/loot_tables/" : "data/mhera/loot_table/";
             Path jarPath = Path.of(requiredProperty("mhera.target." + target + ".jar"));

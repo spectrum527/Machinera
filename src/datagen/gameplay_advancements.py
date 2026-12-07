@@ -32,7 +32,8 @@ def load_contract(repo):
 
 def generate(repo, target, write):
     nodes = load_contract(repo)
-    forge = target == 'forge-1.19.2'
+    forge = target.startswith('forge-')
+    legacy_placed = target == 'forge-1.19.2'
     modern_equipment = target == 'neoforge-26.2'
     background = ('minecraft:gui/advancements/backgrounds/stone'
                   if target.startswith('neoforge-26.')
@@ -56,7 +57,7 @@ def generate(repo, target, write):
         elif kind == 'placed':
             criteria = {}
             for block in trigger['blocks']:
-                condition = ({'block': block} if forge else {'location': [
+                condition = ({'block': block} if legacy_placed else {'location': [
                     {'condition': 'minecraft:block_state_property', 'block': block}]})
                 criteria['place_' + block.split(':', 1)[1]] = {
                     'trigger': 'minecraft:placed_block', 'conditions': condition}

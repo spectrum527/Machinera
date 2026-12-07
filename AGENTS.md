@@ -27,10 +27,10 @@
 
 ## 3. 多平台架构与构建门禁
 
-四端在同一 `main` 分支、Gradle `9.2.1` + ModDevGradle `2.0.148` 工程下统一维护：
+五端在同一 `main` 分支、Gradle `9.2.1` + ModDevGradle `2.0.148` 工程下统一维护：
 
 - **`:common`** 与 **`src/minecraft/shared/`**：必须保持 **Java 17** 兼容；`:common` 严禁 `import net.minecraft.*` / `net.neoforged.*` / `net.minecraftforge.*`（由 `gradle/checks.gradle` `checkCommonImports` 强制门禁）。
-- **`:forge:1.19.2`**（`src/forge/1.19.2/`）：Forge `43.5.0` / Java 17，`net.neoforged.moddev.legacyforge`（`disableRecompilation = false`），由 `reobfJar` 输出 SRG 发行包。
+- **`:forge:1.19.2`**（Forge `43.5.0` / Java 17）与 **`:forge:1.20.1`**（Forge `47.4.28` / Java 17）：共用层位于 `src/forge/shared/`，`net.neoforged.moddev.legacyforge`（`disableRecompilation = false`），由 `reobfJar` 输出 SRG 发行包。
 - **`:neoforge:1.21.1`**（Java 21）、**`:neoforge:26.1.2`** 与 **`:neoforge:26.2`**（Java 25）：共用层位于 `src/neoforge/shared/`、`src/neoforge/pre-26.2/`、`src/neoforge/26.x/`。
 - **代码格式与门禁**：
   - 全仓启用 **Spotless**（`googleJavaFormat('1.28.0').aosp()`，4 空格缩进）。修改 Java 后务必执行 `./gradlew spotlessApply` 再跑 `./gradlew check`。
@@ -43,6 +43,6 @@
 # 代码格式化与基础门禁（零平台导入检查 + 资源登记检查 + Spotless）
 ./gradlew spotlessApply check
 
-# 全量构建四端发行包（产物将供 Ecolera / Transitera / Monetera 更新依赖库）
-./gradlew build :forge:1.19.2:reobfJar
+# 全量构建五端发行包（产物将供 Ecolera / Transitera / Monetera 更新依赖库）
+./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 ```
