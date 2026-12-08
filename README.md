@@ -69,5 +69,5 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 ./gradlew :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 ```
 
-## 鸣谢
-社区支持：[LINUX.DO](https://linux.do)
+## 鸣谢与友情链接
+本项目获得来自LINUX.DO的社区支持：[LINUX.DO](https://linux.do)
