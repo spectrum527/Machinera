@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 90,
   "title": "Creative Generator",
-  "summary": "Uncraftable creative-only infinite EU source switchable across Tiers 1 to 5.",
+  "summary": "Uncraftable creative-only infinite EU source with GUI controls for Tiers 1 to 5.",
   "icon": "mhera:creative_generator",
   "tags": [
     "creative_generator",
@@ -62,7 +62,7 @@
           "type": "callout",
           "style": "info",
           "title": "Switching output tier",
-          "text": "Sneak-right-click the block to cycle through Tiers 1 to 5; a status message displays the active EU/t and tier."
+          "text": "Right-click the block to open its GUI and select LV, MV, HV, EV, or IV directly; the display updates immediately with the active tier and EU/t output."
         }
       ]
     }

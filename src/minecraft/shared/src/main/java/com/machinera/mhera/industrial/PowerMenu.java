@@ -11,6 +11,9 @@ import net.minecraft.world.item.ItemStack;
 
 /** Synchronizes live measurements and protects each input, output and owner-editable shop slot. */
 final class PowerMenu extends DeviceAccessMenu {
+    static final int CREATIVE_TIER_BASE = 10;
+    static final int CREATIVE_TIER_COUNT = 5;
+
     final PowerKind kind;
     final PowerLayout layout;
     final boolean guest;
@@ -136,7 +139,17 @@ final class PowerMenu extends DeviceAccessMenu {
         if (!(device.getLevel() instanceof net.minecraft.server.level.ServerLevel level))
             return false;
         if ((kind.lowTier() > 0 || kind.storage()) && action == 0) device.changeMode(level);
-        else if (kind == PowerKind.ENERGY_O_MAT
+        else if (kind == PowerKind.CREATIVE_GENERATOR) {
+            if (action >= CREATIVE_TIER_BASE && action < CREATIVE_TIER_BASE + CREATIVE_TIER_COUNT) {
+                device.mode = action - CREATIVE_TIER_BASE;
+                device.setChanged();
+            } else if (action == 0) {
+                device.mode = (device.mode + 1) % CREATIVE_TIER_COUNT;
+                device.setChanged();
+            } else {
+                return false;
+            }
+        } else if (kind == PowerKind.ENERGY_O_MAT
                 && !guest
                 && who.getUUID().equals(device.owner)
                 && (action == 0 || action == 1)) {

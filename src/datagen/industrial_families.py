@@ -27,6 +27,102 @@ def sprite_model(name, texture, handheld):
     return result
 
 
+def transparent_tank_model(side_tex, top_tex, bottom_tex):
+    """3D cutout block model for fluid storage tanks with recessed viewing panes on all 4 sides."""
+    return {
+        "parent": "minecraft:block/block",
+        "render_type": "minecraft:cutout",
+        "textures": {
+            "particle": side_tex,
+            "side": side_tex,
+            "top": top_tex,
+            "bottom": bottom_tex,
+        },
+        "elements": [
+            {
+                "from": [0, 0, 0],
+                "to": [16, 2, 16],
+                "faces": {
+                    "down": {"texture": "#bottom", "uv": [0, 0, 16, 16], "cullface": "down"},
+                    "up": {"texture": "#bottom", "uv": [0, 0, 16, 16]},
+                    "north": {"texture": "#side", "uv": [0, 14, 16, 16]},
+                    "south": {"texture": "#side", "uv": [0, 14, 16, 16]},
+                    "west": {"texture": "#side", "uv": [0, 14, 16, 16]},
+                    "east": {"texture": "#side", "uv": [0, 14, 16, 16]},
+                },
+            },
+            {
+                "from": [0, 14, 0],
+                "to": [16, 16, 16],
+                "faces": {
+                    "up": {"texture": "#top", "uv": [0, 0, 16, 16], "cullface": "up"},
+                    "down": {"texture": "#top", "uv": [0, 0, 16, 16]},
+                    "north": {"texture": "#side", "uv": [0, 0, 16, 2]},
+                    "south": {"texture": "#side", "uv": [0, 0, 16, 2]},
+                    "west": {"texture": "#side", "uv": [0, 0, 16, 2]},
+                    "east": {"texture": "#side", "uv": [0, 0, 16, 2]},
+                },
+            },
+            {
+                "from": [0, 2, 0],
+                "to": [2, 14, 2],
+                "faces": {
+                    "north": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "south": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "west": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "east": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                },
+            },
+            {
+                "from": [14, 2, 0],
+                "to": [16, 14, 2],
+                "faces": {
+                    "north": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "south": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "west": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "east": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                },
+            },
+            {
+                "from": [0, 2, 14],
+                "to": [2, 14, 16],
+                "faces": {
+                    "north": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "south": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "west": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "east": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                },
+            },
+            {
+                "from": [14, 2, 14],
+                "to": [16, 14, 16],
+                "faces": {
+                    "north": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                    "south": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "west": {"texture": "#side", "uv": [14, 2, 16, 14]},
+                    "east": {"texture": "#side", "uv": [0, 2, 2, 14]},
+                },
+            },
+            {
+                "from": [2, 2, 0.5],
+                "to": [14, 14, 15.5],
+                "faces": {
+                    "north": {"texture": "#side", "uv": [2, 2, 14, 14]},
+                    "south": {"texture": "#side", "uv": [2, 2, 14, 14]},
+                },
+            },
+            {
+                "from": [0.5, 2, 2],
+                "to": [15.5, 14, 14],
+                "faces": {
+                    "west": {"texture": "#side", "uv": [2, 2, 14, 14]},
+                    "east": {"texture": "#side", "uv": [2, 2, 14, 14]},
+                },
+            },
+        ],
+    }
+
+
 def generate(repo, out, target, write):
     source = Path(__file__).resolve().parent
     forge = target.startswith("forge-")
@@ -122,8 +218,11 @@ def generate(repo, out, target, write):
         for active in (False, True) if entry.get("active") else (False,):
             model_name = name + ("_active" if active else "")
             faces = {side: checked(path) for side, path in (lit if active else normal).items()}
-            faces["particle"] = faces["north"]
-            model("block/" + model_name, {"parent":"minecraft:block/cube", "textures":faces})
+            if entry.get("transparentTank"):
+                model("block/" + model_name, transparent_tank_model(faces["north"], faces["up"], faces["down"]))
+            else:
+                faces["particle"] = faces["north"]
+                model("block/" + model_name, {"parent":"minecraft:block/cube", "textures":faces})
             for side, rotation in (directions.items() if facing != "none" else [("", {})]):
                 props = (["facing=" + side] if side else []) + (["active=" + str(active).lower()] if entry.get("active") else [])
                 variants[",".join(props)] = {"model": "mhera:block/" + model_name, **rotation}

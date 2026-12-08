@@ -20,7 +20,7 @@
       "inventoryTitle": false,
       "source": "Machinera original guiorewashingplant.png complete panel, active impeller, and slot/meter layout",
       "slots": {"0": [104,17],"9": [86,62],"10": [104,62],"11": [122,62],"6": [38,17],"14": [38,62],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [8,62]},
-      "meters": [{"value": "energy","rect": [15,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [63,23,14,49],"direction": "up"},{"value": "progress","rect": [103,39,18,18],"direction": "right","sprite": ["guiorewashingplant",177,118]}]
+      "meters": [{"value": "energy","rect": [15,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [62,22,15,50],"direction": "up","overlay": ["common",7,4,47,106,7,41]},{"value": "progress","rect": [103,39,18,18],"direction": "right","sprite": ["guiorewashingplant",177,118]}]
     },
     "centrifuge": {
       "atlas": "guithermalcentrifuge",
@@ -28,7 +28,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original guithermalcentrifuge.png panel with slot and gauge layout",
-      "slots": {"0": [11,18],"9": [124,18],"10": [124,36],"11": [124,54],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [11,60]},
+      "slots": {"0": [11,21],"9": [124,18],"10": [124,36],"11": [124,54],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [11,60]},
       "meters": [{"value": "energy","rect": [15,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [84,25,3,28],"direction": "up"},{"value": "heat","rect": [67,66,21,5],"direction": "right","maximum": 1000}]
     },
     "blast_furnace": {
@@ -37,8 +37,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original guiblastfurnacenew.png panel with air column and horizontal tray",
-      "slots": {"0": [34,32],"4": [15,54],"13": [33,54],"9": [133,55],"10": [151,55]},
-      "meters": [{"value": "inlet","rect": [9,18,13,39],"direction": "up"},{"value": "progress","rect": [70,67,21,5],"direction": "right"},{"value": "heat","rect": [71,22,34,40],"direction": "up","maximum": 100000,"color": "80ffaa33"}]
+      "slots": {"0": [35,33],"4": [16,55],"13": [34,55],"9": [134,56],"10": [152,56]},
+      "meters": [{"value": "inlet","rect": [9,18,13,39],"direction": "up","overlay": ["common",5,4,47,106,7,31]},{"value": "progress","rect": [70,67,21,5],"direction": "right"},{"value": "heat","rect": [71,22,34,40],"direction": "up","maximum": 100000,"color": "80ffaa33"}]
     },
     "induction_furnace": {
       "atlas": "common",
@@ -68,7 +68,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original guiblockcutter.png panel with cutter axes and blade slot layout",
-      "slots": {"0": [27,17],"4": [71,35],"9": [116,39],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [26,53]},
+      "slots": {"0": [26,17],"4": [70,34],"9": [116,35],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [26,53]},
       "meters": [{"value": "energy","rect": [29,37,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [55,33,15,19],"direction": "right","sprite": ["guiblockcutter",176,15]}]
     },
     "canner": {
@@ -77,7 +77,7 @@
       "inventory": [8,102,160],
       "inventoryTitle": false,
       "source": "Machinera original guicanner.png",
-      "slots": {"0": [41,17],"1": [80,44],"9": [119,17],"18": [152,25],"19": [152,43],"20": [152,61],"21": [152,79],"26": [8,80]},
+      "slots": {"0": [41,17],"1": [80,44],"9": [119,17],"18": [152,26],"19": [152,44],"20": [152,62],"21": [152,80],"26": [8,80]},
       "draw": [{"atlas":"guicanner","rect":[33,61,26,18],"uv":[196,0]},{"atlas":"guicanner","rect":[118,61,26,18],"uv":[196,0]}],
       "meters": [{"value": "energy","rect": [12,62,7,13],"direction": "up","sprite": ["guicanner",179,1]},{"value": "progress","rect": [75,22,20,14],"direction": "right","sprite": ["guicanner",234,0]},{"value": "inlet","rect": [34,68,24,4],"direction": "right"},{"value": "outlet","rect": [119,68,24,4],"direction": "right"}],
       "controls": [{"action": 0,"label": "mode","rect": [77,64,22,12]}]
@@ -97,7 +97,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original gui_canner_classic.png",
-      "slots": {"0": [71,17],"1": [71,53],"9": [118,35],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [30,45]},
+      "slots": {"0": [69,17],"1": [69,53],"9": [119,35],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [30,45]},
       "frames": [18,19,20,21],
       "meters": [{"value": "energy","rect": [26,28,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [81,36,33,13],"direction": "right","sprite": ["gui_canner_classic",177,15]}]
     },
@@ -108,6 +108,7 @@
       "inventoryTitle": true,
       "source": "Machinera shared Common panel for controller inventory and formed kiln creosote gauge",
       "slots": {"0": [53,36],"9": [92,36]},
+      "draw": [{"atlas": "common","rect": [125,35,18,18],"uv": [103,7]}],
       "meters": [{"value": "progress","rect": [71,36,13,13],"direction": "up","sprite": ["common",112,80]},
                  {"value": "outlet","rect": [126,36,16,16],"direction": "up"}]
     },
@@ -129,7 +130,7 @@
       "inventoryTitle": false,
       "source": "Machinera original guisolardestiller.png",
       "slots": {},
-      "meters": [{"value": "inlet","rect": [36,43,54,18],"direction": "up"},{"value": "outlet","rect": [115,54,14,43],"direction": "up"},{"value": "progress","rect": [36,28,96,13],"direction": "right"}]
+      "meters": [{"value": "inlet","rect": [37,43,52,18],"direction": "up"},{"value": "outlet","rect": [115,55,16,43],"direction": "up"},{"value": "progress","rect": [36,28,96,13],"direction": "right"}]
     },
     "liquid_heat_exchanger": {
       "atlas": "guiheatsourcefluid",
@@ -148,7 +149,7 @@
       "inventoryTitle": false,
       "source": "Machinera original guiweightedfluiddistributor.png",
       "slots": {},
-      "meters": [{"value": "inlet","rect": [32,110,111,11],"direction": "right"}],
+      "meters": [{"value": "inlet","rect": [33,112,111,9],"direction": "right"}],
       "labels": [{"text": "active","rect": [8,25,51,10],"light": false}]
     },
     "fluid_bottler": {
@@ -157,8 +158,8 @@
       "inventory": [8,102,160],
       "inventoryTitle": false,
       "source": "Machinera original guibottler.png",
-      "slots": {"0": [42,33],"1": [42,70],"9": [115,51],"18": [152,25],"19": [152,43],"20": [152,61],"21": [152,79],"26": [8,53]},
-      "meters": [{"value": "energy","rect": [10,35,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [81,37,14,49],"direction": "up"},{"value": "progress","rect": [100,55,15,13],"direction": "right","sprite": ["guibottler",199,0]}]
+      "slots": {"0": [44,35],"1": [44,72],"9": [117,53],"18": [152,26],"19": [152,44],"20": [152,62],"21": [152,80],"26": [8,53]},
+      "meters": [{"value": "energy","rect": [10,35,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [80,36,15,50],"direction": "up","overlay": ["guibottler",7,4,185,79,7,41]},{"value": "progress","rect": [100,55,15,13],"direction": "right","sprite": ["guibottler",199,0]}]
     },
     "fluid_regulator": {
       "atlas": "guifluidregulator",
@@ -167,7 +168,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guifluidregulator.png",
       "slots": {"26": [8,57]},
-      "meters": [{"value": "energy","rect": [12,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [81,37,14,49],"direction": "up"}],
+      "meters": [{"value": "energy","rect": [12,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [80,36,15,50],"direction": "up","overlay": ["guifluidregulator",7,4,185,79,7,41]}],
       "controls": [{"action": 0,"label": "mode","rect": [152,66,10,11]}],
       "labels": [{"text": "mode","rect": [103,55,64,10]}]
     },
@@ -178,7 +179,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guifluiddistributor.png",
       "slots": {},
-      "meters": [{"value": "inlet","rect": [28,36,54,48],"direction": "up"}],
+      "meters": [{"value": "inlet","rect": [29,39,55,46],"direction": "up"}],
       "controls": [{"action": 0,"label": "mode","rect": [112,57,24,12]}],
       "labels": [{"text": "mode","rect": [95,70,59,10]}]
     },
@@ -191,7 +192,7 @@
       "slots": {"0": [99,17],"9": [132,34],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [8,44]},
       "frames": [0,9,18,19,20,21],
       "draw": [{"atlas": "guimetalformer","rect": [7,43,18,18],"uv": [16,52]},{"atlas": "overlay/pump_arrow","rect": [93,36,36,13],"uv": [0,0],"textureSize": [36,13]},{"atlas": "common","rect": [70,16,20,55],"uv": [70,100]}],
-      "meters": [{"value": "energy","rect": [12,28,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [73,19,14,49],"direction": "up"},{"value": "progress","rect": [36,34,20,13],"direction": "right","sprite": ["common",166,113]}]
+      "meters": [{"value": "energy","rect": [12,28,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [72,18,15,50],"direction": "up","overlay": ["common",7,4,47,106,7,41]},{"value": "progress","rect": [36,34,20,13],"direction": "right","sprite": ["common",166,113]}]
     },
     "electrolyzer": {
       "atlas": "guielectrolyzer",
@@ -218,8 +219,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guifluidheatgenerator.png",
-      "slots": {"0": [16,18],"9": [16,54]},
-      "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up"}],
+      "slots": {"0": [27,21],"9": [27,54]},
+      "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up","overlay": ["guifluidheatgenerator",7,4,185,79,7,41]}],
       "labels": [{"text": "heat_output","rect": [95,32,72,9]}]
     },
     "rt_heat_generator": {
@@ -228,7 +229,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guirtheatgenerator.png",
-      "slots": {"0": [61,26],"1": [79,26],"2": [97,26],"3": [61,44],"4": [79,44],"5": [97,44]},
+      "slots": {"0": [62,27],"1": [80,27],"2": [98,27],"3": [62,45],"4": [80,45],"5": [98,45]},
       "labels": [{"text": "heat_output","rect": [51,67,72,10]}]
     },
     "fermenter": {
@@ -238,7 +239,7 @@
       "inventoryTitle": false,
       "source": "Machinera original guifermenter.png",
       "slots": {"9": [86,80]},
-      "meters": [{"value": "inlet","rect": [37,48,49,31],"direction": "up"},{"value": "outlet","rect": [127,24,15,50],"direction": "up"}],
+      "meters": [{"value": "inlet","rect": [38,49,48,30],"direction": "up"},{"value": "outlet","rect": [127,24,15,50],"direction": "up","overlay": ["guifermenter",7,4,185,79,7,41]}],
       "labels": [{"text": "heat","rect": [101,13,61,10]}]
     },
     "semifluid_generator": {
@@ -247,8 +248,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original guifluidgenerator.png panel with semifluid tank and energy meter layout",
-      "slots": {"0": [27,17],"9": [27,53],"26": [117,49]},
-      "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up"},{"value": "energy","rect": [110,27,28,12],"direction": "right"}]
+      "slots": {"0": [27,21],"9": [27,54],"26": [117,49]},
+      "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up","overlay": ["guifluidgenerator",7,4,185,79,7,41]},{"value": "energy","rect": [110,27,28,12],"direction": "right"}]
     },
     "steam_generator": {
       "atlas": "guisteamgenerator",
@@ -257,7 +258,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guisteamgenerator.png",
       "slots": {},
-      "meters": [{"value": "inlet","rect": [10,155,74,46],"direction": "up"},{"value": "outlet","rect": [155,60,5,56],"direction": "up"},{"value": "heat","rect": [164,60,6,53],"direction": "up","maximum": 5000,"sprite": ["guisteamgenerator",178,0]}],
+      "meters": [{"value": "inlet","rect": [12,157,71,43],"direction": "up"},{"value": "outlet","rect": [155,61,7,58],"direction": "up"},{"value": "heat","rect": [164,60,6,53],"direction": "up","maximum": 5000,"sprite": ["guisteamgenerator",178,0]}],
       "controls": [{"action": 0,"label": "mode","rect": [23,25,9,9]}],
       "labels": [{"text": "mode","rect": [68,27,79,10]},{"text": "heat","rect": [34,135,106,10]}]
     },
@@ -268,7 +269,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guisteamrepressurizer.png complete frame with inlet/outlet gauge layout",
       "slots": {},
-      "meters": [{"value": "inlet","rect": [16,20,36,45],"direction": "up"},{"value": "outlet","rect": [124,20,36,45],"direction": "up"}]
+      "meters": [{"value": "inlet","rect": [15,19,38,47],"direction": "up"},{"value": "outlet","rect": [123,19,38,47],"direction": "up"}]
     },
     "condenser": {
       "atlas": "guicondenser",
@@ -277,7 +278,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guicondenser.png",
       "slots": {"26": [8,44]},
-      "meters": [{"value": "inlet","rect": [46,26,77,32],"direction": "up"},{"value": "outlet","rect": [46,74,77,15],"direction": "right"}],
+      "meters": [{"value": "inlet","rect": [46,27,84,33],"direction": "up"},{"value": "outlet","rect": [46,74,84,15],"direction": "right"}],
       "labels": [{"text": "energy","rect": [47,63,75,10]}]
     },
     "steam_kinetic_generator": {
@@ -286,8 +287,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guisteamkineticgenerator.png",
-      "slots": {"0": [80,25]},
-      "meters": [{"value": "inlet","rect": [10,51,155,8],"direction": "right"},{"value": "outlet","rect": [10,68,155,8],"direction": "right"},{"value": "byproduct","rect": [10,71,155,4],"direction": "right"}],
+      "slots": {"0": [80,26]},
+      "meters": [{"value": "inlet","rect": [9,52,158,11],"direction": "right"},{"value": "outlet","rect": [9,69,158,6],"direction": "right"},{"value": "byproduct","rect": [9,75,158,5],"direction": "right"}],
       "labels": [{"text": "kinetic","rect": [25,53,115,10]}]
     },
     "kinetic_generator": {
@@ -335,7 +336,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guiwindkineticgenerator.png",
-      "slots": {"0": [80,27]},
+      "slots": {"0": [80,26]},
       "labels": [{"text": "kinetic_available","rect": [17,49,139,10]},{"text": "active","rect": [17,67,139,10]}]
     },
     "water_kinetic_generator": {
@@ -344,7 +345,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guiwaterkineticgenerator.png",
-      "slots": {"0": [80,27]},
+      "slots": {"0": [80,26]},
       "labels": [{"text": "kinetic_available","rect": [17,49,139,10]},{"text": "active","rect": [17,67,139,10]}]
     },
     "classic_electrolyzer": {
@@ -388,8 +389,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guimatter.png",
-      "slots": {"0": [72,38]},
-      "meters": [{"value": "outlet","rect": [98,24,15,50],"direction": "up"}]
+      "slots": {"0": [72,40]},
+      "meters": [{"value": "outlet","rect": [98,24,15,50],"direction": "up","overlay": ["guimatter",7,4,185,65,7,41]}]
     },
     "uu_scanner": {
       "atlas": "guiscanner",
@@ -418,8 +419,8 @@
       "inventory": [8,102,160],
       "inventoryTitle": false,
       "source": "Machinera original guireplicator.png",
-      "slots": {"9": [92,58],"26": [152,83]},
-      "meters": [{"value": "inlet","rect": [29,32,15,50],"direction": "up"},{"value": "energy","rect": [136,84,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [50,37,93,4],"direction": "right"}],
+      "slots": {"9": [91,59],"26": [152,83]},
+      "meters": [{"value": "inlet","rect": [29,32,15,50],"direction": "up","overlay": ["guireplicator",7,4,185,79,7,41]},{"value": "energy","rect": [136,84,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [50,37,93,4],"direction": "right"}],
       "controls": [{"action": 1,"label": "stop","rect": [76,83,16,15]},{"action": 2,"label": "single","rect": [93,83,16,15]},{"action": 3,"label": "repeat","rect": [110,83,16,15]}],
       "labels": [{"text": "recipe","rect": [52,40,89,10]}]
     },
@@ -429,7 +430,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guielectricheatgenerator.png",
-      "slots": {"4": [41,26],"0": [59,26],"1": [77,26],"2": [95,26],"3": [113,26],"5": [41,44],"6": [59,44],"7": [77,44],"8": [95,44],"9": [113,44],"26": [8,62]},
+      "slots": {"4": [44,27],"0": [62,27],"1": [80,27],"2": [98,27],"3": [116,27],"5": [44,45],"6": [62,45],"7": [80,45],"8": [98,45],"9": [116,45],"26": [8,62]},
       "meters": [{"value": "energy","rect": [11,44,7,13],"direction": "up","sprite": ["common",116,65]}],
       "controls": [{"action": 0,"label": "mode","rect": [135,38,34,14],"icon": "heater_current"}],
       "labels": [{"text": "heat_output","rect": [35,68,106,10]},{"text": "heater_resistance","rect": [135,26,34,9],"light": false}]
@@ -440,7 +441,7 @@
       "inventory": [8,84,142],
       "inventoryTitle": false,
       "source": "Machinera original guisolidheatgenerator.png panel with fuel, ash, and heat readout layout",
-      "slots": {"0": [81,46],"9": [114,46]},
+      "slots": {"0": [80,45],"9": [113,45]},
       "meters": [{"value": "active","rect": [81,29,13,13],"direction": "right","sprite": ["common",112,80]}],
       "labels": [{"text": "heat_output","rect": [49,66,77,10]}]
     }

@@ -330,4 +330,44 @@ class FluidPipeVisualsContractTest {
             }
         }
     }
+
+    @Test
+    void emitTankFluidGeometryCoversWindowBoundsAndGasesFloatToTop() {
+        List<EmittedQuad> empty = new ArrayList<>();
+        PipeVisuals.emitTankFluidGeometry(
+                0.0F,
+                false,
+                (face, x0, y0, z0, x1, y1, z1, dir) ->
+                        empty.add(new EmittedQuad(face, x0, y0, z0, x1, y1, z1, dir)));
+        assertTrue(empty.isEmpty(), "Empty tank emits no fluid quads");
+
+        List<EmittedQuad> halfLiquid = new ArrayList<>();
+        PipeVisuals.emitTankFluidGeometry(
+                0.5F,
+                false,
+                (face, x0, y0, z0, x1, y1, z1, dir) ->
+                        halfLiquid.add(new EmittedQuad(face, x0, y0, z0, x1, y1, z1, dir)));
+        assertEquals(6, halfLiquid.size(), "Liquid prism emits all 6 faces");
+        for (var q : halfLiquid) {
+            assertNull(q.flowDir, "Tank fluid must use still texture");
+            assertEquals(PipeVisuals.TANK_XY_MIN, q.x0, 1e-5F);
+            assertEquals(PipeVisuals.TANK_XY_MAX, q.x1, 1e-5F);
+            assertEquals(PipeVisuals.TANK_Y_MIN, q.y0, 1e-5F);
+            assertEquals(0.5F * (PipeVisuals.TANK_Y_MIN + PipeVisuals.TANK_Y_MAX), q.y1, 1e-4F);
+        }
+
+        List<EmittedQuad> quarterGas = new ArrayList<>();
+        PipeVisuals.emitTankFluidGeometry(
+                0.25F,
+                true,
+                (face, x0, y0, z0, x1, y1, z1, dir) ->
+                        quarterGas.add(new EmittedQuad(face, x0, y0, z0, x1, y1, z1, dir)));
+        assertEquals(6, quarterGas.size(), "Gas prism emits all 6 faces");
+        float expectedHeight = 0.25F * (PipeVisuals.TANK_Y_MAX - PipeVisuals.TANK_Y_MIN);
+        for (var q : quarterGas) {
+            assertNull(q.flowDir);
+            assertEquals(PipeVisuals.TANK_Y_MAX, q.y1, 1e-5F);
+            assertEquals(PipeVisuals.TANK_Y_MAX - expectedHeight, q.y0, 1e-4F);
+        }
+    }
 }

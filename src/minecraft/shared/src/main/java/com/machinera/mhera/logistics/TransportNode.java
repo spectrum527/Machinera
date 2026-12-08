@@ -518,7 +518,7 @@ public final class TransportNode extends TransportSaveBase
     }
 
     void syncVisual() {
-        if (level instanceof ServerLevel world && spec.kind() != Kind.TANK) {
+        if (level instanceof ServerLevel world) {
             var state = getBlockState();
             world.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
@@ -530,14 +530,23 @@ public final class TransportNode extends TransportSaveBase
     }
 
     void syncFluidVisualIfNeeded() {
-        if (spec.kind() != Kind.FLUID_PIPE || !(level instanceof ServerLevel world)) return;
+        if (spec.kind() == Kind.ITEM_PIPE || !(level instanceof ServerLevel world)) return;
+        pendingFluidVisualSync = false;
+        int steps = spec.kind() == Kind.TANK ? 64 : 12;
         int bucket =
                 (liquid == null || amount <= 0)
                         ? 0
                         : (amount >= spec.capacity()
-                                ? 12
-                                : Math.max(1, (amount * 11) / spec.capacity()));
-        int mask = (liquid == null || amount <= 0) ? 0 : fluidFlow.sampleMask(world.getGameTime());
+                                ? steps
+                                : Math.max(
+                                        1,
+                                        (int)
+                                                (((long) amount * (steps - 1))
+                                                        / Math.max(1, spec.capacity()))));
+        int mask =
+                (spec.kind() == Kind.FLUID_PIPE && liquid != null && amount > 0)
+                        ? fluidFlow.sampleMask(world.getGameTime())
+                        : 0;
         fluidFlowMask = mask;
         if (!java.util.Objects.equals(liquid, syncedFluid)
                 || bucket != syncedFluidBucket
@@ -577,10 +586,11 @@ public final class TransportNode extends TransportSaveBase
                 clientCargoTo = to;
                 clientCargoStalled = stalled;
             }
-        } else if (spec.kind() == Kind.FLUID_PIPE) {
+        } else if (spec.kind() == Kind.FLUID_PIPE || spec.kind() == Kind.TANK) {
             liquid = syncedLiquid;
             amount = syncedAmount;
-            fluidFlowMask = flowMask & PipeVisuals.FLOW_MASK_ALL;
+            fluidFlowMask =
+                    spec.kind() == Kind.FLUID_PIPE ? (flowMask & PipeVisuals.FLOW_MASK_ALL) : 0;
         }
     }
 
@@ -588,7 +598,7 @@ public final class TransportNode extends TransportSaveBase
     public boolean hasVisualRender() {
         if (hasNozzles()) return true;
         if (spec.kind() == Kind.ITEM_PIPE) return !cargo.isEmpty();
-        if (spec.kind() == Kind.FLUID_PIPE) {
+        if (spec.kind() == Kind.FLUID_PIPE || spec.kind() == Kind.TANK) {
             return (liquid != null && amount > 0) || clientFluidFill > 0.005F;
         }
         return false;
@@ -619,14 +629,14 @@ public final class TransportNode extends TransportSaveBase
         return clientCargoSeq;
     }
 
-    /** Whether this fluid pipe currently holds visible synced fluid. */
+    /** Whether this fluid pipe or tank currently holds visible synced fluid. */
     public boolean hasFluidVisual() {
-        return spec.kind() == Kind.FLUID_PIPE && liquid != null && amount > 0;
+        return spec.kind() != Kind.ITEM_PIPE && liquid != null && amount > 0;
     }
 
-    /** Target fluid fill fraction in [0, 1] for this fluid pipe. */
+    /** Target fluid fill fraction in [0, 1] for this fluid pipe or tank. */
     public float clientFluidFillFraction() {
-        if (spec.kind() != Kind.FLUID_PIPE || liquid == null || amount <= 0) return 0F;
+        if (spec.kind() == Kind.ITEM_PIPE || liquid == null || amount <= 0) return 0F;
         return Math.min(1F, (float) amount / Math.max(1, spec.capacity()));
     }
 
@@ -900,6 +910,8 @@ public final class TransportNode extends TransportSaveBase
                     noteFluidFaceFlow(side, FluidFlowTracker.IN, tick, accepted);
                 }
                 pendingFluidVisualSync = true;
+            } else if (spec.kind() == Kind.TANK) {
+                pendingFluidVisualSync = true;
             }
             setChanged();
         }
@@ -917,6 +929,8 @@ public final class TransportNode extends TransportSaveBase
             if (side != null) {
                 long tick = level != null ? level.getGameTime() : 0L;
                 noteFluidFaceFlow(side, FluidFlowTracker.OUT, tick, drained);
+                pendingFluidVisualSync = true;
+            } else if (spec.kind() == Kind.TANK) {
                 pendingFluidVisualSync = true;
             }
             debit(drained);
@@ -1009,6 +1023,7 @@ public final class TransportNode extends TransportSaveBase
                 }
             }
         }
+        syncFluidVisualIfNeeded();
     }
 
     void dropContents(ServerLevel level) {

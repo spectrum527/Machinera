@@ -119,6 +119,16 @@ final class WorkshopPanel {
         for (var label : layout.labels) {
             var area = label.area();
             var text = readout(menu, label.value());
+            if (menu.device().equals("steam_kinetic_generator")
+                    && label.value() == Readout.KINETIC
+                    && menu.tank(0).amount() > 0) {
+                canvas.fill(
+                        area.x() - 2,
+                        area.y() - 1,
+                        area.x() + area.width() + 2,
+                        area.y() + 9,
+                        0x880c141c);
+            }
             int ink = label.light() ? LCD : DARK;
             var fitted = fit.apply(text, area.width() - 2);
             if (fitted != text
@@ -294,35 +304,46 @@ final class WorkshopPanel {
                 && !meter.atlas().isEmpty()) {
             canvas.blit("common", area.x(), area.y(), 100, 65, area.width(), area.height());
         }
-        if (maximum <= 0 || value <= 0) return;
-        int length = meter.rises() ? area.height() : area.width();
-        int visible = Math.max(1, (int) (length * (long) Math.min(value, maximum) / maximum));
-        int width = meter.rises() ? area.width() : visible;
-        int height = meter.rises() ? visible : area.height();
-        int dy = area.height() - height;
-        if (!meter.atlas().isEmpty()) {
+        int tankIndex =
+                switch (meter.value()) {
+                    case INLET -> 0;
+                    case OUTLET -> 1;
+                    case BYPRODUCT -> 2;
+                    default -> -1;
+                };
+        if (maximum > 0 && value > 0) {
+            int length = meter.rises() ? area.height() : area.width();
+            int visible = Math.max(1, (int) (length * (long) Math.min(value, maximum) / maximum));
+            int width = meter.rises() ? area.width() : visible;
+            int height = meter.rises() ? visible : area.height();
+            int dy = area.height() - height;
+            if (!meter.atlas().isEmpty()) {
+                canvas.blit(
+                        meter.atlas(),
+                        area.x(),
+                        area.y() + dy,
+                        meter.uv().x(),
+                        meter.uv().y() + dy,
+                        width,
+                        height);
+            } else if (tankIndex >= 0 && menu.tankFluid(tankIndex) != 0) {
+                canvas.fluid(menu.tankFluid(tankIndex), area.x(), area.y() + dy, width, height);
+            } else {
+                int paint = meter.color() == 0 ? color(menu, meter.value()) : meter.color();
+                canvas.fill(
+                        area.x(), area.y() + dy, area.x() + width, area.y() + area.height(), paint);
+            }
+        }
+        var overlay = meter.overlay();
+        if (overlay != null) {
             canvas.blit(
-                    meter.atlas(),
-                    area.x(),
-                    area.y() + dy,
-                    meter.uv().x(),
-                    meter.uv().y() + dy,
-                    width,
-                    height);
-        } else if ((menu.device().equals("canner")
-                        && (meter.value() == Readout.INLET || meter.value() == Readout.OUTLET))
-                || (menu.device().equals("blast_furnace")
-                        && meter.value() == Readout.INLET
-                        && menu.tankFluid(0) != 0)) {
-            canvas.fluid(
-                    menu.tankFluid(meter.value() == Readout.INLET ? 0 : 1),
-                    area.x(),
-                    area.y() + dy,
-                    width,
-                    height);
-        } else {
-            int paint = meter.color() == 0 ? color(menu, meter.value()) : meter.color();
-            canvas.fill(area.x(), area.y() + dy, area.x() + width, area.y() + area.height(), paint);
+                    overlay.atlas(),
+                    area.x() + overlay.dx(),
+                    area.y() + overlay.dy(),
+                    overlay.u(),
+                    overlay.v(),
+                    overlay.width(),
+                    overlay.height());
         }
     }
 

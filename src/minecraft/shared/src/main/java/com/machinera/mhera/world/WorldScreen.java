@@ -2,6 +2,7 @@ package com.machinera.mhera.world;
 
 import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.gui.PanelCanvas;
+import com.machinera.mhera.industrial.WorkshopPlatform;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -31,10 +32,30 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                 c.text(Component.literal(sides[i]), 130, 14 + 16 * i, 0xff303030, true);
         }
         if (menu.kind == WorldMachineBlock.Kind.CROPMATRON) {
-            int water = Math.min(40, menu.data.get(2) * 40 / 4000),
-                    weed = Math.min(40, menu.data.get(3) * 40 / 4000);
-            if (water > 0) c.fill(12, 65 - water, 17, 65, 0xff4289df);
-            if (weed > 0) c.fill(56 + 48, 65 - weed, 109, 65, 0xff65b547);
+            drawCropmatronTank(
+                    c,
+                    12,
+                    27,
+                    22,
+                    45,
+                    menu.data.get(2),
+                    4000,
+                    "minecraft:water",
+                    0xff4289df,
+                    0xff8bceee,
+                    0xff3caee0);
+            drawCropmatronTank(
+                    c,
+                    106,
+                    27,
+                    22,
+                    45,
+                    menu.data.get(3),
+                    4000,
+                    "mhera:weed_ex",
+                    0xff65b547,
+                    0xff8beea9,
+                    0xff3ce862);
         }
         if (menu.kind == WorldMachineBlock.Kind.CHUNK_LOADER) {
             int x = 24 + 16 * menu.data.get(5), y = 15 + 16 * menu.data.get(6);
@@ -116,5 +137,33 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                 && y >= 26
                 && y < 42) return 20;
         return -1;
+    }
+
+    private static void drawCropmatronTank(
+            PanelCanvas c,
+            int x,
+            int y,
+            int w,
+            int h,
+            int amount,
+            int max,
+            String fluidName,
+            int fallbackColor,
+            int majorTick,
+            int minorTick) {
+        if (amount > 0 && max > 0) {
+            int filled = Math.max(1, (int) ((long) Math.min(amount, max) * h / max));
+            int fluidId = WorkshopPlatform.previewFluidId(fluidName);
+            if (fluidId != 0) {
+                c.fluid(fluidId, x, y + h - filled, w, filled);
+            } else {
+                c.fill(x, y + h - filled, x + w, y + h, fallbackColor);
+            }
+        }
+        for (int row = 0; row < 15; row++) {
+            int ty = y + 1 + row * 3;
+            boolean major = row % 3 == 0;
+            c.fill(x + w - (major ? 4 : 2), ty, x + w, ty + 1, major ? majorTick : minorTick);
+        }
     }
 }

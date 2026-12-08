@@ -7,7 +7,7 @@ The output pack is specific to the selected game and loader.
 """
 from cell_recipes import cell_recipe, generate_cell_recipes
 from common_tags import common_tag_for, generate as generate_common_tags
-from industrial_families import generate as generate_families, sprite_model
+from industrial_families import generate as generate_families, sprite_model, transparent_tank_model
 
 from world_resources import generate as generate_world
 from gameplay_advancements import generate as generate_advancements
@@ -316,11 +316,10 @@ if args.logistics:
             'layer1':tex('items/cover/pump_foreground_' + tier)}})
         item_definition(name)
     for name in ('bronze_tank','iron_tank','steel_tank','iridium_tank'):
-        bronze = name == 'bronze_tank'
-        block_model(name, {'parent':'minecraft:block/cube_bottom_top','textures':{
-            'side':tex('blocks/bronze_tank_side' if bronze else 'blocks/machine/fluid/tank_side'),
-            'top':tex('blocks/bronze_tank_cap' if bronze else 'blocks/machine/fluid/tank_top'),
-            'bottom':tex('blocks/bronze_tank_cap' if bronze else 'blocks/machine/fluid/tank_bottom')}})
+        block_model(name, transparent_tank_model(
+            tex(f'blocks/{name}_side'),
+            tex(f'blocks/{name}_cap'),
+            tex(f'blocks/{name}_cap')))
         blockstate(name, {'variants':{'':{'model':mod('block/' + name)}}})
         block_item(name)
     # All 16 pipe IDs use transparent cutout models with culled internal junction faces and

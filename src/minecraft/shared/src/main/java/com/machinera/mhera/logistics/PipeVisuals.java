@@ -12,6 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 final class PipeVisuals {
     private static final float[] ITEM_SCALES = {0.24F, 0.34F, 0.44F, 0.54F};
     private static final float WALL_INSET = 0.72F / 16.0F;
+    static final float TANK_XY_MIN = 1.05F / 16.0F;
+    static final float TANK_XY_MAX = 14.95F / 16.0F;
+    static final float TANK_Y_MIN = 2.05F / 16.0F;
+    static final float TANK_Y_MAX = 13.95F / 16.0F;
+    static final float TANK_MIN_HEIGHT = 0.35F / 16.0F;
 
     /** No active directional fluid movement on a pipe arm. */
     static final int FLOW_NONE = 0;
@@ -301,6 +306,21 @@ final class PipeVisuals {
                     c1,
                     armFlowDir(flowMask, Direction.UP),
                     sink);
+        }
+    }
+
+    /**
+     * Emits a 6-face isotropic still-fluid volume inside a transparent fluid storage tank, aligned
+     * with the 12x12 side viewing panes (bottom-up for liquids, top-down for gases).
+     */
+    static void emitTankFluidGeometry(float fill, boolean gas, FluidQuadSink sink) {
+        if (fill <= 0.004F) return;
+        float span = TANK_Y_MAX - TANK_Y_MIN;
+        float height = Mth.clamp(fill * span, TANK_MIN_HEIGHT, span);
+        float y0 = gas ? TANK_Y_MAX - height : TANK_Y_MIN;
+        float y1 = gas ? TANK_Y_MAX : TANK_Y_MIN + height;
+        for (Direction face : TransportNode.SIDES) {
+            sink.emit(face, TANK_XY_MIN, y0, TANK_XY_MIN, TANK_XY_MAX, y1, TANK_XY_MAX, null);
         }
     }
 

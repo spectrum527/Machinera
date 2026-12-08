@@ -13,7 +13,7 @@ class KineticPanelTest(unittest.TestCase):
         converter = layouts["kinetic_generator"]
         for turbine in turbines:
             self.assertEqual([label["text"] for label in turbine["labels"]], ["kinetic_available", "active"])
-            self.assertEqual(turbine["slots"]["0"], [80, 27])
+            self.assertEqual(turbine["slots"]["0"], [80, 26])
             self.assertFalse(turbine["inventoryTitle"])
         self.assertIn("kinetic_input", [label["text"] for label in converter["labels"]])
         for panel in (*turbines, converter):

@@ -2,7 +2,10 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.gui.PanelCanvas;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Native input and tooltips over the same authored panel used to place inventory slots. */
@@ -17,8 +20,28 @@ final class PowerScreen extends AuthoredScreen<PowerMenu> {
     }
 
     @Override
+    protected void paint(PanelCanvas canvas, int mouseX, int mouseY) {
+        PowerPanel.draw(menu, title, canvas, mouseX, mouseY);
+    }
+
+    @Override
+    protected Component tooltipAt(int x, int y) {
+        return PowerPanel.creativeTooltip(menu, x, y);
+    }
+
+    @Override
     protected int actionAt(int x, int y, int button) {
         if (button != 0) return -1;
+        if (menu.kind == PowerKind.CREATIVE_GENERATOR) {
+            int tier = PowerPanel.creativeTierAt(x, y);
+            if (tier >= 0) {
+                Minecraft.getInstance()
+                        .getSoundManager()
+                        .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                return PowerMenu.CREATIVE_TIER_BASE + tier;
+            }
+            return -1;
+        }
         if (menu.kind.storage() && x >= 151 && x < 174 && y >= 3 && y < 24) return 0;
         if (menu.kind.lowTier() > 0 && x >= 148 && x < 170 && y >= 28 && y < 54) return 0;
         if (menu.kind == PowerKind.ENERGY_O_MAT

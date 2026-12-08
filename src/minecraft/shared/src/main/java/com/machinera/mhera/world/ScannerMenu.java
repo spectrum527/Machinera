@@ -54,11 +54,11 @@ final class ScannerMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(player, 9 + row * 9 + column, 8 + 18 * column, 148 + 18 * row));
+                addSlot(new Slot(player, 9 + row * 9 + column, 8 + 18 * column, 149 + 18 * row));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(player, column, 8 + 18 * column, 206));
+            addSlot(new Slot(player, column, 8 + 18 * column, 207));
         }
         addDataSlots(counts);
         if (ores != null) {

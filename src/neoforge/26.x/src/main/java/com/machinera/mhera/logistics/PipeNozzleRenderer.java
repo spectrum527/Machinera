@@ -82,6 +82,7 @@ public final class PipeNozzleRenderer
             CrumblingOverlay crumbling) {
         BlockEntityRenderer.super.extractRenderState(node, state, partialTick, camera, crumbling);
         state.size = node.spec.size();
+        state.isTank = node.spec.kind() == Kind.TANK;
         state.steel = PipeNozzleModel.steel(node.spec);
         state.pipeState = node.getBlockState();
         state.hasNozzles = node.hasNozzles();
@@ -116,7 +117,7 @@ public final class PipeNozzleRenderer
                 state.itemSpin = PipeVisuals.itemSpinDegrees(node, partialTick);
                 state.hasItem = true;
             }
-        } else if (node.spec.kind() == Kind.FLUID_PIPE) {
+        } else if (node.spec.kind() == Kind.FLUID_PIPE || node.spec.kind() == Kind.TANK) {
             float fill = PipeVisuals.smoothFluidFill(node);
             if (fill > 0.004F && node.liquid != null) {
                 var stack = TransportPlatform.fluid(node);
@@ -229,6 +230,7 @@ public final class PipeNozzleRenderer
         }
         if (state.hasFluid && state.fluidFlowingSprite != null && state.fluidStillSprite != null) {
             final BlockState pipeState = state.pipeState;
+            final boolean isTank = state.isTank;
             final int size = state.size;
             final float fill = state.fluidFill;
             final boolean gas = state.fluidGas;
@@ -249,6 +251,7 @@ public final class PipeNozzleRenderer
                                     entry,
                                     consumer,
                                     pipeState,
+                                    isTank,
                                     size,
                                     fill,
                                     gas,
@@ -268,6 +271,7 @@ public final class PipeNozzleRenderer
             PoseStack.Pose entry,
             VertexConsumer consumer,
             BlockState pipeState,
+            boolean isTank,
             int size,
             float fill,
             boolean gas,
@@ -282,12 +286,7 @@ public final class PipeNozzleRenderer
             int light) {
         float[] quadPos = new float[12];
         float[] quadUv = new float[8];
-        PipeVisuals.emitFluidGeometry(
-                pipeState,
-                size,
-                fill,
-                gas,
-                flowMask,
+        PipeVisuals.FluidQuadSink sink =
                 (face, x0, y0, z0, x1, y1, z1, dir) -> {
                     PipeVisuals.buildQuad(face, x0, y0, z0, x1, y1, z1, dir, quadPos, quadUv);
                     TextureAtlasSprite sprite = dir == null ? stillSprite : flowingSprite;
@@ -310,7 +309,12 @@ public final class PipeNozzleRenderer
                                 .setLight(light)
                                 .setNormal(entry, nx, ny, nz);
                     }
-                });
+                };
+        if (isTank) {
+            PipeVisuals.emitTankFluidGeometry(fill, gas, sink);
+        } else {
+            PipeVisuals.emitFluidGeometry(pipeState, size, fill, gas, flowMask, sink);
+        }
     }
 
     static final class State extends BlockEntityRenderState {
@@ -318,6 +322,7 @@ public final class PipeNozzleRenderer
         final boolean[] connected = new boolean[TransportNode.SIDES.length];
         BlockState pipeState;
         int size;
+        boolean isTank;
         boolean steel;
         boolean hasNozzles;
         boolean hasItem;

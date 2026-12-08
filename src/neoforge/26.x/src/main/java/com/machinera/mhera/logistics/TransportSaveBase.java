@@ -73,9 +73,7 @@ abstract class TransportSaveBase extends BlockEntity {
 
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ((TransportNode) this).spec.kind() == Kind.TANK
-                ? null
-                : ClientboundBlockEntityDataPacket.create(this);
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
@@ -94,12 +92,14 @@ abstract class TransportSaveBase extends BlockEntity {
             tag.putInt("cargo_to", encodeDirection(node.cargoTo));
             tag.putInt("cargo_seq", node.cargoSeq);
             tag.putBoolean("cargo_stalled", node.cargoStalled);
-        } else if (node.spec.kind() == Kind.FLUID_PIPE && node.liquid != null && node.amount > 0) {
+        } else if (node.spec.kind() != Kind.ITEM_PIPE && node.liquid != null && node.amount > 0) {
             FluidStack.OPTIONAL_CODEC
                     .encodeStart(ops, TransportPlatform.fluid(node))
                     .result()
                     .ifPresent(encoded -> tag.put("fluid", encoded));
-            tag.putInt("flow_mask", node.fluidFlowMask);
+            if (node.spec.kind() == Kind.FLUID_PIPE) {
+                tag.putInt("flow_mask", node.fluidFlowMask);
+            }
         }
         return tag;
     }

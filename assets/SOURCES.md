@@ -154,8 +154,17 @@
 
 | resource_path | status | author | license | source | date |
 |---|---|---|---|---|---|
-| `assets/mhera/textures/blocks/bronze_tank_cap.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/bronze_tank_cap.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/bronze_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/bronze_tank_side.png` | 2026-11-20 |
+| `assets/mhera/textures/blocks/bronze_tank_cap.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/bronze_tank_cap.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/bronze_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/bronze_tank_side.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/iron_tank_cap.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/iron_tank_cap.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/iron_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/iron_tank_side.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/steel_tank_cap.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/steel_tank_cap.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/steel_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/steel_tank_side.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/iridium_tank_cap.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/iridium_tank_cap.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/iridium_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/iridium_tank_side.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_tank_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/fluid_tank_bottom.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/fluid_tank_side.png` | 2026-12-08 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_tank_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/fluid_tank_top.png` | 2026-12-08 |
 | `assets/mhera/textures/blocks/machine/fluid/tank_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/tank_bottom.png` | 2026-11-20 |
 | `assets/mhera/textures/blocks/machine/fluid/tank_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/tank_side.png` | 2026-11-20 |
 | `assets/mhera/textures/blocks/machine/fluid/tank_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | `assets/mhera/textures/blocks/machine/fluid/tank_top.png` | 2026-11-20 |

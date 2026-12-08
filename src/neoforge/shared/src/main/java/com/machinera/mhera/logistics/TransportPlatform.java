@@ -251,7 +251,7 @@ public final class TransportPlatform {
     static Block.Properties properties(TransportSpec spec) {
         var properties = Block.Properties.of().sound(SoundType.METAL);
         return spec.kind() == Kind.TANK
-                ? properties.strength(2, 10).requiresCorrectToolForDrops()
+                ? properties.strength(2, 10).noOcclusion().requiresCorrectToolForDrops()
                 : properties.strength(0.6F).noOcclusion();
     }
 

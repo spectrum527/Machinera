@@ -163,6 +163,19 @@ final class WorkshopLayout {
         }
     }
 
+    record Overlay(String atlas, int dx, int dy, int u, int v, int width, int height) {
+        static Overlay read(JsonArray row) {
+            return new Overlay(
+                    row.get(0).getAsString(),
+                    number(row, 1),
+                    number(row, 2),
+                    number(row, 3),
+                    number(row, 4),
+                    number(row, 5),
+                    number(row, 6));
+        }
+    }
+
     record Meter(
             Readout value,
             Area area,
@@ -170,9 +183,11 @@ final class WorkshopLayout {
             int maximum,
             String atlas,
             Point uv,
-            int color) {
+            int color,
+            Overlay overlay) {
         static Meter read(JsonObject element) {
             var sprite = element.getAsJsonArray("sprite");
+            var overlay = element.getAsJsonArray("overlay");
             return new Meter(
                     Readout.read(element.get("value").getAsString()),
                     Area.read(element),
@@ -182,7 +197,8 @@ final class WorkshopLayout {
                     sprite == null ? Point.HIDDEN : new Point(number(sprite, 1), number(sprite, 2)),
                     element.has("color")
                             ? Integer.parseUnsignedInt(element.get("color").getAsString(), 16)
-                            : 0);
+                            : 0,
+                    overlay == null ? null : Overlay.read(overlay));
         }
     }
 

@@ -304,7 +304,7 @@ mhera:iridium_neutron_reflector,no,yes,其他物品,铱中子反射板,Iridium N
 mhera:iridium_ore,no,yes,其他物品,铱矿石,Iridium Ore,assets/mhera/textures/items/resource/iridium_ore.png,,material_target
 mhera:iridium_shard,no,yes,其他物品,铱碎片,Iridium Shard,assets/mhera/textures/items/resource/iridium_shard.png,,material_target
 mhera:iridium_storage_box,yes,yes,方块物品 | 机器与设备,铱质储物箱,Iridium Storage Box,assets/mhera/textures/blocks/iridium_storage_box.png,,observed_reference_only
-mhera:iridium_tank,yes,yes,方块物品 | 机器与设备,铱质流体储存器,Iridium Tank,assets/mhera/textures/blocks/machine/fluid/tank_bottom.png | assets/mhera/textures/blocks/machine/fluid/tank_side.png,,logistics_target
+mhera:iridium_tank,yes,yes,方块物品 | 机器与设备,铱质流体储存器,Iridium Tank,assets/mhera/textures/blocks/iridium_tank_cap.png | assets/mhera/textures/blocks/iridium_tank_side.png,,logistics_target
 mhera:iron_cable,yes,yes,导线与管道 | 方块物品,高压导线,HV Cable,assets/mhera/textures/blocks/wiring/cable/iron_cable_0.png | assets/mhera/textures/items/cable/iron_cable_0.png,,energy_target
 mhera:iron_casing,no,yes,其他物品,铁质外壳,Iron Item Casing,assets/mhera/textures/items/resource/casing/iron.png,,material_target
 mhera:iron_cutting_blade,no,yes,其他物品,切割锯片(铁),Block Cutting Blade (Iron),assets/mhera/textures/items/crafting/iron_block_cutting_blade.png,,observed_reference_only
@@ -318,7 +318,7 @@ mhera:iron_rotor_blade,no,yes,其他物品,铁扇叶,Iron Rotor Blade,assets/mhe
 mhera:iron_scaffold,yes,yes,其他方块 | 方块物品,铁质脚手架,Iron Scaffold,assets/mhera/textures/blocks/iron_scaffold_bottomtop.png | assets/mhera/textures/blocks/iron_scaffold_sides.png,,observed_reference_only
 mhera:iron_shaft,no,yes,其他物品,铁轴,Shaft (Iron),assets/mhera/textures/items/crafting/iron_shaft.png,,observed_reference_only
 mhera:iron_storage_box,yes,yes,方块物品 | 机器与设备,铁质储物箱,Iron Storage Box,assets/mhera/textures/blocks/storage_box.png,,observed_reference_only
-mhera:iron_tank,yes,yes,方块物品 | 机器与设备,铁质流体储存器,Iron Tank,assets/mhera/textures/blocks/machine/fluid/tank_bottom.png | assets/mhera/textures/blocks/machine/fluid/tank_side.png,,logistics_target
+mhera:iron_tank,yes,yes,方块物品 | 机器与设备,铁质流体储存器,Iron Tank,assets/mhera/textures/blocks/iron_tank_cap.png | assets/mhera/textures/blocks/iron_tank_side.png,,logistics_target
 mhera:irrigation_tfbp,no,yes,其他物品,地形转换模板-灌溉,TFBP - Irrigation,assets/mhera/textures/items/tfbp/irrigation.png,,observed_reference_only
 mhera:item_buffer,yes,yes,方块物品 | 机器与设备,物品缓冲机,Item Buffer,assets/mhera/textures/blocks/machine/misc/item_buffer_bottomtop.png | assets/mhera/textures/blocks/machine/misc/item_buffer_frontback.png | assets/mhera/textures/blocks/machine/misc/item_buffer_left.png | assets/mhera/textures/blocks/machine/misc/item_buffer_right.png,,observed_reference_only
 mhera:itnt,yes,yes,其他方块 | 方块物品,工业TNT,Industrial TNT,assets/mhera/textures/blocks/explosive/itnt_bottom.png | assets/mhera/textures/blocks/explosive/itnt_sides.png | assets/mhera/textures/blocks/explosive/itnt_top.png,,observed_reference_only
@@ -565,7 +565,7 @@ mhera:steel_rotor,no,yes,其他物品,转子(钢),Kinetic Gearbox Rotor (Steel),
 mhera:steel_rotor_blade,no,yes,其他物品,钢扇叶,Steel Rotor Blade,assets/mhera/textures/items/crafting/steel_rotor_blade.png,,observed_reference_only
 mhera:steel_shaft,no,yes,其他物品,钢轴,Shaft (Steel),assets/mhera/textures/items/crafting/steel_shaft.png,,observed_reference_only
 mhera:steel_storage_box,yes,yes,方块物品 | 机器与设备,钢制储物箱,Steel Storage Box,assets/mhera/textures/blocks/storage_box.png,,observed_reference_only
-mhera:steel_tank,yes,yes,方块物品 | 机器与设备,钢制流体储存器,Steel Tank,assets/mhera/textures/blocks/machine/fluid/tank_bottom.png | assets/mhera/textures/blocks/machine/fluid/tank_side.png,,logistics_target
+mhera:steel_tank,yes,yes,方块物品 | 机器与设备,钢制流体储存器,Steel Tank,assets/mhera/textures/blocks/steel_tank_cap.png | assets/mhera/textures/blocks/steel_tank_side.png,,logistics_target
 mhera:sticky_reed_crop,yes,no,作物,树脂甘蔗作物,Stickreed Crop,assets/mhera/textures/blocks/crop/sticky_reed_0.png | assets/mhera/textures/blocks/crop/sticky_reed_1.png | assets/mhera/textures/blocks/crop/sticky_reed_2.png | assets/mhera/textures/blocks/crop/sticky_reed_3.png,,observed_reference_only
 mhera:stirling_generator,yes,yes,方块物品 | 机器与设备,斯特林发电机,Stirling Generator,assets/mhera/textures/blocks/generator/electric/stirling_generator_back.png | assets/mhera/textures/blocks/generator/electric/stirling_generator_bottom.png | assets/mhera/textures/blocks/generator/electric/stirling_generator_front.png | assets/mhera/textures/blocks/generator/electric/stirling_generator_front_active.png | assets/mhera/textures/blocks/generator/electric/stirling_generator_leftright.png | assets/mhera/textures/blocks/generator/electric/stirling_generator_top.png,,observed_reference_only
 mhera:stirling_kinetic_generator,yes,yes,方块物品 | 机器与设备,斯特林动能发生机,Stirling Kinetic Generator,assets/mhera/textures/blocks/generator/kinetic/stirling_kinetic_generator_bottomtop.png | assets/mhera/textures/blocks/generator/kinetic/stirling_kinetic_generator_bottomtop_active.png | assets/mhera/textures/blocks/generator/kinetic/stirling_kinetic_generator_front.png | assets/mhera/textures/blocks/generator/kinetic/stirling_kinetic_generator_leftrightback.png | assets/mhera/textures/blocks/generator/kinetic/stirling_kinetic_generator_leftrightback_active.png,,observed_reference_only
@@ -575,7 +575,7 @@ mhera:stripped_rubber_wood,yes,yes,其他方块 | 方块物品,去皮橡胶木,S
 mhera:sulfur_dust,no,yes,其他物品,硫粉,Sulfur Dust,assets/mhera/textures/items/resource/dust/sulfur.png,,material_target
 mhera:superheated_steam,yes,no,流体方块,过热蒸汽,Superheated Steam,assets/mhera/textures/blocks/fluid/fluid_3_still.png | assets/mhera/textures/blocks/fluid/fluid_still.png,,observed_reference_only
 mhera:superheated_steam_bucket,no,yes,流体容器,过热蒸汽桶,Superheated Steam Bucket,assets/mhera/textures/items/bucket_contents/superheated_steam.png,assets/minecraft/textures/item/bucket.png,observed_reference_only
-mhera:tank,yes,yes,方块物品 | 机器与设备,流体储存器,Tank,assets/mhera/textures/blocks/machine/fluid/tank_bottom.png | assets/mhera/textures/blocks/machine/fluid/tank_side.png | assets/mhera/textures/blocks/machine/fluid/tank_top.png,,observed_reference_only
+mhera:tank,yes,yes,方块物品 | 机器与设备,流体储存器,Tank,assets/mhera/textures/blocks/machine/fluid/fluid_tank_bottom.png | assets/mhera/textures/blocks/machine/fluid/fluid_tank_side.png | assets/mhera/textures/blocks/machine/fluid/fluid_tank_top.png,,observed_reference_only
 mhera:tearstalks_crop,yes,no,作物,泪茎作物,Tearstalks,assets/mhera/textures/blocks/crop/tearstalks_0.png | assets/mhera/textures/blocks/crop/tearstalks_1.png | assets/mhera/textures/blocks/crop/tearstalks_2.png | assets/mhera/textures/blocks/crop/tearstalks_3.png,,observed_reference_only
 mhera:teleporter,yes,yes,方块物品 | 机器与设备,传送机,Teleporter,assets/mhera/textures/blocks/machine/misc/teleporter_bottom.png | assets/mhera/textures/blocks/machine/misc/teleporter_sides.png | assets/mhera/textures/blocks/machine/misc/teleporter_sides_active.png | assets/mhera/textures/blocks/machine/misc/teleporter_top.png | assets/mhera/textures/blocks/machine/misc/teleporter_top_active.png,,observed_reference_only
 mhera:terra_wart,no,yes,其他物品,大地疣,Terra Wart,assets/mhera/textures/items/crop/terra_wart.png,,observed_reference_only

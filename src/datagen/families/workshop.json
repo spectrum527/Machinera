@@ -232,7 +232,9 @@
       "facing": "six",
       "active": true
     },
-    "tank": {},
+    "tank": {
+      "transparentTank": true
+    },
     "coke_kiln": {
       "facing": "horizontal",
       "active": true

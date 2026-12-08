@@ -311,7 +311,8 @@ public final class WorkshopPlatform {
         return item == null ? ItemStack.EMPTY : new ItemStack(item);
     }
 
-    static int previewFluidId(String name) {
+    /** Resolves a registered fluid ID string to its numeric registry ID for GUI rendering. */
+    public static int previewFluidId(String name) {
         var liquid = fluid(name, 1);
         return liquid.isEmpty() ? 0 : ForgeVersion.fluidNumericId(liquid.getFluid());
     }

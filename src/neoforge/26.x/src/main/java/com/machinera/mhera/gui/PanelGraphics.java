@@ -62,6 +62,7 @@ public final class PanelGraphics {
             }
 
             public void fluid(int id, int x, int y, int width, int height) {
+                if (width <= 0 || height <= 0) return;
                 var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(id);
                 if (fluid == null) return;
                 var state = fluid.defaultFluidState();
@@ -72,19 +73,49 @@ public final class PanelGraphics {
                                 .get(state);
                 var still = model.stillMaterial();
                 if (still == null) return;
-                var tint = model.fluidTintSource();
-                int color = tint == null ? -1 : tint.color(state);
-                if ((color & 0xFF000000) == 0 && color != 0) {
+                int color = 0xFFFFFFFF;
+                var fTint = model.fluidTintSource();
+                if (fTint != null) {
+                    color = fTint.color(state);
+                } else {
+                    var bTint = model.tintSource();
+                    if (bTint != null) {
+                        color = bTint.color(state.createLegacyBlock());
+                    }
+                }
+                if ((color & 0xFFFFFF) == 0 && (color >>> 24) == 0) {
+                    color = 0xFFFFFFFF;
+                }
+                if ((fluid == net.minecraft.world.level.material.Fluids.WATER
+                                || fluid == net.minecraft.world.level.material.Fluids.FLOWING_WATER)
+                        && (color & 0xFFFFFF) == 0xFFFFFF) {
+                    color = 0xFF3F76E4;
+                }
+                if ((color & 0xFF000000) == 0) {
                     color |= 0xFF000000;
                 }
-                g.blitSprite(
-                        net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-                        still.sprite(),
-                        left + x,
-                        top + y,
-                        width,
-                        height,
-                        color);
+                var sprite = still.sprite();
+                int x0 = left + x;
+                int y0 = top + y;
+                int bottom = y0 + height;
+                g.enableScissor(x0, y0, x0 + width, bottom);
+                try {
+                    for (int dy = 0; dy < height; dy += 16) {
+                        int tileY = bottom - dy - 16;
+                        for (int dx = 0; dx < width; dx += 16) {
+                            g.blitSprite(
+                                    net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+                                    sprite,
+                                    x0 + dx,
+                                    tileY,
+                                    16,
+                                    16,
+                                    color);
+                        }
+                    }
+                } finally {
+                    g.disableScissor();
+                }
             }
 
             public void fill(int x, int y, int right, int bottom, int colour) {

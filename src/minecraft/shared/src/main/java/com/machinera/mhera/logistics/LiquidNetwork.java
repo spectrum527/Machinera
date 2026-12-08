@@ -93,7 +93,10 @@ final class LiquidNetwork {
             int drawn =
                     node.fillInternal(
                             null, key, tank.drain(face, key, amount, false), false, false);
-            if (drawn > 0) node.noteFluidFaceFlow(pipeSide, FluidFlowTracker.IN, tick, drawn);
+            if (drawn > 0) {
+                node.noteFluidFaceFlow(pipeSide, FluidFlowTracker.IN, tick, drawn);
+                tank.syncFluidVisualIfNeeded();
+            }
             return drawn;
         }
         var liquid = TransportPlatform.takeFluid(world, pos, face, node.liquid, room);
@@ -109,9 +112,12 @@ final class LiquidNetwork {
 
     private static int deliver(
             ServerLevel world, End end, FluidKey key, int amount, boolean simulate) {
-        return end.tank != null
-                ? end.tank.fill(end.side, key, amount, simulate)
-                : TransportPlatform.offerFluid(world, end.pos, end.side, key, amount, simulate);
+        if (end.tank != null) {
+            int sent = end.tank.fill(end.side, key, amount, simulate);
+            if (!simulate && sent > 0) end.tank.syncFluidVisualIfNeeded();
+            return sent;
+        }
+        return TransportPlatform.offerFluid(world, end.pos, end.side, key, amount, simulate);
     }
 
     private static boolean compatible(TransportNode pipe, FluidKey key) {

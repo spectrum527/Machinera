@@ -1,15 +1,28 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.gui.PanelCanvas;
 import net.minecraft.network.chat.Component;
 
 /** Fills the active regions of the Machinera control panels from synchronized server readings. */
 final class PowerPanel {
     private static final int INK = 0xff263340, LIGHT = 0xffcee4e8;
+    private static final int LCD = 0xff8de6ee;
+    private static final int LCD_SUB = 0xff92a8b8;
+    private static final int CREATIVE_BTN_X = 14;
+    private static final int CREATIVE_BTN_Y = 48;
+    private static final int CREATIVE_BTN_W = 28;
+    private static final int CREATIVE_BTN_H = 26;
+    private static final int CREATIVE_BTN_STRIDE = 30;
+    private static final String[] CREATIVE_TIER_NAMES = {"LV", "MV", "HV", "EV", "IV"};
 
     private PowerPanel() {}
 
     static void draw(PowerMenu menu, Component title, PanelCanvas g) {
+        draw(menu, title, g, -10000, -10000);
+    }
+
+    static void draw(PowerMenu menu, Component title, PanelCanvas g, int mouseX, int mouseY) {
         var layout = menu.layout;
         int width = layout.width(),
                 energy = menu.value(2),
@@ -42,8 +55,18 @@ final class PowerPanel {
                     LIGHT,
                     true);
             if (menu.layout.texture().endsWith("fluid")) {
-                gauge(g, 9, 53, 12, 48, menu.data.get(10), 10000, 0xff32a7c6);
-                gauge(g, 191, 53, 12, 48, menu.data.get(11), 10000, 0xffb45339);
+                fluidGauge(
+                        g, 10, 54, 12, 47, menu.data.get(10), 10000, "mhera:coolant", 0xff32a7c6);
+                fluidGauge(
+                        g,
+                        190,
+                        54,
+                        12,
+                        47,
+                        menu.data.get(11),
+                        10000,
+                        "mhera:hot_coolant",
+                        0xffb45339);
             }
         } else if (menu.kind.lowTier() > 0) {
             g.text(Component.translatable("mhera.panel.transform." + status), 95, 29, LIGHT, true);
@@ -54,7 +77,8 @@ final class PowerPanel {
             g.text(Component.literal(energy + " EU"), 121, 55, INK, true);
         } else if (menu.kind == PowerKind.GEO_GENERATOR) {
             bar(g, layout.texture(), 112, 27, 176, 0, 24, 8, energy, capacity);
-            gauge(g, 73, 23, 14, 49, status, 8000, 0x99d36f26);
+            fluidGauge(g, 72, 22, 15, 50, status, 8000, "minecraft:lava", 0x99d36f26);
+            g.blit("guifluidgenerator", 79, 26, 185, 79, 7, 41);
         } else if (menu.kind.trader()) {
             if (menu.guest) {
                 g.text(
@@ -95,15 +119,128 @@ final class PowerPanel {
                         14);
             } else if (menu.kind == PowerKind.TELEPORTER) {
                 g.text(Component.translatable("mhera.panel.teleporter"), width / 2, 40, INK, true);
+            } else if (menu.kind == PowerKind.CREATIVE_GENERATOR) {
+                drawCreativeGenerator(g, status, mouseX, mouseY);
             } else g.text(Component.literal(energy + " EU"), 44, 39, INK, true);
         }
     }
 
-    private static void gauge(
-            PanelCanvas canvas, int x, int y, int w, int h, int n, int max, int color) {
+    static int creativeTierAt(int x, int y) {
+        if (y < CREATIVE_BTN_Y || y >= CREATIVE_BTN_Y + CREATIVE_BTN_H) return -1;
+        for (int i = 0; i < CREATIVE_TIER_NAMES.length; i++) {
+            int bx = CREATIVE_BTN_X + i * CREATIVE_BTN_STRIDE;
+            if (x >= bx && x < bx + CREATIVE_BTN_W) return i;
+        }
+        return -1;
+    }
+
+    static Component creativeTooltip(PowerMenu menu, int x, int y) {
+        if (menu.kind != PowerKind.CREATIVE_GENERATOR) return null;
+        int tierIndex = creativeTierAt(x, y);
+        if (tierIndex < 0) return null;
+        int activeMode = Math.max(0, Math.min(CREATIVE_TIER_NAMES.length - 1, menu.value(12)));
+        int eu = (int) PacketBudget.packetSize(tierIndex + 1);
+        String key =
+                tierIndex == activeMode
+                        ? "mhera.panel.creative_generator.active_tier"
+                        : "mhera.panel.creative_generator.select_tier";
+        return Component.translatable(key, CREATIVE_TIER_NAMES[tierIndex], tierIndex + 1, eu);
+    }
+
+    private static void drawCreativeGenerator(PanelCanvas g, int rawMode, int mouseX, int mouseY) {
+        int active = Math.max(0, Math.min(CREATIVE_TIER_NAMES.length - 1, rawMode));
+        int activeEu = (int) PacketBudget.packetSize(active + 1);
+        // Recessed LCD status plate (14, 18, 148x25)
+        g.fill(14, 18, 162, 43, 0xff181d24);
+        g.fill(15, 19, 161, 42, 0xff121a22);
+        g.fill(15, 19, 161, 20, 0xff22303e);
+        g.fill(15, 19, 16, 42, 0xff22303e);
+        g.fittedText(
+                Component.translatable("mhera.panel.creative_generator.tier_label", active + 1),
+                88,
+                21,
+                142,
+                LCD_SUB);
+        g.fittedText(
+                Component.translatable(
+                        "mhera.panel.creative_generator.output",
+                        CREATIVE_TIER_NAMES[active],
+                        activeEu),
+                88,
+                32,
+                142,
+                LCD);
+
+        int hovered = creativeTierAt(mouseX, mouseY);
+        for (int i = 0; i < CREATIVE_TIER_NAMES.length; i++) {
+            int x0 = CREATIVE_BTN_X + i * CREATIVE_BTN_STRIDE;
+            int y0 = CREATIVE_BTN_Y;
+            int x1 = x0 + CREATIVE_BTN_W;
+            int y1 = y0 + CREATIVE_BTN_H;
+            boolean selected = i == active;
+            boolean isHover = i == hovered;
+            int eu = (int) PacketBudget.packetSize(i + 1);
+
+            g.fill(x0, y0, x1, y1, selected ? 0xff22d3ee : isHover ? 0xffdce4ec : 0xff181d24);
+            if (selected) {
+                g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, isHover ? 0xff223848 : 0xff1b2b38);
+                g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 3, 0xff22d3ee);
+                g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, 0xff12202a);
+                g.fittedText(
+                        Component.literal(CREATIVE_TIER_NAMES[i]),
+                        x0 + CREATIVE_BTN_W / 2,
+                        y0 + 5,
+                        CREATIVE_BTN_W - 4,
+                        LCD);
+                g.fittedText(
+                        Component.literal(Integer.toString(eu)),
+                        x0 + CREATIVE_BTN_W / 2,
+                        y0 + 15,
+                        CREATIVE_BTN_W - 4,
+                        LIGHT);
+            } else {
+                int faceCol = isHover ? 0xffbecad6 : 0xffa6b3c0;
+                int hi = isHover ? 0xffeef4fa : 0xffdce4ec;
+                int sh = isHover ? 0xff6b7a8c : 0xff5a6675;
+                g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, faceCol);
+                g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, hi);
+                g.fill(x0 + 1, y0 + 1, x0 + 2, y1 - 1, hi);
+                g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, sh);
+                g.fill(x1 - 2, y0 + 1, x1 - 1, y1 - 1, sh);
+                g.fittedText(
+                        Component.literal(CREATIVE_TIER_NAMES[i]),
+                        x0 + CREATIVE_BTN_W / 2,
+                        y0 + 5,
+                        CREATIVE_BTN_W - 4,
+                        INK);
+                g.fittedText(
+                        Component.literal(Integer.toString(eu)),
+                        x0 + CREATIVE_BTN_W / 2,
+                        y0 + 15,
+                        CREATIVE_BTN_W - 4,
+                        0xff3b4958);
+            }
+        }
+    }
+
+    private static void fluidGauge(
+            PanelCanvas canvas,
+            int x,
+            int y,
+            int w,
+            int h,
+            int n,
+            int max,
+            String fluidName,
+            int fallbackColor) {
         if (n <= 0 || max <= 0) return;
         int filled = Math.max(1, (int) ((long) Math.min(n, max) * h / max));
-        canvas.fill(x, y + h - filled, x + w, y + h, color);
+        int fluidId = WorkshopPlatform.previewFluidId(fluidName);
+        if (fluidId != 0) {
+            canvas.fluid(fluidId, x, y + h - filled, w, filled);
+        } else {
+            canvas.fill(x, y + h - filled, x + w, y + h, fallbackColor);
+        }
     }
 
     private static void bar(

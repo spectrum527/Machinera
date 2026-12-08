@@ -72,7 +72,7 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
         }
         if (node.spec.kind() == Kind.ITEM_PIPE && !node.cargo.isEmpty()) {
             renderItemCargo(node, partialTick, pose, buffers, light, overlay);
-        } else if (node.spec.kind() == Kind.FLUID_PIPE) {
+        } else if (node.spec.kind() == Kind.FLUID_PIPE || node.spec.kind() == Kind.TANK) {
             renderFluidStream(node, pose, buffers, light, overlay);
         }
     }
@@ -155,16 +155,15 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
         int red = (tint >>> 16) & 0xFF;
         int green = (tint >>> 8) & 0xFF;
         int blue = tint & 0xFF;
-        int fluidLight = Math.max(light, fluid.getFluidType().getLightLevel(stack) << 4);
+        int emissive = fluid.getFluidType().getLightLevel(stack);
+        int fluidLight =
+                emissive > 0
+                        ? (light & 0xFFFF0000) | Math.max(light & 0xFFFF, emissive << 4)
+                        : light;
         VertexConsumer consumer =
                 buffers.getBuffer(RenderType.entityTranslucentCull(TextureAtlas.LOCATION_BLOCKS));
         PoseStack.Pose entry = pose.last();
-        PipeVisuals.emitFluidGeometry(
-                node.getBlockState(),
-                node.spec.size(),
-                fill,
-                gas,
-                node.fluidFlowMask,
+        PipeVisuals.FluidQuadSink sink =
                 (face, x0, y0, z0, x1, y1, z1, flowDir) ->
                         emitQuad(
                                 entry,
@@ -184,7 +183,13 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
                                 blue,
                                 finalAlpha,
                                 fluidLight,
-                                overlay));
+                                overlay);
+        if (node.spec.kind() == Kind.TANK) {
+            PipeVisuals.emitTankFluidGeometry(fill, gas, sink);
+        } else {
+            PipeVisuals.emitFluidGeometry(
+                    node.getBlockState(), node.spec.size(), fill, gas, node.fluidFlowMask, sink);
+        }
     }
 
     private void emitQuad(

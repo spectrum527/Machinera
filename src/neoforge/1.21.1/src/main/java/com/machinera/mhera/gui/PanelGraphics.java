@@ -61,6 +61,7 @@ public final class PanelGraphics {
             }
 
             public void fluid(int id, int x, int y, int width, int height) {
+                if (width <= 0 || height <= 0) return;
                 var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(id);
                 if (fluid == null) return;
                 var appearance =
@@ -68,17 +69,59 @@ public final class PanelGraphics {
                                 .of(fluid);
                 var texture = appearance.getStillTexture();
                 if (texture == null) return;
+                var atlas = net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS;
                 var sprite =
                         net.minecraft.client.Minecraft.getInstance()
-                                .getTextureAtlas(
-                                        net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
+                                .getTextureAtlas(atlas)
                                 .apply(texture);
                 int tint = appearance.getTintColor();
+                if (tint == 0) tint = 0xFFFFFFFF;
                 float red = (tint >> 16 & 255) / 255f,
                         green = (tint >> 8 & 255) / 255f,
                         blue = (tint & 255) / 255f,
-                        alpha = (tint >>> 24) / 255f;
-                g.blit(left + x, top + y, 0, width, height, sprite, red, green, blue, alpha);
+                        alpha = (tint >>> 24) == 0 ? 1f : (tint >>> 24) / 255f;
+                com.mojang.blaze3d.systems.RenderSystem.setShader(
+                        net.minecraft.client.renderer.GameRenderer::getPositionTexColorShader);
+                com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, atlas);
+                com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+                var matrix = g.pose().last().pose();
+                var builder =
+                        com.mojang.blaze3d.vertex.Tesselator.getInstance()
+                                .begin(
+                                        com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,
+                                        com.mojang.blaze3d.vertex.DefaultVertexFormat
+                                                .POSITION_TEX_COLOR);
+                float u0 = sprite.getU0();
+                float uSpan = sprite.getU1() - u0;
+                float v0 = sprite.getV0();
+                float v1 = sprite.getV1();
+                float vSpan = v1 - v0;
+                int bottom = top + y + height;
+                for (int dy = 0; dy < height; dy += 16) {
+                    int tileH = Math.min(16, height - dy);
+                    float y1 = bottom - dy;
+                    float y0 = y1 - tileH;
+                    float tv0 = v1 - vSpan * (tileH / 16f);
+                    for (int dx = 0; dx < width; dx += 16) {
+                        int tileW = Math.min(16, width - dx);
+                        float x0 = left + x + dx;
+                        float x1 = x0 + tileW;
+                        float tu1 = u0 + uSpan * (tileW / 16f);
+                        builder.addVertex(matrix, x0, y1, 0f)
+                                .setUv(u0, v1)
+                                .setColor(red, green, blue, alpha);
+                        builder.addVertex(matrix, x1, y1, 0f)
+                                .setUv(tu1, v1)
+                                .setColor(red, green, blue, alpha);
+                        builder.addVertex(matrix, x1, y0, 0f)
+                                .setUv(tu1, tv0)
+                                .setColor(red, green, blue, alpha);
+                        builder.addVertex(matrix, x0, y0, 0f)
+                                .setUv(u0, tv0)
+                                .setColor(red, green, blue, alpha);
+                    }
+                }
+                com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(builder.buildOrThrow());
             }
 
             public void fill(int x, int y, int right, int bottom, int colour) {
