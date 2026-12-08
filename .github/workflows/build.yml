@@ -3,8 +3,27 @@ on:
   push:
     branches: [main]
     tags: ['v*']
-  pull_request: {}
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'AGENTS.md'
+      - 'AGENT-GUIDE.md'
+      - 'decisions.md'
+      - 'docs/**'
+      - '.github/pull_request_template.md'
+  pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'AGENTS.md'
+      - 'AGENT-GUIDE.md'
+      - 'decisions.md'
+      - 'docs/**'
+      - '.github/pull_request_template.md'
   workflow_dispatch: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') && github.event_name != 'workflow_dispatch' }}
 permissions:
   contents: read
 jobs:
@@ -22,8 +41,11 @@ jobs:
       - name: Verify wrapper checksum
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+          gradle-home-cache-strict-match: true
       - name: Run common build, import isolation, asset isolation and Spotless
-        run: ./gradlew checkCommonImports checkAssetIsolation spotlessCheck :common:build --console=plain
+        run: python3 tools/qa/retry_gradle.py -- ./gradlew checkCommonImports checkAssetIsolation spotlessCheck :common:build --console=plain
       - name: Test the production JAR comparison
         run: python3 -m unittest discover -s src/test -p test_runtime_jar.py
       - name: Test installed release JAR discovery
@@ -54,8 +76,13 @@ jobs:
       - name: Verify wrapper checksum
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          gradle-home-cache-strict-match: true
+          gradle-home-cache-excludes: |
+            caches/build-cache-*
       - name: Build target and verify JAR contract
-        run: ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
+        run: python3 tools/qa/retry_gradle.py -- ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
       - name: Run 1.21.1 GameTests
         if: matrix.target == '1.21.1'
         timeout-minutes: 10
@@ -160,8 +187,13 @@ jobs:
       - name: Verify wrapper checksum
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          gradle-home-cache-strict-match: true
+          gradle-home-cache-excludes: |
+            caches/build-cache-*
       - name: Build Forge 1.19.2 production JAR and verify contracts
-        run: ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
+        run: python3 tools/qa/retry_gradle.py -- ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
       - name: Prepare Forge 1.19.2 QA server launch and fixture JAR
         run: ./gradlew :forge:1.19.2:prepareQaWorld :forge:1.19.2:reobfQaFixtureJar --console=plain
       - name: Run Forge 1.19.2 GameTests and cross-JVM world restart
@@ -242,8 +274,14 @@ jobs:
       - name: Verify wrapper checksum
         run: sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          gradle-home-cache-strict-match: true
+          gradle-home-cache-excludes: |
+            caches/build-cache-*
       - name: Build Forge 1.20.1 production JAR, run unit tests, and verify contracts
         run: >-
+          python3 tools/qa/retry_gradle.py --
           ./gradlew :forge:1.20.1:build :forge:1.20.1:reobfJar :forge:1.20.1:test
           :test:test -Pmhera.testTarget=1.20.1 --console=plain
       - name: Run Forge 1.20.1 dedicated server smoke
