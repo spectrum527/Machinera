@@ -1,7 +1,6 @@
 package com.machinera.mhera.industrial;
 
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,11 +11,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -68,26 +65,6 @@ public final class ChemicalPoolPlatform {
         MENUS.register(modBus);
         ChemicalPoolNative.capabilities(modBus);
         ChemicalPoolNative.installDatapackLoader(gameBus);
-        gameBus.addListener(
-                ItemTooltipEvent.class,
-                event -> appendUpgradeTooltip(event.getItemStack(), event.getToolTip()));
-    }
-
-    static void appendUpgradeTooltip(ItemStack stack, List<Component> tooltip) {
-        if (stack.isEmpty()) return;
-        String key =
-                switch (WorkshopPlatform.itemId(stack)) {
-                    case "mhera:fluid_tank_expansion_upgrade" ->
-                            "tooltip.mhera.fluid_tank_expansion_upgrade";
-                    case "mhera:item_tray_upgrade" -> "tooltip.mhera.item_tray_upgrade";
-                    case "mhera:rapid_reaction_upgrade" -> "tooltip.mhera.rapid_reaction_upgrade";
-                    case "mhera:magnetic_stirring_upgrade" ->
-                            "tooltip.mhera.magnetic_stirring_upgrade";
-                    default -> "";
-                };
-        if (!key.isEmpty()) {
-            tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
-        }
     }
 
     /** Block entity type for the Chemical Reaction Pool. */

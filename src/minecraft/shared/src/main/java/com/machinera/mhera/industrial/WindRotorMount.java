@@ -119,12 +119,6 @@ final class WindRotorMount {
         tooltip.add(
                 Component.translatable("tooltip.mhera.rotor.max_safe_wind", spec.maxSafeWind())
                         .withStyle(ChatFormatting.DARK_AQUA));
-        tooltip.add(
-                Component.translatable(
-                                spec.waterAllowed()
-                                        ? "tooltip.mhera.rotor.water_allowed"
-                                        : "tooltip.mhera.rotor.wind_only")
-                        .withStyle(ChatFormatting.DARK_GRAY));
     }
 
     static Map<String, Integer> ratings() {

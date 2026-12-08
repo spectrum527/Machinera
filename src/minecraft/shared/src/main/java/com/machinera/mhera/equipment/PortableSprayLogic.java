@@ -314,10 +314,9 @@ public final class PortableSprayLogic {
         return agent != null ? agent.particleColorRgb() : 0xB8E050;
     }
 
-    /** Appends localized fluid contents, filling hints, and effect descriptions to a tooltip. */
+    /** Appends current fluid tank state to the item tooltip. */
     public static void appendTooltip(SprayKind kind, ItemStack stack, Consumer<Component> tooltip) {
         int amount = SprayPlatform.fluidAmount(stack);
-        String fluidId = SprayPlatform.fluidId(stack);
         Component fluidName = SprayPlatform.fluidDisplayName(stack);
         if (amount > 0 && fluidName != null) {
             tooltip.accept(
@@ -328,43 +327,6 @@ public final class PortableSprayLogic {
             tooltip.accept(
                     Component.translatable("tooltip.mhera.spray.empty", CAPACITY_MB)
                             .withStyle(ChatFormatting.GRAY));
-            tooltip.accept(
-                    Component.translatable("tooltip.mhera.spray.fill_hint")
-                            .withStyle(ChatFormatting.DARK_GRAY));
-        }
-
-        if (kind == SprayKind.FLAMETHROWER) {
-            tooltip.accept(
-                    Component.translatable("tooltip.mhera.spray.flamethrower.desc")
-                            .withStyle(ChatFormatting.GOLD));
-            if (amount <= 0) {
-                tooltip.accept(
-                        Component.translatable("tooltip.mhera.spray.flamethrower.fuel_hint")
-                                .withStyle(ChatFormatting.DARK_GRAY));
-            }
-            return;
-        }
-
-        tooltip.accept(
-                Component.translatable("tooltip.mhera.spray.chemical.desc")
-                        .withStyle(ChatFormatting.GREEN));
-        if (amount <= 0) {
-            tooltip.accept(
-                    Component.translatable("tooltip.mhera.spray.chemical.agent_hint")
-                            .withStyle(ChatFormatting.DARK_GRAY));
-            return;
-        }
-        ChemicalSprayAgent agent =
-                PortableSprayRegistry.findChemicalAgent(
-                        fluidId, tag -> SprayPlatform.fluidTagged(fluidId, tag));
-        if (agent != null) {
-            String effectKey =
-                    switch (agent.effectMode()) {
-                        case POISON_OR_WEAKNESS -> "tooltip.mhera.spray.chemical.effect.chlorine";
-                        case BLINDNESS -> "tooltip.mhera.spray.chemical.effect.caustic";
-                        case NONE -> "tooltip.mhera.spray.chemical.effect.generic";
-                    };
-            tooltip.accept(Component.translatable(effectKey).withStyle(ChatFormatting.YELLOW));
         }
     }
 

@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -20,13 +19,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
@@ -102,26 +99,6 @@ public final class ChemicalPoolPlatform {
                         event.addListener(
                                 (ResourceManagerReloadListener)
                                         ChemicalPoolPlatform::reloadRecipes));
-        gameBus.addListener(
-                (ItemTooltipEvent event) ->
-                        appendUpgradeTooltip(event.getItemStack(), event.getToolTip()));
-    }
-
-    private static void appendUpgradeTooltip(ItemStack stack, List<Component> tooltip) {
-        if (stack.isEmpty()) return;
-        String key =
-                switch (WorkshopPlatform.itemId(stack)) {
-                    case "mhera:fluid_tank_expansion_upgrade" ->
-                            "tooltip.mhera.fluid_tank_expansion_upgrade";
-                    case "mhera:item_tray_upgrade" -> "tooltip.mhera.item_tray_upgrade";
-                    case "mhera:rapid_reaction_upgrade" -> "tooltip.mhera.rapid_reaction_upgrade";
-                    case "mhera:magnetic_stirring_upgrade" ->
-                            "tooltip.mhera.magnetic_stirring_upgrade";
-                    default -> "";
-                };
-        if (!key.isEmpty()) {
-            tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
-        }
     }
 
     private static void reloadRecipes(ResourceManager manager) {
