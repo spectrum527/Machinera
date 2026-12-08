@@ -68,7 +68,8 @@ final class MachineSideChecks {
         for (var facing : Direction.values()) {
             level.setBlockAndUpdate(
                     pos, level.getBlockState(pos).setValue(BlockStateProperties.FACING, facing));
-            var right = facing.getAxis().isVertical() ? Direction.EAST : facing.getClockWise();
+            var right =
+                    facing.getAxis().isVertical() ? Direction.WEST : facing.getCounterClockWise();
             var left = right.getOpposite();
             require(
                     MachineAccess.front(storage) == facing

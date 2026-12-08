@@ -51,7 +51,8 @@ public final class MachineAccess {
     }
 
     /**
-     * Resolves Up, Down, Left, Right, Front, Back. Vertical machines retain east as their right.
+     * Resolves Up, Down, Left, Right, Front, Back as viewed from in front of the machine. Vertical
+     * machines retain west as their right (east as their left).
      */
     public static Direction worldSide(Direction front, int localFace) {
         Direction up =
@@ -60,7 +61,8 @@ public final class MachineAccess {
                     case DOWN -> Direction.NORTH;
                     default -> Direction.UP;
                 };
-        Direction right = front.getAxis().isVertical() ? Direction.EAST : front.getClockWise();
+        Direction right =
+                front.getAxis().isVertical() ? Direction.WEST : front.getCounterClockWise();
         return switch (localFace) {
             case 0 -> up;
             case 1 -> up.getOpposite();
