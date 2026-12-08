@@ -1,4 +1,4 @@
-<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> 机电纪元 (Machinera)</h1>
+<h1><img src="assets/brand/icon.png" width="56" height="56" align="absmiddle" alt=""> 机电纪元 (Machinera)</h1>
 
 **简体中文** · [English](README.en.md)
 
@@ -8,15 +8,15 @@
 
 ## 下载与安装
 
-**当前正式版为 3.0.0「化工纪元」（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
+**当前正式版为 3.0.1「化工纪元」（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
 
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.1.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.1.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.1.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.1.jar` |
 
 游玩的整体思路从寻找橡胶树、搭建第一台火力发电机与基础机器开始。详细起步路线、接线示例与进阶产线请参阅 [玩家指南与入门教程](docs/first-playable.md)；搭配同生态的 **百科纪元 (Wikiera)** 还可在游戏内直接浏览全套图文词条与合成配方。
 
@@ -36,9 +36,10 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 | [环保纪元 (Ecolera)](https://github.com/Alexme9125/Ecolera) | 承接经典工业 2 高级太阳能附属的玩法，并加入自创的高级清洁能源玩法 | 正常维护 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
 | [冒险纪元 (Advera)](https://github.com/spectrum527/Advera) | 与各大冒险模组联动，让工业参与冒险模组的发展过程 | 基本可玩 |
+| [计算纪元 (Computera)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | 可编程计算机集群、终端脚本自动化与网络物流（当前仅支持 NeoForge 26.1.2） | 基本可玩 |
 | [百科纪元 (Wikiera)](https://github.com/spectrum527/Wikiera) | 为机电纪元及所有现有附属模组提供游戏内百科全书 | 正常维护 |
 
-**注：**“基本可玩”的进度落后于“正常维护”，意味着数值平衡或部分机制尚不完善，游玩时可能遇到流程不够流畅等问题。
+**注：**“基本可玩”的进度落后于“正常维护”，意味着数值平衡或部分机制尚不完善，游玩时可能遇到流程不够流畅等问题。上述分布于 `spectrum527`、`Alexme9125` 与 `MongolslingoNavy` 账号下的纪元生态仓库均由同一作者与维护团队（Alex9125 / Era Ecosystem）统一维护。
 
 ## 开源协议与声明
 

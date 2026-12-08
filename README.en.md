@@ -1,4 +1,4 @@
-<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> Machinera (机电纪元)</h1>
+<h1><img src="assets/brand/icon.png" width="56" height="56" align="absmiddle" alt=""> Machinera (机电纪元)</h1>
 
 [简体中文](README.md) · **English**
 
@@ -8,15 +8,15 @@
 
 ## Download and install
 
-**The current stable release is 3.0.0 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
+**The current stable release is 3.0.1 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.0.1.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.0.1.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.0.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.0.1.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.0.1.jar` |
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
@@ -32,13 +32,14 @@ Machinera (`mhera`) provides the industrial and EU energy foundation for these a
 | --- | --- | --- |
 | [Monetera (`mnera`)](https://github.com/Alexme9125/Monetera) | Original business management and strategy gameplay, including industrial minting, banking, and a dynamic economy | Basically playable |
 | [Transitera (`trera`)](https://github.com/spectrum527/Transitera) | Original entity-based logistics, including automated cargo ships and electric cargo drones | Basically playable |
-| 农厨纪元 (farming and kitchen) | Central-kitchen production lines for prepared dishes, with Farmer's Delight integration | In development |
+| Agro-Culinary Era (farming and kitchen) | Central-kitchen production lines for prepared dishes, with Farmer's Delight integration | In development |
 | [Ecolera (`ecera`)](https://github.com/Alexme9125/Ecolera) | Advanced solar gameplay inspired by the classic IndustrialCraft² add-on, plus original advanced clean-energy systems | Actively maintained |
-| 动力纪元 (power) | Integration with the Create mod | Planned |
-| [Advera (`avera`)](https://github.com/spectrum527/Advera) | Integrates industry into progression through adventure mods | Planned |
+| Kinetics Era (rotational power) | Integration with the Create mod | Planned |
+| [Advera (`avera`)](https://github.com/spectrum527/Advera) | Integrates industry into progression through adventure mods | Basically playable |
+| [Computera (`cpera`)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | Programmable computer clusters, scripted automation, and network logistics (currently NeoForge 26.1.2 only) | Basically playable |
 | [Wikiera (`wikiera`)](https://github.com/spectrum527/Wikiera) | An in-game encyclopedia for Machinera and all existing add-ons | Actively maintained |
 
-**Note:** “Basically playable” indicates an earlier stage than “actively maintained”: balancing or some mechanics are still incomplete, and gameplay may not yet be smooth.
+**Note:** “Basically playable” indicates an earlier stage than “actively maintained”: balancing or some mechanics are still incomplete, and gameplay may not yet be smooth. All Era Ecosystem repositories hosted across the `spectrum527`, `Alexme9125`, and `MongolslingoNavy` GitHub accounts are authored and maintained by the same maintainer team (Alex9125 / Era Ecosystem).
 
 ## License and notice
 

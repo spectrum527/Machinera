@@ -123,7 +123,8 @@ tasks.named('jar', Jar) {
     from project(':common').sourceSets.main.output
     manifest { attributes 'MixinConfigs': 'mhera.mixins.json' }
     inputs.file(rootProject.file('NOTICE.md'))
-    from rootProject.files('LICENSE', 'COPYING', 'LICENSE-ASSETS', 'NOTICE.md')
+    inputs.file(rootProject.file('assets/brand/logo.png'))
+    from rootProject.files('LICENSE', 'COPYING', 'LICENSE-ASSETS', 'NOTICE.md', 'assets/brand/logo.png')
 }
 
 tasks.register('runPackagedSmoke', Exec) {

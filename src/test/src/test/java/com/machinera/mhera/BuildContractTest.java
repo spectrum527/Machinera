@@ -58,7 +58,11 @@ class BuildContractTest {
                 assertTrue(
                         text.contains("version=\"" + requiredProperty("mhera.modVersion") + "\""),
                         platform.target());
-                assertTrue(text.contains("displayName=\"Machinera\""), platform.target());
+                assertTrue(text.contains("displayName=\"Machinera (机电纪元)\""), platform.target());
+                assertTrue(text.contains("authors=\"Alex9125\""), platform.target());
+                assertTrue(text.contains("logoFile=\"logo.png\""), platform.target());
+                assertTrue(text.contains("logoBlur=false"), platform.target());
+                assertNotNull(jar.getJarEntry("logo.png"), platform.target() + ": logo.png");
                 assertTrue(
                         text.contains("displayURL=\"https://github.com/spectrum527/Machinera\""),
                         platform.target());
@@ -70,7 +74,7 @@ class BuildContractTest {
                 var dependencies = dependencies(text, platform.target());
                 var expectedMcRange =
                         "1.20.1".equals(platform.target())
-                                ? "[1.20.1,1.21)"
+                                ? "[1.20.1,1.20.2)"
                                 : "[" + platform.target() + "]";
                 assertDependency(
                         dependencies,

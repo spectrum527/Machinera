@@ -5,9 +5,11 @@ issueTrackerURL="https://github.com/spectrum527/Machinera/issues"
 [[mods]]
 modId="mhera"
 version="${version}"
-displayName="Machinera"
+displayName="Machinera (机电纪元)"
 displayURL="https://github.com/spectrum527/Machinera"
-authors="Machinera Contributors"
+logoFile="logo.png"
+logoBlur=false
+authors="Alex9125"
 description="Machinera (机电纪元) — an independent electromechanical industrial mod (core of the Era tech ecosystem) featuring EU power networks, machines, logistics, and nuclear technology."
 
 [[dependencies.mhera]]

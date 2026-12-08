@@ -1808,6 +1808,8 @@
 | resource_path | status | author | license | source | date |
 | --- | --- | --- | --- | --- | --- |
 | `assets/brand/icon.jpg` | new | 项目作者 | 仅供本项目标识使用 | 用户提供的图标原图，SHA-256 `1339c4e395cc5a62207c869df3eb6b197e630dc9b97da2b63e099f8ad0668d44` | 2026-11-21 |
+| `assets/brand/icon.png` | new | 项目作者 | 仅供本项目标识使用 | 由 `assets/brand/icon.jpg` 导出的 512×512 透明圆角 PNG 商店图标，SHA-256 `d1038e7caefd33fd212be8e90080d6ff7e099b8341b7c73cdfd56857c3edf373` | 2026-12-08 |
+| `assets/brand/logo.png` | new | 项目作者 | 仅供本项目标识使用 | 由 `assets/brand/icon.jpg` 导出的 128×128 透明圆角 PNG 模组列表图标，SHA-256 `a58cafb354da421e3b21e8b2ee11f809d3a01cfb7aaeeebf899ae3ff5f0f9a34` | 2026-12-08 |
 | `assets/brand/cover.jpg` | new | 项目作者 | 仅供本项目标识使用 | 项目作者于 2026-11-21 提供封面原图，ImageGen 更新右侧项目名称。SHA-256 `50ab1bae1b6239d7b65f49647604a6f5ae0a6870a1c0552891fe43953bbc9711` | 2026-11-28 |
 
 ## 1.0.6 管道抽吸嘴与注入嘴
