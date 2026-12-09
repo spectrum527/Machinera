@@ -37,6 +37,68 @@ dependencies {
     compileOnly("maven.modrinth:${versions.emiSlug}:${versions.emi}") { transitive = false }
 }
 
+// Optional Wikiera SPI compileOnly dependency (com.wikiera.core.api.* & com.wikiera.core.model.*).
+// Compiled on demand from sibling WikiEra sources; never bundled into any Machinera distribution JAR.
+def explicitWikieraJarPath = providers.gradleProperty('wikiera_common_jar')
+        .orElse(providers.environmentVariable('MHERA_WIKIERA_COMMON_JAR'))
+        .orNull
+def wikieraSrcDir = new File(rootProject.projectDir, '../WikiEra/src/common/src/main/java').canonicalFile
+def wikieraLibsDir = new File(rootProject.projectDir, '../WikiEra/src/common/build/libs').canonicalFile
+
+if (explicitWikieraJarPath != null && !explicitWikieraJarPath.trim().isEmpty()) {
+    def explicitWikieraJar = rootProject.file(explicitWikieraJarPath.trim())
+    if (!explicitWikieraJar.isFile()) {
+        throw new GradleException("Configured wikiera_common_jar not found: ${explicitWikieraJar.absolutePath}")
+    }
+    ext.hasWikieraCompat = true
+    dependencies {
+        compileOnly files(explicitWikieraJar)
+    }
+} else if (new File(wikieraSrcDir, 'com/wikiera/core/api/EraRecipeProvider.java').isFile()) {
+    ext.hasWikieraCompat = true
+    def wikieraClassesDir = layout.buildDirectory.dir('wikiera-api/classes')
+    def compileWikieraSpiApi = tasks.register('compileWikieraSpiApi', JavaCompile) {
+        group = 'build'
+        description = 'Compiles sibling Wikiera SPI API interfaces/records into a compileOnly JAR (never bundled).'
+        source = fileTree(wikieraSrcDir) {
+            include 'com/wikiera/core/api/**/*.java'
+            include 'com/wikiera/core/model/**/*.java'
+        }
+        classpath = files()
+        destinationDirectory.set(wikieraClassesDir)
+        options.encoding = 'UTF-8'
+        options.release.set(17)
+    }
+    def wikieraSpiApiJar = tasks.register('wikieraSpiApiJar', Jar) {
+        group = 'build'
+        description = 'Packages compiled Wikiera SPI API classes into a compileOnly JAR (never bundled).'
+        dependsOn compileWikieraSpiApi
+        archiveFileName.set('wikiera-spi-api.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('wikiera-api'))
+        from(wikieraClassesDir)
+    }
+    dependencies {
+        compileOnly files(wikieraSpiApiJar)
+    }
+} else {
+    def prebuiltWikieraJars = wikieraLibsDir.isDirectory()
+            ? (wikieraLibsDir.listFiles()?.findAll { it.isFile() && it.name ==~ /common-.*\.jar/ }?.sort { it.name } ?: [])
+            : []
+    if (!prebuiltWikieraJars.isEmpty()) {
+        ext.hasWikieraCompat = true
+        dependencies {
+            compileOnly files(prebuiltWikieraJars.last())
+        }
+    } else {
+        ext.hasWikieraCompat = false
+        sourceSets.main.java.exclude('com/machinera/mhera/compat/wikiera/**')
+        tasks.named('processResources') {
+            exclude 'META-INF/services/com.wikiera.core.api.EraRecipeProvider'
+        }
+        logger.info('Wikiera SPI sources/JAR not found; hasWikieraCompat=false')
+    }
+}
+
 ext.compatMode = providers.gradleProperty('mhera.compat.mode').getOrElse('both')
 ext.compatModFiles = { String target ->
     def prefixes = [none: [], top: ['theoneprobe', 'the-one-probe'], curios: ['curios'],

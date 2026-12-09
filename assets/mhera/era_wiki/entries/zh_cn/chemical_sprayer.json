@@ -72,14 +72,20 @@
             [
               "§<link;mhera:chlorine#overview;氯气>",
               "10 mB/t / 8.5 格",
-              "6.0 法术伤害 ＋ 中毒 II（6 秒；免疫中毒目标自动转为虚弱 II）",
+              "7.5 法术伤害 ＋ 中毒 II（6 秒；免疫中毒目标自动转为虚弱 II）",
               "完全免疫伤害与全部状态效果（0% 伤害）"
             ],
             [
               "§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>",
               "12 mB/t / 8.0 格",
-              "3.5 物理 ＋ 3.5 法术混合腐蚀伤害 ＋ 失明（3 秒）；每次伤害判定扣除皮革/皮毛类盔甲 20 点耐久",
+              "4.5 物理 ＋ 4.5 法术混合腐蚀伤害 ＋ 失明（3 秒）；每次伤害判定扣除皮革/皮毛类盔甲 20 点耐久",
               "混合伤害降至 25%，且免疫失明"
+            ],
+            [
+              "不稳定魔力流体（安装冒险纪元时启用）",
+              "16 mB/t / 8.0 格",
+              "10.5 法术伤害，滞留紫雾云（半径 2.5 格，持续 40 刻），无额外负面状态与护甲腐蚀",
+              "伤害降至 20%"
             ]
           ]
         },
@@ -89,7 +95,7 @@
         },
         {
           "type": "paragraph",
-          "text": "有效防护套装包括完整四件套§<link;mhera:hazmat_chestplate#overview;防化服>（含橡胶靴）、四件均有电量的§<link;mhera:nano_chestplate#overview;纳米盔甲>和§<link;mhera:quantum_chestplate#overview;量子盔甲>，以及附属模组中实现等效防护等级的完整套装。"
+          "text": "有效防护套装包括完整四件套§<link;mhera:hazmat_chestplate#overview;防化服>（含橡胶靴）、四件均有电量的§<link;mhera:nano_chestplate#overview;纳米盔甲>和§<link;mhera:quantum_chestplate#overview;量子盔甲>，以及附属模组中实现等效防护等级的完整套装。如需在固定区域以更低流体消耗持续布防，可使用§<link;mhera:fluid_spreader#overview;流体散布机>。"
         }
       ]
     }

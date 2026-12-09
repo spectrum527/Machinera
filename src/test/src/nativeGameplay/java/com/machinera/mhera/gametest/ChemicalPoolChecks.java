@@ -101,7 +101,7 @@ final class ChemicalPoolChecks {
 
     private void setupStandaloneWrite(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
-        check("chem-builtin-21-loaded", ChemicalReactionRecipes.all().size() == 21);
+        check("chem-builtin-23-loaded", ChemicalReactionRecipes.all().size() == 23);
 
         // Scene 1: Real EU power line (Generator -> Insulated Copper Cable -> Chemical Reaction
         // Pool)
@@ -158,9 +158,9 @@ final class ChemicalPoolChecks {
         selectRecipe(level, player, M_POOL_RAPID, 0, "mhera:chemical_reaction/cobblestone");
         selectRecipe(level, player, M_POOL_RAPID, 1, "mhera:chemical_reaction/stone_dust");
 
-        // Scene 3: Fluid Tank Expansion Upgrade (3-fluid gate + removal safety lock)
-        placePool(level, player, M_POOL_FLUID_EXP, Direction.NORTH);
-        pool(level, M_POOL_FLUID_EXP).receive(16_000);
+        // Scene 3: Fluid Tank Expansion Upgrade on Heated Pool (3-fluid gate + removal safety lock)
+        placeHeatedPool(level, player, M_POOL_FLUID_EXP, Direction.NORTH);
+        pool(level, M_POOL_FLUID_EXP).receive(32_000);
         NativeTransferAccess.fillAny(
                 level, M_POOL_FLUID_EXP, Direction.UP, fluidStack("mhera:biomass", 1000), false);
         NativeTransferAccess.fillAny(
@@ -199,9 +199,9 @@ final class ChemicalPoolChecks {
                 0,
                 "mhera:chemical_reaction/catalytic_biogas_cracking");
 
-        // Scene 4: Item Tray Upgrade (5-in / 6-out Slag Leaching)
-        placePool(level, player, M_POOL_ITEM_TRAY, Direction.NORTH);
-        pool(level, M_POOL_ITEM_TRAY).receive(16_000);
+        // Scene 4: Item Tray Upgrade on Heated Pool (5-in / 6-out Slag Leaching)
+        placeHeatedPool(level, player, M_POOL_ITEM_TRAY, Direction.NORTH);
+        pool(level, M_POOL_ITEM_TRAY).receive(32_000);
         var trayMenu = openMenu(level, player, M_POOL_ITEM_TRAY);
         check("chem-tray-slot4-locked-initially", !trayMenu.getSlot(4).isActive());
         check("chem-tray-slot10-locked-initially", !trayMenu.getSlot(10).isActive());
@@ -297,8 +297,8 @@ final class ChemicalPoolChecks {
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         check("ecolera-mod-loaded", ModList.get().isLoaded("ecera"));
         check(
-                "ecolera-36-recipes-loaded",
-                ChemicalReactionRecipes.all().size() == 36
+                "ecolera-38-recipes-loaded",
+                ChemicalReactionRecipes.all().size() == 38
                         && ChemicalReactionRecipes.byId(
                                         "ecera:chemical_reaction/sabatier_methanation")
                                 != null
@@ -592,7 +592,7 @@ final class ChemicalPoolChecks {
         int fertOut = countOutputItem(level, player, M_POOL_FLUID_EXP, item("mhera:fertilizer"));
         check(
                 "chem-fluid-exp-3out-produced",
-                biogasOut >= 800 && hotWaterOut >= 200 && creosoteOut >= 100 && fertOut >= 1);
+                biogasOut >= 3800 && hotWaterOut >= 200 && creosoteOut >= 400 && fertOut >= 2);
         var fluidMenu = openMenu(level, player, M_POOL_FLUID_EXP);
         // Non-trivial passive extraction routing check on M_POOL_FLUID_EXP (biogas + hot_water +
         // creosote sitting in tanks!):
@@ -989,6 +989,14 @@ final class ChemicalPoolChecks {
     private static void placePool(
             ServerLevel level, FakePlayer player, BlockPos pos, Direction facing) {
         NativeGameplayFixture.place(level, player, "chemical_reaction_pool", pos);
+        level.setBlockAndUpdate(
+                pos,
+                level.getBlockState(pos).setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+    }
+
+    private static void placeHeatedPool(
+            ServerLevel level, FakePlayer player, BlockPos pos, Direction facing) {
+        NativeGameplayFixture.place(level, player, "heated_chemical_reaction_pool", pos);
         level.setBlockAndUpdate(
                 pos,
                 level.getBlockState(pos).setValue(BlockStateProperties.HORIZONTAL_FACING, facing));

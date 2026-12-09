@@ -1,0 +1,60 @@
+{
+  "id": "fertilizer_slurry",
+  "category": "fluids_cells",
+  "order": 168,
+  "title": "Fertilizer Slurry",
+  "summary": "Liquid fertilizer blended from solid Fertilizer and Water in the Chemical Reaction Pool; pipes directly into the Crop-Matron at 200 mB per dose.",
+  "icon": "mhera:fertilizer_slurry_cell",
+  "tags": [
+    "fertilizer slurry",
+    "fertilizer",
+    "chemical reaction pool",
+    "crop-matron"
+  ],
+  "item_bindings": [
+    "mhera:fertilizer_slurry_cell",
+    "mhera:fertilizer_slurry_bucket",
+    "mhera:fertilizer_slurry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation and efficiency",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fertilizer_slurry_cell> holds liquid Fertilizer Slurry blended in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 4 §<link;mhera:fertilizer#overview;Fertilizer> (any #c:fertilizers) and 1,000 mB Water (100 ticks, 8 EU/t -> 1,000 mB Fertilizer Slurry)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside a §<link;mhera:cropmatron#overview;Crop-Matron>, each fertilizing cycle consumes 200 mB of Fertilizer Slurry (+100 nutrients)—giving 5 doses per 4 solid Fertilizer without drawing from the irrigation water tank. Cells and buckets can also be right-clicked directly onto crops."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Containers",
+              "§<item;mhera:fertilizer_slurry_cell>, §<item;mhera:fertilizer_slurry_bucket>"
+            ],
+            [
+              "Crop-Matron cost",
+              "200 mB + 10 EU per operation"
+            ],
+            [
+              "Fluid tag",
+              "#c:fertilizer_slurry (#forge:fertilizer_slurry on 1.19.2)"
+            ],
+            [
+              "Container volume",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

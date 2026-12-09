@@ -1,6 +1,7 @@
 package com.machinera.mhera.equipment;
 
 import com.machinera.mhera.audio.IndustrialSounds;
+import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.PortableSprayRegistry.ChemicalSprayAgent;
 import com.machinera.mhera.content.PortableSprayRegistry.FlammableSprayFuel;
@@ -8,6 +9,8 @@ import com.machinera.mhera.content.PortableSprayRegistry.SprayEffectMode;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -207,6 +210,52 @@ public final class PortableSprayLogic {
 
         if (usedTicks % CHEMICAL_DAMAGE_INTERVAL == 0) {
             applyChemicalConeDamage(level, user, aim, agent);
+        }
+    }
+
+    /**
+     * Emits one server tick of stationary chemical dispersion from a Fluid Spreader nozzle:
+     * directional gas/mist plume particles, periodic lingering cloud refresh, and soft spray audio.
+     */
+    public static void emitBlockChemicalDispersion(
+            ServerLevel level,
+            BlockPos pos,
+            Direction facing,
+            double clearRange,
+            boolean hitWall,
+            ChemicalSprayAgent agent,
+            boolean atomizing,
+            long gameTime) {
+        if (level == null || pos == null || facing == null || agent == null) {
+            return;
+        }
+        Vec3 forward = new Vec3(facing.getStepX(), facing.getStepY(), facing.getStepZ());
+        Vec3 nozzle = Vec3.atCenterOf(pos).add(forward.scale(0.55));
+        double effectiveRange =
+                Math.max(0.4, Math.min(clearRange, FluidSpreaderLogic.MAX_SPREAD_RANGE));
+        AimFrame aim = AimFrame.fromAxis(nozzle, forward, effectiveRange);
+        emitSpreaderParticles(level, aim, agent, effectiveRange, atomizing);
+
+        if (Math.floorMod(gameTime, FluidSpreaderLogic.SOUND_INTERVAL_TICKS) == 0) {
+            IndustrialSounds.play(
+                    level, pos, "item.chemical_sprayer.spray", 0.35F, atomizing ? 1.15F : 0.92F);
+        }
+
+        if (Math.floorMod(gameTime, FluidSpreaderLogic.CLOUD_REFRESH_INTERVAL_TICKS) == 0) {
+            double cloudDist = FluidSpreaderLogic.cloudDistance(effectiveRange, hitWall);
+            if (cloudDist > 0.0) {
+                Vec3 cloudCenter = nozzle.add(forward.scale(cloudDist));
+                int duration =
+                        agent.cloudDurationTicks() > 0
+                                ? agent.cloudDurationTicks()
+                                : FluidSpreaderLogic.FALLBACK_CLOUD_DURATION_TICKS;
+                double radius =
+                        agent.cloudRadius() > 0.0
+                                ? agent.cloudRadius()
+                                : FluidSpreaderLogic.FALLBACK_CLOUD_RADIUS;
+                ChemicalCloudManager.spawnOrRefresh(
+                        level, cloudCenter, agent, null, duration, radius);
+            }
         }
     }
 
@@ -527,6 +576,69 @@ public final class PortableSprayLogic {
         }
     }
 
+    private static void emitSpreaderParticles(
+            ServerLevel level,
+            AimFrame aim,
+            ChemicalSprayAgent agent,
+            double effectiveRange,
+            boolean atomizing) {
+        RandomSource random = level.getRandom();
+        double tanHalf = Math.tan(Math.toRadians(atomizing ? 30.0 : 34.0));
+        double jetScale = Math.min(1.0, effectiveRange / FluidSpreaderLogic.MAX_SPREAD_RANGE);
+        for (int i = 0; i < 6; i++) {
+            double dist = effectiveRange * (0.08 + random.nextDouble() * 0.82);
+            Vec3 pos = aim.pointInCone(aim.eye, dist, tanHalf * 0.9, random);
+            float scale = (atomizing ? 1.35F : 1.55F) + random.nextFloat() * 0.65F;
+            SprayPlatform.sendDustParticle(
+                    level, pos.x, pos.y, pos.z, agent.particleColorRgb(), scale);
+        }
+        if (atomizing) {
+            for (int i = 0; i < 3; i++) {
+                Vec3 dir = aim.coneDirection(tanHalf * 0.85, random);
+                double speed = (0.24 + random.nextDouble() * 0.16) * jetScale;
+                level.sendParticles(
+                        ParticleTypes.CLOUD,
+                        aim.eye.x,
+                        aim.eye.y,
+                        aim.eye.z,
+                        0,
+                        dir.x * speed,
+                        dir.y * speed,
+                        dir.z * speed,
+                        1.0);
+            }
+        } else {
+            for (int i = 0; i < 2; i++) {
+                Vec3 dir = aim.coneDirection(tanHalf * 0.9, random);
+                double speed = (0.20 + random.nextDouble() * 0.14) * jetScale;
+                level.sendParticles(
+                        ParticleTypes.SNEEZE,
+                        aim.eye.x,
+                        aim.eye.y,
+                        aim.eye.z,
+                        0,
+                        dir.x * speed,
+                        dir.y * speed,
+                        dir.z * speed,
+                        1.0);
+            }
+            if ((level.getGameTime() & 1L) == 0) {
+                Vec3 dir = aim.coneDirection(tanHalf, random);
+                double speed = (0.16 + random.nextDouble() * 0.12) * jetScale;
+                level.sendParticles(
+                        ParticleTypes.SMOKE,
+                        aim.eye.x,
+                        aim.eye.y,
+                        aim.eye.z,
+                        0,
+                        dir.x * speed,
+                        dir.y * speed,
+                        dir.z * speed,
+                        1.0);
+            }
+        }
+    }
+
     private static void applyFlameConeDamage(
             ServerLevel level, LivingEntity user, AimFrame aim, FlammableSprayFuel fuel) {
         double cosHalf = Math.cos(Math.toRadians(fuel.coneHalfAngleDeg()));
@@ -637,8 +749,11 @@ public final class PortableSprayLogic {
         }
 
         static AimFrame of(LivingEntity user, double range) {
-            Vec3 eye = user.getEyePosition();
-            Vec3 look = user.getLookAngle().normalize();
+            return fromAxis(user.getEyePosition(), user.getLookAngle().normalize(), range);
+        }
+
+        static AimFrame fromAxis(Vec3 origin, Vec3 direction, double range) {
+            Vec3 look = direction.normalize();
             Vec3 right = look.cross(new Vec3(0.0, 1.0, 0.0));
             if (right.lengthSqr() < 1.0E-4) {
                 right = new Vec3(1.0, 0.0, 0.0);
@@ -646,8 +761,8 @@ public final class PortableSprayLogic {
                 right = right.normalize();
             }
             Vec3 up = right.cross(look).normalize();
-            Vec3 end = eye.add(look.scale(range));
-            return new AimFrame(eye, look, right, up, end);
+            Vec3 end = origin.add(look.scale(range));
+            return new AimFrame(origin, look, right, up, end);
         }
 
         Vec3 muzzle(double forwardLead) {

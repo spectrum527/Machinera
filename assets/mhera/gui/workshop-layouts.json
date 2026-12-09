@@ -183,6 +183,17 @@
       "controls": [{"action": 0,"label": "mode","rect": [112,57,24,12]}],
       "labels": [{"text": "mode","rect": [95,70,59,10]}]
     },
+    "fluid_spreader": {
+      "atlas": "guifluidspreader",
+      "panel": [176,184],
+      "inventory": [8,102,160],
+      "inventoryTitle": true,
+      "source": "Machinera original guifluidspreader.png panel with tank, mode toggle, status LCD, and 4 upgrade slots",
+      "slots": {"0": [34,28],"9": [34,62],"18": [152,18],"19": [152,36],"20": [152,54],"21": [152,72],"26": [8,53]},
+      "meters": [{"value": "energy","rect": [12,35,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "inlet","rect": [62,28,15,50],"direction": "up","overlay": ["guifluidspreader",7,4,185,79,7,41]}],
+      "controls": [{"action": 0,"label": "mode","rect": [86,30,58,16],"icon": "spreader_mode"}],
+      "labels": [{"text": "recipe","rect": [88,58,54,9]}]
+    },
     "pump": {
       "atlas": "common",
       "panel": [176,166],

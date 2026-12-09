@@ -14,8 +14,9 @@ _AUX_ITEM_MODELS = frozenset({
 
 _FLUID_NAMES = (
     "air", "biogas", "biomass", "brine", "chlorine", "construction_foam", "coolant", "creosote",
-    "distilled_water", "heavy_water", "hot_coolant", "hot_water", "hydrogen",
-    "oxygen", "pahoehoe_lava", "sodium_hydroxide", "steam", "superheated_steam", "uu_matter", "weed_ex",
+    "distilled_water", "fertilizer_slurry", "heavy_water", "hot_coolant", "hot_water", "hydrogen",
+    "organic_herbicide", "oxygen", "pahoehoe_lava", "sodium_chlorate_solution",
+    "sodium_chloride_solution", "sodium_hydroxide", "steam", "superheated_steam", "uu_matter",
 )
 
 # Vanilla materials that map directly to vanilla #minecraft:* tags on all loaders.
@@ -233,8 +234,8 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "iridium_storage_box", "personal_chest", "industrial_workbench",
     # Workshop processing, fluid, kinetic, UU & coke kiln multiblock
     "metal_former", "ore_washing_plant", "centrifuge", "blast_furnace", "induction_furnace",
-    "recycler", "block_cutter", "canner", "chemical_reaction_pool", "electric_heat_generator", "solid_heat_generator",
-    "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_regulator", "pump",
+    "recycler", "block_cutter", "canner", "chemical_reaction_pool", "heated_chemical_reaction_pool", "electric_heat_generator", "solid_heat_generator",
+    "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_regulator", "fluid_spreader", "pump",
     "stirling_generator", "electrolyzer", "fluid_heat_generator", "rt_heat_generator",
     "fermenter", "steam_generator", "condenser", "steam_kinetic_generator", "kinetic_generator",
     "electric_kinetic_generator", "manual_kinetic_generator", "stirling_kinetic_generator",
@@ -244,7 +245,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "liquid_heat_exchanger", "weighted_fluid_distributor", "tank", "coke_kiln",
     "uu_assembly_bench", "coke_kiln_grate", "coke_kiln_hatch",
     # World machines
-    "crop_harvester", "cropmatron", "classic_cropmatron", "miner", "advanced_miner", "terraformer",
+    "crop_harvester", "cropmatron", "miner", "advanced_miner", "terraformer",
     "batch_crafter", "item_buffer", "sorting_machine", "weighted_item_distributor", "chunk_loader",
 )
 
@@ -547,15 +548,10 @@ def generate(repo, out, forge, modern, write):
     emit(item_dir, "fertilizers", ["mhera:fertilizer"])
 
     emit_group(item_dir, "crops", {
-        "hops": ["mhera:hops"],
-        "coffee": ["mhera:coffee_beans"],
         "terra_wart": ["mhera:terra_wart"],
         "milk_wart": ["mhera:milk_wart"],
         "oil_berry": ["mhera:oil_berry"],
         "bobs_yer_uncle_ranks_berry": ["mhera:bobs_yer_uncle_ranks_berry"],
-    })
-    emit_group(item_dir, "drinks", {
-        "coffee": ["mhera:coffee_mug", "mhera:cold_coffee_mug", "mhera:dark_coffee_mug"],
     })
     foods_values = ["mhera:filled_tin_can"]
     if emit(item_dir, "foods/berry", ["mhera:bobs_yer_uncle_ranks_berry"]):

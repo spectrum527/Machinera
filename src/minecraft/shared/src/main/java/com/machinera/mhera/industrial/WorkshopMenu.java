@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
@@ -26,6 +27,8 @@ public final class WorkshopMenu extends DeviceAccessMenu {
     static final int BTN_ELEC_RESET_ROUTING = 78;
     static final int BTN_ELEC_TANK_INTERACT_BASE = 80; // 80..83
     static final int BTN_ELEC_TANK_DUMP_BASE = 84; // 84..87
+    static final int BTN_SPREADER_TANK_INTERACT = 90;
+    static final int BTN_SPREADER_TANK_DUMP = 91;
 
     private static final int MACHINE_SLOTS = WorkshopInventory.SIZE;
     private static final int DATA_SIZE = Metric.values().length * 2;
@@ -171,6 +174,12 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             }
             return WorkshopInventory.acceptsElectrolyzerInput(slot, item);
         }
+        if (kind == WorkshopKind.FLUID_SPREADER) {
+            if (slot >= WorkshopInventory.UPGRADE_START && slot < WorkshopInventory.UPGRADE_END) {
+                return WorkshopAutomation.canInstall(kind, item);
+            }
+            return slot == 0 && WorkshopInventory.acceptsSpreaderFluid(item);
+        }
         return slot >= 2
                 || (kind != WorkshopKind.CANNER && kind != WorkshopKind.SOLID_CANNER)
                 || WorkshopPlans.acceptsCanningInput(kind, mode(), slot, item);
@@ -230,10 +239,18 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             if (slot == 0) return Role.DRAIN;
             if (slot >= 1 && slot <= 3) return Role.FILL;
             if (slot == WorkshopInventory.OUTPUT_START) return Role.RETURN;
+            if (kind == WorkshopKind.FLUID_SPREADER) {
+                if (slot == 0) return Role.DRAIN;
+                if (slot == WorkshopInventory.OUTPUT_START) return Role.RETURN;
+            }
             if (slot >= WorkshopInventory.OUTPUT_START + 1
                     && slot <= WorkshopInventory.OUTPUT_START + 3) {
                 return Role.OUTPUT;
             }
+        }
+        if (kind == WorkshopKind.FLUID_SPREADER) {
+            if (slot == 0) return Role.DRAIN;
+            if (slot == WorkshopInventory.OUTPUT_START) return Role.RETURN;
         }
         if (slot >= WorkshopInventory.OUTPUT_START
                 && slot < WorkshopInventory.OUTPUT_START + kind.outputSlots()) {
@@ -408,8 +425,17 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return Component.translatable("gui.mhera.workshop.empty");
     }
 
+    /** Synchronized Fluid Spreader operational status. */
+    public FluidSpreaderLogic.Status spreaderStatus() {
+        return FluidSpreaderLogic.Status.byCode(get(Metric.KINETIC));
+    }
+
     /** Returns a translated live recipe product or idle state. */
     public Component job() {
+        if (kind == WorkshopKind.FLUID_SPREADER) {
+            return Component.translatable(
+                    "gui.mhera.workshop." + spreaderStatus().translationSuffix());
+        }
         int result = get(Metric.PRODUCT);
         if (result != 0) {
             return Component.translatable(
@@ -515,6 +541,14 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         }
         if (kind == WorkshopKind.ELECTROLYZER) {
             return clickElectrolyzerButton(player, action);
+        }
+        if (kind == WorkshopKind.FLUID_SPREADER) {
+            if (action == BTN_SPREADER_TANK_INTERACT) {
+                return !player.isSpectator() && machine.interactSpreaderTank(player, false);
+            }
+            if (action == BTN_SPREADER_TANK_DUMP) {
+                return !player.isSpectator() && machine.interactSpreaderTank(player, true);
+            }
         }
         if (layout.controls.stream().noneMatch(control -> control.action() == action)) {
             return false;
@@ -653,7 +687,9 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             return false;
         }
         return inputs > 0
-                && (kind != WorkshopKind.ORE_WASHER && kind != WorkshopKind.BLAST_FURNACE
+                && (kind != WorkshopKind.ORE_WASHER
+                                && kind != WorkshopKind.BLAST_FURNACE
+                                && kind != WorkshopKind.FLUID_SPREADER
                         || slots.get(0).mayPlace(stack))
                 && moveItemStackTo(stack, 0, inputs, false);
     }

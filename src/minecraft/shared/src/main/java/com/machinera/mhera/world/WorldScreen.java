@@ -1,5 +1,7 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.content.CropMatronLogic;
+import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.gui.PanelCanvas;
 import com.machinera.mhera.industrial.WorkshopPlatform;
@@ -22,8 +24,6 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             c.slot(l.x[8], l.y[8]);
             c.text(Component.translatable("mhera.world.blueprint"), 53, 23, 0xff303030, false);
         } else c.background(l.texture, l.width, l.height);
-        if (menu.kind == WorldMachineBlock.Kind.CLASSIC_CROPMATRON
-                || menu.kind == WorldMachineBlock.Kind.CROPMATRON) c.slot(l.x[8], l.y[8]);
         if (menu.kind == WorldMachineBlock.Kind.WEIGHTED_DISTRIBUTOR && menu.data.get(0) == 2) {
             for (int i = 18; i < 24; i++) c.slot(l.x[i], l.y[i]);
             c.slot(l.x[25], l.y[25]);
@@ -35,27 +35,51 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             drawCropmatronTank(
                     c,
                     12,
-                    27,
-                    22,
-                    45,
+                    24,
+                    12,
+                    44,
                     menu.data.get(2),
-                    4000,
-                    "minecraft:water",
+                    CropMatronLogic.TANK_CAPACITY_MB,
+                    CropMatronLogic.WATER_ID,
                     0xff4289df,
                     0xff8bceee,
                     0xff3caee0);
             drawCropmatronTank(
                     c,
-                    106,
-                    27,
-                    22,
-                    45,
+                    54,
+                    24,
+                    12,
+                    44,
+                    menu.data.get(9),
+                    CropMatronLogic.TANK_CAPACITY_MB,
+                    CropMatronLogic.FERTILIZER_SLURRY_ID,
+                    0xff6d4e28,
+                    0xffe8c67a,
+                    0xffc89a4a);
+            var hKind = HerbicideKind.byCode(menu.data.get(10));
+            String hFluid =
+                    hKind == HerbicideKind.NONE
+                            ? CropMatronLogic.ORGANIC_HERBICIDE_ID
+                            : hKind.fluidId();
+            int hFallback = hKind == HerbicideKind.SODIUM_CHLORATE ? 0xff8ce3dc : 0xff4f8c36;
+            drawCropmatronTank(
+                    c,
+                    96,
+                    24,
+                    12,
+                    44,
                     menu.data.get(3),
-                    4000,
-                    "mhera:weed_ex",
-                    0xff65b547,
+                    CropMatronLogic.TANK_CAPACITY_MB,
+                    hFluid,
+                    hFallback,
                     0xff8beea9,
                     0xff3ce862);
+            int eu = menu.storedEnergy();
+            if (eu > 0) {
+                int lit = Math.max(1, Math.min(14, (int) Math.round(14.0 * eu / 10_000.0)));
+                int dy = 14 - lit;
+                c.blit("guicropmatron", 135, 58 + dy, 176, dy, 14, lit);
+            }
         }
         if (menu.kind == WorldMachineBlock.Kind.CHUNK_LOADER) {
             int x = 24 + 16 * menu.data.get(5), y = 15 + 16 * menu.data.get(6);
@@ -115,6 +139,46 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                     0xff303030,
                     false);
         }
+    }
+
+    @Override
+    protected Component tooltipAt(int x, int y) {
+        if (menu.kind != WorldMachineBlock.Kind.CROPMATRON) return null;
+        if (x >= 10 && x < 26 && y >= 22 && y < 70) {
+            return tankTip(
+                    "gui.mhera.cropmatron.tank_water", CropMatronLogic.WATER_ID, menu.data.get(2));
+        }
+        if (x >= 52 && x < 68 && y >= 22 && y < 70) {
+            return tankTip(
+                    "gui.mhera.cropmatron.tank_slurry",
+                    CropMatronLogic.FERTILIZER_SLURRY_ID,
+                    menu.data.get(9));
+        }
+        if (x >= 94 && x < 110 && y >= 22 && y < 70) {
+            int amount = menu.data.get(3);
+            var hKind = HerbicideKind.byCode(menu.data.get(10));
+            return tankTip(
+                    "gui.mhera.cropmatron.tank_herbicide",
+                    amount > 0 && hKind != HerbicideKind.NONE ? hKind.fluidId() : "",
+                    amount);
+        }
+        if (x >= 134 && x < 150 && y >= 58 && y < 73) {
+            return Component.translatable("gui.mhera.workshop.energy", menu.storedEnergy(), 10_000);
+        }
+        return null;
+    }
+
+    private static Component tankTip(String roleKey, String fluidId, int amount) {
+        var name =
+                amount <= 0 || fluidId.isEmpty()
+                        ? Component.translatable("gui.mhera.workshop.empty")
+                        : WorkshopPlatform.previewFluid(WorkshopPlatform.previewFluidId(fluidId));
+        return Component.translatable(
+                "gui.mhera.workshop.detail_tank",
+                Component.translatable(roleKey),
+                name,
+                amount,
+                CropMatronLogic.TANK_CAPACITY_MB);
     }
 
     @Override

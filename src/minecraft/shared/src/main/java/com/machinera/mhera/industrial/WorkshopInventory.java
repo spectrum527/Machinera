@@ -108,6 +108,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (node.kind == WorkshopKind.PUMP && slot == 0) {
             return WorkshopPlatform.canSupplyContainer(stack, true);
         }
+        if (node.kind == WorkshopKind.FLUID_SPREADER && slot == 0) {
+            return acceptsSpreaderFluid(stack);
+        }
         if (node.kind == WorkshopKind.ELECTROLYZER) {
             return acceptsElectrolyzerInput(slot, stack);
         }
@@ -189,6 +192,15 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
     static boolean acceptsBlastGas(ItemStack stack) {
         return WorkshopCells.canDrain(
                 stack, WorkshopKind.BLAST_FURNACE.inputVolume(), WorkshopThermal::isBlastGas);
+    }
+
+    static boolean acceptsSpreaderFluid(ItemStack stack) {
+        return WorkshopCells.canDrain(
+                stack,
+                WorkshopKind.FLUID_SPREADER.inputVolume(),
+                fluid ->
+                        com.machinera.mhera.content.PortableSprayRegistry.isChemicalAgent(
+                                fluid, tag -> WorkshopPlatform.fluidTagged(fluid, tag)));
     }
 
     static boolean acceptsElectrolyzerInput(int slot, ItemStack stack) {

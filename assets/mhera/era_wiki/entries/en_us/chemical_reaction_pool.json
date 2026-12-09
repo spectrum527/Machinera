@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine. It includes 21 built-in reactions such as vulcanized rubber, coolant, heavy water, biogas cracking, slag leaching, and brine dissolution, and its public recipe registry accepts reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
         },
         {
           "type": "table",
@@ -100,34 +100,29 @@
           ],
           "rows": [
             [
-              "Vulcanized rubber",
-              "200 mB Creosote + 1 Sticky Resin + 1 Sulfur Dust",
-              "4 Rubber (120 ticks, 8 EU/t)"
-            ],
-            [
               "Cold coolant",
               "1,000 mB Water + 4 Lapis Dust + 4 Snowballs",
               "1,000 mB Coolant (120 ticks, 8 EU/t)"
             ],
             [
-              "Weed-EX solution",
-              "500 mB Water + 2 Grin Powder + 1 Sulfur Dust",
-              "500 mB Weed-EX (120 ticks, 8 EU/t)"
+              "Pahoehoe superheated steam flashing",
+              "400 mB Pahoehoe Lava + 400 mB Distilled Water",
+              "3,600 mB Superheated Steam + 1 Obsidian + 2 Sulfur Dust (100 ticks, 8 EU/t)"
             ],
             [
-              "Heavy water enrichment",
-              "1,000 mB Distilled Water + 200 mB Hydrogen",
-              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 16 EU/t)"
+              "Fertilizer slurry",
+              "1,000 mB Water + 4 Fertilizer",
+              "1,000 mB §<item;mhera:fertilizer_slurry> (100 ticks, 8 EU/t)"
             ],
             [
-              "Catalytic biogas cracking (3 tanks)",
-              "400 mB Biomass + 200 mB Steam + 100 mB Oxygen + 1 Coal Dust",
-              "800 mB Biogas + 200 mB Hot Water + 100 mB Creosote + 1 Fertilizer (180 ticks, 16 EU/t)"
+              "Organic herbicide",
+              "500 mB Water + 2 §<item;mhera:organic_toxic_powder> + 1 Sulfur Dust",
+              "500 mB §<item;mhera:organic_herbicide> (120 ticks, 8 EU/t)"
             ],
             [
-              "Slag leaching (6 item slots)",
-              "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
-              "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 16 EU/t)"
+              "Wet gunpowder",
+              "100 mB Water + 2 Coal Dust + 1 Sulfur Dust + 1 Redstone",
+              "3 Gunpowder (120 ticks, 8 EU/t)"
             ],
             [
               "Mineral salt dissolution",
@@ -138,6 +133,46 @@
               "Bulk salt-block dissolution",
               "1,000 mB Water + 1 §<item;mhera:mineral_salt_block>",
               "1,000 mB §<item;mhera:brine> (120 ticks, 8 EU/t)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecosystem_synergies",
+      "title": "Data-driven ecosystem reactions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Chemical Reaction Pool evaluates required_mods and registry presence once at load or reload time. The following optional cross-mod reactions activate automatically when the matching ecosystem mods are installed and are pruned cleanly otherwise."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Reaction (required mods)",
+            "Inputs",
+            "Outputs and cost"
+          ],
+          "rows": [
+            [
+              "Hot-spring coolant blending (Advera, ambient)",
+              "500 mB Healing Hot Spring + 500 mB Distilled Water + 2 Lapis Dust",
+              "1,000 mB Coolant (100 ticks, 12 EU/t)"
+            ],
+            [
+              "Alkali-mana slag leaching (Advera, Heated Pool Medium)",
+              "250 mB Sodium Hydroxide + 200 mB Inorganic Mana + 2 Slag + 2 Stone Dust + 1 Sulfur Dust",
+              "200 mB Hot Water + 3 Lapis Dust + 1 Silicon Dioxide Dust (180 ticks, 56 EU/t)"
+            ],
+            [
+              "Natural-gas unstable mana catalysis (Ecolera + Advera, Heated Pool Medium, 3 tanks)",
+              "500 mB Inorganic Mana + 500 mB Organic Mana + 500 mB Natural Gas",
+              "1,200 mB Unstable Mana + 250 mB Hot Water (160 ticks, 64 EU/t)"
+            ],
+            [
+              "Chlor-alkali mana Sunnarium synthesis (Ecolera + Advera, Heated Pool High, 3 tanks)",
+              "500 mB Chlorine + 500 mB Inorganic Mana + 500 mB Heavy Water + 2 Divine Crystal Dust + 2 Glowstone Dust + 1 Energium Dust",
+              "1 Sunnarium Part + 500 mB Hot Water (240 ticks, 112 EU/t)"
             ]
           ]
         }

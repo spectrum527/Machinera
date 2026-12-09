@@ -269,6 +269,12 @@ class BuildContractTest {
                 assertTrue(
                         workshopMethods.contains("invalidateCache()V"),
                         platform.target() + ": missing WorkshopRecipeRegistry.invalidateCache");
+
+                var powerMethods =
+                        readClassMethods(jar, "com/machinera/mhera/industrial/PowerPlatform.class");
+                assertTrue(
+                        powerMethods.contains("reactorUse(Lnet/minecraft/world/item/ItemStack;)I"),
+                        platform.target() + ": missing PowerPlatform.reactorUse(ItemStack)");
             }
         }
     }

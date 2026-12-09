@@ -39,8 +39,6 @@ final class WorldLayout {
                     case CROP_HARVESTER ->
                             new WorldLayout("guicropharvester", 176, 166, 84, 142, 9, 1);
                     case CROPMATRON -> new WorldLayout("guicropmatron", 176, 192, 110, 168, 18, 1);
-                    case CLASSIC_CROPMATRON ->
-                            new WorldLayout("gui_cropmatron_classic", 176, 166, 84, 142, 9, 1);
                     case TERRAFORMER -> new WorldLayout(null, 176, 166, 84, 142, 9, 1);
                     case MINER -> new WorldLayout("guiminer", 176, 166, 84, 142, 9, 1);
                     case ADVANCED_MINER ->
@@ -77,21 +75,15 @@ final class WorldLayout {
                     l.at(i, 36 + 18 * ((i - 3) % 5), 44 + 18 * ((i - 3) / 5));
             }
             case CROPMATRON -> {
-                l.at(0, 49, 27);
-                l.at(1, 67, 27);
-                l.at(2, 57, 56);
+                l.at(0, 72, 48);
+                l.at(1, 30, 38);
+                l.at(2, 114, 38);
                 for (int i = 3; i < 8; i++) l.at(i, 8 + 18 * (i - 3), 80);
                 l.at(8, 134, 80);
                 for (int i = 9; i < 13; i++) l.at(i, 152, 26 + 18 * (i - 9));
-                l.at(13, 75, 56);
+                l.at(13, 72, 26);
                 l.at(14, 98, 80);
                 l.at(15, 116, 80);
-            }
-            case CLASSIC_CROPMATRON -> {
-                for (int i = 0; i < 3; i++) l.at(i, 62 + 36 * i, 20);
-                for (int i = 3; i < 8; i++)
-                    l.at(i, 62 + 36 * ((i - 3) % 3), 38 + 18 * ((i - 3) / 3));
-                l.at(8, 8, 58);
             }
             case TERRAFORMER -> {
                 l.at(0, 53, 34);

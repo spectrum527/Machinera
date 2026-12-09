@@ -352,3 +352,13 @@ public final class MheraSoftBridge {
     }
 }
 ```
+
+## 3.0.1 数据驱动联动、核电耗损查询与百科纪元 SPI
+
+- **核反应堆耗损查询公开入口**：`com.machinera.mhera.industrial.PowerPlatform.reactorUse(ItemStack stack)` 在五端（Forge 1.19.2 / 1.20.1 与 NeoForge 1.21.1 / 26.1.2 / 26.2）提供统一签名，用于读取外部核燃料棒或冷却单元的持久耗损值（Forge 读取 NBT `mhera_reactor_use`，NeoForge 读取 DataComponent `mhera:reactor_use`），便于渲染耐久条与耗损提示。
+- **高炉动态供气白名单**：`WorkshopThermal.isBlastGas(String)` 动态读取 `WorkshopRecipes.forType("blast_furnace")` 所需气体并按 `WorkshopRecipeRegistry` 版本号缓存，同时作用于流体管道入口与辅料单元/桶槽位。
+- **化学反应池与通用数据驱动配方目录**：
+  - `data/<namespace>/chemical_reaction/*.json` 支持可选 `required_mod`（字符串）与 `required_mods`（字符串数组），并在启动预加载与 `/reload` 时通过 `RecipePresenceFilter` 一次性按模组、流体、物品与标签存在性裁剪。
+  - `data/<namespace>/mhera_recipes/{electrolyzer,fermenter,blast_furnace,chemical_spray,uu_amplifier}/*.json` 复用同一套 `required_mod` / `required_mods` 与存在性裁剪引擎，客户端与服务端启动均预加载，`/reload` 时动态刷新且不干扰内置配方与代码注册的 `Addon` 配方。
+- **百科纪元（Wikiera）Java SPI**：五端通过 `META-INF/services/com.wikiera.core.api.EraRecipeProvider` 暴露 `com.machinera.mhera.compat.wikiera.MheraRecipeProvider`，按当前裁剪后的有效配方目录向百科纪元提供配方与用途反查。
+

@@ -12,6 +12,7 @@ class AuthoredTankWindowTest(unittest.TestCase):
             'ore_washing_plant': (60, 20),
             'fluid_bottler': (78, 34),
             'fluid_regulator': (78, 34),
+            'fluid_spreader': (60, 26),
         }
         pump = next(p for p in machines['pump']['draw'] if p['atlas'] == 'common')
         self.assertEqual([20, 55], pump['rect'][2:])

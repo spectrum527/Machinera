@@ -28,7 +28,7 @@
         },
         {
           "type": "paragraph",
-          "text": "将其在流体/固体装罐机中灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>后，可喷洒大片滞留黄绿毒云：对范围内无防护目标造成法术伤害并施加中毒 II；面对免疫中毒的亡灵或特殊生物时自动转为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
+          "text": "将其灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>或通入气体模式的§<link;mhera:fluid_spreader#overview;流体散布机>（2 mB/t）后，可在空气中形成滞留黄绿毒云：对范围内无防护目标造成 7.5 点法术伤害并施加中毒 II；面对免疫中毒的亡灵或特殊生物时自动转为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
         },
         {
           "type": "table",

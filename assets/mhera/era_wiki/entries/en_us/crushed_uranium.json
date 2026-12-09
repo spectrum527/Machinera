@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 90,
   "title": "Crushed and purified uranium ore",
-  "summary": "Radioactive ore intermediates washed in an Ore Washing Plant and centrifuged at heat 3,000 into Uranium 235 and Uranium 238.",
+  "summary": "Non-radioactive ore intermediates washed in an Ore Washing Plant and centrifuged at heat 3,000 into Uranium 235 and Uranium 238.",
   "icon": "mhera:crushed_uranium",
   "tags": [
     "crushed uranium ore",
@@ -21,13 +21,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Uranium must pass through mechanical refining to separate fissile isotopes. Macerating Uranium Ore or Raw Uranium produces two §<item;mhera:crushed_uranium>, which wash into §<item;mhera:purified_uranium> before centrifuging into Uranium 235 and Uranium 238."
+          "text": "Uranium must pass through mechanical refining to separate fissile isotopes. Macerating Raw Uranium produces two §<item;mhera:crushed_uranium> (Silk-Touched Uranium Ore first macerates into 2 to 4 Raw Uranium), which wash into §<item;mhera:purified_uranium> before centrifuging into Uranium 235 and Uranium 238."
         },
         {
           "type": "callout",
-          "style": "danger",
-          "title": "Radiation hazard",
-          "text": "Handle crushed and purified uranium only while wearing all four Hazmat pieces or inside a Containment Box."
+          "style": "info",
+          "title": "Radiation note",
+          "text": "Crushed Uranium Ore and Purified Crushed Uranium Ore do not inflict inventory radiation and are not stored in a Containment Box. Radiation begins only after thermal centrifuging separates them into Tiny Piles of Uranium 235 and Uranium 238, so prepare a full Hazmat suit or Containment Box before removing centrifuge outputs."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
           "rows": [
             [
               "Macerator",
-              "1x Raw Uranium or Uranium Ore",
+              "1x Raw Uranium",
               "2x §<item;mhera:crushed_uranium>"
             ],
             [

@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to make an §<item;mhera:iodine_tablet>. Right-clicking while afflicted with Radiation consumes one tablet to subtract 20 ticks (1 second) from the remaining effect duration, clearing the effect completely once remaining ticks reach 0. Unexposed players cannot consume tablets by accident."
+          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to make an §<item;mhera:iodine_tablet>. Machinera Radiation cannot be cleared by drinking a Milk Bucket. Right-clicking while afflicted with Radiation consumes one tablet to subtract 20 ticks (1 second) from the remaining effect duration, clearing the effect completely once remaining ticks reach 0. Unexposed players cannot consume tablets by accident."
         },
         {
           "type": "machine_recipe",

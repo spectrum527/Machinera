@@ -30,11 +30,17 @@ public final class ChemicalPoolPlatform {
 
     private static final DeferredBlock<ChemicalPoolBlock> POOL_BLOCK =
             ChemicalPoolNative.block(BLOCKS);
+    private static final DeferredBlock<ChemicalPoolBlock> HEATED_POOL_BLOCK =
+            ChemicalPoolNative.heatedBlock(BLOCKS);
     private static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChemicalPoolNode>>
             TYPE =
                     TYPES.register(
                             "chemical_reaction_pool",
-                            () -> ChemicalPoolNative.type(new Block[] {POOL_BLOCK.get()}));
+                            () ->
+                                    ChemicalPoolNative.type(
+                                            new Block[] {
+                                                POOL_BLOCK.get(), HEATED_POOL_BLOCK.get()
+                                            }));
     private static final DeferredHolder<MenuType<?>, MenuType<ChemicalPoolMenu>> MENU =
             MENUS.register(
                     "chemical_reaction_pool",
@@ -51,6 +57,7 @@ public final class ChemicalPoolPlatform {
      */
     public static void install(IEventBus modBus, IEventBus gameBus) {
         ITEMS.registerSimpleBlockItem(POOL_BLOCK);
+        ITEMS.registerSimpleBlockItem(HEATED_POOL_BLOCK);
         for (String upgrade :
                 List.of(
                         "fluid_tank_expansion_upgrade",
@@ -64,7 +71,7 @@ public final class ChemicalPoolPlatform {
         TYPES.register(modBus);
         MENUS.register(modBus);
         ChemicalPoolNative.capabilities(modBus);
-        ChemicalPoolNative.installDatapackLoader(gameBus);
+        ChemicalPoolNative.installDataLoaders(modBus, gameBus);
     }
 
     /** Block entity type for the Chemical Reaction Pool. */

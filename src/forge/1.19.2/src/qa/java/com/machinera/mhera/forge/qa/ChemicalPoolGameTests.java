@@ -220,10 +220,10 @@ public final class ChemicalPoolGameTests {
         selectRecipe(rapid, owner, 0, "mhera:chemical_reaction/cobblestone");
         selectRecipe(rapid, owner, 1, "mhera:chemical_reaction/stone_dust");
 
-        // 2. Fluid Tank Expansion (3-in fluid + 3rd tank removal safety lock)
-        placeChecked(helper, owner, tankPos, "chemical_reaction_pool");
+        // 2. Fluid Tank Expansion on Heated Pool (3-fluid expansion + 3rd tank safety lock)
+        placeChecked(helper, owner, tankPos, "heated_chemical_reaction_pool");
         var tankPool = (ChemicalPoolNode) level.getBlockEntity(tankPos);
-        tankPool.receive(16_000);
+        tankPool.receive(32_000);
         var tankMenu = openMenu(tankPool, owner);
         tankMenu.getSlot(13).set(stack("fluid_tank_expansion_upgrade"));
         var tankFluids =
@@ -257,10 +257,10 @@ public final class ChemicalPoolGameTests {
         tankMenu.getSlot(0).set(new ItemStack(stack("coal_dust").getItem(), 2));
         selectRecipe(tankPool, owner, 0, "mhera:chemical_reaction/catalytic_biogas_cracking");
 
-        // 3. Item Tray Upgrade (5-in / 6-out slag leaching)
-        placeChecked(helper, owner, trayPos, "chemical_reaction_pool");
+        // 3. Item Tray Upgrade on Heated Pool (5-in / 6-out slag leaching)
+        placeChecked(helper, owner, trayPos, "heated_chemical_reaction_pool");
         var trayPool = (ChemicalPoolNode) level.getBlockEntity(trayPos);
-        trayPool.receive(16_000);
+        trayPool.receive(32_000);
         var trayMenu = openMenu(trayPool, owner);
         check(helper, !trayMenu.getSlot(4).isActive(), "Slot 4 locked before Item Tray");
         trayMenu.getSlot(13).set(stack("item_tray_upgrade"));
@@ -290,8 +290,8 @@ public final class ChemicalPoolGameTests {
                             countOutput(rm, Items.COBBLESTONE) >= 1
                                     && countOutput(rm, stoneDust) >= 1;
                     boolean tankDone =
-                            fluidAmount(tankPool, Direction.DOWN, biogas) >= 800
-                                    && fluidAmount(tankPool, Direction.DOWN, creosote) >= 100;
+                            fluidAmount(tankPool, Direction.DOWN, biogas) >= 3800
+                                    && fluidAmount(tankPool, Direction.DOWN, creosote) >= 400;
                     boolean trayDone = countOutput(tm, goldDust) >= 1;
                     check(
                             helper,

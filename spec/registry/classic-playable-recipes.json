@@ -96,22 +96,6 @@
       "source": "bundled-classic-profile"
     },
     {
-      "output": "classic_cropmatron",
-      "count": 1,
-      "pattern": [
-        "cBc",
-        "CMC",
-        "CCC"
-      ],
-      "key": {
-        "c": "mhera:circuit",
-        "B": "minecraft:chest",
-        "C": "mhera:crop_stick",
-        "M": "mhera:machine"
-      },
-      "source": "bundled-classic-profile"
-    },
-    {
       "output": "classic_nuke",
       "count": 1,
       "pattern": [
@@ -361,15 +345,6 @@
       "ingredients": [
         "mhera:uu_matter",
         "mhera:water_cell",
-        "minecraft:bucket"
-      ],
-      "source": "survival-access: registered legacy or optional-integration specimen"
-    },
-    {
-      "output": "weed_ex_bucket",
-      "count": 1,
-      "ingredients": [
-        "mhera:weed_ex_cell",
         "minecraft:bucket"
       ],
       "source": "survival-access: registered legacy or optional-integration specimen"

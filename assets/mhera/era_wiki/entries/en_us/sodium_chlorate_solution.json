@@ -1,0 +1,60 @@
+{
+  "id": "sodium_chlorate_solution",
+  "category": "fluids_cells",
+  "order": 166,
+  "title": "Sodium Chlorate Solution",
+  "summary": "High-efficiency inorganic herbicide synthesized from Chlorine and Sodium Hydroxide Solution in the Heated Chemical Reaction Pool; consumes only 100 mB per Crop-Matron dose.",
+  "icon": "mhera:sodium_chlorate_solution_cell",
+  "tags": [
+    "sodium chlorate solution",
+    "herbicide",
+    "heated chemical reaction pool",
+    "crop-matron"
+  ],
+  "item_bindings": [
+    "mhera:sodium_chlorate_solution_cell",
+    "mhera:sodium_chlorate_solution_bucket",
+    "mhera:sodium_chlorate_solution"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Synthesis and weed control",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:sodium_chlorate_solution_cell> holds Machinera's high-efficiency inorganic herbicide. It is synthesized in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat (300 mB §<link;mhera:chlorine#overview;Chlorine> + 600 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> -> 500 mB §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> + 100 mB Sodium Chlorate Solution, 160 ticks, 48 EU/t)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Inside a §<link;mhera:cropmatron#overview;Crop-Matron>, Sodium Chlorate Solution spends only 100 mB per weed-clearing or protection cycle—half the 200 mB required by §<link;mhera:organic_herbicide#overview;Organic Herbicide>. Cells and buckets can also be right-clicked directly onto crop sticks to clear weeds and restore protection to 100."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Containers",
+              "§<item;mhera:sodium_chlorate_solution_cell>, §<item;mhera:sodium_chlorate_solution_bucket>"
+            ],
+            [
+              "Crop-Matron cost",
+              "100 mB + 10 EU per operation"
+            ],
+            [
+              "Fluid tag",
+              "#c:sodium_chlorate_solution (#forge:sodium_chlorate_solution on 1.19.2)"
+            ],
+            [
+              "Container volume",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

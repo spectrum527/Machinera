@@ -87,6 +87,11 @@ public final class MheraEmiPlugin implements EmiPlugin {
                 Math.max(1000, amount.amountMb()));
     }
 
+    private static boolean isChemicalGrid(String recipeId) {
+        return recipeId.startsWith("chemical_reaction_pool_")
+                || recipeId.startsWith("heated_chemical_reaction_pool_");
+    }
+
     private static final class MheraMachineEmiRecipe extends BasicEmiRecipe {
         private final List<InputSlot> itemSlots = new ArrayList<>();
         private final List<FluidSlot> fluidInputSlots = new ArrayList<>();
@@ -100,14 +105,12 @@ public final class MheraEmiPlugin implements EmiPlugin {
                     category,
                     Identifier.fromNamespaceAndPath(
                             "mhera", "/" + recipe.id().replaceAll("[^a-z0-9/._-]", "_")),
-                    recipe.id().startsWith("chemical_reaction_pool_")
+                    isChemicalGrid(recipe.id())
                             ? 166
                             : Math.max(
                                     154, 44 + recipe.inputSlots() * 20 + recipe.outputSlots() * 20),
-                    recipe.id().startsWith("chemical_reaction_pool_")
-                            ? 72
-                            : recipe.note().isEmpty() ? 34 : 42);
-            this.chemicalGrid = recipe.id().startsWith("chemical_reaction_pool_");
+                    isChemicalGrid(recipe.id()) ? 72 : recipe.note().isEmpty() ? 34 : 42);
+            this.chemicalGrid = isChemicalGrid(recipe.id());
             this.note = recipe.note();
             for (var fluidIn : recipe.fluidInputs()) {
                 var slot = toFluidSlot(fluidIn);

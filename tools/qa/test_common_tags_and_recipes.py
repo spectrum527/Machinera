@@ -226,7 +226,7 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         "item_casings", "circuits", "batteries", "cables", "raw_materials", "raw_ores",
                         "crushed_raw_materials", "purified_ores", "ores", "storage_blocks",
                         "gems", "nuggets", "fuels", "tools", "armors", "buckets",
-                        "fences", "fence_gates", "crops", "drinks", "foods",
+                        "fences", "fence_gates", "crops", "foods",
                     ):
                         read_json(f"data/{ns}/tags/{item_dir}/{parent}.json")
 

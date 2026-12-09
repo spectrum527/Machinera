@@ -13,6 +13,13 @@ import java.util.Objects;
  */
 public final class IndustrialMaterials {
     /**
+     * Standard furnace burn duration for Coal Coke ({@code mhera:coke}) in ticks (2x vanilla coal:
+     * smelts 16 items, generates 8,000 EU in the Fuel Generator or 16,000 HU in the Solid Heat
+     * Generator).
+     */
+    public static final int COKE_BURN_TIME_TICKS = 3_200;
+
+    /**
      * Unqualified Machinera item paths, excluding the foundation items already registered by the
      * hosts.
      */

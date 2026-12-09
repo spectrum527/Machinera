@@ -1,0 +1,60 @@
+{
+  "id": "organic_herbicide",
+  "category": "fluids_cells",
+  "order": 167,
+  "title": "Organic Herbicide",
+  "summary": "Botanical herbicide fluid brewed in the standard Chemical Reaction Pool from Organic Toxic Powder, Sulfur Dust, and Water; consumes 200 mB per Crop-Matron operation.",
+  "icon": "mhera:organic_herbicide_cell",
+  "tags": [
+    "organic herbicide",
+    "organic toxic powder",
+    "chemical reaction pool",
+    "crop-matron"
+  ],
+  "item_bindings": [
+    "mhera:organic_herbicide_cell",
+    "mhera:organic_herbicide_bucket",
+    "mhera:organic_herbicide"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Synthesis and usage",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:organic_herbicide_cell> holds Machinera's early-game botanical herbicide, brewed in the standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 500 mB Water, 2 §<link;mhera:organic_toxic_powder#overview;Organic Toxic Powder>, and 1 Sulfur Dust (120 ticks, 8 EU/t -> 500 mB Organic Herbicide)."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a §<link;mhera:cropmatron#overview;Crop-Matron>, Organic Herbicide consumes 200 mB per weed-control action—twice the 100 mB required by §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution>. Cells and buckets can also be right-clicked directly on crop sticks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Containers",
+              "§<item;mhera:organic_herbicide_cell>, §<item;mhera:organic_herbicide_bucket>"
+            ],
+            [
+              "Crop-Matron cost",
+              "200 mB + 10 EU per operation"
+            ],
+            [
+              "Fluid tag",
+              "#c:organic_herbicide (#forge:organic_herbicide on 1.19.2)"
+            ],
+            [
+              "Container volume",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

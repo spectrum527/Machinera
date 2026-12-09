@@ -1,0 +1,60 @@
+{
+  "id": "organic_herbicide",
+  "category": "fluids_cells",
+  "order": 167,
+  "title": "有机除草剂",
+  "summary": "在普通化学反应池中由有机毒性粉末、硫粉与水配制的农田除草流体，可在作物监管机中自动除草与防草（单次消耗 200 mB）。",
+  "icon": "mhera:organic_herbicide_cell",
+  "tags": [
+    "有机除草剂",
+    "有机毒性粉末",
+    "化学反应池",
+    "作物监管机"
+  ],
+  "item_bindings": [
+    "mhera:organic_herbicide_cell",
+    "mhera:organic_herbicide_bucket",
+    "mhera:organic_herbicide"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "配制与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:organic_herbicide_cell>所盛装的有机除草剂是机电纪元第二种除草剂，适合前期尚未建立氯碱热化工线时快速量产。在普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>中投入 500 mB 水、2 份§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>与 1 份硫粉（120 刻，8 EU/t），即可生成 500 mB 有机除草剂。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:cropmatron#overview;作物监管机>中，有机除草剂每次除草或防草保护消耗 200 mB（高于§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>的 100 mB）；同样支持手持单元或桶直接右键作物架施药。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:organic_herbicide_cell>、§<item;mhera:organic_herbicide_bucket>"
+            ],
+            [
+              "作物监管机单次消耗",
+              "200 mB ＋ 10 EU"
+            ],
+            [
+              "流体标签",
+              "#c:organic_herbicide（1.19.2 为 #forge:organic_herbicide）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import com.machinera.mhera.content.PortableSprayRegistry.ChemicalSprayAgent;
 import com.machinera.mhera.content.PortableSprayRegistry.FlammableSprayFuel;
 import com.machinera.mhera.content.PortableSprayRegistry.SprayEffectMode;
+import com.machinera.mhera.content.PortableSprayRegistry.SprayMedium;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -69,29 +70,31 @@ class PortableSprayRegistryTest {
         var all = PortableSprayRegistry.allChemicalAgents();
         assertEquals(2, all.size(), "Expected exactly 2 built-in chemical spray agents");
 
-        // Chlorine: magic damage, Poison/Weakness fallback, 0x suit multiplier (full immunity),
-        // zero armor corrosion.
+        // Chlorine: buffed 7.5 magic damage, GAS phase, Poison/Weakness fallback, 0x suit
+        // multiplier (full immunity), zero armor corrosion.
         var chlorine = PortableSprayRegistry.findChemicalAgent("mhera:chlorine", tag -> false);
         assertNotNull(chlorine);
         assertEquals("mhera:chemical_chlorine", chlorine.id());
         assertEquals(SprayEffectMode.POISON_OR_WEAKNESS, chlorine.effectMode());
+        assertEquals(SprayMedium.GAS, chlorine.medium());
         assertEquals(0.0f, chlorine.suitDamageMultiplier(), 1e-6f);
         assertEquals(0.0f, chlorine.physicalDamage(), 1e-6f);
-        assertTrue(chlorine.magicDamage() > 0.0f);
+        assertEquals(7.5f, chlorine.magicDamage(), 1e-6f);
         assertTrue(chlorine.cloudDurationTicks() > 0);
         assertTrue(chlorine.cloudRadius() > 0.0);
         assertTrue(chlorine.effectDurationTicks() > 0);
         assertEquals(0, chlorine.armorCorrosionDurability());
 
-        // Sodium hydroxide: dual physical + magic damage, Blindness, 0.25x suit reduction,
-        // 20 durability armor corrosion per hit pulse.
+        // Sodium hydroxide: buffed 4.5 physical + 4.5 magic damage, LIQUID phase, Blindness, 0.25x
+        // suit reduction, 20 durability armor corrosion per hit pulse.
         var naoh = PortableSprayRegistry.findChemicalAgent("mhera:sodium_hydroxide", tag -> false);
         assertNotNull(naoh);
         assertEquals("mhera:chemical_sodium_hydroxide", naoh.id());
         assertEquals(SprayEffectMode.BLINDNESS, naoh.effectMode());
+        assertEquals(SprayMedium.LIQUID, naoh.medium());
         assertEquals(0.25f, naoh.suitDamageMultiplier(), 1e-6f);
-        assertTrue(naoh.physicalDamage() > 0.0f, "NaOH must deal physical damage");
-        assertTrue(naoh.magicDamage() > 0.0f, "NaOH must deal magic damage");
+        assertEquals(4.5f, naoh.physicalDamage(), 1e-6f);
+        assertEquals(4.5f, naoh.magicDamage(), 1e-6f);
         assertTrue(naoh.cloudDurationTicks() > 0);
         assertTrue(naoh.cloudRadius() > 0.0);
         assertTrue(naoh.effectDurationTicks() > 0);

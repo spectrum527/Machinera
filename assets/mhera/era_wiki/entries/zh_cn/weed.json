@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "未及时播种的§<item;mhera:crop_stick>（尤其交叉放置的两根作物架）或生长值过高而缺乏除草剂保护的植株容易长出杂草并侵染邻格作物。空手右击或喷洒§<link;mhera:weed_ex#overview;除草剂>可清除杂草；收集到的§<item;mhera:weed>满 32 份可在打粉机中制成 1 份§<item;mhera:bio_chaff>，也可投入堆肥桶（65% 概率）。"
+          "text": "未及时播种的§<item;mhera:crop_stick>（尤其交叉放置的两根作物架）或生长值过高而缺乏除草剂保护的植株容易长出杂草并侵染邻格作物。空手右击或喷洒§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>、§<link;mhera:organic_herbicide#overview;有机除草剂>可清除杂草；收集到的§<item;mhera:weed>满 32 份可在打粉机中制成 1 份§<item;mhera:bio_chaff>，也可投入堆肥桶（65% 概率）。"
         },
         {
           "type": "machine_recipe",

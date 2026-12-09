@@ -40,26 +40,6 @@
     ]
   },
   {
-    "id": "classic_cropmatron",
-    "kind": "block",
-    "screen": "WorldScreen",
-    "atlas": "gui_cropmatron_classic",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
-  },
-  {
     "id": "terraformer",
     "kind": "block",
     "screen": "WorldScreen",

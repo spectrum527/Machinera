@@ -2,20 +2,12 @@
   "items": {
     "fertilizer": {},
     "hydration_cell": {},
-    "weed_ex_cell": {},
-    "hops": {},
     "bobs_yer_uncle_ranks_berry": {},
-    "coffee_beans": {},
-    "coffee_powder": {},
-    "grin_powder": {},
+    "organic_toxic_powder": {"texture": "items/crop/organic_toxic_powder"},
     "milk_wart": {},
     "oil_berry": {},
     "terra_wart": {},
     "weed": {},
-    "empty_mug": {},
-    "cold_coffee_mug": {},
-    "dark_coffee_mug": {},
-    "coffee_mug": {},
     "crop_seed_bag": {},
     "cropnalyzer": {},
     "scanner": {},
@@ -167,10 +159,6 @@
       "customModel": true,
       "worldBlockOnly": true
     },
-    "coffee_crop": {
-      "customModel": true,
-      "worldBlockOnly": true
-    },
     "corium_crop": {
       "customModel": true,
       "worldBlockOnly": true
@@ -223,10 +211,6 @@
       "worldBlockOnly": true
     },
     "flax_crop": {
-      "customModel": true,
-      "worldBlockOnly": true
-    },
-    "hops_crop": {
       "customModel": true,
       "worldBlockOnly": true
     },
@@ -585,10 +569,6 @@
       "active": true
     },
     "cropmatron": {
-      "facing": "horizontal",
-      "active": true
-    },
-    "classic_cropmatron": {
       "facing": "horizontal",
       "active": true
     },

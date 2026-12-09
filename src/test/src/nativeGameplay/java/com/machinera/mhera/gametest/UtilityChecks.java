@@ -103,7 +103,7 @@ final class UtilityChecks {
         block(level, SHELL.east(2), "reactor_access_hatch");
         block(level, SHELL.above(2), "reactor_fluid_port");
         var player = FakePlayerFactory.getMinecraft(level);
-        for (String fluid : new String[] {"heavy_water", "weed_ex"}) {
+        for (String fluid : new String[] {"heavy_water", "sodium_chlorate_solution"}) {
             var support = new BlockPos(11, 227, 7);
             var filled = stack(fluid + "_bucket");
             level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());

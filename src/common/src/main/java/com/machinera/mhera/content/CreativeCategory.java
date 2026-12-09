@@ -12,12 +12,13 @@ public enum CreativeCategory {
             "macerator",
             """
             macerator extractor compressor iron_furnace electric_furnace induction_furnace metal_former
-            ore_washing_plant centrifuge canner fluid_bottler chemical_reaction_pool industrial_workbench
+            ore_washing_plant centrifuge canner fluid_bottler chemical_reaction_pool
+            heated_chemical_reaction_pool industrial_workbench
             advanced_ejector_upgrade advanced_miner advanced_pulling_upgrade batch_crafter blast_furnace
             block_cutter classic_canner classic_mass_fabricator coke_kiln coke_kiln_grate
             coke_kiln_hatch ejector_upgrade electrolyzer energy_storage_upgrade fermenter
-            fluid_ejector_upgrade fluid_pulling_upgrade fluid_tank_expansion_upgrade item_tray_upgrade
-            magnetic_stirring_upgrade mass_fabricator matter_generator miner
+            fluid_ejector_upgrade fluid_pulling_upgrade fluid_spreader fluid_tank_expansion_upgrade
+            item_tray_upgrade magnetic_stirring_upgrade mass_fabricator matter_generator miner
             overclocker_upgrade pattern_storage pulling_upgrade rapid_reaction_upgrade recycler
             redstone_inverter_upgrade remote_interface_upgrade replicator solar_distiller
             solid_canner transformer_upgrade uu_assembly_bench uu_scanner
@@ -98,11 +99,11 @@ public enum CreativeCategory {
             dense_bronze_plate dense_copper_plate dense_gold_plate dense_iron_plate dense_lapis_plate
             dense_lead_plate dense_obsidian_plate dense_steel_plate dense_tin_plate
             diamond_cutting_blade diamond_dust electric_motor emerald_dust ender_pearl_dust
-            energium_dust gold_casing gold_dust gold_plate grin_powder heat_conductor hydrated_tin_dust
+            energium_dust gold_casing gold_dust gold_plate heat_conductor hydrated_tin_dust
             industrial_diamond iridium iridium_ore iridium_shard iron_cutting_blade iron_dust lapis_dust
             lapis_plate lead_block lead_casing lead_dust lead_ore lead_plate lithium_dust
             mineral_salt mineral_salt_block mixed_metal_ingot netherrack_dust obsidian_dust
-            obsidian_plate pellet plant_ball power_unit
+            obsidian_plate organic_toxic_powder pellet plant_ball power_unit
             purified_copper purified_gold purified_iron purified_lead purified_silver purified_tin
             raw_crystal_memory raw_lead raw_lead_block raw_tin_block refined_iron_ingot scrap scrap_box
             silicon_dioxide_dust silver_block silver_dust slag small_bronze_dust small_copper_dust
@@ -118,15 +119,19 @@ public enum CreativeCategory {
             """
             empty_cell basic_water_cell basic_lava_cell fluid_cell water_cell lava_cell air_cell
             biogas_cell biomass_cell brine_cell chlorine_cell construction_foam_cell coolant_cell
-            creosote_cell distilled_water_cell heavy_water_cell hot_coolant_cell hot_water_cell
-            hydrogen_cell oxygen_cell pahoehoe_lava_cell sodium_hydroxide_cell steam_cell
-            superheated_steam_cell uu_matter_cell electrolyzed_water_cell tin_can filled_tin_can
-            empty_fuel_can filled_fuel_can air_bucket bio_cell biofuel_cell biogas_bucket
-            biomass_bucket brine_bucket chlorine_bucket coalfuel_cell construction_foam_bucket
-            coolant_bucket creosote_bucket distilled_water_bucket heavy_water_bucket hot_coolant_bucket
-            hot_water_bucket hydrated_coal_cell hydration_cell hydrogen_bucket oxygen_bucket
-            pahoehoe_lava_bucket sodium_hydroxide_bucket steam_bucket superheated_steam_bucket
-            uu_matter uu_matter_bucket weed_ex_bucket weed_ex_cell
+            creosote_cell distilled_water_cell fertilizer_slurry_cell heavy_water_cell
+            hot_coolant_cell hot_water_cell hydrogen_cell organic_herbicide_cell oxygen_cell
+            pahoehoe_lava_cell sodium_chlorate_solution_cell sodium_chloride_solution_cell
+            sodium_hydroxide_cell steam_cell superheated_steam_cell uu_matter_cell
+            electrolyzed_water_cell tin_can filled_tin_can empty_fuel_can filled_fuel_can
+            air_bucket bio_cell biofuel_cell biogas_bucket biomass_bucket brine_bucket
+            chlorine_bucket coalfuel_cell construction_foam_bucket coolant_bucket creosote_bucket
+            distilled_water_bucket fertilizer_slurry_bucket heavy_water_bucket hot_coolant_bucket
+            hot_water_bucket hydrated_coal_cell hydration_cell hydrogen_bucket
+            organic_herbicide_bucket oxygen_bucket pahoehoe_lava_bucket
+            sodium_chlorate_solution_bucket sodium_chloride_solution_bucket
+            sodium_hydroxide_bucket steam_bucket superheated_steam_bucket uu_matter
+            uu_matter_bucket
             """),
     LOGISTICS(
             "logistics",
@@ -153,9 +158,9 @@ public enum CreativeCategory {
             rubber_sapling rubber_log rubber_wood rubber_leaves rubber_planks crop_stick crop_seed_bag
             fertilizer cropmatron crop_harvester wooden_scaffold iron_scaffold reinforced_stone
             reinforced_glass basalt black_wall blank_tfbp blue_wall bobs_yer_uncle_ranks_berry
-            brown_wall cf_powder chilling_tfbp classic_cropmatron coffee_beans coffee_mug coffee_powder
-            cold_coffee_mug cultivation_tfbp cyan_wall dark_coffee_mug desertification_tfbp empty_mug
-            flatification_tfbp foam gray_wall green_wall hops iron_fence irrigation_tfbp itnt lava_sheet
+            brown_wall cf_powder chilling_tfbp
+            cultivation_tfbp cyan_wall desertification_tfbp
+            flatification_tfbp foam gray_wall green_wall iron_fence irrigation_tfbp itnt lava_sheet
             light_blue_wall light_gray_wall lime_wall magenta_wall milk_wart mushroom_tfbp oil_berry
             orange_wall pink_wall purple_wall red_wall refractory_bricks reinforced_door
             reinforced_iron_scaffold reinforced_wooden_scaffold resin_sheet rubber_button rubber_door

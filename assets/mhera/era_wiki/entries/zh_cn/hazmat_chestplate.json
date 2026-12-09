@@ -44,7 +44,7 @@
             ],
             [
               "全套环境防护",
-              "免疫核辐射接触伤害，免疫火焰、岩浆块与闪电伤害并自动灭火；对§<link;mhera:chemical_sprayer#overview;化学喷射器>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明"
+              "免疫核辐射接触伤害，免疫火焰、岩浆块与闪电伤害并自动灭火；对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明"
             ]
           ]
         },

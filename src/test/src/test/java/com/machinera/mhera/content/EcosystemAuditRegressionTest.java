@@ -635,8 +635,8 @@ class EcosystemAuditRegressionTest {
                 assertNull(jar.getJarEntry("assets/mhera/items/copper_ingot.json"), target);
                 assertNull(jar.getJarEntry(recipeDir + "classic/copper_ingot.json"), target);
 
-                // All 20 industrial fluid cells present with fill + recover recipes
-                assertEquals(20, IndustrialFluid.ALL.size(), target + ": industrial fluid count");
+                // All 23 industrial fluid cells present with fill + recover recipes
+                assertEquals(23, IndustrialFluid.ALL.size(), target + ": industrial fluid count");
                 for (var fluid : IndustrialFluid.ALL) {
                     String cellPath = fluid.path() + "_cell";
                     assertNotNull(

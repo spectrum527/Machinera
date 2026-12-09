@@ -158,8 +158,7 @@ final class WorkshopPlans {
         String id = WorkshopPlatform.itemId(item);
         if (id.equals("mhera:tin_can")
                 || id.equals("mhera:filled_tin_can")
-                || id.equals("mhera:terra_wart")
-                || id.endsWith("coffee_mug")) {
+                || id.equals("mhera:terra_wart")) {
             return 0;
         }
         int nutrition = WorkshopPlatform.foodNutrition(item);
@@ -412,6 +411,7 @@ final class WorkshopPlans {
             case INDUCTION -> !WorkshopPlatform.smelt(level, item).isEmpty();
             case PUMP,
                     FLUID_BOTTLER,
+                    FLUID_SPREADER,
                     ELECTROLYZER,
                     RECYCLER,
                     UU_ASSEMBLY,

@@ -3,11 +3,11 @@
   "category": "crops_construction",
   "order": 80,
   "title": "Weed",
-  "summary": "Invasive plant that spawns on untended Crop Sticks; clear with empty hands or Weed-EX, and macerate 32 Weed into 1 Bio Chaff.",
+  "summary": "Invasive plant that spawns on untended Crop Sticks; clear with empty hands, Sodium Chlorate Solution, or Organic Herbicide, and macerate 32 Weed into 1 Bio Chaff.",
   "icon": "mhera:weed",
   "tags": [
     "weed",
-    "weed-ex",
+    "herbicide",
     "bio chaff"
   ],
   "item_bindings": [
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Untended §<item;mhera:crop_stick> frames and unprotected plots can sprout invasive Weed that overtakes neighboring crops. Clear it by empty-hand right-clicking or applying §<link;mhera:weed_ex#overview;Weed-EX>; 32 §<item;mhera:weed> macerate into 1 §<item;mhera:bio_chaff> or compost at 65%."
+          "text": "Untended §<item;mhera:crop_stick> frames and unprotected plots can sprout invasive Weed that overtakes neighboring crops. Clear it by empty-hand right-clicking or applying §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or §<link;mhera:organic_herbicide#overview;Organic Herbicide>; 32 §<item;mhera:weed> macerate into 1 §<item;mhera:bio_chaff> or compost at 65%."
         },
         {
           "type": "machine_recipe",

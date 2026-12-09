@@ -66,6 +66,11 @@ final class ArmorChecks {
         Radiation.expose(player, 120, 1);
         check.accept(
                 "partial-hazmat-leaves-exposure", player.getHealth() < 20 && Radiation.has(player));
+        player.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 0));
+        new ItemStack(Items.MILK_BUCKET).finishUsingItem(level, player);
+        check.accept(
+                "milk-does-not-clear-radiation",
+                Radiation.has(player) && !player.hasEffect(MobEffects.POISON));
 
         var helmet = equip(player, EquipmentSlot.HEAD, "quantum_helmet", 31_000);
         equip(player, EquipmentSlot.CHEST, "quantum_chestplate", 0);

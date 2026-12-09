@@ -1,0 +1,60 @@
+{
+  "id": "sodium_chlorate_solution",
+  "category": "fluids_cells",
+  "order": 166,
+  "title": "氯酸钠溶液",
+  "summary": "氯气与氢氧化钠溶液在加热化学反应池中热碱歧化制得的高效无机除草剂，在作物监管机中每次仅耗 100 mB（为有机除草剂的一半）。",
+  "icon": "mhera:sodium_chlorate_solution_cell",
+  "tags": [
+    "氯酸钠溶液",
+    "除草剂",
+    "加热化学反应池",
+    "作物监管机"
+  ],
+  "item_bindings": [
+    "mhera:sodium_chlorate_solution_cell",
+    "mhera:sodium_chlorate_solution_bucket",
+    "mhera:sodium_chlorate_solution"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取与高效除草",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:sodium_chlorate_solution_cell>所盛装的氯酸钠溶液是机电纪元第一种工业除草剂，由 300 mB §<link;mhera:chlorine#overview;氯气>与 600 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>（中热档，160 刻，48 EU/t）中反应制得，按 5:1 比例同时生成 500 mB §<link;mhera:sodium_chloride_solution#overview;氯化钠溶液>与 100 mB 氯酸钠溶液。"
+        },
+        {
+          "type": "paragraph",
+          "text": "通入§<link;mhera:cropmatron#overview;作物监管机>的除草剂储罐后，氯酸钠溶液每次除草或刷新防草保护仅消耗 100 mB（仅为§<link;mhera:organic_herbicide#overview;有机除草剂> 200 mB 的一半）；亦可手持氯酸钠溶液单元或桶直接右键作物架手动清除杂草并将防护度设为 100。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:sodium_chlorate_solution_cell>、§<item;mhera:sodium_chlorate_solution_bucket>"
+            ],
+            [
+              "作物监管机单次消耗",
+              "100 mB ＋ 10 EU"
+            ],
+            [
+              "流体标签",
+              "#c:sodium_chlorate_solution（1.19.2 为 #forge:sodium_chlorate_solution）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

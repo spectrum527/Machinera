@@ -28,9 +28,9 @@ def assetIsolation = tasks.register('checkAssetIsolation') {
                 }
             }
         }
-        def resources = tracked.findAll { (it.startsWith('assets/') && !ledgers.contains(it) && !(it ==~ /.*(?:\.md|\.gitkeep)/))
+        def resources = tracked.findAll { !it.startsWith('docs/gallery/') && ((it.startsWith('assets/') && !ledgers.contains(it) && !(it ==~ /.*(?:\.md|\.gitkeep)/))
                 || it ==~ /.*\.(png|ogg|wav|jpg|jpeg|webp|obj|glb|gltf)/
-                || it ==~ /.*\/(textures|models|sounds|blockstates)\/.*\.json/ }
+                || it ==~ /.*\/(textures|models|sounds|blockstates)\/.*\.json/) }
         if (resources.empty && !registry.exists()) {
             logger.warn('Asset registry pending; no production assets are tracked.')
         }

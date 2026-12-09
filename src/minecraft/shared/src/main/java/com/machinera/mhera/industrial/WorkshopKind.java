@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectricHeaterPhysics;
+import com.machinera.mhera.content.FluidSpreaderLogic;
 
 enum WorkshopKind {
     METAL_FORMER("metal_former", 200, 10, 4000, 1),
@@ -23,6 +24,12 @@ enum WorkshopKind {
     FLUID_BOTTLER("fluid_bottler", 100, 2, 400, 1),
     FLUID_REGULATOR("fluid_regulator", 20, 10, 10000, 1),
     FLUID_DISTRIBUTOR("fluid_distributor", 0, 0, 0, 0),
+    FLUID_SPREADER(
+            "fluid_spreader",
+            0,
+            FluidSpreaderLogic.GAS_EU_PER_TICK,
+            FluidSpreaderLogic.ENERGY_CAPACITY_EU,
+            FluidSpreaderLogic.ENERGY_TIER),
     PUMP("pump", 20, 2, 40, 1),
     ELECTROLYZER("electrolyzer", 200, 32, 32000, 2),
     STIRLING("stirling_generator", 0, 0, 1000, 1),
@@ -73,7 +80,12 @@ enum WorkshopKind {
             case METAL_FORMER -> 3;
             case CANNER -> 4;
             case ELECTRIC_HEAT -> ElectricHeaterPhysics.MODE_COUNT;
-            case FLUID_REGULATOR, FLUID_DISTRIBUTOR, STEAM_BOILER, CLASSIC_ELECTROLYZER -> 2;
+            case FLUID_REGULATOR,
+                    FLUID_DISTRIBUTOR,
+                    FLUID_SPREADER,
+                    STEAM_BOILER,
+                    CLASSIC_ELECTROLYZER ->
+                    2;
             case REPLICATOR -> 3;
             default -> 1;
         };
@@ -160,6 +172,7 @@ enum WorkshopKind {
         return switch (this) {
             case FLUID_REGULATOR,
                     FLUID_DISTRIBUTOR,
+                    FLUID_SPREADER,
                     PUMP,
                     STIRLING,
                     ELECTRIC_HEAT,
@@ -206,6 +219,7 @@ enum WorkshopKind {
                     CLASSIC_CANNER,
                     FLUID_BOTTLER,
                     FLUID_REGULATOR,
+                    FLUID_SPREADER,
                     PUMP,
                     ELECTROLYZER,
                     CONDENSER,
@@ -231,6 +245,7 @@ enum WorkshopKind {
             case FLUID_BOTTLER,
                     FLUID_REGULATOR,
                     FLUID_DISTRIBUTOR,
+                    FLUID_SPREADER,
                     WEIGHTED_DISTRIBUTOR,
                     PUMP,
                     SEMIFLUID,
@@ -274,7 +289,14 @@ enum WorkshopKind {
 
     int inputVolume() {
         return switch (this) {
-            case ORE_WASHER, BLAST_FURNACE, CANNER, FLUID_BOTTLER, ELECTROLYZER, PUMP -> 8000;
+            case ORE_WASHER,
+                    BLAST_FURNACE,
+                    CANNER,
+                    FLUID_BOTTLER,
+                    FLUID_SPREADER,
+                    ELECTROLYZER,
+                    PUMP ->
+                    8000;
             case FLUID_REGULATOR, FLUID_DISTRIBUTOR, WEIGHTED_DISTRIBUTOR -> 1000;
             case FERMENTER, HEAT_EXCHANGER -> 2000;
             case REPLICATOR -> 16000;

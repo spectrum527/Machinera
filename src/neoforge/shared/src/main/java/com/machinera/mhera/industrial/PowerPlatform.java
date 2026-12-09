@@ -168,6 +168,16 @@ public final class PowerPlatform {
         return WorkshopPlatform.stack(path.indexOf(':') >= 0 ? path : "mhera:" + path, 1);
     }
 
+    /**
+     * Returns the persisted nuclear reactor wear/use counter for {@code stack}, or {@code 0} when
+     * empty or unworn. External reactor components registered via {@link
+     * com.machinera.mhera.reactor.ReactorComponentRegistry} can read this value to render
+     * durability bars and wear tooltips across all supported loaders.
+     */
+    public static int reactorUse(ItemStack stack) {
+        return stack == null || stack.isEmpty() ? 0 : use(stack);
+    }
+
     static int use(ItemStack stack) {
         return stack.getOrDefault(USE.get(), 0);
     }

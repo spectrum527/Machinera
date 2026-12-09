@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -15,12 +14,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -189,7 +185,6 @@ final class WorldNative {
     }
 
     static Item supply(String name, Item.Properties props) {
-        if (name.endsWith("coffee_mug")) return coffee(props, CoffeeMug.Brew.named(name));
         if (name.equals("terra_wart")) {
             return new TerraWart(props.food(new FoodProperties.Builder().alwaysEdible().build()));
         }
@@ -202,32 +197,6 @@ final class WorldNative {
 
     static boolean harmful(MobEffectInstance effect) {
         return effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL;
-    }
-
-    static MobEffectInstance coffeeEffect(LivingEntity consumer, CoffeeMug.Effect effect) {
-        return consumer.getEffect(effectType(effect));
-    }
-
-    static void coffeeEffect(
-            LivingEntity consumer, CoffeeMug.Effect effect, int ticks, int amplifier) {
-        consumer.addEffect(new MobEffectInstance(effectType(effect), ticks, amplifier));
-    }
-
-    private static Holder<MobEffect> effectType(CoffeeMug.Effect effect) {
-        return switch (effect) {
-            case SPEED -> MobEffects.SPEED;
-            case HASTE -> MobEffects.HASTE;
-            case NAUSEA -> MobEffects.NAUSEA;
-            case HARM -> MobEffects.INSTANT_DAMAGE;
-        };
-    }
-
-    private static Item coffee(Item.Properties props, CoffeeMug.Brew brew) {
-        var nutrition = new FoodProperties.Builder().alwaysEdible().build();
-        return new CoffeeMug(
-                props.food(nutrition, net.minecraft.world.item.component.Consumables.DEFAULT_DRINK)
-                        .stacksTo(1),
-                brew);
     }
 
     static void registerTools(net.neoforged.bus.api.IEventBus bus) {

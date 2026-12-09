@@ -1,6 +1,7 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.List;
 import net.minecraft.core.Direction;
@@ -56,7 +57,9 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
             case SORTING_MACHINE -> slot < 18;
             case WEIGHTED_DISTRIBUTOR -> slot < 18 && side == WorldAutomation.front(owner);
             case MINER -> slot == 2 && canPlaceItem(slot, stack);
-            case CLASSIC_CROPMATRON, CROPMATRON -> slot < 3 && canPlaceItem(slot, stack);
+            case CROPMATRON ->
+                    (slot < 3 || slot == 13 || slot == 14 || slot == 15)
+                            && canPlaceItem(slot, stack);
             default -> false;
         };
     }
@@ -80,17 +83,13 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
         return switch (owner.kind) {
             case CROPMATRON ->
                     switch (slot) {
-                        case 0 -> isFertilizer(stack);
+                        case 0, 14, 15 -> isFertilizer(stack);
                         case 1 -> isWaterBucket(stack) || id.equals("mhera:water_cell");
-                        case 2 -> isWeedExBucket(stack) || id.equals("mhera:weed_ex_cell");
+                        case 2 -> herbicideKindOf(stack) != HerbicideKind.NONE;
+                        case 13 ->
+                                isFertilizerSlurryBucket(stack)
+                                        || id.equals("mhera:fertilizer_slurry_cell");
                         case 9, 10, 11, 12 -> id.equals("mhera:fluid_pulling_upgrade");
-                        default -> false;
-                    };
-            case CLASSIC_CROPMATRON ->
-                    switch (slot) {
-                        case 0 -> isFertilizer(stack);
-                        case 1 -> id.equals("mhera:hydration_cell");
-                        case 2 -> id.equals("mhera:weed_ex_cell");
                         default -> false;
                     };
             case TERRAFORMER -> slot == 0 && Terraforming.blueprint(id);
@@ -123,7 +122,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
     private boolean output(int slot) {
         return switch (owner.kind) {
             case CROP_HARVESTER -> slot < 8;
-            case CROPMATRON, CLASSIC_CROPMATRON, MINER -> slot >= 3 && slot < 8;
+            case CROPMATRON, MINER -> slot >= 3 && slot < 8;
             case ADVANCED_MINER -> slot >= 4 && slot < 8;
             case BATCH_CRAFTER -> slot >= 9 && slot < 17;
             case ITEM_BUFFER -> slot < 26;
@@ -143,10 +142,38 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
                         || WorkshopPlatform.tagged(stack, "c:buckets/water"));
     }
 
-    static boolean isWeedExBucket(ItemStack stack) {
+    static boolean isFertilizerSlurryBucket(ItemStack stack) {
         return !stack.isEmpty()
-                && (WorldNative.itemId(stack).equals("mhera:weed_ex_bucket")
-                        || WorkshopPlatform.tagged(stack, "c:buckets/weed_ex"));
+                && (WorldNative.itemId(stack).equals("mhera:fertilizer_slurry_bucket")
+                        || WorkshopPlatform.tagged(stack, "c:buckets/fertilizer_slurry"));
+    }
+
+    static boolean isSodiumChlorateBucket(ItemStack stack) {
+        return !stack.isEmpty()
+                && (WorldNative.itemId(stack).equals("mhera:sodium_chlorate_solution_bucket")
+                        || WorkshopPlatform.tagged(stack, "c:buckets/sodium_chlorate_solution"));
+    }
+
+    static boolean isOrganicHerbicideBucket(ItemStack stack) {
+        return !stack.isEmpty()
+                && (WorldNative.itemId(stack).equals("mhera:organic_herbicide_bucket")
+                        || WorkshopPlatform.tagged(stack, "c:buckets/organic_herbicide"));
+    }
+
+    static boolean isHerbicideBucket(ItemStack stack) {
+        return isSodiumChlorateBucket(stack) || isOrganicHerbicideBucket(stack);
+    }
+
+    static HerbicideKind herbicideKindOf(ItemStack stack) {
+        if (stack.isEmpty()) return HerbicideKind.NONE;
+        String id = WorldNative.itemId(stack);
+        if (id.equals("mhera:sodium_chlorate_solution_cell") || isSodiumChlorateBucket(stack)) {
+            return HerbicideKind.SODIUM_CHLORATE;
+        }
+        if (id.equals("mhera:organic_herbicide_cell") || isOrganicHerbicideBucket(stack)) {
+            return HerbicideKind.ORGANIC_HERBICIDE;
+        }
+        return HerbicideKind.NONE;
     }
 
     boolean has(int slot, String id) {

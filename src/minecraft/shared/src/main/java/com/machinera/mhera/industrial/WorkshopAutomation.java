@@ -22,6 +22,7 @@ final class WorkshopAutomation {
                     CLASSIC_CANNER,
                     SOLID_CANNER,
                     FLUID_BOTTLER,
+                    FLUID_SPREADER,
                     ELECTROLYZER,
                     PUMP,
                     UU_ASSEMBLY ->
@@ -42,9 +43,13 @@ final class WorkshopAutomation {
             case "mhera:fluid_pulling_upgrade" ->
                     kind != WorkshopKind.PUMP && kind.inputVolume() > 0;
             case "mhera:fluid_ejector_upgrade" ->
-                    kind.outputVolume() > 0 || (kind.singleTank() && kind.inputVolume() > 0);
-            case "mhera:redstone_inverter_upgrade" -> kind == WorkshopKind.INDUCTION;
-            case "mhera:overclocker_upgrade" -> kind != WorkshopKind.INDUCTION;
+                    kind != WorkshopKind.FLUID_SPREADER
+                            && (kind.outputVolume() > 0
+                                    || (kind.singleTank() && kind.inputVolume() > 0));
+            case "mhera:redstone_inverter_upgrade" ->
+                    kind == WorkshopKind.INDUCTION || kind == WorkshopKind.FLUID_SPREADER;
+            case "mhera:overclocker_upgrade" ->
+                    kind != WorkshopKind.INDUCTION && kind != WorkshopKind.FLUID_SPREADER;
             default -> MachineAutomation.isProcessingUpgrade(item);
         };
     }
@@ -131,14 +136,19 @@ final class WorkshopAutomation {
                 items.getItem(first + 3));
     }
 
-    static boolean effectiveSignal(WorkshopNode node, ServerLevel level) {
-        boolean signal = level.hasNeighborSignal(node.getBlockPos());
-        if (node.kind == WorkshopKind.INDUCTION
+    static boolean hasRedstoneInverter(WorkshopNode node) {
+        return supported(node.kind)
                 && stacks(node).stream()
                         .anyMatch(
                                 stack ->
                                         WorkshopPlatform.itemId(stack)
-                                                .equals("mhera:redstone_inverter_upgrade"))) {
+                                                .equals("mhera:redstone_inverter_upgrade"));
+    }
+
+    static boolean effectiveSignal(WorkshopNode node, ServerLevel level) {
+        boolean signal = level.hasNeighborSignal(node.getBlockPos());
+        if ((node.kind == WorkshopKind.INDUCTION || node.kind == WorkshopKind.FLUID_SPREADER)
+                && hasRedstoneInverter(node)) {
             return !signal;
         }
         return signal;

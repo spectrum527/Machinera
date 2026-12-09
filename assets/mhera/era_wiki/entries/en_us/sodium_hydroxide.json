@@ -27,7 +27,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> in a Canning Machine, it creates lingering caustic white mist that deals mixed physical and magic damage and applies brief Blindness. It also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Wearing full Hazmat or powered Nano/Quantum armor reduces caustic damage to 25% and prevents Blindness."
+          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Atomization mode (3 mB/t), it creates lingering caustic white mist that deals 4.5 physical and 4.5 magic mixed damage and applies brief Blindness. It also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Wearing full Hazmat or powered Nano/Quantum armor reduces caustic damage to 25% and prevents Blindness."
         },
         {
           "type": "table",

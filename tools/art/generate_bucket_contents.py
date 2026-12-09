@@ -22,17 +22,20 @@ SURFACES = {
     "coolant": ("ssmmlmms", "smlhhllmms", "mmlmms"),
     "creosote": ("dsssmmss", "smlhhmssmd", "ssmlls"),
     "distilled_water": ("ssmmlmss", "smlhhmllms", "mllmms"),
+    "fertilizer_slurry": ("dssmmlls", "dmlhsmllmd", "smmlms"),
     "heavy_water": ("ssmmllms", "smllmmhhms", "smmmld"),
     "hot_coolant": ("smmllmss", "smlhhmmlls", "smlmmd"),
     "hot_water": ("mlmmllms", "smmhllmmhs", "sllmms"),
     "hydrogen": ("ssmmllms", "dsmllsmhls", "sslmls"),
+    "organic_herbicide": ("smmmllms", "smhllmmmld", "smlmms"),
     "oxygen": ("smllmmss", "dshlmmslls", "smmmls"),
     "pahoehoe_lava": ("ddsmlmss", "dmlhmsmlhd", "msmlsd"),
+    "sodium_chlorate_solution": ("smlmmlls", "smlhhllmhs", "mllmms"),
+    "sodium_chloride_solution": ("ssmmlmss", "smlhhmllhs", "smllms"),
     "sodium_hydroxide": ("ssmmmlls", "smlhhllmms", "smllms"),
     "steam": ("smlmmlls", "sllhmmslls", "mmlhms"),
     "superheated_steam": ("smllhmss", "dmlhmmlhms", "sllmms"),
     "uu_matter": ("dssmmlls", "dmlhhmmsld", "ssmmls"),
-    "weed_ex": ("smmmllms", "smhllmmmld", "smlmms"),
 }
 
 

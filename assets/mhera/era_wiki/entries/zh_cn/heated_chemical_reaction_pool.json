@@ -1,0 +1,201 @@
+{
+  "id": "heated_chemical_reaction_pool",
+  "category": "ore_material_machines",
+  "order": 171,
+  "title": "加热化学反应池",
+  "summary": "中压（MV）三档热能化学反应设备，配备低热／中热／高热模拟指针表并随配方自动切换热档与耗能，兼容普通化学反应池的全部专属与通用升级。",
+  "icon": "mhera:heated_chemical_reaction_pool",
+  "tags": [
+    "加热化学反应池",
+    "化学反应池",
+    "氯酸钠溶液",
+    "氯化钠溶液",
+    "三档热能",
+    "MV"
+  ],
+  "item_bindings": [
+    "mhera:heated_chemical_reaction_pool"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与三档热能指针表",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:heated_chemical_reaction_pool>是§<link;mhera:chemical_reaction_pool#overview;化学反应池>的 2 级中压（MV，最大包 128 EU/t）热化工进阶机型，专用于执行需要加热驱动的化学反应。界面左下角设有带实时读数的低热／中热／高热模拟指针表：机器启动或切换配方时自动调节至该配方所需热档，并按档位叠加对应加热功耗。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "热档位",
+            "附加加热功耗",
+            "典型工艺"
+          ],
+          "rows": [
+            [
+              "低热（LOW）",
+              "+16 EU/t",
+              "温和加热溶解、低温缩合与催化反应"
+            ],
+            [
+              "中热（MEDIUM）",
+              "+40 EU/t",
+              "热碱氯气歧化制取§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>与§<link;mhera:sodium_chloride_solution#overview;氯化钠溶液>（5:1）"
+            ],
+            [
+              "高热（HIGH）",
+              "+88 EU/t",
+              "高温裂解、精炼与重型热化学合成"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电压等级与缓存",
+              "2 级（MV，128 EU/t），32,000 EU（可经高压与储能升级扩展）"
+            ],
+            [
+              "储罐与物品槽",
+              "默认 2 进 2 出液槽（8,000 mB/槽）与 4 进 4 出物槽，可扩至 3 液槽与 6 物槽"
+            ],
+            [
+              "兼容升级",
+              "完整兼容§<link;mhera:fluid_tank_expansion_upgrade#overview;流体罐扩展>、§<link;mhera:item_tray_upgrade#overview;物体托盘>、§<link;mhera:rapid_reaction_upgrade#overview;快速反应>与§<link;mhera:magnetic_stirring_upgrade#overview;磁力搅拌>四项专属升级及通用升级；磁力搅拌可免除机械搅拌耗电，加热电阻功耗仍按热档结算"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heated_chemical_reaction_pool",
+          "title": "加热化学反应池合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "内置加热反应配方",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "工艺",
+            "热档",
+            "输入",
+            "输出与耗时功耗"
+          ],
+          "rows": [
+            [
+              "热硫化橡胶",
+              "低热（LOW）",
+              "200 mB 杂酚油 + 2 黏性树脂 + 1 硫粉",
+              "8 橡胶（120 刻，24 EU/t）"
+            ],
+            [
+              "热碱提锂（拜耳法）",
+              "低热（LOW）",
+              "400 mB §<item;mhera:sodium_hydroxide> + 2 黏土粉 + 2 石粉",
+              "200 mB 热水 + 3 小撮锂粉 + 2 二氧化硅粉（140 刻，24 EU/t）"
+            ],
+            [
+              "热碱木质纤维素解聚",
+              "低热（LOW）",
+              "1,000 mB 水 + 200 mB §<item;mhera:sodium_hydroxide> + 1 植物球",
+              "1,250 mB 生物质 + 400 mB §<item;mhera:fertilizer_slurry>（100 刻，24 EU/t）"
+            ],
+            [
+              "水热法生长石英",
+              "低热（LOW）",
+              "500 mB §<item;mhera:sodium_hydroxide> + 4 二氧化硅粉 + 2 沙子",
+              "250 mB 水 + 4 下界石英（160 刻，24 EU/t）"
+            ],
+            [
+              "热碱软化直制冷却液",
+              "低热（LOW）",
+              "2,000 mB 水 + 100 mB §<item;mhera:sodium_hydroxide> + 2 青金石粉",
+              "2,000 mB 冷却液（100 刻，24 EU/t）"
+            ],
+            [
+              "热碱氯气歧化",
+              "中热（MEDIUM）",
+              "300 mB §<item;mhera:chlorine> + 600 mB §<item;mhera:sodium_hydroxide>",
+              "500 mB §<item;mhera:sodium_chloride_solution> + 100 mB §<item;mhera:sodium_chlorate_solution>（5:1，160 刻，48 EU/t）"
+            ],
+            [
+              "重水富集",
+              "中热（MEDIUM）",
+              "1,000 mB 蒸馏水 + 200 mB 氢气",
+              "100 mB 重水 + 500 mB 热水（200 刻，56 EU/t）"
+            ],
+            [
+              "矿渣氧压热浸出（需 6 物槽）",
+              "中热（MEDIUM）",
+              "500 mB 蒸馏水 + 100 mB 氧气 + 2 矿渣 + 2 石粉 + 1 煤粉 + 1 硫粉 + 1 沙子",
+              "铁粉 + 铜粉 + 锡粉 + 铅粉 + 小撮金粉 + 二氧化硅粉（200 刻，56 EU/t）"
+            ],
+            [
+              "湿法氯化精炼贵金属",
+              "中热（MEDIUM）",
+              "200 mB §<item;mhera:chlorine> + 200 mB §<item;mhera:sodium_chloride_solution> + 2 粉碎金矿",
+              "200 mB 热水 + 3 纯净粉碎金矿 + 2 小撮银粉（160 刻，48 EU/t）"
+            ],
+            [
+              "杂酚油煤粉催化气化",
+              "中热（MEDIUM）",
+              "1,000 mB 杂酚油 + 1,000 mB 蒸汽 + 2 煤粉",
+              "2,200 mB 沼气 + 200 mB 热水 + 1 灰烬（120 刻，48 EU/t）"
+            ],
+            [
+              "加氢脱硫精制焦炭",
+              "中热（MEDIUM）",
+              "400 mB 杂酚油 + 100 mB 氢气 + 2 煤粉",
+              "100 mB 热水 + 4 §<item;mhera:coke> + 1 硫粉（100 刻，48 EU/t）"
+            ],
+            [
+              "氯化聚合碳纤维",
+              "中热（MEDIUM）",
+              "200 mB 杂酚油 + 100 mB §<item;mhera:chlorine> + 4 煤粉",
+              "100 mB 热水 + 2 碳纤维（140 刻，48 EU/t）"
+            ],
+            [
+              "催化沼气裂解（需 3 液槽）",
+              "高热（HIGH）",
+              "100 mB 生物质 + 400 mB 蒸汽 + 2 煤粉",
+              "3,800 mB 沼气 + 200 mB 热水 + 400 mB 杂酚油 + 2 肥料（120 刻，104 EU/t）"
+            ],
+            [
+              "氯酸钠强氧化工业 TNT",
+              "高热（HIGH）",
+              "200 mB §<item;mhera:sodium_chlorate_solution> + 2 煤粉 + 2 硫粉 + 4 沙子 + 2 燧石",
+              "200 mB §<item;mhera:sodium_chloride_solution> + 4 工业 TNT（120 刻，96 EU/t）"
+            ],
+            [
+              "高温沼气蒸汽重整制氢",
+              "高热（HIGH）",
+              "500 mB 蒸汽 + 250 mB 沼气",
+              "1,000 mB 氢气 + 200 mB 热水（100 刻，96 EU/t）"
+            ],
+            [
+              "深级联加压重水富集（需 3 液槽）",
+              "高热（HIGH）",
+              "1,000 mB 蒸馏水 + 400 mB 氢气 + 200 mB 蒸汽",
+              "250 mB 重水 + 600 mB 热水（200 刻，104 EU/t）"
+            ],
+            [
+              "高温熔盐氯化提铱（需 3 液槽 + 6 物槽）",
+              "高热（HIGH）",
+              "300 mB 氯气 + 300 mB 重水 + 200 mB 绳状熔岩 + 4 矿渣 + 2 粉碎铀矿 + 1 钻石粉 + 2 硫粉 + 2 黑曜石粉",
+              "400 mB 过热蒸汽 + 1 铱碎片 + 2 铅粉 + 2 铁粉（300 刻，104 EU/t）"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

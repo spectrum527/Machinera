@@ -106,6 +106,12 @@
               "200 mB §<item;mhera:brine>",
               "P1: 200 mB §<item;mhera:sodium_hydroxide> + P2: 100 mB §<item;mhera:chlorine> + P3: 100 mB §<item;mhera:hydrogen>",
               "200 ticks, 32 EU/t"
+            ],
+            [
+              "Organic mana electrolysis (active with Advera)",
+              "200 mB Organic Mana",
+              "P1: 80 mB Inorganic Mana + P2: 100 mB §<item;mhera:hydrogen> + P3: 50 mB §<item;mhera:oxygen>",
+              "200 ticks, 32 EU/t"
             ]
           ]
         }

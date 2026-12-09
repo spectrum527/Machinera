@@ -16,9 +16,11 @@ import org.junit.jupiter.api.Test;
 /** Unit and packaged-JAR contract tests for the Chemical Reaction Pool and its 4 upgrades. */
 class ChemicalReactionPoolTest {
     @Test
-    void builtinCatalogContainsAllTwentyOneRecipesWithExactWaterLavaRatios() {
+    void builtinCatalogContainsAllThirtyFiveRecipesWithExactRatiosAndHeatTiers() {
         var all = ChemicalReactionRecipes.builtin();
-        assertEquals(21, all.size(), "Expected 21 built-in chemical reaction recipes");
+        assertEquals(35, all.size(), "Expected 35 built-in chemical reaction recipes");
+        assertEquals(18, ChemicalReactionRecipes.ambient().size(), "Expected 18 ambient recipes");
+        assertEquals(17, ChemicalReactionRecipes.heated().size(), "Expected 17 heated recipes");
 
         var cobble = ChemicalReactionRecipes.byId("mhera:chemical_reaction/cobblestone");
         assertNotNull(cobble);
@@ -65,17 +67,44 @@ class ChemicalReactionPoolTest {
         assertEquals(distilled.fluidInputs(), steam.fluidInputs());
         assertNotEquals(distilled.fluidOutputs(), steam.fluidOutputs());
 
-        // Upgrade-gated high-slot recipes
+        // Upgrade-gated high-slot recipes (migrated to Heated Pool)
         var cracking =
                 ChemicalReactionRecipes.byId("mhera:chemical_reaction/catalytic_biogas_cracking");
         assertNotNull(cracking);
+        assertTrue(cracking.isHeated());
+        assertEquals(HeatTier.HIGH, cracking.heatTier());
+        assertEquals(104, cracking.effectiveEnergyPerTick());
+        assertEquals(120, cracking.duration());
+        assertEquals(2, cracking.fluidInputs().size());
+        assertEquals(3, cracking.fluidOutputs().size());
+        assertEquals(3800, cracking.fluidOutputs().get(0).amountMb());
         assertTrue(cracking.requiresFluidExpansion());
         assertFalse(cracking.requiresItemTray());
 
         var leaching = ChemicalReactionRecipes.byId("mhera:chemical_reaction/slag_leaching");
         assertNotNull(leaching);
+        assertTrue(leaching.isHeated());
+        assertEquals(HeatTier.MEDIUM, leaching.heatTier());
+        assertEquals(56, leaching.effectiveEnergyPerTick());
         assertFalse(leaching.requiresFluidExpansion());
         assertTrue(leaching.requiresItemTray());
+
+        var vulcanized = ChemicalReactionRecipes.byId("mhera:chemical_reaction/vulcanized_rubber");
+        assertNotNull(vulcanized);
+        assertEquals(HeatTier.LOW, vulcanized.heatTier());
+        assertEquals(2, vulcanized.itemInputs().get(0).count());
+        assertEquals(8, vulcanized.itemOutputs().get(0).count());
+
+        var heavyWater =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/heavy_water_enrichment");
+        assertNotNull(heavyWater);
+        assertEquals(HeatTier.MEDIUM, heavyWater.heatTier());
+
+        var pahoehoe = ChemicalReactionRecipes.byId("mhera:chemical_reaction/pahoehoe_cracking");
+        assertNotNull(pahoehoe);
+        assertFalse(pahoehoe.isHeated());
+        assertEquals(400, pahoehoe.fluidInputs().get(0).amountMb());
+        assertEquals(3600, pahoehoe.fluidOutputs().get(0).amountMb());
 
         // Mineral salt dissolution into brine (salt item & salt block)
         var brineFromSalt =
@@ -102,6 +131,103 @@ class ChemicalReactionPoolTest {
         assertEquals(1000, brineFromBlock.fluidOutputs().get(0).amountMb());
         assertEquals(120, brineFromBlock.duration());
         assertEquals(8, brineFromBlock.energyPerTick());
+
+        // Organic herbicide (replaced weed_ex / grin_powder), Fertilizer slurry, and Heated 5:1
+        // Sodium Chlorate
+        assertNull(ChemicalReactionRecipes.byId("mhera:chemical_reaction/weed_ex_solution"));
+        var orgHerb =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/organic_herbicide_solution");
+        assertNotNull(orgHerb);
+        assertFalse(orgHerb.isHeated());
+        assertEquals("mhera:organic_toxic_powder", orgHerb.itemInputs().get(0).idOrTag());
+        assertEquals(2, orgHerb.itemInputs().get(0).count());
+        assertEquals("mhera:organic_herbicide", orgHerb.fluidOutputs().get(0).fluidId());
+        assertEquals(500, orgHerb.fluidOutputs().get(0).amountMb());
+
+        var slurry = ChemicalReactionRecipes.byId("mhera:chemical_reaction/fertilizer_slurry");
+        assertNotNull(slurry);
+        assertFalse(slurry.isHeated());
+        assertEquals("minecraft:water", slurry.fluidInputs().get(0).fluidId());
+        assertEquals(1000, slurry.fluidInputs().get(0).amountMb());
+        assertEquals("#forge:fertilizers", slurry.itemInputs().get(0).idOrTag());
+        assertEquals(4, slurry.itemInputs().get(0).count());
+        assertEquals("mhera:fertilizer_slurry", slurry.fluidOutputs().get(0).fluidId());
+        assertEquals(1000, slurry.fluidOutputs().get(0).amountMb());
+
+        var chlorate =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/sodium_chlorate_synthesis");
+        assertNotNull(chlorate);
+        assertTrue(chlorate.isHeated());
+        assertEquals(HeatTier.MEDIUM, chlorate.heatTier());
+        assertEquals("mhera:chlorine", chlorate.fluidInputs().get(0).fluidId());
+        assertEquals(300, chlorate.fluidInputs().get(0).amountMb());
+        assertEquals("mhera:sodium_hydroxide", chlorate.fluidInputs().get(1).fluidId());
+        assertEquals(600, chlorate.fluidInputs().get(1).amountMb());
+        assertEquals("mhera:sodium_chloride_solution", chlorate.fluidOutputs().get(0).fluidId());
+        assertEquals(500, chlorate.fluidOutputs().get(0).amountMb());
+        assertEquals("mhera:sodium_chlorate_solution", chlorate.fluidOutputs().get(1).fluidId());
+        assertEquals(100, chlorate.fluidOutputs().get(1).amountMb());
+        assertEquals(
+                chlorate.fluidOutputs().get(0).amountMb(),
+                chlorate.fluidOutputs().get(1).amountMb() * 5,
+                "Sodium chloride to sodium chlorate output ratio must be 5:1");
+        assertEquals(48, chlorate.effectiveEnergyPerTick());
+
+        // New low / medium / high heated chemical recipes & coke burn-time contract
+        assertEquals(3_200, IndustrialMaterials.COKE_BURN_TIME_TICKS);
+        assertEquals(
+                HeatTier.LOW,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/alkali_lithium_leaching")
+                        .heatTier());
+        assertEquals(
+                HeatTier.LOW,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/alkali_biomass_extraction")
+                        .heatTier());
+        assertEquals(
+                HeatTier.LOW,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/hydrothermal_quartz_growth")
+                        .heatTier());
+        assertEquals(
+                HeatTier.LOW,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/alkali_softened_coolant")
+                        .heatTier());
+        assertEquals(
+                HeatTier.MEDIUM,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/chlorine_precious_refining")
+                        .heatTier());
+        assertEquals(
+                HeatTier.MEDIUM,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/creosote_coal_gasification")
+                        .heatTier());
+        assertEquals(
+                HeatTier.MEDIUM,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/hydrodesulfurization_coking")
+                        .heatTier());
+        assertEquals(
+                HeatTier.MEDIUM,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/chlorinated_carbon_fibre")
+                        .heatTier());
+        assertEquals(
+                HeatTier.HIGH,
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/chlorate_industrial_tnt")
+                        .heatTier());
+        assertEquals(
+                HeatTier.HIGH,
+                ChemicalReactionRecipes.byId(
+                                "mhera:chemical_reaction/biogas_steam_reforming_hydrogen")
+                        .heatTier());
+        var deepHeavy =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/deep_heavy_water_enrichment");
+        assertNotNull(deepHeavy);
+        assertEquals(HeatTier.HIGH, deepHeavy.heatTier());
+        assertTrue(deepHeavy.requiresFluidExpansion());
+        var iridium =
+                ChemicalReactionRecipes.byId(
+                        "mhera:chemical_reaction/molten_salt_iridium_extraction");
+        assertNotNull(iridium);
+        assertEquals(HeatTier.HIGH, iridium.heatTier());
+        assertTrue(iridium.requiresFluidExpansion());
+        assertTrue(iridium.requiresItemTray());
     }
 
     @Test
@@ -137,20 +263,20 @@ class ChemicalReactionPoolTest {
 
         try {
             ChemicalReactionRecipes.applyDatapack(List.of(parsed));
-            assertEquals(22, ChemicalReactionRecipes.all().size());
+            assertEquals(36, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
 
             var addon =
                     ChemicalReactionRecipes.parseJson(
                             "ecera:chemical_reaction/addon_test", customJson);
             ChemicalReactionRecipes.registerAddon(addon);
-            assertEquals(23, ChemicalReactionRecipes.all().size());
+            assertEquals(37, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
         } finally {
             ChemicalReactionRecipes.clearAddons();
             ChemicalReactionRecipes.resetToBuiltin();
         }
-        assertEquals(21, ChemicalReactionRecipes.all().size());
+        assertEquals(35, ChemicalReactionRecipes.all().size());
         assertNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
         assertNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
     }
@@ -196,15 +322,14 @@ class ChemicalReactionPoolTest {
                         "mhera:chemical_reaction/lava_quench_steam"),
                 Set.copyOf(matches.stream().map(ChemicalReactionRecipe::id).toList()));
 
-        // Catalytic Biogas Cracking needs 3 input fluids & 3 output fluids -> blocked at 2, ready
-        // at 3
+        // Catalytic Biogas Cracking needs 3 output fluids -> blocked at 2, ready at 3
         var cracking =
                 ChemicalReactionRecipes.byId("mhera:chemical_reaction/catalytic_biogas_cracking");
         var threeFluids =
                 List.of(
                         new TankView("mhera:biomass", 1000, 8000),
                         new TankView("mhera:steam", 1000, 8000),
-                        new TankView("mhera:oxygen", 1000, 8000));
+                        new TankView("", 0, 8000));
         var coalDustInput =
                 List.of(
                         new ItemView("mhera:coal_dust", 4, 64),
@@ -330,6 +455,7 @@ class ChemicalReactionPoolTest {
         var expected =
                 List.of(
                         "chemical_reaction_pool",
+                        "heated_chemical_reaction_pool",
                         "fluid_tank_expansion_upgrade",
                         "item_tray_upgrade",
                         "rapid_reaction_upgrade",
@@ -359,6 +485,12 @@ class ChemicalReactionPoolTest {
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_top.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_bottom.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_side.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front_active.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_top.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_bottom.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_side.png",
+                        "assets/mhera/textures/items/crop/organic_toxic_powder.png",
                         "assets/mhera/textures/items/upgrade/fluid_tank_expansion.png",
                         "assets/mhera/textures/items/upgrade/item_tray.png",
                         "assets/mhera/textures/items/upgrade/rapid_reaction.png",
@@ -366,12 +498,15 @@ class ChemicalReactionPoolTest {
         var craftingRecipes =
                 List.of(
                         "chemical_reaction_pool.json",
+                        "heated_chemical_reaction_pool.json",
                         "fluid_tank_expansion_upgrade.json",
                         "item_tray_upgrade.json",
                         "rapid_reaction_upgrade.json",
                         "magnetic_stirring_upgrade.json");
         var classes =
                 List.of(
+                        "com/machinera/mhera/content/HeatTier.class",
+                        "com/machinera/mhera/content/CropMatronLogic.class",
                         "com/machinera/mhera/content/ChemicalReactionRecipe.class",
                         "com/machinera/mhera/content/ChemicalReactionRecipes.class",
                         "com/machinera/mhera/content/ChemicalOutputRouting.class",
@@ -392,10 +527,40 @@ class ChemicalReactionPoolTest {
                         jar.getJarEntry("assets/mhera/blockstates/chemical_reaction_pool.json"),
                         target);
                 assertNotNull(
+                        jar.getJarEntry(
+                                "assets/mhera/blockstates/heated_chemical_reaction_pool.json"),
+                        target);
+                assertNotNull(
                         jar.getJarEntry("assets/mhera/models/item/chemical_reaction_pool.json"),
                         target);
                 assertNotNull(
+                        jar.getJarEntry(
+                                "assets/mhera/models/item/heated_chemical_reaction_pool.json"),
+                        target);
+                assertNotNull(
                         jar.getJarEntry(lootDir + "blocks/chemical_reaction_pool.json"), target);
+                assertNotNull(
+                        jar.getJarEntry(lootDir + "blocks/heated_chemical_reaction_pool.json"),
+                        target);
+                assertNull(
+                        jar.getJarEntry("assets/mhera/models/item/grin_powder.json"),
+                        target + ": grin_powder must be removed");
+                assertNull(
+                        jar.getJarEntry("assets/mhera/models/item/weed_ex_cell.json"),
+                        target + ": weed_ex_cell must be removed");
+                assertNull(
+                        jar.getJarEntry("assets/mhera/models/item/weed_ex_bucket.json"),
+                        target + ": weed_ex_bucket must be removed");
+                assertNull(
+                        jar.getJarEntry("assets/mhera/blockstates/classic_cropmatron.json"),
+                        target + ": classic_cropmatron must be removed");
+                if (!forge) {
+                    String fuelsJson =
+                            readEntry(jar, "data/neoforge/data_maps/item/furnace_fuels.json");
+                    assertTrue(
+                            fuelsJson.contains("\"mhera:coke\"") && fuelsJson.contains("3200"),
+                            target + ": missing mhera:coke 3200 burn_time in furnace_fuels.json");
+                }
                 if (!forge && !target.equals("1.21.1")) {
                     assertNotNull(
                             jar.getJarEntry("assets/mhera/items/chemical_reaction_pool.json"),
@@ -414,13 +579,15 @@ class ChemicalReactionPoolTest {
                         assertEquals(16, img.getHeight(), target + ": " + tex);
                     }
                 }
-                var guiEntry = jar.getJarEntry("assets/mhera/textures/gui/guichemicalpool.png");
-                assertNotNull(guiEntry, target + ": missing guichemicalpool.png");
-                try (var stream = jar.getInputStream(guiEntry)) {
-                    var img = ImageIO.read(stream);
-                    assertNotNull(img, target + ": unreadable guichemicalpool.png");
-                    assertEquals(256, img.getWidth(), target + ": guichemicalpool.png width");
-                    assertEquals(256, img.getHeight(), target + ": guichemicalpool.png height");
+                for (String guiTex : List.of("guichemicalpool.png", "guiheatedchemicalpool.png")) {
+                    var guiEntry = jar.getJarEntry("assets/mhera/textures/gui/" + guiTex);
+                    assertNotNull(guiEntry, target + ": missing " + guiTex);
+                    try (var stream = jar.getInputStream(guiEntry)) {
+                        var img = ImageIO.read(stream);
+                        assertNotNull(img, target + ": unreadable " + guiTex);
+                        assertEquals(256, img.getWidth(), target + ": " + guiTex + " width");
+                        assertEquals(256, img.getHeight(), target + ": " + guiTex + " height");
+                    }
                 }
                 for (String craft : craftingRecipes) {
                     assertNotNull(
@@ -438,6 +605,7 @@ class ChemicalReactionPoolTest {
                     assertEquals(recipe.duration(), parsed.duration(), target + ": " + stem);
                     assertEquals(
                             recipe.energyPerTick(), parsed.energyPerTick(), target + ": " + stem);
+                    assertEquals(recipe.heatTier(), parsed.heatTier(), target + ": " + stem);
                 }
                 assertNotNull(
                         jar.getJarEntry(
@@ -446,6 +614,14 @@ class ChemicalReactionPoolTest {
                 assertNotNull(
                         jar.getJarEntry(
                                 "assets/mhera/era_wiki/entries/en_us/chemical_reaction_pool.json"),
+                        target);
+                assertNotNull(
+                        jar.getJarEntry(
+                                "assets/mhera/era_wiki/entries/zh_cn/heated_chemical_reaction_pool.json"),
+                        target);
+                assertNotNull(
+                        jar.getJarEntry(
+                                "assets/mhera/era_wiki/entries/en_us/heated_chemical_reaction_pool.json"),
                         target);
                 for (String cls : classes) {
                     assertNotNull(jar.getJarEntry(cls), target + ": missing " + cls);
@@ -462,10 +638,19 @@ class ChemicalReactionPoolTest {
                             text.contains("\"item.mhera.magnetic_stirring_upgrade\""),
                             target + " " + lang);
                     assertTrue(
+                            text.contains("\"block.mhera.heated_chemical_reaction_pool\""),
+                            target + " " + lang);
+                    assertTrue(
                             text.contains("\"jei.mhera.category.chemical_reaction_pool\""),
                             target + " " + lang);
                     assertTrue(
+                            text.contains("\"jei.mhera.category.heated_chemical_reaction_pool\""),
+                            target + " " + lang);
+                    assertTrue(
                             text.contains("\"emi.category.mhera.chemical_reaction_pool\""),
+                            target + " " + lang);
+                    assertTrue(
+                            text.contains("\"emi.category.mhera.heated_chemical_reaction_pool\""),
                             target + " " + lang);
                 }
             }

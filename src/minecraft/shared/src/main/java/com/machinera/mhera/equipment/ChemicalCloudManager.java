@@ -48,11 +48,30 @@ public final class ChemicalCloudManager {
      */
     public static void spawnOrRefresh(
             ServerLevel level, Vec3 center, ChemicalSprayAgent agent, LivingEntity owner) {
+        if (agent == null) {
+            return;
+        }
+        spawnOrRefresh(
+                level, center, agent, owner, agent.cloudDurationTicks(), agent.cloudRadius());
+    }
+
+    /**
+     * Spawns or refreshes a lingering chemical cloud with explicit lifetime and radius overrides
+     * (used by stationary machines such as the Fluid Spreader when handling custom agents).
+     */
+    public static void spawnOrRefresh(
+            ServerLevel level,
+            Vec3 center,
+            ChemicalSprayAgent agent,
+            LivingEntity owner,
+            int durationTicks,
+            double radius) {
         if (level == null
                 || center == null
                 || agent == null
-                || agent.cloudDurationTicks() <= 0
-                || agent.cloudRadius() <= 0.0) {
+                || durationTicks <= 0
+                || !Double.isFinite(radius)
+                || radius <= 0.0) {
             return;
         }
         UUID ownerId = owner != null ? owner.getUUID() : null;
@@ -61,9 +80,9 @@ public final class ChemicalCloudManager {
             if (cloud.agent.id().equals(agent.id())
                     && Objects.equals(cloud.ownerId, ownerId)
                     && cloud.center.distanceToSqr(center) <= MERGE_DISTANCE_SQ) {
-                cloud.remainingTicks = Math.max(cloud.remainingTicks, agent.cloudDurationTicks());
+                cloud.remainingTicks = Math.max(cloud.remainingTicks, durationTicks);
                 cloud.center = cloud.center.lerp(center, 0.25);
-                double maxRadius = agent.cloudRadius() * MAX_RADIUS_MULTIPLIER;
+                double maxRadius = radius * MAX_RADIUS_MULTIPLIER;
                 cloud.radius = Math.min(maxRadius, cloud.radius + MERGE_RADIUS_STEP);
                 return;
             }
@@ -80,14 +99,7 @@ public final class ChemicalCloudManager {
             }
             clouds.remove(evictIndex);
         }
-        clouds.add(
-                new Cloud(
-                        center,
-                        agent.cloudRadius(),
-                        agent.cloudDurationTicks(),
-                        0,
-                        agent,
-                        ownerId));
+        clouds.add(new Cloud(center, radius, durationTicks, 0, agent, ownerId));
     }
 
     /** Advances all active chemical clouds in {@code level} by one server tick. */

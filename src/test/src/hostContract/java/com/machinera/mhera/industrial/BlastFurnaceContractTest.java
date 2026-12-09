@@ -310,4 +310,51 @@ class BlastFurnaceContractTest {
                         "pullHeat", ServerLevel.class, Direction.class, int.class);
         assertEquals(int.class, pullHeat.getReturnType());
     }
+
+    @Test
+    void dynamicBlastGasWhitelistFollowsActiveBlastFurnaceRecipes() {
+        assertTrue(WorkshopThermal.isBlastGas("mhera:air"));
+        assertTrue(WorkshopThermal.isBlastGas("mhera:oxygen"));
+        assertTrue(WorkshopThermal.isBlastGas("mhera:hydrogen"));
+
+        try {
+            WorkshopRecipeRegistry.replaceDynamicRecipes(
+                    MheraRecipeLoader.DATAPACK_OWNER,
+                    WorkshopRecipeRegistry.BLAST_FURNACE,
+                    List.of(
+                            new WorkshopRecipe(
+                                    "mhera:mhera_recipes/blast_furnace/iron_ingot_water_gas_to_steel_ingot",
+                                    List.of(
+                                            new WorkshopIngredient("ecera:water_gas", 1200),
+                                            new WorkshopIngredient("#c:ingots/iron", 1)),
+                                    List.of(
+                                            new WorkshopOutput("mhera:steel_ingot", 1),
+                                            new WorkshopOutput("mhera:slag", 1)),
+                                    Map.of("duration", 1200, "fluid", 1)),
+                            new WorkshopRecipe(
+                                    "mhera:mhera_recipes/blast_furnace/crushed_iron_natural_gas_to_steel_ingot",
+                                    List.of(
+                                            new WorkshopIngredient("ecera:natural_gas", 300),
+                                            new WorkshopIngredient("mhera:crushed_iron", 1)),
+                                    List.of(
+                                            new WorkshopOutput("mhera:steel_ingot", 1),
+                                            new WorkshopOutput("mhera:slag", 1)),
+                                    Map.of("duration", 300, "fluid", 1))));
+
+            assertTrue(WorkshopThermal.isBlastGas("ecera:water_gas"));
+            assertTrue(WorkshopThermal.isBlastGas("ecera:natural_gas"));
+
+            var wg = select("minecraft:iron_ingot", "ecera:water_gas", 1200, 0, "");
+            assertNotNull(wg);
+            assertEquals(1200, wg.value("duration"));
+
+            var ng = select("mhera:crushed_iron", "ecera:natural_gas", 300, 0, "");
+            assertNotNull(ng);
+            assertEquals(300, ng.value("duration"));
+        } finally {
+            MheraRecipeLoader.clearForTest();
+        }
+
+        assertEquals(8, WorkshopRecipes.forType("blast_furnace").size());
+    }
 }

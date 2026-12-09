@@ -18,6 +18,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -163,7 +164,16 @@ public final class ForgeContent {
             item(path, () -> new Item(itemProperties(path)));
         }
         for (String path : IndustrialMaterials.ADDITIONAL) {
-            item(path, () -> new Item(itemProperties(path)));
+            if ("coke".equals(path)) {
+                item(
+                        path,
+                        () ->
+                                new FuelMaterialItem(
+                                        itemProperties(path),
+                                        IndustrialMaterials.COKE_BURN_TIME_TICKS));
+            } else {
+                item(path, () -> new Item(itemProperties(path)));
+            }
         }
         block("machine", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
         block(
@@ -248,5 +258,19 @@ public final class ForgeContent {
 
     static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("mhera", path);
+    }
+
+    private static final class FuelMaterialItem extends Item {
+        private final int burnTimeTicks;
+
+        FuelMaterialItem(Properties properties, int burnTimeTicks) {
+            super(properties);
+            this.burnTimeTicks = burnTimeTicks;
+        }
+
+        @Override
+        public int getBurnTime(ItemStack stack, RecipeType<?> recipeType) {
+            return burnTimeTicks;
+        }
     }
 }

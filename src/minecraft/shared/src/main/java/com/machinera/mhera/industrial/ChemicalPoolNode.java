@@ -8,6 +8,7 @@ import com.machinera.mhera.content.ChemicalPoolLogic.MatchResult;
 import com.machinera.mhera.content.ChemicalPoolLogic.TankView;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.HeatTier;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
@@ -64,6 +65,8 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
 
     double energy;
     int magneticDepth;
+    HeatTier activeHeatTier = HeatTier.NONE;
+    int activeEuPerTick;
     private long lastServerTick = Long.MIN_VALUE;
     private boolean lastHadItemTray;
     private boolean lastHadRapidReaction;
@@ -135,12 +138,17 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                 inventory.getItem(ChemicalPoolInventory.GENERAL_START + 3));
     }
 
+    boolean isHeated() {
+        return getBlockState().getBlock() instanceof ChemicalPoolBlock block && block.heated;
+    }
+
     int energyTier() {
-        return Math.min(5, ChemicalPoolLogic.BASE_TIER + generalUpgrades().transformers());
+        return Math.min(
+                5, ChemicalPoolLogic.baseTier(isHeated()) + generalUpgrades().transformers());
     }
 
     double energyCapacity() {
-        return ChemicalPoolLogic.BASE_CAPACITY_EU + 10_000.0 * generalUpgrades().storage();
+        return ChemicalPoolLogic.baseCapacity(isHeated()) + 10_000.0 * generalUpgrades().storage();
     }
 
     int relativeFace(Direction worldSide) {
@@ -223,10 +231,14 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             magneticDepth = newDepth;
         }
 
+        boolean heated = isHeated();
+        int baseCap = ChemicalPoolLogic.baseCapacity(heated);
+        int baseTier = ChemicalPoolLogic.baseTier(heated);
         var upgrades = generalUpgrades();
         int channelCount = activeChannelCount();
         ChemicalReactionRecipe[] plannedRecipes = new ChemicalReactionRecipe[2];
         ProcessingUpgrades.Stats[] plannedStats = new ProcessingUpgrades.Stats[2];
+        int[] plannedHeatOnlyCost = new int[2];
         boolean[] ready = new boolean[2];
 
         for (int lane = 0; lane < channelCount; lane++) {
@@ -255,10 +267,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             }
             var stats =
                     upgrades.stats(
-                            recipe.duration(),
-                            recipe.energyPerTick(),
-                            ChemicalPoolLogic.BASE_CAPACITY_EU,
-                            ChemicalPoolLogic.BASE_TIER);
+                            recipe.duration(), recipe.effectiveEnergyPerTick(), baseCap, baseTier);
             if (ch.duration != stats.duration()) {
                 if (ch.duration > 0) {
                     ch.progress =
@@ -269,36 +278,87 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             }
             plannedRecipes[lane] = recipe;
             plannedStats[lane] = stats;
+            plannedHeatOnlyCost[lane] =
+                    heated
+                            ? upgrades.stats(
+                                            recipe.duration(),
+                                            recipe.heatTier().heatingEnergyPerTick(),
+                                            baseCap,
+                                            baseTier)
+                                    .energyPerTick()
+                            : 0;
             ready[lane] = true;
         }
 
         boolean anyWorking = false;
         boolean anyReady = ready[0] || ready[1];
+        int euDrawnThisTick = 0;
+        HeatTier workingTier = HeatTier.NONE;
         if (anyReady) {
             boolean magneticPowered =
                     magnetizer != null
                             && magnetizer.energy >= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
             if (magneticPowered) {
-                // Magnetizer pays a flat 2 EU/t maintenance fee; reaction pool runs without EU.
-                magnetizer.energy -= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
-                magnetizer.magneticStirTick = level.getGameTime();
-                magnetizer.setChanged();
+                int totalHeatCost = 0;
                 for (int lane = 0; lane < channelCount; lane++) {
-                    if (!ready[lane]) continue;
-                    advanceChannel(lane, plannedRecipes[lane], plannedStats[lane]);
-                    anyWorking = true;
+                    if (ready[lane]) totalHeatCost += plannedHeatOnlyCost[lane];
+                }
+                if (energy >= totalHeatCost) {
+                    // Magnetizer covers mechanical stirring; heated pool still pays heating EU/t.
+                    magnetizer.energy -= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
+                    magnetizer.magneticStirTick = level.getGameTime();
+                    magnetizer.setChanged();
+                    if (totalHeatCost > 0) {
+                        energy -= totalHeatCost;
+                        euDrawnThisTick += totalHeatCost;
+                    }
+                    for (int lane = 0; lane < channelCount; lane++) {
+                        if (!ready[lane]) continue;
+                        advanceChannel(lane, plannedRecipes[lane], plannedStats[lane]);
+                        workingTier =
+                                ChemicalPoolLogic.highestHeatTier(
+                                        heated, workingTier, plannedRecipes[lane].heatTier());
+                        anyWorking = true;
+                    }
+                } else {
+                    boolean usedMagnet = false;
+                    for (int lane = 0; lane < channelCount; lane++) {
+                        if (!ready[lane]) continue;
+                        int heatCost = plannedHeatOnlyCost[lane];
+                        if (energy >= heatCost) {
+                            if (!usedMagnet) {
+                                magnetizer.energy -= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
+                                magnetizer.magneticStirTick = level.getGameTime();
+                                magnetizer.setChanged();
+                                usedMagnet = true;
+                            }
+                            if (heatCost > 0) {
+                                energy -= heatCost;
+                                euDrawnThisTick += heatCost;
+                            }
+                            advanceChannel(lane, plannedRecipes[lane], plannedStats[lane]);
+                            workingTier =
+                                    ChemicalPoolLogic.highestHeatTier(
+                                            heated, workingTier, plannedRecipes[lane].heatTier());
+                            anyWorking = true;
+                        }
+                    }
                 }
             } else {
-                // Normal EU mode: concurrent channels sum their EU/t requirements.
+                // Normal EU mode: concurrent channels sum their effective EU/t requirements.
                 int totalCost = 0;
                 for (int lane = 0; lane < channelCount; lane++) {
                     if (ready[lane]) totalCost += plannedStats[lane].energyPerTick();
                 }
                 if (energy >= totalCost) {
                     energy -= totalCost;
+                    euDrawnThisTick += totalCost;
                     for (int lane = 0; lane < channelCount; lane++) {
                         if (!ready[lane]) continue;
                         advanceChannel(lane, plannedRecipes[lane], plannedStats[lane]);
+                        workingTier =
+                                ChemicalPoolLogic.highestHeatTier(
+                                        heated, workingTier, plannedRecipes[lane].heatTier());
                         anyWorking = true;
                     }
                 } else {
@@ -308,13 +368,32 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                         int cost = plannedStats[lane].energyPerTick();
                         if (energy >= cost) {
                             energy -= cost;
+                            euDrawnThisTick += cost;
                             advanceChannel(lane, plannedRecipes[lane], plannedStats[lane]);
+                            workingTier =
+                                    ChemicalPoolLogic.highestHeatTier(
+                                            heated, workingTier, plannedRecipes[lane].heatTier());
                             anyWorking = true;
                         }
                     }
                 }
             }
         }
+
+        if (!anyWorking && heated) {
+            for (int lane = 0; lane < channelCount; lane++) {
+                var ch = channels[lane];
+                if (!ch.enabled || ch.selectedRecipeId.isEmpty()) continue;
+                var selected = ChemicalReactionRecipes.byId(ch.selectedRecipeId);
+                if (selected != null && selected.isHeated()) {
+                    workingTier =
+                            ChemicalPoolLogic.highestHeatTier(
+                                    true, workingTier, selected.heatTier());
+                }
+            }
+        }
+        activeHeatTier = workingTier;
+        activeEuPerTick = euDrawnThisTick;
 
         tickAutomation(level);
         setActive(level, anyWorking);
@@ -365,10 +444,12 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     }
 
     private ChemicalReactionRecipe resolveRecipeForChannel(Channel channel) {
+        boolean heated = isHeated();
         if (!channel.selectedRecipeId.isEmpty()) {
-            return ChemicalReactionRecipes.byId(channel.selectedRecipeId);
+            var selected = ChemicalReactionRecipes.byId(channel.selectedRecipeId);
+            return selected != null && selected.isHeated() == heated ? selected : null;
         }
-        for (var candidate : ChemicalReactionRecipes.all()) {
+        for (var candidate : ChemicalReactionRecipes.all(heated)) {
             if (evaluateMatch(candidate).ready()) {
                 return candidate;
             }
@@ -827,7 +908,10 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.mhera.chemical_reaction_pool");
+        return Component.translatable(
+                isHeated()
+                        ? "block.mhera.heated_chemical_reaction_pool"
+                        : "block.mhera.chemical_reaction_pool");
     }
 
     @Override

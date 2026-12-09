@@ -71,7 +71,7 @@
           "type": "bullets",
           "items": [
             "每件在位纳米甲承担总伤害的 1/4 份额；若某件电量不足以全额支付当次费用，则按实际支付比例部分减伤。",
-            "穿齐四件且每件均有电量时，对§<link;mhera:chemical_sprayer#overview;化学喷射器>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
+            "穿齐四件且每件均有电量时，对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
             "需在§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或对应等级充电座上充电。"
           ]
         }

@@ -4,6 +4,7 @@ import com.machinera.mhera.content.ChemicalOutputRouting;
 import com.machinera.mhera.content.ChemicalPoolLogic;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.HeatTier;
 import com.machinera.mhera.content.IndustrialFluid;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.gui.MenuTransfer;
@@ -78,7 +79,9 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     private static final int D_CH1_ACTIVE = 15;
     private static final int D_TANKS_START =
             16; // 6 tanks * 2 (fluidId, amount) = 12 ints -> 16..27
-    private static final int DATA_SIZE = 28;
+    private static final int D_HEAT_TIER = 28;
+    private static final int D_ACTIVE_EU = 29;
+    private static final int DATA_SIZE = 30;
 
     private static final int FLAG_ACTIVE = 1;
     private static final int FLAG_FLUID_EXP = 1 << 1;
@@ -87,6 +90,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     private static final int FLAG_MAGNETIC = 1 << 4;
     private static final int FLAG_CH0_ENABLED = 1 << 5;
     private static final int FLAG_CH1_ENABLED = 1 << 6;
+    private static final int FLAG_HEATED = 1 << 7;
 
     private static final int[][] SLOT_COORDS = {
         // Input items 0..5
@@ -312,6 +316,20 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
 
     boolean isActive() {
         return (flagBits() & FLAG_ACTIVE) != 0;
+    }
+
+    boolean isHeated() {
+        if (machine != null) return machine.isHeated();
+        if (clientNode != null) return clientNode.isHeated();
+        return (flagBits() & FLAG_HEATED) != 0;
+    }
+
+    HeatTier heatTier() {
+        return isHeated() ? HeatTier.byLevel(data.get(D_HEAT_TIER)) : HeatTier.NONE;
+    }
+
+    int activeEuPerTick() {
+        return Math.max(0, data.get(D_ACTIVE_EU));
     }
 
     boolean hasFluidExpansion() {
@@ -622,7 +640,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         if (id >= BTN_SELECT_RECIPE_BASE && id < BTN_SELECT_RECIPE_BASE + MAX_DIRECT_RECIPES) {
             int ch = editingChannel == 1 && machine.hasRapidReaction() ? 1 : 0;
             var recipe = ChemicalReactionRecipes.at(id - BTN_SELECT_RECIPE_BASE);
-            if (recipe == null) return false;
+            if (recipe == null || recipe.isHeated() != machine.isHeated()) return false;
             machine.channels[ch].selectedRecipeId = recipe.id();
             machine.channels[ch].progress = 0;
             machine.syncToClients();
@@ -632,14 +650,21 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     }
 
     private void cycleChannelRecipe(int channel, int delta) {
-        var all = ChemicalReactionRecipes.all();
-        if (all.isEmpty()) return;
-        int current = ChemicalReactionRecipes.indexOf(machine.channels[channel].selectedRecipeId);
-        // Cycle: -1 (Auto) <-> 0 .. all.size()-1
-        int span = all.size() + 1;
+        var matching = ChemicalReactionRecipes.all(machine.isHeated());
+        if (matching.isEmpty()) return;
+        int current = -1;
+        String selectedId = machine.channels[channel].selectedRecipeId;
+        for (int i = 0; i < matching.size(); i++) {
+            if (matching.get(i).id().equals(selectedId)) {
+                current = i;
+                break;
+            }
+        }
+        // Cycle: -1 (Auto) <-> 0 .. matching.size()-1
+        int span = matching.size() + 1;
         int shifted = Math.floorMod((current + 1) + delta, span);
         int nextIdx = shifted - 1;
-        machine.channels[channel].selectedRecipeId = nextIdx < 0 ? "" : all.get(nextIdx).id();
+        machine.channels[channel].selectedRecipeId = nextIdx < 0 ? "" : matching.get(nextIdx).id();
         machine.channels[channel].progress = 0;
     }
 
@@ -734,7 +759,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         return new ContainerData() {
             @Override
             public int get(int index) {
-                if (index >= D_TANKS_START && index < DATA_SIZE) {
+                if (index >= D_TANKS_START && index < D_TANKS_START + 12) {
                     int rel = index - D_TANKS_START;
                     int tankSlot = rel / 2;
                     boolean isAmount = (rel & 1) == 1;
@@ -766,6 +791,8 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
                             ChemicalReactionRecipes.indexOf(node.channels[1].selectedRecipeId);
                     case D_CH1_ACTIVE ->
                             ChemicalReactionRecipes.indexOf(node.channels[1].activeRecipeId);
+                    case D_HEAT_TIER -> node.activeHeatTier.level();
+                    case D_ACTIVE_EU -> node.activeEuPerTick;
                     default -> 0;
                 };
             }
@@ -792,6 +819,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         if (node.hasMagneticStirring()) bits |= FLAG_MAGNETIC;
         if (node.channels[0].enabled) bits |= FLAG_CH0_ENABLED;
         if (node.channels[1].enabled) bits |= FLAG_CH1_ENABLED;
+        if (node.isHeated()) bits |= FLAG_HEATED;
         return bits;
     }
 }

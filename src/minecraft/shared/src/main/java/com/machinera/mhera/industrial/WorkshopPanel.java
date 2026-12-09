@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectricHeaterPhysics;
+import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.gui.PanelCanvas;
 import com.machinera.mhera.industrial.WorkshopLayout.Area;
 import com.machinera.mhera.industrial.WorkshopLayout.Meter;
@@ -71,7 +72,7 @@ final class WorkshopPanel {
             meter(menu, canvas, meter);
         }
         for (var control : layout.controls) {
-            if (control.icon().equals("heater_current")) {
+            if (control.icon().equals("heater_current") || control.icon().equals("spreader_mode")) {
                 var area = control.area();
                 drawBeveledButton(canvas, area.x(), area.y(), area.width(), area.height());
             }
@@ -100,6 +101,20 @@ final class WorkshopPanel {
             IntConsumer sendButton) {
         if (menu.isElectrolyzer()) {
             return ElectrolyzerPanel.handleClick(menu, x, y, button, shiftDown, sendButton);
+        }
+        if (menu.device().equals("fluid_spreader")) {
+            for (var meter : menu.layout().meters) {
+                if (meter.value() == Readout.INLET && meter.area().contains(x, y)) {
+                    if (button == 1 && shiftDown) {
+                        sendButton.accept(WorkshopMenu.BTN_SPREADER_TANK_DUMP);
+                        return true;
+                    }
+                    if (button == 0) {
+                        sendButton.accept(WorkshopMenu.BTN_SPREADER_TANK_INTERACT);
+                        return true;
+                    }
+                }
+            }
         }
         return false;
     }
@@ -163,6 +178,13 @@ final class WorkshopPanel {
                         area.y() + 3,
                         DARK,
                         true);
+            } else if (control.icon().equals("spreader_mode")) {
+                canvas.text(
+                        fit.apply(control.caption(menu), area.width() - 4),
+                        area.x() + area.width() / 2,
+                        area.y() + 3,
+                        DARK,
+                        true);
             }
         }
     }
@@ -196,6 +218,14 @@ final class WorkshopPanel {
                     lines.addAll(electricHeaterTelemetry(menu));
                     return lines;
                 }
+                if (control.icon().equals("spreader_mode")) {
+                    return List.of(
+                            control.caption(menu),
+                            label(
+                                    "spreader_mode_eu",
+                                    FluidSpreaderLogic.energyPerTick(menu.mode())),
+                            label("spreader_mode_hint"));
+                }
                 return List.of(control.caption(menu));
             }
         }
@@ -209,6 +239,9 @@ final class WorkshopPanel {
             if (meter.area().contains(x, y)) {
                 if (meter.value() == Readout.PROGRESS) {
                     return List.of(menu.job(), readout(menu, Readout.PROGRESS));
+                }
+                if (menu.device().equals("fluid_spreader") && meter.value() == Readout.INLET) {
+                    return List.of(readout(menu, meter.value()), label("spreader_tank_hint"));
                 }
                 return List.of(readout(menu, meter.value()));
             }

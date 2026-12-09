@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 final class WorldMenu extends DeviceAccessMenu {
     final WorldMachineBlock.Kind kind;
     final WorldLayout layout;
-    final SimpleContainerData data = new SimpleContainerData(9);
+    final SimpleContainerData data = new SimpleContainerData(11);
     private final WorldInventory live;
     private final Container contents;
     final int deviceSlots;
@@ -76,8 +76,10 @@ final class WorldMenu extends DeviceAccessMenu {
         int eu = (int) Math.round(machine.storedEnergy());
         data.set(1, eu & 0xffff);
         data.set(8, eu >>> 16);
-        data.set(2, machine.fluid(false));
-        data.set(3, machine.fluid(true));
+        data.set(2, machine.water());
+        data.set(3, machine.herbicide());
+        data.set(9, machine.fertilizerSlurry());
+        data.set(10, machine.herbicideKind().code());
         data.set(
                 4,
                 (kind == WorldMachineBlock.Kind.MINER ? machine.withdrawing : machine.blacklist)
