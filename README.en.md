@@ -6,6 +6,45 @@
 
 **Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod that combines faithful restoration of classic IC2 core gameplay with extensive original mechanics, covering EU power networks, processing machines, pipe logistics, and nuclear technology.
 
+## Gallery
+
+Click an image to view it at full size.
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/01-machine-wall.png"><img src="docs/gallery/01-machine-wall.png" alt="Machine wall" width="260"></a><br>
+      Machine wall
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/02-gui-macerator.png"><img src="docs/gallery/en/02-gui-macerator.png" alt="Macerator" width="260"></a><br>
+      Macerator
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/04-gui-chemical-reaction-pool.png"><img src="docs/gallery/en/04-gui-chemical-reaction-pool.png" alt="Chemical Reaction Pool" width="260"></a><br>
+      Chemical Reaction Pool
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>More screenshots</summary>
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/en/03-gui-electrolyzer.png"><img src="docs/gallery/en/03-gui-electrolyzer.png" alt="Electrolyzer" width="260"></a><br>
+      Electrolyzer
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/05-gui-nuclear-reactor.png"><img src="docs/gallery/en/05-gui-nuclear-reactor.png" alt="Nuclear Reactor" width="260"></a><br>
+      Nuclear Reactor
+    </td>
+  </tr>
+</table>
+
+</details>
+
 ## Download and install
 
 **The current stable release is 3.0.1 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.

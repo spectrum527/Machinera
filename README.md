@@ -6,6 +6,27 @@
 
 **机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心工业模组，既包含对部分经典 IC2 核心玩法的基本还原，也融合了大量自创机制与体系化科技玩法，涵盖 EU 电网、加工机器、管道物流与核工业体系。
 
+## 游戏画廊
+
+中文界面截图启用了 Modern UI；点击图片可查看原图。
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/01-machine-wall.png"><img src="docs/gallery/01-machine-wall.png" alt="设备墙" width="260"></a><br>
+      设备墙
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/01-gui-macerator.png"><img src="docs/gallery/zh-cn/01-gui-macerator.png" alt="打粉机（Modern UI）" width="260"></a><br>
+      打粉机（Modern UI）
+    </td>
+    <td align="center">
+      <a href="docs/gallery/zh-cn/02-gui-chemical-reaction-pool.png"><img src="docs/gallery/zh-cn/02-gui-chemical-reaction-pool.png" alt="化学反应池（Modern UI）" width="260"></a><br>
+      化学反应池（Modern UI）
+    </td>
+  </tr>
+</table>
+
 ## 下载与安装
 
 **当前正式版为 3.0.1「化工纪元」（Mod ID：`mhera`）。** 按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
