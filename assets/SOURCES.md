@@ -284,7 +284,7 @@
 | `assets/mhera/textures/items/resource/dust/gold.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/dust/gold.png` | 2026-11-20 |
 | `assets/mhera/textures/items/crafting/heat_conductor.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/crafting/heat_conductor.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/dust/tin_hydrated.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/dust/tin_hydrated.png` | 2026-11-20 |
-| `assets/mhera/textures/items/crafting/industrial_diamond.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/crafting/industrial_diamond.png` | 2026-11-20 |
+| `assets/mhera/textures/items/crafting/industrial_diamond.png` | new | Machinera 项目 | CC BY-SA 4.0 | 按用户提供的轮廓参考，以 ImageGen 起稿后手工重绘 16×16 像素纹理 | 2026-12-09 |
 | `assets/mhera/textures/items/crafting/iridium.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/crafting/iridium.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/iridium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/iridium_ore.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/iridium_shard.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/iridium_shard.png` | 2026-11-20 |
