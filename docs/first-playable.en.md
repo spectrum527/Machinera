@@ -257,7 +257,7 @@ Feed steady heat and water into a Steam Boiler. Once it warms up to 20,000 heat 
 
 ### Crop breeding and farm automation
 
-Place Crop Sticks on hydrated farmland to plant vanilla and Machinera crops. Place double Crop Sticks on an empty tilled block between two mature crops to crossbreed new varieties (such as coffee, stickreed, or metal-bearing crops) and improve stats.
+Place Crop Sticks on hydrated farmland to plant vanilla and Machinera crops. Place double Crop Sticks on an empty tilled block between two mature crops to crossbreed new varieties (such as stickreed, terra wart, or metal-bearing crops) and improve stats.
 
 Scan unknown seed bags in a Cropnalyzer to read their species along with Growth, Gain, and Resistance stats. Place a Crop-Matron (supplied with water, Fertilizer, and Weed-EX) alongside a Crop Harvester to water, fertilize, weed, and harvest your plots automatically.
 

@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 10,
   "title": "Crop Stick",
-  "summary": "Farmland trellis supporting 52 crop species, double-stick crossbreeding, ore-bearing plants, and automated harvesting.",
+  "summary": "Farmland trellis supporting 50 crop species, double-stick crossbreeding, ore-bearing plants, and automated harvesting.",
   "icon": "mhera:crop_stick",
   "tags": [
     "crop stick",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:crop_stick> trellises are placed on farmland to cultivate and crossbreed 52 crop species. Right-click a single Crop Stick with seeds, saplings, sugar cane, or Terra Wart to plant; click an empty Crop Stick with a second stick to form a crossed frame between mature parent crops and breed new species."
+          "text": "§<item;mhera:crop_stick> trellises are placed on farmland to cultivate and crossbreed 50 crop species. Right-click a single Crop Stick with seeds, saplings, sugar cane, or Terra Wart to plant; click an empty Crop Stick with a second stick to form a crossed frame between mature parent crops and breed new species."
         },
         {
           "type": "table",
@@ -44,7 +44,7 @@
             ],
             [
               "Care and harvest",
-              "Empty-hand right-click harvests ripe drops without uprooting; maintain plots with Fertilizer, Hydration Cells, Weed-EX, Crop-Matrons, and Crop Harvesters"
+              "Empty-hand right-click harvests ripe drops without uprooting; maintain plots with Fertilizer, Fertilizer Slurry, Hydration Cells, Sodium Chlorate Solution or Organic Herbicide, Crop-Matrons, and Crop Harvesters"
             ]
           ]
         },

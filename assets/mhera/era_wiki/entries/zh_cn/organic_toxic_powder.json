@@ -1,0 +1,74 @@
+{
+  "id": "organic_toxic_powder",
+  "category": "crops_construction",
+  "order": 82,
+  "title": "有机毒性粉末",
+  "summary": "由蜘蛛眼（1:2）或毒马铃薯（1:1）打粉制得，亦由剧毒紫罗兰与食人花收获，是化学反应池配制有机除草剂的活性成分。",
+  "icon": "mhera:organic_toxic_powder",
+  "tags": [
+    "有机毒性粉末",
+    "有机除草剂",
+    "蜘蛛眼",
+    "毒马铃薯",
+    "打粉机"
+  ],
+  "item_bindings": [
+    "mhera:organic_toxic_powder"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "获取与用途",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:organic_toxic_powder>是配制§<link;mhera:organic_herbicide#overview;有机除草剂>的核心有机毒质原料。在§<link;mhera:macerator#overview;打粉机>中研磨 1 枚蜘蛛眼可获得 2 份有机毒性粉末，研磨 1 个毒马铃薯可获得 1 份；此外也可通过杂交培育 3 阶剧毒紫罗兰或 5 阶食人花稳定收获。"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "打粉机研磨蜘蛛眼（1:2）",
+          "inputs": [
+            {
+              "item": "minecraft:spider_eye",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:organic_toxic_powder",
+              "count": 2
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "打粉机研磨毒马铃薯（1:1）",
+          "inputs": [
+            {
+              "item": "minecraft:poisonous_potato",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:organic_toxic_powder",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ class ElectrolyzerRecipeTest {
     @Test
     void builtinWaterAndBrineElectrolysisMaintainStrictStoichiometricRatios() {
         var all = ThermalProcessRegistry.allElectrolyzerRecipes();
-        assertEquals(2, all.size(), "Expected exactly 2 built-in electrolyzer recipes");
+        assertEquals(3, all.size(), "Expected exactly 3 built-in electrolyzer recipes");
 
         // Water electrolysis: 40 water -> 40 H2 + 20 O2 (strict 2:1)
         var water = ThermalProcessRegistry.findElectrolyzer("minecraft:water", tag -> false);
@@ -246,8 +246,17 @@ class ElectrolyzerRecipeTest {
 
     @Test
     void chlorAlkaliCellsAndEquipmentAreRegisteredInCommonCatalogs() {
-        assertEquals(20, IndustrialFluid.ALL.size());
-        for (String fluid : new String[] {"brine", "sodium_hydroxide", "chlorine"}) {
+        assertEquals(23, IndustrialFluid.ALL.size());
+        for (String fluid :
+                new String[] {
+                    "brine",
+                    "sodium_hydroxide",
+                    "chlorine",
+                    "sodium_chloride_solution",
+                    "sodium_chlorate_solution",
+                    "organic_herbicide",
+                    "fertilizer_slurry"
+                }) {
             String cell = fluid + "_cell";
             String bucket = fluid + "_bucket";
             assertEquals("mhera:" + fluid, CellFamily.UNIVERSAL.namedLiquids().get(cell));
@@ -255,8 +264,18 @@ class ElectrolyzerRecipeTest {
             assertEquals(CreativeCategory.FLUIDS, CreativeCategory.forItem(cell));
             assertEquals(CreativeCategory.FLUIDS, CreativeCategory.forItem(bucket));
         }
+        var naclElec =
+                ThermalProcessRegistry.findElectrolyzer(
+                        "mhera:sodium_chloride_solution", t -> false);
+        assertNotNull(naclElec, "Sodium Chloride Solution must electrolyze via chlor-alkali");
+        assertEquals("mhera:sodium_chloride_solution_electrolysis", naclElec.id());
+        assertEquals(200, naclElec.inputMb());
+        assertEquals("mhera:sodium_hydroxide", naclElec.primaryFluid());
+        assertEquals("mhera:chlorine", naclElec.secondaryFluid());
+        assertEquals("mhera:hydrogen", naclElec.tertiaryFluid());
         assertEquals(CreativeCategory.MATERIALS, CreativeCategory.forItem("mineral_salt"));
         assertEquals(CreativeCategory.MATERIALS, CreativeCategory.forItem("mineral_salt_block"));
+        assertEquals(CreativeCategory.MATERIALS, CreativeCategory.forItem("organic_toxic_powder"));
         assertEquals(
                 CreativeCategory.EQUIPMENT, CreativeCategory.forItem("high_pressure_flamethrower"));
         assertEquals(CreativeCategory.EQUIPMENT, CreativeCategory.forItem("chemical_sprayer"));

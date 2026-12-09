@@ -1,0 +1,60 @@
+{
+  "id": "sodium_chloride_solution",
+  "category": "fluids_cells",
+  "order": 165,
+  "title": "Sodium Chloride Solution",
+  "summary": "Refined aqueous NaCl co-produced at a 5:1 ratio alongside Sodium Chlorate Solution in the Heated Chemical Reaction Pool; feeds directly back into the Electrolyzer for chlor-alkali recycling.",
+  "icon": "mhera:sodium_chloride_solution_cell",
+  "tags": [
+    "sodium chloride solution",
+    "chlor-alkali",
+    "heated chemical reaction pool",
+    "electrolyzer"
+  ],
+  "item_bindings": [
+    "mhera:sodium_chloride_solution_cell",
+    "mhera:sodium_chloride_solution_bucket",
+    "mhera:sodium_chloride_solution"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and chlor-alkali loop",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:sodium_chloride_solution_cell> holds aqueous Sodium Chloride Solution co-produced at an exact 5:1 ratio in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat (300 mB §<link;mhera:chlorine#overview;Chlorine> + 600 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> -> 500 mB Sodium Chloride Solution + 100 mB §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution>)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Feed Sodium Chloride Solution straight back into the §<link;mhera:electrolyzer#overview;Electrolyzer> (200 mB at 32 EU/t for 200 ticks -> 200 mB Sodium Hydroxide Solution + 100 mB Chlorine + 100 mB Hydrogen) to form a high-recovery industrial chlor-alkali cycle."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Containers",
+              "§<item;mhera:sodium_chloride_solution_cell>, §<item;mhera:sodium_chloride_solution_bucket>"
+            ],
+            [
+              "Density / Viscosity / Temp",
+              "1,180 / 1,350 / 300 K"
+            ],
+            [
+              "Fluid tag",
+              "#c:sodium_chloride_solution (#forge:sodium_chloride_solution on 1.19.2)"
+            ],
+            [
+              "Container volume",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

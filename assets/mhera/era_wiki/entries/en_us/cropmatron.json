@@ -3,80 +3,79 @@
   "category": "world_machines",
   "order": 90,
   "title": "Crop-Matron",
-  "summary": "Tier 1 (LV) crop-tending machine (tanked and classic cell-fed variants) that fertilizes, hydrates, and applies Weed-EX across a 9x3x9 area.",
+  "summary": "Tier 1 (LV) three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control.",
   "icon": "mhera:cropmatron",
   "tags": [
     "crop-matron",
     "crop stick",
     "fertilizer",
-    "weed-ex",
+    "fertilizer slurry",
+    "sodium chlorate solution",
+    "organic herbicide",
     "lv"
   ],
   "item_bindings": [
-    "mhera:cropmatron",
-    "mhera:classic_cropmatron"
+    "mhera:cropmatron"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and variants",
+      "title": "Overview and tank layout",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropmatron> is a Tier 1 (LV, 32 EU/t packet limit) agricultural tending machine with a 10,000 EU buffer. Every 4 ticks it inspects 12 positions inside a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 10 EU per care action."
+          "text": "The §<item;mhera:cropmatron> is a Tier 1 (LV, 32 EU/t packet limit) agricultural tending machine with a 10,000 EU buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 10 EU per care action."
         },
         {
           "type": "table",
           "headers": [
             "Parameter",
-            "Tanked Crop-Matron (mhera:cropmatron)",
-            "Classic Crop-Matron (mhera:classic_cropmatron)"
+            "Value"
           ],
           "rows": [
             [
               "Voltage tier and buffer",
-              "Tier 1 (LV, 32 EU/t), 10,000 EU",
               "Tier 1 (LV, 32 EU/t), 10,000 EU"
             ],
             [
               "Coverage and action cost",
-              "9x3x9 volume; 10 EU per care action",
-              "9x3x9 volume; 10 EU per care action"
+              "9x3x9 volume (12 plots every 4 ticks); 10 EU per care action"
             ],
             [
-              "Water and Weed-EX supply",
-              "4,000 mB Water + 4,000 mB Weed-EX tanks (200 mB per dose)",
-              "Consumes Hydration Cells and Weed-EX cells (1 cell per dose)"
+              "Internal tanks (4,000 mB each)",
+              "Water, §<item;mhera:fertilizer_slurry>, and Herbicide (§<item;mhera:sodium_chlorate_solution> or §<item;mhera:organic_herbicide>)"
             ],
             [
-              "Upgrade slots",
-              "4 slots accepting Fluid Pulling Upgrades",
-              "No fluid upgrade slots"
+              "Fertilizing supply",
+              "200 mB Fertilizer Slurry per dose, or 1 solid §<item;mhera:fertilizer> + 200 mB Water"
+            ],
+            [
+              "Herbicide consumption",
+              "§<item;mhera:sodium_chlorate_solution>: 100 mB/op; §<item;mhera:organic_herbicide>: 200 mB/op"
+            ],
+            [
+              "Upgrades and refilling",
+              "4 slots for §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrades>; also accepts piped fluids, buckets, and fluid cells with empty container return slots"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:cropmatron",
-          "title": "Tanked Crop-Matron recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:classic_cropmatron",
-          "title": "Classic Crop-Matron recipe"
+          "title": "Crop-Matron recipe"
         }
       ]
     },
     {
       "id": "care",
-      "title": "Care thresholds and fluid refilling",
+      "title": "Automated tending rules",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "When plot nutrients drop below 20, the machine spends 1 §<item;mhera:fertilizer> from slot 0 and 10 EU to add +100 nutrients (capped at 200).",
-            "When plot hydration drops below 50, it spends 200 mB of water (or 1 §<item;mhera:hydration_cell> in the classic model) and 10 EU to restore hydration to 200.",
-            "When weed protection drops below 20, it spends 200 mB of §<item;mhera:weed_ex> (or 1 §<item;mhera:weed_ex_cell>) and 10 EU to clear existing weeds or set protection to 100. Tanked units refill via buckets, cells in slots 1 and 2, or §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrade> items in slots 9 to 12."
+            "Dual-mode fertilizing: when a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> + 10 EU (+100 nutrients, capped at 200), or falls back to 1 solid §<item;mhera:fertilizer> + 200 mB Water + 10 EU.",
+            "Irrigation: when a planted non-weed crop drops below 50 hydration, it spends 200 mB Water + 10 EU to restore hydration to 200. Empty sticks and weeds never waste fertilizer or water.",
+            "Dual-fluid weed control: protects empty and crossed breeding sticks as well as planted crops whenever protection drops below 20, and immediately clears active weeds while restoring protection to 100. Consumes 100 mB §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 10 EU per operation."
           ]
         }
       ]

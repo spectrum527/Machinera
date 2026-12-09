@@ -373,7 +373,7 @@ def generate(repo, out, target, write):
     ore_names = [deep + metal + "_ore" for deep in ("", "deepslate_") for metal in ("tin", "lead", "uranium")]
     pickaxe = ore_names + [p for p in world["blocks"] if p.endswith("_block")] + [
         "basalt", "reinforced_glass", "reinforced_stone", "refractory_bricks", "reinforced_door", "iron_fence",
-        "mining_pipe", "mining_pipe_tip", "crop_harvester", "cropmatron", "classic_cropmatron", "miner", "advanced_miner", "terraformer"]
+        "mining_pipe", "mining_pipe_tip", "crop_harvester", "cropmatron", "miner", "advanced_miner", "terraformer"]
     tag_data = {"mineable/pickaxe": pickaxe, "needs_stone_tool": ["lead_ore", "deepslate_lead_ore"],
                 "needs_iron_tool": ["uranium_ore", "deepslate_uranium_ore"], "mineable/axe": timber + scaffolds[:2],
                 "climbable": scaffolds, "logs": roots, "logs_that_burn": roots, "planks": ["rubber_planks"],
@@ -423,9 +423,6 @@ def generate(repo, out, target, write):
     for fluid in ("water", "lava"):
         craft(fluid + "_sheet", None, {}, ["mhera:resin_sheet", "minecraft:" + fluid + "_bucket"], "mhera:" + fluid + "_sheet")
     craft("hydration_cell", None, {}, ["mhera:water_cell", "minecraft:clay_ball"], "mhera:hydration_cell")
-    craft("classic_cropmatron", ["CBC", "HMH", "SSS"], {"C": "mhera:circuit", "B": "minecraft:chest",
-           "H": "mhera:hydration_cell", "M": "mhera:machine", "S": "mhera:crop_stick"}, [], "mhera:classic_cropmatron")
-    craft("empty_mug", ["S S", " S "], {"S": "minecraft:stone"}, [], "mhera:empty_mug")
     craft("reinforced_wooden_scaffold", None, {}, ["mhera:wooden_scaffold", "mhera:iron_fence"], "mhera:reinforced_wooden_scaffold")
     craft("reinforced_iron_scaffold", None, {}, ["mhera:iron_scaffold", "mhera:iron_fence"], "mhera:reinforced_iron_scaffold")
     craft("mineral_salt_block", ["SS", "SS"], {"S": "mhera:mineral_salt"}, [], "mhera:mineral_salt_block", 1)
@@ -438,6 +435,11 @@ def generate(repo, out, target, write):
         "L": "mhera:lead_plate", "S": "mhera:steel_plate", "R": "mhera:rubber",
         "M": "mhera:electric_motor", "T": "mhera:fluid_cell", "C": "mhera:circuit",
     }, [], "mhera:chemical_sprayer")
+    craft("fluid_spreader", ["LSL", "MHM", "CTC"], {
+        "L": "mhera:lead_plate", "S": "mhera:steel_plate",
+        "M": "mhera:electric_motor", "H": "mhera:machine",
+        "C": "mhera:circuit", "T": "mhera:fluid_cell",
+    }, [], "mhera:fluid_spreader")
 
 
 def iridium_chests(target, write):

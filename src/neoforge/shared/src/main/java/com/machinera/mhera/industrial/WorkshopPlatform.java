@@ -127,7 +127,10 @@ public final class WorkshopPlatform {
         }
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class,
-                event -> WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip()));
+                event -> {
+                    WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip());
+                    ElectricalTooltips.appendTooltip(event.getItemStack(), event.getToolTip());
+                });
         WorkshopNative.unstackable(ITEMS, "steam_turbine");
         ITEMS.registerSimpleItem("steam_turbine_blade");
         var casing = WorkshopNative.advancedCasing(BLOCKS);
@@ -357,6 +360,13 @@ public final class WorkshopPlatform {
 
     static boolean fluidExists(String id) {
         return !id.isEmpty() && !WorkshopNative.fluid(id, 1).isEmpty();
+    }
+
+    /** Reports whether the registered fluid behaves as a gas ({@code density <= 0}). */
+    public static boolean isGaseousFluid(String id) {
+        if (id == null || id.isEmpty()) return false;
+        var liquid = fluid(id, 1);
+        return !liquid.isEmpty() && liquid.getFluid().getFluidType().getDensity() <= 0;
     }
 
     /** Creates a native stack for a registered fluid identifier. */

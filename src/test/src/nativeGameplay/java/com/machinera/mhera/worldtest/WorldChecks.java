@@ -154,8 +154,8 @@ public final class WorldChecks {
         placeStick(level, player, CROSS);
         click(level, player, CROSS, Direction.UP, stack("crop_stick"));
         verify("crossed-sticks", Boolean.parseBoolean(value(level, CROSS, "crossed")));
-        var weedEx = stack("weed_ex_cell");
-        click(level, player, CROSS, Direction.UP, weedEx);
+        var herbicide = stack("sodium_chlorate_solution_cell");
+        click(level, player, CROSS, Direction.UP, herbicide);
         verify(
                 "weed-protection-returns-container",
                 player.getMainHandItem().is(items.apply("fluid_cell")));
@@ -196,12 +196,6 @@ public final class WorldChecks {
                 matron.slots.get(9).mayPlace(liquidUpgrade));
         matron.slots.get(9).set(liquidUpgrade);
         port(level, MATRON).receive(900);
-        set(level, CLASSIC, block("classic_cropmatron"));
-        placeCrop(level, CLASSIC.east(), "carrots_crop", 0);
-        var classic = device(level, player, CLASSIC);
-        classic.slots.get(0).set(stack("fertilizer"));
-        classic.slots.get(1).set(stack("hydration_cell"));
-        port(level, CLASSIC).receive(900);
 
         set(level, MINER, block("miner"));
         set(level, MINER.below(), Blocks.IRON_ORE);
@@ -456,14 +450,6 @@ public final class WorldChecks {
                         && device(level, player, MATRON).slots.get(3).getItem().is(Items.BUCKET));
         click(level, player, MATRON.north(), Direction.NORTH, new ItemStack(Items.BUCKET));
         verify("matron-pulls-water-through-native-port", player.getMainHandItem().is(Items.BUCKET));
-        verify(
-                "classic-matron-returns-cells",
-                device(level, player, CLASSIC).slots.get(0).getItem().isEmpty()
-                        && device(level, player, CLASSIC)
-                                .slots
-                                .get(3)
-                                .getItem()
-                                .is(items.apply("fluid_cell")));
         verify(
                 "miner-drills-ore-and-halts-at-bedrock",
                 level.getBlockState(MINER.below()).is(block("mining_pipe_tip"))

@@ -232,14 +232,6 @@ public final class HeldCellChecks {
                             && fluidItem(
                                     menu.getSlot(2).getItem(), "empty_cell", Fluids.EMPTY, 1, 0)
                             && menu.getSlot(3).getItem().isEmpty());
-            grid(menu, stack("weed_ex_cell", 1), new ItemStack(Items.BUCKET));
-            takeCraftingResult(menu);
-            check.accept(
-                    "craft-weed-killer-uses-bucket-and-returns-universal-shell",
-                    menu.getCarried().is(host.item().apply("weed_ex_bucket"))
-                            && fluidItem(
-                                    menu.getSlot(1).getItem(), "fluid_cell", Fluids.EMPTY, 1, 0)
-                            && menu.getSlot(2).getItem().isEmpty());
         } finally {
             grid(menu);
             player.closeContainer();

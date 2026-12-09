@@ -2,13 +2,20 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.FluidSpreaderLogic;
+import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.content.ThermalProcessRegistry;
+import com.machinera.mhera.equipment.PortableSprayLogic;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /** Server-side transport, electrolysis and heat-to-power machine cycles. */
 final class WorkshopDevices {
@@ -27,6 +34,7 @@ final class WorkshopDevices {
         switch (node.kind) {
             case FLUID_REGULATOR -> active = regulate(node, level, facing);
             case FLUID_DISTRIBUTOR -> active = distribute(node, level, facing);
+            case FLUID_SPREADER -> active = spread(node, level, facing);
             case WEIGHTED_DISTRIBUTOR -> active = weighted(node, level, facing);
             case PUMP -> active = pump(node, level, facing);
             case ELECTROLYZER -> active = electrolyze(node, level);
@@ -52,6 +60,98 @@ final class WorkshopDevices {
         node.energy -= node.kind.workingEu;
         node.setChanged();
         return true;
+    }
+
+    private static boolean spread(WorkshopNode node, ServerLevel level, Direction facing) {
+        boolean redstonePaused =
+                FluidSpreaderLogic.isPausedByRedstone(
+                        level.hasNeighborSignal(node.getBlockPos()),
+                        WorkshopAutomation.hasRedstoneInverter(node));
+        var agent =
+                node.inlet.amount > 0
+                        ? PortableSprayRegistry.findChemicalAgent(
+                                node.inlet.id,
+                                tag -> WorkshopPlatform.fluidTagged(node.inlet.id, tag))
+                        : null;
+        int mbCost = FluidSpreaderLogic.fluidMbPerTick(agent);
+        int euCost = FluidSpreaderLogic.energyPerTick(node.mode);
+        boolean modeMatches =
+                agent != null
+                        && FluidSpreaderLogic.matchesMode(
+                                node.mode,
+                                agent,
+                                () -> WorkshopPlatform.isGaseousFluid(node.inlet.id));
+        boolean readyToProbe =
+                !redstonePaused
+                        && agent != null
+                        && modeMatches
+                        && node.inlet.amount >= mbCost
+                        && node.energy >= euCost;
+        NozzleClearance clearance =
+                readyToProbe
+                        ? scanNozzle(
+                                level,
+                                node.getBlockPos(),
+                                facing,
+                                FluidSpreaderLogic.MAX_SPREAD_RANGE)
+                        : NozzleClearance.CLEAR;
+        var status =
+                FluidSpreaderLogic.evaluateStatus(
+                        redstonePaused,
+                        agent != null,
+                        node.inlet.amount,
+                        mbCost,
+                        modeMatches,
+                        node.energy,
+                        euCost,
+                        clearance.distance());
+        node.auxiliaryUnits = status.code();
+        if (status != FluidSpreaderLogic.Status.RUNNING) {
+            return false;
+        }
+        node.energy -= euCost;
+        node.inlet.drain(mbCost, false);
+        node.setChanged();
+        PortableSprayLogic.emitBlockChemicalDispersion(
+                level,
+                node.getBlockPos(),
+                facing,
+                clearance.distance(),
+                clearance.hitWall(),
+                agent,
+                node.mode == FluidSpreaderLogic.MODE_ATOMIZE,
+                level.getGameTime());
+        return true;
+    }
+
+    private record NozzleClearance(double distance, boolean hitWall) {
+        static final NozzleClearance CLEAR =
+                new NozzleClearance(FluidSpreaderLogic.MAX_SPREAD_RANGE, false);
+    }
+
+    private static NozzleClearance scanNozzle(
+            ServerLevel level, BlockPos origin, Direction facing, double maxRange) {
+        Vec3 forward = new Vec3(facing.getStepX(), facing.getStepY(), facing.getStepZ());
+        Vec3 start = Vec3.atCenterOf(origin).add(forward.scale(0.51));
+        Vec3 end = start.add(forward.scale(maxRange));
+        int steps = (int) Math.ceil(maxRange) + 1;
+        for (int step = 1; step <= steps; step++) {
+            BlockPos cursor = origin.relative(facing, step);
+            if (!level.hasChunkAt(cursor)) {
+                return new NozzleClearance(Math.max(0.0, step - 1.0), false);
+            }
+            var shape =
+                    level.getBlockState(cursor)
+                            .getCollisionShape(level, cursor, CollisionContext.empty());
+            if (shape.isEmpty()) {
+                continue;
+            }
+            var hit = shape.clip(start, end, cursor);
+            if (hit != null && hit.getType() == HitResult.Type.BLOCK) {
+                return new NozzleClearance(start.distanceTo(hit.getLocation()), true);
+            }
+        }
+        return new NozzleClearance(maxRange, false);
     }
 
     private static boolean distribute(WorkshopNode node, ServerLevel level, Direction facing) {

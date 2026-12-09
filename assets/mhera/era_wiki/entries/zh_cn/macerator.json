@@ -90,7 +90,7 @@
           "items": [
             "粗铁与粗金及§<item;mhera:raw_tin>等粗金属固定产出 2 份对应粉碎矿石；精准采集的原矿方块则按权重随机产出多份粗矿（如铁原矿与锡原矿有 60% 概率出 2 份，各有 20% 概率出 3 份或 4 份）。",
             "将煤炭研磨为§<item;mhera:coal_dust>（合成合金与碳纤维原料），将圆石磨为沙子，将沙砾磨为燧石，将黑曜石或青金石磨为对应粉末。",
-            "将 8 份作物或树叶、4 株树苗、1 个§<item;mhera:plant_ball>或 32 株§<item;mhera:weed>粉碎为§<item;mhera:bio_chaff>，并将毒马铃薯或蜘蛛眼粉碎为除草剂原料§<item;mhera:grin_powder>。"
+            "将 8 份作物或树叶、4 株树苗、1 个§<item;mhera:plant_ball>或 32 株§<item;mhera:weed>粉碎为§<item;mhera:bio_chaff>，并将毒马铃薯（1:1）或蜘蛛眼（1:2）粉碎为有机除草剂原料§<item;mhera:organic_toxic_powder>。"
           ]
         },
         {

@@ -57,9 +57,15 @@ public final class IndustrialSounds {
      * mhera:}; full {@code ns:path} IDs resolve via the game's sound event registry.
      */
     public static void play(ServerLevel level, BlockPos pos, String path) {
+        play(level, pos, path, 0.65F, 1F);
+    }
+
+    /** Plays one registered sound on all nearby clients with explicit volume and pitch. */
+    public static void play(
+            ServerLevel level, BlockPos pos, String path, float volume, float pitch) {
         SoundEvent sound = SoundPlatform.event(path);
         if (sound != null) {
-            level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.65F, 1F);
+            level.playSound(null, pos, sound, SoundSource.BLOCKS, volume, pitch);
         }
     }
 

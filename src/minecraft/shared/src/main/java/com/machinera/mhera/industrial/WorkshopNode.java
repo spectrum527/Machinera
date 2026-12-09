@@ -3,6 +3,7 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.energy.graph.PacketBudget;
@@ -95,6 +96,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                     case FLUID_BOTTLER,
                             FLUID_REGULATOR,
                             FLUID_DISTRIBUTOR,
+                            FLUID_SPREADER,
                             WEIGHTED_DISTRIBUTOR,
                             PUMP,
                             SEMIFLUID,
@@ -122,6 +124,8 @@ public final class WorkshopNode extends WorkshopSaveBase
             refillContainers(WorkshopInventory.AUX_SLOT, WorkshopInventory.RETURN_SLOT);
         } else if (kind == WorkshopKind.PUMP) {
             transferContainer(0, WorkshopInventory.OUTPUT_START, true);
+        } else if (kind == WorkshopKind.FLUID_SPREADER) {
+            refillContainers(0, WorkshopInventory.OUTPUT_START);
         } else if (kind == WorkshopKind.ELECTROLYZER) {
             refillContainers(0, WorkshopInventory.OUTPUT_START);
             fillFromTank(outlet, 1, WorkshopInventory.OUTPUT_START + 1);
@@ -589,6 +593,45 @@ public final class WorkshopNode extends WorkshopSaveBase
         return false;
     }
 
+    boolean interactSpreaderTank(Player player, boolean dump) {
+        if (kind != WorkshopKind.FLUID_SPREADER || !(player instanceof ServerPlayer serverPlayer)) {
+            return false;
+        }
+        if (dump) {
+            if (inlet.amount > 0) {
+                inlet.drain(inlet.amount, false);
+                setChanged();
+            }
+            return true;
+        }
+        var carried = serverPlayer.containerMenu.getCarried();
+        if (carried.isEmpty()) {
+            return false;
+        }
+        var single = carried.copy();
+        single.setCount(1);
+        var drained = WorkshopPlatform.drainWholeContainer(inlet, single);
+        if (drained != null
+                && drained.liquid().amount() > 0
+                && receiveFluid(drained.liquid().id(), drained.liquid().amount(), true)
+                        == drained.liquid().amount()) {
+            inlet.fill(drained.liquid().id(), drained.liquid().amount(), false);
+            applyCarriedContainerResult(serverPlayer, carried, drained.stack());
+            setChanged();
+            return true;
+        }
+        if (inlet.amount > 0) {
+            var filled = WorkshopPlatform.fillContainer(inlet, single);
+            if (filled != null && filled.liquid().amount() > 0) {
+                inlet.drain(filled.liquid().amount(), false);
+                applyCarriedContainerResult(serverPlayer, carried, filled.stack());
+                setChanged();
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static void applyCarriedContainerResult(
             ServerPlayer player, ItemStack carried, ItemStack remainder) {
         if (player.getAbilities().instabuild) {
@@ -642,7 +685,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         }
         Direction direction = WorkshopBlock.direction(getBlockState());
         return switch (kind) {
-            case FLUID_REGULATOR -> side != direction;
+            case FLUID_REGULATOR, FLUID_SPREADER -> side != direction;
             case FLUID_DISTRIBUTOR -> (side == direction) == (mode == 0);
             case WEIGHTED_DISTRIBUTOR -> side == direction;
             case ELECTROLYZER -> faceRouting.allowsInput(relativeFace(side));
@@ -709,7 +752,7 @@ public final class WorkshopNode extends WorkshopSaveBase
             case WEIGHTED_DISTRIBUTOR -> side != direction ? outlet : null;
             case PUMP -> side == direction ? null : outlet;
             case COKE_GRATE -> side == Direction.DOWN ? outlet : null;
-            case FLUID_REGULATOR, FLUID_HEAT, SEMIFLUID -> null;
+            case FLUID_REGULATOR, FLUID_SPREADER, FLUID_HEAT, SEMIFLUID -> null;
             default -> outlet;
         };
     }
@@ -728,6 +771,9 @@ public final class WorkshopNode extends WorkshopSaveBase
                             != null;
             case HEAT_EXCHANGER -> WorkshopThermal.isHotCoolant(id);
             case REPLICATOR -> WorkshopThermal.isUuMatter(id);
+            case FLUID_SPREADER ->
+                    PortableSprayRegistry.isChemicalAgent(
+                            id, tag -> WorkshopPlatform.fluidTagged(id, tag));
             case SEMIFLUID, FLUID_HEAT -> WorkshopThermal.validFuel(kind, id);
             case STEAM_BOILER, STIRLING_KINETIC ->
                     WorkshopThermal.isWater(id) || WorkshopThermal.isDistilledWater(id);
@@ -1112,6 +1158,9 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     int energyCapacity() {
         var upgrades = WorkshopAutomation.basic(this);
+        if (kind == WorkshopKind.FLUID_SPREADER) {
+            return (int) Math.min(Integer.MAX_VALUE, kind.capacity + 10_000L * upgrades.storage());
+        }
         return upgrades.equals(ProcessingUpgrades.NONE) || !WorkshopAutomation.supported(kind)
                 ? kind.capacity
                 : WorkshopAutomation.stats(this, kind.duration, upgrades).capacity();

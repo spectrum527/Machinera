@@ -66,7 +66,7 @@
           "type": "bullets",
           "items": [
             "与量子头盔、量子护腿和量子靴子同穿且四件带电时，提供全额能量减伤、暗处视野增强与 1.4 倍挖掘速度加成。",
-            "四件均带电时还对§<link;mhera:chemical_sprayer#overview;化学喷射器>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
+            "四件均带电时还对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
             "可通过合成台结合连接板安装§<item;mhera:electric_jetpack>，附加的 30,000 EU 飞行电量独立记录与充电。"
           ]
         }

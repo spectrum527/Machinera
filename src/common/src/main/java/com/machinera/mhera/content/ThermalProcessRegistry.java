@@ -260,6 +260,18 @@ public final class ThermalProcessRegistry {
                             "mhera:hydrogen",
                             100,
                             200,
+                            32),
+                    new ElectrolyzerRecipe(
+                            "mhera:sodium_chloride_solution_electrolysis",
+                            "mhera:sodium_chloride_solution",
+                            200,
+                            "mhera:sodium_hydroxide",
+                            200,
+                            "mhera:chlorine",
+                            100,
+                            "mhera:hydrogen",
+                            100,
+                            200,
                             32));
 
     private static final List<ClassicElectrolyzerRecipe> BUILTIN_CLASSIC_ELECTROLYZER =
@@ -290,6 +302,10 @@ public final class ThermalProcessRegistry {
     private static final Map<String, Integer> ADDON_AMPLIFIERS = new ConcurrentHashMap<>();
     private static final List<String> ADDON_AMPLIFIER_ORDER = new CopyOnWriteArrayList<>();
 
+    private static volatile List<FermenterRecipe> datapackFermenter = List.of();
+    private static volatile List<ElectrolyzerRecipe> datapackElectrolyzer = List.of();
+    private static volatile Map<String, Integer> datapackAmplifiers = Map.of();
+
     private ThermalProcessRegistry() {}
 
     /** Registers an addon Fermenter recipe. */
@@ -297,9 +313,24 @@ public final class ThermalProcessRegistry {
         ADDON_FERMENTER.add(Objects.requireNonNull(recipe, "recipe"));
     }
 
+    /**
+     * Replaces the data-driven Fermenter recipe overlay loaded from {@code
+     * data/<ns>/mhera_recipes/fermenter/*.json} without disturbing built-in or addon recipes.
+     */
+    public static synchronized void applyDatapackFermenter(List<FermenterRecipe> recipes) {
+        if (recipes == null || recipes.isEmpty()) {
+            datapackFermenter = List.of();
+            return;
+        }
+        datapackFermenter = recipes.stream().filter(Objects::nonNull).toList();
+    }
+
     /** Finds a matching Fermenter recipe for {@code fluidId} (exact match or fluid tag). */
     public static FermenterRecipe findFermenter(String fluidId, Predicate<String> matchesFluidTag) {
         if (fluidId == null || fluidId.isEmpty()) return null;
+        for (var recipe : datapackFermenter) {
+            if (matchesFluidRef(recipe.inputFluid(), fluidId, matchesFluidTag)) return recipe;
+        }
         for (var recipe : ADDON_FERMENTER) {
             if (matchesFluidRef(recipe.inputFluid(), fluidId, matchesFluidTag)) return recipe;
         }
@@ -309,11 +340,12 @@ public final class ThermalProcessRegistry {
         return null;
     }
 
-    /** Returns all built-in and addon Fermenter recipes. */
+    /** Returns all built-in, addon, and active data-driven Fermenter recipes. */
     public static List<FermenterRecipe> allFermenterRecipes() {
         var merged = new LinkedHashMap<String, FermenterRecipe>();
         BUILTIN_FERMENTER.forEach(r -> merged.put(r.id(), r));
         ADDON_FERMENTER.forEach(r -> merged.put(r.id(), r));
+        datapackFermenter.forEach(r -> merged.put(r.id(), r));
         return List.copyOf(merged.values());
     }
 
@@ -363,10 +395,25 @@ public final class ThermalProcessRegistry {
         ADDON_ELECTROLYZER.add(Objects.requireNonNull(recipe, "recipe"));
     }
 
+    /**
+     * Replaces the data-driven Electrolyzer recipe overlay loaded from {@code
+     * data/<ns>/mhera_recipes/electrolyzer/*.json} without disturbing built-in or addon recipes.
+     */
+    public static synchronized void applyDatapackElectrolyzer(List<ElectrolyzerRecipe> recipes) {
+        if (recipes == null || recipes.isEmpty()) {
+            datapackElectrolyzer = List.of();
+            return;
+        }
+        datapackElectrolyzer = recipes.stream().filter(Objects::nonNull).toList();
+    }
+
     /** Finds a matching Electrolyzer recipe for {@code fluidId} (exact match or fluid tag). */
     public static ElectrolyzerRecipe findElectrolyzer(
             String fluidId, Predicate<String> matchesFluidTag) {
         if (fluidId == null || fluidId.isEmpty()) return null;
+        for (var recipe : datapackElectrolyzer) {
+            if (matchesFluidRef(recipe.inputFluid(), fluidId, matchesFluidTag)) return recipe;
+        }
         for (var recipe : ADDON_ELECTROLYZER) {
             if (matchesFluidRef(recipe.inputFluid(), fluidId, matchesFluidTag)) return recipe;
         }
@@ -376,11 +423,12 @@ public final class ThermalProcessRegistry {
         return null;
     }
 
-    /** Returns all built-in and addon fluid Electrolyzer recipes. */
+    /** Returns all built-in, addon, and active data-driven fluid Electrolyzer recipes. */
     public static List<ElectrolyzerRecipe> allElectrolyzerRecipes() {
         var merged = new LinkedHashMap<String, ElectrolyzerRecipe>();
         BUILTIN_ELECTROLYZER.forEach(r -> merged.put(r.id(), r));
         ADDON_ELECTROLYZER.forEach(r -> merged.put(r.id(), r));
+        datapackElectrolyzer.forEach(r -> merged.put(r.id(), r));
         return List.copyOf(merged.values());
     }
 
@@ -430,15 +478,42 @@ public final class ThermalProcessRegistry {
         ADDON_AMPLIFIERS.put(trimmed, value);
     }
 
+    /**
+     * Replaces the data-driven Mass Fabricator / Matter Generator amplifier overlay loaded from
+     * {@code data/<ns>/mhera_recipes/uu_amplifier/*.json} without disturbing built-in or addon
+     * amplifiers.
+     */
+    public static synchronized void applyDatapackAmplifiers(Map<String, Integer> amplifiers) {
+        if (amplifiers == null || amplifiers.isEmpty()) {
+            datapackAmplifiers = Map.of();
+            return;
+        }
+        var copy = new LinkedHashMap<String, Integer>();
+        for (var entry : amplifiers.entrySet()) {
+            if (entry.getKey() != null
+                    && !entry.getKey().isBlank()
+                    && entry.getValue() != null
+                    && entry.getValue() > 0) {
+                copy.put(entry.getKey().trim(), entry.getValue());
+            }
+        }
+        datapackAmplifiers = Collections.unmodifiableMap(copy);
+    }
+
     /** Returns the amplifier points contributed by one item of {@code itemId}, or {@code 0}. */
     public static int amplifierValue(String itemId) {
         if (itemId == null || itemId.isEmpty()) return 0;
+        Integer datapack = datapackAmplifiers.get(itemId);
+        if (datapack != null) return datapack;
         Integer addon = ADDON_AMPLIFIERS.get(itemId);
         if (addon != null) return addon;
         return BUILTIN_AMPLIFIERS.getOrDefault(itemId, 0);
     }
 
-    /** Returns all built-in and addon Mass Fabricator amplifiers in deterministic display order. */
+    /**
+     * Returns all built-in, addon, and active data-driven Mass Fabricator amplifiers in
+     * deterministic display order.
+     */
     public static Map<String, Integer> allAmplifiers() {
         var merged = new LinkedHashMap<String, Integer>();
         merged.put("mhera:scrap", BUILTIN_AMPLIFIERS.get("mhera:scrap"));
@@ -447,6 +522,7 @@ public final class ThermalProcessRegistry {
             Integer val = ADDON_AMPLIFIERS.get(id);
             if (val != null) merged.put(id, val);
         }
+        merged.putAll(datapackAmplifiers);
         return Collections.unmodifiableMap(merged);
     }
 
@@ -474,7 +550,26 @@ public final class ThermalProcessRegistry {
         if (required.equals("mhera:chlorine")) {
             return ProcessingMachine.matchesTagAlias("c:chlorine", matchesFluidTag);
         }
+        if (required.equals("mhera:sodium_chloride_solution")) {
+            return ProcessingMachine.matchesTagAlias("c:sodium_chloride_solution", matchesFluidTag);
+        }
+        if (required.equals("mhera:sodium_chlorate_solution")) {
+            return ProcessingMachine.matchesTagAlias("c:sodium_chlorate_solution", matchesFluidTag);
+        }
+        if (required.equals("mhera:organic_herbicide")) {
+            return ProcessingMachine.matchesTagAlias("c:organic_herbicide", matchesFluidTag);
+        }
+        if (required.equals("mhera:fertilizer_slurry")) {
+            return ProcessingMachine.matchesTagAlias("c:fertilizer_slurry", matchesFluidTag);
+        }
         return false;
+    }
+
+    /** Clears data-driven thermal process overlays; intended strictly for isolated unit tests. */
+    public static synchronized void clearDatapackForTest() {
+        datapackFermenter = List.of();
+        datapackElectrolyzer = List.of();
+        datapackAmplifiers = Map.of();
     }
 
     /** Clears addon thermal process registrations; intended strictly for isolated unit tests. */

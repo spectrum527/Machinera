@@ -33,6 +33,7 @@ public final class Radiation {
                     if (e.getEntity() instanceof ServerPlayer player)
                         RadiationInventory.tick(player);
                 });
+        NativeRadiation.installProtection(game);
         EFFECTS.register(bus);
         ITEMS.register(bus);
     }

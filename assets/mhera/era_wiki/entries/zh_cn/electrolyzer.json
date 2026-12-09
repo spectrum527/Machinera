@@ -106,6 +106,12 @@
               "200 mB §<item;mhera:brine>",
               "产物 1：200 mB §<item;mhera:sodium_hydroxide> ＋ 产物 2：100 mB §<item;mhera:chlorine> ＋ 产物 3：100 mB §<item;mhera:hydrogen>",
               "200 刻，32 EU/t"
+            ],
+            [
+              "有机魔力裂解电解（安装冒险纪元时启用）",
+              "200 mB 有机魔力流体",
+              "产物 1：80 mB 无机魔力流体 ＋ 产物 2：100 mB §<item;mhera:hydrogen> ＋ 产物 3：50 mB §<item;mhera:oxygen>",
+              "200 刻，32 EU/t"
             ]
           ]
         }

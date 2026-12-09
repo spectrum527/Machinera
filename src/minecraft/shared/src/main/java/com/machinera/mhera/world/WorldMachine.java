@@ -1,12 +1,18 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.CropMatronLogic;
+import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
+import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.logistics.FluidContents;
+import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportPlatform;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EuBuffer;
 import com.machinera.mhera.power.WorldEnergy;
 import com.machinera.mhera.power.WorldPowerPort;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
@@ -32,9 +38,11 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class WorldMachine extends WorldSaveBase
         implements com.machinera.mhera.access.MachineAccessTarget,
                 WorldPowerPort,
+                FluidContentsProvider,
                 EuBuffer,
                 MenuProvider {
     private static final Ports INPUT = new Ports(Set.of(Face.values()), Set.of(), false);
+    private static final int[] FERTILIZER_SLOTS = {0, 14, 15};
     final WorldMachineBlock.Kind kind;
     final WorldInventory inventory;
     private long lastTick = Long.MIN_VALUE;
@@ -42,7 +50,9 @@ public final class WorldMachine extends WorldSaveBase
     private boolean attached;
     private double energy;
     private int water;
-    private int weedEx;
+    private int fertilizerSlurry;
+    private int herbicide;
+    private HerbicideKind herbicideKind = HerbicideKind.NONE;
     int cursor;
     int pipeDepth;
     int scanDepth = 1;
@@ -97,7 +107,7 @@ public final class WorldMachine extends WorldSaveBase
     public Component getDisplayName() {
         String name =
                 switch (kind) {
-                    case CROPMATRON, CLASSIC_CROPMATRON -> "mhera.world.menu.care";
+                    case CROPMATRON -> "mhera.world.menu.care";
                     case TERRAFORMER -> "mhera.world.menu.blueprint";
                     case MINER -> "mhera.world.menu.miner";
                     case ADVANCED_MINER -> "mhera.world.menu.advanced_miner";
@@ -144,7 +154,7 @@ public final class WorldMachine extends WorldSaveBase
         }
         boolean running =
                 switch (kind) {
-                    case CROP_HARVESTER, CROPMATRON, CLASSIC_CROPMATRON -> cropWork(server, time);
+                    case CROP_HARVESTER, CROPMATRON -> cropWork(server, time);
                     case TERRAFORMER -> Terraforming.tick(this, server, time);
                     case MINER, ADVANCED_MINER -> Mining.tick(this, server, time);
                     default -> WorldAutomation.tick(this, server, time);
@@ -240,41 +250,75 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     private boolean cultivate(ServerLevel level, CropPlot crop) {
-        if (crop.species() == null) return false;
         boolean work = false;
-        if (crop.nutrients < 20 && WorldInventory.isFertilizer(inventory.getItem(0)) && pay(10)) {
-            inventory.removeItem(0, 1);
-            crop.nutrients = Math.min(200, crop.nutrients + 100);
+        var species = crop.species();
+        boolean isWeed = species == CropSpecies.WEED;
+        if (CropMatronLogic.shouldNourish(species != null, isWeed)) {
+            if (crop.nutrients < CropMatronLogic.NUTRIENT_THRESHOLD
+                    && energy >= CropMatronLogic.ACTION_ENERGY_EU) {
+                int solidSlot = findFertilizerSlot();
+                var mode =
+                        CropMatronLogic.selectFertilizerMode(
+                                fertilizerSlurry, solidSlot >= 0, water);
+                if (mode == CropMatronLogic.FertilizerMode.SLURRY) {
+                    fertilizerSlurry -= CropMatronLogic.FERTILIZER_SLURRY_COST_MB;
+                    pay(CropMatronLogic.ACTION_ENERGY_EU);
+                    crop.nutrients = Math.min(200, crop.nutrients + 100);
+                    work = true;
+                } else if (mode == CropMatronLogic.FertilizerMode.SOLID_AND_WATER) {
+                    inventory.removeItem(solidSlot, 1);
+                    water -= CropMatronLogic.SOLID_FERTILIZER_WATER_COST_MB;
+                    pay(CropMatronLogic.ACTION_ENERGY_EU);
+                    crop.nutrients = Math.min(200, crop.nutrients + 100);
+                    work = true;
+                }
+            }
+            if (crop.hydration < CropMatronLogic.HYDRATION_THRESHOLD
+                    && energy >= CropMatronLogic.ACTION_ENERGY_EU
+                    && water >= CropMatronLogic.HYDRATION_WATER_COST_MB) {
+                water -= CropMatronLogic.HYDRATION_WATER_COST_MB;
+                pay(CropMatronLogic.ACTION_ENERGY_EU);
+                crop.hydration = Math.min(200, crop.hydration + 200);
+                work = true;
+            }
+        }
+        boolean replacedPlot = false;
+        if (CropMatronLogic.shouldApplyHerbicide(isWeed, crop.protection)
+                && energy >= CropMatronLogic.ACTION_ENERGY_EU
+                && consumeHerbicide()) {
+            pay(CropMatronLogic.ACTION_ENERGY_EU);
+            BlockPos cropPos = crop.getBlockPos();
+            if (crop.clearWeed(level)) {
+                replacedPlot = true;
+                if (level.getBlockEntity(cropPos) instanceof CropPlot refreshed) {
+                    refreshed.protection = CropMatronLogic.APPLIED_PROTECTION;
+                    refreshed.setChanged();
+                }
+            } else {
+                crop.protection = CropMatronLogic.APPLIED_PROTECTION;
+            }
             work = true;
         }
-        if (crop.hydration < 50 && energy >= 10 && dispense(1, false)) {
-            pay(10);
-            crop.hydration = Math.min(200, crop.hydration + 200);
-            work = true;
-        }
-        if (crop.protection < 20 && energy >= 10 && dispense(2, true)) {
-            pay(10);
-            if (!crop.clearWeed(level)) crop.protection = 100;
-            work = true;
-        }
-        if (work) crop.setChanged();
+        if (work && !replacedPlot) crop.setChanged();
         return work;
     }
 
-    private boolean dispense(int inputSlot, boolean weed) {
-        if (kind == WorldMachineBlock.Kind.CROPMATRON) {
-            int available = weed ? weedEx : water;
-            if (available < 200) return false;
-            if (weed) weedEx -= 200;
-            else water -= 200;
-            setChanged();
-            return true;
+    private int findFertilizerSlot() {
+        for (int slot : FERTILIZER_SLOTS) {
+            if (WorldInventory.isFertilizer(inventory.getItem(slot))) return slot;
         }
-        String supply = weed ? "mhera:weed_ex_cell" : "mhera:hydration_cell";
-        return replaceContainer(
-                inputSlot,
-                supply,
-                TransportPlatform.emptyUniversalCell(inventory.getItem(inputSlot)));
+        return -1;
+    }
+
+    private boolean consumeHerbicide() {
+        if (!CropMatronLogic.canApplyHerbicide(herbicideKind, herbicide)) return false;
+        herbicide -= herbicideKind.costMb();
+        if (herbicide <= 0) {
+            herbicide = 0;
+            herbicideKind = HerbicideKind.NONE;
+        }
+        setChanged();
+        return true;
     }
 
     private void drawMatronFluids(ServerLevel level) {
@@ -289,30 +333,60 @@ public final class WorldMachine extends WorldSaveBase
                 if (!MachineAccess.allowsUpgrade(this, face, false, true)) continue;
                 var source = worldPosition.relative(face);
                 if (worldPosition.equals(source)) continue;
-                fill(
-                        false,
+                fillWater(
                         WorldFluidAccess.drain(
                                 level,
                                 source,
                                 face.getOpposite(),
-                                "minecraft:water",
-                                Math.min(limit, 4000 - water)),
+                                CropMatronLogic.WATER_ID,
+                                Math.min(limit, CropMatronLogic.TANK_CAPACITY_MB - water)),
                         true);
-                fill(
-                        true,
+                fillFertilizerSlurry(
                         WorldFluidAccess.drain(
                                 level,
                                 source,
                                 face.getOpposite(),
-                                "mhera:weed_ex",
-                                Math.min(limit, 4000 - weedEx)),
+                                CropMatronLogic.FERTILIZER_SLURRY_ID,
+                                Math.min(
+                                        limit,
+                                        CropMatronLogic.TANK_CAPACITY_MB - fertilizerSlurry)),
                         true);
+                int herbicideRoom = CropMatronLogic.TANK_CAPACITY_MB - herbicide;
+                if (herbicideRoom > 0) {
+                    if (herbicideKind == HerbicideKind.SODIUM_CHLORATE
+                            || herbicideKind == HerbicideKind.NONE) {
+                        int pulled =
+                                WorldFluidAccess.drain(
+                                        level,
+                                        source,
+                                        face.getOpposite(),
+                                        CropMatronLogic.SODIUM_CHLORATE_ID,
+                                        Math.min(limit, herbicideRoom));
+                        if (pulled > 0) {
+                            fillHerbicide(HerbicideKind.SODIUM_CHLORATE, pulled, true);
+                            continue;
+                        }
+                    }
+                    if (herbicideKind == HerbicideKind.ORGANIC_HERBICIDE
+                            || herbicideKind == HerbicideKind.NONE) {
+                        int pulled =
+                                WorldFluidAccess.drain(
+                                        level,
+                                        source,
+                                        face.getOpposite(),
+                                        CropMatronLogic.ORGANIC_HERBICIDE_ID,
+                                        Math.min(limit, herbicideRoom));
+                        if (pulled > 0) {
+                            fillHerbicide(HerbicideKind.ORGANIC_HERBICIDE, pulled, true);
+                        }
+                    }
+                }
             }
         }
     }
 
     private void refillFromBuckets() {
-        if (water <= 3000) {
+        if (water <= CropMatronLogic.TANK_CAPACITY_MB - 1000) {
             if (replaceMatching(1, WorldInventory::isWaterBucket, new ItemStack(Items.BUCKET))
                     || replaceContainer(
                             1,
@@ -322,14 +396,34 @@ public final class WorldMachine extends WorldSaveBase
                 setChanged();
             }
         }
-        if (weedEx <= 3000) {
-            if (replaceMatching(2, WorldInventory::isWeedExBucket, new ItemStack(Items.BUCKET))
+        if (fertilizerSlurry <= CropMatronLogic.TANK_CAPACITY_MB - 1000) {
+            if (replaceMatching(
+                            13,
+                            WorldInventory::isFertilizerSlurryBucket,
+                            new ItemStack(Items.BUCKET))
                     || replaceContainer(
-                            2,
-                            "mhera:weed_ex_cell",
-                            TransportPlatform.emptyUniversalCell(inventory.getItem(2)))) {
-                weedEx += 1000;
+                            13,
+                            "mhera:fertilizer_slurry_cell",
+                            TransportPlatform.emptyUniversalCell(inventory.getItem(13)))) {
+                fertilizerSlurry += 1000;
                 setChanged();
+            }
+        }
+        if (herbicide <= CropMatronLogic.TANK_CAPACITY_MB - 1000) {
+            var stack = inventory.getItem(2);
+            var incoming = WorldInventory.herbicideKindOf(stack);
+            if (incoming != HerbicideKind.NONE
+                    && (herbicideKind == HerbicideKind.NONE || herbicideKind == incoming)) {
+                ItemStack remainder =
+                        WorldInventory.isHerbicideBucket(stack)
+                                ? new ItemStack(Items.BUCKET)
+                                : TransportPlatform.emptyUniversalCell(stack);
+                if (inventory.store(List.of(remainder))) {
+                    inventory.removeItem(2, 1);
+                    herbicide += 1000;
+                    herbicideKind = incoming;
+                    setChanged();
+                }
             }
         }
     }
@@ -347,24 +441,94 @@ public final class WorldMachine extends WorldSaveBase
         return true;
     }
 
-    int fluid(boolean weed) {
-        return weed ? weedEx : water;
+    int water() {
+        return water;
     }
 
-    void setFluid(boolean weed, int amount) {
-        if (weed) weedEx = amount;
-        else water = amount;
+    int fertilizerSlurry() {
+        return fertilizerSlurry;
     }
 
-    int fill(boolean weed, int offered, boolean commit) {
+    int herbicide() {
+        return herbicide;
+    }
+
+    HerbicideKind herbicideKind() {
+        return herbicide > 0 ? herbicideKind : HerbicideKind.NONE;
+    }
+
+    void setMatronTanks(int waterMb, int slurryMb, int herbicideMb, HerbicideKind kind) {
+        water = Math.max(0, Math.min(CropMatronLogic.TANK_CAPACITY_MB, waterMb));
+        fertilizerSlurry = Math.max(0, Math.min(CropMatronLogic.TANK_CAPACITY_MB, slurryMb));
+        herbicide = Math.max(0, Math.min(CropMatronLogic.TANK_CAPACITY_MB, herbicideMb));
+        herbicideKind = herbicide > 0 && kind != null ? kind : HerbicideKind.NONE;
+    }
+
+    int fillWater(int offered, boolean commit) {
         if (kind != WorldMachineBlock.Kind.CROPMATRON || offered <= 0) return 0;
-        int accepted = Math.min(offered, 4000 - fluid(weed));
+        int accepted = Math.min(offered, CropMatronLogic.TANK_CAPACITY_MB - water);
         if (commit && accepted > 0) {
-            if (weed) weedEx += accepted;
-            else water += accepted;
+            water += accepted;
             setChanged();
         }
         return accepted;
+    }
+
+    int fillFertilizerSlurry(int offered, boolean commit) {
+        if (kind != WorldMachineBlock.Kind.CROPMATRON || offered <= 0) return 0;
+        int accepted = Math.min(offered, CropMatronLogic.TANK_CAPACITY_MB - fertilizerSlurry);
+        if (commit && accepted > 0) {
+            fertilizerSlurry += accepted;
+            setChanged();
+        }
+        return accepted;
+    }
+
+    int fillHerbicide(HerbicideKind incoming, int offered, boolean commit) {
+        if (kind != WorldMachineBlock.Kind.CROPMATRON
+                || incoming == null
+                || incoming == HerbicideKind.NONE
+                || offered <= 0) return 0;
+        if (herbicide > 0 && herbicideKind != incoming) return 0;
+        int accepted = Math.min(offered, CropMatronLogic.TANK_CAPACITY_MB - herbicide);
+        if (commit && accepted > 0) {
+            herbicide += accepted;
+            herbicideKind = incoming;
+            setChanged();
+        }
+        return accepted;
+    }
+
+    @Override
+    public List<FluidContents> fluidContents() {
+        if (kind != WorldMachineBlock.Kind.CROPMATRON) return List.of();
+        var list = new ArrayList<FluidContents>(3);
+        if (water > 0) {
+            list.add(
+                    new FluidContents(
+                            WorkshopPlatform.previewFluid(
+                                    WorkshopPlatform.previewFluidId(CropMatronLogic.WATER_ID)),
+                            water,
+                            CropMatronLogic.TANK_CAPACITY_MB));
+        }
+        if (fertilizerSlurry > 0) {
+            list.add(
+                    new FluidContents(
+                            WorkshopPlatform.previewFluid(
+                                    WorkshopPlatform.previewFluidId(
+                                            CropMatronLogic.FERTILIZER_SLURRY_ID)),
+                            fertilizerSlurry,
+                            CropMatronLogic.TANK_CAPACITY_MB));
+        }
+        if (herbicide > 0 && herbicideKind != HerbicideKind.NONE) {
+            list.add(
+                    new FluidContents(
+                            WorkshopPlatform.previewFluid(
+                                    WorkshopPlatform.previewFluidId(herbicideKind.fluidId())),
+                            herbicide,
+                            CropMatronLogic.TANK_CAPACITY_MB));
+        }
+        return list;
     }
 
     @Override
@@ -452,7 +616,9 @@ public final class WorldMachine extends WorldSaveBase
     void writeFields(BiConsumer<String, Double> state) {
         number(state, "eu", energy);
         number(state, "water", water);
-        number(state, "weed_ex", weedEx);
+        number(state, "fertilizer_slurry", fertilizerSlurry);
+        number(state, "herbicide", herbicide);
+        number(state, "herbicide_kind", herbicide > 0 ? herbicideKind.code() : 0);
         number(state, "target", cursor);
         number(state, "pipe_depth", pipeDepth);
         number(state, "scan_depth", scanDepth);
@@ -469,8 +635,17 @@ public final class WorldMachine extends WorldSaveBase
     void readFields(ToDoubleFunction<String> state) {
         double saved = state.applyAsDouble("eu");
         energy = Double.isFinite(saved) ? Math.max(0, Math.min(capacity(), saved)) : 0;
-        water = Math.min(4000, integer(state, "water"));
-        weedEx = Math.min(4000, integer(state, "weed_ex"));
+        water = Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "water"));
+        fertilizerSlurry =
+                Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "fertilizer_slurry"));
+        herbicide = Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "herbicide"));
+        herbicideKind =
+                herbicide > 0
+                        ? HerbicideKind.byCode(integer(state, "herbicide_kind"))
+                        : HerbicideKind.NONE;
+        if (herbicideKind == HerbicideKind.NONE) {
+            herbicide = 0;
+        }
         cursor = Math.min(100000, integer(state, "target"));
         pipeDepth = Math.min(2048, integer(state, "pipe_depth"));
         scanDepth = Math.max(1, Math.min(2048, integer(state, "scan_depth")));

@@ -178,8 +178,10 @@ public final class WorkshopPlatform {
             registerItem(material + "_rotor_blade", Item::new);
         }
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                (net.minecraftforge.event.entity.player.ItemTooltipEvent event) ->
-                        WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip()));
+                (net.minecraftforge.event.entity.player.ItemTooltipEvent event) -> {
+                    WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip());
+                    ElectricalTooltips.appendTooltip(event.getItemStack(), event.getToolTip());
+                });
         registerItem("steam_turbine", properties -> new Item(properties.stacksTo(1)));
         registerItem("steam_turbine_blade", Item::new);
         var casing =
@@ -483,6 +485,15 @@ public final class WorkshopPlatform {
     static boolean fluidExists(String id) {
         var key = ResourceLocation.tryParse(id);
         return !id.isEmpty() && key != null && ForgeRegistries.FLUIDS.containsKey(key);
+    }
+
+    /** Reports whether the registered fluid behaves as a gas ({@code density <= 0}). */
+    public static boolean isGaseousFluid(String id) {
+        if (id == null || id.isEmpty()) return false;
+        var key = ResourceLocation.tryParse(id);
+        if (key == null) return false;
+        var fluid = ForgeRegistries.FLUIDS.getValue(key);
+        return fluid != null && fluid.getFluidType().getDensity() <= 0;
     }
 
     /** Creates a native stack for a registered fluid identifier. */

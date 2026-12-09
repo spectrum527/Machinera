@@ -90,7 +90,7 @@
           "items": [
             "Raw iron, gold, copper, tin, lead, silver, and uranium yield 2 crushed ores each. Silk-touched ore blocks use weighted rolls (iron, gold, tin, lead, and uranium ores roll 2 raw ore 60% of the time, 3 raw ore 20%, and 4 raw ore 20%).",
             "Grinds coal into §<item;mhera:coal_dust>, cobblestone into sand, gravel into flint, and ingots or dense plates back into metal dusts.",
-            "Pulverizes plant matter (8 crops or leaves, 4 saplings, 1 §<item;mhera:plant_ball>, or 32 §<item;mhera:weed>) into §<item;mhera:bio_chaff>, and grinds poisonous potatoes or spider eyes into §<item;mhera:grin_powder>."
+            "Pulverizes plant matter (8 crops or leaves, 4 saplings, 1 §<item;mhera:plant_ball>, or 32 §<item;mhera:weed>) into §<item;mhera:bio_chaff>, and grinds poisonous potatoes (1:1) or spider eyes (1:2) into §<item;mhera:organic_toxic_powder>."
           ]
         },
         {

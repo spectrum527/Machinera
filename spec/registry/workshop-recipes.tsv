@@ -168,7 +168,6 @@ extractor	extractor/coalfuel_cell_to_fluid_cell	mhera:coalfuel_cell@1	mhera:flui
 extractor	extractor/biofuel_cell_to_fluid_cell	mhera:biofuel_cell@1	mhera:fluid_cell@1	{}
 extractor	extractor/hydration_cell_to_fluid_cell	mhera:hydration_cell@1	mhera:fluid_cell@1	{}
 extractor	extractor/electrolyzed_water_cell_to_fluid_cell	mhera:electrolyzed_water_cell@1	mhera:fluid_cell@1	{}
-extractor	extractor/weed_ex_cell_to_fluid_cell	mhera:weed_ex_cell@1	mhera:fluid_cell@1	{}
 extractor	extractor/lava_cell_to_fluid_cell	mhera:lava_cell@1	mhera:fluid_cell@1	{}
 extractor	extractor/water_cell_to_fluid_cell	mhera:water_cell@1	mhera:fluid_cell@1	{}
 extractor	extractor/basic_lava_cell_to_empty_cell	mhera:basic_lava_cell@1	mhera:empty_cell@1	{}
@@ -214,7 +213,6 @@ macerator	macerator/coal_block_to_coal_dust	#forge:storage_blocks/coal@1	mhera:c
 macerator	macerator/coal_ores_to_coal	#minecraft:coal_ores@1	minecraft:coal@2	{}
 macerator	macerator/coal_to_coal_dust	minecraft:coal@1	mhera:coal_dust@1	{}
 macerator	macerator/cobblestone_to_sand	#forge:cobblestone@1	minecraft:sand@1	{}
-macerator	macerator/coffee_beans_to_coffee_powder	mhera:coffee_beans@3	mhera:coffee_powder@1	{}
 macerator	macerator/copper_block_to_copper_ingot	#forge:storage_blocks/copper@1	minecraft:copper_ingot@9	{}
 macerator	macerator/copper_ingot_to_copper_dust	#forge:ingots/copper@1	mhera:copper_dust@1	{}
 macerator	macerator/copper_ores_to_raw_copper	#minecraft:copper_ores@1	minecraft:raw_copper@6*4,minecraft:raw_copper@9*3,minecraft:raw_copper@10*3	{"weighted":true}
@@ -282,7 +280,7 @@ macerator	macerator/plates_lapis_to_lapis_dust	#forge:plates/lapis@1	mhera:lapis
 macerator	macerator/plates_lead_to_lead_dust	#forge:plates/lead@1	mhera:lead_dust@1	{}
 macerator	macerator/plates_obsidian_to_obsidian_dust	#forge:plates/obsidian@1	mhera:obsidian_dust@1	{}
 macerator	macerator/plates_tin_to_tin_dust	#forge:plates/tin@1	mhera:tin_dust@1	{}
-macerator	macerator/poisonous_potato_to_grin_powder	minecraft:poisonous_potato@1	mhera:grin_powder@1	{}
+macerator	macerator/poisonous_potato_to_organic_toxic_powder	minecraft:poisonous_potato@1	mhera:organic_toxic_powder@1	{}
 macerator	macerator/potato_to_bio_chaff	#forge:crops/potato@8	mhera:bio_chaff@1	{}
 macerator	macerator/prismarine_bricks_to_prismarine_shard	minecraft:prismarine_bricks@1	minecraft:prismarine_shard@9	{}
 macerator	macerator/prismarine_stairs_to_prismarine_shard	minecraft:prismarine_stairs@1	minecraft:prismarine_shard@6	{}
@@ -318,7 +316,7 @@ macerator	macerator/sandstone_to_sand	#forge:sandstone@1	minecraft:sand@1	{}
 macerator	macerator/saplings_to_bio_chaff	#minecraft:saplings@4	mhera:bio_chaff@1	{}
 macerator	macerator/silver_block_to_silver_ingot	#forge:storage_blocks/silver@1	mhera:silver_ingot@9	{}
 macerator	macerator/soul_soil_to_soul_sand	minecraft:soul_soil@1	minecraft:soul_sand@1	{}
-macerator	macerator/spider_eye_to_grin_powder	minecraft:spider_eye@1	mhera:grin_powder@2	{}
+macerator	macerator/spider_eye_to_organic_toxic_powder	minecraft:spider_eye@1	mhera:organic_toxic_powder@2	{}
 macerator	macerator/steel_block_to_steel_ingot	#forge:storage_blocks/steel@1	mhera:steel_ingot@9	{}
 macerator	macerator/stone_to_cobblestone	#forge:stone@1	minecraft:cobblestone@1	{}
 macerator	macerator/sugar_cane_to_bio_chaff	minecraft:sugar_cane@8	mhera:bio_chaff@1	{}

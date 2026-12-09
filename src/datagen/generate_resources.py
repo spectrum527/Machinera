@@ -601,7 +601,7 @@ if args.logistics:
     pickaxe += ['bronze_tank','iron_tank','steel_tank','iridium_tank']
     pickaxe += [f'{material}_{kind}_pipe_{size}' for material in ('bronze','steel')
                 for kind in ('item','fluid') for size in ('tiny','small','medium','large')]
-pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest']
+pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_spreader']
 minecraft_tag('mineable/pickaxe', pickaxe)
 minecraft_tag('needs_stone_tool', ('tin_ore','deepslate_tin_ore'))
 minecraft_tag('mineable/axe', ('rubber_log','wooden_storage_box'))
@@ -706,6 +706,13 @@ chemical_crafting = {
          'M': mod('machine'), 'P': mod('iron_plate'), 'W': mod('insulated_copper_cable')},
         1,
     ),
+    'heated_chemical_reaction_pool': (
+        ['HCH', 'APA', 'BEB'],
+        {'H': mod('heat_conductor'), 'C': mod('coil'), 'A': mod('advanced_circuit'),
+         'P': mod('chemical_reaction_pool'), 'B': mod('copper_plate'),
+         'E': mod('electric_heat_generator')},
+        1,
+    ),
     'fluid_tank_expansion_upgrade': (
         ['PTP', 'ECE', 'PPP'],
         {'P': mod('tin_plate'), 'T': mod('iron_tank'),
@@ -780,14 +787,192 @@ with (repo / 'spec/registry/chemical-reaction-recipes.tsv').open(encoding='utf-8
                 ref, cnt = tok.strip().rsplit('@', 1)
                 items.append({'item': ref.strip(), 'count': int(cnt.strip())})
             return items
-        data('chemical_reaction/' + stem, {
+        payload = {
             'fluid_inputs': parse_fluids(row['fluid_inputs']),
             'item_inputs': parse_item_in(row['item_inputs']),
             'fluid_outputs': parse_fluids(row['fluid_outputs']),
             'item_outputs': parse_item_out(row['item_outputs']),
             'duration': int(row['duration'].strip()),
             'energy_per_tick': int(row['energy_per_tick'].strip()),
+        }
+        heat_tier = (row.get('heat_tier') or '').strip().lower()
+        if heat_tier and heat_tier != 'none':
+            payload['heat_tier'] = heat_tier
+        data('chemical_reaction/' + stem, payload)
+
+# Emit optional cross-mod data-driven recipes guarded by required_mods and load-time presence pruning.
+tag_ns = 'forge' if forge else 'c'
+
+cross_mod_chemical_reactions = {
+    'alkali_mana_slag_leaching': {
+        'required_mods': ['avera'],
+        'fluid_inputs': [
+            {'fluid': 'mhera:sodium_hydroxide', 'amount': 250},
+            {'fluid': 'avera:inorganic_mana', 'amount': 200},
+        ],
+        'item_inputs': [
+            {'item': 'mhera:slag', 'count': 2},
+            {'item': 'mhera:stone_dust', 'count': 2},
+            {'tag': f'{tag_ns}:dusts/sulfur', 'count': 1},
+        ],
+        'fluid_outputs': [
+            {'fluid': 'mhera:hot_water', 'amount': 200},
+        ],
+        'item_outputs': [
+            {'item': 'mhera:lapis_dust', 'count': 3},
+            {'item': 'mhera:silicon_dioxide_dust', 'count': 1},
+        ],
+        'duration': 180,
+        'energy_per_tick': 16,
+        'heat_tier': 'medium',
+    },
+    'hot_spring_coolant': {
+        'required_mods': ['avera'],
+        'fluid_inputs': [
+            {'fluid': 'avera:healing_hot_spring', 'amount': 500},
+            {'fluid': 'mhera:distilled_water', 'amount': 500},
+        ],
+        'item_inputs': [
+            {'tag': f'{tag_ns}:dusts/lapis', 'count': 2},
+        ],
+        'fluid_outputs': [
+            {'fluid': 'mhera:coolant', 'amount': 1000},
+        ],
+        'item_outputs': [],
+        'duration': 100,
+        'energy_per_tick': 12,
+    },
+    'natural_gas_unstable_mana': {
+        'required_mods': ['ecera', 'avera'],
+        'fluid_inputs': [
+            {'fluid': 'avera:inorganic_mana', 'amount': 500},
+            {'fluid': 'avera:organic_mana', 'amount': 500},
+            {'fluid': 'ecera:natural_gas', 'amount': 500},
+        ],
+        'item_inputs': [],
+        'fluid_outputs': [
+            {'fluid': 'avera:unstable_mana', 'amount': 1200},
+            {'fluid': 'mhera:hot_water', 'amount': 250},
+        ],
+        'item_outputs': [],
+        'duration': 160,
+        'energy_per_tick': 24,
+        'heat_tier': 'medium',
+    },
+    'chloralkali_mana_sunnarium': {
+        'required_mods': ['ecera', 'avera'],
+        'fluid_inputs': [
+            {'fluid': 'mhera:chlorine', 'amount': 500},
+            {'fluid': 'avera:inorganic_mana', 'amount': 500},
+            {'fluid': 'mhera:heavy_water', 'amount': 500},
+        ],
+        'item_inputs': [
+            {'item': 'avera:divine_crystal_dust', 'count': 2},
+            {'tag': f'{tag_ns}:dusts/glowstone', 'count': 2},
+            {'item': 'mhera:energium_dust', 'count': 1},
+        ],
+        'fluid_outputs': [
+            {'fluid': 'mhera:hot_water', 'amount': 500},
+        ],
+        'item_outputs': [
+            {'item': 'ecera:sunnarium_part', 'count': 1},
+        ],
+        'duration': 240,
+        'energy_per_tick': 24,
+        'heat_tier': 'high',
+    },
+}
+for stem, payload in cross_mod_chemical_reactions.items():
+    data('chemical_reaction/' + stem, payload)
+
+data('mhera_recipes/electrolyzer/organic_mana_electrolysis', {
+    'required_mods': ['avera'],
+    'input_fluid': 'avera:organic_mana',
+    'input_mb': 200,
+    'primary_fluid': 'avera:inorganic_mana',
+    'primary_mb': 80,
+    'secondary_fluid': 'mhera:hydrogen',
+    'secondary_mb': 100,
+    'tertiary_fluid': 'mhera:oxygen',
+    'tertiary_mb': 50,
+    'duration': 200,
+    'energy_per_tick': 32,
+})
+
+data('mhera_recipes/fermenter/organic_mana_fermentation', {
+    'required_mods': ['avera'],
+    'input_fluid': 'avera:organic_mana',
+    'input_mb': 100,
+    'output_fluid': 'mhera:biogas',
+    'output_mb': 400,
+    'heat_cost': 1000,
+    'byproduct_item': 'mhera:fertilizer',
+    'byproduct_count': 1,
+    'byproduct_interval_cycles': 4,
+})
+
+data('mhera_recipes/chemical_spray/unstable_mana', {
+    'required_mods': ['avera'],
+    'fluid': 'avera:unstable_mana',
+    'mb_per_tick': 16,
+    'range': 8.0,
+    'cone_half_angle_deg': 24.0,
+    'physical_damage': 0.0,
+    'magic_damage': 10.5,
+    'cloud_duration_ticks': 40,
+    'cloud_radius': 2.5,
+    'particle_color': '0xB84DFF',
+    'effect_mode': 'NONE',
+    'effect_duration_ticks': 0,
+    'effect_amplifier': 0,
+    'suit_damage_multiplier': 0.2,
+    'armor_corrosion_durability': 0,
+    'medium': 'liquid',
+})
+
+for stem, payload in {
+    'divine_crystal_dust': {
+        'required_mods': ['avera'],
+        'item': 'avera:divine_crystal_dust',
+        'value': 180000,
+    },
+    'sunnarium': {
+        'required_mods': ['ecera'],
+        'item': 'ecera:sunnarium',
+        'value': 800000,
+    },
+}.items():
+    data('mhera_recipes/uu_amplifier/' + stem, payload)
+
+blast_clean_gases = (
+    ('water_gas', 'ecera:water_gas', 1200),
+    ('natural_gas', 'ecera:natural_gas', 300),
+)
+blast_clean_feedstocks = (
+    ('iron_ingot', {'tag': f'{tag_ns}:ingots/iron', 'count': 1}),
+    ('dusts_iron', {'tag': f'{tag_ns}:dusts/iron', 'count': 1}),
+    ('crushed_iron', {'item': 'mhera:crushed_iron', 'count': 1}),
+)
+for gas_key, gas_id, duration in blast_clean_gases:
+    for feed_key, feed_spec in blast_clean_feedstocks:
+        data(f'mhera_recipes/blast_furnace/{feed_key}_{gas_key}_to_steel_ingot', {
+            'required_mods': ['ecera'],
+            'gas': gas_id,
+            'fluid_per_tick': 1,
+            'input': feed_spec,
+            'outputs': [
+                {'item': 'mhera:steel_ingot', 'count': 1},
+                {'item': 'mhera:slag', 'count': 1},
+            ],
+            'duration': duration,
         })
+
+if not forge:
+    write('data/neoforge/data_maps/item/furnace_fuels', {
+        'values': {
+            'mhera:coke': {'burn_time': 3200},
+        },
+    })
 
 count = sum(1 for _ in out.rglob("*.json"))
 publish(out, destination)

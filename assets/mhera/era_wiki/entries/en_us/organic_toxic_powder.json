@@ -1,0 +1,74 @@
+{
+  "id": "organic_toxic_powder",
+  "category": "crops_construction",
+  "order": 82,
+  "title": "Organic Toxic Powder",
+  "summary": "Ground from Spider Eyes (1:2) or Poisonous Potatoes (1:1) in a Macerator, or harvested from Venomilia and Eating Plant crops; used to brew Organic Herbicide.",
+  "icon": "mhera:organic_toxic_powder",
+  "tags": [
+    "organic toxic powder",
+    "organic herbicide",
+    "spider eye",
+    "poisonous potato",
+    "macerator"
+  ],
+  "item_bindings": [
+    "mhera:organic_toxic_powder"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Sources and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:organic_toxic_powder> is the active botanical toxin used to brew §<link;mhera:organic_herbicide#overview;Organic Herbicide> in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Grind Spider Eyes (2 per eye) or Poisonous Potatoes (1 per potato) in a §<link;mhera:macerator#overview;Macerator>, or harvest it from crossbred Tier 3 Venomilia and Tier 5 Eating Plant crops."
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "Macerate Spider Eye (1:2)",
+          "inputs": [
+            {
+              "item": "minecraft:spider_eye",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:organic_toxic_powder",
+              "count": 2
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "mhera:macerator",
+          "machine_name": "Macerate Poisonous Potato (1:1)",
+          "inputs": [
+            {
+              "item": "minecraft:poisonous_potato",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "mhera:organic_toxic_powder",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 2,
+          "duration_ticks": 300,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "macerate"
+        }
+      ]
+    }
+  ]
+}

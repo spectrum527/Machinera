@@ -140,19 +140,31 @@ final class WorldInteractions {
             }
             return true;
         }
-        boolean nutrient = WorldInventory.isFertilizer(stack);
+        boolean solidFertilizer = WorldInventory.isFertilizer(stack);
+        boolean slurryBucket = WorldInventory.isFertilizerSlurryBucket(stack);
+        boolean slurryCell = item.equals("mhera:fertilizer_slurry_cell");
+        boolean nutrient = solidFertilizer || slurryBucket || slurryCell;
         boolean waterBucket = WorldInventory.isWaterBucket(stack);
-        boolean weedBucket = WorldInventory.isWeedExBucket(stack);
+        boolean herbicideBucket = WorldInventory.isHerbicideBucket(stack);
+        boolean herbicideCell =
+                item.equals("mhera:sodium_chlorate_solution_cell")
+                        || item.equals("mhera:organic_herbicide_cell");
         boolean irrigation = item.equals("mhera:hydration_cell") || waterBucket;
-        boolean protection = item.equals("mhera:weed_ex_cell") || weedBucket;
+        boolean protection = herbicideCell || herbicideBucket;
         boolean analyze = item.equals("mhera:cropnalyzer");
         boolean emptyHand = hand == InteractionHand.MAIN_HAND && stack.isEmpty();
         if (!nutrient && !irrigation && !protection && !analyze && !emptyHand) return false;
         if (!(level instanceof ServerLevel world)
                 || !(level.getBlockEntity(pos) instanceof CropPlot plot)) return true;
         if (nutrient && plot.nutrients <= 100) {
-            plot.nutrients += 100;
-            consume(player, hand, stack, ItemStack.EMPTY);
+            plot.nutrients = Math.min(200, plot.nutrients + 100);
+            ItemStack remainder =
+                    solidFertilizer
+                            ? ItemStack.EMPTY
+                            : slurryBucket
+                                    ? new ItemStack(Items.BUCKET)
+                                    : TransportPlatform.emptyUniversalCell(stack);
+            consume(player, hand, stack, remainder);
         } else if (irrigation && plot.hydration < 200) {
             plot.hydration = 200;
             var field = level.getBlockState(pos.below());
@@ -176,7 +188,7 @@ final class WorldInteractions {
                     player,
                     hand,
                     stack,
-                    weedBucket
+                    herbicideBucket
                             ? new ItemStack(Items.BUCKET)
                             : TransportPlatform.emptyUniversalCell(stack));
         } else if (analyze && crop.species != null) {

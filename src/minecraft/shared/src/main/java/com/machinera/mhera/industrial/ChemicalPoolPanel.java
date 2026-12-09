@@ -5,6 +5,7 @@ import com.machinera.mhera.content.ChemicalOutputRouting;
 import com.machinera.mhera.content.ChemicalPoolLogic;
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.HeatTier;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.gui.PanelCanvas;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
  */
 final class ChemicalPoolPanel {
     private static final String ATLAS = "guichemicalpool";
+    private static final String HEATED_ATLAS = "guiheatedchemicalpool";
 
     // Authentic Machinera panel palette (matching WorkshopPanel / PowerPanel / common.png)
     private static final int DARK = 0xff323b48;
@@ -30,8 +32,14 @@ final class ChemicalPoolPanel {
     private static final int TEAL_INK = 0xff1c687c;
     private static final int LED_GREEN = 0xff3ce862;
     private static final int LED_AMBER = 0xffe8b236;
+    private static final int LED_ORANGE = 0xfff27c26;
     private static final int LED_RED = 0xffe24c4c;
     private static final int CYAN_GLOW = 0xff48daf2;
+
+    // Analog 3-tier thermal pointer dial in the bottom-left bay of guiheatedchemicalpool.png
+    private static final Rect HEAT_DIAL = new Rect(6, 128, 36, 74);
+    private static final int DIAL_CX = 24;
+    private static final int DIAL_CY = 155;
 
     // 6-face accent colors echoing guisortingmachine.png (Up, Down, Left, Right, Front, Back)
     private static final int[] FACE_ACCENTS = {
@@ -132,6 +140,18 @@ final class ChemicalPoolPanel {
     private int routingFace;
     private int candFluidPage;
     private int candItemPage;
+    private boolean needleInitialized;
+    private double needleAngleDeg = 164.0;
+
+    private static String atlas(ChemicalPoolMenu menu) {
+        return menu.isHeated() ? HEATED_ATLAS : ATLAS;
+    }
+
+    private static String blockTitleKey(ChemicalPoolMenu menu) {
+        return menu.isHeated()
+                ? "block.mhera.heated_chemical_reaction_pool"
+                : "block.mhera.chemical_reaction_pool";
+    }
 
     boolean isModalOpen() {
         return modal != Modal.NONE;
@@ -150,12 +170,13 @@ final class ChemicalPoolPanel {
     }
 
     void paintBackground(ChemicalPoolMenu menu, PanelCanvas canvas, int mouseX, int mouseY) {
+        String tex = atlas(menu);
         // 1. Authored 250x210 brushed-steel Machinera panel background
-        canvas.background(ATLAS, ChemicalPoolMenu.PANEL_WIDTH, ChemicalPoolMenu.PANEL_HEIGHT);
+        canvas.background(tex, ChemicalPoolMenu.PANEL_WIDTH, ChemicalPoolMenu.PANEL_HEIGHT);
 
         // 2. Centered machine title (matching WorkshopPanel / PowerPanel header grammar)
         canvas.fittedText(
-                Component.translatable("block.mhera.chemical_reaction_pool"),
+                Component.translatable(blockTitleKey(menu)),
                 ChemicalPoolMenu.PANEL_WIDTH / 2,
                 6,
                 224,
@@ -191,7 +212,7 @@ final class ChemicalPoolPanel {
         if (!menu.hasItemTray()) {
             for (int s : new int[] {4, 5, 10, 11}) {
                 int[] xy = ChemicalPoolMenu.slotCoords(s);
-                canvas.blit(ATLAS, xy[0] - 1, xy[1] - 1, 0, 210, 18, 18);
+                canvas.blit(tex, xy[0] - 1, xy[1] - 1, 0, 210, 18, 18);
             }
         }
 
@@ -214,6 +235,11 @@ final class ChemicalPoolPanel {
 
         // 9. Raised Machinera steel Output Routing button directly beneath the upgrade bay
         drawRouteButton(menu, canvas, modal == Modal.NONE && ROUTE_BUTTON.contains(mouseX, mouseY));
+
+        // 10. Heated pool analog 3-tier thermal pointer dial + LCD readout
+        if (menu.isHeated()) {
+            drawHeatDial(menu, canvas);
+        }
     }
 
     List<ItemIcon> mainIcons(ChemicalPoolMenu menu) {
@@ -551,6 +577,9 @@ final class ChemicalPoolPanel {
         if (INFO_BUTTON.contains(x, y)) {
             return infoTooltip(menu);
         }
+        if (menu.isHeated() && HEAT_DIAL.contains(x, y)) {
+            return heatDialTooltip(menu);
+        }
         if (ROUTE_BUTTON.contains(x, y)) {
             return List.of(
                     Component.translatable("gui.mhera.chemical_pool.routing_title"),
@@ -676,10 +705,17 @@ final class ChemicalPoolPanel {
 
     private List<Component> infoTooltip(ChemicalPoolMenu menu) {
         var lines = new ArrayList<Component>();
-        lines.add(Component.translatable("block.mhera.chemical_reaction_pool"));
+        lines.add(Component.translatable(blockTitleKey(menu)));
         lines.add(
                 Component.translatable(
                         "gui.mhera.workshop.energy", menu.energy(), menu.capacity()));
+        if (menu.isHeated()) {
+            var tier = menu.heatTier();
+            lines.add(
+                    Component.translatable(
+                                    "gui.mhera.chemical_pool.heat_current", heatTierLabel(tier))
+                            .withStyle(heatTierFormat(tier)));
+        }
         if (menu.magneticDepth() > 0) {
             lines.add(
                     Component.translatable(
@@ -697,6 +733,102 @@ final class ChemicalPoolPanel {
             }
         }
         return lines;
+    }
+
+    private List<Component> heatDialTooltip(ChemicalPoolMenu menu) {
+        var tier = menu.heatTier();
+        var lines = new ArrayList<Component>();
+        lines.add(
+                Component.translatable("gui.mhera.chemical_pool.heat_current", heatTierLabel(tier))
+                        .withStyle(heatTierFormat(tier)));
+        lines.add(
+                Component.translatable(
+                                "gui.mhera.chemical_pool.heat_draw",
+                                menu.activeEuPerTick(),
+                                tier.heatingEnergyPerTick())
+                        .withStyle(ChatFormatting.GRAY));
+        lines.add(
+                Component.translatable(
+                                "gui.mhera.chemical_pool.heat_tiers_summary",
+                                HeatTier.LOW.heatingEnergyPerTick(),
+                                HeatTier.MEDIUM.heatingEnergyPerTick(),
+                                HeatTier.HIGH.heatingEnergyPerTick())
+                        .withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(
+                Component.translatable("gui.mhera.chemical_pool.heat_auto_hint")
+                        .withStyle(ChatFormatting.DARK_GRAY));
+        return lines;
+    }
+
+    private void drawHeatDial(ChemicalPoolMenu menu, PanelCanvas canvas) {
+        var tier = menu.heatTier();
+        double targetDeg =
+                switch (tier) {
+                    case NONE -> 164.0;
+                    case LOW -> 128.0;
+                    case MEDIUM -> 84.0;
+                    case HIGH -> 34.0;
+                };
+        if (!needleInitialized) {
+            needleAngleDeg = targetDeg;
+            needleInitialized = true;
+        } else {
+            needleAngleDeg += (targetDeg - needleAngleDeg) * 0.22;
+            if (Math.abs(targetDeg - needleAngleDeg) < 0.25) {
+                needleAngleDeg = targetDeg;
+            }
+        }
+        double rad = Math.toRadians(needleAngleDeg);
+        double cos = Math.cos(rad);
+        double sin = Math.sin(rad);
+        int tipColor = heatTierColor(tier);
+        // Drop shadow + crisp industrial pointer needle extending from brass pivot (DIAL_CX,
+        // DIAL_CY)
+        for (double r = 2.0; r <= 11.2; r += 0.5) {
+            int px = (int) Math.round(DIAL_CX + r * cos);
+            int py = (int) Math.round(DIAL_CY - r * sin);
+            canvas.fill(px, py + 1, px + 1, py + 2, 0x880a0e14);
+        }
+        for (double r = 2.0; r <= 11.2; r += 0.5) {
+            int px = (int) Math.round(DIAL_CX + r * cos);
+            int py = (int) Math.round(DIAL_CY - r * sin);
+            int col = r >= 8.2 ? tipColor : 0xfff2e8dc;
+            canvas.fill(px, py, px + 1, py + 1, col);
+        }
+        // Brass hub cap over needle root
+        canvas.fill(DIAL_CX - 1, DIAL_CY - 1, DIAL_CX + 2, DIAL_CY + 2, 0xffe2ae5c);
+        canvas.fill(DIAL_CX, DIAL_CY, DIAL_CX + 1, DIAL_CY + 1, 0xfffce4a0);
+
+        // Recessed LCD readout below dial: tier name + live EU/t
+        canvas.fittedText(heatTierLabel(tier), 24, 175, 30, heatTierColor(tier));
+        int shownEu = menu.activeEuPerTick();
+        String euText =
+                shownEu > 0
+                        ? shownEu + " EU/t"
+                        : (tier.isHeated() ? "+" + tier.heatingEnergyPerTick() + " EU" : "0 EU/t");
+        canvas.fittedText(Component.literal(euText), 24, 190, 30, shownEu > 0 ? LCD : LCD_LIGHT);
+    }
+
+    private static Component heatTierLabel(HeatTier tier) {
+        return Component.translatable("gui.mhera.chemical_pool.heat_tier." + tier.id());
+    }
+
+    private static int heatTierColor(HeatTier tier) {
+        return switch (tier) {
+            case NONE -> 0xff94a4b4;
+            case LOW -> LED_AMBER;
+            case MEDIUM -> LED_ORANGE;
+            case HIGH -> LED_RED;
+        };
+    }
+
+    private static ChatFormatting heatTierFormat(HeatTier tier) {
+        return switch (tier) {
+            case NONE -> ChatFormatting.GRAY;
+            case LOW -> ChatFormatting.YELLOW;
+            case MEDIUM -> ChatFormatting.GOLD;
+            case HIGH -> ChatFormatting.RED;
+        };
     }
 
     private void drawPowerColumn(ChemicalPoolMenu menu, PanelCanvas canvas) {
@@ -1394,8 +1526,16 @@ final class ChemicalPoolPanel {
                 Component.translatable(
                                 "gui.mhera.chemical_pool.tooltip_cost",
                                 recipe.duration(),
-                                recipe.energyPerTick())
+                                recipe.effectiveEnergyPerTick())
                         .withStyle(ChatFormatting.DARK_GRAY));
+        if (recipe.isHeated()) {
+            lines.add(
+                    Component.translatable(
+                                    "gui.mhera.chemical_pool.tooltip_heat",
+                                    heatTierLabel(recipe.heatTier()),
+                                    recipe.heatTier().heatingEnergyPerTick())
+                            .withStyle(heatTierFormat(recipe.heatTier())));
+        }
         if (recipe.requiresFluidExpansion() && !menu.hasFluidExpansion()) {
             lines.add(
                     Component.translatable("gui.mhera.chemical_pool.needs_fluid_upgrade")
@@ -1410,7 +1550,7 @@ final class ChemicalPoolPanel {
     }
 
     private List<ChemicalReactionRecipe> filteredRecipes(ChemicalPoolMenu menu) {
-        var all = ChemicalReactionRecipes.all();
+        var all = ChemicalReactionRecipes.all(menu.isHeated());
         if (!availableOnly) return all;
         var filtered = new ArrayList<ChemicalReactionRecipe>();
         for (var r : all) {
@@ -1428,6 +1568,9 @@ final class ChemicalPoolPanel {
             outParts.add(fluidDisplayName(f.fluidId()).getString() + " " + f.amountMb() + "mB");
         }
         String suffix = "";
+        if (recipe.isHeated()) {
+            suffix += " [" + heatTierLabel(recipe.heatTier()).getString() + "]";
+        }
         if (recipe.requiresFluidExpansion()) suffix += " [3L]";
         if (recipe.requiresItemTray()) suffix += " [6I]";
         return Component.literal(String.join(", ", outParts) + suffix);
@@ -1459,9 +1602,15 @@ final class ChemicalPoolPanel {
                         "minecraft:redstone",
                         "mhera:clay_dust",
                         "mhera:coal_dust",
+                        "mhera:diamond_dust",
                         "mhera:lapis_dust",
+                        "mhera:obsidian_dust",
+                        "mhera:silicon_dioxide_dust",
                         "mhera:sulfur_dust",
-                        "mhera:stone_dust");
+                        "mhera:stone_dust",
+                        "mhera:ashes",
+                        "mhera:fertilizer",
+                        "mhera:mineral_salt");
         for (String member : candidates) {
             if (WorkshopPlatform.knownTagMember(tag, member)) {
                 return itemDisplayName(member).getString();

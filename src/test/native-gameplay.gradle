@@ -65,7 +65,7 @@ def loadChecks = { File file ->
                 if (phase == 'chemicalPoolEcolera') {
                     def eceraJar = providers.gradleProperty('mhera.ecoleraJar')
                             .map { rootProject.file(it) }
-                            .getOrElse(rootProject.file("../Ecolera/ecocraft2/src/neoforge/${minecraftVersion}/build/libs/ecera-neoforge-${minecraftVersion}-${rootProject.version}.jar"))
+                            .getOrElse(rootProject.file("../Ecolera/src/neoforge/${minecraftVersion}/build/libs/ecera-neoforge-${minecraftVersion}-${rootProject.version}.jar"))
                     if (!eceraJar.isFile()) {
                         throw new GradleException("Missing Ecolera production JAR for ${minecraftVersion}: ${eceraJar}")
                     }

@@ -11,11 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -195,7 +192,6 @@ final class WorldNative {
     }
 
     static Item supply(String name, Item.Properties props) {
-        if (name.endsWith("coffee_mug")) return coffee(props, CoffeeMug.Brew.named(name));
         if (name.equals("terra_wart")) {
             return new TerraWart(props.food(new FoodProperties.Builder().alwaysEat().build()));
         }
@@ -206,34 +202,6 @@ final class WorldNative {
 
     static boolean harmful(MobEffectInstance effect) {
         return effect.getEffect().getCategory() == MobEffectCategory.HARMFUL;
-    }
-
-    static MobEffectInstance coffeeEffect(LivingEntity consumer, CoffeeMug.Effect effect) {
-        return consumer.getEffect(effectType(effect));
-    }
-
-    static void coffeeEffect(
-            LivingEntity consumer, CoffeeMug.Effect effect, int ticks, int amplifier) {
-        consumer.addEffect(new MobEffectInstance(effectType(effect), ticks, amplifier));
-    }
-
-    private static MobEffect effectType(CoffeeMug.Effect effect) {
-        return switch (effect) {
-            case SPEED -> MobEffects.MOVEMENT_SPEED;
-            case HASTE -> MobEffects.DIG_SPEED;
-            case NAUSEA -> MobEffects.CONFUSION;
-            case HARM -> MobEffects.HARM;
-        };
-    }
-
-    private static Item coffee(Item.Properties props, CoffeeMug.Brew brew) {
-        var nutrition = new FoodProperties.Builder().alwaysEat().build();
-        return new CoffeeMug(props.food(nutrition).stacksTo(1), brew) {
-            @Override
-            public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
-                return net.minecraft.world.item.UseAnim.DRINK;
-            }
-        };
     }
 
     static void registerTools(net.minecraftforge.eventbus.api.IEventBus bus) {

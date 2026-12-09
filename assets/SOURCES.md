@@ -367,9 +367,6 @@
 | `assets/mhera/textures/bcTrigger/no_scrap.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/bcTrigger/not_working.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/bcTrigger/working.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/barrel_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/barrel_sides.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/barrel_tap.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/cf/foam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/cf/reinforced_foam.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/cf/wall_black.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -446,11 +443,6 @@
 | `assets/mhera/textures/blocks/crop/cocoa_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/cocoa_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/cocoa_3.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/coffee_0.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/coffee_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/coffee_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/coffee_3.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/coffee_4.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/corium_0.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/corium_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/corium_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -505,13 +497,6 @@
 | `assets/mhera/textures/blocks/crop/flax_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/flax_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/flax_3.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_0.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_3.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_4.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_5.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/crop/hops_6.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/infested_0.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/infested_1.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/crop/infested_2.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -672,8 +657,6 @@
 | `assets/mhera/textures/blocks/fluid/uu_matter_flow.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | 按对应纹理的游戏播放参数编制帧序和帧时 | 2026-11-20 |
 | `assets/mhera/textures/blocks/fluid/uu_matter_still.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/fluid/uu_matter_still.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | 按对应纹理的游戏播放参数编制帧序和帧时 | 2026-11-20 |
-| `assets/mhera/textures/blocks/fluid/weed_ex_still.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/fluid/weed_ex_still.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | 按对应纹理的游戏播放参数编制帧序和帧时 | 2026-11-20 |
 | `assets/mhera/textures/blocks/general/machine_top.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/generator/electric/creative_generator_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/generator/electric/creative_generator_side.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1268,7 +1251,6 @@
 | `assets/mhera/gui/workshop-layouts.json` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创 GUI 图稿量测与界面布局坐标 | 2026-11-20 |
 | `assets/mhera/textures/gui/common.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/gui_canner_classic.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/gui_cropmatron_classic.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/gui_trading_terminal.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiadvminer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guibatchcrafter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1412,19 +1394,6 @@
 | `assets/mhera/textures/items/boat/carbon_boat.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/boat/electric_boat.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/boat/rubber_boat.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/201.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/barrel.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_ale.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_beer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_black_stuff.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_brew.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_dragon_blood.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_beer_youngster.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/booze_mug_rum.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/mug_coffee.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/mug_cold_coffee.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/mug_dark_coffee.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/brewing/mug_empty.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/bucket/biomass.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xB63D7A28 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/bucket/construction_foam.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4222222 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/bucket/coolant.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/coolant_still 与注册流体色 0xFF145A6A 绘制 | 2026-12-06 |
@@ -1434,7 +1403,6 @@
 | `assets/mhera/textures/items/bucket/hot_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/fluid_water_still 与注册流体色 0xDA46F1F5 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/bucket/pahoehoe_lava.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/pahoehoe_lava_still 与注册流体色 0xFF7B746C 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/bucket/uu_matter.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/uu_matter_still 与注册流体色 0xFF3B0533 绘制 | 2026-12-06 |
-| `assets/mhera/textures/items/bucket/weed_ex.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创桶口像素纹理，按 blocks/fluid/weed_ex_still 与注册流体色 0xFF074F14 绘制 | 2026-12-06 |
 | `assets/mhera/textures/items/cell/air_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/bio_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/cell/basic_lava_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 1.0.4 沿用项目作者的基础空单元外框，手工绘制 16×16 彩色液面 | 2026-11-21 |
@@ -1483,22 +1451,17 @@
 | `assets/mhera/textures/items/crafting/tin_can.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crafting/wood_rotor_blade.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/bobs_yer_uncle_ranks_berry.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/crop/coffee_beans.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/crop/coffee_powder.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/crop_invalid.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/crop_seed_bag.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/crop_stick.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/crop_unknown.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/cropnalyzer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/fertilizer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/crop/grin_powder.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/crop/hops.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/hydration_cell.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/milk_wart.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/oil_berry.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/terra_wart.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/weed.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/crop/weed_ex.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/crop/weeding_trowel.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/dcp.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/dynamite.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1962,8 +1925,6 @@
 | `assets/mhera/era_wiki/entries/en_us/chunk_loader.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/circuit.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/coalfuel_cell.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/en_us/coffee_beans.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/en_us/coffee_mug.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/coil.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/coin.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/coke.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2036,7 +1997,6 @@
 | `assets/mhera/era_wiki/entries/en_us/glass_fibre_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/gold_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/gold_plate.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/en_us/grin_powder.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hazmat_chestplate.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hazmat_helmet.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hazmat_leggings.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2045,7 +2005,6 @@
 | `assets/mhera/era_wiki/entries/en_us/heat_vent.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/heatpack.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/heavy_water.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/en_us/hops.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hot_coolant.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hot_water.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/hv_transformer.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2221,7 +2180,6 @@
 | `assets/mhera/era_wiki/entries/en_us/water_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/water_kinetic_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/weed.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/en_us/weed_ex.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/weighted_fluid_distributor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/weighted_item_distributor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/wind_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2288,8 +2246,6 @@
 | `assets/mhera/era_wiki/entries/zh_cn/chunk_loader.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/circuit.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/coalfuel_cell.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/zh_cn/coffee_beans.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/zh_cn/coffee_mug.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/coil.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/coin.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/coke.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
@@ -2362,7 +2318,6 @@
 | `assets/mhera/era_wiki/entries/zh_cn/glass_fibre_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/gold_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/gold_plate.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/zh_cn/grin_powder.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hazmat_chestplate.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hazmat_helmet.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hazmat_leggings.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
@@ -2371,7 +2326,6 @@
 | `assets/mhera/era_wiki/entries/zh_cn/heat_vent.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/heatpack.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/heavy_water.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/zh_cn/hops.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hot_coolant.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hot_water.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/hv_transformer.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
@@ -2547,7 +2501,6 @@
 | `assets/mhera/era_wiki/entries/zh_cn/water_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/water_kinetic_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/weed.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
-| `assets/mhera/era_wiki/entries/zh_cn/weed_ex.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/weighted_fluid_distributor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/weighted_item_distributor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/wind_generator.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
@@ -2596,3 +2549,39 @@
 | `assets/mhera/era_wiki/entries/zh_cn/high_pressure_flamethrower.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
 | `assets/mhera/era_wiki/entries/zh_cn/mineral_salt.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
 | `assets/mhera/era_wiki/entries/zh_cn/sodium_hydroxide.json` | new | Machinera 项目 | LGPL-3.0-only | 化学纪元第二期独立编写中文百科词条 | 2026-12-06 |
+| `assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池正面待机铜框热工贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池正面加热工作态贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池顶面铜框贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池底面磁耦合热工底板贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池侧面散热格栅贴图 | 2026-12-09 |
+| `assets/mhera/textures/gui/guiheatedchemicalpool.png` | new | Machinera 项目 | CC BY-SA 4.0 | 加热化学反应池三档热能指针表工业 GUI 面板与动态控件图集 | 2026-12-09 |
+| `assets/mhera/textures/items/crop/organic_toxic_powder.png` | new | Machinera 项目 | CC BY-SA 4.0 | 有机毒性粉末原创 16x16 像素图标 | 2026-12-09 |
+| `assets/mhera/textures/items/cell/sodium_chloride_solution_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氯化钠溶液通用流体单元图标 | 2026-12-09 |
+| `assets/mhera/textures/items/cell/sodium_chlorate_solution_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氯酸钠溶液通用流体单元图标 | 2026-12-09 |
+| `assets/mhera/textures/items/cell/organic_herbicide_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 有机除草剂通用流体单元图标 | 2026-12-09 |
+| `assets/mhera/textures/items/cell/fertilizer_slurry_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 肥浆通用流体单元图标 | 2026-12-09 |
+| `assets/mhera/textures/items/bucket_contents/sodium_chloride_solution.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氯化钠溶液桶液层纹理，按 blocks/fluid/fluid_water_still 与注册流体色 0xE8D4E6E8 绘制 | 2026-12-09 |
+| `assets/mhera/textures/items/bucket_contents/sodium_chlorate_solution.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氯酸钠溶液桶液层纹理，按 blocks/fluid/fluid_still 与注册流体色 0xF08CE3DC 绘制 | 2026-12-09 |
+| `assets/mhera/textures/items/bucket_contents/organic_herbicide.png` | new | Machinera 项目 | CC BY-SA 4.0 | 有机除草剂桶液层纹理，按 blocks/fluid/fluid_still 与注册流体色 0xF24F8C36 绘制 | 2026-12-09 |
+| `assets/mhera/textures/items/bucket_contents/fertilizer_slurry.png` | new | Machinera 项目 | CC BY-SA 4.0 | 肥浆桶液层纹理，按 blocks/fluid/fluid_still 与注册流体色 0xFA6D4E28 绘制 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/fertilizer_slurry.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写肥浆英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/heated_chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写加热化学反应池英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/organic_herbicide.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写有机除草剂英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/organic_toxic_powder.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写有机毒性粉末英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/sodium_chlorate_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写氯酸钠溶液英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/sodium_chloride_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写氯化钠溶液英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/fertilizer_slurry.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写肥浆中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/heated_chemical_reaction_pool.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写加热化学反应池中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/organic_herbicide.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写有机除草剂中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/organic_toxic_powder.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写有机毒性粉末中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/sodium_chlorate_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写氯酸钠溶液中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/sodium_chloride_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写氯化钠溶液中文百科词条 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_back.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创背面进液法兰像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创顶底面加强筋与管口像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创正面多孔雾化喷口待机像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创正面多孔雾化喷口运行发光像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创侧面防腐蚀外壳与液位视窗像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_spreader_sides_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创侧面运行发光液位视窗像素贴图 | 2026-12-09 |
+| `assets/mhera/textures/gui/guifluidspreader.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创 176x184 拉丝钢 GUI 面板贴图 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/en_us/fluid_spreader.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体散布机英文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/entries/zh_cn/fluid_spreader.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体散布机中文百科词条 | 2026-12-09 |

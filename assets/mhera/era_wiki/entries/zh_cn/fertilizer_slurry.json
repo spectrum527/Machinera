@@ -1,0 +1,60 @@
+{
+  "id": "fertilizer_slurry",
+  "category": "fluids_cells",
+  "order": 168,
+  "title": "肥浆",
+  "summary": "在化学反应池中由固体肥料与水混合制得的液态肥料，可直接经管道通入作物监管机自动施肥，比固体肥料+水模式节省 20% 肥料与用水。",
+  "icon": "mhera:fertilizer_slurry_cell",
+  "tags": [
+    "肥浆",
+    "肥料",
+    "化学反应池",
+    "作物监管机"
+  ],
+  "item_bindings": [
+    "mhera:fertilizer_slurry_cell",
+    "mhera:fertilizer_slurry_bucket",
+    "mhera:fertilizer_slurry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "配制与优势",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fertilizer_slurry_cell>所盛装的肥浆由 4 份§<link;mhera:fertilizer#overview;肥料>（兼容 #c:fertilizers）与 1,000 mB 水在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中混匀制得（100 刻，8 EU/t，产出 1,000 mB 肥浆）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:cropmatron#overview;作物监管机>中，每 200 mB 肥浆即可完成一次自动施肥（+100 养分），等效于 4 份肥料可施肥 5 次且不再占用作物监管机的水储罐；亦支持手持肥浆单元或肥浆桶右键作物架手动施肥。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:fertilizer_slurry_cell>、§<item;mhera:fertilizer_slurry_bucket>"
+            ],
+            [
+              "作物监管机单次消耗",
+              "200 mB ＋ 10 EU"
+            ],
+            [
+              "流体标签",
+              "#c:fertilizer_slurry（1.19.2 为 #forge:fertilizer_slurry）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

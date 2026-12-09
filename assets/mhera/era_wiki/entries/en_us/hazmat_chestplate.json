@@ -44,7 +44,7 @@
             ],
             [
               "Full-suit protection",
-              "Blocks nuclear radiation, fire, magma block, and lightning damage; blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> Chlorine completely and cuts Sodium Hydroxide damage to 25% without Blindness"
+              "Blocks nuclear radiation, fire, magma block, and lightning damage; blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and cuts Sodium Hydroxide damage to 25% without Blindness"
             ]
           ]
         },

@@ -72,14 +72,20 @@
             [
               "§<link;mhera:chlorine#overview;Chlorine>",
               "10 mB/t / 8.5 blocks",
-              "6.0 magic damage + Poison II (6 s; falls back to Weakness II if poison-immune)",
+              "7.5 magic damage + Poison II (6 s; falls back to Weakness II if poison-immune)",
               "Completely blocked (0% damage, no debuffs)"
             ],
             [
               "§<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>",
               "12 mB/t / 8.0 blocks",
-              "3.5 physical + 3.5 magic mixed damage + Blindness (3 s); corrodes leather/fur armor by 20 durability per hit",
+              "4.5 physical + 4.5 magic mixed damage + Blindness (3 s); corrodes leather/fur armor by 20 durability per hit",
               "Reduced to 25% damage and blindness negated"
+            ],
+            [
+              "Unstable Mana (active with Advera)",
+              "16 mB/t / 8.0 blocks",
+              "10.5 magic damage with lingering violet cloud (2.5 block radius, 40 ticks); no status debuff or armor corrosion",
+              "Reduced to 20% damage"
             ]
           ]
         },
@@ -89,7 +95,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Qualifying protective suits are a complete §<link;mhera:hazmat_chestplate#overview;Hazmat Suit> (including Rubber Boots), a fully powered §<link;mhera:nano_chestplate#overview;NanoSuit>, a fully powered §<link;mhera:quantum_chestplate#overview;QuantumSuit>, or equivalent complete addon armor sets."
+          "text": "Qualifying protective suits are a complete §<link;mhera:hazmat_chestplate#overview;Hazmat Suit> (including Rubber Boots), a fully powered §<link;mhera:nano_chestplate#overview;NanoSuit>, a fully powered §<link;mhera:quantum_chestplate#overview;QuantumSuit>, or equivalent complete addon armor sets. For continuous low-consumption stationary dispersion, use the §<link;mhera:fluid_spreader#overview;Fluid Spreader>."
         }
       ]
     }

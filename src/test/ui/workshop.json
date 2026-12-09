@@ -378,6 +378,26 @@
     ]
   },
   {
+    "id": "fluid_spreader",
+    "kind": "block",
+    "screen": "WorkshopScreen",
+    "atlas": "guifluidspreader",
+    "size": [
+      176,
+      184
+    ],
+    "anchors": [
+      [
+        8,
+        102
+      ],
+      [
+        8,
+        160
+      ]
+    ]
+  },
+  {
     "id": "pump",
     "kind": "block",
     "screen": "WorkshopScreen",

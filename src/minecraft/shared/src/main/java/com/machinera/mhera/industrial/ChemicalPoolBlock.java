@@ -20,17 +20,24 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
- * Early-to-mid game multi-fluid, multi-item Chemical Reaction Pool ({@code
- * mhera:chemical_reaction_pool}). Supports dynamic tank/tray expansion upgrades, dual concurrent
- * reaction channels, Magnetizer-driven wireless stirring, and per-face output routing.
+ * Multi-fluid, multi-item Chemical Reaction Pool ({@code mhera:chemical_reaction_pool}) and Heated
+ * Chemical Reaction Pool ({@code mhera:heated_chemical_reaction_pool}). Supports dynamic tank/tray
+ * expansion upgrades, dual concurrent reaction channels, Magnetizer-driven wireless stirring, and
+ * per-face output routing.
  */
 public final class ChemicalPoolBlock extends WorkshopBlockBase
         implements EntityBlock, WrenchTarget {
     static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    final boolean heated;
 
     ChemicalPoolBlock(Properties properties) {
+        this(properties, false);
+    }
+
+    ChemicalPoolBlock(Properties properties, boolean heated) {
         super(properties);
+        this.heated = heated;
         registerDefaultState(
                 defaultBlockState().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false));
     }

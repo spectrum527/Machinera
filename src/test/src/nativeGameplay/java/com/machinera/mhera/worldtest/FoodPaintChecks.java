@@ -191,59 +191,18 @@ public final class FoodPaintChecks {
     }
 
     private void food(ServerLevel level, ServerPlayer player) {
-        for (String coffee : List.of("cold_coffee_mug", "dark_coffee_mug", "coffee_mug")) {
-            player.removeAllEffects();
-            player.getFoodData().setFoodLevel(20);
-            var initial = drink(level, player, coffee);
-            var speed = effect(player, "speed");
-            var haste = effect(player, "haste");
-            require(
-                    coffee + "-first-use-returns-mug",
-                    initial.is(items.apply("empty_mug"))
-                            && player.getFoodData().getFoodLevel() == 20
-                            && speed != null
-                            && speed.getDuration() == 300
-                            && speed.getAmplifier() == 0
-                            && haste != null
-                            && haste.getDuration() == 300
-                            && haste.getAmplifier() == 0);
-            for (int cup = 2; cup <= 8; cup++) {
-                require(
-                        coffee + "-return-cup-" + cup,
-                        drink(level, player, coffee).is(items.apply("empty_mug")));
-            }
-            boolean cold = coffee.startsWith("cold");
-            boolean dark = coffee.startsWith("dark");
-            speed = effect(player, "speed");
-            haste = effect(player, "haste");
-            require(
-                    coffee + "-observed-stacking-and-cap",
-                    speed != null
-                            && haste != null
-                            && speed.getAmplifier() == (cold ? 1 : dark ? 5 : 6)
-                            && haste.getAmplifier() == speed.getAmplifier()
-                            && speed.getDuration() == (cold ? 4500 : 8700)
-                            && haste.getDuration() == speed.getDuration());
-            var nausea = effect(player, "nausea");
-            var harm = effect(player, "instant_damage");
-            require(
-                    coffee + "-observed-overdose",
-                    cold
-                            ? nausea == null && harm == null
-                            : nausea != null
-                                    && harm != null
-                                    && nausea.getDuration() == (dark ? 600 : 400)
-                                    && harm.getAmplifier() == (dark ? 2 : 1));
-        }
+        player.removeAllEffects();
+        player.getFoodData().setFoodLevel(20);
+        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200));
         player.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
+        player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200));
         var wart = drink(level, player, "terra_wart");
         require(
                 "terra-wart-clears-only-harmful-effects",
                 wart.isEmpty()
                         && !player.hasEffect(MobEffects.POISON)
-                        && effect(player, "speed") != null
-                        && effect(player, "haste") != null
-                        && effect(player, "nausea") == null
+                        && !player.hasEffect(MobEffects.WEAKNESS)
+                        && player.hasEffect(MobEffects.NIGHT_VISION)
                         && player.getFoodData().getFoodLevel() == 20);
         player.removeAllEffects();
         for (String ingredient : List.of("milk_wart", "oil_berry", "bobs_yer_uncle_ranks_berry")) {
@@ -330,13 +289,6 @@ public final class FoodPaintChecks {
         player.stopUsingItem();
         player.setItemInHand(InteractionHand.MAIN_HAND, remainder);
         return player.getMainHandItem();
-    }
-
-    private static MobEffectInstance effect(ServerPlayer player, String name) {
-        return player.getActiveEffects().stream()
-                .filter(effect -> effect.getDescriptionId().equals("effect.minecraft." + name))
-                .findFirst()
-                .orElse(null);
     }
 
     private static int color(ServerLevel level, BlockPos at) {

@@ -35,7 +35,7 @@
           "rows": [
             [
               "§<item;mhera:coke>",
-              "Pyrolyzed from Coal in a Coke Kiln; long-burning solid fuel (#c:coal_coke)"
+              "Pyrolyzed from Coal in a Coke Kiln or hydrodesulfurized in a Heated Chemical Reaction Pool (#c:coal_coke); burns for 3,200 ticks (smelts 16 items, generates 8,000 EU in a Generator or 16,000 HU in a Solid Heat Generator)"
             ],
             [
               "§<item;mhera:coal_dust>",

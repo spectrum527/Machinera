@@ -1,0 +1,61 @@
+{
+  "id": "sodium_chloride_solution",
+  "category": "fluids_cells",
+  "order": 165,
+  "title": "氯化钠溶液",
+  "summary": "氯气与氢氧化钠溶液在加热化学反应池中歧化反应副产的精制盐水溶液（5:1），可直接回流电解机进行氯碱电解循环利用。",
+  "icon": "mhera:sodium_chloride_solution_cell",
+  "tags": [
+    "氯化钠溶液",
+    "氯化钠溶液单元",
+    "氯化钠溶液桶",
+    "氯碱法",
+    "加热化学反应池"
+  ],
+  "item_bindings": [
+    "mhera:sodium_chloride_solution_cell",
+    "mhera:sodium_chloride_solution_bucket",
+    "mhera:sodium_chloride_solution"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与氯碱闭环",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:sodium_chloride_solution_cell>所盛装的氯化钠溶液是§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>在中热档进行热碱氯气歧化时的主要副产物（300 mB §<link;mhera:chlorine#overview;氯气> ＋ 600 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液> → 500 mB 氯化钠溶液 ＋ 100 mB §<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>，体积比 5:1）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "氯化钠溶液可直接通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱电解（每 200 mB 氯化钠溶液消耗 32 EU/t、200 刻，生成 200 mB 氢氧化钠溶液、100 mB 氯气与 100 mB 氢气），与加热化学反应池构成高回收率的氯碱化工闭环。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "绑定容器",
+              "§<item;mhera:sodium_chloride_solution_cell>、§<item;mhera:sodium_chloride_solution_bucket>"
+            ],
+            [
+              "密度 / 黏度 / 温度",
+              "1,180 / 1,350 / 300 K"
+            ],
+            [
+              "流体标签",
+              "#c:sodium_chloride_solution（1.19.2 为 #forge:sodium_chloride_solution）"
+            ],
+            [
+              "单枚单元/单桶容量",
+              "1,000 mB"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

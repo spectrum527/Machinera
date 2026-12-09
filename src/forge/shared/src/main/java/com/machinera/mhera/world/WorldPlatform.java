@@ -29,19 +29,12 @@ public final class WorldPlatform {
             List.of(
                     "fertilizer",
                     "hydration_cell",
-                    "hops",
                     "bobs_yer_uncle_ranks_berry",
-                    "coffee_beans",
-                    "coffee_powder",
-                    "grin_powder",
+                    "organic_toxic_powder",
                     "milk_wart",
                     "oil_berry",
                     "terra_wart",
-                    "weed",
-                    "empty_mug",
-                    "cold_coffee_mug",
-                    "dark_coffee_mug",
-                    "coffee_mug");
+                    "weed");
     private static final RegistryObject<BlockEntityType<CropPlot>> PLOT =
             ENTITIES.register(
                     "crop_plot",
@@ -126,8 +119,7 @@ public final class WorldPlatform {
     }
 
     private static void addCompost() {
-        for (String product :
-                List.of("weed", "hops", "coffee_beans", "oil_berry", "terra_wart", "milk_wart")) {
+        for (String product : List.of("weed", "oil_berry", "terra_wart", "milk_wart")) {
             net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(
                     WorldNative.item("mhera:" + product), 0.65F);
         }

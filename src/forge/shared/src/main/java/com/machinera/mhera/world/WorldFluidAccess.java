@@ -1,5 +1,7 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.content.CropMatronLogic;
+import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.industrial.WorkshopThermal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,12 +73,14 @@ final class WorldFluidAccess {
         return key == null ? "" : key.toString();
     }
 
-    private static Fluid kind(int slot) {
-        return slot == 0 ? Fluids.WATER : fluid("mhera:weed_ex");
-    }
-
-    private static String canonical(int slot) {
-        return slot == 0 ? "minecraft:water" : "mhera:weed_ex";
+    private static HerbicideKind matchHerbicide(String fluidId) {
+        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.SODIUM_CHLORATE_ID)) {
+            return HerbicideKind.SODIUM_CHLORATE;
+        }
+        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.ORGANIC_HERBICIDE_ID)) {
+            return HerbicideKind.ORGANIC_HERBICIDE;
+        }
+        return HerbicideKind.NONE;
     }
 
     static final class Port implements IFluidHandler {
@@ -88,36 +92,71 @@ final class WorldFluidAccess {
 
         @Override
         public int getTanks() {
-            return 2;
+            return 3;
         }
 
         @Override
         public int getTankCapacity(int slot) {
-            return slot >= 0 && slot < 2 ? 4000 : 0;
+            return slot >= 0 && slot < 3 ? CropMatronLogic.TANK_CAPACITY_MB : 0;
         }
 
         @Override
         public FluidStack getFluidInTank(int slot) {
-            return getTankCapacity(slot) == 0 || machine.fluid(slot == 1) == 0
-                    ? FluidStack.EMPTY
-                    : new FluidStack(kind(slot), machine.fluid(slot == 1));
+            if (slot == 0) {
+                return machine.water() <= 0
+                        ? FluidStack.EMPTY
+                        : new FluidStack(Fluids.WATER, machine.water());
+            }
+            if (slot == 1) {
+                return machine.fertilizerSlurry() <= 0
+                        ? FluidStack.EMPTY
+                        : new FluidStack(
+                                fluid(CropMatronLogic.FERTILIZER_SLURRY_ID),
+                                machine.fertilizerSlurry());
+            }
+            if (slot == 2) {
+                var hKind = machine.herbicideKind();
+                return machine.herbicide() <= 0 || hKind == HerbicideKind.NONE
+                        ? FluidStack.EMPTY
+                        : new FluidStack(fluid(hKind.fluidId()), machine.herbicide());
+            }
+            return FluidStack.EMPTY;
         }
 
         @Override
         public boolean isFluidValid(int slot, FluidStack stack) {
-            return getTankCapacity(slot) > 0
-                    && !stack.isEmpty()
-                    && !stack.hasTag()
-                    && WorkshopThermal.matchesCanonical(fluidId(stack.getFluid()), canonical(slot));
+            if (getTankCapacity(slot) == 0 || stack.isEmpty() || stack.hasTag()) return false;
+            String id = fluidId(stack.getFluid());
+            if (slot == 0) {
+                return WorkshopThermal.matchesCanonical(id, CropMatronLogic.WATER_ID);
+            }
+            if (slot == 1) {
+                return WorkshopThermal.matchesCanonical(id, CropMatronLogic.FERTILIZER_SLURRY_ID);
+            }
+            if (slot == 2) {
+                var incoming = matchHerbicide(id);
+                if (incoming == HerbicideKind.NONE) return false;
+                var current = machine.herbicideKind();
+                return current == HerbicideKind.NONE || current == incoming;
+            }
+            return false;
         }
 
         @Override
         public int fill(FluidStack stack, FluidAction action) {
-            if (isFluidValid(0, stack))
-                return machine.fill(false, stack.getAmount(), action.execute());
-            return isFluidValid(1, stack)
-                    ? machine.fill(true, stack.getAmount(), action.execute())
-                    : 0;
+            if (stack.isEmpty() || stack.hasTag()) return 0;
+            String id = fluidId(stack.getFluid());
+            if (WorkshopThermal.matchesCanonical(id, CropMatronLogic.WATER_ID)) {
+                return machine.fillWater(stack.getAmount(), action.execute());
+            }
+            if (WorkshopThermal.matchesCanonical(id, CropMatronLogic.FERTILIZER_SLURRY_ID)) {
+                return machine.fillFertilizerSlurry(stack.getAmount(), action.execute());
+            }
+            var hKind = matchHerbicide(id);
+            if (hKind != HerbicideKind.NONE) {
+                return machine.fillHerbicide(hKind, stack.getAmount(), action.execute());
+            }
+            return 0;
         }
 
         @Override

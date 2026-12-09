@@ -20,9 +20,6 @@ assets/mhera/textures/bcTrigger/no_full_heat.png,247e0f927fe7279b7ca27d6c37448a9
 assets/mhera/textures/bcTrigger/no_scrap.png,f3fff4ff292da7774f5eceec8577a56adfb31d0bf33c48d00d45d850c432d4c6,assets/ic2/textures/bcTrigger/no_scrap.png
 assets/mhera/textures/bcTrigger/not_working.png,e268512d6c5f1f7eaa032b7ddd80428b52bb53895575fa287478504b503044fd,assets/ic2/textures/bcTrigger/not_working.png
 assets/mhera/textures/bcTrigger/working.png,827ae25c64ae4243631f47a8d8cd7f979fac98f2b90b298cb74fff1c8ec89367,assets/ic2/textures/bcTrigger/working.png
-assets/mhera/textures/blocks/barrel_bottomtop.png,d06135c2106779b6b5c100a4adfe4399ce5dc0474a021ba9c6cc0e18969aa5f8,assets/ic2/textures/blocks/barrel_bottomtop.png
-assets/mhera/textures/blocks/barrel_sides.png,9c8f1afb0b6fea427289c3e0dd17ae1b2a0af2f040d028dc9b5be17539cd76fb,assets/ic2/textures/blocks/barrel_sides.png
-assets/mhera/textures/blocks/barrel_tap.png,3ec92e22e877968351a8406f33ffdde01470d8ad79d91c81c14aee658fb3a730,assets/ic2/textures/blocks/barrel_tap.png
 assets/mhera/textures/blocks/bronze_tank_cap.png,4d79fd5cd6a01eaf76f01f27fcfcc4c59e368fcb41cf8ae6a41b3b0cbbef9245,assets/ic2/textures/blocks/bronze_tank_cap.png
 assets/mhera/textures/blocks/bronze_tank_side.png,d520f3cc5bb5a0cf5b866db04614f1f4b62f003ae3092cdf4216429765389ec1,assets/ic2/textures/blocks/bronze_tank_side.png
 assets/mhera/textures/blocks/cf/foam.png,002d408e6a583c99d81df7e1413acdb75713fec1936224a0d94ab3b6d7b728a9,assets/ic2/textures/blocks/cf/foam.png
@@ -101,11 +98,6 @@ assets/mhera/textures/blocks/crop/cocoa_0.png,1179ea5b97fa0e81a51b4e6944f54a2dc3
 assets/mhera/textures/blocks/crop/cocoa_1.png,9e7540c92ec98253e4f421546cd297d1ff8fc0550ec3b2244ea34c103d11a2d3,assets/ic2/textures/blocks/crop/cocoa_1.png
 assets/mhera/textures/blocks/crop/cocoa_2.png,64a397730b8937fadce8ac509dfb0f923b83c99dc2b09c9824e250ea261d4519,assets/ic2/textures/blocks/crop/cocoa_2.png
 assets/mhera/textures/blocks/crop/cocoa_3.png,8310d5fa62f2f64383d00e118d8554b497826b925637e9231e9f37c8725bf795,assets/ic2/textures/blocks/crop/cocoa_3.png
-assets/mhera/textures/blocks/crop/coffee_0.png,e890548159cb0ea657da8cedce868444f747472a37b583bea839b10c3477330f,assets/ic2/textures/blocks/crop/coffee_0.png
-assets/mhera/textures/blocks/crop/coffee_1.png,9b10a9a66e7ef9355ed587c89ff4d0a71675970d81df2df986f30a76fb9e2c8e,assets/ic2/textures/blocks/crop/coffee_1.png
-assets/mhera/textures/blocks/crop/coffee_2.png,192bc652c2565a273349b499ed3bc7339a020fed9794eb181c80f0fdc63f04b9,assets/ic2/textures/blocks/crop/coffee_2.png
-assets/mhera/textures/blocks/crop/coffee_3.png,d0d75d6833846af0f03f2bdacda82fcfae76e03c5037ca783451b4333810f264,assets/ic2/textures/blocks/crop/coffee_3.png
-assets/mhera/textures/blocks/crop/coffee_4.png,9d9d5b2f58cc144560593d10997e9ee7085a5b76068bd354e8a4f0cdc3d32beb,assets/ic2/textures/blocks/crop/coffee_4.png
 assets/mhera/textures/blocks/crop/corium_0.png,4ee8a811a2b2dbfdece85dcfe10e54ec0f316bd7145e5d9dda1c0e81b88460c2,assets/ic2/textures/blocks/crop/corium_0.png
 assets/mhera/textures/blocks/crop/corium_1.png,a4ea36b9b106ef82ebe1274acc6cded22da24ca585723eb89e52f601d9a49df3,assets/ic2/textures/blocks/crop/corium_1.png
 assets/mhera/textures/blocks/crop/corium_2.png,a20ba5f1f3425aca1e559500f792ae58c4deb6650bc8cae4ce4eb024fb63f232,assets/ic2/textures/blocks/crop/corium_2.png
@@ -160,13 +152,6 @@ assets/mhera/textures/blocks/crop/flax_0.png,e890548159cb0ea657da8cedce868444f74
 assets/mhera/textures/blocks/crop/flax_1.png,10aafa62655846999aa9739c4b649d8a5a26e4a74923276d0507bd71ecccc39d,assets/ic2/textures/blocks/crop/flax_1.png
 assets/mhera/textures/blocks/crop/flax_2.png,5995e8fa5e596d7e9703f082808e844340a7e1121c6bad92607d8145ef4e3528,assets/ic2/textures/blocks/crop/flax_2.png
 assets/mhera/textures/blocks/crop/flax_3.png,82f5661b4e3a9a24a29148d8227e71077b19332fe9b0b140cff60142c2c898d9,assets/ic2/textures/blocks/crop/flax_3.png
-assets/mhera/textures/blocks/crop/hops_0.png,e890548159cb0ea657da8cedce868444f747472a37b583bea839b10c3477330f,assets/ic2/textures/blocks/crop/hops_0.png
-assets/mhera/textures/blocks/crop/hops_1.png,9d7f5fd0d658a6aff05aa48e70ff5cb25dfd35e3fe746e279abdd795896f906c,assets/ic2/textures/blocks/crop/hops_1.png
-assets/mhera/textures/blocks/crop/hops_2.png,d40e07e9682c667d2a001849f8fedd41e9e7d99f24fe1347b0dd2b5a4b541dd5,assets/ic2/textures/blocks/crop/hops_2.png
-assets/mhera/textures/blocks/crop/hops_3.png,56e47efe144b82217b143e025c3f90e439ab2fad023aa2d37e132e1105d5cdfc,assets/ic2/textures/blocks/crop/hops_3.png
-assets/mhera/textures/blocks/crop/hops_4.png,f1665a327fcc9a4e6e1fd3c6b73d5e4fac8e41b7687ea0c69e7312796455e7cf,assets/ic2/textures/blocks/crop/hops_4.png
-assets/mhera/textures/blocks/crop/hops_5.png,454203a664d7687f1bd7b0a463b6dd64b6327d498170ddbdefe7bb650789cba2,assets/ic2/textures/blocks/crop/hops_5.png
-assets/mhera/textures/blocks/crop/hops_6.png,16a4261c79f7b6615979754eb9a45376fd963fbdf09988814d0a497eb86f7562,assets/ic2/textures/blocks/crop/hops_6.png
 assets/mhera/textures/blocks/crop/infested_0.png,f8209d9c6103814bd3e30062dc7b949127c7a400634104f11d4b2bdce1371123,assets/ic2/textures/blocks/crop/infested_0.png
 assets/mhera/textures/blocks/crop/infested_1.png,e6e211645fb8f186b08b6f6d4f6a8ddf110f261d0dac5afa06abb24adcc05fcd,assets/ic2/textures/blocks/crop/infested_1.png
 assets/mhera/textures/blocks/crop/infested_2.png,d1f641192ba7477add5aad5878cab0faa903432194df459c12c27ac262295669,assets/ic2/textures/blocks/crop/infested_2.png
@@ -1190,19 +1175,6 @@ assets/mhera/textures/items/boat/broken_rubber_boat.png,9e093e6bf851f777b7923f64
 assets/mhera/textures/items/boat/carbon_boat.png,19ff6bcd1e095508baab02d6b4d40881af92b941ab12eaaa534db9a43db0a751,assets/ic2/textures/items/boat/carbon_boat.png
 assets/mhera/textures/items/boat/electric_boat.png,7a786a91908086cf99b8023be25155b911e7647c822ae067389662b46496d980,assets/ic2/textures/items/boat/electric_boat.png
 assets/mhera/textures/items/boat/rubber_boat.png,bbd54d4d1d13df690165a24c6e5ff91f436afca37795d150b0e6be38e386454f,assets/ic2/textures/items/boat/rubber_boat.png
-assets/mhera/textures/items/brewing/201.png,f1124cd16ce495b2e6a27c55aed9b85351032f345fa8440d37117bd0a625f566,assets/ic2/textures/items/brewing/201.png
-assets/mhera/textures/items/brewing/barrel.png,5348a04247fe0de31a3c2d31b40afddf01a791d8cb312809a467f68298aa45d2,assets/ic2/textures/items/brewing/barrel.png
-assets/mhera/textures/items/brewing/booze_mug_beer_ale.png,0c02849cd6dda361f06440cc87002a8851c0f6b1e1c446762970fc595218e03a,assets/ic2/textures/items/brewing/booze_mug_beer_ale.png
-assets/mhera/textures/items/brewing/booze_mug_beer_beer.png,c96d53042b56291332901cb7c98b79f2ac54c032b187cdb3b1eca32d20fefa41,assets/ic2/textures/items/brewing/booze_mug_beer_beer.png
-assets/mhera/textures/items/brewing/booze_mug_beer_black_stuff.png,d8162d7974dc719db37dc7f65a542fd2f18274382ac15de24cfd1f1f17b4a31a,assets/ic2/textures/items/brewing/booze_mug_beer_black_stuff.png
-assets/mhera/textures/items/brewing/booze_mug_beer_brew.png,9d7a1c10a50bc38120466344d8dd29c265f000639dd04640ab07a14c8b4be7b0,assets/ic2/textures/items/brewing/booze_mug_beer_brew.png
-assets/mhera/textures/items/brewing/booze_mug_beer_dragon_blood.png,3cbddb0bc284f99aa97237c20e5d0835e991733fa16fed4ed3bbf916a5d3a172,assets/ic2/textures/items/brewing/booze_mug_beer_dragon_blood.png
-assets/mhera/textures/items/brewing/booze_mug_beer_youngster.png,18398b7d1a9cf9e5cde82a1c6f2fa5575de12bc434dac1d366faa0028c0ffb8c,assets/ic2/textures/items/brewing/booze_mug_beer_youngster.png
-assets/mhera/textures/items/brewing/booze_mug_rum.png,b0d75e75e9c08f1a83544261d62f9a8bb61c582f4f996d806e0ec21d55110857,assets/ic2/textures/items/brewing/booze_mug_rum.png
-assets/mhera/textures/items/brewing/mug_coffee.png,dfe65a881204b395ad2f2d1df090a14b454e3e122e5249cc37823d5b6669cceb,assets/ic2/textures/items/brewing/mug_coffee.png
-assets/mhera/textures/items/brewing/mug_cold_coffee.png,dd82c935f0d2c019452dc50470659d4f115cd832fc886b5b85d3f9f4fd4ca45b,assets/ic2/textures/items/brewing/mug_cold_coffee.png
-assets/mhera/textures/items/brewing/mug_dark_coffee.png,907ede2749c9a61fe1c5be5c8ca0d81c09991a7c13ebca1e09f1177f4fae7304,assets/ic2/textures/items/brewing/mug_dark_coffee.png
-assets/mhera/textures/items/brewing/mug_empty.png,ba9afd1dd318a48eef963163c563b96fffb2796222a3cfeea927215fdd17ca7c,assets/ic2/textures/items/brewing/mug_empty.png
 assets/mhera/textures/items/bucket/biomass.png,1ed866a15c988717e4770ae6ee76afd9acb5eb7fc60d56bbc25d91027e1890ca,原创桶口像素纹理，按 blocks/fluid/fluid_still 与注册流体色 0xB63D7A28 绘制
 assets/mhera/textures/items/bucket/construction_foam.png,cd551de67c8c9f3a6a9d7898a1ec45a44b06003157559b0267fcf43983a4d5d0,原创桶口像素纹理，按 blocks/fluid/fluid_3_still 与注册流体色 0xF4222222 绘制
 assets/mhera/textures/items/bucket/coolant.png,a60f3ba845787a61c6baa15b7f053ac7d45dab1e2b7262988110ddd7d56b47de,原创桶口像素纹理，按 blocks/fluid/coolant_still 与注册流体色 0xFF145A6A 绘制
@@ -1316,8 +1288,6 @@ assets/mhera/textures/items/crafting/steel_shaft.png,9477143e68b0561ed594b32c7fd
 assets/mhera/textures/items/crafting/tin_can.png,1c1f93aad553394d169da1ff864b3781f027bc82399b08e70ab6627ca1daa023,assets/ic2/textures/items/crafting/tin_can.png
 assets/mhera/textures/items/crafting/wood_rotor_blade.png,025c4fd84a88a8152deda30234d66f40ee4d48df26da69ed24463aeb3221f703,assets/ic2/textures/items/crafting/wood_rotor_blade.png
 assets/mhera/textures/items/crop/bobs_yer_uncle_ranks_berry.png,e4efaaa896d8bb3f86c4b80702e6484b80f840fd93a2aba22de33bb867de3f81,assets/ic2/textures/items/crop/bobs_yer_uncle_ranks_berry.png
-assets/mhera/textures/items/crop/coffee_beans.png,19cd5911f47fcb8edb1ac1311ba73b21be515783d3478a8f89894aee77fdf94c,assets/ic2/textures/items/crop/coffee_beans.png
-assets/mhera/textures/items/crop/coffee_powder.png,7117ee7a7499bdb446dbd08ea334432a77b3b09c806b3ff73bc0aa143705c155,assets/ic2/textures/items/crop/coffee_powder.png
 assets/mhera/textures/items/crop/crop_invalid.png,4ca582bc15b61d004260611fe950465144aa4fffd9cac75a4b1edae370ed8e77,assets/ic2/textures/items/crop/crop_invalid.png
 assets/mhera/textures/items/crop/crop_seed_bag.png,41512e06c7f2c76d41eb8622bf8d521198d5f15b1d99a8334576c112d2a015e8,assets/ic2/textures/items/crop/crop_seed_bag.png
 assets/mhera/textures/items/crop/crop_stick.png,0dae5a1cea03d53ac55a25d4cb8b11a6abe96d02d301bd6badc8df2b9a3b793b,assets/ic2/textures/items/crop/crop_stick.png
@@ -1325,7 +1295,6 @@ assets/mhera/textures/items/crop/crop_unknown.png,09d21eb9173a90cb0dfd63a0997e1f
 assets/mhera/textures/items/crop/cropnalyzer.png,af34d8541b4aa16932943a96e1adeaa2889f90771cd2d3612549bef66a3f4ec7,assets/ic2/textures/items/crop/cropnalyzer.png
 assets/mhera/textures/items/crop/fertilizer.png,857361ca949cf1e3755e03a3c3138f7d9c1304affdcd14b2baf2c3b34ed17a8e,assets/ic2/textures/items/crop/fertilizer.png
 assets/mhera/textures/items/crop/grin_powder.png,2f1cfa8c247b0b8d75689a5653ec8d6ab79162fc1b6d3a6f3a2e72b99dc9f701,assets/ic2/textures/items/crop/grin_powder.png
-assets/mhera/textures/items/crop/hops.png,66c50c1ecb8f63606c41dc3de908ad03b35ae9199eb9420f0d600dff22732bb9,assets/ic2/textures/items/crop/hops.png
 assets/mhera/textures/items/crop/hydration_cell.png,073763181f1729d8e28bed64da78e07c7df475298fa3810a3e015401b021d119,assets/ic2/textures/items/crop/hydration_cell.png
 assets/mhera/textures/items/crop/milk_wart.png,3dd85e46f09c6c1a11fbcb192dea7ac7336d8bdb7f4d961aae1d0e4167d27d82,assets/ic2/textures/items/crop/milk_wart.png
 assets/mhera/textures/items/crop/oil_berry.png,b670047e7997dc1007d74de83af859c72a713666e436924e57c20100bea85ec4,assets/ic2/textures/items/crop/oil_berry.png
@@ -1684,3 +1653,10 @@ assets/mhera/textures/blocks/transport/steel/item_pipe_arm.png,4fa206313aaab9fcc
 assets/mhera/textures/blocks/transport/steel/item_pipe_core.png,fdf8b7b5930f60d850fbecb27ee15a5eb47918e13ac8001a2b116734d45cac56,1.0.7 手工绘制钢制物品管道镂空管核
 assets/mhera/textures/blocks/transport/steel/item_pipe_end.png,ece59df2c5c90b8858695913d74fa7b2a65fc6c8f081240c7e0451fbd1c98029,1.0.7 手工绘制钢制物品管道端面
 assets/mhera/textures/blocks/transport/steel/item_pipe_outlet.png,9e154ff45f6c7f79a1c7f7b2ab1db3964757150f03960c8ebdac7be38cdce0d1,1.0.7 手工绘制钢制物品管道出口环
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_back.png,f4d90b1ae4eb26c536068861c69972c34d8f75c97d68128804ca1dbe7baa756b,流体散布机原创背面进液法兰贴图
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_bottomtop.png,3e136776ef71542e76426dbab32280ccf440d3d95de33ef10af1b7bc87ba768f,流体散布机原创顶底面加强筋贴图
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_front.png,bfdc2e4a207d97be7076d7d4c3afe468567f4257244a58a3a1462e5a86024f83,流体散布机原创正面多孔喷口待机贴图
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_front_active.png,62ff52e9ab53423556f857137998607a13ce0030ba414053bea3ffe313817d9b,流体散布机原创正面多孔喷口运行贴图
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_sides.png,e46a983a9d18b9d1e153e0d757e2604f811df309abc57e7f287a999ae3446d33,流体散布机原创侧面防腐蚀外壳贴图
+assets/mhera/textures/blocks/machine/fluid/fluid_spreader_sides_active.png,539f920b38c1a06c7071ebb2bf85b2817a6e660709dd7a05a59fbd9052a44654,流体散布机原创侧面运行液位贴图
+assets/mhera/textures/gui/guifluidspreader.png,745890dd978941de91fda0bbe41eac5022f9f5d2684c42343a34906938cf3963,流体散布机原创 176x184 GUI 面板贴图

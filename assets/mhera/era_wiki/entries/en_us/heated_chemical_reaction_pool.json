@@ -1,0 +1,201 @@
+{
+  "id": "heated_chemical_reaction_pool",
+  "category": "ore_material_machines",
+  "order": 171,
+  "title": "Heated Chemical Reaction Pool",
+  "summary": "Tier 2 (MV) thermal chemical reactor with an analog Low/Medium/High heat pointer dial that switches automatically by recipe and accepts all Chemical Reaction Pool upgrades.",
+  "icon": "mhera:heated_chemical_reaction_pool",
+  "tags": [
+    "heated chemical reaction pool",
+    "chemical reaction pool",
+    "sodium chlorate solution",
+    "sodium chloride solution",
+    "heat tiers",
+    "mv"
+  ],
+  "item_bindings": [
+    "mhera:heated_chemical_reaction_pool"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and thermal pointer gauge",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the Tier 2 (MV, 128 EU/t packet limit) thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Heat tier",
+            "Heating load",
+            "Typical reactions"
+          ],
+          "rows": [
+            [
+              "Low (LOW)",
+              "+16 EU/t",
+              "Gentle warming, mild dissolution, and catalytic syntheses"
+            ],
+            [
+              "Medium (MEDIUM)",
+              "+40 EU/t",
+              "Hot-alkali chlorine disproportionation into §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> and §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> (5:1)"
+            ],
+            [
+              "High (HIGH)",
+              "+88 EU/t",
+              "High-temperature cracking, refining, and intensive synthesis"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Voltage tier and buffer",
+              "Tier 2 (MV, 128 EU/t), 32,000 EU (expandable via Transformer and Energy Storage Upgrades)"
+            ],
+            [
+              "Tanks and item trays",
+              "2 input + 2 output 8,000 mB tanks and 4+4 item slots by default, expandable to 3+3 tanks and 6+6 slots"
+            ],
+            [
+              "Upgrade support",
+              "Accepts all four dedicated pool upgrades (§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion>, §<link;mhera:item_tray_upgrade#overview;Item Tray>, §<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction>, §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring>) plus general upgrades. Magnetic Stirring waives mechanical stirring EU while the electric heater still draws the active heat tier's EU/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:heated_chemical_reaction_pool",
+          "title": "Heated Chemical Reaction Pool recipe"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Built-in heated reactions",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Reaction",
+            "Heat tier",
+            "Inputs",
+            "Outputs and cost"
+          ],
+          "rows": [
+            [
+              "Thermal vulcanized rubber",
+              "Low (LOW)",
+              "200 mB Creosote + 2 Sticky Resin + 1 Sulfur Dust",
+              "8 Rubber (120 ticks, 24 EU/t)"
+            ],
+            [
+              "Alkali lithium leaching",
+              "Low (LOW)",
+              "400 mB §<item;mhera:sodium_hydroxide> + 2 Clay Dust + 2 Stone Dust",
+              "200 mB Hot Water + 3 Tiny Piles of Lithium Dust + 2 Silicon Dioxide Dust (140 ticks, 24 EU/t)"
+            ],
+            [
+              "Alkali biomass extraction",
+              "Low (LOW)",
+              "1,000 mB Water + 200 mB §<item;mhera:sodium_hydroxide> + 1 Plantball",
+              "1,250 mB Biomass + 400 mB §<item;mhera:fertilizer_slurry> (100 ticks, 24 EU/t)"
+            ],
+            [
+              "Hydrothermal quartz growth",
+              "Low (LOW)",
+              "500 mB §<item;mhera:sodium_hydroxide> + 4 Silicon Dioxide Dust + 2 Sand",
+              "250 mB Water + 4 Nether Quartz (160 ticks, 24 EU/t)"
+            ],
+            [
+              "Alkali-softened direct coolant",
+              "Low (LOW)",
+              "2,000 mB Water + 100 mB §<item;mhera:sodium_hydroxide> + 2 Lapis Dust",
+              "2,000 mB Coolant (100 ticks, 24 EU/t)"
+            ],
+            [
+              "Hot-alkali chlorate synthesis",
+              "Medium (MEDIUM)",
+              "300 mB §<item;mhera:chlorine> + 600 mB §<item;mhera:sodium_hydroxide>",
+              "500 mB §<item;mhera:sodium_chloride_solution> + 100 mB §<item;mhera:sodium_chlorate_solution> (5:1, 160 ticks, 48 EU/t)"
+            ],
+            [
+              "Heavy water enrichment",
+              "Medium (MEDIUM)",
+              "1,000 mB Distilled Water + 200 mB Hydrogen",
+              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 56 EU/t)"
+            ],
+            [
+              "Pressure slag leaching (6 item slots)",
+              "Medium (MEDIUM)",
+              "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
+              "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 56 EU/t)"
+            ],
+            [
+              "Chloride precious metal refining",
+              "Medium (MEDIUM)",
+              "200 mB §<item;mhera:chlorine> + 200 mB §<item;mhera:sodium_chloride_solution> + 2 Crushed Gold Ore",
+              "200 mB Hot Water + 3 Purified Crushed Gold Ore + 2 Tiny Piles of Silver Dust (160 ticks, 48 EU/t)"
+            ],
+            [
+              "Creosote-coal catalytic gasification",
+              "Medium (MEDIUM)",
+              "1,000 mB Creosote + 1,000 mB Steam + 2 Coal Dust",
+              "2,200 mB Biogas + 200 mB Hot Water + 1 Ashes (120 ticks, 48 EU/t)"
+            ],
+            [
+              "Hydrodesulfurization coking",
+              "Medium (MEDIUM)",
+              "400 mB Creosote + 100 mB Hydrogen + 2 Coal Dust",
+              "100 mB Hot Water + 4 §<item;mhera:coke> + 1 Sulfur Dust (100 ticks, 48 EU/t)"
+            ],
+            [
+              "Chlorinated carbon fibre polymerization",
+              "Medium (MEDIUM)",
+              "200 mB Creosote + 100 mB §<item;mhera:chlorine> + 4 Coal Dust",
+              "100 mB Hot Water + 2 Raw Carbon Fibre (140 ticks, 48 EU/t)"
+            ],
+            [
+              "Catalytic biogas cracking (3 tanks)",
+              "High (HIGH)",
+              "100 mB Biomass + 400 mB Steam + 2 Coal Dust",
+              "3,800 mB Biogas + 200 mB Hot Water + 400 mB Creosote + 2 Fertilizer (120 ticks, 104 EU/t)"
+            ],
+            [
+              "Chlorate industrial TNT synthesis",
+              "High (HIGH)",
+              "200 mB §<item;mhera:sodium_chlorate_solution> + 2 Coal Dust + 2 Sulfur Dust + 4 Sand + 2 Flint",
+              "200 mB §<item;mhera:sodium_chloride_solution> + 4 Industrial TNT (120 ticks, 96 EU/t)"
+            ],
+            [
+              "Biogas steam reforming for hydrogen",
+              "High (HIGH)",
+              "500 mB Steam + 250 mB Biogas",
+              "1,000 mB Hydrogen + 200 mB Hot Water (100 ticks, 96 EU/t)"
+            ],
+            [
+              "Deep cascade heavy water enrichment (3 tanks)",
+              "High (HIGH)",
+              "1,000 mB Distilled Water + 400 mB Hydrogen + 200 mB Steam",
+              "250 mB Heavy Water + 600 mB Hot Water (200 ticks, 104 EU/t)"
+            ],
+            [
+              "Molten-salt iridium extraction (3 tanks + 6 slots)",
+              "High (HIGH)",
+              "300 mB Chlorine + 300 mB Heavy Water + 200 mB Pahoehoe Lava + 4 Slag + 2 Crushed Uranium Ore + 1 Diamond Dust + 2 Sulfur Dust + 2 Obsidian Dust",
+              "400 mB Superheated Steam + 1 Iridium Shard + 2 Lead Dust + 2 Iron Dust (300 ticks, 104 EU/t)"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

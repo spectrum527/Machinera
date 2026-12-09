@@ -2,6 +2,10 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.FluidFuelRegistry;
 import com.machinera.mhera.content.ThermalProcessRegistry;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
@@ -12,6 +16,10 @@ public final class WorkshopThermal {
     static final String STEAM = "mhera:steam";
     static final String SUPERHEATED = "mhera:superheated_steam";
     private static final String BIOGAS = "mhera:biogas";
+
+    private record BlastGasCache(long revision, Set<String> exactIds, List<String> tags) {}
+
+    private static volatile BlastGasCache blastGasCache;
 
     private WorkshopThermal() {}
 
@@ -115,8 +123,76 @@ public final class WorkshopThermal {
         return WorkshopPlatform.fluidMatches(fluid, "mhera:chlorine", "c:chlorine");
     }
 
+    static boolean isSodiumChlorideSolution(String fluid) {
+        return WorkshopPlatform.fluidMatches(
+                fluid, "mhera:sodium_chloride_solution", "c:sodium_chloride_solution");
+    }
+
+    static boolean isSodiumChlorateSolution(String fluid) {
+        return WorkshopPlatform.fluidMatches(
+                fluid, "mhera:sodium_chlorate_solution", "c:sodium_chlorate_solution");
+    }
+
+    static boolean isOrganicHerbicide(String fluid) {
+        return WorkshopPlatform.fluidMatches(
+                fluid, "mhera:organic_herbicide", "c:organic_herbicide");
+    }
+
+    static boolean isFertilizerSlurry(String fluid) {
+        return WorkshopPlatform.fluidMatches(
+                fluid, "mhera:fertilizer_slurry", "c:fertilizer_slurry");
+    }
+
     static boolean isBlastGas(String fluid) {
-        return isAir(fluid) || isOxygen(fluid) || isHydrogen(fluid);
+        if (fluid == null || fluid.isEmpty()) {
+            return false;
+        }
+        BlastGasCache cache = currentBlastGasCache();
+        if (cache.exactIds().contains(fluid)) {
+            return true;
+        }
+        if (cache.exactIds().contains("mhera:air") && isAir(fluid)) {
+            return true;
+        }
+        if (cache.exactIds().contains(WorkshopDevices.OXYGEN) && isOxygen(fluid)) {
+            return true;
+        }
+        if (cache.exactIds().contains(WorkshopDevices.HYDROGEN) && isHydrogen(fluid)) {
+            return true;
+        }
+        for (String tag : cache.tags()) {
+            if (WorkshopPlatform.fluidTagged(fluid, tag)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static BlastGasCache currentBlastGasCache() {
+        long rev = WorkshopRecipeRegistry.revision();
+        BlastGasCache cache = blastGasCache;
+        if (cache != null && cache.revision() == rev) {
+            return cache;
+        }
+        var ids = new HashSet<String>();
+        var tags = new ArrayList<String>();
+        for (var recipe : WorkshopRecipes.forType(WorkshopRecipeRegistry.BLAST_FURNACE)) {
+            String gas = WorkshopPlans.blastGasId(recipe);
+            if (gas == null || gas.isEmpty()) {
+                continue;
+            }
+            if (gas.startsWith("#")) {
+                String tag = gas.substring(1);
+                if (!tag.isEmpty() && !tags.contains(tag)) {
+                    tags.add(tag);
+                }
+            } else {
+                ids.add(gas);
+            }
+        }
+        var rebuilt = new BlastGasCache(rev, Set.copyOf(ids), List.copyOf(tags));
+        blastGasCache = rebuilt;
+        return rebuilt;
     }
 
     static boolean isUuMatter(String fluid) {
@@ -130,6 +206,10 @@ public final class WorkshopThermal {
     public static boolean matchesCanonical(String fluid, String required) {
         if (fluid == null || fluid.isEmpty() || required == null || required.isEmpty()) {
             return false;
+        }
+        if (required.startsWith("#")) {
+            return required.length() > 1
+                    && WorkshopPlatform.fluidTagged(fluid, required.substring(1));
         }
         if (fluid.equals(required)) {
             return true;
@@ -148,8 +228,6 @@ public final class WorkshopThermal {
             case "mhera:hot_coolant" -> isHotCoolant(fluid);
             case "mhera:air" -> isAir(fluid);
             case "mhera:uu_matter" -> isUuMatter(fluid);
-            case "mhera:weed_ex" ->
-                    WorkshopPlatform.fluidMatches(fluid, "mhera:weed_ex", "c:weed_ex");
             case "mhera:construction_foam" ->
                     WorkshopPlatform.fluidMatches(
                             fluid, "mhera:construction_foam", "c:construction_foam");
@@ -158,6 +236,10 @@ public final class WorkshopThermal {
             case "mhera:brine" -> isBrine(fluid);
             case "mhera:sodium_hydroxide" -> isSodiumHydroxide(fluid);
             case "mhera:chlorine" -> isChlorine(fluid);
+            case "mhera:sodium_chloride_solution" -> isSodiumChlorideSolution(fluid);
+            case "mhera:sodium_chlorate_solution" -> isSodiumChlorateSolution(fluid);
+            case "mhera:organic_herbicide" -> isOrganicHerbicide(fluid);
+            case "mhera:fertilizer_slurry" -> isFertilizerSlurry(fluid);
             default -> false;
         };
     }

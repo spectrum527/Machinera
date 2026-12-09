@@ -3,20 +3,36 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.access.MachinePorts;
 import com.machinera.mhera.access.ProcessingItemPort;
-import com.machinera.mhera.content.ChemicalReactionRecipe;
-import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.MheraDataRecipes;
+import com.machinera.mhera.content.ProcessingMachine;
+import com.machinera.mhera.content.RecipePresenceFilter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -34,6 +50,13 @@ final class ChemicalPoolNative {
     static DeferredBlock<ChemicalPoolBlock> block(DeferredRegister.Blocks blocks) {
         return blocks.registerBlock(
                 "chemical_reaction_pool", ChemicalPoolBlock::new, WorkshopPlatform::properties);
+    }
+
+    static DeferredBlock<ChemicalPoolBlock> heatedBlock(DeferredRegister.Blocks blocks) {
+        return blocks.registerBlock(
+                "heated_chemical_reaction_pool",
+                props -> new ChemicalPoolBlock(props, true),
+                WorkshopPlatform::properties);
     }
 
     static BlockEntityType<ChemicalPoolNode> type(Block[] blocks) {
@@ -66,35 +89,155 @@ final class ChemicalPoolNative {
                 });
     }
 
-    static void installDatapackLoader(IEventBus gameBus) {
+    static void installDataLoaders(IEventBus modBus, IEventBus gameBus) {
+        modBus.addListener(
+                FMLCommonSetupEvent.class,
+                event -> event.enqueueWork(ChemicalPoolNative::preloadBundledRecipes));
         gameBus.addListener(
                 AddServerReloadListenersEvent.class,
                 event ->
                         event.addListener(
                                 Identifier.fromNamespaceAndPath("mhera", "chemical_reaction"),
                                 (ResourceManagerReloadListener) ChemicalPoolNative::reloadRecipes));
+        gameBus.addListener(
+                TagsUpdatedEvent.class,
+                event -> MheraRecipeLoader.reapplyFilter(livePresenceFilter()));
+    }
+
+    private static void preloadBundledRecipes() {
+        var chemicalJson = scanLoadedModFolder("chemical_reaction");
+        var byCategory = new LinkedHashMap<String, Map<String, String>>();
+        for (String category : MheraDataRecipes.ALL_CATEGORIES) {
+            byCategory.put(category, scanLoadedModFolder("mhera_recipes/" + category));
+        }
+        var bundle = MheraRecipeLoader.parseBundle(chemicalJson, byCategory);
+        MheraRecipeLoader.applyBundle(bundle, livePresenceFilter());
+    }
+
+    private static Map<String, String> scanLoadedModFolder(String folder) {
+        var out = new LinkedHashMap<String, String>();
+        Set<String> seen = new LinkedHashSet<>();
+        for (var modFileInfo : ModList.get().getModFiles()) {
+            var modFile = modFileInfo.getFile();
+            try {
+                Path filePath = modFile.getFilePath();
+                if (filePath != null && Files.isRegularFile(filePath)) {
+                    MheraRecipeLoader.scanZipData(filePath, folder, seen, out::put);
+                } else if (filePath != null && Files.isDirectory(filePath)) {
+                    Path dataDir = filePath.resolve("data");
+                    if (Files.isDirectory(dataDir)) {
+                        MheraRecipeLoader.scanDataRootPath(dataDir, folder, seen, out::put);
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        ClassLoader cl = ChemicalPoolNative.class.getClassLoader();
+        if (cl != null) {
+            Set<String> namespaces = new LinkedHashSet<>();
+            namespaces.add("mhera");
+            for (var modInfo : ModList.get().getMods()) {
+                namespaces.add(modInfo.getModId());
+            }
+            for (String ns : namespaces) {
+                MheraRecipeLoader.scanClasspathFolder(cl, ns, folder, seen, out::put);
+            }
+        }
+        return out;
     }
 
     private static void reloadRecipes(ResourceManager manager) {
-        var loaded = new ArrayList<ChemicalReactionRecipe>();
-        var resources =
-                manager.listResources("chemical_reaction", id -> id.getPath().endsWith(".json"));
+        var chemicalJson = readManagerFolder(manager, "chemical_reaction");
+        var byCategory = new LinkedHashMap<String, Map<String, String>>();
+        for (String category : MheraDataRecipes.ALL_CATEGORIES) {
+            byCategory.put(category, readManagerFolder(manager, "mhera_recipes/" + category));
+        }
+        var bundle = MheraRecipeLoader.parseBundle(chemicalJson, byCategory);
+        MheraRecipeLoader.applyBundle(bundle, livePresenceFilter());
+    }
+
+    private static Map<String, String> readManagerFolder(ResourceManager manager, String folder) {
+        var out = new LinkedHashMap<String, String>();
+        var resources = manager.listResources(folder, id -> id.getPath().endsWith(".json"));
         for (var entry : resources.entrySet()) {
             var loc = entry.getKey();
             String path = loc.getPath();
             String stem = path.substring(0, path.length() - ".json".length());
             String recipeId = loc.getNamespace() + ":" + stem;
             try (var stream = entry.getValue().open()) {
-                String json = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-                loaded.add(ChemicalReactionRecipes.parseJson(recipeId, json));
-            } catch (IOException | IllegalArgumentException ex) {
-                LOG.warn(
-                        "Skipping invalid chemical reaction recipe {}: {}",
-                        recipeId,
-                        ex.getMessage());
+                out.put(recipeId, new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            } catch (IOException ex) {
+                LOG.warn("Skipping unreadable data recipe {}: {}", recipeId, ex.getMessage());
             }
         }
-        ChemicalReactionRecipes.applyDatapack(loaded);
+        return out;
+    }
+
+    private static RecipePresenceFilter livePresenceFilter() {
+        return new RecipePresenceFilter() {
+            @Override
+            public boolean isModLoaded(String modId) {
+                return modId != null && !modId.isBlank() && ModList.get().isLoaded(modId.trim());
+            }
+
+            @Override
+            public boolean itemExists(String itemId) {
+                var key = itemId == null ? null : Identifier.tryParse(itemId);
+                if (key == null) return false;
+                var item = BuiltInRegistries.ITEM.getOptional(key).orElse(null);
+                return item != null && item != Items.AIR;
+            }
+
+            @Override
+            public boolean fluidExists(String fluidId) {
+                var key = fluidId == null ? null : Identifier.tryParse(fluidId);
+                if (key == null) return false;
+                var fluid = BuiltInRegistries.FLUID.getOptional(key).orElse(null);
+                return fluid != null && fluid != Fluids.EMPTY;
+            }
+
+            @Override
+            public boolean itemTagHasEntries(String tagName) {
+                if (tagName == null || tagName.isBlank()) return false;
+                boolean bound =
+                        BuiltInRegistries.ITEM
+                                .get(ItemTags.LOGS)
+                                .map(set -> set.size() > 0)
+                                .orElse(false);
+                if (!bound) return true;
+                return ProcessingMachine.matchesTagAlias(
+                        tagName,
+                        candidate -> {
+                            var loc = Identifier.tryParse(candidate);
+                            if (loc == null) return false;
+                            return BuiltInRegistries.ITEM
+                                    .get(TagKey.create(Registries.ITEM, loc))
+                                    .map(set -> set.size() > 0)
+                                    .orElse(false);
+                        });
+            }
+
+            @Override
+            public boolean fluidTagHasEntries(String tagName) {
+                if (tagName == null || tagName.isBlank()) return false;
+                boolean bound =
+                        BuiltInRegistries.FLUID
+                                .get(FluidTags.WATER)
+                                .map(set -> set.size() > 0)
+                                .orElse(false);
+                if (!bound) return true;
+                return ProcessingMachine.matchesTagAlias(
+                        tagName,
+                        candidate -> {
+                            var loc = Identifier.tryParse(candidate);
+                            if (loc == null) return false;
+                            return BuiltInRegistries.FLUID
+                                    .get(TagKey.create(Registries.FLUID, loc))
+                                    .map(set -> set.size() > 0)
+                                    .orElse(false);
+                        });
+            }
+        };
     }
 
     private record FluidAdapter(ChemicalPoolFluidPort access)

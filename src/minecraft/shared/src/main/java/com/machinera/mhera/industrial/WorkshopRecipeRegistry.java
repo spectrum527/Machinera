@@ -212,6 +212,10 @@ public final class WorkshopRecipeRegistry {
         }
     }
 
+    static long revision() {
+        return REVISION.get();
+    }
+
     private static void bumpRevision() {
         REVISION.incrementAndGet();
     }

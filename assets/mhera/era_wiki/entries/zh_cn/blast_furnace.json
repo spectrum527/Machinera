@@ -174,7 +174,8 @@
             "§<item;minecraft:iron_ingot>和§<item;mhera:iron_dust>只能通入§<item;mhera:air>（4,000 刻，4,000 mB）或§<item;mhera:oxygen>（800 刻，800 mB），不能用氢气；铁矿石、粗铁和§<item;mhera:crushed_iron>（200 刻，200 mB）以及§<item;mhera:purified_iron>（150 刻，150 mB）只能通入§<item;mhera:hydrogen>，不能用空气或氧气。",
             "以上配方每炉都产出 1 枚§<item;mhera:steel_ingot>和 1 份§<item;mhera:slag>。矿渣可送进热能离心机提金粉和煤粉，也可进化学反应池浸出多种金属粉。",
             "高炉正面的热接口要与热源的导热铜口面对面贴紧，比如§<link;mhera:solid_heat_generator#overview;固体加热机>或§<link;mhera:electric_heat_generator#overview;电力加热机>，也可接§<link;mhera:fluid_heat_generator#overview;流体加热机>和§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>；朝向不对可用扳手旋转。",
-            "辅料槽可放§<item;mhera:air_cell>、§<item;mhera:oxygen_cell>或§<item;mhera:hydrogen_cell>，也支持装了对应气体的通用流体单元和桶，排空后空容器自动退到返还槽，也可以用管道从§<link;mhera:electrolyzer#overview;电解机>或储罐直接输气。高炉不能装超频升级，想提速可以改用氧气或氢气，或者多建几座高炉。"
+            "辅料槽可放§<item;mhera:air_cell>、§<item;mhera:oxygen_cell>或§<item;mhera:hydrogen_cell>，也支持装了对应气体的通用流体单元和桶，排空后空容器自动退到返还槽，也可以用管道从§<link;mhera:electrolyzer#overview;电解机>或储罐直接输气。高炉不能装超频升级，想提速可以改用氧气或氢气，或者多建几座高炉。",
+            "高炉供气白名单会根据已加载的高炉配方动态更新。安装环保纪元后，可直接通入水煤气（1,200 刻，1,200 mB）或天然气（300 刻，300 mB）冶炼铁锭、铁粉或粉碎铁矿石，每炉同样产出 1 枚§<item;mhera:steel_ingot>与 1 份§<item;mhera:slag>。"
           ]
         }
       ]

@@ -59,7 +59,6 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
     enum Kind {
         CROP_HARVESTER("crop_harvester", 32),
         CROPMATRON("cropmatron", 32),
-        CLASSIC_CROPMATRON("classic_cropmatron", 32),
         TERRAFORMER("terraformer", 512),
         MINER("miner", 32),
         ADVANCED_MINER("advanced_miner", 512),
@@ -95,7 +94,7 @@ public final class WorldMachineBlock extends WorldNative.MachineBase implements 
         }
 
         boolean matron() {
-            return this == CROPMATRON || this == CLASSIC_CROPMATRON;
+            return this == CROPMATRON;
         }
     }
 }

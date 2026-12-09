@@ -84,7 +84,8 @@ public final class MheraJeiPlugin implements IModPlugin {
         private final IDrawable icon;
 
         private boolean isChemicalPool() {
-            return spec.id().equals("chemical_reaction_pool");
+            return spec.id().equals("chemical_reaction_pool")
+                    || spec.id().equals("heated_chemical_reaction_pool");
         }
 
         MachineCategory(IGuiHelper gui, CategorySpec spec, IRecipeType<MachineRecipe> type) {

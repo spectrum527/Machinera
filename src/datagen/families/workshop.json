@@ -15,6 +15,10 @@
     "brine_cell": {"texture": "items/cell/brine_cell"},
     "sodium_hydroxide_cell": {"texture": "items/cell/sodium_hydroxide_cell"},
     "chlorine_cell": {"texture": "items/cell/chlorine_cell"},
+    "sodium_chloride_solution_cell": {"texture": "items/cell/sodium_chloride_solution_cell"},
+    "sodium_chlorate_solution_cell": {"texture": "items/cell/sodium_chlorate_solution_cell"},
+    "organic_herbicide_cell": {"texture": "items/cell/organic_herbicide_cell"},
+    "fertilizer_slurry_cell": {"texture": "items/cell/fertilizer_slurry_cell"},
     "pahoehoe_lava_cell": {"texture": "items/cell/pahoehoelava_cell"},
     "steam_cell": {"texture": "items/cell/steam_cell"},
     "superheated_steam_cell": {"texture": "items/cell/superheated_steam_cell"},
@@ -117,6 +121,10 @@
       "active": true
     },
     "fluid_regulator": {
+      "facing": "six",
+      "active": true
+    },
+    "fluid_spreader": {
       "facing": "six",
       "active": true
     },
@@ -252,6 +260,10 @@
       "active": false
     },
     "chemical_reaction_pool": {
+      "facing": "horizontal",
+      "active": true
+    },
+    "heated_chemical_reaction_pool": {
       "facing": "horizontal",
       "active": true
     }

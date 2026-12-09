@@ -78,7 +78,20 @@ public final class PortableSprayRegistry {
         BLINDNESS
     }
 
-    /** Chemical agent profile for the Chemical Sprayer. */
+    /**
+     * Physical phase of a {@link ChemicalSprayAgent}, distinguishing Gas Mode and Atomization Mode
+     * in the Fluid Spreader.
+     */
+    public enum SprayMedium {
+        /** Infer phase at runtime from the fluid's registered density ({@code density <= 0}). */
+        AUTO,
+        /** Gaseous chemical agent dispersed by the Fluid Spreader in Gas Mode. */
+        GAS,
+        /** Liquid chemical agent atomized by the Fluid Spreader in Atomization Mode. */
+        LIQUID
+    }
+
+    /** Chemical agent profile for the Chemical Sprayer and Fluid Spreader. */
     public record ChemicalSprayAgent(
             String id,
             String fluidIdOrTag,
@@ -94,8 +107,11 @@ public final class PortableSprayRegistry {
             int effectDurationTicks,
             int effectAmplifier,
             float suitDamageMultiplier,
-            int armorCorrosionDurability) {
-        /** Backward-compatible 14-argument constructor without leather/fur armor corrosion. */
+            int armorCorrosionDurability,
+            SprayMedium medium) {
+        /**
+         * Backward-compatible 14-argument constructor without armor corrosion or explicit phase.
+         */
         public ChemicalSprayAgent(
                 String id,
                 String fluidIdOrTag,
@@ -126,7 +142,47 @@ public final class PortableSprayRegistry {
                     effectDurationTicks,
                     effectAmplifier,
                     suitDamageMultiplier,
-                    0);
+                    0,
+                    SprayMedium.AUTO);
+        }
+
+        /**
+         * Backward-compatible 15-argument constructor defaulting fluid phase to {@link
+         * SprayMedium#AUTO}.
+         */
+        public ChemicalSprayAgent(
+                String id,
+                String fluidIdOrTag,
+                int mbPerTick,
+                double range,
+                double coneHalfAngleDeg,
+                float physicalDamage,
+                float magicDamage,
+                int cloudDurationTicks,
+                double cloudRadius,
+                int particleColorRgb,
+                SprayEffectMode effectMode,
+                int effectDurationTicks,
+                int effectAmplifier,
+                float suitDamageMultiplier,
+                int armorCorrosionDurability) {
+            this(
+                    id,
+                    fluidIdOrTag,
+                    mbPerTick,
+                    range,
+                    coneHalfAngleDeg,
+                    physicalDamage,
+                    magicDamage,
+                    cloudDurationTicks,
+                    cloudRadius,
+                    particleColorRgb,
+                    effectMode,
+                    effectDurationTicks,
+                    effectAmplifier,
+                    suitDamageMultiplier,
+                    armorCorrosionDurability,
+                    SprayMedium.AUTO);
         }
 
         /** Validates identifiers, positive consumption/geometry, and non-negative combat stats. */
@@ -159,6 +215,7 @@ public final class PortableSprayRegistry {
             fluidIdOrTag = fluidIdOrTag.trim();
             particleColorRgb = particleColorRgb & 0x00FFFFFF;
             effectMode = effectMode == null ? SprayEffectMode.NONE : effectMode;
+            medium = medium == null ? SprayMedium.AUTO : medium;
         }
 
         /** Returns whether this entry matches a fluid tag ({@code #ns:path}) rather than an ID. */
@@ -224,22 +281,24 @@ public final class PortableSprayRegistry {
                             8.5,
                             28.0,
                             0.0f,
-                            6.0f,
+                            7.5f,
                             60,
                             3.2,
                             0xD6E84C,
                             SprayEffectMode.POISON_OR_WEAKNESS,
                             120,
                             1,
-                            0.0f),
+                            0.0f,
+                            0,
+                            SprayMedium.GAS),
                     new ChemicalSprayAgent(
                             "mhera:chemical_sodium_hydroxide",
                             "mhera:sodium_hydroxide",
                             12,
                             8.0,
                             26.0,
-                            3.5f,
-                            3.5f,
+                            4.5f,
+                            4.5f,
                             60,
                             3.0,
                             0xE6F0FA,
@@ -247,7 +306,8 @@ public final class PortableSprayRegistry {
                             60,
                             0,
                             0.25f,
-                            DEFAULT_ALKALI_ARMOR_CORROSION));
+                            DEFAULT_ALKALI_ARMOR_CORROSION,
+                            SprayMedium.LIQUID));
 
     private static final List<String> BUILTIN_ALKALI_CORRODIBLE_ARMOR =
             List.of(
@@ -306,6 +366,9 @@ public final class PortableSprayRegistry {
     private static final List<ChemicalSprayAgent> ADDON_CHEMICAL = new CopyOnWriteArrayList<>();
     private static final List<String> ADDON_ALKALI_CORRODIBLE_ARMOR = new CopyOnWriteArrayList<>();
 
+    private static volatile List<FlammableSprayFuel> datapackFlammable = List.of();
+    private static volatile List<ChemicalSprayAgent> datapackChemical = List.of();
+
     private PortableSprayRegistry() {}
 
     /** Registers an addon flammable fuel for the High-Pressure Flamethrower. */
@@ -314,13 +377,31 @@ public final class PortableSprayRegistry {
     }
 
     /**
-     * Resolves a flammable spray fuel for {@code fluidId}, checking exact fluid IDs (addon before
-     * built-in) before fluid tags and canonical built-in {@code c:}/{@code forge:} tag fallbacks.
+     * Replaces the data-driven flammable spray fuel overlay without disturbing built-in or addon
+     * fuels.
+     */
+    public static synchronized void applyDatapackFlammableFuels(List<FlammableSprayFuel> fuels) {
+        if (fuels == null || fuels.isEmpty()) {
+            datapackFlammable = List.of();
+            return;
+        }
+        datapackFlammable = fuels.stream().filter(Objects::nonNull).toList();
+    }
+
+    /**
+     * Resolves a flammable spray fuel for {@code fluidId}, checking exact fluid IDs (datapack, then
+     * addon, then built-in) before fluid tags and canonical built-in {@code c:}/{@code forge:} tag
+     * fallbacks.
      */
     public static FlammableSprayFuel findFlammableFuel(
             String fluidId, Predicate<String> matchesFluidTag) {
         if (fluidId == null || fluidId.isEmpty()) {
             return null;
+        }
+        for (var fuel : datapackFlammable) {
+            if (!fuel.isTag() && fuel.fluidIdOrTag().equals(fluidId)) {
+                return fuel;
+            }
         }
         for (var fuel : ADDON_FLAMMABLE) {
             if (!fuel.isTag() && fuel.fluidIdOrTag().equals(fluidId)) {
@@ -333,6 +414,13 @@ public final class PortableSprayRegistry {
             }
         }
         if (matchesFluidTag != null) {
+            for (var fuel : datapackFlammable) {
+                if (fuel.isTag()
+                        && ProcessingMachine.matchesTagAlias(
+                                fuel.fluidIdOrTag().substring(1), matchesFluidTag)) {
+                    return fuel;
+                }
+            }
             for (var fuel : ADDON_FLAMMABLE) {
                 if (fuel.isTag()
                         && ProcessingMachine.matchesTagAlias(
@@ -354,11 +442,15 @@ public final class PortableSprayRegistry {
         return findFlammableFuel(fluidId, matchesFluidTag) != null;
     }
 
-    /** Returns all built-in and addon flammable spray fuels in deterministic display order. */
+    /**
+     * Returns all built-in, addon, and active data-driven flammable spray fuels in deterministic
+     * display order.
+     */
     public static List<FlammableSprayFuel> allFlammableFuels() {
         var merged = new LinkedHashMap<String, FlammableSprayFuel>();
         BUILTIN_FLAMMABLE.forEach(f -> merged.put(f.id(), f));
         ADDON_FLAMMABLE.forEach(f -> merged.put(f.id(), f));
+        datapackFlammable.forEach(f -> merged.put(f.id(), f));
         return List.copyOf(merged.values());
     }
 
@@ -368,13 +460,31 @@ public final class PortableSprayRegistry {
     }
 
     /**
-     * Resolves a chemical spray agent for {@code fluidId}, checking exact fluid IDs (addon before
-     * built-in) before fluid tags and canonical built-in {@code c:}/{@code forge:} tag fallbacks.
+     * Replaces the data-driven Chemical Sprayer agent overlay loaded from {@code
+     * data/<ns>/mhera_recipes/chemical_spray/*.json} without disturbing built-in or addon agents.
+     */
+    public static synchronized void applyDatapackChemicalAgents(List<ChemicalSprayAgent> agents) {
+        if (agents == null || agents.isEmpty()) {
+            datapackChemical = List.of();
+            return;
+        }
+        datapackChemical = agents.stream().filter(Objects::nonNull).toList();
+    }
+
+    /**
+     * Resolves a chemical spray agent for {@code fluidId}, checking exact fluid IDs (datapack, then
+     * addon, then built-in) before fluid tags and canonical built-in {@code c:}/{@code forge:} tag
+     * fallbacks.
      */
     public static ChemicalSprayAgent findChemicalAgent(
             String fluidId, Predicate<String> matchesFluidTag) {
         if (fluidId == null || fluidId.isEmpty()) {
             return null;
+        }
+        for (var agent : datapackChemical) {
+            if (!agent.isTag() && agent.fluidIdOrTag().equals(fluidId)) {
+                return agent;
+            }
         }
         for (var agent : ADDON_CHEMICAL) {
             if (!agent.isTag() && agent.fluidIdOrTag().equals(fluidId)) {
@@ -387,6 +497,13 @@ public final class PortableSprayRegistry {
             }
         }
         if (matchesFluidTag != null) {
+            for (var agent : datapackChemical) {
+                if (agent.isTag()
+                        && ProcessingMachine.matchesTagAlias(
+                                agent.fluidIdOrTag().substring(1), matchesFluidTag)) {
+                    return agent;
+                }
+            }
             for (var agent : ADDON_CHEMICAL) {
                 if (agent.isTag()
                         && ProcessingMachine.matchesTagAlias(
@@ -408,11 +525,15 @@ public final class PortableSprayRegistry {
         return findChemicalAgent(fluidId, matchesFluidTag) != null;
     }
 
-    /** Returns all built-in and addon chemical spray agents in deterministic display order. */
+    /**
+     * Returns all built-in, addon, and active data-driven chemical spray agents in deterministic
+     * display order.
+     */
     public static List<ChemicalSprayAgent> allChemicalAgents() {
         var merged = new LinkedHashMap<String, ChemicalSprayAgent>();
         BUILTIN_CHEMICAL.forEach(a -> merged.put(a.id(), a));
         ADDON_CHEMICAL.forEach(a -> merged.put(a.id(), a));
+        datapackChemical.forEach(a -> merged.put(a.id(), a));
         return List.copyOf(merged.values());
     }
 
@@ -474,6 +595,12 @@ public final class PortableSprayRegistry {
         BUILTIN_ALKALI_CORRODIBLE_ARMOR.forEach(ref -> merged.put(ref, ref));
         ADDON_ALKALI_CORRODIBLE_ARMOR.forEach(ref -> merged.put(ref, ref));
         return List.copyOf(merged.values());
+    }
+
+    /** Clears data-driven spray overlays; intended strictly for isolated unit tests. */
+    public static synchronized void clearDatapackForTest() {
+        datapackFlammable = List.of();
+        datapackChemical = List.of();
     }
 
     /** Clears addon spray registrations; intended strictly for isolated unit tests. */

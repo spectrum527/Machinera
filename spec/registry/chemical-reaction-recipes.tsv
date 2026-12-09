@@ -1,22 +1,36 @@
-id	fluid_inputs	item_inputs	fluid_outputs	item_outputs	duration	energy_per_tick
-mhera:chemical_reaction/cobblestone	minecraft:water@100,minecraft:lava@2			minecraft:cobblestone@1	40	4
-mhera:chemical_reaction/stone	minecraft:water@100,minecraft:lava@4			minecraft:stone@1	40	4
-mhera:chemical_reaction/obsidian	minecraft:water@200,minecraft:lava@200			minecraft:obsidian@1	60	8
-mhera:chemical_reaction/magma_block	minecraft:water@50,minecraft:lava@200	#forge:cobblestone@1		minecraft:magma_block@1	60	8
-mhera:chemical_reaction/stone_dust	minecraft:water@2,minecraft:lava@2			mhera:stone_dust@1	40	4
-mhera:chemical_reaction/distilled_water_synthesis	mhera:hydrogen@200,mhera:oxygen@100		mhera:distilled_water@200		100	8
-mhera:chemical_reaction/steam_synthesis	mhera:hydrogen@200,mhera:oxygen@100		mhera:steam@400		100	8
-mhera:chemical_reaction/lava_quench_steam	minecraft:water@500,minecraft:lava@100		mhera:steam@1000	mhera:obsidian_dust@1	100	8
-mhera:chemical_reaction/vulcanized_rubber	mhera:creosote@200	mhera:resin@1,#forge:dusts/sulfur@1		mhera:rubber@4	120	8
-mhera:chemical_reaction/construction_foam_slurry	minecraft:water@1000	mhera:stone_dust@2,#forge:dusts/clay@2,#forge:sand@2	mhera:construction_foam@1000	mhera:slag@1	120	8
-mhera:chemical_reaction/cold_coolant	minecraft:water@1000	#forge:dusts/lapis@4,minecraft:snowball@4	mhera:coolant@1000		120	8
-mhera:chemical_reaction/wet_clay	minecraft:water@250	#forge:sand@2,#forge:gravel@2,minecraft:dirt@2,mhera:stone_dust@1		minecraft:clay_ball@4	120	8
-mhera:chemical_reaction/fertilizer_blend	mhera:biomass@250	minecraft:bone_meal@2,mhera:ashes@1	minecraft:water@100	mhera:fertilizer@4	120	8
-mhera:chemical_reaction/weed_ex_solution	minecraft:water@500	mhera:grin_powder@2,#forge:dusts/sulfur@1	mhera:weed_ex@500		120	8
-mhera:chemical_reaction/wet_gunpowder	minecraft:water@100	#forge:dusts/coal@2,#forge:dusts/sulfur@1,#forge:dusts/redstone@1		minecraft:gunpowder@3	120	8
-mhera:chemical_reaction/heavy_water_enrichment	mhera:distilled_water@1000,mhera:hydrogen@200		mhera:heavy_water@100,mhera:hot_water@500		200	16
-mhera:chemical_reaction/pahoehoe_cracking	mhera:pahoehoe_lava@200,mhera:distilled_water@200		mhera:superheated_steam@400	minecraft:obsidian@1,mhera:sulfur_dust@1	160	16
-mhera:chemical_reaction/catalytic_biogas_cracking	mhera:biomass@400,mhera:steam@200,mhera:oxygen@100	#forge:dusts/coal@1	mhera:biogas@800,mhera:hot_water@200,mhera:creosote@100	mhera:fertilizer@1	180	16
-mhera:chemical_reaction/slag_leaching	mhera:distilled_water@500,mhera:oxygen@100	mhera:slag@2,mhera:stone_dust@2,#forge:dusts/coal@1,#forge:dusts/sulfur@1,#forge:sand@1		mhera:iron_dust@1,mhera:copper_dust@1,mhera:tin_dust@1,mhera:lead_dust@1,mhera:small_gold_dust@1,mhera:silicon_dioxide_dust@1	200	16
-mhera:chemical_reaction/mineral_brine_from_salt	minecraft:water@250	#forge:dusts/salt@1	mhera:brine@250		40	4
-mhera:chemical_reaction/mineral_brine_from_salt_block	minecraft:water@1000	mhera:mineral_salt_block@1	mhera:brine@1000		120	8
+id	fluid_inputs	item_inputs	fluid_outputs	item_outputs	duration	energy_per_tick	heat_tier
+mhera:chemical_reaction/cobblestone	minecraft:water@100,minecraft:lava@2			minecraft:cobblestone@1	40	4	none
+mhera:chemical_reaction/stone	minecraft:water@100,minecraft:lava@4			minecraft:stone@1	40	4	none
+mhera:chemical_reaction/obsidian	minecraft:water@200,minecraft:lava@200			minecraft:obsidian@1	60	8	none
+mhera:chemical_reaction/magma_block	minecraft:water@50,minecraft:lava@200	#forge:cobblestone@1		minecraft:magma_block@1	60	8	none
+mhera:chemical_reaction/stone_dust	minecraft:water@2,minecraft:lava@2			mhera:stone_dust@1	40	4	none
+mhera:chemical_reaction/distilled_water_synthesis	mhera:hydrogen@200,mhera:oxygen@100		mhera:distilled_water@200		100	8	none
+mhera:chemical_reaction/steam_synthesis	mhera:hydrogen@200,mhera:oxygen@100		mhera:steam@400		100	8	none
+mhera:chemical_reaction/lava_quench_steam	minecraft:water@500,minecraft:lava@100		mhera:steam@1000	mhera:obsidian_dust@1	100	8	none
+mhera:chemical_reaction/vulcanized_rubber	mhera:creosote@200	mhera:resin@2,#forge:dusts/sulfur@1		mhera:rubber@8	120	8	low
+mhera:chemical_reaction/construction_foam_slurry	minecraft:water@1000	mhera:stone_dust@2,#forge:dusts/clay@2,#forge:sand@2	mhera:construction_foam@1000	mhera:slag@1	120	8	none
+mhera:chemical_reaction/cold_coolant	minecraft:water@1000	#forge:dusts/lapis@4,minecraft:snowball@4	mhera:coolant@1000		120	8	none
+mhera:chemical_reaction/wet_clay	minecraft:water@250	#forge:sand@2,#forge:gravel@2,minecraft:dirt@2,mhera:stone_dust@1		minecraft:clay_ball@4	120	8	none
+mhera:chemical_reaction/fertilizer_blend	mhera:biomass@250	minecraft:bone_meal@2,mhera:ashes@1	minecraft:water@100	mhera:fertilizer@4	120	8	none
+mhera:chemical_reaction/fertilizer_slurry	minecraft:water@1000	#forge:fertilizers@4	mhera:fertilizer_slurry@1000		100	8	none
+mhera:chemical_reaction/organic_herbicide_solution	minecraft:water@500	mhera:organic_toxic_powder@2,#forge:dusts/sulfur@1	mhera:organic_herbicide@500		120	8	none
+mhera:chemical_reaction/wet_gunpowder	minecraft:water@100	#forge:dusts/coal@2,#forge:dusts/sulfur@1,#forge:dusts/redstone@1		minecraft:gunpowder@3	120	8	none
+mhera:chemical_reaction/heavy_water_enrichment	mhera:distilled_water@1000,mhera:hydrogen@200		mhera:heavy_water@100,mhera:hot_water@500		200	16	medium
+mhera:chemical_reaction/pahoehoe_cracking	mhera:pahoehoe_lava@400,mhera:distilled_water@400		mhera:superheated_steam@3600	minecraft:obsidian@1,mhera:sulfur_dust@2	100	8	none
+mhera:chemical_reaction/catalytic_biogas_cracking	mhera:biomass@100,mhera:steam@400	#forge:dusts/coal@2	mhera:biogas@3800,mhera:hot_water@200,mhera:creosote@400	mhera:fertilizer@2	120	16	high
+mhera:chemical_reaction/slag_leaching	mhera:distilled_water@500,mhera:oxygen@100	mhera:slag@2,mhera:stone_dust@2,#forge:dusts/coal@1,#forge:dusts/sulfur@1,#forge:sand@1		mhera:iron_dust@1,mhera:copper_dust@1,mhera:tin_dust@1,mhera:lead_dust@1,mhera:small_gold_dust@1,mhera:silicon_dioxide_dust@1	200	16	medium
+mhera:chemical_reaction/mineral_brine_from_salt	minecraft:water@250	#forge:dusts/salt@1	mhera:brine@250		40	4	none
+mhera:chemical_reaction/mineral_brine_from_salt_block	minecraft:water@1000	mhera:mineral_salt_block@1	mhera:brine@1000		120	8	none
+mhera:chemical_reaction/sodium_chlorate_synthesis	mhera:chlorine@300,mhera:sodium_hydroxide@600		mhera:sodium_chloride_solution@500,mhera:sodium_chlorate_solution@100		160	8	medium
+mhera:chemical_reaction/alkali_lithium_leaching	mhera:sodium_hydroxide@400	#forge:dusts/clay@2,mhera:stone_dust@2	mhera:hot_water@200	mhera:small_lithium_dust@3,mhera:silicon_dioxide_dust@2	140	8	low
+mhera:chemical_reaction/alkali_biomass_extraction	minecraft:water@1000,mhera:sodium_hydroxide@200	mhera:plant_ball@1	mhera:biomass@1250,mhera:fertilizer_slurry@400		100	8	low
+mhera:chemical_reaction/hydrothermal_quartz_growth	mhera:sodium_hydroxide@500	mhera:silicon_dioxide_dust@4,#forge:sand@2	minecraft:water@250	minecraft:quartz@4	160	8	low
+mhera:chemical_reaction/alkali_softened_coolant	minecraft:water@2000,mhera:sodium_hydroxide@100	#forge:dusts/lapis@2	mhera:coolant@2000		100	8	low
+mhera:chemical_reaction/chlorine_precious_refining	mhera:chlorine@200,mhera:sodium_chloride_solution@200	mhera:crushed_gold@2	mhera:hot_water@200	mhera:purified_gold@3,mhera:small_silver_dust@2	160	8	medium
+mhera:chemical_reaction/creosote_coal_gasification	mhera:creosote@1000,mhera:steam@1000	#forge:dusts/coal@2	mhera:biogas@2200,mhera:hot_water@200	mhera:ashes@1	120	8	medium
+mhera:chemical_reaction/hydrodesulfurization_coking	mhera:creosote@400,mhera:hydrogen@100	#forge:dusts/coal@2	mhera:hot_water@100	mhera:coke@4,mhera:sulfur_dust@1	100	8	medium
+mhera:chemical_reaction/chlorinated_carbon_fibre	mhera:creosote@200,mhera:chlorine@100	#forge:dusts/coal@4	mhera:hot_water@100	mhera:carbon_fibre@2	140	8	medium
+mhera:chemical_reaction/chlorate_industrial_tnt	mhera:sodium_chlorate_solution@200	#forge:dusts/coal@2,#forge:dusts/sulfur@2,#forge:sand@4,minecraft:flint@2	mhera:sodium_chloride_solution@200	mhera:itnt@4	120	8	high
+mhera:chemical_reaction/biogas_steam_reforming_hydrogen	mhera:steam@500,mhera:biogas@250		mhera:hydrogen@1000,mhera:hot_water@200		100	8	high
+mhera:chemical_reaction/deep_heavy_water_enrichment	mhera:distilled_water@1000,mhera:hydrogen@400,mhera:steam@200		mhera:heavy_water@250,mhera:hot_water@600		200	16	high
+mhera:chemical_reaction/molten_salt_iridium_extraction	mhera:chlorine@300,mhera:heavy_water@300,mhera:pahoehoe_lava@200	mhera:slag@4,mhera:crushed_uranium@2,#forge:dusts/diamond@1,#forge:dusts/sulfur@2,#forge:dusts/obsidian@2	mhera:superheated_steam@400	mhera:iridium_shard@1,mhera:lead_dust@2,mhera:iron_dust@2	300	16	high

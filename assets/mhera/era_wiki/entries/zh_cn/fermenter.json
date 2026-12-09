@@ -67,7 +67,8 @@
           "type": "bullets",
           "items": [
             "每 20 mB 生物质仅耗 800 HU 即可产出 400 mB 沼气，送入 §<link;mhera:semifluid_generator#overview;半流质发电机> 可发 6,400 EU，或送入 §<link;mhera:fluid_heat_generator#overview;流体加热机> 释放 16,000 HU（足以自持加热并富余大量净能源）。",
-            "请及时取走输出槽内的 §<item;mhera:fertilizer>，若第 25 批结算时肥料槽已满，发酵机将暂停工作。"
+            "请及时取走输出槽内的 §<item;mhera:fertilizer>，若第 25 批结算时肥料槽已满，发酵机将暂停工作。",
+            "安装冒险纪元后，发酵机还支持发酵有机魔力流体：每 1,000 HU 将 100 mB 有机魔力流体转化为 400 mB 沼气，每 4 批副产 1 份§<item;mhera:fertilizer>。"
           ]
         }
       ]

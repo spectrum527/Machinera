@@ -17,7 +17,6 @@ final class CellCrafting {
         WATER("minecraft:water"),
         LAVA("minecraft:lava"),
         COOLANT("mhera:coolant"),
-        WEED_EX("mhera:weed_ex"),
         BIND_WATER("minecraft:water"),
         RECOVER("");
 

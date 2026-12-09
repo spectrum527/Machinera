@@ -1,12 +1,15 @@
 package com.machinera.mhera.content;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 
 /**
  * Platform-neutral recipe definition for the Chemical Reaction Pool ({@code
- * mhera:chemical_reaction_pool}). Supports up to 3 input/output fluids and up to 6 input/output
- * items so identical inputs can target different user-selected outputs.
+ * mhera:chemical_reaction_pool}) and Heated Chemical Reaction Pool ({@code
+ * mhera:heated_chemical_reaction_pool}). Supports up to 3 input/output fluids, up to 6 input/output
+ * items, optional {@code required_mod}/{@code required_mods} presence guards, and an optional
+ * {@link HeatTier} selecting between ambient and heated machines.
  */
 public record ChemicalReactionRecipe(
         String id,
@@ -15,12 +18,59 @@ public record ChemicalReactionRecipe(
         List<FluidAmount> fluidOutputs,
         List<ItemOutput> itemOutputs,
         int duration,
-        int energyPerTick) {
+        int energyPerTick,
+        List<String> requiredMods,
+        HeatTier heatTier) {
     /** Maximum fluid slots supported with the Fluid Tank Expansion Upgrade installed. */
     public static final int MAX_FLUID_SLOTS = 3;
 
     /** Maximum item slots supported with the Item Tray Upgrade installed. */
     public static final int MAX_ITEM_SLOTS = 6;
+
+    /** Backward-compatible 7-argument constructor with no mod requirements and ambient heat. */
+    public ChemicalReactionRecipe(
+            String id,
+            List<FluidAmount> fluidInputs,
+            List<ItemIngredient> itemInputs,
+            List<FluidAmount> fluidOutputs,
+            List<ItemOutput> itemOutputs,
+            int duration,
+            int energyPerTick) {
+        this(
+                id,
+                fluidInputs,
+                itemInputs,
+                fluidOutputs,
+                itemOutputs,
+                duration,
+                energyPerTick,
+                List.of(),
+                HeatTier.NONE);
+    }
+
+    /**
+     * Backward-compatible 8-argument constructor with optional mod requirements and ambient heat.
+     */
+    public ChemicalReactionRecipe(
+            String id,
+            List<FluidAmount> fluidInputs,
+            List<ItemIngredient> itemInputs,
+            List<FluidAmount> fluidOutputs,
+            List<ItemOutput> itemOutputs,
+            int duration,
+            int energyPerTick,
+            List<String> requiredMods) {
+        this(
+                id,
+                fluidInputs,
+                itemInputs,
+                fluidOutputs,
+                itemOutputs,
+                duration,
+                energyPerTick,
+                requiredMods,
+                HeatTier.NONE);
+    }
 
     /** Validates recipe bounds and copies all ingredient/output lists defensively. */
     public ChemicalReactionRecipe {
@@ -32,6 +82,18 @@ public record ChemicalReactionRecipe(
         itemInputs = itemInputs == null ? List.of() : List.copyOf(itemInputs);
         fluidOutputs = fluidOutputs == null ? List.of() : List.copyOf(fluidOutputs);
         itemOutputs = itemOutputs == null ? List.of() : List.copyOf(itemOutputs);
+        if (requiredMods == null || requiredMods.isEmpty()) {
+            requiredMods = List.of();
+        } else {
+            var uniqueMods = new LinkedHashSet<String>();
+            for (String mod : requiredMods) {
+                if (mod != null && !mod.isBlank()) {
+                    uniqueMods.add(mod.trim());
+                }
+            }
+            requiredMods = List.copyOf(uniqueMods);
+        }
+        heatTier = heatTier == null ? HeatTier.NONE : heatTier;
         if (fluidInputs.size() > MAX_FLUID_SLOTS || fluidOutputs.size() > MAX_FLUID_SLOTS) {
             throw new IllegalArgumentException(
                     "Recipe " + id + " exceeds maximum fluid slots (" + MAX_FLUID_SLOTS + ")");
@@ -51,6 +113,16 @@ public record ChemicalReactionRecipe(
         }
     }
 
+    /** Whether this recipe requires the Heated Chemical Reaction Pool. */
+    public boolean isHeated() {
+        return heatTier.isHeated();
+    }
+
+    /** Total per-tick EU draw including the recipe's heat-tier heating load. */
+    public int effectiveEnergyPerTick() {
+        return energyPerTick + heatTier.heatingEnergyPerTick();
+    }
+
     /** Whether this recipe requires the Fluid Tank Expansion Upgrade (more than 2 fluid lanes). */
     public boolean requiresFluidExpansion() {
         return fluidInputs.size() > ChemicalPoolLogic.BASE_FLUID_SLOTS
@@ -63,9 +135,9 @@ public record ChemicalReactionRecipe(
                 || itemOutputs.size() > ChemicalPoolLogic.BASE_ITEM_SLOTS;
     }
 
-    /** Total EU required for one un-upgraded execution. */
+    /** Total EU required for one un-upgraded execution including heating load. */
     public int totalEnergy() {
-        return duration * energyPerTick;
+        return duration * effectiveEnergyPerTick();
     }
 
     /** Canonical fluid identifier paired with a positive millibucket amount. */

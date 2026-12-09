@@ -9,11 +9,20 @@ import java.util.function.BiPredicate;
  * mhera:chemical_reaction_pool}).
  */
 public final class ChemicalPoolLogic {
-    /** Default EU storage buffer before Energy Storage Upgrades. */
+    /** Default EU storage buffer for the standard pool before Energy Storage Upgrades. */
     public static final int BASE_CAPACITY_EU = 16_000;
 
-    /** Default voltage tier (LV = 32 EU/t). */
+    /** Default voltage tier for the standard pool (LV = 32 EU/t). */
     public static final int BASE_TIER = 1;
+
+    /**
+     * Default EU storage buffer for the Heated Chemical Reaction Pool before Energy Storage
+     * Upgrades.
+     */
+    public static final int HEATED_BASE_CAPACITY_EU = 32_000;
+
+    /** Default voltage tier for the Heated Chemical Reaction Pool (MV = 128 EU/t). */
+    public static final int HEATED_BASE_TIER = 2;
 
     /** Default per-tick EU draw when a recipe omits an explicit value. */
     public static final int BASE_ENERGY_PER_TICK = 8;
@@ -55,6 +64,33 @@ public final class ChemicalPoolLogic {
     public static final String MAGNETIC_STIRRING_UPGRADE = "mhera:magnetic_stirring_upgrade";
 
     private ChemicalPoolLogic() {}
+
+    /** Base EU buffer capacity before Energy Storage Upgrades. */
+    public static int baseCapacity(boolean heated) {
+        return heated ? HEATED_BASE_CAPACITY_EU : BASE_CAPACITY_EU;
+    }
+
+    /** Base voltage tier before Transformer Upgrades. */
+    public static int baseTier(boolean heated) {
+        return heated ? HEATED_BASE_TIER : BASE_TIER;
+    }
+
+    /**
+     * Resolves the highest active {@link HeatTier} across running or selected recipes for the
+     * Heated Chemical Reaction Pool (always {@link HeatTier#NONE} for the standard pool).
+     */
+    public static HeatTier highestHeatTier(boolean heated, HeatTier... tiers) {
+        if (!heated || tiers == null) {
+            return HeatTier.NONE;
+        }
+        HeatTier max = HeatTier.NONE;
+        for (HeatTier tier : tiers) {
+            if (tier != null && tier.level() > max.level()) {
+                max = tier;
+            }
+        }
+        return max;
+    }
 
     /** Whether {@code itemId} is one of the four dedicated Chemical Reaction Pool upgrades. */
     public static boolean isDedicatedUpgrade(String itemId) {

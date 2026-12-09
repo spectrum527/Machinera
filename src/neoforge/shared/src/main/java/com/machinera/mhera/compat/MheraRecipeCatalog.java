@@ -1,7 +1,10 @@
 package com.machinera.mhera.compat;
 
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.ElectricalTooltipCatalog;
 import com.machinera.mhera.content.FluidFuelRegistry;
+import com.machinera.mhera.content.FluidSpreaderLogic;
+import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.RecyclerRules;
 import com.machinera.mhera.content.ThermalProcessRegistry;
@@ -35,8 +38,10 @@ final class MheraRecipeCatalog {
         MASS_FABRICATOR,
         UU_ASSEMBLY,
         CHEMICAL_REACTION_POOL,
+        HEATED_CHEMICAL_REACTION_POOL,
         SEMIFLUID_GENERATOR,
-        FLUID_HEAT_GENERATOR
+        FLUID_HEAT_GENERATOR,
+        CHEMICAL_SPRAY
     }
 
     record CategorySpec(
@@ -176,6 +181,11 @@ final class MheraRecipeCatalog {
                             List.of("mhera:chemical_reaction_pool"),
                             SourceKind.CHEMICAL_REACTION_POOL),
                     blockCategory(
+                            "heated_chemical_reaction_pool",
+                            "heated_chemical_reaction_pool",
+                            List.of("mhera:heated_chemical_reaction_pool"),
+                            SourceKind.HEATED_CHEMICAL_REACTION_POOL),
+                    blockCategory(
                             "semifluid_generator",
                             "semifluid_generator",
                             List.of("mhera:semifluid_generator"),
@@ -184,7 +194,12 @@ final class MheraRecipeCatalog {
                             "fluid_heat_generator",
                             "fluid_heat_generator",
                             List.of("mhera:fluid_heat_generator"),
-                            SourceKind.FLUID_HEAT_GENERATOR));
+                            SourceKind.FLUID_HEAT_GENERATOR),
+                    category(
+                            "chemical_spray",
+                            "mhera:fluid_spreader",
+                            List.of("mhera:fluid_spreader", "mhera:chemical_sprayer"),
+                            SourceKind.CHEMICAL_SPRAY));
 
     private MheraRecipeCatalog() {}
 
@@ -226,9 +241,11 @@ final class MheraRecipeCatalog {
             case FERMENTER -> fermenterRecipes();
             case MASS_FABRICATOR -> massFabricatorRecipes();
             case UU_ASSEMBLY -> uuAssemblyRecipes();
-            case CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache);
+            case CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache, false);
+            case HEATED_CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache, true);
             case SEMIFLUID_GENERATOR -> semifluidGeneratorRecipes();
             case FLUID_HEAT_GENERATOR -> fluidHeatGeneratorRecipes();
+            case CHEMICAL_SPRAY -> chemicalSprayRecipes();
         };
     }
 
@@ -432,7 +449,7 @@ final class MheraRecipeCatalog {
             if (entry.hasTertiary()) {
                 addFluidIfRegistered(fluidOut, entry.tertiaryFluid(), entry.tertiaryMb());
             }
-            if (!fluidIn.isEmpty() && !fluidOut.isEmpty()) {
+            if (!fluidIn.isEmpty() && fluidOut.size() == entry.outputCount()) {
                 int euPerTick = entry.energyPerTick() > 0 ? entry.energyPerTick() : 32;
                 int duration = entry.durationTicks() > 0 ? entry.durationTicks() : 200;
                 String note = euPerTick + " EU/t · " + duration + "t";
@@ -604,6 +621,49 @@ final class MheraRecipeCatalog {
         return result;
     }
 
+    private static List<MachineRecipe> chemicalSprayRecipes() {
+        var result = new ArrayList<MachineRecipe>();
+        int idx = 0;
+        for (var agent : PortableSprayRegistry.allChemicalAgents()) {
+            if (agent.isTag()) continue;
+            var fluids = new ArrayList<FluidAmount>();
+            addFluidIfRegistered(fluids, agent.fluidIdOrTag(), 1000);
+            if (fluids.isEmpty()) continue;
+            boolean gas =
+                    FluidSpreaderLogic.isGasAgent(
+                            agent, () -> WorkshopPlatform.isGaseousFluid(agent.fluidIdOrTag()));
+            String dmg;
+            if (agent.physicalDamage() > 0.0f && agent.magicDamage() > 0.0f) {
+                dmg =
+                        ElectricalTooltipCatalog.formatDecimal(agent.physicalDamage())
+                                + "+"
+                                + ElectricalTooltipCatalog.formatDecimal(agent.magicDamage());
+            } else {
+                float total = agent.physicalDamage() + agent.magicDamage();
+                dmg = ElectricalTooltipCatalog.formatDecimal(total);
+            }
+            int spreaderMb = FluidSpreaderLogic.fluidMbPerTick(agent);
+            String note =
+                    (gas ? "Gas" : "Liq")
+                            + " · "
+                            + dmg
+                            + " · "
+                            + spreaderMb
+                            + "/"
+                            + agent.mbPerTick()
+                            + " mB/t";
+            result.add(
+                    new MachineRecipe(
+                            "chemical_spray_" + (idx++),
+                            List.of(),
+                            List.copyOf(fluids),
+                            List.of(),
+                            List.of(),
+                            note));
+        }
+        return result;
+    }
+
     private static List<MachineRecipe> uuAssemblyRecipes() {
         var result = new ArrayList<MachineRecipe>();
         int idx = 0;
@@ -627,10 +687,12 @@ final class MheraRecipeCatalog {
         return result;
     }
 
-    private static List<MachineRecipe> chemicalPoolRecipes(Map<String, List<Item>> tagCache) {
+    private static List<MachineRecipe> chemicalPoolRecipes(
+            Map<String, List<Item>> tagCache, boolean heated) {
         var result = new ArrayList<MachineRecipe>();
         int idx = 0;
-        for (var recipe : ChemicalReactionRecipes.all()) {
+        String prefix = heated ? "heated_chemical_reaction_pool_" : "chemical_reaction_pool_";
+        for (var recipe : ChemicalReactionRecipes.all(heated)) {
             var itemInputs = new ArrayList<ItemInput>();
             boolean valid = true;
             for (var in : recipe.itemInputs()) {
@@ -646,25 +708,39 @@ final class MheraRecipeCatalog {
             for (var fl : recipe.fluidInputs()) {
                 addFluidIfRegistered(fluidInputs, fl.fluidId(), fl.amountMb());
             }
+            if (fluidInputs.size() != recipe.fluidInputs().size()) continue;
             var itemOutputs = new ArrayList<ItemStack>();
             for (var out : recipe.itemOutputs()) {
                 var stack = WorkshopPlatform.itemStack(out.itemId(), out.count());
                 if (!stack.isEmpty()) itemOutputs.add(stack);
             }
+            if (itemOutputs.size() != recipe.itemOutputs().size()) continue;
             var fluidOutputs = new ArrayList<FluidAmount>();
             for (var fl : recipe.fluidOutputs()) {
                 addFluidIfRegistered(fluidOutputs, fl.fluidId(), fl.amountMb());
             }
+            if (fluidOutputs.size() != recipe.fluidOutputs().size()) continue;
             if ((itemInputs.isEmpty() && fluidInputs.isEmpty())
                     || (itemOutputs.isEmpty() && fluidOutputs.isEmpty())) {
                 continue;
             }
-            String note = recipe.energyPerTick() + " EU/t · " + recipe.duration() + "t";
+            String note =
+                    (heated
+                                    ? "["
+                                            + recipe.heatTier()
+                                                    .id()
+                                                    .toUpperCase(java.util.Locale.ROOT)
+                                            + "] "
+                                    : "")
+                            + recipe.effectiveEnergyPerTick()
+                            + " EU/t · "
+                            + recipe.duration()
+                            + "t";
             if (recipe.requiresFluidExpansion()) note += " [3L]";
             if (recipe.requiresItemTray()) note += " [6I]";
             result.add(
                     new MachineRecipe(
-                            "chemical_reaction_pool_" + (idx++),
+                            prefix + (idx++),
                             List.copyOf(itemInputs),
                             List.copyOf(fluidInputs),
                             List.copyOf(itemOutputs),

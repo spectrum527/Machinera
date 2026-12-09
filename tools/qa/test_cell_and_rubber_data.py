@@ -86,7 +86,7 @@ class CellAndRubberDataTest(unittest.TestCase):
                 coolant_tag = read(data, ("tags/items/" if forge else "tags/item/") + coolant_tag_name.removeprefix("mhera:"))
                 coolant_ids = [entry if isinstance(entry, str) else entry["id"] for entry in coolant_tag["values"]]
                 self.assertIn("mhera:coolant_cell", coolant_ids)
-                for recipe, consumed in [("classic/bio_cell", "empty"), ("world/hydration_cell", "bind_water"), ("classic/heavy_water_bucket", "water"), ("classic/weed_ex_bucket", "weed_ex")]:
+                for recipe, consumed in [("classic/bio_cell", "empty"), ("world/hydration_cell", "bind_water"), ("classic/heavy_water_bucket", "water")]:
                     self.assertEqual(read(recipes, recipe)["cell_use"], consumed)
                 tag = read(data, "tags/worldgen/biome/has_rubber_trees")
                 self.assertFalse(tag["replace"])

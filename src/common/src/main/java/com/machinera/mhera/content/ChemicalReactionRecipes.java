@@ -9,6 +9,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -16,7 +17,8 @@ import java.util.regex.Pattern;
 
 /**
  * Authoritative registry of Chemical Reaction Pool recipes, initialized from the packaged {@code
- * chemical-reaction-recipes.tsv} specification and overlayable at runtime by server datapacks.
+ * chemical-reaction-recipes.tsv} specification and overlayable at runtime by server datapacks and
+ * bundled cross-mod data with load-time presence pruning.
  */
 public final class ChemicalReactionRecipes {
     private static final String RESOURCE =
@@ -24,6 +26,7 @@ public final class ChemicalReactionRecipes {
     private static final List<ChemicalReactionRecipe> BUILTIN = loadBuiltin();
     private static final Map<String, ChemicalReactionRecipe> ADDONS = new LinkedHashMap<>();
     private static List<ChemicalReactionRecipe> datapackOverlay = List.of();
+    private static volatile RecipePresenceFilter activeFilter;
     private static volatile List<ChemicalReactionRecipe> active = BUILTIN;
     private static volatile Map<String, ChemicalReactionRecipe> byId = index(BUILTIN);
 
@@ -33,6 +36,9 @@ public final class ChemicalReactionRecipes {
             Pattern.compile("\"item_inputs\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL);
     private static final Pattern ITEM_OUT_ARRAY =
             Pattern.compile("\"item_outputs\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL);
+    private static final Pattern REQUIRED_MODS_ARRAY =
+            Pattern.compile("\"required_mods\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL);
+    private static final Pattern QUOTED_STRING = Pattern.compile("\"([^\"]+)\"");
     private static final Pattern OBJECT_PATTERN = Pattern.compile("\\{([^}]*)\\}");
     private static final Pattern STRING_FIELD =
             Pattern.compile("\"([a-zA-Z0-9_]+)\"\\s*:\\s*\"([^\"]*)\"");
@@ -48,6 +54,30 @@ public final class ChemicalReactionRecipes {
     /** Active recipe catalog (datapack-merged when loaded on a server, built-in otherwise). */
     public static List<ChemicalReactionRecipe> all() {
         return active;
+    }
+
+    /**
+     * Active recipe catalog filtered for either the Heated ({@code true}) or standard ({@code
+     * false}) pool.
+     */
+    public static List<ChemicalReactionRecipe> all(boolean heated) {
+        var filtered = new ArrayList<ChemicalReactionRecipe>();
+        for (var recipe : active) {
+            if (recipe.isHeated() == heated) {
+                filtered.add(recipe);
+            }
+        }
+        return List.copyOf(filtered);
+    }
+
+    /** Active ambient reactions runnable in the standard Chemical Reaction Pool. */
+    public static List<ChemicalReactionRecipe> ambient() {
+        return all(false);
+    }
+
+    /** Active heated reactions runnable in the Heated Chemical Reaction Pool. */
+    public static List<ChemicalReactionRecipe> heated() {
+        return all(true);
     }
 
     /** Looks up an active recipe by qualified recipe ID, or returns {@code null}. */
@@ -104,14 +134,59 @@ public final class ChemicalReactionRecipes {
      * defaults. If {@code loaded} is empty, defaults remain active so gameplay never degrades.
      */
     public static synchronized void applyDatapack(List<ChemicalReactionRecipe> loaded) {
+        applyDatapack(loaded, activeFilter);
+    }
+
+    /**
+     * Replaces the datapack overlay and applies a one-time load-time {@link RecipePresenceFilter}
+     * snapshot so recipes referencing absent mods, fluids, items, or empty tags are pruned cleanly.
+     */
+    public static synchronized void applyDatapack(
+            List<ChemicalReactionRecipe> loaded, RecipePresenceFilter filter) {
+        activeFilter = filter;
         datapackOverlay = loaded == null || loaded.isEmpty() ? List.of() : List.copyOf(loaded);
         rebuildActive();
     }
 
     /**
-     * Restores the active recipe catalog to built-in plus addon defaults without datapack overlay.
+     * Updates the load-time presence filter and re-prunes the cached active recipe snapshot in
+     * place without disturbing built-in, addon, or datapack definitions.
+     */
+    public static synchronized void setPresenceFilter(RecipePresenceFilter filter) {
+        activeFilter = filter;
+        rebuildActive();
+    }
+
+    /**
+     * Returns whether {@code recipe} satisfies all {@code required_mod}/{@code required_mods} and
+     * fluid/item/tag presence checks under {@code filter}.
+     */
+    public static boolean matchesPresence(
+            ChemicalReactionRecipe recipe, RecipePresenceFilter filter) {
+        if (recipe == null) return false;
+        if (filter == null) return true;
+        if (!filter.allModsLoaded(recipe.requiredMods())) return false;
+        for (var fl : recipe.fluidInputs()) {
+            if (!filter.fluidExists(fl.fluidId())) return false;
+        }
+        for (var fl : recipe.fluidOutputs()) {
+            if (!filter.fluidExists(fl.fluidId())) return false;
+        }
+        for (var in : recipe.itemInputs()) {
+            if (!filter.itemOrTagPresent(in.idOrTag())) return false;
+        }
+        for (var out : recipe.itemOutputs()) {
+            if (!filter.itemExists(out.itemId())) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Restores the active recipe catalog to built-in plus addon defaults without datapack overlay
+     * or presence filter.
      */
     public static synchronized void resetToBuiltin() {
+        activeFilter = null;
         datapackOverlay = List.of();
         rebuildActive();
     }
@@ -125,14 +200,22 @@ public final class ChemicalReactionRecipes {
         for (var recipe : datapackOverlay) {
             merged.put(recipe.id(), recipe);
         }
-        var copy = List.copyOf(merged.values());
+        var filter = activeFilter;
+        var filtered = new ArrayList<ChemicalReactionRecipe>(merged.size());
+        for (var recipe : merged.values()) {
+            if (filter == null || matchesPresence(recipe, filter)) {
+                filtered.add(recipe);
+            }
+        }
+        var copy = List.copyOf(filtered);
         active = copy;
         byId = index(copy);
     }
 
     /**
-     * Parses a single datapack JSON definition into a {@link ChemicalReactionRecipe}. Throws {@link
-     * IllegalArgumentException} on malformed or out-of-bounds definitions.
+     * Parses a single datapack JSON definition into a {@link ChemicalReactionRecipe}. Supports
+     * optional {@code required_mod} (string) and {@code required_mods} (string array). Throws
+     * {@link IllegalArgumentException} on malformed or out-of-bounds definitions.
      */
     public static ChemicalReactionRecipe parseJson(String id, String json) {
         if (id == null || id.isBlank() || json == null || json.isBlank()) {
@@ -157,12 +240,34 @@ public final class ChemicalReactionRecipes {
         if (om.find()) {
             itemOut = parseItemOutputsJson(om.group(1));
         }
+        var requiredMods = new LinkedHashSet<String>();
+        Matcher rm = REQUIRED_MODS_ARRAY.matcher(json);
+        if (rm.find()) {
+            Matcher qm = QUOTED_STRING.matcher(rm.group(1));
+            while (qm.find()) {
+                String mod = qm.group(1).trim();
+                if (!mod.isEmpty()) requiredMods.add(mod);
+            }
+        }
         String top = stripArrays(json);
+        String singleMod = stringField(top, "required_mod").trim();
+        if (!singleMod.isEmpty()) {
+            requiredMods.add(singleMod);
+        }
         int duration = intField(top, "duration", 100);
         int energyPerTick =
                 intField(top, "energy_per_tick", ChemicalPoolLogic.BASE_ENERGY_PER_TICK);
+        HeatTier heatTier = HeatTier.byId(stringField(top, "heat_tier"));
         return new ChemicalReactionRecipe(
-                id, fluidIn, itemIn, fluidOut, itemOut, duration, energyPerTick);
+                id,
+                fluidIn,
+                itemIn,
+                fluidOut,
+                itemOut,
+                duration,
+                energyPerTick,
+                List.copyOf(requiredMods),
+                heatTier);
     }
 
     private static String stripArrays(String json) {
@@ -249,6 +354,7 @@ public final class ChemicalReactionRecipes {
                 if (cols.length < 7) {
                     throw new IllegalStateException("Malformed chemical reaction row: " + line);
                 }
+                HeatTier heatTier = cols.length >= 8 ? HeatTier.byId(cols[7]) : HeatTier.NONE;
                 recipes.add(
                         new ChemicalReactionRecipe(
                                 cols[0].trim(),
@@ -257,7 +363,9 @@ public final class ChemicalReactionRecipes {
                                 parseFluidList(cols[3]),
                                 parseItemOutputs(cols[4]),
                                 Integer.parseInt(cols[5].trim()),
-                                Integer.parseInt(cols[6].trim())));
+                                Integer.parseInt(cols[6].trim()),
+                                List.of(),
+                                heatTier));
             }
         } catch (IOException failure) {
             throw new IllegalStateException("Cannot read " + RESOURCE, failure);
