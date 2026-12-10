@@ -4,7 +4,7 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-**Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod that combines faithful restoration of classic IC2 core gameplay with extensive original mechanics, covering EU power networks, processing machines, pipe logistics, and nuclear technology.
+**Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod inspired by IC2 that features extensive original mechanics, covering EU power networks, processing machines, pipe logistics, and nuclear technology.
 
 ## Gallery
 
