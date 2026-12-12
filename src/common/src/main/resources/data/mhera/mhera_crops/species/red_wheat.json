@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stages": 7,
+  "tier": 6,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:redstone",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 2,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.red_wheat_crop",
+  "appearance": {
+    "reuse": "mhera:red_wheat"
+  }
+}

@@ -32,6 +32,61 @@ class BuildContractTest {
                     "\\s*(modId|versionRange|type|mandatory)\\s*=\\s*(?:\"([^\"]*)\"|(true|false))\\s*(?:#.*)?");
 
     @Test
+    void packagedCropContractsAndDataAreComplete() throws Exception {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                String root = "data/mhera/mhera_crops/";
+                assertEquals(
+                        50L,
+                        jar.stream()
+                                .filter(
+                                        e ->
+                                                e.getName().startsWith(root + "species/")
+                                                        && e.getName().endsWith(".json"))
+                                .count(),
+                        platform.target());
+                for (String resource :
+                        List.of(
+                                "traits/growth",
+                                "traits/gain",
+                                "traits/resistance",
+                                "profiles/standard",
+                                "frames/crop_stick")) {
+                    assertNotNull(
+                            jar.getJarEntry(root + resource + ".json"),
+                            platform.target() + " " + resource);
+                }
+                for (String api :
+                        List.of(
+                                "CropCatalog",
+                                "CropEngine",
+                                "CropContext",
+                                "CropRegistrar",
+                                "CropGenome")) {
+                    assertBytecodeVersion(
+                            jar,
+                            "com/machinera/mhera/api/crop/" + api + ".class",
+                            61,
+                            platform.target());
+                }
+                for (String bridge : List.of("CropFrameAccess", "CropSeedAccess", "CropAccess")) {
+                    assertNotNull(
+                            jar.getJarEntry(
+                                    "com/machinera/mhera/api/crop/minecraft/" + bridge + ".class"));
+                }
+                assertFalse(
+                        jar.stream()
+                                .anyMatch(
+                                        e ->
+                                                e.getName().startsWith("orchard/")
+                                                        || e.getName().startsWith("orchardprobe/")
+                                                        || e.getName()
+                                                                .startsWith("data/orchard/")));
+            }
+        }
+    }
+
+    @Test
     void jarsContainEntrypointMetadataAndCorrectBytecode() throws Exception {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {

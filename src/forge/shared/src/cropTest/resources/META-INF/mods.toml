@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="LGPL-3.0-only"
+
+[[mods]]
+modId="orchard"
+version="1"
+displayName="Orchard crop integration fixture"
+description="Exercises the public Machinera crop API on an isolated server."
+
+[[dependencies.orchard]]
+modId="mhera"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

@@ -56,6 +56,10 @@
             [
               "Upgrades and refilling",
               "4 slots for §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrades>; also accepts piped fluids, buckets, and fluid cells with empty container return slots"
+            ],
+            [
+              "Additional supplies",
+              "Data packs can add care items and fluids and define the dose, energy cost and effects of each treatment."
             ]
           ]
         },

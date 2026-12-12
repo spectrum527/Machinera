@@ -83,9 +83,11 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
         return switch (owner.kind) {
             case CROPMATRON ->
                     switch (slot) {
-                        case 0, 14, 15 -> isFertilizer(stack);
+                        case 0, 14, 15 -> isFertilizer(stack) || CropCare.recipe(stack) != null;
                         case 1 -> isWaterBucket(stack) || id.equals("mhera:water_cell");
-                        case 2 -> herbicideKindOf(stack) != HerbicideKind.NONE;
+                        case 2 ->
+                                herbicideKindOf(stack) != HerbicideKind.NONE
+                                        || WorldMachine.careCell(stack) != null;
                         case 13 ->
                                 isFertilizerSlurryBucket(stack)
                                         || id.equals("mhera:fertilizer_slurry_cell");
@@ -181,7 +183,15 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
     }
 
     boolean store(List<ItemStack> produced) {
-        if (produced.isEmpty()) return true;
+        var store = prepareOutput(produced);
+        if (store == null) return false;
+        store.run();
+        return true;
+    }
+
+    /** Valid only for immediate settlement on the same server thread. */
+    Runnable prepareOutput(List<ItemStack> produced) {
+        if (produced.isEmpty()) return () -> {};
         var plan = new ItemStack[getContainerSize()];
         for (int slot = 0; slot < plan.length; slot++) plan[slot] = getItem(slot).copy();
         for (var stack : produced) {
@@ -202,9 +212,10 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
                     remaining -= amount;
                 }
             }
-            if (remaining > 0) return false;
+            if (remaining > 0) return null;
         }
-        for (int i = 0; i < plan.length; i++) if (output(i)) super.setItem(i, plan[i]);
-        return true;
+        return () -> {
+            for (int i = 0; i < plan.length; i++) if (output(i)) super.setItem(i, plan[i]);
+        };
     }
 }

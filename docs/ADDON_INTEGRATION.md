@@ -1,16 +1,22 @@
-# 机电纪元（Machinera / `mhera` 3.0.0）附属模组与零 Mixin 扩展接入指南
+# 机电纪元（Machinera / `mhera`）附属模组与零 Mixin 扩展接入指南
 
 > 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 3.0.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
 
 ---
 
-## 1. 版本依赖与四端编译配置
+## 作物与杂交
+
+- 用 [作物扩展 API 与数据包指南](CROP_API.md) 定义品种、性状、作物架和杂交规则，或通过 `MachineraExtensionProvider.registerCrops` 提供自己的算法。
+- 用 [作物自动化指南](CROP_AUTOMATION.md) 接入养护材料、容器、流体、收割和第三方机器。
+- [独立测试附属](../src/test/crop-addon/) 展示雨天三亲本杂交与存档恢复。请以包含作物 API 的目标平台 JAR 编译。下文的 3.0.0 依赖示例仅说明原有接口。
+
+## 1. 版本依赖与五端编译配置
 
 ### 1.1 前置版本声明
 
 在附属模组的元数据文件中声明 `mhera` 最低版本 `[3.0.0,)`（示例）：
 
-- **Forge 1.19.2 (`META-INF/mods.toml`)**：
+- **Forge 1.19.2 / 1.20.1 (`META-INF/mods.toml`)**：
   ```toml
   [[dependencies.your_mod]]
   modId = "mhera"
@@ -31,7 +37,7 @@
 
 ### 1.2 本地依赖同步工具
 
-仓库内置 [`tools/sync_mhera_libs.py`](../tools/sync_mhera_libs.py)，可将四端构建产物（`mhera-forge-1.19.2-<ver>.jar`、`mhera-neoforge-{1.21.1,26.1.2,26.2}-<ver>.jar`）一键复制到本地共享依赖目录（默认 `../Ecolera/.mhera-libs/`，支持 `--targets` 指定多个目标目录，不会删除旧版 JAR）：
+仓库内置 [`tools/sync_mhera_libs.py`](../tools/sync_mhera_libs.py)，可将五端构建产物（`mhera-forge-{1.19.2,1.20.1}-<ver>.jar`、`mhera-neoforge-{1.21.1,26.1.2,26.2}-<ver>.jar`）一键复制到本地共享依赖目录（默认 `../Ecolera/.mhera-libs/`，支持 `--targets` 指定多个目标目录，不会删除旧版 JAR）：
 
 ```bash
 python3 tools/sync_mhera_libs.py --targets ../Ecolera/.mhera-libs
@@ -84,7 +90,7 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 }
 ```
 
-> **调用时机**：四端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
+> **调用时机**：五端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
 
 ---
 

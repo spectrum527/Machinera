@@ -45,6 +45,10 @@
             [
               "Inventory slots",
               "8 output slots (0 to 7) and 1 Tier 1 battery slot (8)"
+            ],
+            [
+              "Multiple drops",
+              "The output slots must hold the entire harvest. If space runs out, the plant keeps its stage and the machine spends no energy."
             ]
           ]
         },

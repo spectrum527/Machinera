@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "stages": 3,
+  "tier": 2,
+  "seeds": [
+    "minecraft:brown_mushroom"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 0,
+    "max_light": 12
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:brown_mushroom",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.brown_mushroom_crop",
+  "appearance": {
+    "reuse": "mhera:brown_mushroom"
+  }
+}

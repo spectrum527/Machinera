@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "stage": "breeding",
+  "priority": 20,
+  "when": {
+    "type": "mhera:all",
+    "conditions": [
+      {"type": "mhera:raining"},
+      {"type": "mhera:parents", "parents": ["mhera:wheat", "mhera:reed"]}
+    ]
+  },
+  "algorithm": "mhera:fixed_cross",
+  "params": {
+    "parents": ["mhera:wheat", "mhera:reed"],
+    "offspring": "garden:rain_grain",
+    "chance": 0.25
+  }
+}

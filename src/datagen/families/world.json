@@ -171,6 +171,10 @@
       "customModel": true,
       "worldBlockOnly": true
     },
+    "crop_carrier": {
+      "customModel": true,
+      "worldBlockOnly": true
+    },
     "crop_stick": {
       "customModel": true
     },

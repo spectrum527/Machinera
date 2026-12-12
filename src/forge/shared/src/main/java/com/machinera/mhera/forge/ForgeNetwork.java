@@ -132,4 +132,19 @@ public final class ForgeNetwork implements MessageChannel.Transport {
         }
         return host;
     }
+
+    void syncCrops(net.minecraftforge.event.OnDatapackSyncEvent event) {
+        var players =
+                event.getPlayer() == null
+                        ? event.getPlayerList().getPlayers()
+                        : java.util.List.of(event.getPlayer());
+        if (players.isEmpty()) return;
+        var channel = routes.get(com.machinera.mhera.network.CropDisplayPacket.TYPE.id());
+        if (channel == null) return;
+        var bytes = com.machinera.mhera.world.CropDisplay.encoded();
+        for (var player : players) {
+            channel.send(
+                    net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), bytes);
+        }
+    }
 }

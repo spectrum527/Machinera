@@ -283,6 +283,9 @@ final class PlayClientFixture {
         evidence.addProperty("item", itemId(stack));
         evidence.addProperty("count", stack.getCount());
         if (stack.hasTag()) evidence.addProperty("tag", stack.getTag().toString());
+        if (stack.hasTag() && stack.getTag().contains("mhera_crop_genome")) {
+            evidence.addProperty("seedName", stack.getHoverName().getString());
+        }
         return evidence;
     }
 

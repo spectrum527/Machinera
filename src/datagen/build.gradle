@@ -3,3 +3,34 @@ dependencies { implementation project(':common') }
 tasks.register('runData') {
     dependsOn project(':neoforge').childProjects.values().collect { "${it.path}:runData" }
 }
+
+// The same two JSON files work on all targets. Only the native data-pack header differs.
+def cropExamples = tasks.register('cropExamplePacks') {
+    group = 'build'
+    description = 'Build the standalone rain-grain example data packs for all supported versions.'
+}
+['1.19.2': 10, '1.20.1': 15, '1.21.1': 48, '26.1.2': [101, 1], '26.2': [107, 1]].each { mc, format ->
+    def suffix = mc.replace('.', '_')
+    def metadata = layout.buildDirectory.file("crop-metadata/${mc}/pack.mcmeta")
+    def header = tasks.register("cropExampleMetadata${suffix}") {
+        inputs.property('dataPackFormat', format)
+        outputs.file(metadata)
+        doLast {
+            def pack = [description: 'Machinera rain grain example']
+            if (format instanceof List) {
+                pack.min_format = format
+                pack.max_format = format
+            } else {
+                pack.pack_format = format
+            }
+            metadata.get().asFile.text = groovy.json.JsonOutput.toJson([pack: pack])
+        }
+    }
+    def archive = tasks.register("cropExample${suffix}", Zip) {
+        from(header)
+        from(rootProject.file('examples/crops')) { include 'data/**' }
+        archiveFileName = "mhera-rain-grain-${mc}.zip"
+        destinationDirectory = layout.buildDirectory.dir('crop-packs')
+    }
+    cropExamples.configure { dependsOn archive }
+}

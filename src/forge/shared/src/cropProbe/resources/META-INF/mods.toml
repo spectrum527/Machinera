@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[43,)"
+license="LGPL-3.0-only"
+
+[[mods]]
+modId="mhera_crop_checks"
+version="1"
+displayName="Machinera crop integration checks"
+description="Verifies crop rules and saved crops independently of the Orchard provider."
+
+[[dependencies.mhera_crop_checks]]
+modId="mhera"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

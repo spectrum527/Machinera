@@ -365,12 +365,15 @@ public final class PlayClientFixture {
                     throw new IllegalArgumentException("Invalid screenshot name");
                 shot(mc, argument + ".png");
             }
-            case "move-ui", "click-ui" -> {
+            case "move-ui", "click-ui", "scroll-ui" -> {
                 var screen = mc.screen;
                 var center = UiProbe.pointer(mc, screen, argument, mc.getWindow().getWindow());
                 if (request[0].equals("click-ui")) {
                     screen.mouseClicked(center[0], center[1], GLFW.GLFW_MOUSE_BUTTON_LEFT);
                     screen.mouseReleased(center[0], center[1], GLFW.GLFW_MOUSE_BUTTON_LEFT);
+                } else if (request[0].equals("scroll-ui")
+                        && !screen.mouseScrolled(center[0], center[1], 0, -1)) {
+                    throw new IllegalStateException("The panel did not accept a scroll event");
                 }
             }
             case "gui-scale" -> {

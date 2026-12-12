@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stages": 10,
+  "seeds": [],
+  "traits": [
+    "orchard:drought",
+    "orchard:flower"
+  ],
+  "growth": {
+    "algorithm": "mhera:fixed_points",
+    "points": 2,
+    "min_light": 0
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:wheat",
+        "count": 2
+      },
+      {
+        "item": "minecraft:apple",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 2
+  },
+  "appearance": {
+    "reuse": "mhera:wheat"
+  }
+}

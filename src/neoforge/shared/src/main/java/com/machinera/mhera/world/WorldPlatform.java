@@ -92,8 +92,12 @@ public final class WorldPlatform {
     /** Registers agriculture, terrain materials, construction and world machines. */
     public static void install(IEventBus modBus, IEventBus gameBus, boolean client) {
         PLOTS.add(registerBlock("crop_stick", props -> plot(props, null), true));
-        for (var crop : CropSpecies.values())
-            PLOTS.add(registerBlock(crop.path(), props -> plot(props, crop), false));
+        PLOTS.add(registerBlock("crop_carrier", props -> plot(props, CropLegacy.CARRIER), false));
+        for (String id : CropLegacy.IDS.stream().sorted().toList()) {
+            String path = id.substring("mhera:".length()) + "_crop";
+            PLOTS.add(registerBlock(path, props -> plot(props, id), false));
+        }
+        CropReload.install(gameBus);
         DEVICES.addAll(
                 java.util.Arrays.stream(WorldMachineBlock.Kind.values())
                         .map(
@@ -173,7 +177,7 @@ public final class WorldPlatform {
         }
     }
 
-    private static Block plot(Block.Properties props, CropSpecies species) {
+    private static Block plot(Block.Properties props, String species) {
         return new CropBlock(
                 WorldNative.noCollision(props)
                         .noOcclusion()
