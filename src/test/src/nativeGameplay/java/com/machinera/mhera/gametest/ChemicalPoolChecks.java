@@ -403,7 +403,7 @@ final class ChemicalPoolChecks {
                 level, E_POOL_GLASS, Direction.UP, fluidStack("mhera:coolant", 250), false);
         glassMenu.getSlot(0).set(new ItemStack(item("mhera:reinforced_glass"), 6));
         glassMenu.getSlot(1).set(new ItemStack(Items.GLOWSTONE_DUST, 2));
-        glassMenu.getSlot(2).set(new ItemStack(item("ecera:sunnarium_part"), 1));
+        glassMenu.getSlot(2).set(new ItemStack(item("ecera:irradiant_uranium"), 1));
         selectRecipe(
                 level,
                 player,
