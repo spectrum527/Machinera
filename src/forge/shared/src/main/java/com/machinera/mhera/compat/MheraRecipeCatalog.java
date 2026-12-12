@@ -9,6 +9,7 @@ import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.RecyclerRules;
 import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UuValues;
+import com.machinera.mhera.industrial.ContainerFillingProvider;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,6 +31,7 @@ final class MheraRecipeCatalog {
         PROCESSING,
         WORKSHOP,
         CANNER_ENRICH,
+        FLUID_BOTTLER,
         COKE_KILN,
         RECYCLER,
         ELECTROLYZER,
@@ -139,6 +141,11 @@ final class MheraRecipeCatalog {
                             List.of("mhera:canner"),
                             SourceKind.CANNER_ENRICH),
                     blockCategory(
+                            "fluid_bottler",
+                            "fluid_bottler",
+                            List.of("mhera:fluid_bottler", "mhera:canner"),
+                            SourceKind.FLUID_BOTTLER),
+                    blockCategory(
                             "coke_kiln",
                             "coke_kiln",
                             List.of("mhera:coke_kiln"),
@@ -234,6 +241,7 @@ final class MheraRecipeCatalog {
             case PROCESSING -> processingRecipes(category.id(), tagCache);
             case WORKSHOP -> workshopRecipes(category.id(), tagCache);
             case CANNER_ENRICH -> cannerEnrichRecipes(tagCache);
+            case FLUID_BOTTLER -> bottlingRecipes();
             case COKE_KILN -> cokeKilnRecipes(tagCache);
             case RECYCLER -> recyclerRecipes(tagCache);
             case ELECTROLYZER -> electrolyzerRecipes();
@@ -327,6 +335,39 @@ final class MheraRecipeCatalog {
                             note));
         }
         return result;
+    }
+
+    private static List<MachineRecipe> bottlingRecipes() {
+        var recipes = new ArrayList<MachineRecipe>();
+        for (var mapping : ContainerFillingProvider.mappings()) {
+            var empty = WorkshopPlatform.itemStack(mapping.empty(), 1);
+            var filled = WorkshopPlatform.itemStack(mapping.filled(), 1);
+            if (empty.isEmpty()
+                    || filled.isEmpty()
+                    || WorkshopPlatform.fluid(mapping.fluid(), mapping.amountMb()).isEmpty())
+                continue;
+            var fluid = List.of(new FluidAmount(mapping.fluid(), mapping.amountMb()));
+            var key = mapping.filled().replace(':', '/');
+            recipes.add(
+                    new MachineRecipe(
+                            "fill/" + key,
+                            List.of(new ItemInput(null, 1, List.of(empty))),
+                            fluid,
+                            List.of(filled),
+                            List.of(),
+                            ""));
+            if (mapping.reversible()) {
+                recipes.add(
+                        new MachineRecipe(
+                                "drain/" + key,
+                                List.of(new ItemInput(null, 1, List.of(filled))),
+                                List.of(),
+                                List.of(empty),
+                                fluid,
+                                ""));
+            }
+        }
+        return recipes;
     }
 
     private static List<MachineRecipe> cannerEnrichRecipes(Map<String, List<Item>> tagCache) {

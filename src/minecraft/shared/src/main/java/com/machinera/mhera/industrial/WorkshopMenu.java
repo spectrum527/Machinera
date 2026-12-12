@@ -180,9 +180,13 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             }
             return slot == 0 && WorkshopInventory.acceptsSpreaderFluid(item);
         }
+        if (kind == WorkshopKind.CLASSIC_CANNER && slot < 2) {
+            return WorkshopPlans.acceptsClassicPair(item, inventory.getItem(1 - slot));
+        }
         return slot >= 2
                 || (kind != WorkshopKind.CANNER && kind != WorkshopKind.SOLID_CANNER)
-                || WorkshopPlans.acceptsCanningInput(kind, mode(), slot, item);
+                || WorkshopPlans.acceptsCanningInput(
+                        kind, mode(), slot, item, inventory.getItem(1 - slot));
     }
 
     WorkshopLayout layout() {

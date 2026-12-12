@@ -1,10 +1,10 @@
 {
-  "mhera:common": {
-    "initializer": "com.machinera.mhera.compat.MheraWthitCommonPlugin",
-    "side": "*"
-  },
-  "mhera:client": {
-    "initializer": "com.machinera.mhera.compat.MheraWthitClientPlugin",
-    "side": "client"
+  "mhera:devices": {
+    "entrypoints": {
+      "common": "com.machinera.mhera.compat.MheraWthitCommonPlugin",
+      "client": "com.machinera.mhera.compat.MheraWthitClientPlugin"
+    },
+    "side": "*",
+    "required": ["mhera"]
   }
 }
