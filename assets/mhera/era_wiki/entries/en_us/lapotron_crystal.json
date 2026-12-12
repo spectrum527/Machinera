@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 50,
   "title": "Lapotron Crystal",
-  "summary": "Rechargeable Tier 4 (EV) energy cell storing 10,000,000 EU with a 8,092 EU/t transfer limit.",
+  "summary": "Rechargeable Tier 4 energy cell storing 10,000,000 EU with a 8,092 EU/t transfer limit.",
   "icon": "mhera:lapotron_crystal",
   "tags": [
     "lapotron crystal",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:lapotron_crystal> is a rechargeable Tier 4 (EV) portable power source with a capacity of 10,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:lapotron_crystal> is a rechargeable Tier 4 portable power source with a capacity of 10,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 4 (EV)"
+              "Voltage tier 4"
             ],
             [
               "Transfer limit",

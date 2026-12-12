@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_circuit> upgrades an §<item;mhera:circuit> with four Redstone Dust, two Glowstone Dust, and two Lapis Lazuli in either symmetrical layout. It controls HV/EV storage, scanners, lasers, centrifuges, and UU-Matter machines."
+          "text": "The §<item;mhera:advanced_circuit> upgrades an §<item;mhera:circuit> with four Redstone Dust, two Glowstone Dust, and two Lapis Lazuli in either symmetrical layout. It controls tier 3 and 4 storage, scanners, lasers, centrifuges, and UU-Matter machines."
         },
         {
           "type": "table",

@@ -8,7 +8,7 @@
   "tags": [
     "quantumsuit leggings",
     "sprint boost",
-    "ev armor"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:quantum_leggings"
@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 4 (EV) / 12,000 EU/t"
+              "Voltage tier 4 / 12,000 EU/t"
             ],
             [
               "Base armor points",

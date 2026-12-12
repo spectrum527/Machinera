@@ -3,13 +3,13 @@
   "category": "energy_storage",
   "order": 70,
   "title": "HV Charge Pad",
-  "summary": "Tier 3 (HV) floor-mounted storage block (4,000,000 EU, 512 EU/p) that recharges gear carried by players standing on top.",
+  "summary": "Stores 4,000,000 EU. Voltage tier 3, max voltage 512 EU/p. Stand on the pad to recharge the gear you carry.",
   "icon": "mhera:mfe_chargepad",
   "tags": [
     "mfe_chargepad",
     "chargepad",
     "storage",
-    "hv",
+    "Voltage tier 3",
     "mfe",
     "eu"
   ],
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 3 (HV), 512 EU/p"
+              "Voltage",
+              "Voltage tier 3, max voltage 512 EU/p"
             ],
             [
               "Storage capacity",

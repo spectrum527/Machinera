@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use the §<item;mhera:cropnalyzer> on a plant to inspect its traits. Four scans reveal Growth, Gain and Resistance on a standard seed bag. Added crops can have different traits and scan counts. Scroll to see more than three rows."
+          "text": "The §<item;mhera:cropnalyzer> stores 100,000 EU and charges at 128 EU/t on tier 2. Use it on a plant to inspect its traits. Four scans reveal Growth, Gain and Resistance on a standard seed bag. Added crops can have different traits and scan counts. Scroll to see more than three rows."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 2 (MV) / 128 EU/t"
+              "Voltage tier 2 / 128 EU/t"
             ],
             [
               "Default scan cost",

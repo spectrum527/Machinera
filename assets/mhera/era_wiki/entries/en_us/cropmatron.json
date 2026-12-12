@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 90,
   "title": "Crop-Matron",
-  "summary": "Tier 1 (LV) three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control.",
+  "summary": "Three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:cropmatron",
   "tags": [
     "crop-matron",
@@ -12,7 +12,7 @@
     "fertilizer slurry",
     "sodium chlorate solution",
     "organic herbicide",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:cropmatron"
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropmatron> is a Tier 1 (LV, 32 EU/t packet limit) agricultural tending machine with a 10,000 EU buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 10 EU per care action."
+          "text": "The §<item;mhera:cropmatron> is a Tier 1 agricultural tending machine with a 10,000 EU buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 10 EU per care action."
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 1 (LV, 32 EU/t), 10,000 EU"
+              "Voltage and buffer",
+              "Voltage tier 1, max voltage 32 EU/p, 10,000 EU buffer"
             ],
             [
               "Coverage and action cost",

@@ -3,14 +3,14 @@
   "category": "ore_material_machines",
   "order": 110,
   "title": "Block Cutting Machine",
-  "summary": "Tier 2 (MV) sawing machine that slices metal blocks and obsidian into 9 plates and logs into 6 planks using tiered cutting blades.",
+  "summary": "Sawing machine that slices metal blocks and obsidian into 9 plates and logs into 6 planks using tiered cutting blades. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:block_cutter",
   "tags": [
     "block cutting machine",
     "cutting blade",
     "plates",
     "planks",
-    "mv"
+    "Voltage tier 2"
   ],
   "item_bindings": [
     "mhera:block_cutter"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:block_cutter> is a Tier 2 (MV, 128 EU/t packet limit) sawing machine operating at 32 EU/t for 500 ticks (25.0 seconds, 16,000 EU per cut). It requires a cutting blade in its auxiliary slot whose hardness rating meets or exceeds the material's hardness; installed blades do not lose durability."
+          "text": "The §<item;mhera:block_cutter> is a Tier 2 sawing machine operating at 32 EU/t for 500 ticks (25.0 seconds, 16,000 EU per cut). It requires a cutting blade in its auxiliary slot whose hardness rating meets or exceeds the material's hardness; installed blades do not lose durability."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 2 (MV, 128 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 2, max voltage 128 EU/p"
             ],
             [
               "Base consumption",

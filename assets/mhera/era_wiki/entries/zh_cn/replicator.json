@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 40,
   "title": "复制机",
-  "summary": "超高压（EV）液态UU物质复制设备，读取相邻模式存储机图样，以微升精度（1 mB = 1,000 µL）每 3 刻产出 1 件目标物品。",
+  "summary": "液态UU物质复制设备，读取相邻模式存储机图样，以微升精度（1 mB = 1,000 µL）每 3 刻产出 1 件目标物品。电压等级4，最大电压2048 EU/p。",
   "icon": "mhera:replicator",
   "tags": [
     "复制机",
     "UU物质",
     "微升",
     "铱矿石",
-    "EV"
+    "电压等级4"
   ],
   "item_bindings": [
     "mhera:replicator"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:replicator>是液态 UU 产线的成品复制设备，等级为 4 级超高压（EV，最大包 2,048 EU/t）。它读取相邻§<link;mhera:pattern_storage#overview;模式存储机>中选定的图样，从 16,000 mB 进液罐抽取液态§<item;mhera:uu_matter>，仅需 3 刻（0.15 秒，32 EU/t 共 96 EU）即可复制出 1 件目标物品。"
+          "text": "§<item;mhera:replicator>是液态 UU 产线的成品复制设备，电压等级4，最大电压2048 EU/p。它读取相邻§<link;mhera:pattern_storage#overview;模式存储机>中选定的图样，从 16,000 mB 进液罐抽取液态§<item;mhera:uu_matter>，仅需 3 刻（0.15 秒，32 EU/t 共 96 EU）即可复制出 1 件目标物品。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "4 级（EV，最大输入包 2,048 EU/t）"
+              "输入电压",
+              "电压等级4，最大电压2048 EU/p"
             ],
             [
               "工作功耗与耗时",

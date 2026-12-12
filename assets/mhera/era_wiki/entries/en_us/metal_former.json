@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 70,
   "title": "Metal Former",
-  "summary": "Tier 1 (LV) metalworking machine with Extruding, Rolling, and Cutting modes for plates, casings, cables, rods, and shafts.",
+  "summary": "Metalworking machine with Extruding, Rolling, and Cutting modes for plates, casings, cables, rods, and shafts. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:metal_former",
   "tags": [
     "metal former",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:metal_former> is a Tier 1 (LV, 32 EU/t packet limit) metalworking machine that replaces manual §<item;mhera:forge_hammer> and §<item;mhera:cutter> crafting without consuming tool durability. At base speed it runs at 10 EU/t for 200 ticks (10.0 seconds, 2,000 EU per operation) and switches among three forming modes in its GUI."
+          "text": "The §<item;mhera:metal_former> is a Tier 1 metalworking machine that replaces manual §<item;mhera:forge_hammer> and §<item;mhera:cutter> crafting without consuming tool durability. At base speed it runs at 10 EU/t for 200 ticks (10.0 seconds, 2,000 EU per operation) and switches among three forming modes in its GUI."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",
@@ -79,7 +79,7 @@
             [
               "Extruding",
               "Copper / Tin / Gold / Iron Ingot",
-              "3 Copper / 3 Tin / 4 Gold / 4 HV Cable"
+              "3 Copper / 3 Tin / 4 Gold / 4 Iron Cable"
             ],
             [
               "Extruding",
@@ -104,7 +104,7 @@
             [
               "Cutting",
               "Copper / Tin / Gold / Iron Plate / Iron Casing",
-              "2 Copper / 3 Tin / 4 Gold / 4 HV Cable / 1 Industrial Credit"
+              "2 Copper / 3 Tin / 4 Gold / 4 Iron Cable / 1 Industrial Credit"
             ]
           ]
         },

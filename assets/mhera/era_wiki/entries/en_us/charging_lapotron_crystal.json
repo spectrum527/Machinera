@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 90,
   "title": "Charging Lapotron Crystal",
-  "summary": "Auto-feeding Tier 4 (EV) power cell holding 40,000,000 EU (32,768 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-feeding Tier 4 power cell holding 40,000,000 EU (32,768 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
   "icon": "mhera:charging_lapotron_crystal",
   "tags": [
     "charging lapotron crystal",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 4 (EV)"
+              "Voltage tier 4"
             ],
             [
               "Transfer limit",

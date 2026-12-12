@@ -3,13 +3,13 @@
   "category": "energy_storage",
   "order": 50,
   "title": "LV Charge Pad",
-  "summary": "Tier 1 (LV) floor-mounted storage block (40,000 EU, 32 EU/p) that recharges gear carried by players standing on top.",
+  "summary": "Stores 40,000 EU. Voltage tier 1, max voltage 32 EU/p. Stand on the pad to recharge the gear you carry.",
   "icon": "mhera:batbox_chargepad",
   "tags": [
     "batbox_chargepad",
     "chargepad",
     "storage",
-    "lv",
+    "Voltage tier 1",
     "batbox",
     "eu"
   ],
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Storage capacity",

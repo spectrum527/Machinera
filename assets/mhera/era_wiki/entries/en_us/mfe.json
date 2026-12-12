@@ -3,12 +3,12 @@
   "category": "energy_storage",
   "order": 30,
   "title": "HV Storage Unit",
-  "summary": "Tier 3 (HV) storage unit holding 4,000,000 EU at 512 EU/p.",
+  "summary": "Stores 4,000,000 EU. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:mfe",
   "tags": [
     "mfe",
     "storage",
-    "hv",
+    "Voltage tier 3",
     "energy_crystal"
   ],
   "item_bindings": [

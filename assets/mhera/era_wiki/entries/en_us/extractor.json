@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 50,
   "title": "Extractor",
-  "summary": "Tier 1 (LV) extraction processor that yields 3 Rubber per Sticky Resin at 2 EU/t over 300 ticks.",
+  "summary": "Extraction processor that yields 3 Rubber per Sticky Resin at 2 EU/t over 300 ticks. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:extractor",
   "tags": [
     "extractor",
     "rubber",
     "sticky resin",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:extractor"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:extractor> is a Tier 1 (LV, 32 EU/t packet limit) material extraction machine. Its primary early-game role is converting 1 §<item;mhera:resin> into 3 §<item;mhera:rubber>, tripling the output of furnace smelting, while also extracting 1 §<item;mhera:rubber> from §<item;mhera:rubber_log> or §<item;mhera:rubber_sapling>."
+          "text": "The §<item;mhera:extractor> is a Tier 1 material extraction machine. Its primary early-game role is converting 1 §<item;mhera:resin> into 3 §<item;mhera:rubber>, tripling the output of furnace smelting, while also extracting 1 §<item;mhera:rubber> from §<item;mhera:rubber_log> or §<item;mhera:rubber_sapling>."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

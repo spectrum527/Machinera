@@ -3,13 +3,13 @@
   "category": "energy_storage",
   "order": 80,
   "title": "EV Charge Pad",
-  "summary": "Tier 4 (EV) floor-mounted storage block (40,000,000 EU, 2,048 EU/p) that recharges gear carried by players standing on top.",
+  "summary": "Stores 40,000,000 EU. Voltage tier 4, max voltage 2048 EU/p. Stand on the pad to recharge the gear you carry.",
   "icon": "mhera:mfsu_chargepad",
   "tags": [
     "mfsu_chargepad",
     "chargepad",
     "storage",
-    "ev",
+    "Voltage tier 4",
     "mfsu",
     "eu"
   ],
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 4 (EV), 2,048 EU/p"
+              "Voltage",
+              "Voltage tier 4, max voltage 2048 EU/p"
             ],
             [
               "Storage capacity",

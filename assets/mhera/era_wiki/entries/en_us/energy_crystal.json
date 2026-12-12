@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 40,
   "title": "Energy Crystal",
-  "summary": "Rechargeable Tier 3 (HV) energy cell storing 1,000,000 EU with a 2,048 EU/t transfer limit.",
+  "summary": "Rechargeable Tier 3 energy cell storing 1,000,000 EU with a 2,048 EU/t transfer limit.",
   "icon": "mhera:energy_crystal",
   "tags": [
     "energy crystal",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:energy_crystal> is a rechargeable Tier 3 (HV) portable power source with a capacity of 1,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:energy_crystal> is a rechargeable Tier 3 portable power source with a capacity of 1,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 3 (HV)"
+              "Voltage tier 3"
             ],
             [
               "Transfer limit",

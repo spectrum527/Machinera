@@ -3,14 +3,14 @@
   "category": "cables",
   "order": 70,
   "title": "EU-Splitter Cable",
-  "summary": "Redstone-switched Tier 5 (8,192 EU/p) relay cable that conducts EU while powered by redstone.",
+  "summary": "Redstone-switched relay cable that conducts EU while powered by redstone. Voltage tier 5, max voltage 8192 EU/p.",
   "icon": "mhera:splitter_cable",
   "tags": [
     "splitter_cable",
     "cable",
     "redstone",
     "switch",
-    "iv"
+    "Voltage tier 5"
   ],
   "item_bindings": [
     "mhera:splitter_cable",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:splitter_cable> is a Tier 5 (IV) redstone-controlled circuit breaker. It is a normally open relay: applying a redstone signal closes the switch so EU flows across the block, while removing the redstone signal disconnects the line."
+          "text": "The §<item;mhera:splitter_cable> is a Tier 5 redstone-controlled circuit breaker. It is a normally open relay: applying a redstone signal closes the switch so EU flows across the block, while removing the redstone signal disconnects the line."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 5 (IV), up to 8,192 EU/p, shock-free"
+              "Voltage",
+              "Voltage tier 5, max voltage 8192 EU/p, shock-free"
             ],
             [
               "Line loss",

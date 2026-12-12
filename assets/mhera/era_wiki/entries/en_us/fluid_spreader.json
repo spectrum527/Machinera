@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 75,
   "title": "Fluid Spreader",
-  "summary": "LV dual-mode stationary chemical dispersion machine operating in Gas Mode (4 EU/t) or Atomization Mode (8 EU/t) to continuously disperse Chlorine, Sodium Hydroxide Solution, or Unstable Mana at low fluid cost.",
+  "summary": "Dual-mode stationary chemical dispersion machine operating in Gas Mode (4 EU/t) or Atomization Mode (8 EU/t) to continuously disperse Chlorine, Sodium Hydroxide Solution, or Unstable Mana at low fluid cost. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:fluid_spreader",
   "tags": [
     "fluid spreader",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_spreader> is an LV stationary area-denial machine with an 8,000 mB corrosion-resistant intake tank and 10,000 EU buffer. It supports full six-direction orientation and disperses lingering chemical clouds matching the §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> through its front nozzle array at roughly one quarter of the handheld fluid consumption."
+          "text": "The §<item;mhera:fluid_spreader> is a tier 1 stationary area-denial machine with an 8,000 mB corrosion-resistant intake tank and 10,000 EU buffer. It supports full six-direction orientation and disperses lingering chemical clouds matching the §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> through its front nozzle array at roughly one quarter of the handheld fluid consumption."
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "Power tier and buffer",
-              "Tier 1 (LV, 32 EU/t max packet), 10,000 EU buffer with 1 battery discharge slot"
+              "Voltage and buffer",
+              "Voltage tier 1, max voltage 32 EU/p, 10,000 EU buffer with 1 battery discharge slot"
             ],
             [
               "Internal tank and intake",

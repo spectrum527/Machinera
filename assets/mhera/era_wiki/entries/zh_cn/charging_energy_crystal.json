@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 80,
   "title": "自动充电能量水晶",
-  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 3 (HV) 储电单元，容量 4,000,000 EU，速率 8,192 EU/t。",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 3 级储电单元，容量 4,000,000 EU，速率 8,192 EU/t。",
   "icon": "mhera:charging_energy_crystal",
   "tags": [
     "自动充电能量水晶",
@@ -35,7 +35,7 @@
             ],
             [
               "供电与充电等级",
-              "Tier 3 (HV)"
+              "电压等级3"
             ],
             [
               "单刻最大传输速率",

@@ -35,7 +35,7 @@
             ],
             [
               "充电等级 / 速率",
-              "Tier 3 (HV) / 1,000 EU/t"
+              "电压等级3 / 1,000 EU/t"
             ],
             [
               "挖掘等级 / 速度",
@@ -65,7 +65,7 @@
         {
           "type": "bullets",
           "items": [
-            "充电等级为 Tier 3，需放入§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
+            "充电等级为 3 级，需放入§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
             "低压储电箱、中压储电箱和低等级电池背包无法为铱钻头充电。"
           ]
         }

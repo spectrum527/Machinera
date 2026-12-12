@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 60,
   "title": "中压充电座",
-  "summary": "容量 300,000 EU，单包上限 128 EU/p。站在充电座上即可为随身携带的 2 级及以下电动装备充电。",
+  "summary": "储电容量 300,000 EU。电压等级2，最大电压128 EU/p。站在充电座上即可为随身携带的 2 级及以下电动装备充电。",
   "icon": "mhera:cesu_chargepad",
   "tags": [
     "cesu_chargepad",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "2 级 (MV)，最高 128 EU/p"
+              "电压",
+              "电压等级2，最大电压128 EU/p"
             ],
             [
               "最大蓄电量",

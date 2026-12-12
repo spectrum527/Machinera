@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:nano_boots>属于 Tier 3 高压动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 EU 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
+          "text": "§<item;mhera:nano_boots>属于 3 级动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 EU 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
             ],
             [
               "充电等级 / 速率",
-              "Tier 3 (HV) / 1,600 EU/t"
+              "电压等级3 / 1,600 EU/t"
             ],
             [
               "单件受击耗电计算",

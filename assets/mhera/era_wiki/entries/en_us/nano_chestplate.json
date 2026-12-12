@@ -9,7 +9,7 @@
     "nanosuit bodyarmor",
     "nanosuit",
     "carbon plate",
-    "hv armor"
+    "Voltage tier 3"
   ],
   "item_bindings": [
     "mhera:nano_chestplate"
@@ -40,7 +40,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 3 (HV) / 1,600 EU/t"
+              "Voltage tier 3 / 1,600 EU/t"
             ],
             [
               "EU cost per hit (per piece)",

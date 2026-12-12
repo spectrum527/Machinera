@@ -3,14 +3,14 @@
   "category": "cables",
   "order": 30,
   "title": "Gold Cable",
-  "summary": "Tier 3 (HV) 512 EU/p conductor family with 0.4 EU/block loss and up to 2x rubber insulation.",
+  "summary": "Conductor family with 0.4 EU/block loss and up to 2x rubber insulation. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:double_insulated_gold_cable",
   "tags": [
     "gold_cable",
     "insulated_gold_cable",
     "double_insulated_gold_cable",
     "cable",
-    "hv",
+    "Voltage tier 3",
     "foam"
   ],
   "item_bindings": [
@@ -28,13 +28,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Gold Cables carry Tier 3 (HV) power up to 512 EU/p at 0.4 EU loss per block (2 blocks lossless under default rounding, 1 EU lost at 3 blocks, 2 EU per 5 blocks)."
+          "text": "Gold Cables carry Tier 3 power up to 512 EU/p at 0.4 EU loss per block (2 blocks lossless under default rounding, 1 EU lost at 3 blocks, 2 EU per 5 blocks)."
         },
         {
           "type": "table",
           "headers": [
             "Cable variant",
-            "Packet limit",
+            "Max voltage",
             "Loss per block",
             "Insulation and crafting role"
           ],
@@ -49,13 +49,13 @@
               "Insulated Gold Cable",
               "512 EU/p",
               "0.4 EU",
-              "1 Rubber layer prevents shock; paintable; used in MV Pump Covers"
+              "1 Rubber layer prevents shock; paintable; used in 128 mB/t Pump Attachments"
             ],
             [
               "2x Ins. Gold Cable",
               "512 EU/p",
               "0.4 EU",
-              "2 Rubber layers; paintable; required for HV Storage Units and HV-Transformers"
+              "2 Rubber layers; paintable; required for HV Storage Units and Tier 3–4 Transformers"
             ],
             [
               "Foam Gold Cable variants (3)",

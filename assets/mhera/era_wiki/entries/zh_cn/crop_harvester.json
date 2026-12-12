@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 100,
   "title": "作物收割机",
-  "summary": "低压（LV）自动收获设备，巡检 9×3×9 区域内成熟的作物架并以每株 31 EU 采收产物存入机内 8 格输出仓。",
+  "summary": "自动收获设备，巡检 9×3×9 区域内成熟的作物架并以每株 31 EU 采收产物存入机内 8 格输出仓。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:crop_harvester",
   "tags": [
     "作物收割机",
     "作物架",
     "自动农场",
     "收获",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:crop_harvester"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:crop_harvester>是与§<link;mhera:cropmatron#overview;作物监管机>配套使用的 1 级低压（LV，最大包 32 EU/t）自动采收机，内置 10,000 EU 缓存。每隔 4 刻扫描周围 9×3×9 区域（水平 ±4 格，垂直 -1 至 +1 格）内的 12 个方块位置，发现非杂草的成熟作物即消耗 31 EU 完成无损采收并保留植株继续生长。"
+          "text": "§<item;mhera:crop_harvester>是与§<link;mhera:cropmatron#overview;作物监管机>配套使用的自动采收机，内置 10,000 EU 缓存。每隔 4 刻扫描周围 9×3×9 区域（水平 ±4 格，垂直 -1 至 +1 格）内的 12 个方块位置，发现非杂草的成熟作物即消耗 31 EU 完成无损采收并保留植株继续生长。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级与缓存",
-              "1 级（LV，最大输入包 32 EU/t），10,000 EU"
+              "电压与缓存",
+              "电压等级1，最大电压32 EU/p，缓存 10,000 EU"
             ],
             [
               "巡检范围与频率",

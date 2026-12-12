@@ -3,12 +3,12 @@
   "category": "energy_storage",
   "order": 20,
   "title": "中压储电箱",
-  "summary": "容量 300,000 EU、单包 128 EU/p 的 2 级（MV）青铜级蓄电方块。",
+  "summary": "储电容量 300,000 EU。电压等级2，最大电压128 EU/p。",
   "icon": "mhera:cesu",
   "tags": [
     "cesu",
     "storage",
-    "mv",
+    "电压等级2",
     "bronze",
     "中压储电箱",
     "中压"
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cesu> 是衔接低压与高压阶段的 2 级（MV）蓄电方块，可通过 §<link;mhera:copper_cable#overview;绝缘铜质导线> 为热能离心机等中压设备供电，并为 §<link;mhera:advanced_re_battery#overview;高级充电电池> 及电钻等 2 级工具充电。"
+          "text": "§<item;mhera:cesu> 是衔接 1 级与 3 级电网的蓄电方块，适合搭配 §<link;mhera:copper_cable#overview;绝缘铜质导线> 为洗矿机、热能离心机与电磁铁供电，并为 §<link;mhera:advanced_re_battery#overview;高级充电电池> 及电钻等 2 级工具充电。"
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "2 级 (MV)，输入上限 128 EU/p，圆点正面每刻输出 128 EU/p"
+              "电压",
+              "电压等级2，最大电压128 EU/p，带圆点的正面每刻输出一包"
             ],
             [
               "最大蓄电量",
@@ -68,7 +68,7 @@
         {
           "type": "callout",
           "style": "warning",
-          "title": "禁止直连低压机器",
+          "title": "不能直连电压等级1的机器",
           "text": "中压储电箱正面发出 128 EU/p 数据包，直接连通未装高压升级的打粉机、电炉或锡质导线会导致烧线炸机；供电给 1 级设备前必须串联 §<link;mhera:lv_transformer#overview;低压变压器>。"
         }
       ]

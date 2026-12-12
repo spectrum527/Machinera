@@ -28,32 +28,38 @@
           "headers": [
             "Mode",
             "Voltage tier",
+            "Max voltage",
             "Output (EU/t)"
           ],
           "rows": [
             [
               "Mode 1 (default)",
-              "Tier 1 (LV)",
+              "1",
+              "32 EU/p",
               "32 EU/t"
             ],
             [
               "Mode 2",
-              "Tier 2 (MV)",
+              "2",
+              "128 EU/p",
               "128 EU/t"
             ],
             [
               "Mode 3",
-              "Tier 3 (HV)",
+              "3",
+              "512 EU/p",
               "512 EU/t"
             ],
             [
               "Mode 4",
-              "Tier 4 (EV)",
+              "4",
+              "2048 EU/p",
               "2,048 EU/t"
             ],
             [
               "Mode 5",
-              "Tier 5 (IV)",
+              "5",
+              "8192 EU/p",
               "8,192 EU/t"
             ]
           ]
@@ -62,7 +68,7 @@
           "type": "callout",
           "style": "info",
           "title": "Switching output tier",
-          "text": "Right-click the block to open its GUI and select LV, MV, HV, EV, or IV directly; the display updates immediately with the active tier and EU/t output."
+          "text": "Right-click to open the generator and choose a voltage tier from 1 to 5. The top bar shows the selected tier and output in EU/t."
         }
       ]
     }

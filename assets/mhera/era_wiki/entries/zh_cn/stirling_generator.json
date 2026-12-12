@@ -3,14 +3,14 @@
   "category": "eu_generators",
   "order": 70,
   "title": "斯特林发电机",
-  "summary": "通过正面热接口接收热源热量并按 2 HU = 1 EU 直接转化为电力的低压发电机。",
+  "summary": "通过正面热接口接收热源热量并按 2 HU = 1 EU 直接转化为电力的发电机。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:stirling_generator",
   "tags": [
     "stirling_generator",
     "heat",
     "hu",
     "eu",
-    "lv",
+    "电压等级1",
     "斯特林发电机",
     "热能发电"
   ],
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:stirling_generator> 是连接热能体系与电网的 1 级（LV）换能设备。将其正面橙色方形导热口与任意热源设备的导热面面对面紧贴放置，即可按 2 HU 兑换 1 EU 的比例直接发电，无需经过水与蒸汽循环。"
+          "text": "§<item;mhera:stirling_generator> 是连接热能体系与电网的换能设备。将其正面橙色方形导热口与任意热源设备的导热面面对面紧贴放置，即可按 2 HU 兑换 1 EU 的比例直接发电，无需经过水与蒸汽循环。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "1 级 (LV)，单刻电网单包最高输出 32 EU/p"
+              "电压",
+              "电压等级1，最大电压32 EU/p，每刻最多输出一包"
             ],
             [
               "热电转换比",

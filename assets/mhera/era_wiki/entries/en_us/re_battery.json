@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 20,
   "title": "RE-Battery",
-  "summary": "Rechargeable Tier 1 (LV) energy cell storing 10,000 EU with a 100 EU/t transfer limit.",
+  "summary": "Rechargeable Tier 1 energy cell storing 10,000 EU with a 100 EU/t transfer limit.",
   "icon": "mhera:re_battery",
   "tags": [
     "re-battery",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:re_battery> is a rechargeable Tier 1 (LV) portable power source with a capacity of 10,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:re_battery> is a rechargeable Tier 1 portable power source with a capacity of 10,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 1 (LV)"
+              "Voltage tier 1"
             ],
             [
               "Transfer limit",

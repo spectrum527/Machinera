@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:diamond_drill>在§<link;mhera:drill#overview;采矿钻头>基础上加装钻石钻尖，将挖掘等级提升至钻石级并将挖掘速度翻倍至 16.0，仍保持 Tier 1 低压充电兼容性。"
+          "text": "§<item;mhera:diamond_drill>在§<link;mhera:drill#overview;采矿钻头>基础上加装钻石钻尖，将挖掘等级提升至钻石级并将挖掘速度翻倍至 16.0，仍保持 1 级充电兼容性。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "充电等级 / 速率",
-              "Tier 1 (LV) / 100 EU/t"
+              "电压等级1 / 100 EU/t"
             ],
             [
               "挖掘等级 / 速度",

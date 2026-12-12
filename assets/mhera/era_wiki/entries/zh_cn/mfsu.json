@@ -3,12 +3,12 @@
   "category": "energy_storage",
   "order": 40,
   "title": "超高压储电箱",
-  "summary": "4 级（EV）储电箱，容量 40,000,000 EU，单包上限 2,048 EU/p。",
+  "summary": "储电容量 40,000,000 EU。电压等级4，最大电压2048 EU/p。",
   "icon": "mhera:mfsu",
   "tags": [
     "mfsu",
     "storage",
-    "ev",
+    "电压等级4",
     "lapotron",
     "超高压储电箱",
     "超高压"

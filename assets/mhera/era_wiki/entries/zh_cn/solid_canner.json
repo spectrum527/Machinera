@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 130,
   "title": "固体装罐机",
-  "summary": "专用于固体物品装罐的低压（LV）设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 1 EU/t，耗时 100 刻。",
+  "summary": "专用于固体物品装罐的设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 1 EU/t，耗时 100 刻。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:solid_canner",
   "tags": [
     "固体装罐机",
     "锡罐",
     "核燃料棒",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:solid_canner"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:solid_canner>是省略了流体储罐与模式切换的 1 级低压（LV，最大包 32 EU/t）专用固体装填机。它固定执行固体罐装配方，以 1 EU/t 在 100 刻（5.0 秒，100 EU）内完成核燃料棒装填或锡罐食物封装。"
+          "text": "§<item;mhera:solid_canner>是省略了流体储罐与模式切换的专用固体装填机。它固定执行固体罐装配方，以 1 EU/t 在 100 刻（5.0 秒，100 EU）内完成核燃料棒装填或锡罐食物封装。"
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 40,
   "title": "Replicator",
-  "summary": "Tier 4 (EV) liquid UU-Matter fabricator that reads an adjacent Pattern Storage and replicates items in 3 ticks (96 EU) with microliter precision.",
+  "summary": "Liquid UU-Matter fabricator that reads an adjacent Pattern Storage and replicates items in 3 ticks (96 EU) with microliter precision. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:replicator",
   "tags": [
     "replicator",
     "uu-matter",
     "iridium",
     "pattern storage",
-    "ev"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:replicator"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:replicator> is the Tier 4 (EV, 2,048 EU/t packet limit) fabrication unit at the end of the liquid UU-Matter pipeline. Reading the active pattern from an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage>, it consumes liquid §<item;mhera:uu_matter> from its 16,000 mB tank and produces 1 item every 3 ticks (0.15 seconds) at 32 EU/t (96 EU per item)."
+          "text": "The §<item;mhera:replicator> is the Tier 4 fabrication unit at the end of the liquid UU-Matter pipeline. Reading the active pattern from an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage>, it consumes liquid §<item;mhera:uu_matter> from its 16,000 mB tank and produces 1 item every 3 ticks (0.15 seconds) at 32 EU/t (96 EU per item)."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 4 (EV, 2,048 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 4, max voltage 2048 EU/p"
             ],
             [
               "Working consumption and time",

@@ -22,46 +22,40 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Machinera measures electricity in Energy Units (EU) and settles power across cables in discrete packets (EU/p). Each power source sends one or more packets per server tick. A cable's rating checks the size of each individual packet, so multiple low-voltage generators on one wire do not melt it even when their combined EU/t is high."
+          "text": "Machinera measures electricity in Energy Units (EU) and settles power across cables in discrete packets. Max voltage (EU/p) limits the energy per packet. Power (EU/t) measures the total energy per tick. Each power source sends one or more packets per server tick. A cable's rating checks the size of each individual packet, so multiple low-voltage generators on one wire do not melt it even when their combined EU/t is high."
         },
         {
           "type": "table",
           "headers": [
             "Voltage tier",
-            "Code",
-            "Max packet (EU/p)",
+            "Max voltage",
             "Typical equipment"
           ],
           "rows": [
             [
-              "Tier 1 (Low)",
-              "LV",
-              "32",
+              "1",
+              "32 EU/p",
               "LV Storage Unit, Macerator, Extractor, Electric Furnace"
             ],
             [
-              "Tier 2 (Medium)",
-              "MV",
-              "128",
-              "MV Storage Unit, Induction Furnace, Thermal Centrifuge"
+              "2",
+              "128 EU/p",
+              "MV Storage Unit, Block Cutting Machine, Thermal Centrifuge"
             ],
             [
-              "Tier 3 (High)",
-              "HV",
-              "512",
+              "3",
+              "512 EU/p",
               "HV Storage Unit, Kinetic Generator"
             ],
             [
-              "Tier 4 (Extreme)",
-              "EV",
-              "2,048",
+              "4",
+              "2048 EU/p",
               "EV Storage Unit, Matter Fabricator, Replicator"
             ],
             [
-              "Tier 5 (IV)",
-              "IV",
-              "8,192",
-              "Glass Fibre Cable, EV-Transformer high side"
+              "5",
+              "8192 EU/p",
+              "Glass Fibre Cable, Tier 4–5 Transformer high side"
             ]
           ]
         },
@@ -76,7 +70,7 @@
           "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
           "width": 240,
           "height": 84,
-          "caption": "An LV-Transformer steps down MV power for an LV Storage Unit that feeds an LV machine."
+          "caption": "The transformer steps tier 2 power (128 EU/p) down to tier 1 (32 EU/p) for storage and machines."
         }
       ]
     },

@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 40,
   "title": "Magnetizer",
-  "summary": "Tier 1 (LV) electromagnetic field block that powers Iron Fence vertical elevators (±12 blocks) and drives wireless Magnetic Stirring for Chemical Reaction Pools.",
+  "summary": "Electromagnetic field block that powers Iron Fence vertical elevators (±12 blocks) and drives wireless Magnetic Stirring for Chemical Reaction Pools. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:magnetizer",
   "tags": [
     "magnetizer",
     "iron fence",
     "elevator",
     "magnetic stirring",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:magnetizer"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:magnetizer> is a Tier 1 (LV, 32 EU/t base packet limit) magnetic field generator with two functions: propelling metal-booted players along vertical §<item;mhera:iron_fence> shafts and wirelessly powering a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> equipped with a Magnetic Stirring Upgrade."
+          "text": "The §<item;mhera:magnetizer> is a Tier 1 magnetic field generator with two functions: propelling metal-booted players along vertical §<item;mhera:iron_fence> shafts and wirelessly powering a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> equipped with a Magnetic Stirring Upgrade."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t), upgradable up to Tier 5 via Transformer Upgrades"
+              "Input voltage",
+              "Base voltage tier 1, max voltage 32 EU/p. Transformer Upgrades raise it to tier 5 (8192 EU/p)."
             ],
             [
               "Internal buffer",

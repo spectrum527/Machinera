@@ -3,14 +3,14 @@
   "category": "cables",
   "order": 30,
   "title": "金质导线",
-  "summary": "耐受 512 EU/p、每格损耗 0.4 EU 的 3 级（HV）高压导线系列，最高可包覆两层橡胶绝缘。",
+  "summary": "每格损耗 0.4 EU 的金质导线系列，最高可包覆两层橡胶绝缘。电压等级3，最大电压512 EU/p。",
   "icon": "mhera:double_insulated_gold_cable",
   "tags": [
     "gold_cable",
     "insulated_gold_cable",
     "double_insulated_gold_cable",
     "cable",
-    "hv",
+    "电压等级3",
     "金质导线",
     "2x绝缘金质导线"
   ],
@@ -29,13 +29,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "金质导线系列用于传输 3 级（HV，最高 512 EU/p）高压电，每格损耗 0.4 EU（默认取整下 2 格内不扣损耗，第 3 格损耗 1 EU，每 5 格损耗 2 EU）。"
+          "text": "金质导线系列的电压等级为3，最大电压512 EU/p，每格损耗 0.4 EU（默认取整下 2 格内不扣损耗，第 3 格损耗 1 EU，每 5 格损耗 2 EU）。"
         },
         {
           "type": "table",
           "headers": [
             "线材变体",
-            "耐压上限",
+            "最大电压",
             "每格损耗",
             "绝缘与合成用途"
           ],

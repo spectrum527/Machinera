@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 40,
   "title": "Macerator",
-  "summary": "Tier 1 (LV) crushing machine that doubles raw ores into crushed ores at 2 EU/t over 300 ticks.",
+  "summary": "Crushing machine that doubles raw ores into crushed ores at 2 EU/t over 300 ticks. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:macerator",
   "tags": [
     "macerator",
     "crushing",
     "ore doubling",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:macerator"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:macerator> is the primary Tier 1 (LV, 32 EU/t packet limit) ore-crushing and grinding processor in Machinera. It grinds 1 raw metal item into 2 crushed ores, doubling ingot yield before optional purification in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> and §<link;mhera:centrifuge#overview;Thermal Centrifuge>."
+          "text": "The §<item;mhera:macerator> is the primary Tier 1 ore-crushing and grinding processor in Machinera. It grinds 1 raw metal item into 2 crushed ores, doubling ingot yield before optional purification in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> and §<link;mhera:centrifuge#overview;Thermal Centrifuge>."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

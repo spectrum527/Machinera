@@ -2,15 +2,14 @@
   "id": "iron_cable",
   "category": "cables",
   "order": 40,
-  "title": "HV Cable",
-  "summary": "Tier 4 (EV) 2,048 EU/p iron conductor family with 0.8 EU/block loss and up to 3x rubber insulation.",
+  "title": "Iron Cable",
+  "summary": "Iron conductor family with 0.8 EU/block loss and up to 3x rubber insulation. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:triple_insulated_iron_cable",
   "tags": [
     "iron_cable",
-    "hv_cable",
     "triple_insulated_iron_cable",
     "cable",
-    "ev",
+    "Voltage tier 4",
     "foam"
   ],
   "item_bindings": [
@@ -30,37 +29,37 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iron_cable> and its insulated variants carry Tier 4 (EV) packets up to 2,048 EU/p at 0.8 EU loss per block. They are used for short EV jumpers around §<link;mhera:mfsu#overview;EV Storage Units> and transformers, and as ingredients in EV-Transformers and control cables."
+          "text": "§<link;mhera:iron_cable#overview;Iron Cable> and its insulated variants carry Tier 4 packets up to 2,048 EU/p at 0.8 EU loss per block. They are used for short tier 4 jumpers around §<link;mhera:mfsu#overview;EV Storage Units> and transformers, and as ingredients in Tier 4–5 Transformers and control cables."
         },
         {
           "type": "table",
           "headers": [
             "Cable variant",
-            "Packet limit",
+            "Max voltage",
             "Loss per block",
             "Insulation and crafting role"
           ],
           "rows": [
             [
-              "HV Cable",
+              "Iron Cable",
               "2,048 EU/p",
               "0.8 EU",
               "Bare metal shocks entities within 4 blocks; made in Metal Former"
             ],
             [
-              "Insulated / 2x Ins. HV Cable",
+              "Insulated / 2x Ins. Iron Cable",
               "2,048 EU/p",
               "0.8 EU",
               "1 or 2 Rubber layers prevent shock; paintable in 16 colors"
             ],
             [
-              "3x Ins. HV Cable",
+              "3x Ins. Iron Cable",
               "2,048 EU/p",
               "0.8 EU",
-              "3 Rubber layers; required for EV-Transformers, Detector, and Splitter cables"
+              "3 Rubber layers; required for Tier 4–5 Transformers, Detector, and Splitter cables"
             ],
             [
-              "Foam HV Cable variants (4)",
+              "Foam Iron Cable variants (4)",
               "2,048 EU/p",
               "0.8 EU",
               "Construction Foam block casing; shock-free and retains dye color"
@@ -75,7 +74,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bare HV Cable cannot be cut by hand with a Cutter. Manufacture it in a §<link;mhera:metal_former#overview;Metal Former> set to Extruding (1 Iron Ingot to 4 HV Cables) or Cutting (1 Iron Plate to 4 HV Cables), then add up to three layers of Rubber shapelessly."
+          "text": "Bare Iron Cable cannot be cut by hand with a Cutter. Manufacture it in a §<link;mhera:metal_former#overview;Metal Former> set to Extruding (1 Iron Ingot to 4 Iron Cables) or Cutting (1 Iron Plate to 4 Iron Cables), then add up to three layers of Rubber shapelessly."
         },
         {
           "type": "machine_recipe",
@@ -102,7 +101,7 @@
         {
           "type": "recipe",
           "item": "mhera:triple_insulated_iron_cable",
-          "title": "3x Ins. HV Cable crafting recipe"
+          "title": "3x Ins. Iron Cable crafting recipe"
         }
       ]
     }

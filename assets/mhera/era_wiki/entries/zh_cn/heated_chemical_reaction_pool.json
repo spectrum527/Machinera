@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 171,
   "title": "加热化学反应池",
-  "summary": "中压（MV）三档热能化学反应设备，配备低热／中热／高热模拟指针表并随配方自动切换热档与耗能，兼容普通化学反应池的全部专属与通用升级。",
+  "summary": "三档热能化学反应设备，配备低热／中热／高热模拟指针表并随配方自动切换热档与耗能，兼容普通化学反应池的全部专属与通用升级。电压等级2，最大电压128 EU/p。",
   "icon": "mhera:heated_chemical_reaction_pool",
   "tags": [
     "加热化学反应池",
@@ -11,7 +11,7 @@
     "氯酸钠溶液",
     "氯化钠溶液",
     "三档热能",
-    "MV"
+    "电压等级2"
   ],
   "item_bindings": [
     "mhera:heated_chemical_reaction_pool"
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:heated_chemical_reaction_pool>是§<link;mhera:chemical_reaction_pool#overview;化学反应池>的 2 级中压（MV，最大包 128 EU/t）热化工进阶机型，专用于执行需要加热驱动的化学反应。界面左下角设有带实时读数的低热／中热／高热模拟指针表：机器启动或切换配方时自动调节至该配方所需热档，并按档位叠加对应加热功耗。"
+          "text": "§<item;mhera:heated_chemical_reaction_pool>是§<link;mhera:chemical_reaction_pool#overview;化学反应池>的热化工进阶机型，专用于执行需要加热驱动的化学反应。界面左下角设有带实时读数的低热／中热／高热模拟指针表：机器启动或切换配方时自动调节至该配方所需热档，并按档位叠加对应加热功耗。"
         },
         {
           "type": "table",
@@ -58,8 +58,8 @@
           ],
           "rows": [
             [
-              "电压等级与缓存",
-              "2 级（MV，128 EU/t），32,000 EU（可经高压与储能升级扩展）"
+              "电压与缓存",
+              "电压等级2，最大电压128 EU/p，缓存 32,000 EU（可经高压与储能升级扩展）"
             ],
             [
               "储罐与物品槽",

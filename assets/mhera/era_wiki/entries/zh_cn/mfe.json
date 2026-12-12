@@ -3,12 +3,12 @@
   "category": "energy_storage",
   "order": 30,
   "title": "高压储电箱",
-  "summary": "3 级（HV）储电箱，容量 4,000,000 EU，单包上限 512 EU/p。",
+  "summary": "储电容量 4,000,000 EU。电压等级3，最大电压512 EU/p。",
   "icon": "mhera:mfe",
   "tags": [
     "mfe",
     "storage",
-    "hv",
+    "电压等级3",
     "高压储电箱",
     "高压"
   ],

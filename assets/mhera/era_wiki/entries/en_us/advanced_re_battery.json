@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 30,
   "title": "Advanced RE-Battery",
-  "summary": "Rechargeable Tier 2 (MV) energy cell storing 100,000 EU with a 256 EU/t transfer limit.",
+  "summary": "Rechargeable Tier 2 energy cell storing 100,000 EU with a 256 EU/t transfer limit.",
   "icon": "mhera:advanced_re_battery",
   "tags": [
     "advanced re-battery",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable Tier 2 (MV) portable power source with a capacity of 100,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable Tier 2 portable power source with a capacity of 100,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 2 (MV)"
+              "Voltage tier 2"
             ],
             [
               "Transfer limit",

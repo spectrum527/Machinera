@@ -3,14 +3,14 @@
   "category": "kinetic_generators",
   "order": 10,
   "title": "动能发电机",
-  "summary": "从正面传动轴接收动能（KU）并按 4 KU = 1 EU 转化为电力的 3 级（HV）发电设备。",
+  "summary": "从正面传动轴接收动能（KU）并按 4 KU = 1 EU 转化为电力的发电设备。电压等级3，最大电压512 EU/p。",
   "icon": "mhera:kinetic_generator",
   "tags": [
     "kinetic_generator",
     "kinetic",
     "ku",
     "eu",
-    "hv",
+    "电压等级3",
     "动能发电机",
     "动能"
   ],
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:kinetic_generator> 是将机械动能单元（KU）转化为电能（EU）的 3 级（HV）换能设备。将其正面传动轴接口与任意动能发生机的输出轴面对面紧贴放置，即可按 4 KU 兑换 1 EU 的固定比例持续并网发电。"
+          "text": "§<item;mhera:kinetic_generator> 是将机械动能单元（KU）转化为电能（EU）的换能设备。将其正面传动轴接口与任意动能发生机的输出轴面对面紧贴放置，即可按 4 KU 兑换 1 EU 的固定比例持续并网发电。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "3 级 (HV)，最高 512 EU/p"
+              "电压",
+              "电压等级3，最大电压512 EU/p"
             ],
             [
               "动电转换比",

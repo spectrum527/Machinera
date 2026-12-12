@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 171,
   "title": "Heated Chemical Reaction Pool",
-  "summary": "Tier 2 (MV) thermal chemical reactor with an analog Low/Medium/High heat pointer dial that switches automatically by recipe and accepts all Chemical Reaction Pool upgrades.",
+  "summary": "Thermal chemical reactor with an analog Low/Medium/High heat pointer dial that switches automatically by recipe and accepts all Chemical Reaction Pool upgrades. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:heated_chemical_reaction_pool",
   "tags": [
     "heated chemical reaction pool",
@@ -11,7 +11,7 @@
     "sodium chlorate solution",
     "sodium chloride solution",
     "heat tiers",
-    "mv"
+    "Voltage tier 2"
   ],
   "item_bindings": [
     "mhera:heated_chemical_reaction_pool"
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the Tier 2 (MV, 128 EU/t packet limit) thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
+          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the Tier 2 thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
         },
         {
           "type": "table",
@@ -58,8 +58,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 2 (MV, 128 EU/t), 32,000 EU (expandable via Transformer and Energy Storage Upgrades)"
+              "Voltage and buffer",
+              "Voltage tier 2, max voltage 128 EU/p, 32,000 EU buffer (expandable via Transformer and Energy Storage Upgrades)"
             ],
             [
               "Tanks and item trays",

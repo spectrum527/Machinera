@@ -3,14 +3,14 @@
   "category": "kinetic_generators",
   "order": 10,
   "title": "Kinetic Generator",
-  "summary": "Tier 3 (HV) converter that draws KU on its front shaft port and outputs EU at 4 KU per 1 EU.",
+  "summary": "Converter that draws KU on its front shaft port and outputs EU at 4 KU per 1 EU. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:kinetic_generator",
   "tags": [
     "kinetic_generator",
     "kinetic",
     "ku",
     "eu",
-    "hv",
+    "Voltage tier 3",
     "power"
   ],
   "item_bindings": [
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:kinetic_generator> is a Tier 3 (HV) generator that converts Kinetic Units (KU) into EU at a ratio of 4 KU to 1 EU. Place its front shaft port face-to-face against the KU output shaft of any adjacent kinetic turbine or motor."
+          "text": "The §<item;mhera:kinetic_generator> is a Tier 3 generator that converts Kinetic Units (KU) into EU at a ratio of 4 KU to 1 EU. Place its front shaft port face-to-face against the KU output shaft of any adjacent kinetic turbine or motor."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 3 (HV), up to 512 EU/p"
+              "Voltage",
+              "Voltage tier 3, max voltage 512 EU/p"
             ],
             [
               "Conversion ratio",

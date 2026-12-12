@@ -3,15 +3,14 @@
   "category": "cables",
   "order": 50,
   "title": "玻璃纤维导线",
-  "summary": "耐受 8,192 EU/p、每 40 格仅损耗 1 EU 的 5 级（IV）低损主干导线。",
+  "summary": "每 40 格仅损耗 1 EU 的低损主干导线。电压等级5，最大电压8192 EU/p。",
   "icon": "mhera:glass_fibre_cable",
   "tags": [
     "glass_fibre_cable",
     "cable",
-    "iv",
+    "电压等级5",
     "energium",
     "玻璃纤维导线",
-    "特高压",
     "主干线"
   ],
   "item_bindings": [
@@ -25,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:glass_fibre_cable> 是全模组损耗最低、耐压最高的输电主干导线。无需包裹橡胶即可免疫触电伤害，单包最高耐受 8,192 EU/p（5 级 IV），每格损耗仅 0.025 EU。"
+          "text": "§<item;mhera:glass_fibre_cable> 是全模组损耗最低、耐压最高的输电主干导线。无需包裹橡胶即可免疫触电伤害，电压等级5，最大电压8192 EU/p，每格损耗仅 0.025 EU。"
         },
         {
           "type": "table",
@@ -35,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "5 级 (IV)，最高 8,192 EU/p"
+              "电压",
+              "电压等级5，最大电压8192 EU/p"
             ],
             [
               "每格线路损耗",

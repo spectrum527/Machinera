@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 80,
   "title": "Charging Energy Crystal",
-  "summary": "Auto-feeding Tier 3 (HV) power cell holding 4,000,000 EU (8,192 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-feeding Tier 3 power cell holding 4,000,000 EU (8,192 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
   "icon": "mhera:charging_energy_crystal",
   "tags": [
     "charging energy crystal",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 3 (HV)"
+              "Voltage tier 3"
             ],
             [
               "Transfer limit",

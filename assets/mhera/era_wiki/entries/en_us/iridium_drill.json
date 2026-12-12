@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 3 (HV) / 1,000 EU/t"
+              "Voltage tier 3 / 1,000 EU/t"
             ],
             [
               "Harvest level / speed",
@@ -60,7 +60,7 @@
     },
     {
       "id": "charging",
-      "title": "HV charging requirements",
+      "title": "Tier 3 charging requirements",
       "blocks": [
         {
           "type": "bullets",

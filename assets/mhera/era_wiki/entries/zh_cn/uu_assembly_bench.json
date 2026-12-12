@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 50,
   "title": "UU组装台",
-  "summary": "低压（LV）固态UU物质模板合成机，第 0 槽放置不消耗的样本模板，无需前置扫描即可按固定配比批量合成矿石与材料。",
+  "summary": "固态UU物质模板合成机，第 0 槽放置不消耗的样本模板，无需前置扫描即可按固定配比批量合成矿石与材料。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:uu_assembly_bench",
   "tags": [
     "UU组装台",
     "固态UU物质",
     "铱矿石",
     "钻石",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:uu_assembly_bench"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uu_assembly_bench>是配合固态§<item;mhera:uu_matter>使用的 1 级低压（LV，最大包 32 EU/t）模板装配机。与液态复制产线不同，它无需漫长的扫描工序：只需在第 0 槽放入 1 件目标样本作为永久模板（不消耗），在第 1 槽通入固态 UU 物质，即以 4 EU/t 运行 160 刻（8.0 秒，640 EU）持续产出成批物资。"
+          "text": "§<item;mhera:uu_assembly_bench>是配合固态§<item;mhera:uu_matter>使用的模板装配机。与液态复制产线不同，它无需漫长的扫描工序：只需在第 0 槽放入 1 件目标样本作为永久模板（不消耗），在第 1 槽通入固态 UU 物质，即以 4 EU/t 运行 160 刻（8.0 秒，640 EU）持续产出成批物资。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗与耗时",

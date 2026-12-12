@@ -3,13 +3,13 @@
   "category": "cables",
   "order": 20,
   "title": "铜质导线",
-  "summary": "耐受 128 EU/p、每格损耗 0.2 EU 的 2 级（MV）通用导线系列，广泛用于早中期配电与合成。",
+  "summary": "每格损耗 0.2 EU 的通用导线系列，广泛用于早中期配电与合成。电压等级2，最大电压128 EU/p。",
   "icon": "mhera:insulated_copper_cable",
   "tags": [
     "copper_cable",
     "insulated_copper_cable",
     "cable",
-    "mv",
+    "电压等级2",
     "铜质导线",
     "绝缘铜质导线"
   ],
@@ -26,13 +26,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:copper_cable> 与 §<item;mhera:insulated_copper_cable> 是早中期最常用的 2 级（MV，128 EU/p）输电线材，同时也是合成 §<link;mhera:circuit#overview;电子电路>、充电电池与线圈的基础原料。其每格损耗同样为 0.2 EU（4 格内不扣损耗，每 5 格损耗 1 EU）。"
+          "text": "§<item;mhera:copper_cable> 与 §<item;mhera:insulated_copper_cable> 是早中期最常用的输电线材，同时也是合成 §<link;mhera:circuit#overview;电子电路>、充电电池与线圈的基础原料。其每格损耗同样为 0.2 EU（4 格内不扣损耗，每 5 格损耗 1 EU）。"
         },
         {
           "type": "table",
           "headers": [
             "线材变体",
-            "耐压上限",
+            "最大电压",
             "每格损耗",
             "触电与染色特性"
           ],

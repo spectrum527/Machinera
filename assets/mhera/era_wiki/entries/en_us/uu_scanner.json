@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 20,
   "title": "Scanner",
-  "summary": "Tier 4 (EV) pattern analyzer that consumes one item sample over 3,300 ticks at 256 EU/t (844,800 EU) to record a replication pattern.",
+  "summary": "Pattern analyzer that consumes one item sample over 3,300 ticks at 256 EU/t (844,800 EU) to record a replication pattern. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:uu_scanner",
   "tags": [
     "scanner",
     "uu_scanner",
     "pattern",
     "crystal memory",
-    "ev"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:uu_scanner"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_scanner> is a Tier 4 (EV, 2,048 EU/t packet limit) analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 256 EU/t for 3,300 ticks (165 seconds, 844,800 EU total) to produce a reusable replication pattern."
+          "text": "The §<item;mhera:uu_scanner> is a Tier 4 analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 256 EU/t for 3,300 ticks (165 seconds, 844,800 EU total) to produce a reusable replication pattern."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 4 (EV, 2,048 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 4, max voltage 2048 EU/p"
             ],
             [
               "Working consumption",

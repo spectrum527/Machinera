@@ -3,12 +3,12 @@
   "category": "energy_storage",
   "order": 40,
   "title": "EV Storage Unit",
-  "summary": "Tier 4 (EV) storage unit holding 40,000,000 EU at 2,048 EU/p.",
+  "summary": "Stores 40,000,000 EU. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:mfsu",
   "tags": [
     "mfsu",
     "storage",
-    "ev",
+    "Voltage tier 4",
     "lapotron"
   ],
   "item_bindings": [
@@ -52,7 +52,7 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and HV/EV routing",
+      "title": "Crafting and tier 3 and 4 wiring",
       "blocks": [
         {
           "type": "recipe",

@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 20,
   "title": "Advanced Miner",
-  "summary": "Tier 3 (HV) pipe-free selective ore miner that harvests ores across a 17x17 column at 128 EU per block with whitelist and blacklist filters.",
+  "summary": "Pipe-free selective ore miner that harvests ores across a 17x17 column at 128 EU per block with whitelist and blacklist filters. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:advanced_miner",
   "tags": [
     "advanced miner",
     "quarry",
     "whitelist",
     "blacklist",
-    "hv"
+    "Voltage tier 3"
   ],
   "item_bindings": [
     "mhera:advanced_miner"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_miner> is a Tier 3 (HV, 512 EU/t packet limit) selective mining machine with a 60,000 EU buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
+          "text": "The §<item;mhera:advanced_miner> is a Tier 3 selective mining machine with a 60,000 EU buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 3 (HV, 512 EU/t packet limit), 60,000 EU"
+              "Voltage and buffer",
+              "Voltage tier 3, max voltage 512 EU/p, 60,000 EU buffer"
             ],
             [
               "Scan cadence",

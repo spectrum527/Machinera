@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 40,
   "title": "能量水晶",
-  "summary": "储电上限 1,000,000 EU 的 Tier 3 (HV) 可充放电单元，最大传输速率 2,048 EU/t。",
+  "summary": "储电上限 1,000,000 EU 的 3 级可充放电单元，最大传输速率 2,048 EU/t。",
   "icon": "mhera:energy_crystal",
   "tags": [
     "能量水晶",
@@ -35,7 +35,7 @@
             ],
             [
               "充放电等级",
-              "Tier 3 (HV)"
+              "电压等级3"
             ],
             [
               "单刻最大传输速率",
