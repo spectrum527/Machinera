@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 60,
   "title": "自动充电电池",
-  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 1 (LV) 储电单元，容量 40,000 EU，速率 128 EU/t。",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 1 级储电单元，容量 40,000 EU，速率 128 EU/t。",
   "icon": "mhera:charging_re_battery",
   "tags": [
     "自动充电电池",
@@ -35,7 +35,7 @@
             ],
             [
               "供电与充电等级",
-              "Tier 1 (LV)"
+              "电压等级1"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:batbox#overview;储电箱>"
+              "§<link;mhera:batbox#overview;低压储电箱>"
             ]
           ]
         },

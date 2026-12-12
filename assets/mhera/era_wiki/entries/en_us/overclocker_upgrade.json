@@ -98,7 +98,7 @@
           "type": "bullets",
           "items": [
             "Three §<item;mhera:reactor_coolant_cell> units craft 2 upgrades, three §<item;mhera:triple_reactor_coolant_cell> units craft 6, and three §<item;mhera:sextuple_reactor_coolant_cell> units craft 12.",
-            "Heavy overclocking raises per-tick EU demand well past LV packet limits; pair high stacks with §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> and §<link;mhera:energy_storage_upgrade#overview;Energy Storage Upgrades>.",
+            "Heavy overclocking raises per-tick EU demand well past the tier 1 packet limit; pair high stacks with §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> and §<link;mhera:energy_storage_upgrade#overview;Energy Storage Upgrades>.",
             "Accepted in Macerator, Extractor, Compressor, Electric Furnace, Metal Former, Ore Washing Plant, Thermal Centrifuge, Recycler, Block Cutter, Canner, Solid Canner, Fluid Bottler, Pump, UU Assembly Bench, and Chemical Reaction Pool (not accepted in Induction Furnace or Electrolyzer)."
           ]
         }

@@ -123,4 +123,17 @@ final class NeoForgeNetwork implements MessageChannel.Transport {
         }
         PacketDistributor.sendToPlayer((ServerPlayer) peer.context().player(), wire(id, body));
     }
+
+    void syncCrops(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
+        var players =
+                event.getPlayer() == null
+                        ? event.getPlayerList().getPlayers()
+                        : java.util.List.of(event.getPlayer());
+        if (players.isEmpty()) return;
+        var packet =
+                wire(
+                        com.machinera.mhera.network.CropDisplayPacket.TYPE.id(),
+                        com.machinera.mhera.world.CropDisplay.encoded());
+        for (var player : players) PacketDistributor.sendToPlayer(player, packet);
+    }
 }

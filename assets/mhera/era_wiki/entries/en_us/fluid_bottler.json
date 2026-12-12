@@ -3,14 +3,14 @@
   "category": "ore_material_machines",
   "order": 140,
   "title": "Bottling Plant",
-  "summary": "Tier 1 (LV) container filling and draining machine with an 8,000 mB tank, operating at 2 EU/t for 100 ticks.",
+  "summary": "Container filling and draining machine with an 8,000 mB tank, operating at 2 EU/t for 100 ticks. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:fluid_bottler",
   "tags": [
     "bottling plant",
     "fluid cell",
     "bucket",
     "filling",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:fluid_bottler"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_bottler> is a Tier 1 (LV, 32 EU/t packet limit) fluid transfer machine built around a single shared 8,000 mB tank. Separate fill and drain input slots let it convert between piped fluids and portable cells or buckets at 2 EU/t over 100 ticks (200 EU) without manual mode switching."
+          "text": "The §<item;mhera:fluid_bottler> is a Tier 1 fluid transfer machine built around a single shared 8,000 mB tank. Separate fill and drain input slots let it convert between piped fluids and portable cells or buckets at 2 EU/t over 100 ticks (200 EU) without manual mode switching."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

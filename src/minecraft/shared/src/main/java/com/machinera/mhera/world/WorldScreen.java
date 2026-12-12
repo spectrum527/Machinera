@@ -1,7 +1,6 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.content.CropMatronLogic;
-import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.gui.AuthoredScreen;
 import com.machinera.mhera.gui.PanelCanvas;
 import com.machinera.mhera.industrial.WorkshopPlatform;
@@ -40,7 +39,7 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                     44,
                     menu.data.get(2),
                     CropMatronLogic.TANK_CAPACITY_MB,
-                    CropMatronLogic.WATER_ID,
+                    WorkshopPlatform.previewFluidId(CropMatronLogic.WATER_ID),
                     0xff4289df,
                     0xff8bceee,
                     0xff3caee0);
@@ -52,16 +51,15 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
                     44,
                     menu.data.get(9),
                     CropMatronLogic.TANK_CAPACITY_MB,
-                    CropMatronLogic.FERTILIZER_SLURRY_ID,
+                    WorkshopPlatform.previewFluidId(CropMatronLogic.FERTILIZER_SLURRY_ID),
                     0xff6d4e28,
                     0xffe8c67a,
                     0xffc89a4a);
-            var hKind = HerbicideKind.byCode(menu.data.get(10));
-            String hFluid =
-                    hKind == HerbicideKind.NONE
-                            ? CropMatronLogic.ORGANIC_HERBICIDE_ID
-                            : hKind.fluidId();
-            int hFallback = hKind == HerbicideKind.SODIUM_CHLORATE ? 0xff8ce3dc : 0xff4f8c36;
+            int hFluid = menu.careFluidId();
+            int hFallback =
+                    hFluid == WorkshopPlatform.previewFluidId(CropMatronLogic.SODIUM_CHLORATE_ID)
+                            ? 0xff8ce3dc
+                            : 0xff4f8c36;
             drawCropmatronTank(
                     c,
                     96,
@@ -146,20 +144,32 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
         if (menu.kind != WorldMachineBlock.Kind.CROPMATRON) return null;
         if (x >= 10 && x < 26 && y >= 22 && y < 70) {
             return tankTip(
-                    "gui.mhera.cropmatron.tank_water", CropMatronLogic.WATER_ID, menu.data.get(2));
+                    "gui.mhera.cropmatron.tank_water",
+                    WorkshopPlatform.previewFluidId(CropMatronLogic.WATER_ID),
+                    menu.data.get(2));
         }
         if (x >= 52 && x < 68 && y >= 22 && y < 70) {
             return tankTip(
                     "gui.mhera.cropmatron.tank_slurry",
-                    CropMatronLogic.FERTILIZER_SLURRY_ID,
+                    WorkshopPlatform.previewFluidId(CropMatronLogic.FERTILIZER_SLURRY_ID),
                     menu.data.get(9));
         }
         if (x >= 94 && x < 110 && y >= 22 && y < 70) {
             int amount = menu.data.get(3);
-            var hKind = HerbicideKind.byCode(menu.data.get(10));
+            int id = menu.careFluidId();
+            boolean custom =
+                    amount > 0
+                            && id
+                                    != WorkshopPlatform.previewFluidId(
+                                            CropMatronLogic.SODIUM_CHLORATE_ID)
+                            && id
+                                    != WorkshopPlatform.previewFluidId(
+                                            CropMatronLogic.ORGANIC_HERBICIDE_ID);
             return tankTip(
-                    "gui.mhera.cropmatron.tank_herbicide",
-                    amount > 0 && hKind != HerbicideKind.NONE ? hKind.fluidId() : "",
+                    custom
+                            ? "gui.mhera.cropmatron.tank_care"
+                            : "gui.mhera.cropmatron.tank_herbicide",
+                    id,
                     amount);
         }
         if (x >= 134 && x < 150 && y >= 58 && y < 73) {
@@ -168,11 +178,11 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
         return null;
     }
 
-    private static Component tankTip(String roleKey, String fluidId, int amount) {
+    private static Component tankTip(String roleKey, int fluidId, int amount) {
         var name =
-                amount <= 0 || fluidId.isEmpty()
+                amount <= 0 || fluidId == 0
                         ? Component.translatable("gui.mhera.workshop.empty")
-                        : WorkshopPlatform.previewFluid(WorkshopPlatform.previewFluidId(fluidId));
+                        : WorkshopPlatform.previewFluid(fluidId);
         return Component.translatable(
                 "gui.mhera.workshop.detail_tank",
                 Component.translatable(roleKey),
@@ -211,13 +221,12 @@ final class WorldScreen extends AuthoredScreen<WorldMenu> {
             int h,
             int amount,
             int max,
-            String fluidName,
+            int fluidId,
             int fallbackColor,
             int majorTick,
             int minorTick) {
         if (amount > 0 && max > 0) {
             int filled = Math.max(1, (int) ((long) Math.min(amount, max) * h / max));
-            int fluidId = WorkshopPlatform.previewFluidId(fluidName);
             if (fluidId != 0) {
                 c.fluid(fluidId, x, y + h - filled, w, filled);
             } else {

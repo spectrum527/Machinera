@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 20,
   "title": "地热发电机",
-  "summary": "消耗熔岩按需发电的低压电源，输出 20 EU/t，缓存满时自动停烧节流。",
+  "summary": "消耗熔岩按需发电的电源，输出 20 EU/t，缓存满时自动停烧节流。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:geo_generator",
   "tags": [
     "geo_generator",
     "geothermal",
     "lava",
-    "lv",
+    "电压等级1",
     "地热发电机",
     "熔岩",
     "岩浆"
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:geo_generator> 是以熔岩为燃料的 1 级（LV）流体发电机。它每刻消耗 2 mB 熔岩并产出 20 EU，折算每 1,000 mB 熔岩可发电 10,000 EU。"
+          "text": "§<item;mhera:geo_generator> 是以熔岩为燃料的流体发电机。它每刻消耗 2 mB 熔岩并产出 20 EU，折算每 1,000 mB 熔岩可发电 10,000 EU。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "1 级 (LV)，最高 32 EU/p"
+              "电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "发电速率与耗量",

@@ -3,13 +3,13 @@
   "category": "cables",
   "order": 10,
   "title": "Tin Cable",
-  "summary": "Tier 1 (LV) 32 EU/p conductor family with 0.2 EU/block loss, including insulated and foamed variants.",
+  "summary": "Conductor family with 0.2 EU/block loss, including insulated and foamed variants. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:insulated_tin_cable",
   "tags": [
     "tin_cable",
     "insulated_tin_cable",
     "cable",
-    "lv",
+    "Voltage tier 1",
     "foam"
   ],
   "item_bindings": [
@@ -25,13 +25,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_cable> and §<item;mhera:insulated_tin_cable> carry Tier 1 (LV) packets up to 32 EU/p at 0.2 EU loss per block. Under default path-loss rounding, runs of up to 4 blocks lose 0 EU, and every 5 blocks deduct 1 EU."
+          "text": "§<item;mhera:tin_cable> and §<item;mhera:insulated_tin_cable> carry Tier 1 packets up to 32 EU/p at 0.2 EU loss per block. Under default path-loss rounding, runs of up to 4 blocks lose 0 EU, and every 5 blocks deduct 1 EU."
         },
         {
           "type": "table",
           "headers": [
             "Cable variant",
-            "Packet limit",
+            "Max voltage",
             "Loss per block",
             "Shock and painting"
           ],

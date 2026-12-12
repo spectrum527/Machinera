@@ -2,8 +2,8 @@
   "id": "mfsu_chargepad",
   "category": "energy_storage",
   "order": 80,
-  "title": "充电座 (MFSU)",
-  "summary": "继承MFSU储电箱 40,000,000 EU 蓄电量，为站在顶面的玩家自动充能的 4 级 (EV) 踏板式储电设备。",
+  "title": "超高压充电座",
+  "summary": "储电容量 40,000,000 EU。电压等级4，最大电压2048 EU/p。站在充电座上即可为随身携带的 4 级及以下电动装备充电。",
   "icon": "mhera:mfsu_chargepad",
   "tags": [
     "mfsu_chargepad",
@@ -11,7 +11,7 @@
     "storage",
     "mfsu",
     "充电座",
-    "MFSU储电箱"
+    "超高压储电箱"
   ],
   "item_bindings": [
     "mhera:mfsu_chargepad"
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mfsu_chargepad> 是在 §<link;mhera:mfsu#overview;MFSU储电箱> 基础上加装感应踏板的储电方块。玩家站在方块顶面时，充电座每刻会自动为背包与护甲栏，以及副手和 Curios 背部饰品槽内的 1 至 4 级装备（如量子盔甲与兰波顿水晶）补充 EU。"
+          "text": "§<item;mhera:mfsu_chargepad> 是在 §<link;mhera:mfsu#overview;超高压储电箱> 基础上加装感应踏板的储电方块。玩家站在方块顶面时，充电座每刻会自动为背包与护甲栏，以及副手和 Curios 背部饰品槽内的 1 至 4 级装备（如量子盔甲与兰波顿水晶）补充 EU。"
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "4 级 (EV)，最高 2,048 EU/p"
+              "电压",
+              "电压等级4，最大电压2048 EU/p"
             ],
             [
               "最大蓄电量",
@@ -47,6 +47,10 @@
             [
               "面板与电网功能",
               "保留充放电槽、圆点单面输电、比较器读数与全部 7 档红石模式"
+            ],
+            [
+              "同档变压器",
+              "可接 §<link;mhera:ev_transformer#overview;超高压变压器> 的降压输出端"
             ]
           ]
         }
@@ -59,7 +63,7 @@
         {
           "type": "recipe",
           "item": "mhera:mfsu_chargepad",
-          "title": "充电座 (MFSU)合成配方"
+          "title": "超高压充电座合成配方"
         },
         {
           "type": "bullets",

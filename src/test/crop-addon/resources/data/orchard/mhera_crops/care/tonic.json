@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "inputs": [{"fluid": "minecraft:lava", "amount": 125}],
+  "effects": [{"type": "mhera:protection", "amount": 45}],
+  "cost": {"machine_eu": 10}
+}

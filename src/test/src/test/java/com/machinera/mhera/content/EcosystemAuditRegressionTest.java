@@ -773,6 +773,8 @@ class EcosystemAuditRegressionTest {
                     assertNotNull(jar.getJarEntry(compat), target + ": missing " + compat);
                 }
                 String wthit = readEntry(jar, "wthit_plugins.json");
+                assertTrue(wthit.contains("\"entrypoints\""), target);
+                assertFalse(wthit.contains("\"initializer\""), target);
                 assertTrue(wthit.contains("MheraWthitCommonPlugin"), target);
                 assertTrue(wthit.contains("MheraWthitClientPlugin"), target);
             }

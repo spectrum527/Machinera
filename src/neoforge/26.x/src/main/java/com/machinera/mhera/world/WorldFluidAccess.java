@@ -3,7 +3,6 @@ package com.machinera.mhera.world;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.access.MachinePorts;
 import com.machinera.mhera.content.CropMatronLogic;
-import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.industrial.WorkshopThermal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -117,17 +116,9 @@ final class WorldFluidAccess {
         return net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString();
     }
 
-    private static HerbicideKind matchHerbicide(String fluidId) {
-        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.SODIUM_CHLORATE_ID)) {
-            return HerbicideKind.SODIUM_CHLORATE;
-        }
-        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.ORGANIC_HERBICIDE_ID)) {
-            return HerbicideKind.ORGANIC_HERBICIDE;
-        }
-        return HerbicideKind.NONE;
-    }
+    private record Tanks(int water, int slurry, int care, String fluid) {}
 
-    private static final class Port extends SnapshotJournal<int[]>
+    private static final class Port extends SnapshotJournal<Tanks>
             implements ResourceHandler<FluidResource> {
         private final WorldMachine machine;
 
@@ -136,23 +127,22 @@ final class WorldFluidAccess {
         }
 
         @Override
-        protected int[] createSnapshot() {
-            return new int[] {
-                machine.water(),
-                machine.fertilizerSlurry(),
-                machine.herbicide(),
-                machine.herbicideKind().code()
-            };
+        protected Tanks createSnapshot() {
+            return new Tanks(
+                    machine.water(),
+                    machine.fertilizerSlurry(),
+                    machine.herbicide(),
+                    machine.careFluid());
         }
 
         @Override
-        protected void revertToSnapshot(int[] snapshot) {
+        protected void revertToSnapshot(Tanks snapshot) {
             machine.setMatronTanks(
-                    snapshot[0], snapshot[1], snapshot[2], HerbicideKind.byCode(snapshot[3]));
+                    snapshot.water(), snapshot.slurry(), snapshot.care(), snapshot.fluid());
         }
 
         @Override
-        protected void onRootCommit(int[] snapshot) {
+        protected void onRootCommit(Tanks snapshot) {
             machine.setChanged();
         }
 
@@ -172,10 +162,11 @@ final class WorldFluidAccess {
                         : FluidResource.of(fluid(CropMatronLogic.FERTILIZER_SLURRY_ID));
             }
             if (slot == 2) {
-                var hKind = machine.herbicideKind();
-                return machine.herbicide() <= 0 || hKind == HerbicideKind.NONE
+                if (machine.herbicide() <= 0) return FluidResource.EMPTY;
+                var stored = fluid(machine.careFluid());
+                return stored == null || stored == Fluids.EMPTY
                         ? FluidResource.EMPTY
-                        : FluidResource.of(fluid(hKind.fluidId()));
+                        : FluidResource.of(stored);
             }
             return FluidResource.EMPTY;
         }
@@ -210,48 +201,27 @@ final class WorldFluidAccess {
             if (slot == 1) {
                 return WorkshopThermal.matchesCanonical(id, CropMatronLogic.FERTILIZER_SLURRY_ID);
             }
-            var incoming = matchHerbicide(id);
-            if (incoming == HerbicideKind.NONE) return false;
-            var current = machine.herbicideKind();
-            return current == HerbicideKind.NONE || current == incoming;
+            return machine.acceptsCare(id);
         }
 
         @Override
         public int insert(int slot, FluidResource resource, int amount, TransactionContext tx) {
             if (!isValid(slot, resource) || amount <= 0) return 0;
-            int offered;
-            HerbicideKind incomingKind = HerbicideKind.NONE;
-            if (slot == 0) {
-                offered = machine.fillWater(amount, false);
-            } else if (slot == 1) {
-                offered = machine.fillFertilizerSlurry(amount, false);
-            } else {
-                incomingKind = matchHerbicide(fluidId(resource.getFluid()));
-                offered = machine.fillHerbicide(incomingKind, amount, false);
-            }
-            if (offered > 0) {
-                updateSnapshots(tx);
-                if (slot == 0) {
-                    machine.setMatronTanks(
-                            machine.water() + offered,
-                            machine.fertilizerSlurry(),
-                            machine.herbicide(),
-                            machine.herbicideKind());
-                } else if (slot == 1) {
-                    machine.setMatronTanks(
-                            machine.water(),
-                            machine.fertilizerSlurry() + offered,
-                            machine.herbicide(),
-                            machine.herbicideKind());
-                } else {
-                    machine.setMatronTanks(
-                            machine.water(),
-                            machine.fertilizerSlurry(),
-                            machine.herbicide() + offered,
-                            incomingKind);
-                }
-            }
-            return offered;
+            String id = fluidId(resource.getFluid());
+            int accepted =
+                    switch (slot) {
+                        case 0 -> machine.fillWater(amount, false);
+                        case 1 -> machine.fillFertilizerSlurry(amount, false);
+                        default -> machine.fillCare(id, amount, false);
+                    };
+            if (accepted <= 0) return 0;
+            updateSnapshots(tx);
+            machine.setMatronTanks(
+                    machine.water() + (slot == 0 ? accepted : 0),
+                    machine.fertilizerSlurry() + (slot == 1 ? accepted : 0),
+                    machine.herbicide() + (slot == 2 ? accepted : 0),
+                    slot == 2 ? WorldMachine.canonicalCare(id) : machine.careFluid());
+            return accepted;
         }
 
         @Override

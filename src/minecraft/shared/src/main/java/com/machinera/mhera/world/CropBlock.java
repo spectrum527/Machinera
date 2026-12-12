@@ -6,7 +6,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -21,12 +20,20 @@ final class CropBlock extends WorldNative.CropBase {
     static final net.minecraft.world.level.block.state.properties.IntegerProperty AGE =
             BlockStateProperties.AGE_7;
     private static final VoxelShape STICKS = box(2, 0, 2, 14, 14, 14);
-    final CropSpecies species;
+    private final String binding;
 
-    CropBlock(Properties properties, CropSpecies species) {
+    CropBlock(Properties properties, String binding) {
         super(properties);
-        this.species = species;
+        this.binding = binding;
         registerDefaultState(defaultBlockState().setValue(CROSSED, false).setValue(AGE, 0));
+    }
+
+    boolean carrier() {
+        return CropLegacy.CARRIER.equals(binding);
+    }
+
+    String legacySpecies() {
+        return binding == null || carrier() ? "" : binding;
     }
 
     @Override
@@ -41,7 +48,13 @@ final class CropBlock extends WorldNative.CropBase {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(Blocks.FARMLAND);
+        String frame = CropLegacy.FRAME;
+        if (level.getBlockState(pos).getBlock() == this
+                && level.getBlockEntity(pos) instanceof CropPlot plot) {
+            if (!plot.available()) return true;
+            frame = plot.frameId();
+        }
+        return CropFrames.soil(CropData.catalog().frame(frame), level.getBlockState(pos.below()));
     }
 
     @Override

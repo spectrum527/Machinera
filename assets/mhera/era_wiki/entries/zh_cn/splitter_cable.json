@@ -3,14 +3,14 @@
   "category": "cables",
   "order": 70,
   "title": "EU分流导线",
-  "summary": "由红石信号控制通断的 5 级（8,192 EU/p）常开型电网开关导线。",
+  "summary": "常开型开关导线，由红石信号控制通断。电压等级5，最大电压8192 EU/p。",
   "icon": "mhera:splitter_cable",
   "tags": [
     "splitter_cable",
     "cable",
     "redstone",
     "switch",
-    "iv",
+    "电压等级5",
     "EU分流导线",
     "开关"
   ],
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:splitter_cable> 是受红石信号控制的 5 级（IV）线路开关导线。它采用常开继电器逻辑：收到外部红石信号时接通导电，无红石信号时断开EU传输。"
+          "text": "§<item;mhera:splitter_cable> 是受红石信号控制的线路开关导线。它采用常开继电器逻辑：收到外部红石信号时接通导电，无红石信号时断开EU传输。"
         },
         {
           "type": "table",
@@ -35,8 +35,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "5 级 (IV)，最高 8,192 EU/p，无触电伤害"
+              "电压",
+              "电压等级5，最大电压8192 EU/p，无触电伤害"
             ],
             [
               "每格线路损耗",

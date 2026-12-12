@@ -33,7 +33,7 @@ final class PowerPanel {
             for (var slot : menu.slots) if (slot.isActive()) g.slot(slot.x, slot.y);
         } else g.background(layout.texture(), width, layout.height());
         if (menu.kind != PowerKind.NUKE) {
-            int headingWidth = width - (menu.kind.storage() ? 56 : menu.core() ? 76 : 16);
+            int headingWidth = width - (menu.core() ? 76 : 16);
             g.fittedText(title, width / 2, 6, headingWidth, INK);
         }
         if (menu.core()) {
@@ -71,10 +71,6 @@ final class PowerPanel {
         } else if (menu.kind.lowTier() > 0) {
             g.text(Component.translatable("mhera.panel.transform." + status), 95, 29, LIGHT, true);
             g.text(Component.literal(energy + " EU"), 95, 45, LIGHT, true);
-        } else if (menu.kind.storage()) {
-            g.text(Component.literal(Integer.toString(status)), 162, 9, INK, true);
-            bar(g, layout.texture(), 79, 36, 176, 16, 24, 8, energy, capacity);
-            g.text(Component.literal(energy + " EU"), 121, 55, INK, true);
         } else if (menu.kind == PowerKind.GEO_GENERATOR) {
             bar(g, layout.texture(), 112, 27, 176, 0, 24, 8, energy, capacity);
             fluidGauge(g, 72, 22, 15, 50, status, 8000, "minecraft:lava", 0x99d36f26);

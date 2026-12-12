@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stages": 3,
+  "tier": 4,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:egg",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.egg_plant_crop",
+  "appearance": {
+    "reuse": "mhera:egg_plant"
+  }
+}

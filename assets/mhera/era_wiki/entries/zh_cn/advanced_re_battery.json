@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 30,
   "title": "高级充电电池",
-  "summary": "储电上限 100,000 EU 的 Tier 2 (MV) 可充放电单元，最大传输速率 256 EU/t。",
+  "summary": "储电上限 100,000 EU 的 2 级可充放电单元，最大传输速率 256 EU/t。",
   "icon": "mhera:advanced_re_battery",
   "tags": [
     "高级充电电池",
@@ -35,7 +35,7 @@
             ],
             [
               "充放电等级",
-              "Tier 2 (MV)"
+              "电压等级2"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:cesu#overview;CESU储电箱>"
+              "§<link;mhera:cesu#overview;中压储电箱>"
             ]
           ]
         },

@@ -63,7 +63,11 @@ public final class ClientServices {
         gameBus.addListener(
                 ClientTickEvent.Post.class, event -> services.screenKey = InputConstants.UNKNOWN);
         gameBus.addListener(
-                ClientPlayerNetworkEvent.LoggingOut.class, event -> echo.disconnected());
+                ClientPlayerNetworkEvent.LoggingOut.class,
+                event -> {
+                    echo.disconnected();
+                    com.machinera.mhera.world.CropDisplay.disconnected();
+                });
     }
 
     /** Registers a container screen factory when its menu type has been bound by the host. */

@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 150,
   "title": "电解机",
-  "summary": "中压（MV）工业四槽流体电解设备，配备六面自由输出路由、全套流体单元灌排槽与标准升级兼容，支持严格 2:1 电解水与 2:1:1 氯碱法电解矿物盐水。",
+  "summary": "工业四槽流体电解设备，配备六面自由输出路由、全套流体单元灌排槽与标准升级兼容，支持严格 2:1 电解水与 2:1:1 氯碱法电解矿物盐水。电压等级2，最大电压128 EU/p。",
   "icon": "mhera:electrolyzer",
   "tags": [
     "电解机",
@@ -13,7 +13,7 @@
     "氯气",
     "氢氧化钠溶液",
     "六面路由",
-    "MV"
+    "电压等级2"
   ],
   "item_bindings": [
     "mhera:electrolyzer"
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electrolyzer>是机电纪元的核心工业流体电解设备（2 级中压 MV，最大包 128 EU/t），采用独立冷钢双电极槽体设计（与可逆储能设备§<link;mhera:classic_electrolyzer#overview;电解储能器>完全区分）。它既能将普通水严格按 2:1 比例分解为§<link;mhera:hydrogen#overview;氢气>与§<link;mhera:oxygen#overview;氧气>，也能以工业氯碱法将§<link;mhera:brine#overview;矿物盐水>分解为§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
+          "text": "§<item;mhera:electrolyzer>是机电纪元的工业流体电解设备（电压等级2，最大电压128 EU/p），采用独立冷钢双电极槽体设计（与可逆储能设备§<link;mhera:classic_electrolyzer#overview;电解储能器>完全区分）。它既能将普通水严格按 2:1 比例分解为§<link;mhera:hydrogen#overview;氢气>与§<link;mhera:oxygen#overview;氧气>，也能以工业氯碱法将§<link;mhera:brine#overview;矿物盐水>分解为§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
         },
         {
           "type": "table",
@@ -35,8 +35,8 @@
           ],
           "rows": [
             [
-              "供电等级与电缓存",
-              "2 级（MV，最大包 128 EU/t），内置 32,000 EU + 放电槽"
+              "电压与缓存",
+              "电压等级2，最大电压128 EU/p，内置 32,000 EU 缓存和放电槽"
             ],
             [
               "基础功耗与耗时",

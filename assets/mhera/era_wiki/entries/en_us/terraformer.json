@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 50,
   "title": "Terraformer",
-  "summary": "Tier 3 (HV) terrain-shaping machine that modifies surface blocks across a 25x25 area at 80 EU per block using six interchangeable TFBP blueprints.",
+  "summary": "Terrain-shaping machine that modifies surface blocks across a 25x25 area at 80 EU per block using six interchangeable TFBP blueprints. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:terraformer",
   "tags": [
     "terraformer",
     "tfbp",
     "blueprint",
     "flatification",
-    "hv"
+    "Voltage tier 3"
   ],
   "item_bindings": [
     "mhera:terraformer"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:terraformer> is a Tier 3 (HV, 512 EU/t packet limit) terrain-modification device with a 60,000 EU buffer. With a programmed Terraformer Blueprint (TFBP) in slot 0, it checks surface columns every 4 ticks across a 25x25 horizontal area (radius 12) within 8 blocks vertically of the machine, spending 80 EU per modified block."
+          "text": "The §<item;mhera:terraformer> is a Tier 3 terrain-modification device with a 60,000 EU buffer. With a programmed Terraformer Blueprint (TFBP) in slot 0, it checks surface columns every 4 ticks across a 25x25 horizontal area (radius 12) within 8 blocks vertically of the machine, spending 80 EU per modified block."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 3 (HV, 512 EU/t packet limit), 60,000 EU"
+              "Voltage and buffer",
+              "Voltage tier 3, max voltage 512 EU/p, 60,000 EU buffer"
             ],
             [
               "Operating cadence and cost",

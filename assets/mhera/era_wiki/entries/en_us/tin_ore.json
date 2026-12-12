@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_ore> and §<item;mhera:deepslate_tin_ore> generate across Overworld biomes between Y=-24 and Y=64 (12 veins per chunk, size 8, stone pickaxe or higher) and drop §<item;mhera:raw_tin>. Tin supplies batteries, fluid cells, tin cans, LV cables, and bronze."
+          "text": "§<item;mhera:tin_ore> and §<item;mhera:deepslate_tin_ore> generate across Overworld biomes between Y=-24 and Y=64 (12 veins per chunk, size 8, stone pickaxe or higher) and drop §<item;mhera:raw_tin>. Tin supplies batteries, fluid cells, tin cans, tier 1 cables, and bronze."
         },
         {
           "type": "table",

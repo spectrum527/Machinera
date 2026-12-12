@@ -3,14 +3,14 @@
   "category": "ore_material_machines",
   "order": 60,
   "title": "压缩机",
-  "summary": "低压（LV）高压成型设备，用于压制高级合金与碳板，以及致密金属板、工业钻石和压缩空气单元。",
+  "summary": "压制成型设备，用于压制高级合金与碳板，以及致密金属板、工业钻石和压缩空气单元。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:compressor",
   "tags": [
     "压缩机",
     "高级合金",
     "碳板",
     "致密板",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:compressor"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:compressor>是 1 级低压（LV，最大包 32 EU/t）压制成型设备，基础功耗 2 EU/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
+          "text": "§<item;mhera:compressor>是压制成型设备，基础功耗 2 EU/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

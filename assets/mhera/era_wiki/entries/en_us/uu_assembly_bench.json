@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 50,
   "title": "UU Assembly Bench",
-  "summary": "Tier 1 (LV) solid UU-Matter template fabricator that converts solid UU-Matter into ores and materials at 4 EU/t without scanning.",
+  "summary": "Solid UU-Matter template fabricator that converts solid UU-Matter into ores and materials at 4 EU/t without scanning. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:uu_assembly_bench",
   "tags": [
     "uu assembly bench",
     "uu-matter",
     "iridium ore",
     "diamond",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:uu_assembly_bench"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_assembly_bench> is a Tier 1 (LV, 32 EU/t packet limit) template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 4 EU/t over 160 ticks (8.0 seconds, 640 EU per batch)."
+          "text": "The §<item;mhera:uu_assembly_bench> is a Tier 1 template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 4 EU/t over 160 ticks (8.0 seconds, 640 EU per batch)."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption and time",

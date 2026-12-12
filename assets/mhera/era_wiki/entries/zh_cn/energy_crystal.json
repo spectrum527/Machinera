@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 40,
   "title": "能量水晶",
-  "summary": "储电上限 1,000,000 EU 的 Tier 3 (HV) 可充放电单元，最大传输速率 2,048 EU/t。",
+  "summary": "储电上限 1,000,000 EU 的 3 级可充放电单元，最大传输速率 2,048 EU/t。",
   "icon": "mhera:energy_crystal",
   "tags": [
     "能量水晶",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:energy_crystal>是由 9 份能量水晶粉在压缩机中压制成型的高压储能晶体，用于合成 MFE 储电箱与纳米护甲，以及采矿镭射枪和铱钻头。"
+          "text": "§<item;mhera:energy_crystal>是由 9 份能量水晶粉在压缩机中压制成型的高压储能晶体，用于合成高压储电箱与纳米护甲，以及采矿镭射枪和铱钻头。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "充放电等级",
-              "Tier 3 (HV)"
+              "电压等级3"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:mfe#overview;MFE储电箱>"
+              "§<link;mhera:mfe#overview;高压储电箱>"
             ]
           ]
         },

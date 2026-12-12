@@ -3,7 +3,6 @@ package com.machinera.mhera.world;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.access.MachinePorts;
 import com.machinera.mhera.content.CropMatronLogic;
-import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.industrial.WorkshopThermal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -109,16 +108,6 @@ final class WorldFluidAccess {
         return net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString();
     }
 
-    private static HerbicideKind matchHerbicide(String fluidId) {
-        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.SODIUM_CHLORATE_ID)) {
-            return HerbicideKind.SODIUM_CHLORATE;
-        }
-        if (WorkshopThermal.matchesCanonical(fluidId, CropMatronLogic.ORGANIC_HERBICIDE_ID)) {
-            return HerbicideKind.ORGANIC_HERBICIDE;
-        }
-        return HerbicideKind.NONE;
-    }
-
     static final class Port implements IFluidHandler {
         private final WorldMachine machine;
 
@@ -151,10 +140,11 @@ final class WorldFluidAccess {
                                 machine.fertilizerSlurry());
             }
             if (slot == 2) {
-                var hKind = machine.herbicideKind();
-                return machine.herbicide() <= 0 || hKind == HerbicideKind.NONE
+                if (machine.herbicide() <= 0) return FluidStack.EMPTY;
+                var stored = fluid(machine.careFluid());
+                return stored == null || stored == Fluids.EMPTY
                         ? FluidStack.EMPTY
-                        : new FluidStack(fluid(hKind.fluidId()), machine.herbicide());
+                        : new FluidStack(stored, machine.herbicide());
             }
             return FluidStack.EMPTY;
         }
@@ -172,10 +162,7 @@ final class WorldFluidAccess {
                 return WorkshopThermal.matchesCanonical(id, CropMatronLogic.FERTILIZER_SLURRY_ID);
             }
             if (slot == 2) {
-                var incoming = matchHerbicide(id);
-                if (incoming == HerbicideKind.NONE) return false;
-                var current = machine.herbicideKind();
-                return current == HerbicideKind.NONE || current == incoming;
+                return machine.acceptsCare(id);
             }
             return false;
         }
@@ -190,11 +177,7 @@ final class WorldFluidAccess {
             if (WorkshopThermal.matchesCanonical(id, CropMatronLogic.FERTILIZER_SLURRY_ID)) {
                 return machine.fillFertilizerSlurry(stack.getAmount(), action.execute());
             }
-            var hKind = matchHerbicide(id);
-            if (hKind != HerbicideKind.NONE) {
-                return machine.fillHerbicide(hKind, stack.getAmount(), action.execute());
-            }
-            return 0;
+            return machine.fillCare(id, stack.getAmount(), action.execute());
         }
 
         @Override

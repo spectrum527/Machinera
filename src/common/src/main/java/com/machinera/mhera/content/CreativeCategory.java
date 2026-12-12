@@ -34,7 +34,7 @@ public enum CreativeCategory {
             re_battery advanced_re_battery energy_crystal lapotron_crystal advanced_charging_re_battery
             batbox_chargepad bronze_rotor bronze_rotor_blade bronze_shaft carbon_rotor
             carbon_rotor_blade cesu_chargepad charging_energy_crystal charging_lapotron_crystal
-            charging_re_battery classic_electrolyzer classic_mfe classic_mfsu condenser
+            charging_re_battery classic_electrolyzer condenser
             creative_generator detector_cable double_insulated_gold_cable double_insulated_iron_cable
             electric_heat_generator electric_kinetic_generator energy_o_mat fluid_heat_generator
             insulated_gold_cable insulated_iron_cable iron_rotor iron_rotor_blade iron_shaft

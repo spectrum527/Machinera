@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 10,
   "title": "物质生成机",
-  "summary": "超高压（EV）UU物质合成设备，基础耗电 1,000,000 EU 生成 1 份液态或固态UU物质，投入废料可将耗电量降至 166,667 EU。",
+  "summary": "UU物质合成设备，基础耗电 1,000,000 EU 生成 1 份液态或固态UU物质，投入废料可将耗电量降至 166,667 EU。电压等级4，最大电压2048 EU/p。",
   "icon": "mhera:matter_generator",
   "tags": [
     "物质生成机",
     "经典物质生成机",
     "UU物质",
     "废料",
-    "EV"
+    "电压等级4"
   ],
   "item_bindings": [
     "mhera:matter_generator",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "物质生成机是 4 级超高压（EV，最大包 2,048 EU/t）高能物质合成设备，将大额 EU 电能直接转化为§<item;mhera:uu_matter>。机电纪元提供液态产线与固态产线两类共三种型号，基础电耗均为每单位 1,000,000 EU，内置电缓存均为 1,000,000 EU。"
+          "text": "物质生成机是高能物质合成设备，将大额 EU 电能直接转化为§<item;mhera:uu_matter>。机电纪元提供液态产线与固态产线两类共三种型号，基础电耗均为每单位 1,000,000 EU，内置电缓存均为 1,000,000 EU。"
         },
         {
           "type": "table",

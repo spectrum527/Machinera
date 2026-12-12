@@ -1,0 +1,114 @@
+import java.nio.file.Files
+import java.time.Duration
+
+// Compile against the packaged public API. The fixture and launcher are never bundled with mhera.
+def addon = rootProject.file('src/test/crop-addon')
+def production = tasks.named('jar', Jar).flatMap { it.archiveFile }
+sourceSets {
+    cropAddon {
+        java.setSrcDirs(['java','minecraft','neoforge/java'].collect { new File(addon,it) })
+        resources.setSrcDirs(['resources','neoforge/resources'].collect { new File(addon,it) })
+    }
+    cropProbe {
+        java.setSrcDirs([new File(addon,'probe/java')])
+        resources.setSrcDirs([new File(addon,'probe/resources')])
+    }
+}
+[sourceSets.cropAddon,sourceSets.cropProbe].each { source ->
+    neoForge.addModdingDependenciesTo(source)
+    dependencies.add(source.compileOnlyConfigurationName, files(production))
+    tasks.named(source.processResourcesTaskName) {
+        inputs.property('loaderMetadata',loaderMetadata)
+        filesMatching('META-INF/neoforge.mods.toml') { expand(loaderMetadata:loaderMetadata) }
+    }
+}
+def checker = neoForge.mods.create('mhera_crop_checks') { sourceSet sourceSets.cropProbe }
+def example = tasks.register('cropFixtureJar', Jar) {
+    from sourceSets.cropAddon.output
+    archiveFileName="orchard-neoforge-${minecraftVersion}.jar"
+    destinationDirectory=layout.buildDirectory.dir('crop-fixture')
+}.flatMap { it.archiveFile }
+
+def home=layout.buildDirectory.dir('run/crop-integration')
+def prior = null
+['pack','write','read','orphan','missing','recovered'].each { phase ->
+    def directory = phase == 'pack' ? layout.buildDirectory.dir('run/crop-pack') : home
+    def runName="crop${phase.capitalize()}"
+    neoForge.runs.create(runName) {
+        server()
+        programArgument '--nogui'
+        sourceSet.set(sourceSets.cropProbe)
+        loadedMods.set([checker])
+        gameDirectory.set(directory)
+        systemProperty 'mhera.crop.phase',phase
+    }
+    def predecessor=prior
+    prior=tasks.named("run${runName.capitalize()}",JavaExec) {
+        dependsOn 'jar','cropFixtureJar'
+        if(phase=='pack') dependsOn ':datagen:cropExamplePacks'
+        if(predecessor!=null) dependsOn predecessor
+        timeout.set(Duration.ofMinutes(4))
+        doFirst {
+            def dir=directory.get().asFile
+            def mods=new File(dir,'mods')
+            if(phase in ['write','pack']){
+                delete dir
+                mods.mkdirs()
+                copy { from production; into mods }
+                new File(dir,'eula.txt').text='eula=true\n'
+                new File(dir,'server.properties').text='''server-ip=127.0.0.1
+server-port=0
+online-mode=false
+level-name=world
+level-type=minecraft:flat
+level-seed=20261120
+generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains","structure_overrides":[]}
+generate-structures=false
+spawn-protection=0
+view-distance=2
+simulation-distance=2
+pause-when-empty-seconds=0
+'''
+            }
+            if (phase=='pack') {
+                copy {
+                    from rootProject.file("src/datagen/build/crop-packs/mhera-rain-grain-${minecraftVersion}.zip")
+                    into new File(dir,"world/datapacks")
+                }
+            } else if (phase=='orphan') {
+                // Keep the declarations after removing just the Java provider.
+                delete new File(mods,example.get().asFile.name)
+                def pack=new File(dir,"world/datapacks/orchard")
+                copy { from new File(addon,"resources/data"); into new File(pack,"data") }
+                copy {
+                    from zipTree(rootProject.file("src/datagen/build/crop-packs/mhera-rain-grain-${minecraftVersion}.zip"))
+                    include "pack.mcmeta"
+                    into pack
+                }
+            } else if (phase=='missing') {
+                delete new File(dir,"world/datapacks/orchard")
+            } else copy { from example; into mods }
+        }
+        doLast {
+            def dir=directory.get().asFile
+            def installed=new File(dir,'mods')
+            def filesToCheck=phase in ['orphan','missing','pack'] ? [production] : [production, example]
+            filesToCheck.each { provider ->
+                def artifact=provider.get().asFile
+                if(Files.mismatch(artifact.toPath(),new File(installed,artifact.name).toPath())!=-1)
+                    throw new GradleException("Wrong crop integration artifact: ${artifact}")
+            }
+            if(new File(dir,"${phase}.jar").text!=production.get().asFile.name || !new File(dir,'world/level.dat').isFile())
+                throw new GradleException('Missing production crop world evidence')
+            def reports=fileTree(dir){include '*.passed'}.files
+            if(!new File(dir,"${phase}.passed").isFile() || reports.collect{it.text}.toSet().size()!=reports.size())
+                throw new GradleException("Missing or stale crop integration report for ${phase}")
+            logger.lifecycle("Crop integration ${minecraftVersion} ${phase} passed")
+        }
+    }
+}
+tasks.register('runCropIntegration') {
+    group='verification'
+    description='Cold-start a packaged crop SPI provider, remove it, and restore it in the same world.'
+    dependsOn prior
+}

@@ -7,10 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
@@ -19,7 +19,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /** Maps persistent world-device state to the native save API. */
-abstract class WorldSaveBase extends BlockEntity {
+abstract class WorldSaveBase extends WorldStateBase {
     WorldSaveBase(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
@@ -76,9 +76,31 @@ abstract class WorldSaveBase extends BlockEntity {
     }
 
     @Override
+    public CompoundTag getUpdateTag() {
+        return dynamicPlot() ? visualTag() : super.getUpdateTag();
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        if (dynamicPlot())
+            acceptVisual(tag.getString("frame"), tag.getString("species"), tag.getInt("stage"));
+        else super.handleUpdateTag(tag);
+    }
+
+    @Override
+    public void onDataPacket(
+            net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet) {
+        if (dynamicPlot()) {
+            var tag = packet.getTag();
+            if (tag != null) handleUpdateTag(tag);
+        } else super.onDataPacket(connection, packet);
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         writeFields((key, value) -> tag.putDouble(key, value));
+        writeStrings(tag::putString);
         var inventory = savedInventory();
         if (inventory == null) return;
         var stacks = NonNullList.withSize(inventory.getContainerSize(), ItemStack.EMPTY);
@@ -94,6 +116,7 @@ abstract class WorldSaveBase extends BlockEntity {
                     double value = tag.getDouble(key);
                     return Double.isFinite(value) ? value : 0;
                 });
+        readStrings(tag::getString);
         var inventory = savedInventory();
         if (inventory == null) return;
         var stacks = NonNullList.withSize(inventory.getContainerSize(), ItemStack.EMPTY);

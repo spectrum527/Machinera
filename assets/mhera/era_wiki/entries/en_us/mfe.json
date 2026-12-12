@@ -2,50 +2,49 @@
   "id": "mfe",
   "category": "energy_storage",
   "order": 30,
-  "title": "MFE",
-  "summary": "Tier 3 (HV) 4,000,000 EU storage unit, alongside the Tier 2 600,000 EU Classic MFE variant.",
+  "title": "HV Storage Unit",
+  "summary": "Stores 4,000,000 EU. Voltage tier 3, max voltage 512 EU/p.",
   "icon": "mhera:mfe",
   "tags": [
     "mfe",
-    "classic_mfe",
     "storage",
-    "hv",
-    "mv",
+    "Voltage tier 3",
     "energy_crystal"
   ],
   "item_bindings": [
-    "mhera:mfe",
-    "mhera:classic_mfe"
+    "mhera:mfe"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and variant comparison",
+      "title": "Overview and specifications",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mfe> is the standard Tier 3 (HV) storage block for mid-to-late factory grids and charges §<link;mhera:energy_crystal#overview;Energy Crystals> and NanoSuit armor. Crafting an MFE shapelessly converts it into a §<item;mhera:classic_mfe>, which uses classic Tier 2 (128 EU/p, 600,000 EU) ratings."
+          "text": "The §<item;mhera:mfe> is a Tier 3 (HV) storage block for mid-to-late factory grids and charges §<link;mhera:energy_crystal#overview;Energy Crystals> and NanoSuit armor."
         },
         {
           "type": "table",
           "headers": [
-            "Block variant",
-            "Tier and packet limit",
-            "Storage capacity",
-            "Charge/discharge slots"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "MFE (mhera:mfe)",
-              "Tier 3 (HV), 512 EU/p",
-              "4,000,000 EU",
+              "Voltage tier and packet limit",
+              "Tier 3 (HV), up to 512 EU/p in and out"
+            ],
+            [
+              "Storage capacity",
+              "4,000,000 EU (retains 80% of stored EU when dismantled by default)"
+            ],
+            [
+              "Charge and discharge slots",
               "Tier 1 to 3 items"
             ],
             [
-              "Classic MFE (mhera:classic_mfe)",
-              "Tier 2 (MV), 128 EU/p",
-              "600,000 EU",
-              "Tier 1 to 2 items"
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:hv_transformer#overview;HV-Transformer>"
             ]
           ]
         }
@@ -58,18 +57,13 @@
         {
           "type": "recipe",
           "item": "mhera:mfe",
-          "title": "MFE crafting recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:classic_mfe",
-          "title": "Classic MFE conversion recipe"
+          "title": "HV Storage Unit crafting recipe"
         },
         {
           "type": "bullets",
           "items": [
-            "Both blocks emit EU exclusively from their dotted front face, accept input on the other five faces, and support all 7 redstone control modes.",
-            "Wire standard MFEs with §<link;mhera:gold_cable#overview;2x Ins. Gold Cable> or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable>, and step 512 EU/p output down through an §<link;mhera:mv_transformer#overview;MV-Transformer> before feeding MV or LV lines."
+            "The dotted front face supplies power. The other five faces accept input. The unit supports all 7 redstone modes.",
+            "Use §<link;mhera:gold_cable#overview;2x Ins. Gold Cable> or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> for the 512 EU/p output. Step down through an §<link;mhera:mv_transformer#overview;MV-Transformer> for MV lines, then an §<link;mhera:lv_transformer#overview;LV-Transformer> for LV lines."
           ]
         }
       ]

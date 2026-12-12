@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier",
-              "Tier 1 (LV)"
+              "Voltage tier 1"
             ],
             [
               "Transfer limit",
@@ -61,7 +61,7 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in a §<link;mhera:batbox#overview;BatBox>, higher-tier storage block, or charge pad.",
+            "Recharges in an §<link;mhera:batbox#overview;LV Storage Unit>, higher-tier storage block, or charge pad.",
             "Draws power automatically while held if the player wears a §<link;mhera:batpack#overview;BatPack> or carries a charging battery on the hotbar.",
             "Stops tapping below 50 EU without destroying the item."
           ]

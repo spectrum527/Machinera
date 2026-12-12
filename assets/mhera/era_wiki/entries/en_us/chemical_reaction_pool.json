@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 170,
   "title": "Chemical Reaction Pool",
-  "summary": "Tier 1 (LV) multi-fluid and multi-item chemical reactor with four dedicated structural upgrades, wireless magnetic stirring, and per-face output whitelists.",
+  "summary": "Multi-fluid and multi-item chemical reactor with four dedicated structural upgrades, wireless magnetic stirring, and per-face output whitelists. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:chemical_reaction_pool",
   "tags": [
     "chemical reaction pool",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 (LV, 32 EU/t packet limit) multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 1 (LV, 32 EU/t), 16,000 EU",
+              "Voltage and buffer",
+              "Voltage tier 1, max voltage 32 EU/p, 16,000 EU buffer",
               "Expandable via Transformer and Energy Storage Upgrades"
             ],
             [

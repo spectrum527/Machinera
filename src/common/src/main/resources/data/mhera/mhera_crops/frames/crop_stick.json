@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "material": "mhera:crop_stick",
+  "crossing": {
+    "second": "mhera:crop_stick"
+  },
+  "soil": {
+    "block": "minecraft:farmland"
+  },
+  "algorithms": {},
+  "allow_override": [],
+  "appearance": {
+    "reuse": "mhera:crop_stick"
+  }
+}

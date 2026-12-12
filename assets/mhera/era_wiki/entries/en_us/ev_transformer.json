@@ -2,11 +2,11 @@
   "id": "ev_transformer",
   "category": "transformers",
   "order": 40,
-  "title": "EV-Transformer",
-  "summary": "Reversible transformer bridging Tier 5 (IV, 8,192 EU/p) and Tier 4 (EV, 2,048 EU/p) power lines.",
+  "title": "Tier 4–5 Transformer",
+  "summary": "Reversible transformer bridging Tier 5 and Tier 4 power lines.",
   "icon": "mhera:ev_transformer",
   "tags": [
-    "ev_transformer",
+    "Tier 4–5 Transformer",
     "transformer",
     "step_down",
     "step_up",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:ev_transformer> converts packets losslessly between Tier 5 (IV, 8,192 EU/p) and Tier 4 (EV, 2,048 EU/p). Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
+          "text": "The §<link;mhera:ev_transformer#overview;Tier 4–5 Transformer> converts packets losslessly between Tier 5 and Tier 4. Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
         },
         {
           "type": "table",
@@ -33,11 +33,11 @@
           "rows": [
             [
               "High-voltage face (front)",
-              "Tier 5 (IV, 8,192 EU/p)"
+              "Voltage tier 5, max voltage 8192 EU/p"
             ],
             [
               "Low-voltage faces (other 5)",
-              "Tier 4 (EV, 2,048 EU/p)"
+              "Voltage tier 4, max voltage 2048 EU/p"
             ],
             [
               "Step-down throughput",
@@ -62,7 +62,7 @@
         {
           "type": "recipe",
           "item": "mhera:ev_transformer",
-          "title": "EV-Transformer crafting recipe"
+          "title": "Tier 4–5 Transformer crafting recipe"
         },
         {
           "type": "bullets",

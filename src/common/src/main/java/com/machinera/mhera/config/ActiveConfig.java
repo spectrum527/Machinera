@@ -25,6 +25,7 @@ public final class ActiveConfig {
     private static final Type<Float> FLOAT = Type.scalar(Float.class);
     private static final Type<Double> DOUBLE = Type.scalar(Double.class);
     private static final Type<List<String>> STRINGS = Type.list(Type.scalar(String.class));
+    private static final Pattern PROFILE = Pattern.compile("[a-z0-9_.-]+:[a-z0-9/._-]+");
     private static final Pattern RECIPE_INPUT =
             Pattern.compile("(?:Tag:|Fluid:)?[a-z0-9_.-]+:[a-z0-9/._-]+");
     private static final Map<String, Entry<?>> ENTRIES = load();
@@ -86,8 +87,8 @@ public final class ActiveConfig {
         } catch (IOException failure) {
             throw new UncheckedIOException(failure);
         }
-        if (entries.size() != 58) {
-            throw new IllegalStateException("Expected 58 active server configuration entries");
+        if (entries.size() != 59) {
+            throw new IllegalStateException("Expected 59 active server configuration entries");
         }
         return Collections.unmodifiableMap(entries);
     }
@@ -100,6 +101,22 @@ public final class ActiveConfig {
         var literal = fields[2];
         var comment = fields[5];
         return switch (fields[1] + "/" + fields[4]) {
+            case "String/profile_id" ->
+                    new Entry<>(
+                            name,
+                            Type.scalar(String.class),
+                            literal.substring(1, literal.length() - 1),
+                            comment,
+                            raw ->
+                                    raw instanceof String value
+                                                    && value.length() <= 256
+                                                    && PROFILE.matcher(value).matches()
+                                                    && !value.contains("..")
+                                                    && !value.contains("//")
+                                                    && !value.contains(":/")
+                                                    && !value.endsWith("/")
+                                            ? value
+                                            : null);
             case "Bool/bool" ->
                     new Entry<>(
                             name,

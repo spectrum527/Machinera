@@ -175,3 +175,4 @@ ext.remapJarClass = net.neoforged.moddevgradle.legacyforge.tasks.RemapJar
 apply from: 'qa/play.gradle'
 apply from: 'qa/machine.gradle'
 apply from: 'qa/optional-compat.gradle'
+apply from: rootProject.file('src/forge/shared/crop-integration.gradle')

@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 50,
   "title": "提取机",
-  "summary": "低压（LV）提纯与退罐设备，可将单份黏性树脂提取为 3 份橡胶，基础功耗 2 EU/t。",
+  "summary": "提纯与退罐设备，可将单份黏性树脂提取为 3 份橡胶，基础功耗 2 EU/t。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:extractor",
   "tags": [
     "提取机",
     "橡胶",
     "黏性树脂",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:extractor"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:extractor>是 1 级低压（LV，最大包 32 EU/t）离心萃取设备。它将 1 份§<item;mhera:resin>提取为 3 份§<item;mhera:rubber>（产量为熔炉烧炼的 3 倍），同时也能从§<item;mhera:rubber_log>与§<item;mhera:rubber_sapling>中各提取 1 份橡胶。"
+          "text": "§<item;mhera:extractor>是离心萃取设备。它将 1 份§<item;mhera:resin>提取为 3 份§<item;mhera:rubber>（产量为熔炉烧炼的 3 倍），同时也能从§<item;mhera:rubber_log>与§<item;mhera:rubber_sapling>中各提取 1 份橡胶。"
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

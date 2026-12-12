@@ -1,62 +1,53 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.api.crop.CropGenome;
+import com.machinera.mhera.crop.CropGenomeCodec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** A seed bag retains the parent crop's growth, gain and resistance across planting. */
-final class CropSeed extends Item {
+/** The stable item carrier, shared by built-in, data-driven and temporarily unavailable crops. */
+public final class CropSeed extends Item {
     CropSeed(Properties props) {
         super(props);
     }
 
-    static ItemStack forCrop(CropSpecies crop, CropGenes genes) {
+    /** Decoded state of a bag. Identification is independent of the inherited values. */
+    public record SeedData(String speciesId, CropGenome genes, int scan) {
+        /** Returns whether this server can currently use the complete seed. */
+        public boolean available() {
+            return CropData.catalog().available(speciesId, genes);
+        }
+    }
+
+    /** Creates a stack carrying the unmodified genetic record. */
+    public static ItemStack forCrop(SeedData data) {
         var item = new ItemStack(WorldNative.item("mhera:crop_seed_bag"));
-        write(item, crop, genes);
+        write(item, data);
         return item;
     }
 
-    static void write(ItemStack stack, CropSpecies crop, CropGenes genes) {
+    static void write(ItemStack stack, SeedData data) {
         WorldNative.setGenome(
                 stack,
-                String.join(
-                        ",",
-                        crop.name,
-                        String.valueOf(genes.growth()),
-                        String.valueOf(genes.gain()),
-                        String.valueOf(genes.resistance()),
-                        String.valueOf(genes.scan())));
+                CropGenomeCodec.encode(
+                        new CropGenomeCodec.Seed(data.speciesId(), data.genes(), data.scan())));
     }
 
-    static SeedData read(ItemStack stack) {
+    /** Read an existing bag, even if its crop is not currently installed. */
+    public static SeedData read(ItemStack stack) {
         if (!(stack.getItem() instanceof CropSeed)) return null;
-        String[] fields = WorldNative.genome(stack).split(",", -1);
-        if (fields.length != 5) return null;
-        var crop = CropSpecies.byName(fields[0]);
-        if (crop == null) return null;
-        try {
-            return new SeedData(
-                    crop,
-                    new CropGenes(
-                            Integer.parseInt(fields[1]),
-                            Integer.parseInt(fields[2]),
-                            Integer.parseInt(fields[3]),
-                            Integer.parseInt(fields[4])));
-        } catch (NumberFormatException ignored) {
-            return null;
-        }
+        var seed = CropGenomeCodec.decode(WorldNative.genome(stack));
+        return seed == null ? null : new SeedData(seed.speciesId(), seed.genes(), seed.scan());
     }
 
     @Override
     public Component getName(ItemStack stack) {
         var seed = read(stack);
-        if (seed == null || seed.genes.scan() == 0) {
+        if (seed == null || seed.scan() == 0 && CropDisplay.available(seed.speciesId())) {
             return Component.translatable("item.mhera.crop_seed_bag.unidentified");
         }
         return Component.translatable(
-                "item.mhera.crop_seed_bag.identified",
-                Component.translatable("block.mhera." + seed.crop.path()));
+                "item.mhera.crop_seed_bag.identified", CropDisplay.name(seed.speciesId()));
     }
-
-    record SeedData(CropSpecies crop, CropGenes genes) {}
 }

@@ -3,10 +3,10 @@
   "category": "transformers",
   "order": 30,
   "title": "高压变压器",
-  "summary": "在 4 级 (EV, 2,048 EU/p) 与 3 级 (HV, 512 EU/p) 之间无损升降压转换的配电设备。",
+  "summary": "在 4 级与 3 级之间无损升降压转换的配电设备。",
   "icon": "mhera:hv_transformer",
   "tags": [
-    "hv_transformer",
+    "3–4 级变压器",
     "transformer",
     "voltage",
     "高压变压器",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:hv_transformer> 用于连接 4 级 (EV, 2,048 EU/p) 与 3 级 (HV, 512 EU/p) 两级电网。无论处于降压还是升压状态，带特殊标记的正面固定为高压端，其余五个单点面固定为低压端。"
+          "text": "§<item;mhera:hv_transformer> 用于连接 4 级与 3 级电网。无论处于降压还是升压状态，带特殊标记的正面固定为高压端，其余五个单点面固定为低压端。"
         },
         {
           "type": "table",
@@ -35,11 +35,11 @@
           "rows": [
             [
               "高压端（标记正面）",
-              "4 级 (EV, 2,048 EU/p)"
+              "电压等级4，最大电压2048 EU/p"
             ],
             [
               "低压端（其余五面）",
-              "3 级 (HV, 512 EU/p)"
+              "电压等级3，最大电压512 EU/p"
             ],
             [
               "降压单刻最大吞吐",

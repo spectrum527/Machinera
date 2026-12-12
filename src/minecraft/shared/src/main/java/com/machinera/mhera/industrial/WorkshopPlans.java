@@ -429,7 +429,7 @@ final class WorkshopPlans {
         int used = 0;
         for (int index = start; index < recipe.inputs().size(); index++) {
             var expected = recipe.inputs().get(index);
-            int slot = matchingSlot(node, expected, used);
+            int slot = matchingSlot(node, recipe, index, used);
             if (slot < 0) {
                 return null;
             }
@@ -439,14 +439,15 @@ final class WorkshopPlans {
         return List.copyOf(result);
     }
 
-    private static int matchingSlot(WorkshopNode node, Stack expected, int used) {
+    private static int matchingSlot(WorkshopNode node, Recipe recipe, int ingredient, int used) {
+        var expected = recipe.inputs().get(ingredient);
         int slots = node.kind.inputs(node.mode);
         for (int index = 0; index < slots; index++) {
             // Enrichment accepts an old save with its additive in slot 0.
             int slot = node.kind == WorkshopKind.CANNER && node.mode == 3 ? 1 - index : index;
             var item = node.inventory.getItem(slot);
             if ((used & (1 << slot)) == 0 && item.getCount() >= expected.count()) {
-                if (matches(item, expected)) {
+                if (matches(item, expected) && acceptsStack(recipe, ingredient, item)) {
                     return slot;
                 }
             }
@@ -454,28 +455,56 @@ final class WorkshopPlans {
         return -1;
     }
 
-    static boolean acceptsCanningInput(WorkshopKind kind, int mode, int slot, ItemStack item) {
-        if (slot >= kind.inputs(mode) || item.isEmpty()) return false;
+    private static boolean acceptsStack(Recipe recipe, int ingredient, ItemStack item) {
+        return (recipe.value(WorkshopRecipe.DEFAULT_CANNING_INPUTS) & (1 << ingredient)) == 0
+                || WorkshopContainers.plain(item);
+    }
+
+    // Classic manual slots are intentionally unordered (including the coal-fuel path).
+    static boolean acceptsClassicPair(ItemStack item, ItemStack other) {
+        if (other.isEmpty()) return true;
+        boolean guarded = false;
+        for (var recipe : WorkshopRecipes.forType(WorkshopRecipeRegistry.CANNER_BOTTLE)) {
+            if (recipe.inputs().size() != 2) continue;
+            for (int index = 0; index < 2; index++) {
+                if (!matches(item, recipe.inputs().get(index))
+                        || !matches(other, recipe.inputs().get(1 - index))) continue;
+                if (acceptsStack(recipe, index, item) && acceptsStack(recipe, 1 - index, other))
+                    return true;
+                guarded = true;
+            }
+        }
+        return !guarded;
+    }
+
+    // The same food may still be a valid input to an unguarded tin-can recipe. Only narrow
+    // admission when the other slot selects a guarded pair, regardless of insertion order.
+    static boolean acceptsCanningInput(
+            WorkshopKind kind, int mode, int slot, ItemStack item, ItemStack other) {
+        if (slot < 0 || slot >= kind.inputs(mode) || item.isEmpty()) return false;
         if (kind == WorkshopKind.CANNER) {
-            if (mode == 1 || mode == 3 && slot == 0)
-                return WorkshopPlatform.canSupplyContainer(item, true);
-            if (mode == 2)
-                return WorkshopCells.canDrain(item, kind.outputVolume(), ignored -> true)
-                        || (item.getMaxStackSize() == 1
-                                && WorkshopCells.canDrainPartial(
-                                        item, kind.outputVolume(), ignored -> true));
+            if (mode == 1 || mode == 2)
+                return WorkshopContainers.accepts(item, mode == 1, kind.outputVolume());
+            if (mode == 3 && slot == 0) return WorkshopPlatform.canSupplyContainer(item, true);
         }
         int ingredient = kind == WorkshopKind.SOLID_CANNER ? 1 - slot : slot;
-        if ("canner_bottle".equals(kind.recipes(mode))
-                && ingredient == 1
-                && cannedServings(item) > 0) {
-            return true;
+        boolean canning = WorkshopRecipeRegistry.CANNER_BOTTLE.equals(kind.recipes(mode));
+        boolean fallback = canning && ingredient == 1 && cannedServings(item) > 0;
+        boolean guarded = false;
+        for (var recipe : WorkshopRecipes.forType(kind.recipes(mode))) {
+            if (ingredient >= recipe.inputs().size()
+                    || !matches(item, recipe.inputs().get(ingredient))) continue;
+            boolean valid = acceptsStack(recipe, ingredient, item);
+            if (canning
+                    && !other.isEmpty()
+                    && recipe.inputs().size() == 2
+                    && matches(other, recipe.inputs().get(1 - ingredient))) {
+                if (valid && acceptsStack(recipe, 1 - ingredient, other)) return true;
+                guarded = true;
+            }
+            fallback |= valid;
         }
-        return WorkshopRecipes.forType(kind.recipes(mode)).stream()
-                .anyMatch(
-                        recipe ->
-                                ingredient < recipe.inputs().size()
-                                        && matches(item, recipe.inputs().get(ingredient)));
+        return !guarded && fallback;
     }
 
     static boolean rejectsFilledEmptyCell(String itemId, String expectedId, boolean containsFluid) {
@@ -530,7 +559,8 @@ final class WorkshopPlans {
                 yield (slot == 0
                                 ? id.equals("mhera:coalfuel_cell")
                                 : id.equals("mhera:empty_fuel_can"))
-                        || acceptsCanningInput(node.kind, node.mode, slot, item);
+                        || acceptsCanningInput(
+                                node.kind, node.mode, slot, item, node.inventory.getItem(1 - slot));
             }
             default -> storedInput(node.kind, node.mode, item);
         };
@@ -583,15 +613,7 @@ final class WorkshopPlans {
         if (item.isEmpty()) {
             return null;
         }
-        ContainerResult moved;
-        if (filling) {
-            moved = WorkshopPlatform.fillContainer(node.inlet, item);
-        } else {
-            moved = WorkshopPlatform.drainWholeContainer(node.outlet, item);
-            if (moved == null && item.getMaxStackSize() == 1) {
-                moved = WorkshopPlatform.drainPartialContainer(node.outlet, item);
-            }
-        }
+        var moved = WorkshopContainers.simulate(filling ? node.inlet : node.outlet, item, filling);
         if (moved == null || moved.stack().isEmpty()) {
             return null;
         }

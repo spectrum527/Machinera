@@ -87,7 +87,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the host pipe's native transfer budget, fitting an extraction nozzle onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, outperforming the fixed 128 mB/t limit of an MV Pump Attachment. Steel fluid pipes can connect to bronze fluid pipes, toggle side valves with a Wrench, and be waterlogged."
+          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the host pipe's native transfer budget, fitting an extraction nozzle onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, outperforming the fixed 128 mB/t limit of a 128 mB/t Pump Attachment. Steel fluid pipes can connect to bronze fluid pipes, toggle side valves with a Wrench, and be waterlogged."
         }
       ]
     }

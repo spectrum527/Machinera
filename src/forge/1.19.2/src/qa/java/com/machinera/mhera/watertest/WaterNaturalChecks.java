@@ -1,6 +1,5 @@
 package com.machinera.mhera.watertest;
 
-import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.power.EuBuffer;
@@ -146,7 +145,7 @@ public final class WaterNaturalChecks {
                         "natural-player-installs-bronze",
                         menu(level, source).getSlot(0).getItem().is(item.apply("bronze_rotor")));
                 placeTop(level, converter, "kinetic_generator", -90);
-                placeTop(level, battery, "classic_mfsu", 90);
+                placeTop(level, battery, "mfe", 90);
                 next();
             }
             case 2 -> {
@@ -276,7 +275,7 @@ public final class WaterNaturalChecks {
     }
 
     private double totalEu(ServerLevel level) {
-        return ((PowerNode) level.getBlockEntity(battery)).storedEu()
+        return ((EuBuffer) level.getBlockEntity(battery)).bufferedEu().stored()
                 + ((EuBuffer) node(level, converter)).bufferedEu().stored();
     }
 

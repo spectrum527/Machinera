@@ -24,8 +24,6 @@ enum PowerKind {
     REACTOR_ACCESS_HATCH,
     REACTOR_FLUID_PORT,
     REACTOR_REDSTONE_PORT,
-    CLASSIC_MFE,
-    CLASSIC_MFSU,
     RCI_LZH,
     RCI_RSH,
     TRADE_O_MAT,
@@ -34,6 +32,7 @@ enum PowerKind {
     TESLA_COIL,
     MAGNETIZER;
 
+    static final int GENERATOR_CHARGE_TIER = 1;
     final String path = name().toLowerCase(Locale.ROOT);
     static final List<String> PARTS =
             List.of(
@@ -93,13 +92,9 @@ enum PowerKind {
         return switch (this) {
             case GEO_GENERATOR, WATER_GENERATOR -> 2;
             case RT_GENERATOR -> 6;
-            case SOLAR_GENERATOR, WIND_GENERATOR, CLASSIC_MFE, CLASSIC_MFSU -> 0;
+            case SOLAR_GENERATOR, WIND_GENERATOR -> 0;
             default -> -1;
         };
-    }
-
-    int itemTier() {
-        return this == CLASSIC_MFSU ? 3 : this == CLASSIC_MFE ? 2 : 1;
     }
 
     boolean chargeBlock() {
@@ -140,10 +135,6 @@ enum PowerKind {
             case RCI_RSH, RCI_LZH, ENERGY_O_MAT, TESLA_COIL, MAGNETIZER -> true;
             default -> false;
         };
-    }
-
-    boolean storage() {
-        return this == CLASSIC_MFE || this == CLASSIC_MFSU;
     }
 
     boolean connectsPower() {

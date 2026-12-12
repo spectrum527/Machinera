@@ -3,12 +3,12 @@
   "category": "ore_material_machines",
   "order": 20,
   "title": "Electric Furnace",
-  "summary": "Tier 1 (LV) electric smelting machine that smelts items in 100 ticks at 3 EU/t (300 EU per operation).",
+  "summary": "Electric smelting machine that smelts items in 100 ticks at 3 EU/t (300 EU per operation). Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:electric_furnace",
   "tags": [
     "electric furnace",
     "smelting",
-    "lv",
+    "Voltage tier 1",
     "processing"
   ],
   "item_bindings": [
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

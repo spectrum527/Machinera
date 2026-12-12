@@ -2,13 +2,13 @@
   "id": "batbox",
   "category": "energy_storage",
   "order": 10,
-  "title": "BatBox",
-  "summary": "Tier 1 (LV) directional EU storage block holding 40,000 EU at 32 EU/p.",
+  "title": "LV Storage Unit",
+  "summary": "Stores 40,000 EU. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:batbox",
   "tags": [
     "batbox",
     "storage",
-    "lv",
+    "Voltage tier 1",
     "redstone",
     "eu"
   ],
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batbox> is the Tier 1 (LV) energy buffer for early machine lines. Only its dotted front face emits EU (one 32 EU packet per tick whenever at least 32 EU are stored); the remaining five faces accept EU input."
+          "text": "The §<item;mhera:batbox> is the Tier 1 energy buffer for early machine lines. Only its dotted front face emits EU (one 32 EU packet per tick whenever at least 32 EU are stored); the remaining five faces accept EU input."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), 32 EU/p input limit and 32 EU/p output"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p, one packet per tick from the front"
             ],
             [
               "Storage capacity",
@@ -46,6 +46,10 @@
             [
               "Comparator output",
               "`floor(15 * stored / 40,000)` (0 to 15)"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:lv_transformer#overview;LV-Transformer>"
             ]
           ]
         }
@@ -58,7 +62,7 @@
         {
           "type": "recipe",
           "item": "mhera:batbox",
-          "title": "BatBox crafting recipe"
+          "title": "LV Storage Unit crafting recipe"
         },
         {
           "type": "paragraph",

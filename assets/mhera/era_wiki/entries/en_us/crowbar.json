@@ -44,7 +44,7 @@
             ],
             [
               "Supported attachments",
-              "Pipe Extraction Nozzle, Pipe Injection Nozzle, Pump Attachment (LV and MV)"
+              "Pipe Extraction Nozzle, Pipe Injection Nozzle, Pump Attachments (32 and 128 mB/t)"
             ]
           ]
         },
@@ -62,7 +62,7 @@
         {
           "type": "bullets",
           "items": [
-            "Removes a nozzle first if present on the clicked side, or detaches the LV/MV pump attachment otherwise.",
+            "Removes a nozzle first if present on the clicked side, or detaches the 32 or 128 mB/t pump attachment otherwise.",
             "Refreshes pipe routing immediately without draining fluid already inside the pipe."
           ]
         }

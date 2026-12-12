@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 30,
   "title": "Semifluid Generator",
-  "summary": "LV liquid-fuel generator producing 16 EU/t from Biogas or 8 EU/t from Creosote.",
+  "summary": "Liquid-fuel generator producing 16 EU/t from Biogas or 8 EU/t from Creosote. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
     "biogas",
     "creosote",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:semifluid_generator> is a Tier 1 (LV) fluid generator that burns §<link;mhera:biogas#overview;Biogas> from a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:creosote#overview;Creosote> from a §<link;mhera:coke_kiln#overview;Coke Kiln>."
+          "text": "The §<item;mhera:semifluid_generator> is a Tier 1 fluid generator that burns §<link;mhera:biogas#overview;Biogas> from a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:creosote#overview;Creosote> from a §<link;mhera:coke_kiln#overview;Coke Kiln>."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), up to 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Biogas output",
@@ -49,7 +49,7 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; container input/return slots and 1 LV charge slot"
+              "Outputs on all 6 faces; container input/return slots and one tier 1 charge slot"
             ]
           ]
         }

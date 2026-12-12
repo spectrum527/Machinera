@@ -91,19 +91,6 @@ final class PowerMenu extends DeviceAccessMenu {
                         }
                     });
         }
-        if (kind.storage()) {
-            int position = 8;
-            for (var armor :
-                    new net.minecraft.world.entity.EquipmentSlot[] {
-                        net.minecraft.world.entity.EquipmentSlot.FEET,
-                        net.minecraft.world.entity.EquipmentSlot.LEGS,
-                        net.minecraft.world.entity.EquipmentSlot.CHEST,
-                        net.minecraft.world.entity.EquipmentSlot.HEAD
-                    }) {
-                addSlot(com.machinera.mhera.gui.EquipmentSlots.worn(player, armor, position, 84));
-                position += 18;
-            }
-        }
         playerStart = slots.size();
         var inv = layout.inventory();
         for (int i = 0; i < 27; i++)
@@ -136,9 +123,8 @@ final class PowerMenu extends DeviceAccessMenu {
     protected boolean clickDeviceButton(Player who, int action) {
         if (live == null || !stillValid(who)) return false;
         var device = live.device;
-        if (!(device.getLevel() instanceof net.minecraft.server.level.ServerLevel level))
-            return false;
-        if ((kind.lowTier() > 0 || kind.storage()) && action == 0) device.changeMode(level);
+        if (!(device.getLevel() instanceof net.minecraft.server.level.ServerLevel)) return false;
+        if (kind.lowTier() > 0 && action == 0) device.cycleTransformerMode();
         else if (kind == PowerKind.CREATIVE_GENERATOR) {
             if (action >= CREATIVE_TIER_BASE && action < CREATIVE_TIER_BASE + CREATIVE_TIER_COUNT) {
                 device.mode = action - CREATIVE_TIER_BASE;

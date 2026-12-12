@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 8,
+  "tier": 1,
+  "seeds": [
+    "minecraft:wheat_seeds"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:wheat",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 2,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.wheat_crop",
+  "appearance": {
+    "reuse": "mhera:wheat"
+  }
+}

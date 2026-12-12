@@ -3,14 +3,13 @@
   "category": "cables",
   "order": 40,
   "title": "高压导线",
-  "summary": "由金属成型机制备的 4 级（EV，2,048 EU/p）铁基高压导线系列，最高包覆三层橡胶绝缘。",
+  "summary": "由金属成型机制备的铁基高压导线系列，最高包覆三层橡胶绝缘。电压等级4，最大电压2048 EU/p。",
   "icon": "mhera:triple_insulated_iron_cable",
   "tags": [
     "iron_cable",
-    "hv_cable",
     "triple_insulated_iron_cable",
     "cable",
-    "ev",
+    "电压等级4",
     "高压导线",
     "3x绝缘高压导线"
   ],
@@ -31,13 +30,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iron_cable> 及其三层橡胶绝缘变体承受高达 2,048 EU/p 的 4 级（EV）超高压电，每格损耗 0.8 EU。适合短距桥接 §<link;mhera:mfsu#overview;MFSU储电箱>、变压器与核反应堆，以及合成高级配电线材。"
+          "text": "§<item;mhera:iron_cable> 及其三层橡胶绝缘变体的电压等级为4，最大电压2048 EU/p，每格损耗 0.8 EU。适合短距桥接 §<link;mhera:mfsu#overview;超高压储电箱>、变压器与核反应堆，以及合成高级配电线材。"
         },
         {
           "type": "table",
           "headers": [
             "线材变体",
-            "耐压上限",
+            "最大电压",
             "每格损耗",
             "绝缘与合成用途"
           ],

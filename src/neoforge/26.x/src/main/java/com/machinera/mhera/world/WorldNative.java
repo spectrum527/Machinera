@@ -150,6 +150,16 @@ final class WorldNative {
                 });
     }
 
+    static boolean hasBlockTag(String tag) {
+        return com.machinera.mhera.content.ProcessingMachine.matchesTagAlias(
+                tag,
+                candidate ->
+                        blockTag(candidate)
+                                .flatMap(BuiltInRegistries.BLOCK::get)
+                                .filter(set -> set.size() > 0)
+                                .isPresent());
+    }
+
     static boolean blockTagged(BlockState state, String tag) {
         return com.machinera.mhera.content.ProcessingMachine.matchesTagAlias(
                 tag, candidate -> blockTag(candidate).map(state::is).orElse(false));
@@ -284,6 +294,14 @@ final class WorldNative {
         return new BlockEntityType<>(factory, blocks);
     }
 
+    static String biomeId(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        return level.getBiome(pos).unwrapKey().map(key -> key.identifier().toString()).orElse("");
+    }
+
+    static String dimensionId(net.minecraft.server.level.ServerLevel level) {
+        return level.dimension().identifier().toString();
+    }
+
     abstract static class CropBase extends Block implements EntityBlock {
         CropBase(Properties settings) {
             super(settings);
@@ -299,8 +317,7 @@ final class WorldNative {
                 BlockPos neighborPos,
                 BlockState neighbor,
                 RandomSource random) {
-            if (side == Direction.DOWN && !neighbor.is(Blocks.FARMLAND))
-                ticks.scheduleTick(pos, this, 1);
+            if (side == Direction.DOWN) ticks.scheduleTick(pos, this, 1);
             return state;
         }
 

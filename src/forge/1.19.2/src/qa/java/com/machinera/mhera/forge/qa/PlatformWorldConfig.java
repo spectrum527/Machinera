@@ -48,10 +48,10 @@ final class PlatformWorldConfig {
                             "Incorrect generated default for " + entry.key().name());
                 }
             }
-            if (!names.isEmpty() || ActiveConfig.entries().size() != 58) {
+            if (!names.isEmpty() || ActiveConfig.entries().size() != 59) {
                 throw new AssertionError("Unexpected generated keys " + names);
             }
-            trace.add("58 generated defaults and snapshot values");
+            trace.add("59 generated defaults and snapshot values");
             var candidate = set(set(original, RATIO, "0.25"), HEAT, "5000");
             Files.writeString(file, candidate);
             expectCommand(server, 0, false);

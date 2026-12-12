@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 70,
   "title": "高级自动充电电池",
-  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 2 (MV) 储电单元，容量 400,000 EU，速率 1,024 EU/t。",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 2 级储电单元，容量 400,000 EU，速率 1,024 EU/t。",
   "icon": "mhera:advanced_charging_re_battery",
   "tags": [
     "高级自动充电电池",
@@ -35,7 +35,7 @@
             ],
             [
               "供电与充电等级",
-              "Tier 2 (MV)"
+              "电压等级2"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:cesu#overview;CESU储电箱>"
+              "§<link;mhera:cesu#overview;中压储电箱>"
             ]
           ]
         },

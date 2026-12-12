@@ -2,9 +2,9 @@
   "description": "Authored atlas panels bound to native menus; bounds and coordinates are screen-local physical GUI pixels. All open by ordinary right-click; cropnalyzer requires the other hand not to hold a seed bag for its menu.",
   "panels": [
     {
-      "id": "ic2:crop_harvester",
+      "id": "mhera:crop_harvester",
       "kind": "block",
-      "texture": "ic2:textures/gui/guicropharvester.png",
+      "texture": "mhera:textures/gui/guicropharvester.png",
       "nativeBounds": [
         0,
         0,
@@ -23,9 +23,9 @@
       "textureSha256": "a6b081d140e8ffb43894edc9013660772c66224ca496ede7201146b6e073bfae"
     },
     {
-      "id": "ic2:cropmatron",
+      "id": "mhera:cropmatron",
       "kind": "block",
-      "texture": "ic2:textures/gui/guicropmatron.png",
+      "texture": "mhera:textures/gui/guicropmatron.png",
       "nativeBounds": [
         0,
         0,
@@ -349,9 +349,9 @@
       "textureSha256": "07637a994f1fb9ed7de5e58df05c8360ff7e80d8461a65f3e97e874e19cc5ad0"
     },
     {
-      "id": "ic2:cropnalyzer",
+      "id": "mhera:cropnalyzer",
       "kind": "item",
-      "texture": "ic2:textures/gui/guicropnalyzer.png",
+      "texture": "mhera:textures/gui/guicropnalyzer.png",
       "nativeBounds": [
         0,
         0,

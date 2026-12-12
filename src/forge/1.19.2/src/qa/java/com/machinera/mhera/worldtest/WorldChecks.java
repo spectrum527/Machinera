@@ -1,5 +1,6 @@
 package com.machinera.mhera.worldtest;
 
+import com.machinera.mhera.api.crop.minecraft.CropAccess;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -582,6 +583,22 @@ public final class WorldChecks {
                         && values.progress() == 61
                         && menu.slots.get(3).getItem().is(items.apply("overclocker_upgrade"))
                         && menu.slots.get(outputSlot).getItem().is(items.apply("coal_dust")));
+        var plant = CropAccess.inspect(level, POTATO).orElseThrow();
+        verify(
+                "crop-state-reload",
+                "mhera:potato".equals(plant.speciesId())
+                        && "mhera:crop_stick".equals(plant.frameId())
+                        && plant.scan() == 4
+                        && plant.genome()
+                                .values()
+                                .equals(
+                                        java.util.Map.of(
+                                                "mhera:growth",
+                                                "1",
+                                                "mhera:gain",
+                                                "1",
+                                                "mhera:resistance",
+                                                "1")));
         verify(
                 "potato-and-genetics-reload",
                 level.getBlockState(POTATO).is(block("potato_crop"))

@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 2 (MV) / 512 EU/t"
+              "Voltage tier 2 / 512 EU/t"
             ],
             [
               "Handheld scan area",
@@ -47,7 +47,7 @@
             ],
             [
               "Minimum charger",
-              "§<link;mhera:cesu#overview;CESU> or higher"
+              "§<link;mhera:cesu#overview;MV Storage Unit> or higher"
             ]
           ]
         },

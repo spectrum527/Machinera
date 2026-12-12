@@ -1,5 +1,6 @@
 package com.machinera.mhera.gametest;
 
+import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.BoxNode;
 import com.machinera.mhera.industrial.PowerNode;
 import java.util.function.BiConsumer;
@@ -10,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -46,8 +48,13 @@ final class UtilityChecks {
         return (PowerNode) level.getBlockEntity(pos);
     }
 
+    private static IndustrialMachine storage(ServerLevel level, BlockPos pos) {
+        return (IndustrialMachine) level.getBlockEntity(pos);
+    }
+
     private static AbstractContainerMenu menu(ServerLevel level, BlockPos pos, FakePlayer player) {
-        return node(level, pos).createMenu(42, player.getInventory(), player);
+        return ((MenuProvider) level.getBlockEntity(pos))
+                .createMenu(42, player.getInventory(), player);
     }
 
     private static int quantity(Container c, net.minecraft.world.item.Item item) {
@@ -187,10 +194,9 @@ final class UtilityChecks {
         block(level, PAD, "teleporter");
         block(level, PAD.east(6), "teleporter");
         block(level, PAD.west(), "batbox");
-        ((com.machinera.mhera.gameplay.IndustrialMachine) level.getBlockEntity(PAD.west()))
-                .receive(1800);
-        block(level, PAD.south(), "classic_mfe");
-        node(level, PAD.south()).receive(1900);
+        storage(level, PAD.west()).receive(1800);
+        block(level, PAD.south(), "cesu");
+        storage(level, PAD.south()).receive(1900);
         var transmitter = stack("frequency_transmitter");
         interact(level, player, PAD, transmitter);
         interact(level, player, PAD.east(6), transmitter);
@@ -322,17 +328,16 @@ final class UtilityChecks {
         check.accept(
                 "authored-transformer-control",
                 transform.clickMenuButton(player, 0) && transform.clickMenuButton(player, 0));
-        var classic = PACK.above(11);
-        block(level, classic, "classic_mfe");
-        player.setPos(classic.getX() + .5, classic.getY() + .5, classic.getZ() + .5);
-        var machine = node(level, classic);
-        var classicUI = menu(level, classic, player);
-        for (int click = 0; click < 4; click++) classicUI.clickMenuButton(player, 0);
+        var boxPos = PACK.above(11);
+        block(level, boxPos, "cesu");
+        player.setPos(boxPos.getX() + .5, boxPos.getY() + .5, boxPos.getZ() + .5);
+        var storageMenu = menu(level, boxPos, player);
+        for (int click = 0; click < 4; click++) storageMenu.clickMenuButton(player, 0);
         check.accept(
-                "authored-classic-storage-equipment-and-redstone",
-                classicUI.getSlot(9).x == 8
-                        && classicUI.getSlot(12).x == 62
-                        && level.getSignal(classic, Direction.NORTH) == 15);
+                "authored-mv-storage-equipment-and-redstone",
+                storageMenu.getSlot(2).x == 8
+                        && storageMenu.getSlot(5).x == 62
+                        && level.getSignal(boxPos, Direction.NORTH) == 15);
         block(level, CHARGE, "itnt");
         block(level, CHARGE.east(5), "classic_nuke");
         block(level, CHARGE.east(10), "nuke");
@@ -455,11 +460,8 @@ final class UtilityChecks {
             check.accept(
                     "teleporter-linked-pair-item-3482-eu",
                     moved.size() == 1
-                            && ((com.machinera.mhera.gameplay.IndustrialMachine)
-                                                    level.getBlockEntity(PAD.west()))
-                                            .energy()
-                                    == 59
-                            && node(level, PAD.south()).storedEu() == 159);
+                            && storage(level, PAD.west()).energy() == 59
+                            && storage(level, PAD.south()).energy() == 159);
         }
         if (tick == 55) {
             var single =
@@ -481,11 +483,8 @@ final class UtilityChecks {
                                             new AABB(PAD.east(6)).inflate(2),
                                             e -> e.getItem().is(Items.REDSTONE))
                                     .isEmpty()
-                            && ((com.machinera.mhera.gameplay.IndustrialMachine)
-                                                    level.getBlockEntity(PAD.west()))
-                                            .energy()
-                                    == 42
-                            && node(level, PAD.south()).storedEu() == 142);
+                            && storage(level, PAD.west()).energy() == 42
+                            && storage(level, PAD.south()).energy() == 142);
         }
         if (tick == 160) {
             var core = node(level, SHELL);

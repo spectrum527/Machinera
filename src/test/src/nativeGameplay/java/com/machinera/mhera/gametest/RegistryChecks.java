@@ -9,7 +9,9 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BiConsumer;
 import net.minecraft.core.Registry;
@@ -17,8 +19,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 /** Compare each Machinera runtime registry to the complete independent repaired-game inventory. */
 final class RegistryChecks {
-    private static final java.util.Set<String> INTENTIONALLY_REMOVED_ITEMS =
-            java.util.Set.of("mhera:copper_ingot");
+    // The historical registry snapshot predates both the crop overhaul and the storage removal.
+    private static final Set<String> REMOVED_STORAGE =
+            Set.of("mhera:classic_mfe", "mhera:classic_mfsu");
+    private static final Set<String> REMOVED_CROP_CONTENT =
+            Set.of(
+                    "mhera:classic_cropmatron",
+                    "mhera:grin_powder",
+                    "mhera:weed_ex",
+                    "mhera:flowing_weed_ex",
+                    "mhera:weed_ex_bucket",
+                    "mhera:weed_ex_cell");
 
     private RegistryChecks() {}
 
@@ -51,8 +62,22 @@ final class RegistryChecks {
                         .forEach(k -> actual.add(k.toString()));
                 var needed = new TreeSet<String>();
                 expected.getAsJsonArray(key).forEach(e -> needed.add(e.getAsString()));
+                if (key.equals("minecraft:item") || key.equals("minecraft:block")) {
+                    needed.removeAll(REMOVED_STORAGE);
+                    check.accept(
+                            "removed-classic-storage-" + key.substring(10),
+                            Collections.disjoint(actual, REMOVED_STORAGE));
+                }
+                if (key.equals("minecraft:item")
+                        || key.equals("minecraft:block")
+                        || key.equals("minecraft:fluid")) {
+                    needed.removeAll(REMOVED_CROP_CONTENT);
+                    check.accept(
+                            "removed-crop-content-" + key.substring(10),
+                            Collections.disjoint(actual, REMOVED_CROP_CONTENT));
+                }
                 if (key.equals("minecraft:item")) {
-                    needed.removeAll(INTENTIONALLY_REMOVED_ITEMS);
+                    needed.remove("mhera:copper_ingot");
                     check.accept("removed-copper-ingot", !actual.contains("mhera:copper_ingot"));
                     check.accept("registered-biogas-cell", actual.contains("mhera:biogas_cell"));
                 }

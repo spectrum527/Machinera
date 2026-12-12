@@ -42,7 +42,6 @@ final class PowerScreen extends AuthoredScreen<PowerMenu> {
             }
             return -1;
         }
-        if (menu.kind.storage() && x >= 151 && x < 174 && y >= 3 && y < 24) return 0;
         if (menu.kind.lowTier() > 0 && x >= 148 && x < 170 && y >= 28 && y < 54) return 0;
         if (menu.kind == PowerKind.ENERGY_O_MAT
                 && !menu.guest

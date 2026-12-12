@@ -1,16 +1,22 @@
-# 机电纪元（Machinera / `mhera` 3.0.0）附属模组与零 Mixin 扩展接入指南
+# 机电纪元（Machinera / `mhera`）附属模组与零 Mixin 扩展接入指南
 
 > 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 3.0.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
 
 ---
 
-## 1. 版本依赖与四端编译配置
+## 作物与杂交
+
+- 用 [作物扩展 API 与数据包指南](CROP_API.md) 定义品种、性状、作物架和杂交规则，或通过 `MachineraExtensionProvider.registerCrops` 提供自己的算法。
+- 用 [作物自动化指南](CROP_AUTOMATION.md) 接入养护材料、容器、流体、收割和第三方机器。
+- [独立测试附属](../src/test/crop-addon/) 展示雨天三亲本杂交与存档恢复。请以包含作物 API 的目标平台 JAR 编译。下文的 3.0.0 依赖示例仅说明原有接口。
+
+## 1. 版本依赖与五端编译配置
 
 ### 1.1 前置版本声明
 
 在附属模组的元数据文件中声明 `mhera` 最低版本 `[3.0.0,)`（示例）：
 
-- **Forge 1.19.2 (`META-INF/mods.toml`)**：
+- **Forge 1.19.2 / 1.20.1 (`META-INF/mods.toml`)**：
   ```toml
   [[dependencies.your_mod]]
   modId = "mhera"
@@ -31,7 +37,7 @@
 
 ### 1.2 本地依赖同步工具
 
-仓库内置 [`tools/sync_mhera_libs.py`](../tools/sync_mhera_libs.py)，可将四端构建产物（`mhera-forge-1.19.2-<ver>.jar`、`mhera-neoforge-{1.21.1,26.1.2,26.2}-<ver>.jar`）一键复制到本地共享依赖目录（默认 `../Ecolera/.mhera-libs/`，支持 `--targets` 指定多个目标目录，不会删除旧版 JAR）：
+仓库内置 [`tools/sync_mhera_libs.py`](../tools/sync_mhera_libs.py)，可将五端构建产物（`mhera-forge-{1.19.2,1.20.1}-<ver>.jar`、`mhera-neoforge-{1.21.1,26.1.2,26.2}-<ver>.jar`）一键复制到本地共享依赖目录（默认 `../Ecolera/.mhera-libs/`，支持 `--targets` 指定多个目标目录，不会删除旧版 JAR）：
 
 ```bash
 python3 tools/sync_mhera_libs.py --targets ../Ecolera/.mhera-libs
@@ -84,7 +90,7 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 }
 ```
 
-> **调用时机**：四端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
+> **调用时机**：五端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
 
 ---
 
@@ -182,7 +188,7 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
 - **电动物品（`com.machinera.mhera.power.EuItem` & `EuItems`）**：
   - 强前置附属可直接让物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
   - 可选软联动模组无需让 `Item` 直接 `implements EuItem`，可在隔离的兼容桥接类中调用 `EuItems.registerAdapter(Item, EuItem)` 注册外部适配器（测试清理可调用 `EuItems.unregisterAdapter(Item)`），运行时统一由 `EuItems.resolve(ItemStack)` 解析（直连实现优先，未实现时回退至注册表）。
-  - 两种方式均自动接入 BatBox/CESU/MFE/MFSU、充电板、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
+  - 两种方式均自动接入各档储电箱、充电座、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
   - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`registerAdapter`、`unregisterAdapter`、`resolve`、`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
 - **跨模组动力套装（`com.machinera.mhera.equipment.ArmorEffects`）**：
   - 护甲物品实现 `ArmorEffects.SuitPiece`（`suitTier(ItemStack)` 返回 `SuitTier.HAZMAT` / `NANO` / `QUANTUM`，`suitSlot(ItemStack)` 返回对应 `EquipmentSlot`），即可与机电纪元及其它生态附属护甲任意混穿触发完整套装效果。
@@ -289,7 +295,7 @@ public class ExampleThermalMachineBE extends BlockEntity
      }
      ```
 2. **外部电动物品适配器（`EuItems.registerAdapter`）**
-   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入 BatBox/CESU/MFE/MFSU、充电板、机器充放电槽、电池互充与电动扳手扣 EU。
+   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入各档储电箱、充电座、机器充放电槽、电池互充与电动扳手扣 EU。
 3. **动态条件工坊配方过滤与缓存刷新（`WorkshopRecipeRegistry.registerFilter` + `invalidateCache`）**
    - 注册基于配置布尔开关的动态过滤器，并在配置重载（`/reload` 或配置变更回调）时调用 `WorkshopRecipeRegistry.invalidateCache()`，立即同步更新机器执行与 JEI/EMI 显示。
 

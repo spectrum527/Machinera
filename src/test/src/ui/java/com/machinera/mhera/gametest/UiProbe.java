@@ -138,6 +138,9 @@ public final class UiProbe {
             if (id.equals("mhera:crop_genome") || id.equals("mhera:eu")) {
                 var value = stack.get(component);
                 if (value != null) data.addProperty(id, value.toString());
+                if (id.equals("mhera:crop_genome")) {
+                    data.addProperty("seedName", stack.getHoverName().getString());
+                }
             }
         }
     }

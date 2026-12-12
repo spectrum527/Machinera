@@ -62,7 +62,7 @@
           "type": "bullets",
           "items": [
             "Remains in the crafting grid after each operation until all 80 uses are spent.",
-            "Switching to a Metal Former removes hammer replacement costs once LV power is available."
+            "Switching to a Metal Former removes hammer replacement costs once tier 1 power is available."
           ]
         }
       ]

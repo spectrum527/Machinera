@@ -1,5 +1,7 @@
 package com.machinera.mhera.api;
 
+import com.machinera.mhera.api.crop.CropRegistrar;
+
 /**
  * {@link java.util.ServiceLoader} SPI discovered once during Machinera initialization.
  *
@@ -14,4 +16,10 @@ public interface MachineraExtensionProvider {
 
     /** Registers this addon's extensions into Machinera's public registries. */
     void register();
+
+    /**
+     * Stages this provider's crop definitions and behavior factories after {@link #register()}. The
+     * crop batch is committed only on successful return. Existing providers need no changes.
+     */
+    default void registerCrops(CropRegistrar registrar) {}
 }

@@ -3,13 +3,13 @@
   "category": "heat_steam",
   "order": 80,
   "title": "冷凝机",
-  "summary": "消耗 2 EU 将 1,000 mB 乏汽冷凝回收为 1 mB 蒸馏水的中压设备。",
+  "summary": "消耗 2 EU 将 1,000 mB 乏汽冷凝回收为 1 mB 蒸馏水的冷凝设备。电压等级2，最大电压128 EU/p。",
   "icon": "mhera:condenser",
   "tags": [
     "condenser",
     "steam",
     "distilled_water",
-    "mv",
+    "电压等级2",
     "冷凝机",
     "蒸馏水"
   ],
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:condenser> 是用于吸收涡轮尾汽并回收 §<link;mhera:distilled_water#overview;蒸馏水> 的 2 级（MV）用电设备，无需放入散热片即可高速冷凝蒸汽或过热蒸汽，并将蒸馏水从正面自动推出。"
+          "text": "§<item;mhera:condenser> 是用于吸收涡轮尾汽并回收 §<link;mhera:distilled_water#overview;蒸馏水> 的用电设备，无需放入散热片即可高速冷凝蒸汽或过热蒸汽，并将蒸馏水从正面自动推出。"
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "耐受电压与电缓存",
-              "2 级 (MV，最高 128 EU/p)，内置缓存 32,000 EU（含放电槽）"
+              "输入电压与缓存",
+              "电压等级2，最大电压128 EU/p，内置缓存 32,000 EU（含放电槽）"
             ],
             [
               "单刻冷凝速率与功耗",

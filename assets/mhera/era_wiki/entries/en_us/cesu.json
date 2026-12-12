@@ -2,13 +2,13 @@
   "id": "cesu",
   "category": "energy_storage",
   "order": 20,
-  "title": "CESU",
-  "summary": "Tier 2 (MV) bronze-tier storage block holding 300,000 EU at 128 EU/p.",
+  "title": "MV Storage Unit",
+  "summary": "Stores 300,000 EU. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:cesu",
   "tags": [
     "cesu",
     "storage",
-    "mv",
+    "Voltage tier 2",
     "bronze",
     "eu"
   ],
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cesu> is the Tier 2 (MV) energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power MV processors such as the Ore Washing Plant and Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
+          "text": "The §<item;mhera:cesu> is the Tier 2 energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power tier 2 processors such as the Ore Washing Plant and Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 2 (MV), 128 EU/p input limit and 128 EU/p out dotted front face"
+              "Voltage",
+              "Voltage tier 2, max voltage 128 EU/p, one packet per tick from the dotted front face"
             ],
             [
               "Storage capacity",
@@ -46,6 +46,10 @@
             [
               "Redstone and comparator",
               "Supports all 7 storage redstone modes and analog comparator readings"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:mv_transformer#overview;MV-Transformer>"
             ]
           ]
         }
@@ -58,13 +62,13 @@
         {
           "type": "recipe",
           "item": "mhera:cesu",
-          "title": "CESU crafting recipe"
+          "title": "MV Storage Unit crafting recipe"
         },
         {
           "type": "callout",
           "style": "warning",
-          "title": "Step down before LV machines",
-          "text": "Do not connect the 128 EU/p output face directly to Tin Cable or un-upgraded LV machines. Route the output into the triple-dot face of an §<link;mhera:lv_transformer#overview;LV-Transformer> first."
+          "title": "Step down before tier 1 machines",
+          "text": "Do not connect the 128 EU/p output face directly to Tin Cable or un-upgraded tier 1 machines. Route the output into the triple-dot face of a §<link;mhera:lv_transformer#overview;Tier 1–2 Transformer> first."
         }
       ]
     }

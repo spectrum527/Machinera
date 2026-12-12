@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "material": "minecraft:bamboo",
+  "crossing": {
+    "second": "minecraft:bamboo"
+  },
+  "soil": {
+    "block": "minecraft:farmland"
+  },
+  "algorithms": {
+    "breeding": {
+      "algorithm": "orchard:three_parent",
+      "params": {
+        "parents": [
+          "mhera:wheat",
+          "mhera:reed",
+          "mhera:potato"
+        ],
+        "offspring": "orchard:rain_grain"
+      }
+    }
+  },
+  "allow_override": [],
+  "appearance": {
+    "reuse": "mhera:crop_stick"
+  }
+}

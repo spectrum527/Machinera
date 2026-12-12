@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 90,
   "title": "Thermal Centrifuge",
-  "summary": "Tier 2 (MV) high-heat separator that extracts secondary metal dusts, Uranium-235, and Plutonium once recipe heat thresholds are met.",
+  "summary": "High-heat separator that extracts secondary metal dusts, Uranium-235, and Plutonium once recipe heat thresholds are met. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:centrifuge",
   "tags": [
     "thermal centrifuge",
     "uranium",
     "plutonium",
-    "mv",
+    "Voltage tier 2",
     "ore processing"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:centrifuge> is a Tier 2 (MV, 128 EU/t packet limit) mineral separator and nuclear fuel reprocessor. It consumes 48 EU/t for 500 ticks (25.0 seconds, 24,000 EU per batch) once its internal heater climbs above the recipe's minimum heat threshold (100 to 5,000 HU)."
+          "text": "The §<item;mhera:centrifuge> is a Tier 2 mineral separator and nuclear fuel reprocessor. It consumes 48 EU/t for 500 ticks (25.0 seconds, 24,000 EU per batch) once its internal heater climbs above the recipe's minimum heat threshold (100 to 5,000 HU)."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 2 (MV, 128 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 2, max voltage 128 EU/p"
             ],
             [
               "Working consumption",
