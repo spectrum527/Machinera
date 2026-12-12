@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.BiFunction;
 import java.util.function.IntConsumer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,7 +22,7 @@ final class WorkshopPanel {
     private static final int BUTTON_HIGHLIGHT = 0xffdce2ea;
     private static final int BUTTON_SHADOW = 0xff6a727e;
     private static final int BUTTON_FACE = 0xffa6aeb9;
-    private static final Area CANNER_MODE = new Area(63, 81, 50, 14);
+    private static final Area CANNER_MODE_ICON = new Area(63, 84, 50, 14);
 
     private WorkshopPanel() {}
 
@@ -78,7 +79,7 @@ final class WorkshopPanel {
             }
         }
         if (menu.device().equals("canner")) {
-            var mode = CANNER_MODE;
+            var mode = CANNER_MODE_ICON;
             canvas.blit(
                     "guicanner",
                     mode.x(),
@@ -87,6 +88,7 @@ final class WorkshopPanel {
                     18 + 14 * menu.mode(),
                     mode.width(),
                     mode.height());
+            drawCannerHover(layout, canvas, mouseX, mouseY);
         }
         var info = info(layout);
         canvas.blit("infobutton", info.x(), info.y(), 0, 0, 10, 10);
@@ -226,14 +228,23 @@ final class WorkshopPanel {
                                     FluidSpreaderLogic.energyPerTick(menu.mode())),
                             label("spreader_mode_hint"));
                 }
+                if (control.icon().equals("canner_mode")) {
+                    return List.of(
+                            control.caption(menu),
+                            label("control.canner_mode_hint")
+                                    .copy()
+                                    .withStyle(ChatFormatting.GRAY));
+                }
+                if (control.icon().equals("canner_swap")) {
+                    return List.of(
+                            control.caption(menu),
+                            label("control.swap_tanks_hint").copy().withStyle(ChatFormatting.GRAY));
+                }
                 return List.of(control.caption(menu));
             }
         }
         if (!hasItem && slot >= 0 && slot < WorkshopInventory.SIZE) {
             return List.of(menu.slotLabel(slot));
-        }
-        if (menu.device().equals("canner") && CANNER_MODE.contains(x, y)) {
-            return List.of(menu.controlLabel());
         }
         for (var meter : layout.meters) {
             if (meter.area().contains(x, y)) {
@@ -398,6 +409,50 @@ final class WorkshopPanel {
         canvas.fill(x + 1, y + 1, x + width - 1, y + height - 1, BUTTON_HIGHLIGHT);
         canvas.fill(x + 2, y + 2, x + width - 1, y + height - 1, BUTTON_SHADOW);
         canvas.fill(x + 2, y + 2, x + width - 2, y + height - 2, BUTTON_FACE);
+    }
+
+    private static void drawCannerHover(
+            WorkshopLayout layout, PanelCanvas canvas, int mouseX, int mouseY) {
+        for (var control : layout.controls) {
+            var area = control.area();
+            if (!area.contains(mouseX, mouseY)) {
+                continue;
+            }
+            int x0 = area.x();
+            int y0 = area.y();
+            int x1 = x0 + area.width();
+            int y1 = y0 + area.height();
+            if (control.icon().equals("canner_swap")) {
+                canvas.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0x308deeff);
+                drawHighlightFrame(canvas, x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0xa0c8f4ff, 0x708deeff);
+            } else if (control.icon().equals("canner_mode")) {
+                canvas.fill(x0 + 1, y0 + 1, x0 + 6, y1 - 1, 0x28ffffff);
+                canvas.fill(x1 - 6, y0 + 1, x1 - 1, y1 - 1, 0x28ffffff);
+                drawHighlightFrame(canvas, x0 + 1, y0 + 1, x1 - 1, y1 - 1, 0x90e2eef8, 0x60b8cde0);
+            }
+        }
+        for (var meter : layout.meters) {
+            if ((meter.value() == Readout.INLET || meter.value() == Readout.OUTLET)
+                    && meter.area().contains(mouseX, mouseY)) {
+                var area = meter.area();
+                drawHighlightFrame(
+                        canvas,
+                        area.x(),
+                        area.y(),
+                        area.x() + area.width(),
+                        area.y() + area.height(),
+                        0x70ffffff,
+                        0x50ffffff);
+            }
+        }
+    }
+
+    private static void drawHighlightFrame(
+            PanelCanvas canvas, int x0, int y0, int x1, int y1, int topColor, int bottomColor) {
+        canvas.fill(x0, y0, x1, y0 + 1, topColor);
+        canvas.fill(x0, y1 - 1, x1, y1, bottomColor);
+        canvas.fill(x0, y0, x0 + 1, y1, topColor);
+        canvas.fill(x1 - 1, y0, x1, y1, bottomColor);
     }
 
     private static List<Component> heatSourceTooltip(WorkshopMenu menu) {

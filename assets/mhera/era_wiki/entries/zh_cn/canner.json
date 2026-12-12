@@ -123,7 +123,7 @@
         },
         {
           "type": "paragraph",
-          "text": "在富集流体模式下，若左侧第 0 槽同时放入空流体单元或空桶，机器会将富集生成的流体直接灌入容器并输出成品单元；用蒸馏水替代普通水调制§<item;mhera:coolant>可节省 87.5% 的青金石粉。灌装容器模式同时支持空容器与未满载容器续充，可为 4,000 mB 储罐的§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>和§<link;mhera:chemical_sprayer#overview;化学喷射器>补液。"
+          "text": "在富集流体模式下，若左侧第 0 槽同时放入空流体单元或空桶，机器会将富集生成的流体直接灌入容器并输出成品单元；用蒸馏水替代普通水调制§<item;mhera:coolant>可节省 87.5% 的青金石粉。界面中央配备左右储罐互换按钮，可将出液槽中的流体直接转入进液槽继续富集或灌装，无需外接管道。灌装容器模式支持空容器与未满载容器续充（如 4,000 mB 的§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>与§<link;mhera:chemical_sprayer#overview;化学喷射器>），排空容器模式同样支持对大容量不可堆叠容器（如 30,000 mB 燃油喷气背包）按储罐剩余空间分批排液。"
         }
       ]
     }

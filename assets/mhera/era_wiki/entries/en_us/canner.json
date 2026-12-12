@@ -123,7 +123,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In Enrich fluid mode, placing an empty cell or bucket in slot 0 fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of Coolant from 8 down to 1. Fill mode accepts empty and partially filled containers, so it can top up 4,000 mB weapons such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>."
+          "text": "In Enrich fluid mode, placing an empty cell or bucket in slot 0 fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of Coolant from 8 down to 1. Use the center tank-swap button to move fluid between the intake and output tanks directly inside the GUI without external piping. Fill mode accepts empty and partially filled containers to top up 4,000 mB tools such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, and Empty mode also supports batch partial draining for large unstackable containers exceeding 8,000 mB."
         }
       ]
     }

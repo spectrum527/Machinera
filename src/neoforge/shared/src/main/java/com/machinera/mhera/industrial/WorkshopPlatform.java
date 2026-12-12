@@ -435,6 +435,10 @@ public final class WorkshopPlatform {
         return WorkshopNative.drainWholeContainer(tank, item);
     }
 
+    static ContainerResult drainPartialContainer(WorkshopNode.Tank tank, ItemStack item) {
+        return WorkshopNative.drainPartialContainer(tank, item);
+    }
+
     static boolean interactFluid(
             WorkshopNode node, Player player, InteractionHand hand, Direction side) {
         return WorkshopNative.interact(node, player, hand, side);

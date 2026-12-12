@@ -37,7 +37,7 @@
             ],
             [
               "Nutrition per can",
-              "Restores 1 hunger and 0.6 saturation, returning an empty §<item;mhera:tin_can>"
+              "Restores 1 hunger and 1.2 saturation (can still be eaten at full hunger to replenish saturation), returning an empty §<item;mhera:tin_can>"
             ],
             [
               "QuantumSuit Helmet",

@@ -73,14 +73,13 @@
     },
     "canner": {
       "atlas": "guicanner",
-      "panel": [176,184],
-      "inventory": [8,102,160],
+      "panel": [176,192],
+      "inventory": [8,110,168],
       "inventoryTitle": false,
-      "source": "Machinera original guicanner.png",
-      "slots": {"0": [41,17],"1": [80,44],"9": [119,17],"18": [152,26],"19": [152,44],"20": [152,62],"21": [152,80],"26": [8,80]},
-      "draw": [{"atlas":"guicanner","rect":[33,61,26,18],"uv":[196,0]},{"atlas":"guicanner","rect":[118,61,26,18],"uv":[196,0]}],
-      "meters": [{"value": "energy","rect": [12,62,7,13],"direction": "up","sprite": ["guicanner",179,1]},{"value": "progress","rect": [75,22,20,14],"direction": "right","sprite": ["guicanner",234,0]},{"value": "inlet","rect": [34,68,24,4],"direction": "right"},{"value": "outlet","rect": [119,68,24,4],"direction": "right"}],
-      "controls": [{"action": 0,"label": "mode","rect": [77,64,22,12]}]
+      "source": "Machinera original guicanner.png with twin vertical fluid tanks, tank swap, and OLED mode selector",
+      "slots": {"0": [55,21],"1": [80,44],"9": [105,21],"18": [152,23],"19": [152,41],"20": [152,59],"21": [152,77],"26": [8,78]},
+      "meters": [{"value": "energy","rect": [12,58,7,13],"direction": "up","sprite": ["guicanner",179,1]},{"value": "progress","rect": [78,22,20,14],"direction": "right","sprite": ["guicanner",234,0]},{"value": "inlet","rect": [32,24,15,50],"direction": "up","overlay": ["guicanner",7,4,185,79,7,41]},{"value": "outlet","rect": [129,24,15,50],"direction": "up","overlay": ["guicanner",7,4,185,79,7,41]}],
+      "controls": [{"action": 0,"label": "mode","rect": [56,82,64,18],"icon": "canner_mode"},{"action": 1,"label": "swap_tanks","rect": [77,65,22,13],"icon": "canner_swap"}]
     },
     "solid_canner": {
       "atlas": "guisolidcanner",
