@@ -393,8 +393,11 @@ def generate(repo, out, target, write):
                 "signs": ["rubber_sign", "rubber_wall_sign"]}
     for tag, blocks in tag_data.items():
         merge_tag("minecraft", blocktags, tag, [f"mhera:{p}" for p in blocks])
+    # Only the unstripped log has a dedicated smelting recipe. Prevent it from
+    # competing with vanilla charcoal while retaining normal log and block tags.
+    charcoal_logs = [name for name in roots if name != "rubber_log"]
     item_tag_data = {
-        "logs": roots, "logs_that_burn": roots, "planks": ["rubber_planks"],
+        "logs": roots, "logs_that_burn": charcoal_logs, "planks": ["rubber_planks"],
         "saplings": ["rubber_sapling"], "leaves": ["rubber_leaves"],
         "wooden_fences": ["rubber_fence"], "fences": ["rubber_fence"], "fence_gates": ["rubber_fence_gate"],
         "wooden_buttons": ["rubber_button"], "buttons": ["rubber_button"],

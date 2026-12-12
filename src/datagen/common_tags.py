@@ -675,6 +675,7 @@ def generate(repo, out, forge, modern, write):
     emit(block_dir, "relocation_not_supported", [f"mhera:{b}" for b in _RELOCATION_NOT_SUPPORTED_BLOCKS])
 
     # ---- Machinera Own Semantic Tags ----
+    emit(item_dir, "iron_chains", ["minecraft:iron_chain" if modern else "minecraft:chain"], namespace="mhera")
     rubber_logs = ["mhera:rubber_log", "mhera:rubber_wood", "mhera:stripped_rubber_log", "mhera:stripped_rubber_wood"]
     emit(block_dir, "rubber_logs", rubber_logs, namespace="mhera")
     emit(item_dir, "rubber_logs", rubber_logs, namespace="mhera")

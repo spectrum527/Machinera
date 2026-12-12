@@ -109,8 +109,9 @@ public final class Machinera {
                 ServerStoppedEvent.class,
                 event -> {
                     try {
-                        lifecycle.stop();
-                        LOG.info("Machinera server session stopped");
+                        if (lifecycle.stopIfStarted()) {
+                            LOG.info("Machinera server session stopped");
+                        }
                     } finally {
                         platform.hostEvents().endServerSession();
                     }

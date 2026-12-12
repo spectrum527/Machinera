@@ -97,6 +97,18 @@ public final class ServerLifecycle {
         return number;
     }
 
+    /**
+     * Handles a loader stop notification, which can also follow a failed startup before start().
+     * Returns true if a session was closed. An active session still requires its owning thread.
+     */
+    public boolean stopIfStarted() {
+        if (owner == null) {
+            return false;
+        }
+        stop();
+        return true;
+    }
+
     /** Closes a session and releases even dimensions that did not receive an explicit unload. */
     public void stop() {
         requireServerThread();

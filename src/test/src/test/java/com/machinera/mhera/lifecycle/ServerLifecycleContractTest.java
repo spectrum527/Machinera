@@ -27,6 +27,25 @@ class ServerLifecycleContractTest {
     private final ServerLifecycle lifecycle = new ServerLifecycle(observer);
 
     @Test
+    void loaderStopAfterFailedStartupDoesNotPublishOrPreventRestart() {
+        lifecycle.initialize();
+        assertFalse(lifecycle.stopIfStarted());
+        assertEquals(List.of(new ServerLifecycle.Initialized()), notifications);
+        lifecycle.start();
+        lifecycle.loadWorld(A);
+        assertTrue(lifecycle.stopIfStarted());
+        assertFalse(lifecycle.stopIfStarted());
+        assertEquals(
+                List.of(
+                        new ServerLifecycle.Initialized(),
+                        new ServerLifecycle.Started(),
+                        new ServerLifecycle.WorldLoaded(A),
+                        new ServerLifecycle.WorldUnloaded(A),
+                        new ServerLifecycle.Stopped()),
+                notifications);
+    }
+
+    @Test
     void sessionsReleaseEachWorldOnceAndRestartAtTickOne() {
         lifecycle.initialize();
         lifecycle.start();
@@ -82,6 +101,7 @@ class ServerLifecycleContractTest {
                             assertThrows(
                                     IllegalStateException.class, () -> lifecycle.unloadWorld(A));
                             assertThrows(IllegalStateException.class, lifecycle::stop);
+                            assertThrows(IllegalStateException.class, lifecycle::stopIfStarted);
                         })
                 .join();
         assertEquals(before, notifications);

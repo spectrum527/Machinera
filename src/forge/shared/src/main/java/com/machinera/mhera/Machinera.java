@@ -96,8 +96,9 @@ public final class Machinera {
         gameBus.addListener(
                 (ServerStoppedEvent event) -> {
                     try {
-                        lifecycle.stop();
-                        LOG.info("Machinera server session stopped");
+                        if (lifecycle.stopIfStarted()) {
+                            LOG.info("Machinera server session stopped");
+                        }
                     } finally {
                         platform.hostEvents().endServerSession();
                     }

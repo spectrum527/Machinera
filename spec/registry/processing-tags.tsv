@@ -113,6 +113,7 @@ forge:storage_blocks/silver	mhera:silver_block
 forge:storage_blocks/steel	mhera:steel_block
 forge:storage_blocks/tin	mhera:tin_block
 forge:storage_blocks/uranium	mhera:uranium_block
+mhera:iron_chains	minecraft:chain,minecraft:iron_chain
 mhera:rubber_logs	mhera:rubber_log,mhera:rubber_wood,mhera:stripped_rubber_log,mhera:stripped_rubber_wood
 minecraft:acacia_logs	minecraft:acacia_log,minecraft:acacia_wood,minecraft:stripped_acacia_log,minecraft:stripped_acacia_wood
 minecraft:birch_logs	minecraft:birch_log,minecraft:birch_wood,minecraft:stripped_birch_log,minecraft:stripped_birch_wood

@@ -547,6 +547,51 @@ class EcosystemAuditRegressionTest {
     }
 
     @Test
+    void ironChainMacerationUsesOnlyTheTargetVersionsIronChain() throws IOException {
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            boolean modern = target.startsWith("26.");
+            String chain = modern ? "minecraft:iron_chain" : "minecraft:chain";
+            String other = modern ? "minecraft:chain" : "minecraft:iron_chain";
+            String items = target.equals("1.19.2") || target.equals("1.20.1") ? "items" : "item";
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                String tag = readEntry(jar, "data/mhera/tags/" + items + "/iron_chains.json");
+                assertTrue(tag.contains("\"" + chain + "\""), target);
+                assertFalse(tag.contains("\"" + other + "\""), target);
+            }
+            var recipe = ProcessingMachine.recipe("macerator", chain);
+            assertNotNull(recipe, target);
+            assertEquals(1, recipe.inputCount());
+            assertEquals("minecraft:iron_nugget", recipe.output());
+            assertEquals(11, recipe.outputCount());
+        }
+        assertNull(ProcessingMachine.recipe("macerator", "minecraft:copper_chain"));
+    }
+
+    @Test
+    void rawRubberLogHasOneSmeltingRouteAndKeepsItsLogTags() throws IOException {
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            boolean forge = target.equals("1.19.2") || target.equals("1.20.1");
+            String items = "data/minecraft/tags/" + (forge ? "items/" : "item/");
+            String blocks = "data/minecraft/tags/" + (forge ? "blocks/" : "block/");
+            String recipes = forge ? "data/mhera/recipes/" : "data/mhera/recipe/";
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                String rawLog = "\"mhera:rubber_log\"";
+                String smelt = readEntry(jar, recipes + "observed/jungle_log_from_rubber_log.json");
+                assertTrue(
+                        smelt.contains(rawLog) && smelt.contains("\"minecraft:jungle_log\""),
+                        target);
+                assertTrue(readEntry(jar, items + "logs.json").contains(rawLog), target);
+                assertTrue(readEntry(jar, blocks + "logs_that_burn.json").contains(rawLog), target);
+                String charcoal = readEntry(jar, items + "logs_that_burn.json");
+                assertFalse(charcoal.contains(rawLog), target);
+                assertTrue(charcoal.contains("\"mhera:stripped_rubber_log\""), target);
+                assertTrue(charcoal.contains("\"mhera:rubber_wood\""), target);
+                assertTrue(charcoal.contains("\"mhera:stripped_rubber_wood\""), target);
+            }
+        }
+    }
+
+    @Test
     void packagedJarsReflectCopperRemovalBiogasCellCutoutPipesCommonTagsAndCompatPlugins()
             throws IOException {
         var targets = List.of(requiredProperty("mhera.targets").split(",", -1));

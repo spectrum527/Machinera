@@ -206,7 +206,7 @@ macerator	macerator/bone_to_white_dye	#forge:bones@1	minecraft:white_dye@4	{}
 macerator	macerator/bronze_block_to_bronze_ingot	#forge:storage_blocks/bronze@1	mhera:bronze_ingot@9	{}
 macerator	macerator/cactus_to_bio_chaff	minecraft:cactus@8	mhera:bio_chaff@1	{}
 macerator	macerator/carrot_to_bio_chaff	#forge:crops/carrot@8	mhera:bio_chaff@1	{}
-macerator	macerator/chain_to_iron_nugget	minecraft:chain@1	minecraft:iron_nugget@11	{}
+macerator	macerator/chain_to_iron_nugget	#mhera:iron_chains@1	minecraft:iron_nugget@11	{}
 macerator	macerator/chiseled_quartz_block_to_quartz	minecraft:chiseled_quartz_block@1	minecraft:quartz@4	{}
 macerator	macerator/clay_to_clay_dust	minecraft:clay@1	mhera:clay_dust@2	{}
 macerator	macerator/coal_block_to_coal_dust	#forge:storage_blocks/coal@1	mhera:coal_dust@9	{}
