@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 80,
   "title": "Ore Washing Plant",
-  "summary": "Tier 1 (LV) hydro-purification machine that washes Crushed Ores using 100 mB of water to extract bonus tiny metal dusts.",
+  "summary": "Hydro-purification machine that washes Crushed Ores using 100 mB of water to extract bonus tiny metal dusts. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:ore_washing_plant",
   "tags": [
     "ore washing plant",
     "purified ore",
     "washing",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:ore_washing_plant"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:ore_washing_plant> is a Tier 1 (LV, 32 EU/t packet limit) mineral purification machine placed after a §<link;mhera:macerator#overview;Macerator>. Running at 16 EU/t for 500 ticks (25.0 seconds, 8,000 EU) and consuming 100 mB of water per cycle, it washes 1 crushed ore into 1 purified crushed ore, tiny dust byproducts, and §<item;mhera:stone_dust>."
+          "text": "The §<item;mhera:ore_washing_plant> is a Tier 1 mineral purification machine placed after a §<link;mhera:macerator#overview;Macerator>. Running at 16 EU/t for 500 ticks (25.0 seconds, 8,000 EU) and consuming 100 mB of water per cycle, it washes 1 crushed ore into 1 purified crushed ore, tiny dust byproducts, and §<item;mhera:stone_dust>."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

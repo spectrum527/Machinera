@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "type": "mhera:int",
+  "default": 1,
+  "range": [
+    0,
+    31
+  ],
+  "inherit": "mhera:mean_round",
+  "mutation": {
+    "chance": 1,
+    "delta": [
+      -1,
+      1
+    ]
+  },
+  "visible_at": 4,
+  "name_key": "mhera.world.analyzer.growth"
+}

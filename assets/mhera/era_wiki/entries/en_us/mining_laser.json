@@ -110,7 +110,7 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in Tier 3 or higher units such as an §<link;mhera:mfe#overview;MFE>, §<link;mhera:mfsu#overview;MFSU>, or §<link;mhera:energy_pack#overview;Energy Pack>.",
+            "Recharges in Tier 3 or higher units such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or §<link;mhera:energy_pack#overview;Energy Pack>.",
             "Horizontal mode checks that vertical look pitch stays within 0.5 of level before firing."
           ]
         }

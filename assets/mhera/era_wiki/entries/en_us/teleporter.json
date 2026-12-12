@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:teleporter> transports players, mobs, vehicles, and item entities between two linked pads in the same dimension. A Teleporter holds 0 EU internally and does not connect directly to cables; instead, it withdraws energy on demand from adjacent EU storage blocks (§<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>) touching any of its six faces."
+          "text": "The §<item;mhera:teleporter> transports players, mobs, vehicles, and item entities between two linked pads in the same dimension. A Teleporter holds 0 EU internally and does not connect directly to cables; instead, it withdraws energy on demand from adjacent EU storage blocks (§<link;mhera:batbox#overview;LV Storage Unit>, §<link;mhera:cesu#overview;MV Storage Unit>, §<link;mhera:mfe#overview;HV Storage Unit>, or §<link;mhera:mfsu#overview;EV Storage Unit>) touching any of its six faces."
         },
         {
           "type": "table",

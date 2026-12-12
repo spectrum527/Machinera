@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 60,
   "title": "水力发电机",
-  "summary": "既可浸入水体被动微弱发电，也可消耗水桶或水单元按 1 EU/t 发电的低压设备。",
+  "summary": "既可浸入水体被动微弱发电，也可消耗水桶或水单元按 1 EU/t 发电的设备。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:water_generator",
   "tags": [
     "water_generator",
     "water",
     "renewable",
-    "lv",
+    "电压等级1",
     "水力发电机",
     "水电"
   ],
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:water_generator> 是早期的 1 级（LV）水力发电方块，具备容器耗水与周围水体被动感应两种工作方式。"
+          "text": "§<item;mhera:water_generator> 是早期的水力发电方块，具备容器耗水与周围水体被动感应两种工作方式。"
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "1 级 (LV)，最高 32 EU/p，内置缓存 4 EU"
+              "电压",
+              "电压等级1，最大电压32 EU/p，内置缓存 4 EU"
             ],
             [
               "容器供水模式",

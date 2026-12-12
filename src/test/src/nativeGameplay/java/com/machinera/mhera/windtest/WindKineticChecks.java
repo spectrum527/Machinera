@@ -1,6 +1,5 @@
 package com.machinera.mhera.windtest;
 
-import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.power.EuBuffer;
@@ -118,7 +117,7 @@ public final class WindKineticChecks {
                                 && tag.contains("rotor")
                                 && tag.contains("speed"));
                 place(level, converter, "kinetic_generator", -90);
-                place(level, battery, "classic_mfsu", 90);
+                place(level, battery, "mfe", 90);
                 check.accept(
                         "survival-converter-faces-wind",
                         direction(level, converter) == Direction.WEST);
@@ -313,7 +312,7 @@ public final class WindKineticChecks {
     }
 
     private double batteryEu(ServerLevel level) {
-        return ((PowerNode) level.getBlockEntity(battery)).storedEu();
+        return ((EuBuffer) level.getBlockEntity(battery)).bufferedEu().stored();
     }
 
     private double totalEu(ServerLevel level) {

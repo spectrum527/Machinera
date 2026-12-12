@@ -9,7 +9,7 @@
     "nanosuit leggings",
     "nanosuit",
     "carbon plate",
-    "hv armor"
+    "Voltage tier 3"
   ],
   "item_bindings": [
     "mhera:nano_leggings"
@@ -40,7 +40,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 3 (HV) / 1,600 EU/t"
+              "Voltage tier 3 / 1,600 EU/t"
             ],
             [
               "EU cost per hit (per piece)",
@@ -67,7 +67,7 @@
           "type": "bullets",
           "items": [
             "Each worn NanoSuit piece covers one quarter of an incoming hit, scaling proportionally if a piece holds less EU than the full hit cost.",
-            "Recharges in an §<link;mhera:mfe#overview;MFE>, §<link;mhera:mfsu#overview;MFSU>, or HV/EV charge pad."
+            "Recharges in an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or HV or EV Charge Pad."
           ]
         }
       ]

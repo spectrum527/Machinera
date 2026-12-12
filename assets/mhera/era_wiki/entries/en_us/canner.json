@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 120,
   "title": "Fluid/Solid Canning Machine",
-  "summary": "Tier 1 (LV) four-mode canning and fluid-enrichment machine (plus Classic Canner) for nuclear fuel rods, food cans, fluid containers, Coolant, and Biomass.",
+  "summary": "Four-mode canning and fluid-enrichment machine (plus Classic Canner) for nuclear fuel rods, food cans, fluid containers, Coolant, and Biomass. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:canner",
   "tags": [
     "canning machine",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:canner> is a Tier 1 (LV, 32 EU/t packet limit) canning and fluid-mixing processor that runs at 1 EU/t for 100 ticks (5.0 seconds, 100 EU per cycle). This entry also covers the tankless §<item;mhera:classic_canner>, which handles solid canning and packs Coalfuel Cells into Filled Fuel Cans."
+          "text": "The §<item;mhera:canner> is a Tier 1 canning and fluid-mixing processor that runs at 1 EU/t for 100 ticks (5.0 seconds, 100 EU per cycle). This entry also covers the tankless §<item;mhera:classic_canner>, which handles solid canning and packs Coalfuel Cells into Filled Fuel Cans."
         },
         {
           "type": "table",
@@ -34,9 +34,9 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption and time",

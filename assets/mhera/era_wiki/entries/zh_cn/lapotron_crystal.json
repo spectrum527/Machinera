@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 50,
   "title": "兰波顿水晶",
-  "summary": "储电上限 10,000,000 EU 的 Tier 4 (EV) 可充放电单元，最大传输速率 8,092 EU/t。",
+  "summary": "储电上限 10,000,000 EU 的 4 级可充放电单元，最大传输速率 8,092 EU/t。",
   "icon": "mhera:lapotron_crystal",
   "tags": [
     "兰波顿水晶",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lapotron_crystal>是结合能量水晶、青金石板与高级电路板的 4 级高压储能核心，用于制造 MFSU 储电箱与量子护甲。"
+          "text": "§<item;mhera:lapotron_crystal>是结合能量水晶、青金石板与高级电路板的 4 级超高压储能核心，用于制造超高压储电箱与量子护甲。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "充放电等级",
-              "Tier 4 (EV)"
+              "电压等级4"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:mfsu#overview;MFSU储电箱>"
+              "§<link;mhera:mfsu#overview;超高压储电箱>"
             ]
           ]
         },

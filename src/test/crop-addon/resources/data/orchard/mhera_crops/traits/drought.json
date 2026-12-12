@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "type": "mhera:int",
+  "default": 20,
+  "range": [
+    0,
+    100
+  ],
+  "inherit": "mhera:mean_round",
+  "visible_at": 2
+}

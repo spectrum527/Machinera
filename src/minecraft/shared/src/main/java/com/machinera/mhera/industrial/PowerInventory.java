@@ -34,9 +34,7 @@ final class PowerInventory extends SimpleContainer
     public boolean canPlaceItem(int slot, ItemStack stack) {
         String part = PowerPlatform.path(stack);
         if (slot == device.kind.chargeSlot())
-            return PowerPlatform.acceptsCharge(stack, device.kind.itemTier());
-        if (device.kind.storage() && slot == 1)
-            return PowerPlatform.canDischarge(stack, device.kind.itemTier());
+            return PowerPlatform.acceptsCharge(stack, PowerKind.GENERATOR_CHARGE_TIER);
         if (device.kind == PowerKind.NUCLEAR_REACTOR && slot >= 54) {
             if (!device.fluidMode) return false;
             if (slot == 56) return WorkshopPlatform.canSupplyContainer(stack, true);
@@ -175,7 +173,7 @@ final class PowerInventory extends SimpleContainer
 
     int dischargeSlot() {
         return switch (device.kind) {
-            case CLASSIC_MFE, CLASSIC_MFSU, MAGNETIZER -> 1;
+            case MAGNETIZER -> 1;
             case RCI_RSH, RCI_LZH -> 9;
             case ENERGY_O_MAT -> 4;
             default -> -1;
@@ -185,11 +183,12 @@ final class PowerInventory extends SimpleContainer
     private boolean needsCharge(ItemStack stack) {
         var sample = stack.copy();
         sample.setCount(1);
-        return PowerPlatform.charge(sample, 1, device.kind.itemTier()) > 0;
+        return PowerPlatform.charge(sample, 1, PowerKind.GENERATOR_CHARGE_TIER) > 0;
     }
 
     private boolean chargeComplete(ItemStack stack) {
-        if (stack.getCount() != 1 || !PowerPlatform.acceptsCharge(stack, device.kind.itemTier()))
+        if (stack.getCount() != 1
+                || !PowerPlatform.acceptsCharge(stack, PowerKind.GENERATOR_CHARGE_TIER))
             return false;
         return PowerPlatform.storedEnergy(stack) >= PowerPlatform.equipmentCapacity(stack)
                 && (!JetpackMount.installed(stack)

@@ -3,14 +3,14 @@
   "category": "ore_material_machines",
   "order": 160,
   "title": "回收机",
-  "summary": "低压（LV）废品压碎机，单次耗时 45 刻、功耗 1 EU/t，非黑名单物品有 12.5%（1/8）概率产出废料。",
+  "summary": "废品压碎机，单次耗时 45 刻、功耗 1 EU/t，非黑名单物品有 12.5%（1/8）概率产出废料。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:recycler",
   "tags": [
     "回收机",
     "废料",
     "废料盒",
     "UU放大器",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:recycler"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:recycler>是 1 级低压（LV，最大包 32 EU/t）物料销毁与回收设备。它以 1 EU/t 的低功耗在 45 刻（2.25 秒，消耗 45 EU）内压碎任意输入物品，对未列入黑名单的物品有 1/8（12.5%）的概率产出 1 份§<item;mhera:scrap>。"
+          "text": "§<item;mhera:recycler>是物料销毁与回收设备。它以 1 EU/t 的低功耗在 45 刻（2.25 秒，消耗 45 EU）内压碎任意输入物品，对未列入黑名单的物品有 1/8（12.5%）的概率产出 1 份§<item;mhera:scrap>。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

@@ -3,14 +3,14 @@
   "category": "ore_material_machines",
   "order": 60,
   "title": "Compressor",
-  "summary": "Tier 1 (LV) compaction machine used to press Advanced Alloy, Carbon Plates, Dense Plates, Industrial Diamonds, and Compressed Air Cells.",
+  "summary": "Compaction machine used to press Advanced Alloy, Carbon Plates, Dense Plates, Industrial Diamonds, and Compressed Air Cells. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:compressor",
   "tags": [
     "compressor",
     "advanced alloy",
     "carbon plate",
     "dense plate",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:compressor"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:compressor> is a Tier 1 (LV, 32 EU/t packet limit) compaction processor running at 2 EU/t for 300 ticks (15.0 seconds) per cycle. It produces §<item;mhera:alloy>, §<item;mhera:carbon_plate>, §<item;mhera:energy_crystal>, dense metal plates, and §<item;mhera:air_cell>, and compacts nine tiny dust piles into full dusts."
+          "text": "The §<item;mhera:compressor> is a Tier 1 compaction processor running at 2 EU/t for 300 ticks (15.0 seconds) per cycle. It produces §<item;mhera:alloy>, §<item;mhera:carbon_plate>, §<item;mhera:energy_crystal>, dense metal plates, and §<item;mhera:air_cell>, and compacts nine tiny dust piles into full dusts."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption",

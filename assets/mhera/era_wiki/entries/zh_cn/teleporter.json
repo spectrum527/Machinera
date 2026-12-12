@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:teleporter>可在同一维度的两个配对点之间瞬时传送玩家与生物，也可传送载具或掉落物。传送机本身无内置 EU 缓存，也不直接连入导线耗电，必须紧贴至少一台已储电的储电箱（如§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>）提取跃迁所需能量。"
+          "text": "§<item;mhera:teleporter>可在同一维度的两个配对点之间瞬时传送玩家与生物，也可传送载具或掉落物。传送机本身无内置 EU 缓存，也不直接连入导线耗电，必须紧贴至少一台已储电的储电箱（如§<link;mhera:mfe#overview;高压储电箱>或§<link;mhera:mfsu#overview;超高压储电箱>）提取跃迁所需能量。"
         },
         {
           "type": "table",

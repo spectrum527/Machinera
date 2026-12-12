@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 50,
   "title": "Steel and refined iron",
-  "summary": "Metal smelted in a heated Blast Furnace with Air, Oxygen, or Hydrogen, used for turbines, steel pipes, and HV machine parts.",
+  "summary": "Metal smelted in a heated Blast Furnace with Air, Oxygen, or Hydrogen, used for turbines, steel pipes, and tier 3 machine parts.",
   "icon": "mhera:steel_ingot",
   "tags": [
     "steel ingot",

@@ -8,7 +8,7 @@
   "tags": [
     "single-use battery",
     "disposable",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:single_use_battery"
@@ -35,7 +35,7 @@
             ],
             [
               "Discharge tier",
-              "Tier 1 (LV)"
+              "Voltage tier 1"
             ],
             [
               "Stack size",

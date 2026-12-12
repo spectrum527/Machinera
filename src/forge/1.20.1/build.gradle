@@ -150,3 +150,6 @@ tasks.register('runPackagedSmoke', Exec) {
         args compatModFiles(minecraftVersion)
     }
 }
+
+ext.remapJarClass = net.neoforged.moddevgradle.legacyforge.tasks.RemapJar
+apply from: rootProject.file('src/forge/shared/crop-integration.gradle')

@@ -47,20 +47,20 @@ Bare cables deal magic damage to nearby players and mobs while a load draws powe
 
 If hand-crafting plates and wires gets tedious, craft an Industrial Workbench (1 crafting table, 1 Forge Hammer, 1 Basic Machine Casing, and 1 Cutter). Its top slots hold a Forge Hammer and Cutter, the lower section stores 18 stacks of materials, and the red X button returns items from the 3x3 grid to your inventory.
 
-### Building your first Generator, BatBox, and Macerator
+### Building your first Generator, LV Storage Unit, and Macerator
 
 Craft these five pieces in order to get your first ore-doubling line running.
 
 1. RE-Battery: 1 Insulated Tin Cable, 4 Tin Item Casings, and 2 redstone.
 2. Iron Furnace: 5 Iron Plates around 1 vanilla furnace. It smelts faster than a stone furnace and is needed to craft a Generator.
 3. Generator: 1 RE-Battery, 3 Iron Plates, and 1 Iron Furnace. One piece of coal burns for 400 ticks (20 seconds) at 10 EU/t, producing 4,000 EU total. Its internal buffer holds 4,000 EU and all six faces output power. It rejects lava, and once a piece of coal starts burning, it keeps burning even after the buffer fills up, so any extra EU is lost.
-4. BatBox: 5 wooden planks, 1 Insulated Tin Cable, and 3 RE-Batteries. Its 40,000 EU buffer catches surplus power from the Generator. Watch the facing: the single side with a dot marking is the only output face, while the other five sides accept input. When you place a BatBox, the output face points toward you.
+4. LV Storage Unit: 5 wooden planks, 1 Insulated Tin Cable, and 3 RE-Batteries. Its 40,000 EU buffer catches surplus power from the Generator. Watch the facing: the single side with a dot marking is the only output face, while the other five sides accept input. When you place an LV Storage Unit, the output face points toward you.
 5. Basic Machine Casing (8 Iron Plates in a ring) and Electronic Circuit (6 Insulated Copper Cables, 2 redstone, and 1 Iron Plate), combined with 3 flint and 2 cobblestone to craft your first Macerator.
 
 Wire them up like this:
 
 ```text
-[Generator] -- Insulated Copper Cable --> [BatBox] (dotted output face) -- Insulated Copper Cable --> [Macerator]
+[Generator] -- Insulated Copper Cable --> [LV Storage Unit] (dotted output face) -- Insulated Copper Cable --> [Macerator]
                                                                                                            |
                                                                                                     [Hopper / Chest]
 ```
@@ -77,7 +77,7 @@ A Wrench takes 6 Bronze Ingots. Run raw copper and raw tin through your new Mace
 
 Aim a Wrench or Electric Wrench at a machine. Click a blue edge to turn its front or output toward that edge. Click the red center to dismantle it. Gaps leave the block in place. A box with no facing shows only the red center. A wrenched storage block keeps 80% of its stored EU by default; regular machines drop their inventory separately without keeping energy or progress. Later, an Electric Wrench uses EU and never loses tool durability.
 
-Once the Macerator and Wrench are ready, add the other three starter LV machines directly behind your BatBox.
+Once the Macerator and Wrench are ready, add the other three starter LV machines directly behind your LV Storage Unit.
 
 - Extractor (4 Treetaps, 1 Basic Machine Casing, 1 Electronic Circuit; 2 EU/t, 300 ticks): turns 1 Sticky Resin into 3 Rubber, and converts Rubber Wood or Rubber Tree Saplings into 1 Rubber each. Build this early so rubber stops slowing you down.
 - Electric Furnace (1 Electronic Circuit, 2 redstone, 1 Iron Furnace; 3 EU/t, 100 ticks, 300 EU total): smelts an item in 5 seconds (twice as fast as a vanilla furnace) on electricity, with no coal needed.
@@ -85,18 +85,20 @@ Once the Macerator and Wrench are ready, add the other three starter LV machines
 
 ## Understanding EU: voltage tiers, cables, and explosions
 
-Machinera's EU power system tracks two separate things: total energy (EU) and packet size (voltage tier, measured in EU per packet). A machine blows up when a single incoming packet exceeds its tier rating. Under default settings, hooking a 128 EU CESU straight to a 32 EU Macerator destroys the Macerator, while feeding that same Macerator from several LV generators at once is safe because each packet stays at or below 32 EU.
+Machinera's EU power system tracks two separate things: total energy (EU) and packet size (voltage tier, measured in EU per packet). A machine blows up when a single incoming packet exceeds its tier rating. Under default settings, connecting an MV Storage Unit (128 EU per packet) directly to a Macerator rated for 32 EU per packet destroys the Macerator, while feeding that same Macerator from several LV generators at once is safe because each packet stays at or below 32 EU.
 
 ### Storage tiers and redstone modes
 
-Storage blocks come in four voltage tiers. Every tier outputs only through its dotted front face and accepts power on the other five faces.
+Storage units and charge pads accept the **step-down output** of the matching transformer in the table. In step-up mode, the transformer sends packets one tier higher through its front face, overloading a device of the same named tier. Storage units and charge pads supply power through the dotted front face and accept input on the other five faces.
 
-| Block | Tier | Packet limit (EU/packet) | Capacity (EU) | Typical stage |
-| --- | --- | ---: | ---: | --- |
-| BatBox | Tier 1 (LV) | 32 | 40,000 | Early game and starter machines |
-| CESU | Tier 2 (MV) | 128 | 300,000 | Ore washing, Metal Former, expansion |
-| MFE | Tier 3 (HV) | 512 | 4,000,000 | Thermal Centrifuge, NanoSuit, mid-sized factory |
-| MFSU | Tier 4 (EV) | 2,048 | 40,000,000 | UU production, nuclear grid, QuantumSuit |
+| Storage unit | Charge pad | Transformer in step-down mode | Tier | Packet limit (EU/packet) | Capacity (EU) |
+| --- | --- | --- | --- | ---: | ---: |
+| LV Storage Unit | LV Charge Pad | LV-Transformer | 1 (LV) | 32 | 40,000 |
+| MV Storage Unit | MV Charge Pad | MV-Transformer | 2 (MV) | 128 | 300,000 |
+| HV Storage Unit | HV Charge Pad | HV-Transformer | 3 (HV) | 512 | 4,000,000 |
+| EV Storage Unit | EV Charge Pad | EV-Transformer | 4 (EV) | 2,048 | 40,000,000 |
+
+**Back up older worlds before upgrading.** The two Classic storage units with capacities of 600,000 and 10,000,000 EU have been removed. They won't convert automatically. In the old version, empty their slots, transfer their energy to other devices, and replace the blocks.
 
 Storage block GUIs include a charge slot, a discharge slot, and four armor slots for charging and discharging gear of matching tier. Electric machines also have a lightning-bolt discharge slot that takes batteries or single pieces of redstone (800 EU each) when you want to run a machine without wiring it up. The Semifluid Generator can charge items in its slot as well.
 
@@ -271,7 +273,7 @@ Mining Drills, Diamond Drills, Iridium Drills, Chainsaws, Electric Wrenches, Min
 
 At full attack cooldown the powered Chainsaw and the Mining, Diamond and Iridium Drills deal 10, 6, 7 and 8 damage respectively. Each damaging hit costs 100, 50, 80 or 800 EU. The Mining Laser shows the selected mode by name and its EU per shot when you cycle it. The Nano Saber has a short activation and impact sound.
 
-Each QuantumSuit piece holds 10,000,000 EU. Put a piece in the upper charging slot of an MFSU, or stand on a powered MFSU Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement. The Classic MFSU is tier 3.
+Each QuantumSuit piece holds 10,000,000 EU. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
 
 A complete matching NanoSuit or QuantumSuit spends charge from all four pieces to absorb incoming damage. With all four empty, the NanoSuit has 0 armor. The QuantumSuit helmet, chestplate, leggings and boots retain 2, 4, 2 and 2 armor points. A fully worn, powered QuantumSuit brightens dark places and underwater views, and multiplies mining speed by 1.4. Both abilities work independently of potions.
 
@@ -329,9 +331,9 @@ You can also find Iridium Shards and whole Iridium Ore in dungeon and structure 
 
 ## Classic machines and supplemental survival recipes
 
-Several Classic-style machines coexist alongside the Experimental lineup: Classic Canner, Classic Electrolyzer, Classic Mass Fabricator, Classic MFE, Classic MFSU, Classic Crop-Matron, and Classic Nuke.
+Several Classic-style machines coexist alongside the Experimental lineup: Classic Canner, Electrolytic Storage Unit, Classic Mass Fabricator, and Classic Nuke.
 
-Electrolyzer, Matter Fabricator, and MFE share identical original crafting layouts between Experimental and Classic. To craft the Classic version of those three, make the Experimental machine first and place it alone in a crafting grid. The other Classic devices use their own layouts from the Classic recipe profile. Both Classic fuel lines (Plantball and Hydrated Coal Dust) work through the Compressor, cell recipes, Extractor, and Classic Canner.
+Place an Electrolyzer alone in a crafting grid to make an Electrolytic Storage Unit. A Matter Fabricator converts to a Classic Mass Fabricator the same way. The other Classic devices use their own layouts from the Classic recipe profile. Both Classic fuel lines (Plantball and Hydrated Coal Dust) work through the Compressor, cell recipes, Extractor, and Classic Canner.
 
 Machinera also provides several convenient survival crafting recipes.
 

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "inputs": [
+    {
+      "item": "minecraft:kelp",
+      "count": 1
+    }
+  ],
+  "effects": [
+    {
+      "type": "mhera:nutrients",
+      "amount": 25
+    }
+  ],
+  "cost": {
+    "machine_eu": 10
+  }
+}

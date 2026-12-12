@@ -3,13 +3,13 @@
   "category": "cables",
   "order": 60,
   "title": "EU检测导线",
-  "summary": "检测到电流通过时输出 15 级红石信号的 5 级（8,192 EU/p）监控导线。",
+  "summary": "监控导线在有电流通过时输出 15 级红石信号。电压等级5，最大电压8192 EU/p。",
   "icon": "mhera:detector_cable",
   "tags": [
     "detector_cable",
     "cable",
     "redstone",
-    "iv",
+    "电压等级5",
     "EU检测导线",
     "监控"
   ],
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:detector_cable> 是内置电流传感器的 5 级（IV）特种导线。有 EU 数据包实际流经该格导线期间，它会激活并向周围输出满格（15 级）红石信号；线路停止输电超过检测周期后自动熄灭。"
+          "text": "§<item;mhera:detector_cable> 是内置电流传感器的特种导线。有 EU 数据包实际流经该格导线期间，它会激活并向周围输出满格（15 级）红石信号；线路停止输电超过检测周期后自动熄灭。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "5 级 (IV)，最高 8,192 EU/p，无触电伤害"
+              "电压",
+              "电压等级5，最大电压8192 EU/p，无触电伤害"
             ],
             [
               "每格线路损耗",

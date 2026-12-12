@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 40,
   "title": "磁化机",
-  "summary": "低压（LV）电磁设备，既可磁化上下各 12 格铁栅栏构成立体升降梯，也可置于化学反应池正下方 1 至 5 格提供无线磁力搅拌。",
+  "summary": "电磁设备，既可磁化上下各 12 格铁栅栏构成立体升降梯，也可置于化学反应池正下方 1 至 5 格提供无线磁力搅拌。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:magnetizer",
   "tags": [
     "磁化机",
     "铁栅栏",
     "升降梯",
     "磁力搅拌",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:magnetizer"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:magnetizer>是兼具垂直交通与化工无线驱动功能的 1 级低压（LV，默认最大包 32 EU/t）电磁场发生器。它在带电运行期间固定按 2 EU/t 扣减电能，既能磁化周围的§<item;mhera:iron_fence>形成高速升降柱，也能隔空驱动上方装有专属升级的§<link;mhera:chemical_reaction_pool#overview;化学反应池>。"
+          "text": "§<item;mhera:magnetizer>是兼具垂直交通与化工无线驱动功能的电磁场发生器。它在带电运行期间固定按 2 EU/t 扣减电能，既能磁化周围的§<item;mhera:iron_fence>形成高速升降柱，也能隔空驱动上方装有专属升级的§<link;mhera:chemical_reaction_pool#overview;化学反应池>。"
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "默认 1 级（LV，32 EU/t），可通过高压升级提升至最高 5 级"
+              "输入电压",
+              "默认电压等级1，最大电压32 EU/p。安装高压升级后最高可达电压等级5，最大电压8192 EU/p。"
             ],
             [
               "内置电缓存",

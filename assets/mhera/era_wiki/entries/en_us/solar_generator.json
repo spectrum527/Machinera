@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 40,
   "title": "Solar Panel",
-  "summary": "Passive LV photovoltaic generator producing 1 EU/t under clear daylight.",
+  "summary": "Passive photovoltaic generator producing 1 EU/t under clear daylight. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:solar_generator",
   "tags": [
     "solar_generator",
     "solar",
     "renewable",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_generator> is a fuel-free Tier 1 (LV) generator that produces 1 EU/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
+          "text": "The §<item;mhera:solar_generator> is a fuel-free Tier 1 generator that produces 1 EU/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), up to 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Generation rate",
@@ -45,7 +45,7 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; 1 LV item charge slot"
+              "Outputs on all 6 faces; one tier 1 item charge slot"
             ]
           ]
         }

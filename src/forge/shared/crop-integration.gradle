@@ -1,0 +1,75 @@
+// Build independent, remapped test mods. Neither is part of the production source set.
+def addon = rootProject.file('src/test/crop-addon')
+def host = rootProject.file('src/forge/shared/src/cropTest')
+def probe = rootProject.file('src/forge/shared/src/cropProbe')
+def staging = layout.buildDirectory.dir('crop-fixture')
+sourceSets {
+    cropFixture {
+        java.setSrcDirs([new File(addon, 'java'), new File(addon, 'minecraft'), new File(host, 'java')])
+        resources.setSrcDirs([new File(addon, 'resources'), new File(host, 'resources')])
+        // Keep data removable independently of the SPI provider.
+        resources.exclude 'data/**'
+    }
+    cropProbe {
+        java.setSrcDirs([new File(addon, 'probe/java'), new File(probe, 'java')])
+        java.exclude 'orchardprobe/CropProbe.java'
+        resources.setSrcDirs([new File(addon, 'probe/resources'), new File(probe, 'resources')])
+        resources.exclude 'META-INF/neoforge.mods.toml'
+    }
+}
+def named = tasks.register('cropNamedTypes', Jar) {
+    from sourceSets.main.output.classesDirs
+    archiveFileName = 'named-production-types.jar'
+    destinationDirectory = staging.map { it.dir('mapping') }
+}
+def orchardPackFormat = minecraftVersion == '1.19.2' ? 10 : 15
+def testMod = { source, name ->
+    source.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    legacyForge.addModdingDependenciesTo(source)
+    tasks.named(source.processResourcesTaskName) {
+        if (source == sourceSets.cropProbe) from(new File(host, 'resources/pack.mcmeta'))
+        inputs.property('orchardPackFormat', orchardPackFormat)
+        filesMatching('pack.mcmeta') { expand(orchardPackFormat: orchardPackFormat) }
+    }
+    def fixture = tasks.register("${source.name}Jar", Jar) {
+        from source.output
+        archiveBaseName = "${name}-forge-${minecraftVersion}"
+        destinationDirectory = staging.map { it.dir('dev') }
+    }
+    tasks.register("reobf${source.name.capitalize()}Jar", remapJarClass) {
+        group = 'verification'
+        description = "Remaps the independent ${name} crop test mod."
+        dependsOn fixture, named
+        input.set(fixture.flatMap { it.archiveFile })
+        archiveBaseName.set(fixture.flatMap { it.archiveBaseName })
+        archiveVersion.set(fixture.flatMap { it.archiveVersion })
+        destinationDirectory.set(staging.map { it.dir('release') })
+        libraries.from(source.compileClasspath, named.flatMap { it.archiveFile })
+        obfuscation.configureNamedToSrgOperation(remapOperation)
+    }
+}
+def orchard = testMod(sourceSets.cropFixture, 'orchard')
+def checks = testMod(sourceSets.cropProbe, 'mhera_crop_checks')
+def example = project(':datagen').tasks.named("cropExample${minecraftVersion.replace('.', '_')}", Zip)
+tasks.register('runCropIntegration', Exec) {
+    group = 'verification'
+    description = 'Checks SPI competition, JSON breeding, machine automation and cold removal of data and providers.'
+    dependsOn 'reobfJar', orchard, checks, example
+    def installation = providers.gradleProperty('mhera.compat.forgeServer')
+    def eula = providers.gradleProperty('mhera.crop.eula')
+    def java = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+    def production = tasks.named('reobfJar', Jar).flatMap { it.archiveFile }
+    def output = layout.buildDirectory.dir('run/crop-integration')
+    doFirst {
+        if (!installation.isPresent()) throw new GradleException('Set -Pmhera.compat.forgeServer to the Forge server root.')
+        def server = rootProject.file(installation.get())
+        commandLine providers.gradleProperty('mhera.python').getOrElse('python3'),
+                rootProject.file('src/forge/shared/packaged_crops.py'),
+                '--server', server, '--forge', "${minecraftVersion}-${forgeVersion}",
+                '--eula', eula.isPresent() ? rootProject.file(eula.get()) : new File(server,'eula.txt'),
+                '--java', java.get().executablePath.asFile, '--output', output.get().asFile,
+                '--jar', production.get().asFile, '--fixture', orchard.get().archiveFile.get().asFile,
+                '--probe', checks.get().archiveFile.get().asFile, '--example', example.get().archiveFile.get().asFile,
+                '--data', new File(addon, 'resources/data')
+    }
+}

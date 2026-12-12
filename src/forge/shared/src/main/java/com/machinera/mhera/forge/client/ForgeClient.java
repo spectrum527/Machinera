@@ -71,6 +71,7 @@ public final class ForgeClient {
         gameBus.addListener(
                 (ClientPlayerNetworkEvent.LoggingOut event) -> {
                     client.playConnection = null;
+                    com.machinera.mhera.world.CropDisplay.disconnected();
                     echo.disconnected();
                 });
     }

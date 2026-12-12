@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 150,
   "title": "Electrolyzer",
-  "summary": "Tier 2 (MV) four-tank industrial fluid Electrolyzer with 6-face output routing, built-in container slots, standard upgrade support, 2:1 water splitting, and 2:1:1 chlor-alkali brine electrolysis.",
+  "summary": "Four-tank industrial fluid Electrolyzer with 6-face output routing, built-in container slots, standard upgrade support, 2:1 water splitting, and 2:1:1 chlor-alkali brine electrolysis. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:electrolyzer",
   "tags": [
     "electrolyzer",
@@ -13,7 +13,7 @@
     "chlorine",
     "sodium hydroxide",
     "routing",
-    "mv"
+    "Voltage tier 2"
   ],
   "item_bindings": [
     "mhera:electrolyzer"
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electrolyzer> is a Tier 2 (MV, 128 EU/t packet limit) industrial fluid electrolysis machine, separate from the reversible §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>. It splits Water at an exact 2:1 ratio into §<link;mhera:hydrogen#overview;Hydrogen> and §<link;mhera:oxygen#overview;Oxygen>, and performs chlor-alkali electrolysis of §<link;mhera:brine#overview;Brine> into §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
+          "text": "The §<item;mhera:electrolyzer> is a Tier 2 industrial fluid electrolysis machine, separate from the reversible §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>. It splits Water at an exact 2:1 ratio into §<link;mhera:hydrogen#overview;Hydrogen> and §<link;mhera:oxygen#overview;Oxygen>, and performs chlor-alkali electrolysis of §<link;mhera:brine#overview;Brine> into §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
         },
         {
           "type": "table",
@@ -35,8 +35,8 @@
           ],
           "rows": [
             [
-              "Power tier and buffer",
-              "Tier 2 (MV, 128 EU/t max packet), 32,000 EU + battery slot"
+              "Voltage and buffer",
+              "Voltage tier 2, max voltage 128 EU/p, 32,000 EU + battery slot"
             ],
             [
               "Base draw and cycle",

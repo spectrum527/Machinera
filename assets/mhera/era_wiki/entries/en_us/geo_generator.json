@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 20,
   "title": "Geothermal Generator",
-  "summary": "On-demand LV lava generator producing 20 EU/t with zero idle fuel waste.",
+  "summary": "On-demand lava generator producing 20 EU/t with zero idle fuel waste. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:geo_generator",
   "tags": [
     "geo_generator",
     "geothermal",
     "lava",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:geo_generator> is a Tier 1 (LV) liquid-fuel generator powered by Lava. Each active tick consumes 2 mB of lava to produce 20 EU, yielding 10,000 EU per 1,000 mB bucket or cell."
+          "text": "The §<item;mhera:geo_generator> is a Tier 1 liquid-fuel generator powered by Lava. Each active tick consumes 2 mB of lava to produce 20 EU, yielding 10,000 EU per 1,000 mB bucket or cell."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), up to 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Generation and fuel rate",
@@ -45,7 +45,7 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; fluid input slot, empty container slot, 1 LV charge slot"
+              "Outputs on all 6 faces; fluid input slot, empty container slot, one tier 1 charge slot"
             ]
           ]
         }

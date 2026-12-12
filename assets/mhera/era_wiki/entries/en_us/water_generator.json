@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 60,
   "title": "Water Mill",
-  "summary": "Early LV hydro generator supporting passive 3x3x3 water-block generation or 1 EU/t water-container fuel.",
+  "summary": "Early hydro generator supporting passive 3x3x3 water-block generation or 1 EU/t water-container fuel. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:water_generator",
   "tags": [
     "water_generator",
     "water",
     "renewable",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:water_generator> is an early Tier 1 (LV) generator with two operating modes: consuming filled water containers at 1 EU/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
+          "text": "The §<item;mhera:water_generator> is an early Tier 1 generator with two operating modes: consuming filled water containers at 1 EU/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and buffer",
-              "Tier 1 (LV), up to 32 EU/p, 4 EU internal buffer"
+              "Voltage and buffer",
+              "Voltage tier 1, max voltage 32 EU/p, 4 EU internal buffer"
             ],
             [
               "Container mode",
@@ -45,7 +45,7 @@
             ],
             [
               "Inventory slots",
-              "1 water container input, 1 empty container output, 1 LV charge slot"
+              "1 water container input, 1 empty container output, one tier 1 charge slot"
             ]
           ]
         }

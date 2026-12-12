@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 30,
   "title": "Electric Heater",
-  "summary": "Tier 4 (EV) Joule-heating source (Q = I²Rt) holding up to 10 Coils (2 Ω each) with 4 selectable current gears (1–4 A) up to 320 HU/t.",
+  "summary": "Joule-heating source (Q = I²Rt) holding up to 10 Coils (2 Ω each) with 4 selectable current gears (1–4 A) up to 320 HU/t. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:electric_heat_generator",
   "tags": [
     "electric_heat_generator",
@@ -11,7 +11,7 @@
     "coil",
     "heat",
     "hu",
-    "ev",
+    "Voltage tier 4",
     "joule"
   ],
   "item_bindings": [
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "Input voltage tier",
-              "Tier 4 (EV), accepts up to 2,048 EU/p on all 6 faces"
+              "Input voltage",
+              "Voltage tier 4, max voltage 2048 EU/p, input on all six faces"
             ],
             [
               "Internal buffer",
@@ -116,7 +116,7 @@
           "items": [
             "With 0 Coils installed the circuit is open (R = 0 Ω) and outputs no heat. Installing all 10 Coils maximizes thermal efficiency at 95.2%, while switching current gears (1–4 A) scales output quadratically as I².",
             "The LCD bar reports live delivered output against rated capacity (current / max HU/t), while the right panel displays series resistance R and the clickable current-gear button with full Q = I²Rt hover telemetry.",
-            "Use 1 A (2–20 HU/t) for efficient temperature holding, 2 A (8–80 HU/t) on LV/MV power lines, and 3–4 A (up to 180–320 HU/t) on MV/HV grids to rapidly preheat §<link;mhera:blast_furnace#overview;Blast Furnaces>, saturate §<link;mhera:fermenter#overview;Fermenters>, or drive §<link;mhera:steam_generator#overview;Steam Boilers>."
+            "Use 1 A (2–20 HU/t) for efficient temperature holding, 2 A (8–80 HU/t) on tier 1 or 2 power lines, and 3–4 A (up to 180–320 HU/t) on tier 2 or 3 grids to rapidly preheat §<link;mhera:blast_furnace#overview;Blast Furnaces>, saturate §<link;mhera:fermenter#overview;Fermenters>, or drive §<link;mhera:steam_generator#overview;Steam Boilers>."
           ]
         }
       ]

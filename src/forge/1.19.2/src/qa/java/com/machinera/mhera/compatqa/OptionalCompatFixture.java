@@ -109,7 +109,7 @@ public final class OptionalCompatFixture {
                 TopReply.block(level, player, BATBOX, "top.mhera.energy", "723", "40000");
                 require(box.exchangeStoredEnergy(-128, false), "discharge box");
                 TopReply.block(level, player, BATBOX, "top.mhera.energy", "595", "40000");
-                report.add("TOP BatBox 723 -> 595 / 40000 EU");
+                report.add("TOP LV Storage Unit 723 -> 595 / 40000 EU");
                 place(level, TANK, "tank");
                 TopReply.block(
                         level,
@@ -182,7 +182,7 @@ public final class OptionalCompatFixture {
         place(level, boxPosition, "batbox");
         place(level, furnacePosition, "electric_furnace");
         var box = (WorldPowerStorage) level.getBlockEntity(boxPosition);
-        require(box.exchangeStoredEnergy(38_801, false), "seed BatBox to 1199 EU of room");
+        require(box.exchangeStoredEnergy(38_801, false), "seed LV Storage Unit to 1199 EU of room");
         var boxSlot = insertThreeBatteries(level, boxPosition, player);
         CompatHost.tick(level, boxPosition);
         require(
@@ -300,7 +300,7 @@ public final class OptionalCompatFixture {
                     charger + " energy conservation");
         }
         report.add(
-                "MFE transfers 0 EU. MFSU transfers 12000 EU per quantum stack across eight positions with 7 EU left.");
+                "HV Charge Pad transfers 0 EU. EV Charge Pad transfers 12000 EU per quantum stack across eight positions with 7 EU left.");
     }
 
     private static void place(ServerLevel level, BlockPos pos, String path) {

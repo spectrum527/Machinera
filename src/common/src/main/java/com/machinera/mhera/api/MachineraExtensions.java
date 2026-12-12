@@ -1,5 +1,6 @@
 package com.machinera.mhera.api;
 
+import com.machinera.mhera.api.crop.CropRegistrar;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ServiceLoader;
@@ -59,6 +60,7 @@ public final class MachineraExtensions {
                     id = provider.getClass().getName();
                 }
                 provider.register();
+                CropRegistrar.register(id, provider::registerCrops);
                 ids.add(id);
             } catch (Throwable error) {
                 if (onError != null) {
@@ -78,5 +80,6 @@ public final class MachineraExtensions {
     public static void resetForTest() {
         LOADED.set(false);
         DISCOVERED_IDS = List.of();
+        CropRegistrar.resetForTest();
     }
 }

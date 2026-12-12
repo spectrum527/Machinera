@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 50,
   "title": "风力发电机",
-  "summary": "无需安装转子的小型低压风电设备，输出随海拔、净空与天气波动。",
+  "summary": "无需安装转子的小型风电设备，输出随海拔、净空与天气波动。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:wind_generator",
   "tags": [
     "wind_generator",
     "wind",
     "renewable",
-    "lv",
+    "电压等级1",
     "风力发电机",
     "风电"
   ],
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:wind_generator> 是 1 级（LV）一体式风力发电方块，不需要额外装入转子。发电功率由所在高度响应曲线、周围净空比例以及当前天气风力共同决定。"
+          "text": "§<item;mhera:wind_generator> 是一体式风力发电方块，不需要额外装入转子。发电功率由所在高度响应曲线、周围净空比例以及当前天气风力共同决定。"
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "1 级 (LV)，最高 32 EU/p"
+              "电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "净空检测窗口",

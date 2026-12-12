@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 3,
+  "tier": 4,
+  "seeds": [
+    "mhera:terra_wart"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "mhera:terra_wart",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.terra_wart_crop",
+  "appearance": {
+    "reuse": "mhera:terra_wart"
+  }
+}

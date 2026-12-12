@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 20,
   "title": "充电电池",
-  "summary": "储电上限 10,000 EU 的 Tier 1 (LV) 可充放电单元，最大传输速率 100 EU/t。",
+  "summary": "储电上限 10,000 EU 的 1 级可充放电单元，最大传输速率 100 EU/t。",
   "icon": "mhera:re_battery",
   "tags": [
     "充电电池",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:re_battery>是基础低压可循环充电电池，作为发电机与储电箱的核心组件，也用于组装钻头与电动扳手。"
+          "text": "§<item;mhera:re_battery>是基础低压可循环充电电池，作为发电机与低压储电箱的核心组件，也用于组装钻头与电动扳手。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "充放电等级",
-              "Tier 1 (LV)"
+              "电压等级1"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:batbox#overview;储电箱>"
+              "§<link;mhera:batbox#overview;低压储电箱>"
             ]
           ]
         },

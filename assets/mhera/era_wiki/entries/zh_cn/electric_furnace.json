@@ -3,12 +3,12 @@
   "category": "ore_material_machines",
   "order": 20,
   "title": "电炉",
-  "summary": "低压（LV）单槽电动烧炼机，基础功耗 3 EU/t，单件耗时 100 刻（总耗电 300 EU）。",
+  "summary": "单槽电动烧炼机，基础功耗 3 EU/t，单件耗时 100 刻（总耗电 300 EU）。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:electric_furnace",
   "tags": [
     "电炉",
     "烧炼",
-    "LV",
+    "电压等级1",
     "加工"
   ],
   "item_bindings": [
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_furnace>是由§<item;mhera:iron_furnace>加装§<item;mhera:circuit>与红石制成的低压（LV，1 级）电动熔炉。它以 EU 电能替代固体燃料，基础状态下以 3 EU/t 的功率在 100 刻（5.0 秒）内烧炼 1 件物品，单次作业消耗 300 EU，待机时不消耗电能。"
+          "text": "§<item;mhera:electric_furnace>是由§<item;mhera:iron_furnace>加装§<item;mhera:circuit>与红石制成的电动熔炉。它以 EU 电能替代固体燃料，基础状态下以 3 EU/t 的功率在 100 刻（5.0 秒）内烧炼 1 件物品，单次作业消耗 300 EU，待机时不消耗电能。"
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

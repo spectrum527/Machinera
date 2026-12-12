@@ -3,12 +3,12 @@
   "category": "cables",
   "order": 50,
   "title": "Glass Fibre Cable",
-  "summary": "Top-tier IV (8,192 EU/p) trunk cable losing only 0.025 EU per block (1 EU per 40 blocks).",
+  "summary": "Trunk cable losing only 0.025 EU per block (1 EU per 40 blocks). Voltage tier 5, max voltage 8192 EU/p.",
   "icon": "mhera:glass_fibre_cable",
   "tags": [
     "glass_fibre_cable",
     "cable",
-    "iv",
+    "Voltage tier 5",
     "energium",
     "foam"
   ],
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:glass_fibre_cable> is Machinera's lowest-loss, highest-voltage conductor. It handles Tier 5 (IV) packets up to 8,192 EU/p at 0.025 EU loss per block, never shocks entities, and accepts all 16 Painter dye colors."
+          "text": "§<item;mhera:glass_fibre_cable> is Machinera's lowest-loss, highest-voltage conductor. It handles Tier 5 packets up to 8,192 EU/p at 0.025 EU loss per block, never shocks entities, and accepts all 16 Painter dye colors."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 5 (IV), up to 8,192 EU/p"
+              "Voltage",
+              "Voltage tier 5, max voltage 8192 EU/p"
             ],
             [
               "Line loss",
@@ -65,7 +65,7 @@
           "type": "bullets",
           "items": [
             "Requires §<item;mhera:energium_dust> (crafted from 5 Redstone and 4 Diamond Dust) and Silver Dust from ore washing or thermal centrifugation.",
-            "Works equally well for collecting 1 EU/t solar arrays up to 39 blocks with zero rounded loss and for carrying multi-thousand EU/t nuclear or MFSU trunks."
+            "Works equally well for collecting 1 EU/t solar arrays up to 39 blocks with zero rounded loss and for carrying thousands of EU/t from nuclear reactors or EV Storage Units."
           ]
         }
       ]

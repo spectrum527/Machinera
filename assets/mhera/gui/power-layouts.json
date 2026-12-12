@@ -595,50 +595,6 @@
     "slots": {},
     "basis": "Machinera original dedicated GUI atlas"
   },
-  "classic_mfe": {
-    "texture": "guielectricblock",
-    "style": "painted",
-    "width": 176,
-    "height": 196,
-    "inventory": [
-      8,
-      114,
-      172
-    ],
-    "slots": {
-      "0": [
-        56,
-        17
-      ],
-      "1": [
-        56,
-        53
-      ]
-    },
-    "basis": "Machinera original dedicated GUI atlas"
-  },
-  "classic_mfsu": {
-    "texture": "guielectricblock",
-    "style": "painted",
-    "width": 176,
-    "height": 196,
-    "inventory": [
-      8,
-      114,
-      172
-    ],
-    "slots": {
-      "0": [
-        56,
-        17
-      ],
-      "1": [
-        56,
-        53
-      ]
-    },
-    "basis": "Machinera original dedicated GUI atlas"
-  },
   "geo_generator": {
     "texture": "guifluidgenerator",
     "style": "painted",

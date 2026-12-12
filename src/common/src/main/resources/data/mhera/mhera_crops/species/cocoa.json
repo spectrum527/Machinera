@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 2,
+  "seeds": [
+    "minecraft:cocoa_beans"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:cocoa_beans",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.cocoa_crop",
+  "appearance": {
+    "reuse": "mhera:cocoa"
+  }
+}

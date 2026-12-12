@@ -32,16 +32,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/**
- * Real-world EU source, accumulator, transformer or reactor connected to its level's energy graph.
- */
+/** Real-world EU source, transformer or reactor connected to its level's energy graph. */
 public final class PowerNode extends PowerSaveBase
         implements com.machinera.mhera.access.MachineAccessTarget,
                 WorldPowerPort,
                 EuBuffer,
                 FluidContentsProvider,
                 PowerOutputProvider,
-                com.machinera.mhera.power.WorldPowerStorage,
                 MenuProvider {
     private static final Set<Face> ALL = Set.of(Face.values());
     private static final Ports OUTPUT = new Ports(Set.of(), ALL, false);
@@ -98,7 +95,6 @@ public final class PowerNode extends PowerSaveBase
     int liquid;
     double energy;
     double waterFraction;
-    private int lastSignal = -1;
     private int nearbyWater;
     private int windObstructions;
     private boolean linked;
@@ -235,7 +231,7 @@ public final class PowerNode extends PowerSaveBase
             if (kind == PowerKind.MAGNETIZER && magneticStirTick >= now - 1) {
                 active = true;
             }
-        } else if (kind != PowerKind.REACTOR_CHAMBER && !kind.storage()) {
+        } else if (kind != PowerKind.REACTOR_CHAMBER) {
             double generated = generate(level, now, first);
             if (generated > 0 && energy < capacity()) {
                 energy = Math.min(capacity(), energy + generated);
@@ -245,23 +241,13 @@ public final class PowerNode extends PowerSaveBase
         }
         int chargeSlot = kind.chargeSlot();
         if (chargeSlot >= 0) {
-            double input =
-                    kind.storage()
-                            ? PowerPlatform.discharge(
-                                    inventory.getItem(1),
-                                    Math.max(0, capacity() - energy),
-                                    capacity(),
-                                    kind.itemTier())
-                            : 0;
-            energy += input;
             double output =
-                    PowerPlatform.charge(inventory.getItem(chargeSlot), energy, kind.itemTier());
-            energy -= output;
-            if (input > 0 || output > 0) setChanged();
-        }
-        if (kind.storage() && lastSignal != redstoneSignal()) {
-            lastSignal = redstoneSignal();
-            level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
+                    PowerPlatform.charge(
+                            inventory.getItem(chargeSlot), energy, PowerKind.GENERATOR_CHARGE_TIER);
+            if (output > 0) {
+                energy -= output;
+                setChanged();
+            }
         }
         BlockState current = getBlockState();
         if (current.getValue(PowerBlock.ACTIVE) != active)
@@ -487,22 +473,10 @@ public final class PowerNode extends PowerSaveBase
         return inventory.wear(slot);
     }
 
-    void changeMode(ServerLevel level) {
-        mode = (mode + 1) % (kind.storage() ? 7 : 3);
+    void cycleTransformerMode() {
+        mode = (mode + 1) % 3;
         WorldEnergy.connect(this);
         setChanged();
-    }
-
-    int redstoneSignal() {
-        if (!kind.storage()) return 0;
-        double unit = packetLimit(), maximum = capacity();
-        return switch (mode) {
-            case 1 -> energy >= maximum - 20 * unit ? 15 : 0;
-            case 2 -> energy > unit && energy < maximum - unit ? 15 : 0;
-            case 3 -> energy < maximum - unit ? 15 : 0;
-            case 4 -> energy < unit ? 15 : 0;
-            default -> 0;
-        };
     }
 
     private Face front() {
@@ -512,15 +486,14 @@ public final class PowerNode extends PowerSaveBase
     @Override
     public Ports energyPorts() {
         if (kind.vesselPart()) return new Ports(Set.of(), Set.of(), false);
-        int low = kind.lowTier();
         if (kind.playerMachine())
             return kind.poweredPlayerMachine()
                     ? new Ports(ALL, Set.of(), false)
                     : new Ports(Set.of(), Set.of(), false);
-        if (low == 0 && !kind.storage()) return OUTPUT;
+        if (kind.lowTier() == 0) return OUTPUT;
         var high = EnumSet.of(front());
         var others = EnumSet.complementOf(high);
-        return low > 0 && !stepUp ? new Ports(high, others, false) : new Ports(others, high, false);
+        return stepUp ? new Ports(others, high, false) : new Ports(high, others, false);
     }
 
     private int upgradeCount(String id) {
@@ -625,8 +598,6 @@ public final class PowerNode extends PowerSaveBase
             case ENERGY_O_MAT -> 10_000;
             case TESLA_COIL -> 10_000;
             case MAGNETIZER -> 100 + 10_000 * upgradeCount("energy_storage_upgrade");
-            case CLASSIC_MFE -> 600_000;
-            case CLASSIC_MFSU -> 10_000_000;
             case GEO_GENERATOR -> 2400;
             case RT_GENERATOR -> 20000;
             case WATER_GENERATOR -> 4;
@@ -643,8 +614,7 @@ public final class PowerNode extends PowerSaveBase
             return PacketBudget.packetSize(upgradeTier());
         return switch (kind) {
             case ENERGY_O_MAT -> 2048;
-            case CLASSIC_MFSU -> 512;
-            case CLASSIC_MFE, TESLA_COIL -> 128;
+            case TESLA_COIL -> 128;
             default -> 32;
         };
     }
@@ -662,11 +632,6 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public double offer() {
-        if (kind.storage()
-                && mode >= 5
-                && getLevel() instanceof ServerLevel level
-                && level.hasNeighborSignal(worldPosition)
-                && !(mode == 6 && energy > capacity() - 20 * packetLimit())) return 0;
         if (kind.playerMachine()) return 0;
         if (kind == PowerKind.CREATIVE_GENERATOR)
             return PacketBudget.packetSize(Math.max(1, Math.min(5, mode + 1)));
@@ -676,9 +641,8 @@ public final class PowerNode extends PowerSaveBase
             return core == null ? 0 : core.offer();
         }
         double packet = packet();
-        return kind.lowTier() > 0 || kind.storage()
-                ? energy >= packet ? packet : 0
-                : Math.min(energy, packet);
+        if (kind.lowTier() > 0 && energy < packet) return 0;
+        return Math.min(energy, packet);
     }
 
     @Override
@@ -701,23 +665,8 @@ public final class PowerNode extends PowerSaveBase
     }
 
     @Override
-    public int availableStoredEnergy() {
-        return kind.storage() ? (int) energy : 0;
-    }
-
-    @Override
-    public boolean exchangeStoredEnergy(int delta, boolean simulate) {
-        if (!kind.storage() || energy + delta < 0 || energy + delta > capacity()) return false;
-        if (!simulate && delta != 0) {
-            energy += delta;
-            setChanged();
-        }
-        return true;
-    }
-
-    @Override
     public double receive(double eu) {
-        if ((kind.lowTier() == 0 && !kind.storage() && !kind.poweredPlayerMachine())
+        if ((kind.lowTier() == 0 && !kind.poweredPlayerMachine())
                 || !Double.isFinite(eu)
                 || eu <= 0) return 0;
         double available =

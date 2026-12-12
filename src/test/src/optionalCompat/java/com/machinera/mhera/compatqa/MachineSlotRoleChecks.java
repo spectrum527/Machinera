@@ -1,8 +1,8 @@
 package com.machinera.mhera.compatqa;
 
 import com.machinera.mhera.access.MachineAccess;
-import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.logistics.TransportNode;
+import com.machinera.mhera.power.WorldPowerStorage;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,7 +47,7 @@ final class MachineSlotRoleChecks {
     }
 
     private static void power(ServerLevel level, ServerPlayer player, BlockPos pos) {
-        block(level, pos, "classic_mfe");
+        block(level, pos, "cesu");
         var menu = menu(level, player, pos);
         var port = items(level, pos, Direction.UP);
         var uncharged = stack("re_battery", 4);
@@ -55,12 +55,15 @@ final class MachineSlotRoleChecks {
         var charged = stack("re_battery", 1);
         SlotRoleHost.charge(nearlyFull, 9999);
         SlotRoleHost.charge(charged, 10_000);
-        require(port.accepts(0, uncharged), "classic MFE detects charging work");
+        require(port.accepts(0, uncharged), "MV storage unit detects charging work");
         require(
                 port.insert(0, uncharged, true) == 1 && menu.getSlot(0).getItem().isEmpty(),
                 "battery intake quotes one unit without mutating old stack");
+        // A valid battery type may still be ineligible for automation at its current charge.
         require(
-                !port.accepts(0, charged) && port.insert(0, charged, false) == 0,
+                port.insert(0, charged, true) == 0
+                        && port.insert(0, charged, false) == 0
+                        && menu.getSlot(0).getItem().isEmpty(),
                 "already full supply does not occupy an empty charge bay");
         require(
                 port.insert(1, uncharged, false) == 0
@@ -77,10 +80,12 @@ final class MachineSlotRoleChecks {
         var sink = hopper(level, pos.below());
         tickHopper(level, sink);
         require(sink.isEmpty(), "vanilla lower hopper cannot take the unfinished battery");
-        ((PowerNode) level.getBlockEntity(pos)).receive(1);
+        require(
+                ((WorldPowerStorage) level.getBlockEntity(pos)).exchangeStoredEnergy(1, false),
+                "seed the last EU");
         // An empty discharge slot isolates the last EU used by the charging bay.
         menu.getSlot(1).set(ItemStack.EMPTY);
-        tick(level, pos);
+        CompatHost.tick(level, pos);
         require(
                 SlotRoleHost.energy(menu.getSlot(0).getItem()) == 10_000
                         && SlotRoleHost.energy(port.take(0, 1, true)) == 10_000,

@@ -1,6 +1,5 @@
 package com.machinera.mhera.watertest;
 
-import com.machinera.mhera.industrial.PowerNode;
 import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.power.EuBuffer;
@@ -150,7 +149,7 @@ public final class WaterKineticChecks {
                                 && tag.contains("rotor")
                                 && tag.contains("speed"));
                 placeTop(level, converter, "kinetic_generator", -90);
-                placeTop(level, battery, "classic_mfsu", 90);
+                placeTop(level, battery, "mfe", 90);
                 check.accept(
                         "survival-converter-faces-water",
                         direction(level, converter) == Direction.WEST);
@@ -473,7 +472,7 @@ public final class WaterKineticChecks {
                 int expected = 4;
                 check.accept("biome-unloaded-ku-" + phase, menu(level, water).motion() == expected);
                 placeTop(level, converter, "kinetic_generator", -90);
-                placeTop(level, battery, "classic_mfsu", 90);
+                placeTop(level, battery, "mfe", 90);
                 next();
             }
             case 202 -> {
@@ -529,7 +528,7 @@ public final class WaterKineticChecks {
     }
 
     private double batteryEu(ServerLevel level, BlockPos pos) {
-        return ((PowerNode) level.getBlockEntity(pos)).storedEu();
+        return ((EuBuffer) level.getBlockEntity(pos)).bufferedEu().stored();
     }
 
     private double totalEu(ServerLevel level) {

@@ -3,14 +3,14 @@
   "category": "heat_steam",
   "order": 30,
   "title": "电力加热机",
-  "summary": "基于焦耳定律 Q = I²Rt 的 4 级电热设备：串联最多 10 个线圈（每个 2 Ω）并可切换 1–4 A 电流档位，最高输出 320 HU/t。",
+  "summary": "基于焦耳定律 Q = I²Rt 的电热设备：串联最多 10 个线圈（每个 2 Ω）并可切换 1–4 A 电流档位，最高输出 320 HU/t。",
   "icon": "mhera:electric_heat_generator",
   "tags": [
     "electric_heat_generator",
     "coil",
     "heat",
     "hu",
-    "ev",
+    "电压等级4",
     "joule",
     "电力加热机",
     "焦耳定律",
@@ -36,8 +36,8 @@
           ],
           "rows": [
             [
-              "耐受电压等级",
-              "4 级 (EV)，最高承受 2,048 EU/p，六个面均可接电"
+              "输入电压",
+              "电压等级4，最大电压2048 EU/p，六面均可接电"
             ],
             [
               "内置电缓存",
@@ -118,7 +118,7 @@
           "items": [
             "未装入线圈时回路断开（R = 0 Ω），无法产热；建议尽量装满 10 个线圈将热效率提升至 95.2%，再通过右侧电流按钮（或潜行右键方块）按电网等级选择 1–4 A 档位。",
             "界面底部液晶屏实时显示「当前输出 / 额定上限 HU/t」，右侧同步显示当前串联电阻 R 与电流档位 I，悬停可查看完整焦耳回路效率与满载 EU/t 功耗。",
-            "1 A（2–20 HU/t）适合低功耗保温，2 A（8–80 HU/t）适配低压/中压电网常规冶炼，3 A（18–180 HU/t）与 4 A（32–320 HU/t）可在中高压电网下为 §<link;mhera:blast_furnace#overview;高炉>、§<link;mhera:fermenter#overview;发酵机> 或 §<link;mhera:steam_generator#overview;蒸汽机> 提供极速升温与满额供热。"
+            "1 A（2–20 HU/t）适合低功耗保温，2 A（8–80 HU/t）适配1 至 2 级电网常规冶炼，3 A（18–180 HU/t）与 4 A（32–320 HU/t）可在2 至 3 级电网下为 §<link;mhera:blast_furnace#overview;高炉>、§<link;mhera:fermenter#overview;发酵机> 或 §<link;mhera:steam_generator#overview;蒸汽机> 提供极速升温与满额供热。"
           ]
         }
       ]

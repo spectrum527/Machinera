@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 100,
   "title": "BatPack",
-  "summary": "Wearable Tier 1 (LV) power pack storing 60,000 EU (100 EU/t) that powers held tools and the Electric Boat.",
+  "summary": "Wearable Tier 1 power pack storing 60,000 EU (100 EU/t) that powers held tools and the Electric Boat.",
   "icon": "mhera:batpack",
   "tags": [
     "batpack",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batpack> is a wearable Tier 1 (LV) battery pack with a 60,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+          "text": "The §<item;mhera:batpack> is a wearable Tier 1 battery pack with a 60,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 1 (LV)"
+              "Voltage tier 1"
             ],
             [
               "Transfer limit",
@@ -47,7 +47,7 @@
             ],
             [
               "Minimum charger",
-              "§<link;mhera:batbox#overview;BatBox>"
+              "§<link;mhera:batbox#overview;LV Storage Unit>"
             ]
           ]
         },

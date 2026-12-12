@@ -3,10 +3,10 @@
   "category": "transformers",
   "order": 10,
   "title": "低压变压器",
-  "summary": "在 2 级 (MV, 128 EU/p) 与 1 级 (LV, 32 EU/p) 之间无损升降压转换的配电设备。",
+  "summary": "在 2 级与 1 级之间无损升降压转换的配电设备。",
   "icon": "mhera:lv_transformer",
   "tags": [
-    "lv_transformer",
+    "1–2 级变压器",
     "transformer",
     "voltage",
     "低压变压器",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lv_transformer> 用于连接 2 级 (MV, 128 EU/p) 与 1 级 (LV, 32 EU/p) 两级电网。无论处于降压还是升压状态，带特殊标记的正面固定为高压端，其余五个单点面固定为低压端。"
+          "text": "§<item;mhera:lv_transformer> 用于连接 2 级与 1 级电网。无论处于降压还是升压状态，带特殊标记的正面固定为高压端，其余五个单点面固定为低压端。"
         },
         {
           "type": "table",
@@ -35,11 +35,11 @@
           "rows": [
             [
               "高压端（标记正面）",
-              "2 级 (MV, 128 EU/p)"
+              "电压等级2，最大电压128 EU/p"
             ],
             [
               "低压端（其余五面）",
-              "1 级 (LV, 32 EU/p)"
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "降压单刻最大吞吐",

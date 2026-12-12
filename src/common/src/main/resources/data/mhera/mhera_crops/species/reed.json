@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 3,
+  "tier": 2,
+  "seeds": [
+    "minecraft:sugar_cane"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:sugar_cane",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.reed_crop",
+  "appearance": {
+    "reuse": "mhera:reed"
+  }
+}

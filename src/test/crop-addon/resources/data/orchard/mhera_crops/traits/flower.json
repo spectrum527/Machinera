@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "type": "mhera:enum",
+  "default": "white",
+  "values": [
+    "white",
+    "blue"
+  ],
+  "inherit": "mhera:pick_parent",
+  "visible_at": 1
+}

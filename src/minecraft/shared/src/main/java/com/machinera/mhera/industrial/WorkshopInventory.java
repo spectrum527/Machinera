@@ -114,8 +114,13 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (node.kind == WorkshopKind.ELECTROLYZER) {
             return acceptsElectrolyzerInput(slot, stack);
         }
+        if (node.kind == WorkshopKind.CLASSIC_CANNER && slot < 2) {
+            return WorkshopPlans.acceptsClassicPair(stack, getItem(1 - slot));
+        }
         if (node.kind == WorkshopKind.CANNER || node.kind == WorkshopKind.SOLID_CANNER) {
-            return WorkshopPlans.acceptsCanningInput(node.kind, node.mode, slot, stack);
+            return slot < 2
+                    && WorkshopPlans.acceptsCanningInput(
+                            node.kind, node.mode, slot, stack, getItem(1 - slot));
         }
         if (slot < node.kind.inputs(node.mode)) {
             String id = WorkshopPlatform.itemId(stack);
@@ -178,15 +183,8 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
     }
 
     static boolean acceptsBottlerInput(int slot, ItemStack stack) {
-        return slot == 0
-                ? WorkshopPlatform.canSupplyContainer(stack, true)
-                : WorkshopCells.canDrain(
-                                stack, WorkshopKind.FLUID_BOTTLER.inputVolume(), ignored -> true)
-                        || (stack.getMaxStackSize() == 1
-                                && WorkshopCells.canDrainPartial(
-                                        stack,
-                                        WorkshopKind.FLUID_BOTTLER.inputVolume(),
-                                        ignored -> true));
+        return WorkshopContainers.accepts(
+                stack, slot == 0, WorkshopKind.FLUID_BOTTLER.outputVolume());
     }
 
     static boolean acceptsFluidFuel(WorkshopKind kind, ItemStack stack) {

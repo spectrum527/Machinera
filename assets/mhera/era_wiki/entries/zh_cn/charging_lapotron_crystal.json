@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 90,
   "title": "自动充电兰波顿水晶",
-  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 Tier 4 (EV) 储电单元，容量 40,000,000 EU，速率 32,768 EU/t。",
+  "summary": "置于快捷栏或副手时自动为快捷栏电动工具补电的 4 级储电单元，容量 40,000,000 EU，速率 32,768 EU/t。",
   "icon": "mhera:charging_lapotron_crystal",
   "tags": [
     "自动充电兰波顿水晶",
@@ -35,7 +35,7 @@
             ],
             [
               "供电与充电等级",
-              "Tier 4 (EV)"
+              "电压等级4"
             ],
             [
               "单刻最大传输速率",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:mfsu#overview;MFSU储电箱>"
+              "§<link;mhera:mfsu#overview;超高压储电箱>"
             ]
           ]
         },

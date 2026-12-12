@@ -25,45 +25,39 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "机电纪元使用能量单元（EU）作为电力计量标准，能源在导线网络中按离散能量包（EU/p）结算。每个供电端每游戏刻发出一包或多包电量，导线只决定单包耐受上限与每格损耗，多包并发不会因总功率叠加而烧毁导线。"
+          "text": "机电纪元使用能量单元（EU）作为电力计量标准，电能按包传输。最大电压（EU/p）表示每包允许的电量，功率（EU/t）表示每刻传输的总电量。每个供电端每游戏刻发出一包或多包电量，导线只决定单包耐受上限与每格损耗，多包并发不会因总功率叠加而烧毁导线。"
         },
         {
           "type": "table",
           "headers": [
             "电压等级",
-            "简称",
-            "单包上限 (EU/p)",
+            "最大电压",
             "代表设备"
           ],
           "rows": [
             [
-              "1 级（低压）",
-              "LV",
-              "32",
-              "储电箱，打粉机，提取机，电炉"
+              "1",
+              "32 EU/p",
+              "低压储电箱，打粉机，提取机，电炉"
             ],
             [
-              "2 级（中压）",
-              "MV",
-              "128",
-              "CESU储电箱，洗矿机，热能离心机"
+              "2",
+              "128 EU/p",
+              "中压储电箱，方块切割机，热能离心机"
             ],
             [
-              "3 级（高压）",
-              "HV",
-              "512",
-              "MFE储电箱，动能发电机"
+              "3",
+              "512 EU/p",
+              "高压储电箱，动能发电机"
             ],
             [
-              "4 级（超高压）",
-              "EV",
-              "2,048",
-              "MFSU储电箱，物质生成机，复制机"
+              "4",
+              "2048 EU/p",
+              "超高压储电箱，物质生成机，复制机"
             ],
             [
-              "5 级（特高压）",
-              "IV",
-              "8,192",
+              "5",
+              "8192 EU/p",
               "玻璃纤维导线，超高压变压器高压端"
             ]
           ]
@@ -72,14 +66,14 @@
           "type": "callout",
           "style": "danger",
           "title": "过压烧线与炸机规则",
-          "text": "实际传输的单包电量超过导线额定上限 1 EU 以上会烧毁导线。抵达用电设备的单包电压超过设备耐受上限会引发爆炸。跨等级供电前请接入 §<link;mhera:lv_transformer#overview;低压变压器> 等各级变压器降压，或在机器内安装 §<link;mhera:transformer_upgrade#overview;高压升级>。"
+          "text": "实际传输的单包电量超过导线额定上限 1 EU 以上会烧毁导线。抵达用电设备的单包电压超过设备耐受上限会引发爆炸。储电箱和充电座的耐压与同档变压器降压时的单包输出相同。切换到升压模式后，正面输出会高出一档。从中压向低压机器供电时，先用 §<link;mhera:lv_transformer#overview;低压变压器> 降压，或在机器内安装 §<link;mhera:transformer_upgrade#overview;高压升级>。"
         },
         {
           "type": "image",
           "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
           "width": 240,
           "height": 84,
-          "caption": "标准输配电结构：发电端经导线送入储电箱与变压器，降压后供给用电机器"
+          "caption": "变压器把 2 级电源（128 EU/p）降到 1 级（32 EU/p），再由低压储电箱为机器供电。"
         }
       ]
     },
@@ -109,7 +103,7 @@
           "type": "bullets",
           "items": [
             "第一阶段：收集铁与铜锡矿石，采集橡胶并制作锻造锤和剪刀，合成 §<item;mhera:re_battery>、§<link;mhera:iron_furnace#overview;铁炉> 与第一台 §<link;mhera:generator#overview;火力发电机>。",
-            "第二阶段：用 §<link;mhera:copper_cable#overview;绝缘铜质导线> 将发电机连入 §<link;mhera:batbox#overview;储电箱> 缓冲电量，再接通 §<link;mhera:macerator#overview;打粉机> 将 1 份粗矿粉碎为 2 份粉碎矿石，配合 §<link;mhera:extractor#overview;提取机> 提高橡胶产量。",
+            "第二阶段：用 §<link;mhera:copper_cable#overview;绝缘铜质导线> 将发电机连入 §<link;mhera:batbox#overview;低压储电箱> 缓冲电量，再接通 §<link;mhera:macerator#overview;打粉机> 将 1 份粗矿粉碎为 2 份粉碎矿石，配合 §<link;mhera:extractor#overview;提取机> 提高橡胶产量。",
             "第三阶段：混配铜粉与锡粉烧制青铜锭，尽早备好扳手，随后补齐 §<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:compressor#overview;压缩机> 与 §<link;mhera:metal_former#overview;金属成型机>，全面替代手工敲板和剪线。",
             "第四阶段：建立 §<link;mhera:geo_generator#overview;地热发电机> 或 §<link;mhera:kinetic_generator#overview;动能发电机> 扩充供电，铺设 §<link;mhera:bronze_item_pipes#overview;物品管道> 与 §<link;mhera:overclocker_upgrade#overview;超频升级> 推进自动化，逐步迈向 §<link;mhera:nuclear_reactor#overview;核反应堆> 与 §<link;mhera:matter_generator#overview;物质生成机>。"
           ]

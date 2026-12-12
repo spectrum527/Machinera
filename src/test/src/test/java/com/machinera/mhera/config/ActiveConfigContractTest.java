@@ -18,8 +18,8 @@ class ActiveConfigContractTest {
     @Test
     void allDeclaredPathsAndTypedDefaultsMatchTheApprovedTable() throws Exception {
         var rows = Files.readAllLines(Path.of(System.getProperty("mhera.activeKeysTable")));
-        assertEquals(59, rows.size());
-        assertEquals(58, ENTRIES.size());
+        assertEquals(60, rows.size());
+        assertEquals(59, ENTRIES.size());
         for (String row : rows.subList(1, rows.size())) {
             var fields = row.split("\t");
             var name = fields[0];
@@ -39,6 +39,7 @@ class ActiveConfigContractTest {
             } else {
                 Object literal =
                         switch (fields[1]) {
+                            case "String" -> fields[2].substring(1, fields[2].length() - 1);
                             case "Bool" -> Boolean.valueOf(fields[2]);
                             case "Int32" -> Integer.valueOf(fields[2]);
                             case "Float32" -> Float.valueOf(fields[2]);
@@ -55,6 +56,11 @@ class ActiveConfigContractTest {
 
     @Test
     void validatesExactTypesNumericEndpointsAndRecipeInputLists() {
+        var profile = ENTRIES.get("crops/defaultProfile");
+        assertEquals("orchard:rain", profile.resolve("orchard:rain"));
+        for (var invalid : List.of("rain", "addon:../x", "OTHER:bad", "addon:")) {
+            assertThrows(IllegalArgumentException.class, () -> profile.resolve(invalid));
+        }
         var ratio = ENTRIES.get("balance/energyRetainedInStorageBlockDrops");
         assertEquals(0.0, ratio.resolve(0));
         assertEquals(1.0, ratio.resolve(1));

@@ -2,13 +2,14 @@
   "id": "batbox_chargepad",
   "category": "energy_storage",
   "order": 50,
-  "title": "Charge Pad (BatBox)",
-  "summary": "Tier 1 (LV) floor-mounted storage block (40,000 EU, 32 EU/p) that recharges gear carried by players standing on top.",
+  "title": "LV Charge Pad",
+  "summary": "Stores 40,000 EU. Voltage tier 1, max voltage 32 EU/p. Stand on the pad to recharge the gear you carry.",
   "icon": "mhera:batbox_chargepad",
   "tags": [
     "batbox_chargepad",
     "chargepad",
     "storage",
+    "Voltage tier 1",
     "batbox",
     "eu"
   ],
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batbox_chargepad> combines a full §<link;mhera:batbox#overview;BatBox> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 electric tools and BatPacks across their main inventory, armor slots, offhand, and Curios back slot."
+          "text": "The §<item;mhera:batbox_chargepad> combines a full §<link;mhera:batbox#overview;LV Storage Unit> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 electric tools and BatPacks across their main inventory, armor slots, offhand, and Curios back slot."
         },
         {
           "type": "table",
@@ -32,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Storage capacity",
@@ -46,6 +47,10 @@
             [
               "Grid and GUI features",
               "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:lv_transformer#overview;LV-Transformer>"
             ]
           ]
         }
@@ -58,7 +63,7 @@
         {
           "type": "recipe",
           "item": "mhera:batbox_chargepad",
-          "title": "Charge Pad (BatBox) crafting recipe"
+          "title": "LV Charge Pad crafting recipe"
         },
         {
           "type": "bullets",

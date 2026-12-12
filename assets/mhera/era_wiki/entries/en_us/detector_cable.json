@@ -3,14 +3,14 @@
   "category": "cables",
   "order": 60,
   "title": "EU-Detector Cable",
-  "summary": "Tier 5 (8,192 EU/p) sensor cable that emits a strength-15 redstone signal while EU flows through it.",
+  "summary": "Sensor cable that emits a strength-15 redstone signal while EU flows through it. Voltage tier 5, max voltage 8192 EU/p.",
   "icon": "mhera:detector_cable",
   "tags": [
     "detector_cable",
     "cable",
     "redstone",
     "sensor",
-    "iv"
+    "Voltage tier 5"
   ],
   "item_bindings": [
     "mhera:detector_cable",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:detector_cable> is a Tier 5 (IV) inline current sensor. Whenever EU packets actively pass through the block, it lights up and emits a strength-15 redstone signal to adjacent blocks until current stops."
+          "text": "The §<item;mhera:detector_cable> is a Tier 5 inline current sensor. Whenever EU packets actively pass through the block, it lights up and emits a strength-15 redstone signal to adjacent blocks until current stops."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 5 (IV), up to 8,192 EU/p, shock-free"
+              "Voltage",
+              "Voltage tier 5, max voltage 8192 EU/p, shock-free"
             ],
             [
               "Line loss",

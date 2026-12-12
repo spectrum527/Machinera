@@ -1,12 +1,14 @@
 package com.machinera.mhera.gametest;
 
 import com.machinera.mhera.content.IndustrialFluid;
+import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.PowerNode;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +26,7 @@ final class PowerChecks {
     private static final BlockPos HV_SOURCE = CORE.south(8);
     private static final Path RECORD = Path.of("reactor-before-restart.txt");
     private final UtilityChecks utilities = new UtilityChecks();
+
     private int frozenHeat;
     private int frozenUse;
     private double frozenReceived;
@@ -80,6 +83,7 @@ final class PowerChecks {
         place(world, HV_SOURCE.east(), "mv_transformer", Direction.WEST);
         place(world, HV_SOURCE.east(2), "cesu", Direction.EAST);
         check.accept("transformer-source-primed", box(world, HV_SOURCE).receive(1536) == 1536);
+        checkStoragePairs(world, true, check);
         for (IndustrialFluid f : IndustrialFluid.ALL) {
             var fluid = NativeGameplayFixture.block(f.path()).defaultBlockState().getFluidState();
             check.accept(
@@ -90,8 +94,42 @@ final class PowerChecks {
         }
     }
 
+    private static void checkStoragePairs(
+            ServerLevel world, boolean setup, BiConsumer<String, Boolean> check) {
+        var transformers =
+                List.of("lv_transformer", "mv_transformer", "hv_transformer", "ev_transformer");
+        var stores = List.of("batbox", "cesu", "mfe", "mfsu");
+        int offset = 8;
+        for (int tier = 0; tier < stores.size(); tier++) {
+            double packet = PacketBudget.packetSize(tier + 1);
+            for (String suffix : List.of("", "_chargepad")) {
+                String id = stores.get(tier) + suffix;
+                var pos = CORE.below(offset);
+                offset += 3;
+                if (setup) {
+                    place(world, pos, transformers.get(tier), Direction.WEST);
+                    place(world, pos.east(), id, Direction.EAST);
+                    var transformer = unit(world, pos);
+                    check.accept(
+                            "step-down-rating-" + id,
+                            transformer.packetLimit() == 4 * packet
+                                    && transformer.receive(4 * packet) == 4 * packet
+                                    && transformer.offer() == packet
+                                    && box(world, pos.east()).packetLimit() == packet);
+                } else {
+                    check.accept(
+                            "step-down-delivered-" + id,
+                            world.getBlockState(pos.east()).is(NativeGameplayFixture.block(id))
+                                    && box(world, pos.east()).energy() == 4 * packet
+                                    && unit(world, pos).storedEu() == 0);
+                }
+            }
+        }
+    }
+
     boolean sample(ServerLevel world, int tick, boolean read, BiConsumer<String, Boolean> check) {
         var core = unit(world, CORE);
+        if (tick == 30) checkStoragePairs(world, false, check);
         if (read) {
             if (tick < 100 || core.componentUse(0) < frozenUse + 2) return false;
             check.accept(

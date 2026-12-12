@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 150,
   "title": "Energy-O-Mat",
-  "summary": "Tier 4 (EV, 2,048 EU/t) automated EU vending terminal that accepts item payments into an adjacent chest and charges customer gear in 1,000, 5,000, or 10,000 EU increments.",
+  "summary": "Automated EU vending terminal that accepts item payments into an adjacent chest and charges customer gear in 1,000, 5,000, or 10,000 EU increments. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:energy_o_mat",
   "tags": [
     "energy-o-mat",
     "charging",
     "vending",
     "shop",
-    "ev"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:energy_o_mat"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:energy_o_mat> is an owner-locked commercial charging station rated up to Tier 4 (EV, 2,048 EU/t packet limit), capable of charging Tier 1 through Tier 4 batteries, tools, and armor (including Lapotron Crystals and QuantumSuit pieces). It draws EU from the grid or its internal discharge slot only up to the paid credit owed to a customer."
+          "text": "The §<item;mhera:energy_o_mat> is an owner-locked commercial charging station rated up to Tier 4, capable of charging Tier 1 through Tier 4 batteries, tools, and armor (including Lapotron Crystals and QuantumSuit pieces). It draws EU from the grid or its internal discharge slot only up to the paid credit owed to a customer."
         },
         {
           "type": "table",
@@ -33,7 +33,7 @@
           "rows": [
             [
               "Voltage and charger tier",
-              "Tier 4 (EV, 2,048 EU/t packet limit; charges Tier 1 to 4 gear)"
+              "Voltage tier 4, max voltage 2048 EU/p, charges tier 1 to 4 gear"
             ],
             [
               "Internal buffer",

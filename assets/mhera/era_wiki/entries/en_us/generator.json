@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 10,
   "title": "Generator",
-  "summary": "Starter LV solid-fuel generator producing 10 EU/t from furnace fuels and Filled Fuel Cans.",
+  "summary": "Starter solid-fuel generator producing 10 EU/t from furnace fuels and Filled Fuel Cans. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:generator",
   "tags": [
     "generator",
     "coal",
     "fuel",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:generator> is the basic Tier 1 (LV) solid-fuel power source. It burns standard furnace fuels (with a burn time of at least 4 ticks) and §<item;mhera:filled_fuel_can> items for one quarter of their vanilla furnace burn duration, generating 10 EU/t under default settings."
+          "text": "The §<item;mhera:generator> is the basic Tier 1 solid-fuel power source. It burns standard furnace fuels (with a burn time of at least 4 ticks) and §<item;mhera:filled_fuel_can> items for one quarter of their vanilla furnace burn duration, generating 10 EU/t under default settings."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), up to 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Generation rate",
@@ -45,7 +45,7 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; 1 fuel slot and 1 LV charge slot"
+              "Outputs on all 6 faces; 1 fuel slot and one tier 1 charge slot"
             ],
             [
               "Excluded fuel",
@@ -68,7 +68,7 @@
           "type": "bullets",
           "items": [
             "The generator will not consume a new fuel item if fewer than 10 EU of space remain in its 4,000 EU buffer, though an item already burning continues until its timer expires.",
-            "Connect a §<link;mhera:batbox#overview;BatBox> downstream so a full piece of coal can offload all 4,000 EU without capping the internal buffer.",
+            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so a full piece of coal can offload all 4,000 EU without capping the internal buffer.",
             "Hoppers and pipes can insert fuel or empty batteries, and extract spent §<item;mhera:empty_fuel_can> containers or fully charged batteries."
           ]
         }

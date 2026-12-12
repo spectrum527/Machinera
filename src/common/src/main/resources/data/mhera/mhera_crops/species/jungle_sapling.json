@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 5,
+  "tier": 3,
+  "seeds": [
+    "minecraft:jungle_sapling"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:jungle_log",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 1,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.jungle_sapling_crop",
+  "appearance": {
+    "reuse": "mhera:jungle_sapling"
+  }
+}

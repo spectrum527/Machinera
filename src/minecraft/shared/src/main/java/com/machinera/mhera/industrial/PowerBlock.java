@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-/** Native player block, including the output face of each storage block or transformer. */
+/** Native power device block with six-way orientation for transformers. */
 public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, WrenchTarget {
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     final PowerKind kind;
@@ -43,7 +43,7 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         var side =
-                kind.lowTier() > 0 || kind.storage()
+                kind.lowTier() > 0
                         ? context.getNearestLookingDirection()
                         : context.getHorizontalDirection();
         return defaultBlockState().setValue(BlockStateProperties.FACING, side.getOpposite());
@@ -89,21 +89,8 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
     }
 
     @Override
-    public boolean isSignalSource(BlockState state) {
-        return kind.storage();
-    }
-
-    @Override
-    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
-        return level.getBlockEntity(pos) instanceof PowerNode node ? node.redstoneSignal() : 0;
-    }
-
-    @Override
     public float getDestroyProgress(
-            BlockState state,
-            Player player,
-            net.minecraft.world.level.BlockGetter world,
-            BlockPos pos) {
+            BlockState state, Player player, BlockGetter world, BlockPos pos) {
         if (kind.trader()
                 && world.getBlockEntity(pos) instanceof PowerNode device
                 && device.owner != null
@@ -163,8 +150,7 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
         if ((CellPlatform.isCell(stack)
                         || stack.getItem() instanceof net.minecraft.world.item.BucketItem)
                 && CellItem.interactWithBlock(server, pos, side, player, hand)) return true;
-        if ((kind.lowTier() > 0 || kind.storage()) && player.isShiftKeyDown())
-            device.changeMode(server);
+        if (kind.lowTier() > 0 && player.isShiftKeyDown()) device.cycleTransformerMode();
         else if (kind == PowerKind.REACTOR_CHAMBER) {
             PowerNode core = device.controller(server);
             if (core != null) player.openMenu(core);

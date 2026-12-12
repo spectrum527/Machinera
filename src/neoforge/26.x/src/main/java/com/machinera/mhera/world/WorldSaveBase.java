@@ -3,16 +3,17 @@ package com.machinera.mhera.world;
 import java.util.function.BiConsumer;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /** Maps persistent world-device state to the native save API. */
-abstract class WorldSaveBase extends BlockEntity {
+abstract class WorldSaveBase extends WorldStateBase {
     WorldSaveBase(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
@@ -34,9 +35,31 @@ abstract class WorldSaveBase extends BlockEntity {
     }
 
     @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return dynamicPlot() ? visualTag() : super.getUpdateTag(registries);
+    }
+
+    @Override
+    public void handleUpdateTag(ValueInput input) {
+        if (dynamicPlot())
+            acceptVisual(
+                    input.getStringOr("frame", "mhera:crop_stick"),
+                    input.getStringOr("species", ""),
+                    input.getIntOr("stage", 0));
+        else super.handleUpdateTag(input);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection connection, ValueInput input) {
+        if (dynamicPlot()) handleUpdateTag(input);
+        else super.onDataPacket(connection, input);
+    }
+
+    @Override
     protected void saveAdditional(ValueOutput tag) {
         super.saveAdditional(tag);
         writeFields((key, value) -> tag.putDouble(key, value));
+        writeStrings(tag::putString);
         var inventory = savedInventory();
         if (inventory == null) return;
         tag.store(
@@ -51,6 +74,7 @@ abstract class WorldSaveBase extends BlockEntity {
     protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
         readFields(key -> tag.getDoubleOr(key, 0));
+        readStrings(key -> tag.getStringOr(key, ""));
         var inventory = savedInventory();
         if (inventory == null) return;
         var stacks =

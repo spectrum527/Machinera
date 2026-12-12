@@ -1,6 +1,7 @@
 package com.machinera.mhera.world;
 
 import com.machinera.mhera.gui.DeviceAccessMenu;
+import com.machinera.mhera.industrial.WorkshopPlatform;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 final class WorldMenu extends DeviceAccessMenu {
     final WorldMachineBlock.Kind kind;
     final WorldLayout layout;
-    final SimpleContainerData data = new SimpleContainerData(11);
+    final SimpleContainerData data = new SimpleContainerData(12);
     private final WorldInventory live;
     private final Container contents;
     final int deviceSlots;
@@ -79,7 +80,10 @@ final class WorldMenu extends DeviceAccessMenu {
         data.set(2, machine.water());
         data.set(3, machine.herbicide());
         data.set(9, machine.fertilizerSlurry());
-        data.set(10, machine.herbicideKind().code());
+        int fluidId =
+                machine.herbicide() > 0 ? WorkshopPlatform.previewFluidId(machine.careFluid()) : 0;
+        data.set(10, fluidId & 0xffff);
+        data.set(11, fluidId >>> 16);
         data.set(
                 4,
                 (kind == WorldMachineBlock.Kind.MINER ? machine.withdrawing : machine.blacklist)
@@ -88,6 +92,10 @@ final class WorldMenu extends DeviceAccessMenu {
         data.set(5, machine.ticketX + 4);
         data.set(6, machine.ticketZ + 4);
         data.set(7, machine.chunkEnabled ? 1 : 0);
+    }
+
+    int careFluidId() {
+        return (data.get(10) & 0xffff) | ((data.get(11) & 0xffff) << 16);
     }
 
     int storedEnergy() {

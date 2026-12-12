@@ -57,3 +57,4 @@ debug/logEnetApiAccesses	Bool	false	SERVER	bool	记录能量网 API 的变更操
 debug/logEnetApiAccessTraces	Bool	false	SERVER	bool	记录能量网变更操作的调用跟踪
 debug/logGridUpdatesVerbose	Bool	false	SERVER	bool	详细记录电网拓扑更新
 debug/logGridCalculationIssues	Bool	true	SERVER	bool	记录电网计算异常
+crops/defaultProfile	String	"mhera:standard"	SERVER	profile_id	作物架未指定且没有匹配规则时使用的作物配置 ID

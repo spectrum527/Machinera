@@ -35,7 +35,7 @@
             ],
             [
               "充电等级",
-              "Tier 1 (LV)"
+              "电压等级1"
             ],
             [
               "充电传输速率",
@@ -61,7 +61,7 @@
         {
           "type": "bullets",
           "items": [
-            "可在§<link;mhera:batbox#overview;储电箱>及更高等级储电设备或充电座中补充电量。",
+            "可在§<link;mhera:batbox#overview;低压储电箱>及更高等级储电设备或充电座中补充电量。",
             "穿戴§<link;mhera:batpack#overview;电池背包>或携带自动充电电池时，可在主副手实时补电。",
             "剩余电量低于 50 EU 时无法提取树脂，但工具本身不会损坏。"
           ]

@@ -204,58 +204,6 @@
     "slots": 36
   },
   {
-    "id": "classic_mfe",
-    "kind": "block",
-    "target": "classic_mfe",
-    "screen": "PowerScreen",
-    "atlas": "guielectricblock",
-    "size": [
-      176,
-      196
-    ],
-    "anchors": [
-      [
-        56,
-        17
-      ],
-      [
-        56,
-        53
-      ],
-      [
-        8,
-        114
-      ]
-    ],
-    "slots": 42
-  },
-  {
-    "id": "classic_mfsu",
-    "kind": "block",
-    "target": "classic_mfsu",
-    "screen": "PowerScreen",
-    "atlas": "guielectricblock",
-    "size": [
-      176,
-      196
-    ],
-    "anchors": [
-      [
-        56,
-        17
-      ],
-      [
-        56,
-        53
-      ],
-      [
-        8,
-        114
-      ]
-    ],
-    "slots": 42
-  },
-  {
     "id": "geo_generator",
     "kind": "block",
     "target": "geo_generator",

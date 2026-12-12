@@ -117,17 +117,8 @@ final class AnalyzerMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (owner == null || id != 0 || !stillValid(player)) return false;
         ItemStack input = contents.getItem(0), output = contents.getItem(1);
-        var seed = CropSeed.read(input);
-        if (seed == null || seed.genes().scan() >= 4) return false;
-        ItemStack result = input.copy();
-        result.setCount(1);
-        CropSeed.write(result, seed.crop(), seed.genes().scanMore());
-        if (!output.isEmpty()
-                && (!WorldNative.sameStack(output, result)
-                        || output.getCount() >= output.getMaxStackSize())) return false;
-        var scanned = WorldInteractions.scan(player, analyzer, seed.crop(), seed.genes(), true);
-        if (scanned == seed.genes()) return false;
-        input.shrink(1);
+        ItemStack result = CropActions.scanBag(player, analyzer, input, output);
+        if (result.isEmpty()) return false;
         if (output.isEmpty()) contents.setItem(1, result);
         else output.grow(1);
         contents.setChanged();

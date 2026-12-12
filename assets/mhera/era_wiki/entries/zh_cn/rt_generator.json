@@ -3,14 +3,14 @@
   "category": "eu_generators",
   "order": 80,
   "title": "放射性同位素温差发电机",
-  "summary": "装入放射性同位素燃料靶丸后永久持续发电的低压设备，满载 6 枚靶丸稳定输出 32 EU/t。",
+  "summary": "装入放射性同位素燃料靶丸后永久持续发电的设备，满载 6 枚靶丸稳定输出 32 EU/t。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:rt_generator",
   "tags": [
     "rt_generator",
     "rtg",
     "plutonium",
     "pellet",
-    "lv",
+    "电压等级1",
     "放射性同位素温差发电机",
     "靶丸"
   ],
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rt_generator> 是基于同位素衰变热的 1 级（LV）长效电源。内部共有 6 个独立靶丸槽（每格限放 1 枚 §<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸>），靶丸装入后永久工作且不会损耗，不受昼夜、天气或地形影响。"
+          "text": "§<item;mhera:rt_generator> 是基于同位素衰变热的长效电源。内部共有 6 个独立靶丸槽（每格限放 1 枚 §<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸>），靶丸装入后永久工作且不会损耗，不受昼夜、天气或地形影响。"
         },
         {
           "type": "table",
@@ -62,7 +62,7 @@
             [
               "6 枚（满载）",
               "32 EU/t",
-              "2^5（恰好跑满 LV 单包上限）"
+              "2^5（相当于电压等级1的一个满包）"
             ]
           ]
         }

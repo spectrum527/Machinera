@@ -60,42 +60,6 @@
       ]
     },
     {
-      "output": "classic_mfe",
-      "count": 1,
-      "source": "bundled-classic-profile: original layout shared with Experimental output, use the new machine in the grid to choose Classic",
-      "classicProfileLayout": {
-        "pattern": [
-          "cCc",
-          "CMC",
-          "cCc"
-        ],
-        "key": {
-          "c": "mhera:double_insulated_gold_cable",
-          "C": "mhera:energy_crystal",
-          "M": "mhera:machine"
-        }
-      },
-      "ingredients": [
-        "mhera:mfe"
-      ]
-    },
-    {
-      "output": "classic_mfsu",
-      "count": 1,
-      "pattern": [
-        "LCL",
-        "LML",
-        "LAL"
-      ],
-      "key": {
-        "L": "mhera:lapotron_crystal",
-        "C": "mhera:advanced_circuit",
-        "M": "mhera:classic_mfe",
-        "A": "mhera:advanced_machine"
-      },
-      "source": "bundled-classic-profile"
-    },
-    {
       "output": "classic_nuke",
       "count": 1,
       "pattern": [

@@ -3,14 +3,14 @@
   "category": "eu_generators",
   "order": 70,
   "title": "Stirling Generator",
-  "summary": "LV thermoelectric converter that draws HU on its front heat port and generates EU at 2 HU per 1 EU.",
+  "summary": "Thermoelectric converter that draws HU on its front heat port and generates EU at 2 HU per 1 EU. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:stirling_generator",
   "tags": [
     "stirling_generator",
     "heat",
     "hu",
     "eu",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:stirling_generator> is a Tier 1 (LV) generator that converts Heat Units (HU) directly into EU without water or steam piping. Align its orange front heat port face-to-face against the output face of an adjacent Machinera heat source."
+          "text": "The §<item;mhera:stirling_generator> is a Tier 1 generator that converts Heat Units (HU) directly into EU without water or steam piping. Align its orange front heat port face-to-face against the output face of an adjacent Machinera heat source."
         },
         {
           "type": "table",
@@ -33,8 +33,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), 1 packet up to 32 EU/p per tick"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p, one packet per tick"
             ],
             [
               "Conversion ratio",
@@ -65,7 +65,7 @@
           "type": "bullets",
           "items": [
             "Pairs directly with a §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox> (20 HU/t for 10 EU/t), §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox> (20 or 40 HU/t for 10 or 20 EU/t), or §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>.",
-            "Because an LV source emits one 32 EU packet per tick, sustained 100 HU/t input caps grid export at 32 EU/t once the 1,000 EU buffer fills, reducing heat draw to 64 HU/t. Use a §<link;mhera:steam_generator#overview;Steam Boiler> and turbine loop for higher conversion throughput."
+            "Because a tier 1 source emits one 32 EU packet per tick, sustained 100 HU/t input caps grid export at 32 EU/t once the 1,000 EU buffer fills, reducing heat draw to 64 HU/t. Use a §<link;mhera:steam_generator#overview;Steam Boiler> and turbine loop for higher conversion throughput."
           ]
         }
       ]

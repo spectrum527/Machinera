@@ -3,13 +3,13 @@
   "category": "cables",
   "order": 10,
   "title": "锡质导线",
-  "summary": "耐受 32 EU/p、每格损耗 0.2 EU 的 1 级（LV）导线系列，含绝缘与建筑泡沫包覆变体。",
+  "summary": "每格损耗 0.2 EU 的导线系列，含绝缘与建筑泡沫包覆变体。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:insulated_tin_cable",
   "tags": [
     "tin_cable",
     "insulated_tin_cable",
     "cable",
-    "lv",
+    "电压等级1",
     "锡质导线",
     "绝缘锡质导线",
     "导线"
@@ -27,13 +27,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_cable> 与 §<item;mhera:insulated_tin_cable> 是专为 1 级（LV，32 EU/p）低压电源与前期机器设计的输电线材。每格损耗为 0.2 EU，在默认整路向下取整规则下，连续铺设 4 格以内损耗为 0 EU，满 5 格扣减 1 EU。"
+          "text": "§<item;mhera:tin_cable> 与 §<item;mhera:insulated_tin_cable> 是专为 1 级电源与前期机器设计的输电线材。每格损耗为 0.2 EU，在默认整路向下取整规则下，连续铺设 4 格以内损耗为 0 EU，满 5 格扣减 1 EU。"
         },
         {
           "type": "table",
           "headers": [
             "线材变体",
-            "耐压上限",
+            "最大电压",
             "每格损耗",
             "触电与染色特性"
           ],

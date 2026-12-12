@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 30,
   "title": "半流质发电机",
-  "summary": "燃烧沼气（16 EU/t）或杂酚油（8 EU/t）的低压流体发电机。",
+  "summary": "燃烧沼气（16 EU/t）或杂酚油（8 EU/t）的流体发电机。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
     "biogas",
     "creosote",
-    "lv",
+    "电压等级1",
     "半流质发电机",
     "沼气",
     "杂酚油"
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:semifluid_generator> 是专门消耗有机与煤化流体燃料的 1 级（LV）发电设备，支持接入 §<link;mhera:fermenter#overview;发酵机> 产出的沼气与 §<link;mhera:coke_kiln#overview;焦炭窑> 副产的杂酚油。"
+          "text": "§<item;mhera:semifluid_generator> 是专门消耗有机与煤化流体燃料的发电设备，支持接入 §<link;mhera:fermenter#overview;发酵机> 产出的沼气与 §<link;mhera:coke_kiln#overview;焦炭窑> 副产的杂酚油。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "1 级 (LV)，最高 32 EU/p"
+              "电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "沼气发电",

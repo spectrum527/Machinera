@@ -88,7 +88,7 @@
         {
           "type": "bullets",
           "items": [
-            "Unmodified faces accept pushed fluids and deliver into adjacent fluid inputs. To pull from passive tanks or machine outputs, attach a §<link;mhera:pipe_extraction_nozzle#overview;Pipe Extraction Nozzle> (pulls at the pipe's own rate), §<link;mhera:pump_cover_lv#overview;Pump Attachment (LV)> (32 mB/t), or §<link;mhera:pump_cover_mv#overview;Pump Attachment (MV)> (128 mB/t).",
+            "Unmodified faces accept pushed fluids and deliver into adjacent fluid inputs. To pull from passive tanks or machine outputs, attach a §<link;mhera:pipe_extraction_nozzle#overview;Pipe Extraction Nozzle> (pulls at the pipe's own rate), §<link;mhera:pump_cover_lv#overview;Pump Attachment (32 mB/t)>, or §<link;mhera:pump_cover_mv#overview;Pump Attachment (128 mB/t)>.",
             "Using a §<link;mhera:wrench#overview;Wrench> on any face toggles that side closed or open so parallel runs carrying different fluids stay separated.",
             "All four sizes can be waterlogged."
           ]

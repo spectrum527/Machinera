@@ -3,14 +3,14 @@
   "category": "world_machines",
   "order": 30,
   "title": "Pump",
-  "summary": "Tier 1 (LV) six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides.",
+  "summary": "Six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:pump",
   "tags": [
     "pump",
     "water",
     "lava",
     "fluid",
-    "lv"
+    "Voltage tier 1"
   ],
   "item_bindings": [
     "mhera:pump"
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pump> is a Tier 1 (LV, 32 EU/t packet limit) six-directional fluid extraction machine. At base speed it draws 2 EU/t over 20 ticks (1.0 second, 40 EU per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
+          "text": "The §<item;mhera:pump> is a Tier 1 six-directional fluid extraction machine. At base speed it draws 2 EU/t over 20 ticks (1.0 second, 40 EU per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier",
-              "Tier 1 (LV, 32 EU/t packet limit)"
+              "Input voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Base consumption and time",

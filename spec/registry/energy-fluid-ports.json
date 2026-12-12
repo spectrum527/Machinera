@@ -39,24 +39,6 @@
     "sinkTier": 1,
     "tankCapacities": []
   },
-  "classic_mfe": {
-    "capacity": 600000,
-    "demand": 600000.0,
-    "offer": 0.0,
-    "packet": 128,
-    "sinkTier": 2,
-    "sourceTier": 2,
-    "tankCapacities": []
-  },
-  "classic_mfsu": {
-    "capacity": 10000000,
-    "demand": 10000000.0,
-    "offer": 0.0,
-    "packet": 512,
-    "sinkTier": 3,
-    "sourceTier": 3,
-    "tankCapacities": []
-  },
   "condenser": {
     "demand": 100000.0,
     "sinkTier": 3,

@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 10,
   "title": "Crop Stick",
-  "summary": "Farmland trellis supporting 50 crop species, double-stick crossbreeding, ore-bearing plants, and automated harvesting.",
+  "summary": "A frame for growing and crossing crops. Machinera includes 50 species. Data packs and add-ons can supply more species and breeding rules.",
   "icon": "mhera:crop_stick",
   "tags": [
     "crop stick",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:crop_stick> trellises are placed on farmland to cultivate and crossbreed 50 crop species. Right-click a single Crop Stick with seeds, saplings, sugar cane, or Terra Wart to plant; click an empty Crop Stick with a second stick to form a crossed frame between mature parent crops and breed new species."
+          "text": "Place a §<item;mhera:crop_stick> on farmland and use seeds, a sapling, sugar cane or Terra Wart to plant it. Add a second stick to an empty frame between mature plants for a chance to breed a new crop."
         },
         {
           "type": "table",
@@ -31,11 +31,11 @@
           ],
           "rows": [
             [
-              "Crop genes",
+              "Built-in traits",
               "Tracked across Growth, Gain, and Resistance"
             ],
             [
-              "Crossbreeding",
+              "Default crossing rules",
               "Sugar Cane + Wheat can mutate directly into resin-producing Sticky Reed; general crosses roll near tier `(tierA + tierB + 1) / 2 + 1` (+/- 1)"
             ],
             [
@@ -45,6 +45,10 @@
             [
               "Care and harvest",
               "Empty-hand right-click harvests ripe drops without uprooting; maintain plots with Fertilizer, Fertilizer Slurry, Hydration Cells, Sodium Chlorate Solution or Organic Herbicide, Crop-Matrons, and Crop Harvesters"
+            ],
+            [
+              "Added species",
+              "Special frames can select their own breeding algorithm. A plant whose definition is missing stays in place until the matching data pack or add-on returns."
             ]
           ]
         },

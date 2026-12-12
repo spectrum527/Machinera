@@ -14,6 +14,13 @@ public record WorkshopRecipe(
         List<WorkshopIngredient> inputs,
         List<WorkshopOutput> outputs,
         Map<String, Integer> requirements) {
+    /**
+     * Opt-in bit mask for solid canning recipes. Bit 0 requires a default container stack, bit 1 a
+     * default ingredient stack. Set both for fixed items that cannot preserve extra NBT,
+     * capabilities or components when converted. Counts are checked independently.
+     */
+    public static final String DEFAULT_CANNING_INPUTS = "defaultCanningInputs";
+
     /** Defensively copies collections and validates recipe identity. */
     public WorkshopRecipe {
         if (id == null || id.isBlank()) {

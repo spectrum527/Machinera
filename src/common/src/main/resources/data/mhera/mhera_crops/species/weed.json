@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stages": 5,
+  "tier": 1,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": true,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "mhera:weed",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 1,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.weed_crop",
+  "appearance": {
+    "reuse": "mhera:weed"
+  }
+}

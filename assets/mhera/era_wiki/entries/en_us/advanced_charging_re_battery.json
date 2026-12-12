@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 70,
   "title": "Advanced Charging Battery",
-  "summary": "Auto-feeding Tier 2 (MV) power cell holding 400,000 EU (1,024 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-feeding Tier 2 power cell holding 400,000 EU (1,024 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
   "icon": "mhera:advanced_charging_re_battery",
   "tags": [
     "advanced charging battery",
@@ -35,7 +35,7 @@
             ],
             [
               "Electrical tier",
-              "Tier 2 (MV)"
+              "Voltage tier 2"
             ],
             [
               "Transfer limit",
@@ -47,7 +47,7 @@
             ],
             [
               "Minimum charger",
-              "§<link;mhera:cesu#overview;CESU>"
+              "§<link;mhera:cesu#overview;MV Storage Unit>"
             ]
           ]
         },

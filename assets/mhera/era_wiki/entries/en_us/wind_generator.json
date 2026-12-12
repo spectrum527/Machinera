@@ -3,13 +3,13 @@
   "category": "eu_generators",
   "order": 50,
   "title": "Wind Mill",
-  "summary": "Rotorless LV passive wind generator whose output scales with altitude, clearance, and weather.",
+  "summary": "Rotorless passive wind generator whose output scales with altitude, clearance, and weather. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:wind_generator",
   "tags": [
     "wind_generator",
     "wind",
     "renewable",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wind_generator> is a self-contained Tier 1 (LV) wind generator that runs without a separate rotor item. Its EU output is the product of the altitude response curve, a world-synchronized breeze factor, and the fraction of open air around the block."
+          "text": "The §<item;mhera:wind_generator> is a self-contained Tier 1 wind generator that runs without a separate rotor item. Its EU output is the product of the altitude response curve, a world-synchronized breeze factor, and the fraction of open air around the block."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "Voltage tier and packet limit",
-              "Tier 1 (LV), up to 32 EU/p"
+              "Voltage",
+              "Voltage tier 1, max voltage 32 EU/p"
             ],
             [
               "Clearance box",
@@ -45,7 +45,7 @@
             ],
             [
               "Peak altitude and buffer",
-              "Altitude curve peaks near Y = 223; 32 EU buffer and 1 LV charge slot"
+              "Altitude curve peaks near Y = 223; 32 EU buffer and one tier 1 charge slot"
             ]
           ]
         }

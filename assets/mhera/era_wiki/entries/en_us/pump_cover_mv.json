@@ -2,7 +2,7 @@
   "id": "pump_cover_mv",
   "category": "pipes_attachments",
   "order": 80,
-  "title": "Pump attachment (MV)",
+  "title": "Pump attachment (128 mB/t)",
   "summary": "Fluid-pipe-only attachment that pulls up to 128 mB/t (2,560 mB/s) from an adjacent fluid source without consuming EU.",
   "icon": "mhera:pump_cover_mv",
   "tags": [
@@ -10,7 +10,7 @@
     "pump",
     "cover",
     "fluid",
-    "mv",
+    "128 mB/t",
     "中压泵覆盖板",
     "流体泵",
     "管道配件"
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from a Medium Steel Fluid Pipe, a Piston, and an Insulated Gold Cable, the §<item;mhera:pump_cover_mv> attaches to any open fluid pipe face. It pulls up to 128 mB/t from an adjacent tank or machine output without needing EU cables, boosting intake speed on small or medium bronze pipes."
+          "text": "Crafted shapelessly from a Medium Steel Fluid Pipe, a Piston, and an Insulated Gold Cable, the §<link;mhera:pump_cover_mv#overview;Pump attachment (128 mB/t)> attaches to any open fluid pipe face. It pulls up to 128 mB/t from an adjacent tank or machine output without needing EU cables, boosting intake speed on small or medium bronze pipes."
         },
         {
           "type": "table",

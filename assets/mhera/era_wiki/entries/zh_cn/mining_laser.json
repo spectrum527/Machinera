@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mining_laser>是 Tier 3 远程能量采掘设备，最大储电量 300,000 EU，充电传输上限 512 EU/t。站立右击发射激光束（射击冷却 5 刻），按住潜行键右击可在 8 种作业模式间循环切换且切换本身不耗电。"
+          "text": "§<item;mhera:mining_laser>是 3 级远程能量采掘设备，最大储电量 300,000 EU，充电传输上限 512 EU/t。站立右击发射激光束（射击冷却 5 刻），按住潜行键右击可在 8 种作业模式间循环切换且切换本身不耗电。"
         },
         {
           "type": "table",
@@ -110,7 +110,7 @@
         {
           "type": "bullets",
           "items": [
-            "需使用 Tier 3 及以上设备（§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>）充电。",
+            "需使用 3 级及以上设备（§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>）充电。",
             "水平模式要求准星朝向接近地平线（视线纵向分量绝对值不超过 0.5），否则屏幕提示调整角度且不扣电。"
           ]
         }

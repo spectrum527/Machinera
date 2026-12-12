@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:high_pressure_flamethrower> is a pressurized flame weapon unlocked during MV chemical processing. Fill its 4,000 mB tank in a §<link;mhera:canner#overview;Canning Machine> with any registered flammable fluid, then hold Right-Click to project a continuous flame cone that burns and ignites targets ahead without igniting blocks or harming the user or tamed pets."
+          "text": "The §<item;mhera:high_pressure_flamethrower> is a pressurized flame weapon unlocked during tier 2 chemical processing. Fill its 4,000 mB tank in a §<link;mhera:canner#overview;Canning Machine> with any registered flammable fluid, then hold Right-Click to project a continuous flame cone that burns and ignites targets ahead without igniting blocks or harming the user or tamed pets."
         },
         {
           "type": "table",

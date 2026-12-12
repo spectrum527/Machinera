@@ -6,6 +6,7 @@ import com.electronwill.nightconfig.toml.TomlFormat;
 import com.electronwill.nightconfig.toml.TomlParser;
 import com.electronwill.nightconfig.toml.TomlWriter;
 import com.machinera.mhera.config.ActiveConfig;
+import com.machinera.mhera.world.CropData;
 import com.mojang.brigadier.context.CommandContext;
 import java.io.IOException;
 import java.io.StringReader;
@@ -71,6 +72,7 @@ public final class NeoForgeConfig {
     }
 
     private void stop(ServerStoppedEvent event) {
+        CropData.stop();
         active.updateAndGet(
                 session ->
                         session != null && session.server() == event.getServer() ? null : session);
@@ -115,6 +117,9 @@ public final class NeoForgeConfig {
             var candidate = new TomlParser().parse(new StringReader(source));
             // This listener observes value corrections, not comment changes. A correction aborts
             // validation of this detached parse result, which is never written back to the file.
+            // Worlds written before crop profiles are valid on explicit config reload too.
+            if (!candidate.contains("crops"))
+                candidate.set("crops.defaultProfile", "mhera:standard");
             schema.correct(
                     candidate,
                     (action, path, original, replacement) -> {
@@ -138,6 +143,10 @@ public final class NeoForgeConfig {
                 values.put(entry.key().name(), entry.resolve(candidate.get(entry.path())));
             }
             session.publisher().publish(values);
+            CropData.selectProfile(
+                    facade.current()
+                            .orElseThrow()
+                            .get(ActiveConfig.scalarKey("crops/defaultProfile", String.class)));
             LOGGER.info(
                     "Loaded {} Machinera configuration values from {}",
                     values.size(),

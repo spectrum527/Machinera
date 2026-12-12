@@ -2,7 +2,7 @@
 
 import argparse
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 import os
 from pathlib import Path
@@ -132,21 +132,31 @@ def _port():
         return listener.getsockname()[1]
 
 
-def _setup(directory, port, language):
+def _setup_client(directory, language):
     directory.mkdir(parents=True, exist_ok=False)
     client = directory / "client"
-    server = directory / "server"
     client.mkdir()
-    server.mkdir()
     (client / "options.txt").write_text(
         f"onboardAccessibility:false\nlang:{language}\nfullscreen:false\ntutorialStep:none\n"
-        "overrideWidth:960\noverrideHeight:540\nrenderDistance:4\n",
+        "overrideWidth:960\noverrideHeight:540\nrenderDistance:4\npauseOnLostFocus:false\n",
         encoding="utf-8",
     )
+
+
+def _setup(directory, port, language):
+    _setup_client(directory, language)
+    server = directory / "server"
+    server.mkdir()
+    flat = {"biome": "minecraft:plains", "structure_overrides": [], "layers": [
+        {"block": "minecraft:bedrock", "height": 1},
+        {"block": "minecraft:dirt", "height": 2},
+        {"block": "minecraft:grass_block", "height": 1},
+    ]}
     (server / "server.properties").write_text(
         "\n".join(
             [f"server-ip={HOST}", f"server-port={port}", "online-mode=false",
              "level-name=world", "level-type=minecraft:flat", "level-seed=7541",
+             "generator-settings=" + json.dumps(flat),
              "generate-structures=false", "spawn-protection=0", "view-distance=3", "difficulty=peaceful",
              "simulation-distance=3", ""]
         ),
@@ -200,6 +210,39 @@ class AcceptanceRun:
             raise ValueError("Send one dedicated server command at a time")
         self.server.stdin.write(command + "\n")
         self.server.stdin.flush()
+
+
+@contextmanager
+def companion(run, language):
+    """Attach a second isolated client to the same local test server."""
+    directory = run.directory / "peer"
+    _setup_client(directory, language)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    args = manifest["client"]["args"]
+    # Preserve the generated launcher arguments for all other test runs.
+    if len(args) != 1 or not args[0].startswith("@"):
+        raise ValueError("Missing ModDevGradle client program argument file")
+    program = Path(args[0][1:]).read_text(encoding="utf-8")
+    program, count = re.subn(r"(?m)^P2Tester$", "P2Peer", program)
+    if count != 1:
+        raise ValueError("Expected one P2Tester argument")
+    peer_args = directory / "client-args.txt"
+    peer_args.write_text(program, encoding="utf-8")
+    args[0] = "@" + str(peer_args)
+    stamp = directory / "client-jar-start.json"
+    _verify_jar(manifest, "client", stamp, run.directory / "server-jar-start.json")
+    client = _start("client", directory, run.port, manifest, "normal")
+    try:
+        _write_json(directory / "run-details.json", {
+            "host": HOST, "port": run.port, "clientPid": client.pid, "serverPid": run.server.pid,
+        })
+        yield replace(run, directory=directory, client=client)
+    finally:
+        result = _stop_client(client, directory)
+        _write_json(directory / "run-result.json", {"clientExit": result})
+        _verify_jar(manifest, "client", directory / "client-jar-end.json", stamp)
+        if result and sys.exc_info()[0] is None:
+            raise RuntimeError(f"Second client exited with status {result}")
 
 
 @contextmanager

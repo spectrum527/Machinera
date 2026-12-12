@@ -3,14 +3,14 @@
   "category": "eu_generators",
   "order": 80,
   "title": "Radioisotope Thermoelectric Generator",
-  "summary": "Maintenance-free LV decay generator outputting 1 to 32 EU/t permanently depending on installed RTG pellets.",
+  "summary": "Maintenance-free decay generator outputting 1 to 32 EU/t permanently depending on installed RTG pellets. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "mhera:rt_generator",
   "tags": [
     "rt_generator",
     "rtg",
     "pellet",
     "nuclear",
-    "lv",
+    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:rt_generator> is a Tier 1 (LV) continuous power source fueled by up to six §<link;mhera:rtg_pellet#overview;Pellets of RTG Fuel> (1 per slot). Installed pellets never deplete, require no cooling, and generate power in any dimension or weather."
+          "text": "The §<item;mhera:rt_generator> is a Tier 1 continuous power source fueled by up to six §<link;mhera:rtg_pellet#overview;Pellets of RTG Fuel> (1 per slot). Installed pellets never deplete, require no cooling, and generate power in any dimension or weather."
         },
         {
           "type": "table",
@@ -61,7 +61,7 @@
             [
               "6 pellets (full)",
               "32 EU/t",
-              "2^5 (matches LV packet cap)"
+              "2^5 (one full tier 1 packet)"
             ]
           ]
         }
@@ -79,7 +79,7 @@
         {
           "type": "bullets",
           "items": [
-            "Holds a 20,000 EU internal buffer, outputs up to 32 EU/p on all 6 faces, and includes 1 LV item charge slot.",
+            "Holds a 20,000 EU internal buffer, outputs up to 32 EU/p on all 6 faces, and includes one tier 1 item charge slot.",
             "Because output doubles with each added pellet (`2^(n-1)`), grouping 6 pellets into one unit (32 EU/t) yields far more power than spreading them across separate generators. It is well suited to powering a §<link;mhera:chunk_loader#overview;Chunk Loader> or auxiliary reactor pumps."
           ]
         }

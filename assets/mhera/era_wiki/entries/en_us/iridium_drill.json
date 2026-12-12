@@ -35,7 +35,7 @@
             ],
             [
               "Charger tier / rate",
-              "Tier 3 (HV) / 1,000 EU/t"
+              "Voltage tier 3 / 1,000 EU/t"
             ],
             [
               "Harvest level / speed",
@@ -60,12 +60,12 @@
     },
     {
       "id": "charging",
-      "title": "HV charging requirements",
+      "title": "Tier 3 charging requirements",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Requires a Tier 3 or higher power source such as an §<link;mhera:mfe#overview;MFE>, §<link;mhera:mfsu#overview;MFSU>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal>.",
+            "Requires a Tier 3 or higher power source such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal>.",
             "Tier 1 and Tier 2 chargers cannot recharge this tool."
           ]
         }

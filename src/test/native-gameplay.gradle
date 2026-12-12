@@ -143,3 +143,5 @@ tasks.register('nativeGameplayTest') {
     description = 'Runs the production Machinera supply chain on a dedicated server across a real save and restart.'
     dependsOn 'runNativeGameplayStorage', 'runNativeGameplayRead', 'runNativeGameplayNatural', 'runNativeGameplayWorkshop', 'runNativeGameplayCableShock', 'runNativeGameplayHeldFluidCell', 'runNativeGameplayWindRead', 'runNativeGameplayWaterRead', 'runNativeGameplayWaterOcean', 'runNativeGameplayWaterDeep', 'runNativeGameplayWaterPlains', 'runNativeGameplayWaterNaturalRiver', 'runNativeGameplayWaterNaturalOcean', 'runNativeGameplayWaterNaturalDeep', 'runNativeGameplayWaterCanal', 'runNativeGameplayWaterSeabed', 'runNativeGameplayWaterFrozenRiver', 'runNativeGameplayWaterFrozenOcean', 'runNativeGameplayPowerRead', 'runNativeGameplayWorldCold', 'runNativeGameplayWorldDetailsCold'
 }
+
+apply from: rootProject.file('src/test/crop-integration.gradle')

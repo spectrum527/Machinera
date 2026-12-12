@@ -3,14 +3,14 @@
   "category": "uu_machines",
   "order": 10,
   "title": "Matter Fabricator",
-  "summary": "Tier 4 (EV) UU-Matter synthesis machines (fluid and solid variants) requiring 1,000,000 EU per unit, or 166,667 EU when amplified with Scrap.",
+  "summary": "UU-Matter synthesis machines (fluid and solid variants) requiring 1,000,000 EU per unit, or 166,667 EU when amplified with Scrap. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:matter_generator",
   "tags": [
     "matter fabricator",
     "mass fabricator",
     "uu-matter",
     "scrap",
-    "ev"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:matter_generator",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:matter_generator> and its solid-output counterparts (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) are Tier 4 (EV, 2,048 EU/t packet limit) synthesis machines with a 1,000,000 EU internal buffer. Each unit converts 1,000,000 EU of unamplified energy into §<item;mhera:uu_matter>."
+          "text": "The §<item;mhera:matter_generator> and its solid-output counterparts (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) are synthesis machines with a 1,000,000 EU internal buffer. Each unit converts 1,000,000 EU of unamplified energy into §<item;mhera:uu_matter>."
         },
         {
           "type": "table",
@@ -115,7 +115,7 @@
           "type": "callout",
           "style": "tip",
           "title": "Grid load control",
-          "text": "A Matter Fabricator absorbs every available packet up to 2,048 EU/t until its tank or output slot fills. Gate its feed line with an §<link;mhera:splitter_cable#overview;EU-Splitter Cable> so surplus generation runs synthesis without draining essential machines."
+          "text": "A Matter Fabricator draws up to 2,048 EU/t until its tank or output slot fills. Gate its feed line with an §<link;mhera:splitter_cable#overview;EU-Splitter Cable> so surplus generation runs synthesis without draining essential machines."
         }
       ]
     }

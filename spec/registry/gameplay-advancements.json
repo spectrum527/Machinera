@@ -107,8 +107,8 @@
         "en_us": "Power in Reserve"
       },
       "description": {
-        "zh_cn": "放置一台 BatBox 储电箱。",
-        "en_us": "Place a BatBox."
+        "zh_cn": "放置一台低压储电箱。",
+        "en_us": "Place an LV Storage Unit."
       }
     },
     {
@@ -152,8 +152,8 @@
         "en_us": "Industrial Reserve"
       },
       "description": {
-        "zh_cn": "取得一台 MFSU 储电箱。",
-        "en_us": "Obtain an MFSU."
+        "zh_cn": "取得一台超高压储电箱。",
+        "en_us": "Obtain an EV Storage Unit."
       }
     },
     {

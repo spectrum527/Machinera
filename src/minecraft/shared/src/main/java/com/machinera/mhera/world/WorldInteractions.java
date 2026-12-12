@@ -1,8 +1,8 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.api.crop.minecraft.CropAccess.Action;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import com.machinera.mhera.logistics.TransportPlatform;
 import com.machinera.mhera.wrench.WrenchUse;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,9 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 final class WorldInteractions {
     private WorldInteractions() {}
@@ -99,8 +97,9 @@ final class WorldInteractions {
                     && !player.isCreative()) stack.shrink(1);
             return true;
         }
-        if (state.getBlock() instanceof CropBlock crop) {
-            return useCrop(level, player, hand, pos, item, crop, stack);
+        if (CropFrames.use(level, player, hand, pos, face)) return true;
+        if (state.getBlock() instanceof CropBlock) {
+            return useCrop(level, player, hand, pos, item, stack);
         }
         if (hand == InteractionHand.MAIN_HAND && state.getBlock() instanceof WorldMachineBlock) {
             if (WrenchUse.hand(player) != null) return false;
@@ -120,86 +119,63 @@ final class WorldInteractions {
             InteractionHand hand,
             BlockPos pos,
             String item,
-            CropBlock crop,
             ItemStack stack) {
-        if (crop.species == null && item.equals("mhera:crop_stick")) {
-            var state = level.getBlockState(pos);
-            if (state.getValue(CropBlock.CROSSED)) return false;
-            if (level instanceof ServerLevel
-                    && level.setBlockAndUpdate(pos, state.setValue(CropBlock.CROSSED, true))
-                    && !player.isCreative()) stack.shrink(1);
-            return true;
-        }
-        var seed = CropSeed.read(stack);
-        var species = seed == null ? CropSpecies.bySeed(stack) : seed.crop();
-        if (crop.species == null && species != null) {
-            if (level instanceof ServerLevel world
-                    && level.getBlockEntity(pos) instanceof CropPlot plot) {
-                plot.plant(world, species, seed == null ? CropGenes.WILD : seed.genes());
-                if (!player.isCreative()) stack.shrink(1);
-            }
-            return true;
-        }
-        boolean solidFertilizer = WorldInventory.isFertilizer(stack);
-        boolean slurryBucket = WorldInventory.isFertilizerSlurryBucket(stack);
-        boolean slurryCell = item.equals("mhera:fertilizer_slurry_cell");
-        boolean nutrient = solidFertilizer || slurryBucket || slurryCell;
-        boolean waterBucket = WorldInventory.isWaterBucket(stack);
-        boolean herbicideBucket = WorldInventory.isHerbicideBucket(stack);
-        boolean herbicideCell =
-                item.equals("mhera:sodium_chlorate_solution_cell")
-                        || item.equals("mhera:organic_herbicide_cell");
-        boolean irrigation = item.equals("mhera:hydration_cell") || waterBucket;
-        boolean protection = herbicideCell || herbicideBucket;
+        boolean pick = hand == InteractionHand.MAIN_HAND && stack.isEmpty();
         boolean analyze = item.equals("mhera:cropnalyzer");
-        boolean emptyHand = hand == InteractionHand.MAIN_HAND && stack.isEmpty();
-        if (!nutrient && !irrigation && !protection && !analyze && !emptyHand) return false;
-        if (!(level instanceof ServerLevel world)
-                || !(level.getBlockEntity(pos) instanceof CropPlot plot)) return true;
-        if (nutrient && plot.nutrients <= 100) {
-            plot.nutrients = Math.min(200, plot.nutrients + 100);
-            ItemStack remainder =
-                    solidFertilizer
-                            ? ItemStack.EMPTY
-                            : slurryBucket
-                                    ? new ItemStack(Items.BUCKET)
-                                    : TransportPlatform.emptyUniversalCell(stack);
-            consume(player, hand, stack, remainder);
-        } else if (irrigation && plot.hydration < 200) {
-            plot.hydration = 200;
-            var field = level.getBlockState(pos.below());
-            if (field.is(Blocks.FARMLAND))
-                level.setBlockAndUpdate(
-                        pos.below(), field.setValue(BlockStateProperties.MOISTURE, 7));
-            consume(
-                    player,
-                    hand,
-                    stack,
-                    waterBucket
-                            ? new ItemStack(Items.BUCKET)
-                            : TransportPlatform.emptyUniversalCell(stack));
-        } else if (protection && (crop.species == CropSpecies.WEED || plot.protection == 0)) {
-            plot.clearWeed(world);
-            if (level.getBlockEntity(pos) instanceof CropPlot again) {
-                again.protection = 100;
-                again.setChanged();
-            }
-            consume(
-                    player,
-                    hand,
-                    stack,
-                    herbicideBucket
-                            ? new ItemStack(Items.BUCKET)
-                            : TransportPlatform.emptyUniversalCell(stack));
-        } else if (analyze && crop.species != null) {
-            scan(player, stack, crop.species, plot.genes, false);
-        } else if (emptyHand && plot.ripe() && crop.species != CropSpecies.WEED) {
-            Block.popResource(level, pos, plot.harvestOutput());
-            plot.harvest(world);
-        } else if (emptyHand && crop.species == CropSpecies.WEED) {
-            plot.clearWeed(world);
+        if (stack.isEmpty() && !pick) return false;
+        if (!(level instanceof ServerLevel world)) {
+            // A remote client has the display catalog only. Suppress local item use on a plot.
+            return true;
         }
-        plot.setChanged();
+        if (!(world.getBlockEntity(pos) instanceof CropPlot plot)) return false;
+        if (!plot.available()) {
+            CropActions.missing(player, plot.unavailableId());
+            return true;
+        }
+        if (analyze) {
+            CropActions.inspectPlant(world, plot, player, stack);
+            return true;
+        }
+        Action action;
+        if (pick) {
+            action =
+                    plot.species() != null && plot.species().weed()
+                            ? Action.CLEAR_WEED
+                            : Action.HARVEST;
+        } else if (plot.speciesId().isEmpty()
+                && (stack.getItem() instanceof CropSeed
+                        || CropData.catalog()
+                                        .bySeed(item, tag -> WorkshopPlatform.tagged(stack, tag))
+                                != null)) {
+            if (stack.getItem() instanceof CropSeed) {
+                var seed = CropSeed.read(stack);
+                if (seed == null) return true;
+                if (!seed.available()) {
+                    CropActions.missing(player, seed.speciesId());
+                    return true;
+                }
+            }
+            action = Action.PLANT;
+        } else if (CropCare.supply(stack)) {
+            action = Action.CARE;
+        } else {
+            return false;
+        }
+        var plan = CropActions.prepare(world, plot, action, stack, player, hand);
+        if (plan != null) {
+            plan.commit(
+                    () -> {
+                        for (var product : plan.outputs()) {
+                            if (pick) Block.popResource(level, pos, product);
+                            else if (!player.isCreative()) {
+                                if (player.getItemInHand(hand).isEmpty())
+                                    player.setItemInHand(hand, product);
+                                else if (!player.getInventory().add(product))
+                                    player.drop(product, false);
+                            }
+                        }
+                    });
+        }
         return true;
     }
 
@@ -237,10 +213,8 @@ final class WorldInteractions {
                 return true;
             }
             if (server) {
-                var results = scan(player, tool, bag.crop(), bag.genes(), true);
-                if (results != bag.genes()) {
-                    var single = held.split(1);
-                    CropSeed.write(single, bag.crop(), results);
+                var single = CropActions.scanBag(player, tool, held, ItemStack.EMPTY);
+                if (!single.isEmpty()) {
                     if (held.isEmpty()) player.setItemInHand(opposite, single);
                     else if (!player.getInventory().add(single)) player.drop(single, false);
                 }
@@ -289,44 +263,9 @@ final class WorldInteractions {
         ScannerMenu.open(player, advanced, ores);
     }
 
-    static CropGenes scan(
-            Player player, ItemStack tool, CropSpecies crop, CropGenes genes, boolean advance) {
-        int step = Math.min(4, genes.scan() + 1);
-        if (!player.isCreative() && !WorldNative.spend(tool, 60 + step * 30)) {
-            WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
-            return genes;
-        }
-        var name = Component.translatable("block.mhera." + crop.path());
-        if (advance) {
-            genes = genes.scanMore();
-            WorldNative.reply(
-                    player, Component.translatable("mhera.world.scan_stage", name, genes.scan()));
-        }
-        if (!advance || genes.scan() >= 4) {
-            WorldNative.reply(
-                    player,
-                    Component.translatable(
-                            "mhera.world.genes",
-                            name,
-                            genes.growth(),
-                            genes.gain(),
-                            genes.resistance()));
-        }
-        return genes;
-    }
-
     private static boolean isSand(ItemStack stack) {
         return stack.is(Items.SAND)
                 || stack.is(ItemTags.SAND)
                 || WorkshopPlatform.tagged(stack, "c:sands");
-    }
-
-    private static void consume(
-            Player player, InteractionHand hand, ItemStack stack, ItemStack returnItem) {
-        if (player.isCreative()) return;
-        stack.shrink(1);
-        if (returnItem.isEmpty()) return;
-        if (stack.isEmpty()) player.setItemInHand(hand, returnItem);
-        else if (!player.getInventory().add(returnItem)) player.drop(returnItem, false);
     }
 }

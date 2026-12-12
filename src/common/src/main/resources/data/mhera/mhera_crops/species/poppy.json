@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 2,
+  "seeds": [
+    "minecraft:poppy"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:poppy",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.poppy_crop",
+  "appearance": {
+    "reuse": "mhera:poppy"
+  }
+}

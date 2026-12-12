@@ -3,13 +3,13 @@
   "category": "ore_material_machines",
   "order": 40,
   "title": "打粉机",
-  "summary": "低压（LV）矿物粉碎与制粉设备，可将 1 份粗矿粉碎为 2 份粉碎矿石，耗时 300 刻，功耗 2 EU/t。",
+  "summary": "矿物粉碎与制粉设备，可将 1 份粗矿粉碎为 2 份粉碎矿石，耗时 300 刻，功耗 2 EU/t。电压等级1，最大电压32 EU/p。",
   "icon": "mhera:macerator",
   "tags": [
     "打粉机",
     "粉碎",
     "双倍矿物",
-    "LV"
+    "电压等级1"
   ],
   "item_bindings": [
     "mhera:macerator"
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:macerator>是机电纪元矿物增产产线的起点设备，工作在 1 级低压（LV，最大包 32 EU/t）。它将 1 份粗矿粉碎为 2 份粉碎矿石，直接烧炼即可获得 2 枚金属锭，也可送入§<link;mhera:ore_washing_plant#overview;洗矿机>与§<link;mhera:centrifuge#overview;热能离心机>提取副产金属粉。"
+          "text": "§<item;mhera:macerator>是机电纪元矿物增产产线的起点设备。它将 1 份粗矿粉碎为 2 份粉碎矿石，直接烧炼即可获得 2 枚金属锭，也可送入§<link;mhera:ore_washing_plant#overview;洗矿机>与§<link;mhera:centrifuge#overview;热能离心机>提取副产金属粉。"
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "电压等级",
-              "1 级（LV，最大输入包 32 EU/t）"
+              "输入电压",
+              "电压等级1，最大电压32 EU/p"
             ],
             [
               "基础功耗",

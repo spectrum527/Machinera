@@ -91,6 +91,10 @@ def generate(repo, out, target, write):
                            "textures": {"cross": texture(sprite)}})
     stick_parts = [{"when": {"crossed": str(crossed).lower()}, "apply": file_model(
         "crop_stick_crossed" if crossed else "crop_stick")} for crossed in (False, True)]
+    # The carrier draws both the frame and the plant from its synchronized display ID.
+    block_model("crop_carrier", {"parent": "minecraft:block/block",
+                                  "textures": {"particle": texture(stick_texture[False])}})
+    variant("crop_carrier")
     multipart("crop_stick", stick_parts)
     item_model("crop_stick", sprite="items/crop/crop_stick")
     for row in catalog:

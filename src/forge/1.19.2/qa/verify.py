@@ -93,7 +93,7 @@ def world(directory, launch=None):
         lifetime = (directory / f"lifecycle-{phase}.txt").read_text().splitlines()
         config = (directory / f"config-{phase}.txt").read_text().splitlines()
         capabilities = (directory / f"capability-{phase}.txt").read_text().splitlines()
-        expected_config = ({"58 generated defaults and snapshot values", "denied-permission-0 0.8/4000",
+        expected_config = ({"59 generated defaults and snapshot values", "denied-permission-0 0.8/4000",
                             "reloaded 0.25/5000", "rejected-candidate 0.25/5000", "recovered 0.5/6000"}
                            if phase == "write" else {"reopened 0.5/6000"})
         if (lifetime[-1] != "stop" or not expected_config.issubset(config)

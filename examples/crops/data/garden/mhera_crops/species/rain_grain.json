@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name_key": "crop.garden.rain_grain",
+  "stages": 10,
+  "seeds": [],
+  "traits": ["mhera:growth", "mhera:gain"],
+  "growth": {"algorithm": "mhera:fixed_points", "points": 20},
+  "harvest": {
+    "outputs": [{"item": "minecraft:wheat", "count": 2}],
+    "regrow_stage": 2
+  },
+  "appearance": {"reuse": "mhera:wheat"}
+}

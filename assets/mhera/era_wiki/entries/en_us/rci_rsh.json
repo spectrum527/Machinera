@@ -34,8 +34,8 @@
           ],
           "rows": [
             [
-              "Default voltage tier",
-              "LV (32 EU/t max packet, expandable up to Tier 5 with Transformer Upgrades)"
+              "Default voltage",
+              "Voltage tier 1, max voltage 32 EU/p. Transformer Upgrades raise it to tier 5 (8192 EU/p)."
             ],
             [
               "Internal EU buffer",

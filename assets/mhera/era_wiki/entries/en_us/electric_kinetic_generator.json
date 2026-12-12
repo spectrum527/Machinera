@@ -3,13 +3,13 @@
   "category": "kinetic_generators",
   "order": 60,
   "title": "Electric Motor",
-  "summary": "Tier 4 (EV) electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays.",
+  "summary": "Electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays. Voltage tier 4, max voltage 2048 EU/p.",
   "icon": "mhera:electric_kinetic_generator",
   "tags": [
     "electric_kinetic_generator",
     "electric_motor",
     "ku",
-    "ev"
+    "Voltage tier 4"
   ],
   "item_bindings": [
     "mhera:electric_kinetic_generator"
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "Input voltage tier",
-              "Tier 4 (EV), accepts up to 2,048 EU/p on all 6 faces"
+              "Input voltage",
+              "Voltage tier 4, max voltage 2048 EU/p, input on all six faces"
             ],
             [
               "Internal buffer",

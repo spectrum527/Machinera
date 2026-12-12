@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 5,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9,
+    "support": "minecraft:copper_block",
+    "support_tag": "c:storage_blocks/copper"
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "mhera:small_copper_dust",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.cyprium_crop",
+  "appearance": {
+    "reuse": "mhera:cyprium"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "stages": 4,
+  "tier": 5,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance"
+  ],
+  "weed": false,
+  "tier_pool": true,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "minecraft:gunpowder",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true
+  },
+  "name_key": "block.mhera.creeper_weed_crop",
+  "appearance": {
+    "reuse": "mhera:creeper_weed"
+  }
+}

@@ -2,11 +2,11 @@
   "id": "mv_transformer",
   "category": "transformers",
   "order": 20,
-  "title": "MV-Transformer",
-  "summary": "Reversible transformer bridging Tier 3 (HV, 512 EU/p) and Tier 2 (MV, 128 EU/p) power lines.",
+  "title": "Tier 2–3 Transformer",
+  "summary": "Reversible transformer bridging Tier 3 and Tier 2 power lines.",
   "icon": "mhera:mv_transformer",
   "tags": [
-    "mv_transformer",
+    "Tier 2–3 Transformer",
     "transformer",
     "step_down",
     "step_up",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mv_transformer> converts packets losslessly between Tier 3 (HV, 512 EU/p) and Tier 2 (MV, 128 EU/p). Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
+          "text": "The §<link;mhera:mv_transformer#overview;Tier 2–3 Transformer> converts packets losslessly between Tier 3 and Tier 2. Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
         },
         {
           "type": "table",
@@ -33,11 +33,11 @@
           "rows": [
             [
               "High-voltage face (front)",
-              "Tier 3 (HV, 512 EU/p)"
+              "Voltage tier 3, max voltage 512 EU/p"
             ],
             [
               "Low-voltage faces (other 5)",
-              "Tier 2 (MV, 128 EU/p)"
+              "Voltage tier 2, max voltage 128 EU/p"
             ],
             [
               "Step-down throughput",
@@ -62,7 +62,7 @@
         {
           "type": "recipe",
           "item": "mhera:mv_transformer",
-          "title": "MV-Transformer crafting recipe"
+          "title": "Tier 2–3 Transformer crafting recipe"
         },
         {
           "type": "bullets",

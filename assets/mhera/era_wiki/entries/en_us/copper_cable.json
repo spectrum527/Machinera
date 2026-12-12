@@ -3,13 +3,13 @@
   "category": "cables",
   "order": 20,
   "title": "Copper Cable",
-  "summary": "Tier 2 (MV) 128 EU/p conductor family with 0.2 EU/block loss, used across grids and circuit crafting.",
+  "summary": "Conductor family with 0.2 EU/block loss, used across grids and circuit crafting. Voltage tier 2, max voltage 128 EU/p.",
   "icon": "mhera:insulated_copper_cable",
   "tags": [
     "copper_cable",
     "insulated_copper_cable",
     "cable",
-    "mv",
+    "Voltage tier 2",
     "foam"
   ],
   "item_bindings": [
@@ -25,13 +25,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:copper_cable> and §<item;mhera:insulated_copper_cable> handle Tier 2 (MV) packets up to 128 EU/p at 0.2 EU loss per block (up to 4 blocks lossless under default rounding, 1 EU lost at 5 blocks). Insulated Copper Cable is also a core ingredient in §<link;mhera:circuit#overview;Electronic Circuits>, RE-Batteries, and Coils."
+          "text": "§<item;mhera:copper_cable> and §<item;mhera:insulated_copper_cable> handle Tier 2 packets up to 128 EU/p at 0.2 EU loss per block (up to 4 blocks lossless under default rounding, 1 EU lost at 5 blocks). Insulated Copper Cable is also a core ingredient in §<link;mhera:circuit#overview;Electronic Circuits>, RE-Batteries, and Coils."
         },
         {
           "type": "table",
           "headers": [
             "Cable variant",
-            "Packet limit",
+            "Max voltage",
             "Loss per block",
             "Shock and painting"
           ],

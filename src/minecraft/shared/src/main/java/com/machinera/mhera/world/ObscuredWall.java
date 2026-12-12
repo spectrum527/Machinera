@@ -26,6 +26,10 @@ final class ObscuredWall extends Block {
         builder.add(MATERIAL);
     }
 
+    private static String qualify(String name) {
+        return name.indexOf(':') < 0 ? "minecraft:" + name : name;
+    }
+
     static boolean use(Level level, BlockPos pos, Player player, ItemStack tool, BlockState state) {
         if (player.isShiftKeyDown()) {
             var sample =
@@ -39,7 +43,7 @@ final class ObscuredWall extends Block {
                         player,
                         Component.translatable(
                                 "mhera.world.camouflage_sample",
-                                WorldNative.block(CropSpecies.qualify(sample.id)).getName()));
+                                WorldNative.block(qualify(sample.id)).getName()));
             }
             return true;
         }
@@ -123,8 +127,7 @@ final class ObscuredWall extends Block {
 
         static Material find(String id) {
             for (var material : values()) {
-                if (material.id.equals(id) || CropSpecies.qualify(material.id).equals(id))
-                    return material;
+                if (material.id.equals(id) || qualify(material.id).equals(id)) return material;
             }
             return null;
         }

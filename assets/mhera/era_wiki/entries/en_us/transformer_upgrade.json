@@ -24,40 +24,40 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an §<item;mhera:mv_transformer>, two Double-Insulated Gold Cables, an Electronic Circuit, and five Glass blocks, each §<item;mhera:transformer_upgrade> increments the host machine's EU tier by +1."
+          "text": "Crafted from a §<link;mhera:mv_transformer#overview;Tier 2–3 Transformer>, two Double-Insulated Gold Cables, an Electronic Circuit, and five Glass blocks, each §<item;mhera:transformer_upgrade> increments the host machine's EU tier by +1."
         },
         {
           "type": "table",
           "headers": [
-            "Installed on an LV (Tier 1) machine",
-            "Resulting tier",
-            "Max packet size"
+            "Upgrades on a tier 1 machine",
+            "Voltage tier",
+            "Max voltage"
           ],
           "rows": [
             [
               "0 upgrades",
-              "Tier 1 (LV)",
+              "1",
               "32 EU/p"
             ],
             [
               "1 upgrade",
-              "Tier 2 (MV)",
+              "2",
               "128 EU/p"
             ],
             [
               "2 upgrades",
-              "Tier 3 (HV)",
+              "3",
               "512 EU/p"
             ],
             [
               "3 upgrades",
-              "Tier 4 (EV)",
-              "2,048 EU/p"
+              "4",
+              "2048 EU/p"
             ],
             [
               "4+ upgrades",
-              "Tier 5 (IV)",
-              "8,192 EU/p"
+              "5",
+              "8192 EU/p"
             ]
           ]
         },
