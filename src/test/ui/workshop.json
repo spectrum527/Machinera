@@ -152,26 +152,26 @@
     "atlas": "guicanner",
     "size": [
       176,
-      184
+      192
     ],
     "anchors": [
-      [41, 17],
+      [55, 21],
       [80, 44],
-      [119, 17],
+      [105, 21],
       [
         8,
-        102
+        110
       ],
       [
         8,
-        160
+        168
       ]
     ],
     "clicks": [
-      {"at": [88, 70], "blockData": {"mhera_mode": "1"}, "snapshot": "canner_fill"},
-      {"at": [88, 70], "blockData": {"mhera_mode": "2"}, "snapshot": "canner_drain"},
-      {"at": [88, 70], "blockData": {"mhera_mode": "3"}, "snapshot": "canner_enrich"},
-      {"at": [88, 70], "blockData": {"mhera_mode": "0"}}
+      {"at": [88, 91], "blockData": {"mhera_mode": "1"}, "snapshot": "canner_fill"},
+      {"at": [88, 91], "blockData": {"mhera_mode": "2"}, "snapshot": "canner_drain"},
+      {"at": [88, 91], "blockData": {"mhera_mode": "3"}, "snapshot": "canner_enrich"},
+      {"at": [88, 91], "blockData": {"mhera_mode": "0"}}
     ]
   },
   {

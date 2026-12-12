@@ -1258,7 +1258,7 @@
 | `assets/mhera/textures/gui/guiblastfurnacenew.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiblockcutter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guibottler.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guicanner.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guicanner.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创重构工业 UI 纹理（双竖向刻度流体槽、储罐互换键与模式面板） | 2026-12-11 |
 | `assets/mhera/textures/gui/guichargepadblock.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guichunkloader.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guicondenser.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |

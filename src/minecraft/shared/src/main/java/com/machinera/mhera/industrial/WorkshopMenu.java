@@ -553,6 +553,12 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         if (layout.controls.stream().noneMatch(control -> control.action() == action)) {
             return false;
         }
+        if (kind == WorkshopKind.CANNER && action == 1) {
+            if (!player.isSpectator()) {
+                machine.swapTanks();
+            }
+            return true;
+        }
         if (kind == WorkshopKind.REPLICATOR) {
             machine.selectMode(action - 1);
         } else if (kind.modes() > 1) {

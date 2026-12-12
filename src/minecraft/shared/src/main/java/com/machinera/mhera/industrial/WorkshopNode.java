@@ -393,6 +393,32 @@ public final class WorkshopNode extends WorkshopSaveBase
         }
     }
 
+    void swapTanks() {
+        if (swapTankContents(inlet, outlet)) {
+            resetProgress();
+            setChanged();
+        }
+    }
+
+    static boolean swapTankContents(Tank first, Tank second) {
+        if (first == null || second == null || first == second) {
+            return false;
+        }
+        if (first.amount <= 0 && second.amount <= 0) {
+            return false;
+        }
+        if (first.amount > second.capacity || second.amount > first.capacity) {
+            return false;
+        }
+        String firstId = first.id;
+        int firstAmount = first.amount;
+        first.id = second.amount > 0 ? second.id : "";
+        first.amount = second.amount;
+        second.id = firstAmount > 0 ? firstId : "";
+        second.amount = firstAmount;
+        return true;
+    }
+
     private void servicePowerItem() {
         var stack = inventory.getItem(WorkshopInventory.POWER_ITEM_SLOT);
         if (stack.isEmpty()) return;

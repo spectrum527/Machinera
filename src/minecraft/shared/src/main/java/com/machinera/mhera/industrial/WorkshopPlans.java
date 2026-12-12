@@ -102,6 +102,9 @@ final class WorkshopPlans {
         if (kind == WorkshopKind.BLAST_FURNACE) {
             return blastFurnace(node);
         }
+        if (kind == WorkshopKind.CANNER && node.mode == 3) {
+            return cannerEnrich(node);
+        }
         for (var recipe : WorkshopRecipes.forType(kind.recipes(node.mode))) {
             var job = parsed(node, recipe);
             if (job != null) {
@@ -135,6 +138,14 @@ final class WorkshopPlans {
         }
         var cans = node.inventory.getItem(canSlot);
         var food = node.inventory.getItem(foodSlot);
+        if (hasExplicitTinCanRecipe(
+                        WorkshopRecipes.builtinForType(WorkshopRecipeRegistry.CANNER_BOTTLE),
+                        ingredient -> matches(food, ingredient))
+                || hasExplicitTinCanRecipe(
+                        WorkshopRecipes.forType(WorkshopRecipeRegistry.CANNER_BOTTLE),
+                        ingredient -> matches(food, ingredient))) {
+            return null;
+        }
         int servings = cannedServings(food);
         if (servings <= 0 || cans.getCount() < servings) {
             return null;
@@ -151,6 +162,27 @@ final class WorkshopPlans {
                         node.kind.duration,
                         0,
                         Liquid.EMPTY);
+    }
+
+    static boolean hasExplicitTinCanRecipe(List<Recipe> recipes, Predicate<Stack> foodMatches) {
+        for (var recipe : recipes) {
+            if (recipe.inputs().size() < 2) {
+                continue;
+            }
+            boolean usesTinCan = false;
+            boolean usesFood = false;
+            for (var ingredient : recipe.inputs()) {
+                if ("mhera:tin_can".equals(ingredient.id())) {
+                    usesTinCan = true;
+                } else if (foodMatches.test(ingredient)) {
+                    usesFood = true;
+                }
+            }
+            if (usesTinCan && usesFood) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static int cannedServings(ItemStack item) {
@@ -274,39 +306,96 @@ final class WorkshopPlans {
                 gas);
     }
 
+    static Recipe selectEnrichRecipe(
+            List<Recipe> recipes,
+            Predicate<Recipe> itemMatches,
+            String tankFluid,
+            int tankAmount,
+            BiPredicate<String, String> fluidMatches) {
+        if (tankAmount <= 0 || tankFluid == null || tankFluid.isEmpty()) {
+            return null;
+        }
+        Recipe partialFluidMatch = null;
+        for (var recipe : recipes) {
+            if (recipe.inputs().size() < 2 || recipe.outputs().isEmpty()) {
+                continue;
+            }
+            var requiredFluid = recipe.inputs().get(0);
+            if (!fluidMatches.test(tankFluid, requiredFluid.id())) {
+                continue;
+            }
+            if (!itemMatches.test(recipe)) {
+                continue;
+            }
+            if (tankAmount >= requiredFluid.count()) {
+                return recipe;
+            }
+            if (partialFluidMatch == null) {
+                partialFluidMatch = recipe;
+            }
+        }
+        return partialFluidMatch;
+    }
+
+    private static Job cannerEnrich(WorkshopNode node) {
+        var recipe =
+                selectEnrichRecipe(
+                        WorkshopRecipes.forType(node.kind.recipes(node.mode)),
+                        candidate -> inputs(node, candidate, 1) != null,
+                        node.inlet.id,
+                        node.inlet.amount,
+                        WorkshopThermal::matchesCanonical);
+        if (recipe == null) {
+            return null;
+        }
+        var inputs = inputs(node, recipe, 1);
+        if (inputs == null || inputs.isEmpty()) {
+            return null;
+        }
+        var requested = liquid(recipe.inputs().get(0));
+        var product = liquid(recipe.outputs().get(0));
+        if (inputs.size() == 1) {
+            var job = enrichContainer(node, recipe, inputs.get(0), requested, product);
+            if (job != null) {
+                return job;
+            }
+        }
+        int duration = recipe.value("duration");
+        return new Job(
+                recipe.id(),
+                inputs,
+                List.of(),
+                requested,
+                product,
+                duration > 0 ? duration : node.kind.duration,
+                recipe.value("minHeat"),
+                Liquid.EMPTY);
+    }
+
     private static Job parsed(WorkshopNode node, Recipe recipe) {
         var kind = node.kind;
         if (recipe.value("hardness") > node.bladeHardness()) {
             return null;
         }
-        boolean enrich = kind == WorkshopKind.CANNER && node.mode == 3;
-        var inputs = inputs(node, recipe, enrich ? 1 : 0);
+        var inputs = inputs(node, recipe, 0);
         if (inputs == null) {
             return null;
         }
-        Liquid requested = Liquid.EMPTY;
-        Liquid product = Liquid.EMPTY;
-        if (enrich) {
-            requested = liquid(recipe.inputs().get(0));
-            product = liquid(recipe.outputs().get(0));
-            var job = enrichContainer(node, recipe, inputs.get(0), requested, product);
-            if (job != null) return job;
-        } else if (kind == WorkshopKind.ORE_WASHER) {
-            requested = new Liquid("minecraft:water", recipe.value("amount"));
-        }
+        Liquid requested =
+                kind == WorkshopKind.ORE_WASHER
+                        ? new Liquid("minecraft:water", recipe.value("amount"))
+                        : Liquid.EMPTY;
         List<ItemStack> products =
-                enrich
-                        ? List.of()
-                        : recipe.outputs().stream()
-                                .map(stack -> WorkshopPlatform.stack(stack.id(), stack.count()))
-                                .toList();
+                recipe.outputs().stream()
+                        .map(stack -> WorkshopPlatform.stack(stack.id(), stack.count()))
+                        .toList();
         int duration = recipe.value("duration");
         return new Job(
                 recipe.id(),
                 inputs,
                 products,
                 requested,
-                product,
+                Liquid.EMPTY,
                 duration > 0 ? duration : kind.duration,
                 recipe.value("minHeat"),
                 Liquid.EMPTY);
@@ -323,13 +412,14 @@ final class WorkshopPlans {
         if (filled == null
                 || filled.stack().isEmpty()
                 || filled.liquid().amount() != product.amount()) return null;
+        int duration = recipe.value("duration");
         return new Job(
                 recipe.id() + "/container/" + WorkshopPlatform.itemId(vessel),
                 List.of(additive, new Input(0, 1)),
                 List.of(filled.stack()),
                 requested,
                 Liquid.EMPTY,
-                node.kind.duration,
+                duration > 0 ? duration : node.kind.duration,
                 0,
                 Liquid.EMPTY);
     }
@@ -370,7 +460,10 @@ final class WorkshopPlans {
             if (mode == 1 || mode == 3 && slot == 0)
                 return WorkshopPlatform.canSupplyContainer(item, true);
             if (mode == 2)
-                return WorkshopCells.canDrain(item, kind.outputVolume(), ignored -> true);
+                return WorkshopCells.canDrain(item, kind.outputVolume(), ignored -> true)
+                        || (item.getMaxStackSize() == 1
+                                && WorkshopCells.canDrainPartial(
+                                        item, kind.outputVolume(), ignored -> true));
         }
         int ingredient = kind == WorkshopKind.SOLID_CANNER ? 1 - slot : slot;
         if ("canner_bottle".equals(kind.recipes(mode))
@@ -490,10 +583,15 @@ final class WorkshopPlans {
         if (item.isEmpty()) {
             return null;
         }
-        var moved =
-                filling
-                        ? WorkshopPlatform.fillContainer(node.inlet, item)
-                        : WorkshopPlatform.drainWholeContainer(node.outlet, item);
+        ContainerResult moved;
+        if (filling) {
+            moved = WorkshopPlatform.fillContainer(node.inlet, item);
+        } else {
+            moved = WorkshopPlatform.drainWholeContainer(node.outlet, item);
+            if (moved == null && item.getMaxStackSize() == 1) {
+                moved = WorkshopPlatform.drainPartialContainer(node.outlet, item);
+            }
+        }
         if (moved == null || moved.stack().isEmpty()) {
             return null;
         }

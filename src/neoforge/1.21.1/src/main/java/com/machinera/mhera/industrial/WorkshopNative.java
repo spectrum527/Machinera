@@ -356,6 +356,40 @@ final class WorkshopNative {
                 : new ContainerResult(handler.getContainer(), contents);
     }
 
+    static ContainerResult drainPartialContainer(WorkshopNode.Tank tank, ItemStack item) {
+        int space = tank.capacity - tank.amount;
+        if (space <= 0) return null;
+        var handler = item.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
+        if (handler == null) return null;
+        for (int slot = 0; slot < handler.getTanks(); slot++) {
+            var stored = handler.getFluidInTank(slot);
+            if (stored.isEmpty() || !stored.getComponentsPatch().isEmpty()) {
+                continue;
+            }
+            String id = WorkshopPlatform.fluidId(stored);
+            if (!tank.id.isEmpty() && !tank.id.equals(id)) {
+                continue;
+            }
+            int requested = Math.min(space, stored.getAmount());
+            if (requested <= 0) {
+                continue;
+            }
+            var drained =
+                    handler.drain(
+                            WorkshopPlatform.fluid(id, requested),
+                            IFluidHandler.FluidAction.EXECUTE);
+            if (!drained.isEmpty()
+                    && drained.getComponentsPatch().isEmpty()
+                    && drained.getAmount() > 0
+                    && drained.getAmount() <= space
+                    && WorkshopPlatform.fluidId(drained).equals(id)) {
+                return new ContainerResult(
+                        handler.getContainer(), new Liquid(id, drained.getAmount()));
+            }
+        }
+        return null;
+    }
+
     static boolean interact(
             WorkshopNode node, Player player, InteractionHand hand, Direction side) {
         var access = new WorkshopFluidPort(node, side);

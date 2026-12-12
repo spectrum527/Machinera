@@ -388,6 +388,37 @@ final class WorkshopNative {
         }
     }
 
+    static ContainerResult drainPartialContainer(WorkshopNode.Tank tank, ItemStack item) {
+        int space = tank.capacity - tank.amount;
+        if (space <= 0) return null;
+        var scratch = new net.minecraft.world.SimpleContainer(item.copyWithCount(1));
+        var access = ItemAccess.forHandlerIndex(VanillaContainerWrapper.of(scratch), 0);
+        var handler = access.getCapability(Capabilities.Fluid.ITEM);
+        if (handler == null) return null;
+        for (int slot = 0; slot < handler.size(); slot++) {
+            var resource = handler.getResource(slot);
+            if (resource.isEmpty() || !resource.getComponentsPatch().isEmpty()) {
+                continue;
+            }
+            String id = WorkshopPlatform.fluidId(resource.toStack(1));
+            if (!tank.id.isEmpty() && !tank.id.equals(id)) {
+                continue;
+            }
+            int requested = Math.min(space, handler.getAmountAsInt(slot));
+            if (requested <= 0) {
+                continue;
+            }
+            try (var transaction = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
+                int drained = handler.extract(resource, requested, transaction);
+                if (drained <= 0 || drained > space) {
+                    continue;
+                }
+                return new ContainerResult(scratch.getItem(0).copy(), new Liquid(id, drained));
+            }
+        }
+        return null;
+    }
+
     static boolean interact(
             WorkshopNode node, Player player, InteractionHand hand, Direction side) {
         var access = new WorkshopFluidPort(node, side);

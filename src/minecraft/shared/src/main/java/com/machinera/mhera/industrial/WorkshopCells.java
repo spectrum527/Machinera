@@ -20,6 +20,12 @@ final class WorkshopCells {
         return moved != null && accepts.test(moved.liquid().id());
     }
 
+    static boolean canDrainPartial(ItemStack stack, int capacity, Predicate<String> accepts) {
+        if (stack.isEmpty() || capacity <= 0) return false;
+        var moved = WorkshopPlatform.drainPartialContainer(new WorkshopNode.Tank(capacity), stack);
+        return moved != null && accepts.test(moved.liquid().id());
+    }
+
     static WorkshopPlans.ContainerResult measure(ItemStack stack, String fluid) {
         return measure(stack, fluid::equals);
     }

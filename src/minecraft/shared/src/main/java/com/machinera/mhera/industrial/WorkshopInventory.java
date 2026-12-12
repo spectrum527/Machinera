@@ -181,7 +181,12 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         return slot == 0
                 ? WorkshopPlatform.canSupplyContainer(stack, true)
                 : WorkshopCells.canDrain(
-                        stack, WorkshopKind.FLUID_BOTTLER.inputVolume(), ignored -> true);
+                                stack, WorkshopKind.FLUID_BOTTLER.inputVolume(), ignored -> true)
+                        || (stack.getMaxStackSize() == 1
+                                && WorkshopCells.canDrainPartial(
+                                        stack,
+                                        WorkshopKind.FLUID_BOTTLER.inputVolume(),
+                                        ignored -> true));
     }
 
     static boolean acceptsFluidFuel(WorkshopKind kind, ItemStack stack) {
