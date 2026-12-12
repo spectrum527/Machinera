@@ -68,7 +68,7 @@
           "type": "bullets",
           "items": [
             "The generator will not consume a new fuel item if fewer than 10 EU of space remain in its 4,000 EU buffer, though an item already burning continues until its timer expires.",
-            "Connect a §<link;mhera:batbox#overview;BatBox> downstream so a full piece of coal can offload all 4,000 EU without capping the internal buffer.",
+            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so a full piece of coal can offload all 4,000 EU without capping the internal buffer.",
             "Hoppers and pipes can insert fuel or empty batteries, and extract spent §<item;mhera:empty_fuel_can> containers or fully charged batteries."
           ]
         }

@@ -2,13 +2,14 @@
   "id": "cesu_chargepad",
   "category": "energy_storage",
   "order": 60,
-  "title": "Charge Pad (CESU)",
+  "title": "MV Charge Pad",
   "summary": "Tier 2 (MV) floor-mounted storage block (300,000 EU, 128 EU/p) that recharges gear carried by players standing on top.",
   "icon": "mhera:cesu_chargepad",
   "tags": [
     "cesu_chargepad",
     "chargepad",
     "storage",
+    "mv",
     "cesu",
     "eu"
   ],
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cesu_chargepad> combines a full §<link;mhera:cesu#overview;CESU> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 2 tools, Adv. BatPacks, and Drills across their main inventory, armor slots, offhand, and Curios back slot."
+          "text": "The §<item;mhera:cesu_chargepad> combines a full §<link;mhera:cesu#overview;MV Storage Unit> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 2 tools, Adv. BatPacks, and Drills across their main inventory, armor slots, offhand, and Curios back slot."
         },
         {
           "type": "table",
@@ -46,6 +47,10 @@
             [
               "Grid and GUI features",
               "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:mv_transformer#overview;MV-Transformer>"
             ]
           ]
         }
@@ -58,7 +63,7 @@
         {
           "type": "recipe",
           "item": "mhera:cesu_chargepad",
-          "title": "Charge Pad (CESU) crafting recipe"
+          "title": "MV Charge Pad crafting recipe"
         },
         {
           "type": "bullets",

@@ -2,50 +2,49 @@
   "id": "mfsu",
   "category": "energy_storage",
   "order": 40,
-  "title": "MFSU",
-  "summary": "Top-tier EV storage block holding 40,000,000 EU at 2,048 EU/p, plus the 10,000,000 EU Classic MFSU.",
+  "title": "EV Storage Unit",
+  "summary": "Tier 4 (EV) storage unit holding 40,000,000 EU at 2,048 EU/p.",
   "icon": "mhera:mfsu",
   "tags": [
     "mfsu",
-    "classic_mfsu",
     "storage",
     "ev",
-    "hv",
     "lapotron"
   ],
   "item_bindings": [
-    "mhera:mfsu",
-    "mhera:classic_mfsu"
+    "mhera:mfsu"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and variant comparison",
+      "title": "Overview and specifications",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mfsu> is the highest-capacity Tier 4 (EV) storage unit, built for nuclear reactors, UU-Matter lines, §<link;mhera:lapotron_crystal#overview;Lapotron Crystals>, and QuantumSuit armor. A separate §<item;mhera:classic_mfsu> crafted from a Classic MFE provides traditional Tier 3 (512 EU/p, 10,000,000 EU) specifications."
+          "text": "The §<item;mhera:mfsu> is the highest-capacity Tier 4 (EV) storage unit, built for nuclear reactors, UU-Matter lines, §<link;mhera:lapotron_crystal#overview;Lapotron Crystals>, and QuantumSuit armor."
         },
         {
           "type": "table",
           "headers": [
-            "Block variant",
-            "Tier and packet limit",
-            "Storage capacity",
-            "Charge/discharge slots"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "MFSU (mhera:mfsu)",
-              "Tier 4 (EV), 2,048 EU/p",
-              "40,000,000 EU",
+              "Voltage tier and packet limit",
+              "Tier 4 (EV), up to 2,048 EU/p in and out"
+            ],
+            [
+              "Storage capacity",
+              "40,000,000 EU (retains 80% of stored EU when dismantled by default)"
+            ],
+            [
+              "Charge and discharge slots",
               "Tier 1 to 4 items"
             ],
             [
-              "Classic MFSU (mhera:classic_mfsu)",
-              "Tier 3 (HV), 512 EU/p",
-              "10,000,000 EU",
-              "Tier 1 to 3 items"
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:ev_transformer#overview;EV-Transformer>"
             ]
           ]
         }
@@ -58,17 +57,13 @@
         {
           "type": "recipe",
           "item": "mhera:mfsu",
-          "title": "MFSU crafting recipe"
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:classic_mfsu",
-          "title": "Classic MFSU crafting recipe"
+          "title": "EV Storage Unit crafting recipe"
         },
         {
           "type": "bullets",
           "items": [
-            "Connect the 2,048 EU/p dotted output face of a standard MFSU using §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> or §<link;mhera:iron_cable#overview;3x Ins. HV Cable>.",
+            "The dotted front face supplies power. The other five faces accept input. The unit supports all 7 redstone modes.",
+            "Connect the 2,048 EU/p dotted output face of an EV Storage Unit using §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> or §<link;mhera:iron_cable#overview;3x Ins. HV Cable>.",
             "Step output down through an §<link;mhera:hv_transformer#overview;HV-Transformer> cascade before connecting lower-tier machines, or equip machines with §<link;mhera:transformer_upgrade#overview;Transformer Upgrades>."
           ]
         }

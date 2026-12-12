@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:re_battery>是基础低压可循环充电电池，作为发电机与储电箱的核心组件，也用于组装钻头与电动扳手。"
+          "text": "§<item;mhera:re_battery>是基础低压可循环充电电池，作为发电机与低压储电箱的核心组件，也用于组装钻头与电动扳手。"
         },
         {
           "type": "table",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:batbox#overview;储电箱>"
+              "§<link;mhera:batbox#overview;低压储电箱>"
             ]
           ]
         },

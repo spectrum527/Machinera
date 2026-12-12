@@ -32,7 +32,7 @@
           "rows": [
             [
               "供电耦合方式",
-              "正面紧邻§<link;mhera:batbox#overview;储电箱>、§<link;mhera:cesu#overview;CESU储电箱>、§<link;mhera:mfe#overview;MFE储电箱>或§<link;mhera:mfsu#overview;MFSU储电箱>直接读写 EU"
+              "正面紧邻§<link;mhera:batbox#overview;低压储电箱>、§<link;mhera:cesu#overview;中压储电箱>、§<link;mhera:mfe#overview;高压储电箱>或§<link;mhera:mfsu#overview;超高压储电箱>直接读写 EU"
             ],
             [
               "充能模式（模式 0）",

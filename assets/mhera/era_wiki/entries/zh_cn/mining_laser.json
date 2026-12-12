@@ -110,7 +110,7 @@
         {
           "type": "bullets",
           "items": [
-            "需使用 Tier 3 及以上设备（§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>）充电。",
+            "需使用 Tier 3 及以上设备（§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>）充电。",
             "水平模式要求准星朝向接近地平线（视线纵向分量绝对值不超过 0.5），否则屏幕提示调整角度且不扣电。"
           ]
         }

@@ -15,10 +15,11 @@ final class ElectricalTooltipCatalogTest {
         assertEntry("mhera:generator", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
         assertEntry("mhera:batbox", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
         assertEntry("mhera:cesu", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
-        assertEntry("mhera:classic_mfe", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
         assertEntry("mhera:mfe", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
-        assertEntry("mhera:classic_mfsu", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
         assertEntry("mhera:mfsu", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
+        assertEntry("mhera:batbox_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
+        assertEntry("mhera:cesu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
+        assertEntry("mhera:mfe_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
         assertEntry("mhera:mfsu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
         assertEntry("mhera:centrifuge", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
         assertEntry("mhera:kinetic_generator", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
@@ -65,7 +66,9 @@ final class ElectricalTooltipCatalogTest {
         assertNull(ElectricalTooltipCatalog.lookup("mhera:trade_o_mat"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:item_buffer"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:wind_kinetic_generator"));
-        assertEquals(83, ElectricalTooltipCatalog.all().size());
+        assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfe"));
+        assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfsu"));
+        assertEquals(81, ElectricalTooltipCatalog.all().size());
     }
 
     private static void assertEntry(String id, String expectedKey, String... expectedArgs) {

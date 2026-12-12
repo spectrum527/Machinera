@@ -71,7 +71,7 @@
           "type": "bullets",
           "items": [
             "每件在位纳米甲承担总伤害的 1/4 份额；若某件电量不足以全额支付当次费用，则按实际支付比例部分减伤。",
-            "需在§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或对应等级充电座上充电。"
+            "需在§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或对应等级充电座上充电。"
           ]
         }
       ]

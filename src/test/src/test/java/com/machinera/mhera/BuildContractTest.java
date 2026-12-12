@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.machinera.mhera.content.PowerGrid;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.File;
@@ -203,6 +204,7 @@ class BuildContractTest {
                     assertNotNull(translation, platform.target() + ": " + language);
                     try (var stream = jar.getInputStream(translation)) {
                         var locale = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                        assertStorageNames(locale, language);
                         String brandName = language.equals("zh_cn") ? "机电纪元" : "Machinera";
                         assertTrue(
                                 locale.contains("\"itemGroup.mhera\": \"" + brandName + "\""),
@@ -224,6 +226,26 @@ class BuildContractTest {
                 }
             }
         }
+    }
+
+    private static void assertStorageNames(String locale, String language) {
+        boolean chinese = language.equals("zh_cn");
+        var tiers = chinese ? List.of("低压", "中压", "高压", "超高压") : List.of("LV", "MV", "HV", "EV");
+        for (String id : List.of("batbox", "cesu", "mfe", "mfsu")) {
+            String tier = tiers.get(PowerGrid.storage(id).tier() - 1);
+            String unit = tier + (chinese ? "储电箱" : " Storage Unit");
+            String pad = tier + (chinese ? "充电座" : " Charge Pad");
+            for (String prefix : List.of("block.mhera.", "item.mhera.")) {
+                String key = prefix + id;
+                assertTrue(
+                        locale.contains("\"%s\": \"%s\"".formatted(key, unit)),
+                        language + " " + key);
+                assertTrue(
+                        locale.contains("\"%s_chargepad\": \"%s\"".formatted(key, pad)),
+                        language + " " + key + "_chargepad");
+            }
+        }
+        assertFalse(locale.contains("classic_mfe") || locale.contains("classic_mfsu"), language);
     }
 
     @Test

@@ -226,7 +226,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     # Power, nuclear, transformers, teleporter & trading
     "nuclear_reactor", "reactor_chamber", "solar_generator", "water_generator", "geo_generator",
     "rt_generator", "creative_generator", "lv_transformer", "mv_transformer", "hv_transformer", "ev_transformer",
-    "classic_mfe", "classic_mfsu", "wind_generator", "rci_lzh", "rci_rsh", "trade_o_mat", "energy_o_mat",
+    "wind_generator", "rci_lzh", "rci_rsh", "trade_o_mat", "energy_o_mat",
     "teleporter", "tesla_coil", "magnetizer", "reactor_vessel", "reactor_redstone_port",
     "reactor_fluid_port", "reactor_access_hatch", "nuke", "classic_nuke",
     # Storage boxes & personal safe

@@ -37,25 +37,25 @@
               "Tier 1 (Low)",
               "LV",
               "32",
-              "BatBox, Macerator, Extractor, Electric Furnace"
+              "LV Storage Unit, Macerator, Extractor, Electric Furnace"
             ],
             [
               "Tier 2 (Medium)",
               "MV",
               "128",
-              "CESU, Ore Washing Plant, Thermal Centrifuge"
+              "MV Storage Unit, Induction Furnace, Thermal Centrifuge"
             ],
             [
               "Tier 3 (High)",
               "HV",
               "512",
-              "MFE, Kinetic Generator"
+              "HV Storage Unit, Kinetic Generator"
             ],
             [
               "Tier 4 (Extreme)",
               "EV",
               "2,048",
-              "MFSU, Matter Fabricator, Replicator"
+              "EV Storage Unit, Matter Fabricator, Replicator"
             ],
             [
               "Tier 5 (IV)",
@@ -69,14 +69,14 @@
           "type": "callout",
           "style": "danger",
           "title": "Overvoltage and cable meltdown",
-          "text": "Sending a packet more than 1 EU above a cable's rating destroys the cable. Delivering a packet above a machine's voltage limit causes a 2.5-strength explosion. Step high voltage down through an §<link;mhera:lv_transformer#overview;LV-Transformer> or higher transformer, or install §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> inside the machine."
+          "text": "Sending a packet more than 1 EU above a cable's rating destroys the cable. Delivering a packet above a machine's voltage limit causes a 2.5-strength explosion. Storage units and charge pads accept the output of a matching transformer in step-down mode. In step-up mode, the front face outputs one tier higher. For an MV supply feeding an LV machine, use an §<link;mhera:lv_transformer#overview;LV-Transformer> or install §<link;mhera:transformer_upgrade#overview;Transformer Upgrades> inside the machine."
         },
         {
           "type": "image",
           "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
           "width": 240,
           "height": 84,
-          "caption": "Typical EU layout: generators feed storage and transformers before reaching machines"
+          "caption": "An LV-Transformer steps down MV power for an LV Storage Unit that feeds an LV machine."
         }
       ]
     },
@@ -106,7 +106,7 @@
           "type": "bullets",
           "items": [
             "Mine iron, copper, and tin, tap Rubber Trees, craft a Forge Hammer and Cutter, then build an §<item;mhera:re_battery>, an §<link;mhera:iron_furnace#overview;Iron Furnace>, and your first §<link;mhera:generator#overview;Generator>.",
-            "Wire the Generator through §<link;mhera:copper_cable#overview;Insulated Copper Cable> into a §<link;mhera:batbox#overview;BatBox>, then power a §<link;mhera:macerator#overview;Macerator> for double ore crushing and an §<link;mhera:extractor#overview;Extractor> for triple rubber yield.",
+            "Wire the Generator through §<link;mhera:copper_cable#overview;Insulated Copper Cable> into an §<link;mhera:batbox#overview;LV Storage Unit>, then power a §<link;mhera:macerator#overview;Macerator> for double ore crushing and an §<link;mhera:extractor#overview;Extractor> for triple rubber yield.",
             "Mix crushed copper and tin into Bronze Dust, craft a Wrench, and add an §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:compressor#overview;Compressor>, and §<link;mhera:metal_former#overview;Metal Former> to replace manual plate and cable crafting.",
             "Scale power with a §<link;mhera:geo_generator#overview;Geothermal Generator> or §<link;mhera:kinetic_generator#overview;Kinetic Generator>, automate routing with §<link;mhera:bronze_item_pipes#overview;item pipes> and §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrades>, and advance toward §<link;mhera:nuclear_reactor#overview;nuclear reactors> and §<link;mhera:matter_generator#overview;UU-Matter production>."
           ]

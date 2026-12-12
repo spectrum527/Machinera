@@ -57,7 +57,7 @@
 | 38 | `mhera:bronze_leggings` | 物品 | 腿部防护 |
 | 39 | `mhera:bronze_boots` | 物品 | 足部防护 |
 
-基础链路：无电制橡胶、板材和导线 → 电池与发电机 → 线缆及 BatBox → 打粉、熔炼、提取和压缩 → 基础青铜工具与护甲。完整内容清单见 [候选清单](mvp-candidates.md) 与 [玩家指南](first-playable.md)。
+基础链路：无电制橡胶、板材和导线 → 电池与发电机 → 线缆及低压储电箱 → 打粉、熔炼、提取和压缩 → 基础青铜工具与护甲。完整内容清单见 [候选清单](mvp-candidates.md) 与 [玩家指南](first-playable.md)。
 
 ## 架构边界与不做什么
 

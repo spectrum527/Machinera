@@ -32,7 +32,7 @@
           "rows": [
             [
               "Power coupling",
-              "Front face directly touches a §<link;mhera:batbox#overview;BatBox>, §<link;mhera:cesu#overview;CESU>, §<link;mhera:mfe#overview;MFE>, or §<link;mhera:mfsu#overview;MFSU>"
+              "Front face directly touches an §<link;mhera:batbox#overview;LV Storage Unit>, §<link;mhera:cesu#overview;MV Storage Unit>, §<link;mhera:mfe#overview;HV Storage Unit>, or §<link;mhera:mfsu#overview;EV Storage Unit>"
             ],
             [
               "Charge mode (Mode 0)",

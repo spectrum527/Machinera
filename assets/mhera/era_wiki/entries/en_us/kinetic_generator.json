@@ -65,7 +65,7 @@
           "type": "callout",
           "style": "warning",
           "title": "HV output precautions",
-          "text": "Because the Kinetic Generator can emit packets up to 512 EU/p from its 10,000 EU buffer, wire it with §<link;mhera:gold_cable#overview;2x Ins. Gold Cable> or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> into an §<link;mhera:mfe#overview;MFE> or §<link;mhera:mv_transformer#overview;MV-Transformer> before feeding LV or MV machines."
+          "text": "Because the Kinetic Generator can emit packets up to 512 EU/p from its 10,000 EU buffer, wire it with §<link;mhera:gold_cable#overview;2x Ins. Gold Cable> or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> to an §<link;mhera:mfe#overview;HV Storage Unit>. Use an §<link;mhera:mv_transformer#overview;MV-Transformer> to step down to MV, followed by an §<link;mhera:lv_transformer#overview;LV-Transformer> for LV machines."
         },
         {
           "type": "bullets",

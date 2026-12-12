@@ -2,7 +2,7 @@
   "id": "cesu",
   "category": "energy_storage",
   "order": 20,
-  "title": "CESU",
+  "title": "MV Storage Unit",
   "summary": "Tier 2 (MV) bronze-tier storage block holding 300,000 EU at 128 EU/p.",
   "icon": "mhera:cesu",
   "tags": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cesu> is the Tier 2 (MV) energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power MV processors such as the Ore Washing Plant and Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
+          "text": "The §<item;mhera:cesu> is the Tier 2 (MV) energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power MV machines such as the Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
         },
         {
           "type": "table",
@@ -46,6 +46,10 @@
             [
               "Redstone and comparator",
               "Supports all 7 storage redstone modes and analog comparator readings"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:mv_transformer#overview;MV-Transformer>"
             ]
           ]
         }
@@ -58,7 +62,7 @@
         {
           "type": "recipe",
           "item": "mhera:cesu",
-          "title": "CESU crafting recipe"
+          "title": "MV Storage Unit crafting recipe"
         },
         {
           "type": "callout",

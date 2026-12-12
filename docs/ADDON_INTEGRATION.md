@@ -188,7 +188,7 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
 - **电动物品（`com.machinera.mhera.power.EuItem` & `EuItems`）**：
   - 强前置附属可直接让物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
   - 可选软联动模组无需让 `Item` 直接 `implements EuItem`，可在隔离的兼容桥接类中调用 `EuItems.registerAdapter(Item, EuItem)` 注册外部适配器（测试清理可调用 `EuItems.unregisterAdapter(Item)`），运行时统一由 `EuItems.resolve(ItemStack)` 解析（直连实现优先，未实现时回退至注册表）。
-  - 两种方式均自动接入 BatBox/CESU/MFE/MFSU、充电板、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
+  - 两种方式均自动接入各档储电箱、充电座、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
   - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`registerAdapter`、`unregisterAdapter`、`resolve`、`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
 - **跨模组动力套装（`com.machinera.mhera.equipment.ArmorEffects`）**：
   - 护甲物品实现 `ArmorEffects.SuitPiece`（`suitTier(ItemStack)` 返回 `SuitTier.HAZMAT` / `NANO` / `QUANTUM`，`suitSlot(ItemStack)` 返回对应 `EquipmentSlot`），即可与机电纪元及其它生态附属护甲任意混穿触发完整套装效果。
@@ -295,7 +295,7 @@ public class ExampleThermalMachineBE extends BlockEntity
      }
      ```
 2. **外部电动物品适配器（`EuItems.registerAdapter`）**
-   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入 BatBox/CESU/MFE/MFSU、充电板、机器充放电槽、电池互充与电动扳手扣 EU。
+   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入各档储电箱、充电座、机器充放电槽、电池互充与电动扳手扣 EU。
 3. **动态条件工坊配方过滤与缓存刷新（`WorkshopRecipeRegistry.registerFilter` + `invalidateCache`）**
    - 注册基于配置布尔开关的动态过滤器，并在配置重载（`/reload` 或配置变更回调）时调用 `WorkshopRecipeRegistry.invalidateCache()`，立即同步更新机器执行与 JEI/EMI 显示。
 

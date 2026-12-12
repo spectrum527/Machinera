@@ -2,13 +2,14 @@
   "id": "mfe_chargepad",
   "category": "energy_storage",
   "order": 70,
-  "title": "Charge Pad (MFE)",
+  "title": "HV Charge Pad",
   "summary": "Tier 3 (HV) floor-mounted storage block (4,000,000 EU, 512 EU/p) that recharges gear carried by players standing on top.",
   "icon": "mhera:mfe_chargepad",
   "tags": [
     "mfe_chargepad",
     "chargepad",
     "storage",
+    "hv",
     "mfe",
     "eu"
   ],
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mfe_chargepad> combines a full §<link;mhera:mfe#overview;MFE> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 3 gear, NanoSuit armor, and Mining Lasers across their main inventory, armor slots, offhand, and Curios back slot."
+          "text": "The §<item;mhera:mfe_chargepad> combines a full §<link;mhera:mfe#overview;HV Storage Unit> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 3 gear, NanoSuit armor, and Mining Lasers across their main inventory, armor slots, offhand, and Curios back slot."
         },
         {
           "type": "table",
@@ -46,6 +47,10 @@
             [
               "Grid and GUI features",
               "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:hv_transformer#overview;HV-Transformer>"
             ]
           ]
         }
@@ -58,7 +63,7 @@
         {
           "type": "recipe",
           "item": "mhera:mfe_chargepad",
-          "title": "Charge Pad (MFE) crafting recipe"
+          "title": "HV Charge Pad crafting recipe"
         },
         {
           "type": "bullets",

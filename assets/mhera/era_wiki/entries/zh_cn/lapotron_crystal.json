@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lapotron_crystal>是结合能量水晶、青金石板与高级电路板的 4 级高压储能核心，用于制造 MFSU 储电箱与量子护甲。"
+          "text": "§<item;mhera:lapotron_crystal>是结合能量水晶、青金石板与高级电路板的 4 级超高压储能核心，用于制造超高压储电箱与量子护甲。"
         },
         {
           "type": "table",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:mfsu#overview;MFSU储电箱>"
+              "§<link;mhera:mfsu#overview;超高压储电箱>"
             ]
           ]
         },

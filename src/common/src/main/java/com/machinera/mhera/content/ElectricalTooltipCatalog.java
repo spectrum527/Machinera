@@ -84,8 +84,6 @@ public final class ElectricalTooltipCatalog {
         machine(map, "cesu_chargepad", PowerGrid.storage("cesu").tier());
         machine(map, "mfe_chargepad", PowerGrid.storage("mfe").tier());
         machine(map, "mfsu_chargepad", PowerGrid.storage("mfsu").tier());
-        machine(map, "classic_mfe", 2);
-        machine(map, "classic_mfsu", 3);
 
         // Generators & nuclear reactors
         machine(map, "solar_generator", 1);

@@ -30,7 +30,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iron_cable> and its insulated variants carry Tier 4 (EV) packets up to 2,048 EU/p at 0.8 EU loss per block. They are used for short EV jumpers around §<link;mhera:mfsu#overview;MFSUs> and transformers, and as ingredients in EV-Transformers and control cables."
+          "text": "§<item;mhera:iron_cable> and its insulated variants carry Tier 4 (EV) packets up to 2,048 EU/p at 0.8 EU loss per block. They are used for short EV jumpers around §<link;mhera:mfsu#overview;EV Storage Units> and transformers, and as ingredients in EV-Transformers and control cables."
         },
         {
           "type": "table",

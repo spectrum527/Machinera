@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "充电等级为 Tier 3，需放入§<link;mhera:mfe#overview;MFE储电箱>、§<link;mhera:mfsu#overview;MFSU储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
-            "普通储电箱、CESU 与低等级电池背包无法为铱钻头充电。"
+            "充电等级为 Tier 3，需放入§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
+            "低压储电箱、中压储电箱和低等级电池背包无法为铱钻头充电。"
           ]
         }
       ]

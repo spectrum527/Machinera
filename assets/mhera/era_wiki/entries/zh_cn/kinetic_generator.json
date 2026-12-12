@@ -66,7 +66,7 @@
           "type": "callout",
           "style": "warning",
           "title": "高压输出降压提示",
-          "text": "动能发电机属于 3 级（512 EU/p）电源。内置缓存积攒超过低压或中压上限后若直接连通普通机器，会因单包过压引发烧线或爆炸；请使用 §<link;mhera:gold_cable#overview;2x绝缘金质导线> 或 §<link;mhera:glass_fibre_cable#overview;玻璃纤维导线> 先接入 §<link;mhera:mfe#overview;MFE储电箱> 或 §<link;mhera:mv_transformer#overview;中压变压器> 降压。"
+          "text": "动能发电机属于 3 级（512 EU/p）电源。内置缓存积攒超过低压或中压上限后若直接连通普通机器，会因单包过压引发烧线或爆炸；请使用 §<link;mhera:gold_cable#overview;2x绝缘金质导线> 或 §<link;mhera:glass_fibre_cable#overview;玻璃纤维导线> 接入 §<link;mhera:mfe#overview;高压储电箱> 储电。向中压机器供电前，用 §<link;mhera:mv_transformer#overview;中压变压器> 降压。向低压机器供电还需再接一台 §<link;mhera:lv_transformer#overview;低压变压器>。"
         },
         {
           "type": "bullets",

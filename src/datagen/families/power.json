@@ -100,14 +100,6 @@
       "facing": "six",
       "active": true
     },
-    "classic_mfe": {
-      "facing": "six",
-      "active": true
-    },
-    "classic_mfsu": {
-      "facing": "six",
-      "active": true
-    },
     "wind_generator": {
       "facing": "six",
       "active": true

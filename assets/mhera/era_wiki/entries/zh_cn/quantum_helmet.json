@@ -71,7 +71,7 @@
           "type": "bullets",
           "items": [
             "同时穿戴全套四件量子护甲且每件均有电时，暗处视野自动增亮（不占用原版夜视药水状态），且玩家方块挖掘速度乘以 1.4 倍。",
-            "需使用§<link;mhera:mfsu#overview;MFSU储电箱>、MFSU 充电座或§<item;mhera:charging_lapotron_crystal>补充电量。"
+            "需使用§<link;mhera:mfsu#overview;超高压储电箱>、超高压充电座或§<item;mhera:charging_lapotron_crystal>补充电量。"
           ]
         }
       ]

@@ -2,13 +2,14 @@
   "id": "mfsu_chargepad",
   "category": "energy_storage",
   "order": 80,
-  "title": "Charge Pad (MFSU)",
+  "title": "EV Charge Pad",
   "summary": "Tier 4 (EV) floor-mounted storage block (40,000,000 EU, 2,048 EU/p) that recharges gear carried by players standing on top.",
   "icon": "mhera:mfsu_chargepad",
   "tags": [
     "mfsu_chargepad",
     "chargepad",
     "storage",
+    "ev",
     "mfsu",
     "eu"
   ],
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mfsu_chargepad> combines a full §<link;mhera:mfsu#overview;MFSU> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 4 gear, QuantumSuit armor, and Lapotron Crystals across their main inventory, armor slots, offhand, and Curios back slot."
+          "text": "The §<item;mhera:mfsu_chargepad> combines a full §<link;mhera:mfsu#overview;EV Storage Unit> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 4 gear, QuantumSuit armor, and Lapotron Crystals across their main inventory, armor slots, offhand, and Curios back slot."
         },
         {
           "type": "table",
@@ -46,6 +47,10 @@
             [
               "Grid and GUI features",
               "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
+            ],
+            [
+              "Matching transformer",
+              "Connect to the step-down output of an §<link;mhera:ev_transformer#overview;EV-Transformer>"
             ]
           ]
         }
@@ -58,7 +63,7 @@
         {
           "type": "recipe",
           "item": "mhera:mfsu_chargepad",
-          "title": "Charge Pad (MFSU) crafting recipe"
+          "title": "EV Charge Pad crafting recipe"
         },
         {
           "type": "bullets",

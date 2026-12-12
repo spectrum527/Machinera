@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:energy_crystal>是由 9 份能量水晶粉在压缩机中压制成型的高压储能晶体，用于合成 MFE 储电箱与纳米护甲，以及采矿镭射枪和铱钻头。"
+          "text": "§<item;mhera:energy_crystal>是由 9 份能量水晶粉在压缩机中压制成型的高压储能晶体，用于合成高压储电箱与纳米护甲，以及采矿镭射枪和铱钻头。"
         },
         {
           "type": "table",
@@ -47,7 +47,7 @@
             ],
             [
               "最低充电设备",
-              "§<link;mhera:mfe#overview;MFE储电箱>"
+              "§<link;mhera:mfe#overview;高压储电箱>"
             ]
           ]
         },

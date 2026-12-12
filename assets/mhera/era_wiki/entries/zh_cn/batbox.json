@@ -2,7 +2,7 @@
   "id": "batbox",
   "category": "energy_storage",
   "order": 10,
-  "title": "储电箱",
+  "title": "低压储电箱",
   "summary": "容量 40,000 EU、单包 32 EU/p 的 1 级（LV）基础蓄电方块。",
   "icon": "mhera:batbox",
   "tags": [
@@ -10,7 +10,7 @@
     "storage",
     "lv",
     "redstone",
-    "储电箱",
+    "低压储电箱",
     "蓄电",
     "低压"
   ],
@@ -48,6 +48,10 @@
             [
               "比较器模拟信号",
               "按存电比例输出 `floor(15 × 当前电量 / 40,000)`"
+            ],
+            [
+              "同档变压器",
+              "可接 §<link;mhera:lv_transformer#overview;低压变压器> 的降压输出端"
             ]
           ]
         }
@@ -60,7 +64,7 @@
         {
           "type": "recipe",
           "item": "mhera:batbox",
-          "title": "储电箱合成配方"
+          "title": "低压储电箱合成配方"
         },
         {
           "type": "paragraph",
