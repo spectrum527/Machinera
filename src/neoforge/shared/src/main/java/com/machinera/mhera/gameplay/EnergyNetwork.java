@@ -53,7 +53,7 @@ public final class EnergyNetwork {
     private static ConfigFacade config;
 
     private final Map<Position, WorldPowerPort> machines = new LinkedHashMap<>();
-    private final Map<Position, List<Route>> routes = new HashMap<>();
+    private final Map<Position, List<CachedRoute>> routes = new HashMap<>();
     private final Map<Position, Long> energizedDetectors = new HashMap<>();
     private final Set<net.minecraft.world.level.ChunkPos> trackedChunks = new HashSet<>();
     private boolean dirty = true;
@@ -239,7 +239,8 @@ public final class EnergyNetwork {
         double initialBudget = budget;
         int offset = level.getRandom().nextInt(destinations.size());
         for (int i = 0; i < destinations.size() && budget > 0; i++) {
-            var route = destinations.get((i + offset) % destinations.size());
+            var cached = destinations.get((i + offset) % destinations.size());
+            var route = cached.route();
             var sink = machines.get(route.sink());
             if (sink != null && activeForNetwork(sink, level)) {
                 double debit =
@@ -248,8 +249,8 @@ public final class EnergyNetwork {
                     source.machine().draw(debit);
                     budget -= debit;
                     double loss = round.roundLoss ? Math.floor(route.rawLoss()) : route.rawLoss();
-                    record(level, source, route, sink, debit, debit - loss);
-                    afterTransfer(level, route, sink, initialBudget, debit, loss, round);
+                    record(level, source, cached, sink, debit, debit - loss);
+                    afterTransfer(level, cached, sink, initialBudget, debit, loss, round);
                     if (dirty) {
                         return true;
                     }
@@ -262,7 +263,7 @@ public final class EnergyNetwork {
     private static void record(
             ServerLevel level,
             Source source,
-            Route route,
+            CachedRoute cached,
             WorldPowerPort sink,
             double sent,
             double received) {
@@ -274,43 +275,48 @@ public final class EnergyNetwork {
                 sent,
                 received,
                 source.offer());
-        for (var cable : route.conductors()) {
-            MeterSampling.conductor(level, blockPos(cable), received, source.offer());
+        for (var pos : cached.conductorPositions()) {
+            MeterSampling.conductor(level, pos, received, source.offer());
         }
     }
 
     private void afterTransfer(
             ServerLevel level,
-            Route route,
+            CachedRoute cached,
             WorldPowerPort sink,
             double packetVoltage,
             double debit,
             double loss,
             Round round) {
-        for (var conductor : route.conductors()) {
-            BlockPos pos = blockPos(conductor);
-            if (level.getBlockState(pos).getBlock() instanceof CableBlock cable) {
-                if (cable.exposed) round.shocks.record(pos, debit - loss);
-                if (cable.detector()) {
-                    energizedDetectors.put(conductor, level.getGameTime());
-                }
-                if (round.meltdown && debit > cable.packetLimit() + 1) {
-                    level.destroyBlock(pos, false);
+        double delivered = debit - loss;
+        if (!cached.exposedCables().isEmpty()) {
+            for (var pos : cached.exposedCables()) {
+                round.shocks.record(pos, delivered);
+            }
+        }
+        if (!cached.detectorCables().isEmpty()) {
+            long now = level.getGameTime();
+            for (var detector : cached.detectorCables()) {
+                energizedDetectors.put(detector, now);
+            }
+        }
+        if (round.meltdown && debit > cached.minCableLimit() + 1) {
+            for (var cable : cached.cableLimits()) {
+                if (debit > cable.packetLimit() + 1) {
+                    level.destroyBlock(cable.pos(), false);
                     dirty = true;
                 }
-            } else {
-                var custom = machines.get(conductor);
-                if (custom == null
-                        && level.hasChunkAt(pos)
-                        && level.getBlockEntity(pos) instanceof WorldPowerPort worldPort) {
-                    custom = worldPort;
-                }
-                if (custom != null && !custom.isRemoved() && custom.conducts()) {
-                    if (custom.exposedConductor()) {
-                        round.shocks.record(pos, debit - loss);
+            }
+        }
+        if (!cached.customConductors().isEmpty()) {
+            for (var custom : cached.customConductors()) {
+                var port = custom.port();
+                if (!port.isRemoved() && port.conducts()) {
+                    if (port.exposedConductor()) {
+                        round.shocks.record(custom.pos(), delivered);
                     }
-                    if (round.meltdown && debit > custom.packetLimit() + 1) {
-                        level.destroyBlock(pos, false);
+                    if (round.meltdown && debit > port.packetLimit() + 1) {
+                        level.destroyBlock(custom.pos(), false);
                         dirty = true;
                     }
                 }
@@ -330,9 +336,17 @@ public final class EnergyNetwork {
         var pending = new ArrayDeque<BlockPos>();
         var visited = new HashSet<BlockPos>();
         var losses = new HashMap<Position, Double>();
+        var conductors = new HashMap<Position, ConductorMeta>();
         trackedChunks.clear();
-        for (var entry : machines.entrySet()) {
+        var iterator = machines.entrySet().iterator();
+        while (iterator.hasNext()) {
+            var entry = iterator.next();
             var machine = entry.getValue();
+            if (machine.isRemoved()) {
+                iterator.remove();
+                continue;
+            }
+            var pos = machine.getBlockPos().immutable();
             var ports = machine.energyPorts();
             if (machine.conducts()) {
                 var conductorPorts =
@@ -341,11 +355,20 @@ public final class EnergyNetwork {
                                 : new Ports(ports.inputs(), ports.outputs(), true, ports.color());
                 graph.put(entry.getKey(), conductorPorts);
                 losses.put(entry.getKey(), Math.max(0.0, machine.lineLoss()));
+                conductors.put(
+                        entry.getKey(),
+                        new ConductorMeta(
+                                entry.getKey(),
+                                pos,
+                                false,
+                                false,
+                                Double.POSITIVE_INFINITY,
+                                machine));
             } else {
                 graph.put(entry.getKey(), ports);
             }
-            trackPosition(machine.getBlockPos());
-            addNeighbors(machine.getBlockPos(), pending, visited);
+            trackPosition(pos);
+            addNeighbors(pos, pending, visited);
         }
         while (!pending.isEmpty()) {
             var pos = pending.removeFirst();
@@ -355,14 +378,25 @@ public final class EnergyNetwork {
             var state = level.getBlockState(pos);
             if (state.getBlock() instanceof CableBlock cable && cable.conducts(state)) {
                 var node = position(pos);
+                var immutable = pos.immutable();
                 graph.put(node, CABLE_PORTS.get(CableColors.color(state)));
                 losses.put(node, PowerGrid.cableLoss(cable.path));
-                trackPosition(pos);
-                addNeighbors(pos, pending, visited);
+                conductors.put(
+                        node,
+                        new ConductorMeta(
+                                node,
+                                immutable,
+                                cable.exposed,
+                                cable.detector(),
+                                cable.packetLimit(),
+                                null));
+                trackPosition(immutable);
+                addNeighbors(immutable, pending, visited);
             } else if (level.getBlockEntity(pos) instanceof WorldPowerPort port
                     && !port.isRemoved()
                     && port.conducts()) {
                 var node = position(pos);
+                var immutable = pos.immutable();
                 var ports = port.energyPorts();
                 var conductorPorts =
                         ports.conductor()
@@ -370,17 +404,92 @@ public final class EnergyNetwork {
                                 : new Ports(ports.inputs(), ports.outputs(), true, ports.color());
                 graph.put(node, conductorPorts);
                 losses.put(node, Math.max(0.0, port.lineLoss()));
-                trackPosition(pos);
-                addNeighbors(pos, pending, visited);
+                conductors.put(
+                        node,
+                        new ConductorMeta(
+                                node, immutable, false, false, Double.POSITIVE_INFINITY, port));
+                trackPosition(immutable);
+                addNeighbors(immutable, pending, visited);
             }
         }
         routes.clear();
         for (var entry : machines.entrySet()) {
-            if (entry.getValue().source()) {
-                routes.put(entry.getKey(), graph.routes(entry.getKey(), losses::get));
+            var machine = entry.getValue();
+            if (!machine.isRemoved() && machine.source()) {
+                routes.put(
+                        entry.getKey(),
+                        compileRoutes(graph.routes(entry.getKey(), losses::get), conductors));
             }
         }
         dirty = false;
+    }
+
+    private static List<CachedRoute> compileRoutes(
+            List<Route> graphRoutes, Map<Position, ConductorMeta> conductors) {
+        if (graphRoutes.isEmpty()) {
+            return List.of();
+        }
+        var compiled = new ArrayList<CachedRoute>(graphRoutes.size());
+        for (var route : graphRoutes) {
+            compiled.add(compileRoute(route, conductors));
+        }
+        return List.copyOf(compiled);
+    }
+
+    private static CachedRoute compileRoute(Route route, Map<Position, ConductorMeta> conductors) {
+        var path = route.conductors();
+        if (path.isEmpty()) {
+            return new CachedRoute(
+                    route,
+                    List.of(),
+                    List.of(),
+                    List.of(),
+                    List.of(),
+                    Double.POSITIVE_INFINITY,
+                    List.of());
+        }
+        var positions = new ArrayList<BlockPos>(path.size());
+        List<BlockPos> exposed = null;
+        List<Position> detectors = null;
+        List<CableLimit> cableLimits = null;
+        List<CustomConductor> customConductors = null;
+        double minCableLimit = Double.POSITIVE_INFINITY;
+        for (var conductor : path) {
+            var meta = conductors.get(conductor);
+            if (meta == null) {
+                positions.add(new BlockPos(conductor.x(), conductor.y(), conductor.z()));
+                continue;
+            }
+            positions.add(meta.blockPos());
+            if (meta.custom() != null) {
+                if (customConductors == null) customConductors = new ArrayList<>();
+                customConductors.add(new CustomConductor(meta.blockPos(), meta.custom()));
+            } else {
+                if (meta.exposed()) {
+                    if (exposed == null) exposed = new ArrayList<>();
+                    exposed.add(meta.blockPos());
+                }
+                if (meta.detector()) {
+                    if (detectors == null) detectors = new ArrayList<>();
+                    detectors.add(meta.position());
+                }
+                if (Double.isFinite(meta.packetLimit())) {
+                    if (cableLimits == null) cableLimits = new ArrayList<>();
+                    cableLimits.add(new CableLimit(meta.blockPos(), meta.packetLimit()));
+                    if (meta.packetLimit() < minCableLimit) {
+                        minCableLimit = meta.packetLimit();
+                    }
+                }
+            }
+        }
+        return new CachedRoute(
+                route,
+                List.copyOf(positions),
+                exposed == null ? List.of() : List.copyOf(exposed),
+                detectors == null ? List.of() : List.copyOf(detectors),
+                cableLimits == null ? List.of() : List.copyOf(cableLimits),
+                minCableLimit,
+                customConductors == null ? List.of() : List.copyOf(customConductors));
     }
 
     private void trackPosition(BlockPos pos) {
@@ -424,9 +533,26 @@ public final class EnergyNetwork {
         return new Position(pos.getX(), pos.getY(), pos.getZ());
     }
 
-    private static BlockPos blockPos(Position pos) {
-        return new BlockPos(pos.x(), pos.y(), pos.z());
-    }
+    private record ConductorMeta(
+            Position position,
+            BlockPos blockPos,
+            boolean exposed,
+            boolean detector,
+            double packetLimit,
+            WorldPowerPort custom) {}
+
+    private record CableLimit(BlockPos pos, double packetLimit) {}
+
+    private record CustomConductor(BlockPos pos, WorldPowerPort port) {}
+
+    private record CachedRoute(
+            Route route,
+            List<BlockPos> conductorPositions,
+            List<BlockPos> exposedCables,
+            List<Position> detectorCables,
+            List<CableLimit> cableLimits,
+            double minCableLimit,
+            List<CustomConductor> customConductors) {}
 
     private record Round(
             boolean roundLoss, boolean meltdown, boolean overload, CableShock shocks) {}
