@@ -8,9 +8,12 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.function.Supplier;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -135,6 +138,16 @@ public final class NeoForgeVersion {
         public static KeyMapping gameplayKey(String translationKey) {
             return new KeyMapping(
                     translationKey, KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, CATEGORY);
+        }
+
+        /** Returns the namespaced event ID of a sound being played locally. */
+        public static Identifier soundId(SoundInstance sound) {
+            return sound.getIdentifier();
+        }
+
+        /** Displays a local action bar message without sending a packet. */
+        public static void overlay(LocalPlayer player, Component message) {
+            player.sendOverlayMessage(message);
         }
 
         /** Opens the named resource from the currently selected client resource packs. */

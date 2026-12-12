@@ -1,5 +1,6 @@
 package com.machinera.mhera.client;
 
+import com.machinera.mhera.audio.ClientMachineAudio;
 import com.machinera.mhera.gameplay.IndustrialContent;
 import com.machinera.mhera.industrial.ChemicalPoolPlatform;
 import com.machinera.mhera.industrial.ChemicalPoolScreen;
@@ -36,6 +37,7 @@ public final class ClientServices {
     private final StatusResources resources =
             new StatusResources(manager -> Client.openResource(manager, StatusResources.ID));
     private final KeyMapping binding = Client.gameplayKey(STATUS_KEY);
+    private final KeyMapping machineSoundsKey = Client.gameplayKey(ClientMachineAudio.TOGGLE_KEY);
     private InputConstants.Key screenKey = InputConstants.UNKNOWN;
 
     private ClientServices(EchoProtocol echo) {
@@ -52,7 +54,11 @@ public final class ClientServices {
         com.machinera.mhera.wrench.WrenchRenderer.install(gameBus);
         installSender.accept(ClientServices::send);
         modBus.addListener(
-                RegisterKeyMappingsEvent.class, event -> event.register(services.binding));
+                RegisterKeyMappingsEvent.class,
+                event -> {
+                    event.register(services.binding);
+                    event.register(services.machineSoundsKey);
+                });
         registerMenuScreen(modBus, IndustrialContent.MACHINE_MENU, MachineScreen::new);
         registerMenuScreen(modBus, WorkshopPlatform::menuType, WorkshopScreen::new);
         registerMenuScreen(modBus, ChemicalPoolPlatform::menuType, ChemicalPoolScreen::new);
@@ -61,7 +67,11 @@ public final class ClientServices {
         gameBus.addListener(InputEvent.Key.class, services::onKey);
         gameBus.addListener(InputEvent.MouseButton.Pre.class, services::onMouseButton);
         gameBus.addListener(
-                ClientTickEvent.Post.class, event -> services.screenKey = InputConstants.UNKNOWN);
+                ClientTickEvent.Post.class,
+                event -> {
+                    services.screenKey = InputConstants.UNKNOWN;
+                    ClientMachineAudio.refresh();
+                });
         gameBus.addListener(
                 ClientPlayerNetworkEvent.LoggingOut.class,
                 event -> {
@@ -90,13 +100,13 @@ public final class ClientServices {
         boolean fromScreen = screenKey.equals(key);
         screenKey = InputConstants.UNKNOWN;
         if (!fromScreen && event.getAction() == InputConstants.PRESS) {
-            openStatus(key);
+            handleBinding(key);
         }
     }
 
     private void onMouseButton(InputEvent.MouseButton.Pre event) {
         if (event.getAction() == InputConstants.PRESS
-                && openStatus(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {
+                && handleBinding(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {
             event.setCanceled(true);
         }
     }
@@ -107,14 +117,19 @@ public final class ClientServices {
                 : InputConstants.Type.KEYSYM.getOrCreate(code);
     }
 
-    private boolean openStatus(InputConstants.Key key) {
+    private boolean handleBinding(InputConstants.Key key) {
         var client = Minecraft.getInstance();
         if (ClientScreenAccess.hasScreenOrOverlay(client)
                 || client.level == null
-                || !binding.isActiveAndMatches(key)
+                || client.player == null
                 || !connected(client.getConnection())) {
             return false;
         }
+        if (machineSoundsKey.isActiveAndMatches(key)) {
+            Client.overlay(client.player, ClientMachineAudio.toggle());
+            return true;
+        }
+        if (!binding.isActiveAndMatches(key)) return false;
         return ClientScreenAccess.open(client, new StatusScreen(resources, echo));
     }
 

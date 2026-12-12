@@ -23,6 +23,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -38,6 +40,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -390,6 +393,28 @@ final class PlayClientFixture {
                 KeyMapping.resetMapping();
             }
             case "press" -> press(mc, GLFW.GLFW_KEY_F9);
+            case "sound-settings" -> {
+                var mod = ModList.get().getModContainerById("mhera").orElseThrow();
+                var factory = mod.getCustomExtension(ConfigScreenFactory.class).orElseThrow();
+                mc.setScreen(factory.screenFunction().apply(mc, mc.screen));
+            }
+            case "toggle-sound-setting" -> {
+                String label =
+                        Component.translatable("mhera.configuration.machineSounds").getString();
+                mc.screen.children().stream()
+                        .filter(ContainerEventHandler.class::isInstance)
+                        .map(ContainerEventHandler.class::cast)
+                        .flatMap(options -> options.children().stream())
+                        .filter(ContainerEventHandler.class::isInstance)
+                        .map(ContainerEventHandler.class::cast)
+                        .flatMap(row -> row.children().stream())
+                        .filter(CycleButton.class::isInstance)
+                        .map(CycleButton.class::cast)
+                        .filter(button -> button.getMessage().getString().contains(label))
+                        .findFirst()
+                        .orElseThrow()
+                        .onPress();
+            }
             case "esc" -> press(mc, GLFW.GLFW_KEY_ESCAPE);
             case "chat" -> mc.setScreen(new ChatScreen(""));
             case "ping" ->

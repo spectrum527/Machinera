@@ -23,6 +23,12 @@ The vanilla Advancements screen has a dedicated Machinera tab. Resin, raw tin or
 
 All machine timers run in server game ticks. On an unlagged server, 20 ticks equal 1 second; server lag stretches real wait times.
 
+### Machine sounds
+
+Go to **Mods → Machinera → Config** to change **Machine Sounds**. For quick access while playing, bind **Toggle Machine Sounds** under **Options → Controls → Key Binds → Machinera**. Sounds are on by default and the shortcut starts unbound.
+
+Turning sounds off immediately silences running machines and generators, including short effects such as teleportation. Nearby machines that are still running resume when you turn sounds back on. Tools and vanilla blocks keep their sounds. The setting (`machineSounds` in `config/mhera-client.toml`) applies to all worlds and servers on your client and affects only you.
+
 ## Starting out: rubber, hand tools, and your first power line
 
 ### Finding rubber trees and early ores

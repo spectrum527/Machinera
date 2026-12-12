@@ -1,6 +1,7 @@
 package com.machinera.mhera;
 
 import com.machinera.mhera.api.MachineraExtensions;
+import com.machinera.mhera.audio.MachineSoundConfig;
 import com.machinera.mhera.audio.SoundPlatform;
 import com.machinera.mhera.compat.OptionalMods;
 import com.machinera.mhera.fluids.FluidContent;
@@ -52,6 +53,7 @@ public final class Machinera {
         Radiation.install(
                 context.getModEventBus(), net.minecraftforge.common.MinecraftForge.EVENT_BUS);
         SoundPlatform.install(context.getModEventBus(), FMLEnvironment.dist.isClient());
+        if (FMLEnvironment.dist.isClient()) MachineSoundConfig.install(context);
         var extensions =
                 MachineraExtensions.loadOnce(
                         (providerId, error) ->

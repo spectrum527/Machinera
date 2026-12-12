@@ -15,12 +15,16 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -31,6 +35,7 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -43,6 +48,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
@@ -100,8 +106,17 @@ public final class PlayClientFixture {
                             .toList();
             result.addProperty("bindings", bindings.size());
             KeyMapping key = bindings.getFirst();
-            act(mc, key, request.get("action").getAsString());
+            var soundKeys =
+                    Arrays.stream(mc.options.keyMappings)
+                            .filter(
+                                    binding ->
+                                            binding.getName()
+                                                    .equals("key.mhera.toggle_machine_sounds"))
+                            .toList();
+            act(mc, key, soundKeys.getFirst(), request.get("action").getAsString());
             result.addProperty("key", key.getKey().getName());
+            result.addProperty("soundBindings", soundKeys.size());
+            result.addProperty("soundKey", soundKeys.getFirst().getKey().getName());
             result.addProperty(
                     "screen", mc.screen == null ? "" : mc.screen.getClass().getSimpleName());
             result.addProperty("title", mc.screen == null ? "" : mc.screen.getTitle().getString());
@@ -117,12 +132,12 @@ public final class PlayClientFixture {
             result.addProperty("reloadFailed", reload.isCompletedExceptionally());
             result.addProperty("chat", chat);
             result.addProperty("chatCount", chatCount);
-            String loop = "machine.macerator.operate";
-            result.addProperty("maceratorStarts", starts.getOrDefault(loop, 0));
-            var looping = played.get(loop);
-            result.addProperty(
-                    "maceratorPlaying", looping != null && mc.getSoundManager().isActive(looping));
+            recordLoop(mc, result, "macerator", "machine.macerator.operate");
+            recordLoop(mc, result, "generator", "generator.generator.loop");
             result.addProperty("laserStarts", starts.getOrDefault("item.laser.shoot", 0));
+            result.addProperty(
+                    "teleporterStarts", starts.getOrDefault("machine.teleporter.use", 0));
+            result.addProperty("wrenchStarts", starts.getOrDefault("item.wrench.use", 0));
             if (mc.level != null && mc.getOverlay() == null) {
                 result.addProperty("iconsBaked", sprite(mc, "mhera:items/battery/re_battery_0"));
                 result.addProperty(
@@ -223,7 +238,21 @@ public final class PlayClientFixture {
         }
     }
 
-    private void act(Minecraft mc, KeyMapping key, String action) {
+    private void recordLoop(Minecraft mc, JsonObject result, String name, String event) {
+        result.addProperty(name + "Starts", starts.getOrDefault(event, 0));
+        var sound = played.get(event);
+        result.addProperty(name + "Playing", sound != null && mc.getSoundManager().isActive(sound));
+    }
+
+    private static Stream<AbstractButton> buttons(GuiEventListener widget) {
+        if (widget instanceof AbstractButton button) return Stream.of(button);
+        if (widget instanceof ContainerEventHandler parent) {
+            return parent.children().stream().flatMap(PlayClientFixture::buttons);
+        }
+        return Stream.empty();
+    }
+
+    private void act(Minecraft mc, KeyMapping key, KeyMapping soundKey, String action) {
         switch (action) {
             case "state" -> {}
             case "connect" -> {
@@ -241,6 +270,35 @@ public final class PlayClientFixture {
                 KeyMapping.resetMapping();
             }
             case "press" -> press(mc, GLFW.GLFW_KEY_F9);
+            case "bind-sounds" -> {
+                mc.options.setKey(
+                        soundKey, InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_F8));
+                KeyMapping.resetMapping();
+            }
+            case "press-sounds" -> press(mc, GLFW.GLFW_KEY_F8);
+            case "sound-settings" -> {
+                var mod = ModList.get().getModContainerById("mhera").orElseThrow();
+                var factory = mod.getCustomExtension(IConfigScreenFactory.class).orElseThrow();
+                mc.setScreen(factory.createScreen(mod, mc.screen));
+            }
+            case "sound-disable", "sound-enable", "sound-done" -> {
+                var target =
+                        switch (action) {
+                            case "sound-disable" -> CommonComponents.OPTION_ON;
+                            case "sound-enable" -> CommonComponents.OPTION_OFF;
+                            default -> CommonComponents.GUI_DONE;
+                        };
+                buttons(mc.screen)
+                        .filter(
+                                button ->
+                                        button.active
+                                                && button.getMessage()
+                                                        .getString()
+                                                        .equals(target.getString()))
+                        .findFirst()
+                        .orElseThrow()
+                        .onPress();
+            }
             case "esc" -> press(mc, GLFW.GLFW_KEY_ESCAPE);
             case "chat" -> mc.setScreen(new ChatScreen(""));
             case "ping" ->

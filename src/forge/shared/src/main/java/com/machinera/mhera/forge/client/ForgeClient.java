@@ -1,5 +1,6 @@
 package com.machinera.mhera.forge.client;
 
+import com.machinera.mhera.audio.ClientMachineAudio;
 import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.forge.ForgeNetwork;
 import com.machinera.mhera.forge.content.ForgeContent;
@@ -38,6 +39,7 @@ public final class ForgeClient {
     private final StatusResources resources = new StatusResources();
     private Connection playConnection;
     private KeyMapping statusKey;
+    private KeyMapping machineSoundsKey;
     private InputConstants.Key screenKey = InputConstants.UNKNOWN;
 
     private ForgeClient(EchoProtocol echo) {
@@ -61,6 +63,7 @@ public final class ForgeClient {
                 (TickEvent.ClientTickEvent event) -> {
                     if (event.phase == TickEvent.Phase.END) {
                         client.screenKey = InputConstants.UNKNOWN;
+                        ClientMachineAudio.refresh();
                     }
                 });
         gameBus.addListener(
@@ -121,13 +124,15 @@ public final class ForgeClient {
     }
 
     private void registerKey(RegisterKeyMappingsEvent event) {
-        statusKey =
-                new KeyMapping(
-                        "key.mhera.open_status",
-                        KeyConflictContext.IN_GAME,
-                        InputConstants.UNKNOWN,
-                        "key.categories.mhera");
+        statusKey = gameplayKey("key.mhera.open_status");
+        machineSoundsKey = gameplayKey(ClientMachineAudio.TOGGLE_KEY);
         event.register(statusKey);
+        event.register(machineSoundsKey);
+    }
+
+    private static KeyMapping gameplayKey(String name) {
+        return new KeyMapping(
+                name, KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, "key.categories.mhera");
     }
 
     private void rememberScreenKey(ScreenEvent.KeyPressed.Pre event) {
@@ -140,27 +145,32 @@ public final class ForgeClient {
         boolean fromScreen = key.equals(screenKey);
         screenKey = InputConstants.UNKNOWN;
         if (!fromScreen && event.getAction() == InputConstants.PRESS) {
-            openStatus(key);
+            handleBinding(key);
         }
     }
 
     private void onMouseButton(InputEvent.MouseButton.Pre event) {
         if (event.getAction() == InputConstants.PRESS
-                && openStatus(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {
+                && handleBinding(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {
             event.setCanceled(true);
         }
     }
 
-    private boolean openStatus(InputConstants.Key key) {
+    private boolean handleBinding(InputConstants.Key key) {
         var client = Minecraft.getInstance();
         if (client.level == null
+                || client.player == null
                 || client.screen != null
                 || client.getOverlay() != null
                 || statusKey == null
-                || !statusKey.isActiveAndMatches(key)
                 || !connected()) {
             return false;
         }
+        if (machineSoundsKey.isActiveAndMatches(key)) {
+            client.gui.setOverlayMessage(ClientMachineAudio.toggle(), false);
+            return true;
+        }
+        if (!statusKey.isActiveAndMatches(key)) return false;
         var screen = new StatusScreen(resources, echo, this::connected);
         client.setScreen(screen);
         return client.screen == screen;

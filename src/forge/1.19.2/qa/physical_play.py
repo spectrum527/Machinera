@@ -171,8 +171,21 @@ def workshop_menu(client):
     client.check("native-washer-closed", lambda state: not state["screen"])
 
 
+def machine_sound_settings(client):
+    config = client.directory / "config/mhera-client.toml"
+    for value in ("false", "true"):
+        client.act("sound-settings")
+        client.check("sound-settings-" + value, lambda s: s["title"] == "Machinera Settings", 10)
+        client.act("toggle-sound-setting")
+        client.act("snapshot-ui:sounds_" + value)
+        client.act("esc")
+        client.check("sound-saved-" + value, lambda s: s["screen"] == "TitleScreen"
+                     and re.search(rf"(?m)^\s*machineSounds\s*=\s*{value}\b", config.read_text()), 10)
+
+
 def normal(client):
     session = client.run
+    machine_sound_settings(client)
     # The player stands still with screens open during the resource and machine checks.
     session.command("gamerule doMobSpawning false")
     client.enter("connect", "dedicated-join")
