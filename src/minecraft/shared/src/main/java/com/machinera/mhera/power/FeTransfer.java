@@ -159,6 +159,27 @@ public final class FeTransfer {
         return actual;
     }
 
+    // A disposable cell is an indivisible local fuel item, not a continuous external port.
+    // A partly filled large buffer must fit the full cell. Small devices accept up to capacity.
+    private static long consumeCell(Ledger ledger, WorldPowerPort port, ItemStack stack) {
+        var owner = port.energyOwner();
+        if (owner == null || owner.isRemoved() || owner.maxReceive() <= 0) return 0;
+        var budget = ledger.budgets.computeIfAbsent(owner, key -> new Budget());
+        if (budget.input != 0) return 0;
+        long capacity = owner.feCapacity();
+        long amount =
+                (long)
+                        com.machinera.mhera.content.PortableEquipment.SINGLE_USE_BATTERY
+                                .disposableCharge(capacity - owner.feStored(), capacity, 1);
+        if (amount == 0 || owner.receiveFe(amount, true) != amount) return 0;
+        long stored = owner.receiveFe(amount, false);
+        if (stored > 0) {
+            stack.shrink(1);
+            budget.input = stored;
+        }
+        return stored;
+    }
+
     /** Supplies a machine from its discharge slot using the same input budget as external FE. */
     public static long discharge(BlockEntity machine, ItemStack stack, long limit) {
         if (!(machine instanceof WorldPowerPort port)
@@ -168,6 +189,10 @@ public final class FeTransfer {
         if (ledger.busy || !ledger.changes.isEmpty()) return 0;
         ledger.busy = true;
         try {
+            if (limit > 0
+                    && com.machinera.mhera.world.MachineAutomation.id(stack)
+                            .equals("mhera:single_use_battery"))
+                return consumeCell(ledger, port, stack);
             long requested = limit(ledger, port, null, true, limit);
             if (requested <= 0) return 0;
             long paid =

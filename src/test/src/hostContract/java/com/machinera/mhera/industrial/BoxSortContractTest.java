@@ -124,11 +124,11 @@ class BoxSortContractTest {
     void componentSignatureCanonicalizesOrderDeterministically() {
         String first =
                 BoxSort.formatComponentEntries(
-                        List.of("mhera:eu=5000", "minecraft:custom_name=Alpha"));
+                        List.of("mhera:fe=20000", "minecraft:custom_name=Alpha"));
         String reversed =
                 BoxSort.formatComponentEntries(
-                        List.of("minecraft:custom_name=Alpha", "mhera:eu=5000"));
-        assertEquals("mhera:eu=5000;minecraft:custom_name=Alpha", first);
+                        List.of("minecraft:custom_name=Alpha", "mhera:fe=20000"));
+        assertEquals("mhera:fe=20000;minecraft:custom_name=Alpha", first);
         assertEquals(first, reversed);
         assertEquals("", BoxSort.formatComponentEntries(List.of()));
     }

@@ -101,6 +101,13 @@ public final class UiProbe {
             panel.addProperty("panelScale", authored.panelScale());
         panel.addProperty("menuId", container.getMenu().containerId);
         panel.addProperty("titleWidth", mc.font.width(container.getTitle()));
+        if (container.getMenu() instanceof com.machinera.mhera.gui.DeviceAccessMenu device) {
+            data.addProperty("accessChannel", device.accessChannel());
+            data.addProperty("accessBits", device.accessData() & 4095);
+            data.addProperty(
+                    "canEdit",
+                    com.machinera.mhera.gui.DeviceAccessMenu.accessEditable(device.accessData()));
+        }
         if (container.getMenu() instanceof MachineMenu machine) {
             data.addProperty("redstoneMode", machine.redstoneMode());
             data.addProperty("machineEnergy", machine.energy());
@@ -135,7 +142,7 @@ public final class UiProbe {
         data.addProperty("count", stack.getCount());
         for (var component : stack.getComponents().keySet()) {
             String id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component).toString();
-            if (id.equals("mhera:crop_genome") || id.equals("mhera:eu")) {
+            if (id.equals("mhera:crop_genome") || id.equals("mhera:fe")) {
                 var value = stack.get(component);
                 if (value != null) data.addProperty(id, value.toString());
                 if (id.equals("mhera:crop_genome")) {

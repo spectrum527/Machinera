@@ -73,22 +73,7 @@ final class PowerPanel {
                         0xffb45339);
             }
         } else if (menu.kind.lowTier() > 0) {
-            int grade = menu.kind.lowTier();
-            int direction = menu.data.get(17) == 1 ? 2 : 1;
-            g.fittedText(
-                    Component.translatable("mhera.panel.transform." + direction),
-                    78,
-                    22,
-                    127,
-                    LIGHT);
-            g.fittedText(
-                    Component.literal(
-                            PowerGrid.mainRate(grade) + " / " + PowerGrid.rate(grade) + " FE/t"),
-                    78,
-                    36,
-                    127,
-                    LIGHT);
-            g.fittedText(Component.literal(energy + " / " + capacity + " FE"), 78, 50, 127, LIGHT);
+            splitter(g, menu, energy, capacity, status);
         } else if (menu.kind == PowerKind.GEO_GENERATOR) {
             bar(g, layout.texture(), 112, 27, 176, 0, 24, 8, energy, capacity);
             fluidGauge(g, 72, 22, 15, 50, status, 8000, "minecraft:lava", 0x99d36f26);
@@ -136,6 +121,49 @@ final class PowerPanel {
             } else if (menu.kind == PowerKind.CREATIVE_GENERATOR) {
                 drawCreativeGenerator(g, status, mouseX, mouseY);
             } else g.text(Component.literal(energy + " FE"), 44, 39, INK, true);
+        }
+    }
+
+    private static void splitter(
+            PanelCanvas g, PowerMenu menu, int energy, int capacity, int mode) {
+        int grade = menu.kind.lowTier();
+        int direction = menu.data.get(17) == 1 ? 2 : 1;
+        Component label = Component.translatable("mhera.panel.transform." + direction);
+        if (mode == 0) label = Component.translatable("mhera.panel.splitter.auto", label);
+        g.fittedText(label, 93, 16, 138, INK);
+        // The stock screen has two 94 x 12 readouts. Keep the labels on the metal frame.
+        g.fittedText(Component.translatable("mhera.panel.splitter.main"), 25, 28, 37, INK);
+        g.fittedText(Component.translatable("mhera.panel.splitter.branch"), 25, 44, 37, INK);
+        g.fittedText(Component.literal(PowerGrid.mainRate(grade) + " FE/t"), 94, 28, 88, LCD);
+        g.fittedText(Component.literal(PowerGrid.rate(grade) + " FE/t"), 94, 44, 88, LCD);
+
+        g.fill(6, 64, 170, 126, 0xff647380);
+        g.fill(7, 65, 169, 125, 0xff17212b);
+        g.fill(7, 65, 169, 66, 0xff0a1118);
+        g.fittedText(Component.translatable("mhera.panel.splitter.buffer"), 88, 70, 151, LCD_SUB);
+        g.fittedText(Component.literal(energy + " / " + capacity + " FE"), 88, 82, 151, LIGHT);
+        g.fill(14, 95, 162, 101, 0xff060d13);
+        if (energy > 0 && capacity > 0) {
+            int length = (int) Math.min(146L, 146L * energy / capacity);
+            g.fill(15, 96, 15 + length, 100, 0xff2a9877);
+            g.fill(15, 96, 15 + length, 98, 0xff61dbab);
+        }
+        long refund = Integer.toUnsignedLong(menu.value(18)) | (long) menu.value(20) << 32;
+        if (refund > 0) {
+            g.fittedText(
+                    Component.translatable("mhera.panel.splitter.refund", refund),
+                    88,
+                    106,
+                    151,
+                    0xffffd578);
+            g.fittedText(Component.translatable("mhera.panel.splitter.claim"), 88, 116, 151, LIGHT);
+        } else {
+            g.fittedText(
+                    Component.translatable("mhera.panel.splitter.ports." + direction),
+                    88,
+                    109,
+                    151,
+                    LCD);
         }
     }
 

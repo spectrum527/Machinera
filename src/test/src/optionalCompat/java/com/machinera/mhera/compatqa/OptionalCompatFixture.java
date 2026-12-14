@@ -75,7 +75,7 @@ public final class OptionalCompatFixture {
             var pack = new ItemStack(CompatHost.item("batpack"));
             if (curios) {
                 CuriosChecks.equip(player, pack);
-                report.add("Curios validates all five IC2 packs and rejects diamond");
+                report.add("Curios validates all five Machinera packs and rejects diamond");
                 require(CuriosBack.slots(player).get(0) == pack, "live Curios item reference");
                 player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
             } else {
@@ -86,8 +86,8 @@ public final class OptionalCompatFixture {
             require(pad.exchangeStoredEnergy(701, false), "seed pad");
             CompatHost.tick(level, PAD);
             require(
-                    PortableGear.stored(pack) == 100 && pad.availableStoredEnergy() == 601,
-                    "native pad transfers exactly 100 EU into one equipped stack; pack="
+                    PortableGear.stored(pack) == 128 && pad.availableStoredEnergy() == 573,
+                    "native pad transfers exactly 128 FE into one equipped stack; pack="
                             + PortableGear.stored(pack)
                             + ", pad="
                             + pad.availableStoredEnergy()
@@ -98,8 +98,8 @@ public final class OptionalCompatFixture {
                                     .size());
             report.add(
                     curios
-                            ? "Curios pack charge 0 -> 100 EU; pad 701 -> 601 EU"
-                            : "Chest pack charge 0 -> 100 EU; pad 701 -> 601 EU");
+                            ? "Curios pack charge 0 -> 128 FE; pad 701 -> 573 FE"
+                            : "Chest pack charge 0 -> 128 FE; pad 701 -> 573 FE");
 
             var boat = CompatHost.boat(level);
             boat.setPos(8.5, 70, 12.5);
@@ -115,19 +115,19 @@ public final class OptionalCompatFixture {
                         boat,
                         "top.mhera.rider_battery",
                         pack.getHoverName(),
-                        "100",
-                        "60000");
-                report.add("TOP boat rider battery 100 / 60000 EU");
+                        "128",
+                        "240000");
+                report.add("TOP boat rider battery 128 / 240000 FE");
                 place(level, CABLE, "copper_cable");
                 TopReply.block(level, player, CABLE, "top.mhera.conductor");
-                report.add("TOP conductor reports 0 EU local buffer");
+                report.add("TOP conductor reports 0 FE local buffer");
                 place(level, BATBOX, "batbox");
                 var box = (WorldPowerStorage) level.getBlockEntity(BATBOX);
                 require(box.exchangeStoredEnergy(723, false), "seed box");
-                TopReply.block(level, player, BATBOX, "top.mhera.energy", "723", "40000");
+                TopReply.block(level, player, BATBOX, "top.mhera.energy", "723", "160000");
                 require(box.exchangeStoredEnergy(-128, false), "discharge box");
-                TopReply.block(level, player, BATBOX, "top.mhera.energy", "595", "40000");
-                report.add("TOP LV Storage Unit 723 -> 595 / 40000 EU");
+                TopReply.block(level, player, BATBOX, "top.mhera.energy", "595", "160000");
+                report.add("TOP LV Storage Unit 723 -> 595 / 160000 FE");
                 place(level, TANK, "tank");
                 TopReply.block(
                         level,
@@ -142,27 +142,27 @@ public final class OptionalCompatFixture {
                 report.add("TOP tank empty -> Water 1234 / 24000 mB");
                 place(level, WASHER, "ore_washing_plant");
                 var washer = (WorkshopNode) level.getBlockEntity(WASHER);
-                require(washer.receive(567.25) == 567.25, "seed washer");
+                require(washer.receive(2269) == 2269, "seed washer");
                 require(CompatHost.water(level, WASHER, 321) == 321, "fill washer");
-                TopReply.block(level, player, WASHER, "top.mhera.energy", "567.25", "16000");
+                TopReply.block(level, player, WASHER, "top.mhera.energy", "2269", "64000");
                 TopReply.block(level, player, WASHER, "top.mhera.fluid", "Water", 321, 8000);
-                report.add("TOP washer 567.25 / 16000 EU and Water 321 / 8000 mB");
-                washer.receive(0.0045);
-                TopReply.block(level, player, WASHER, "top.mhera.energy", "567.255", "16000");
-                report.add("TOP fractional EU rounded to three decimal places");
+                report.add("TOP washer 2269 / 64000 FE and Water 321 / 8000 mB");
+                washer.receive(1);
+                TopReply.block(level, player, WASHER, "top.mhera.energy", "2270", "64000");
+                report.add("TOP whole FE including the last unit");
                 place(level, GEO, "geo_generator");
                 var geo = (PowerNode) level.getBlockEntity(GEO);
                 require(geo.fillLava(765, false) == 765, "seed geothermal lava");
                 TopReply.block(level, player, GEO, "top.mhera.fluid", "Lava", 765, 8000);
-                TopReply.block(level, player, GEO, "top.mhera.energy", "0", "2400");
-                report.add("TOP geothermal Lava 765 / 8000 mB and 0 / 2400 EU");
+                TopReply.block(level, player, GEO, "top.mhera.energy", "0", "9600");
+                report.add("TOP geothermal Lava 765 / 8000 mB and 0 / 9600 FE");
             }
             if (curios) {
                 var removed = CuriosChecks.unequip(player);
                 require(
-                        CuriosBack.slots(player).isEmpty() && PortableGear.stored(removed) == 100,
-                        "the original stack retains EU after unequipping");
-                report.add("Curios retained 100 EU after unequipping");
+                        CuriosBack.slots(player).isEmpty() && PortableGear.stored(removed) == 128,
+                        "the original stack retains FE after unequipping");
+                report.add("Curios retained 128 FE after unequipping");
             }
             player.stopRiding();
             dischargeBatteries(level, player, report);
@@ -194,6 +194,11 @@ public final class OptionalCompatFixture {
         }
     }
 
+    // These QA tickers run synchronously without waiting for the real server loop.
+    static void nextTick(ServerLevel level) {
+        level.getServer().getWorldData().overworldData().setGameTime(level.getGameTime() + 1);
+    }
+
     private static void dischargeBatteries(
             ServerLevel level, ServerPlayer player, List<String> report) {
         var boxPosition = PAD.offset(3, 4, 0);
@@ -201,38 +206,46 @@ public final class OptionalCompatFixture {
         place(level, boxPosition, "batbox");
         place(level, furnacePosition, "electric_furnace");
         var box = (WorldPowerStorage) level.getBlockEntity(boxPosition);
-        require(box.exchangeStoredEnergy(38_801, false), "seed LV Storage Unit to 1199 EU of room");
+        require(
+                box.exchangeStoredEnergy(155_201, false),
+                "seed LV Storage Unit to 4799 FE of room");
         var boxSlot = insertThreeBatteries(level, boxPosition, player);
         CompatHost.tick(level, boxPosition);
         require(
-                box.availableStoredEnergy() == 38_801 && boxSlot.getItem().getCount() == 3,
+                box.availableStoredEnergy() == 155_201 && boxSlot.getItem().getCount() == 3,
                 "wait for a whole battery");
-        require(box.exchangeStoredEnergy(-1, false), "make 1200 EU of space");
+        require(box.exchangeStoredEnergy(-1, false), "make 4800 FE of space");
         CompatHost.tick(level, boxPosition);
         require(
-                box.availableStoredEnergy() == 40_000 && boxSlot.getItem().getCount() == 2,
-                "consume one at exactly 1200 EU");
-        require(box.exchangeStoredEnergy(-2_400, false), "make room for two batteries");
+                box.availableStoredEnergy() == 160_000 && boxSlot.getItem().getCount() == 2,
+                "consume one at exactly 4800 FE");
+        require(box.exchangeStoredEnergy(-9_600, false), "make room for two batteries");
         CompatHost.tick(level, boxPosition);
         require(
-                box.availableStoredEnergy() == 38_800 && boxSlot.getItem().getCount() == 1,
+                box.availableStoredEnergy() == 150_400 && boxSlot.getItem().getCount() == 2,
+                "a repeated same-tick call cannot consume another battery");
+        nextTick(level);
+        CompatHost.tick(level, boxPosition);
+        require(
+                box.availableStoredEnergy() == 155_200 && boxSlot.getItem().getCount() == 1,
                 "one battery per machine tick");
+        nextTick(level);
         CompatHost.tick(level, boxPosition);
         require(
-                box.availableStoredEnergy() == 40_000 && boxSlot.getItem().isEmpty(),
+                box.availableStoredEnergy() == 160_000 && boxSlot.getItem().isEmpty(),
                 "second battery on the following tick");
         var furnace = (EuBuffer) level.getBlockEntity(furnacePosition);
         var furnaceSlot = insertThreeBatteries(level, furnacePosition, player);
         CompatHost.tick(level, furnacePosition);
         require(
-                furnace.bufferedEu().stored() == 600 && furnaceSlot.getItem().getCount() == 2,
-                "small buffer retains 600 EU from one battery");
+                furnace.bufferedEu().stored() == 2400 && furnaceSlot.getItem().getCount() == 2,
+                "small buffer retains 2400 FE from one battery");
         CompatHost.tick(level, furnacePosition);
         require(
-                furnace.bufferedEu().stored() == 600 && furnaceSlot.getItem().getCount() == 2,
+                furnace.bufferedEu().stored() == 2400 && furnaceSlot.getItem().getCount() == 2,
                 "full small buffer keeps the remaining stack");
         report.add(
-                "Disposable battery: 1199 EU free holds three, 1200 uses one, 2400 uses two on distinct ticks, full 600 EU furnace keeps the stack.");
+                "Disposable battery: 4799 FE free holds three, 4800 uses one, 9600 uses two on distinct ticks, full 2400 FE furnace keeps the stack.");
     }
 
     private static Slot insertThreeBatteries(ServerLevel level, BlockPos pos, ServerPlayer player) {
@@ -268,7 +281,7 @@ public final class OptionalCompatFixture {
                         "unique creative category for " + path);
             }
         }
-        require(catalog.equals(registered), "creative catalog equals registered IC2 items");
+        require(catalog.equals(registered), "creative catalog equals registered Machinera items");
         report.add(
                 "Creative catalog: "
                         + catalog.size()
@@ -305,23 +318,20 @@ public final class OptionalCompatFixture {
             var pad = (WorldPowerStorage) level.getBlockEntity(PAD);
             require(pad.exchangeStoredEnergy(96_007, false), "seed " + charger);
             CompatHost.tick(level, PAD);
-            int accepted = charger.equals("mfsu_chargepad") ? 12_000 : 0;
-            for (var slot : slots) {
-                require(
-                        PortableGear.stored(player.getItemBySlot(slot)) == accepted,
-                        charger + " charge in " + slot);
-            }
-            for (var item : List.of(hand, offhand, hotbar, inventory)) {
-                require(
-                        PortableGear.stored(item) == accepted,
-                        charger + " inventory stack " + item);
-            }
+            long total = 0;
+            for (var slot : slots) total += PortableGear.stored(player.getItemBySlot(slot));
+            for (var item : List.of(hand, offhand, hotbar, inventory))
+                total += PortableGear.stored(item);
+            int accepted = charger.equals("mfsu_chargepad") ? 8192 : 2048;
             require(
-                    pad.availableStoredEnergy() == 96_007 - 8 * accepted,
+                    total == (charger.equals("mfsu_chargepad") ? 10240 : 2048),
+                    charger + " shared output across equipped stacks: " + total);
+            require(
+                    pad.availableStoredEnergy() == 96_007 - accepted,
                     charger + " energy conservation");
         }
         report.add(
-                "HV Charge Pad transfers 0 EU. EV Charge Pad transfers 12000 EU per quantum stack across eight positions with 7 EU left.");
+                "MFE and MFSU pads charge quantum equipment without tier checks and share their output across all stacks.");
     }
 
     private static void place(ServerLevel level, BlockPos pos, String path) {

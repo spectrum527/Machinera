@@ -124,7 +124,7 @@ public final class VisualFixture {
                 Path.of("visual-passed.txt"),
                 "Actual Curios accessory synced with "
                         + PortableGear.stored(slots.getFirst())
-                        + " EU after standing on the server pad\n");
+                        + " FE after standing on the server pad\n");
         phase = 5;
     }
 

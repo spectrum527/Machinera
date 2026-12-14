@@ -33,6 +33,8 @@ def spawn(directory, side, port, manifest, rejecting=None):
     env.update(launch["env"])
     classpath = launch["classpath"]
     jvm = [arg for arg in launch["jvm"] if not arg.startswith("-Dmhera.qa.clientPort=")]
+    if side == "client" and sys.platform == "darwin" and "-XstartOnFirstThread" not in jvm:
+        jvm.insert(0, "-XstartOnFirstThread")
     if rejecting:
         original, variant = (manifest[key] for key in ("productionClasses", "mismatchClasses"))
         ids = env["MOD_CLASSES"].split(os.pathsep)
@@ -296,6 +298,9 @@ def exercise(directory, manifest, rejecting=None, profile=None):
     client_dir, server_dir = directory / "client", directory / "server"
     client_dir.mkdir()
     server_dir.mkdir()
+    if sys.platform == "darwin":
+        (client_dir / "config").mkdir()
+        (client_dir / "config/fml.toml").write_text("earlyWindowControl = false\n", encoding="utf-8")
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]

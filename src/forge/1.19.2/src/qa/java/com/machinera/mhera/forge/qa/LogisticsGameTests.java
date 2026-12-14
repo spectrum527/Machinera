@@ -819,6 +819,11 @@ public final class LogisticsGameTests {
         var upDst = upSrc.above(4);
         level.setBlockAndUpdate(upSrc, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(upDst, Blocks.BARREL.defaultBlockState());
+        // This shaft is above the smoke template. Terrain can occupy the three
+        // placement targets even after GameTest has cleared the template.
+        for (int rise = 1; rise < 4; rise++) {
+            level.setBlockAndUpdate(upSrc.above(rise), Blocks.AIR.defaultBlockState());
+        }
         placePipeAgainst(helper, player, pipeBlock, upSrc, Direction.UP);
         placePipeAgainst(helper, player, pipeBlock, upSrc.above(), Direction.UP);
         placePipeAgainst(helper, player, pipeBlock, upDst, Direction.DOWN);

@@ -138,6 +138,10 @@ def _setup_client(directory, language):
     directory.mkdir(parents=True, exist_ok=False)
     client = directory / "client"
     client.mkdir()
+    if sys.platform == "darwin":
+        # Let the actual client initialize GLFW on the first thread on macOS.
+        (client / "config").mkdir()
+        (client / "config/fml.toml").write_text("earlyWindowControl = false\n", encoding="utf-8")
     (client / "options.txt").write_text(
         f"onboardAccessibility:false\nlang:{language}\nfullscreen:false\ntutorialStep:none\n"
         "overrideWidth:960\noverrideHeight:540\nrenderDistance:4\npauseOnLostFocus:false\n",

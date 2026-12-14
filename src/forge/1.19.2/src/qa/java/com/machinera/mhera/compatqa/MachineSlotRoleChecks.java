@@ -53,8 +53,8 @@ final class MachineSlotRoleChecks {
         var uncharged = stack("re_battery", 4);
         var nearlyFull = stack("re_battery", 1);
         var charged = stack("re_battery", 1);
-        SlotRoleHost.charge(nearlyFull, 9999);
-        SlotRoleHost.charge(charged, 10_000);
+        SlotRoleHost.charge(nearlyFull, 39999);
+        SlotRoleHost.charge(charged, 40_000);
         require(port.accepts(0, uncharged), "MV storage unit detects charging work");
         require(
                 port.insert(0, uncharged, true) == 1 && menu.getSlot(0).getItem().isEmpty(),
@@ -76,23 +76,23 @@ final class MachineSlotRoleChecks {
                 port.insert(0, nearlyFull, false) == 1
                         && port.take(0, 1, true).isEmpty()
                         && port.take(0, 1, false).isEmpty(),
-                "battery with 9999/10000 EU is not a completed item");
+                "battery with 39999/40000 FE is not a completed item");
         var sink = hopper(level, pos.below());
         tickHopper(level, sink);
         require(sink.isEmpty(), "vanilla lower hopper cannot take the unfinished battery");
         require(
                 ((WorldPowerStorage) level.getBlockEntity(pos)).exchangeStoredEnergy(1, false),
-                "seed the last EU");
-        // An empty discharge slot isolates the last EU used by the charging bay.
+                "seed the last FE");
+        // An empty discharge slot isolates the last FE used by the charging bay.
         menu.getSlot(1).set(ItemStack.EMPTY);
         CompatHost.tick(level, pos);
         require(
-                SlotRoleHost.energy(menu.getSlot(0).getItem()) == 10_000
-                        && SlotRoleHost.energy(port.take(0, 1, true)) == 10_000,
+                SlotRoleHost.energy(menu.getSlot(0).getItem()) == 40_000
+                        && SlotRoleHost.energy(port.take(0, 1, true)) == 40_000,
                 "the actual charging tick releases the full battery for extraction");
         tickHopper(level, sink);
         require(
-                SlotRoleHost.energy(sink.getItem(0)) == 10_000
+                SlotRoleHost.energy(sink.getItem(0)) == 40_000
                         && menu.getSlot(0).getItem().isEmpty(),
                 "vanilla hopper collects exactly the finished charge");
         level.removeBlock(pos.below(), false);
@@ -174,10 +174,10 @@ final class MachineSlotRoleChecks {
         require(port.take(0, 1, false).isEmpty(), "installed scanner is retained");
         var supply = stack("energy_crystal", 1);
         SlotRoleHost.charge(supply, 2000);
-        var wrongTier = stack("lapotron_crystal", 1);
-        SlotRoleHost.charge(wrongTier, 2000);
+        var lapotron = stack("lapotron_crystal", 1);
+        SlotRoleHost.charge(lapotron, 2000);
         require(
-                port.insert(8, wrongTier, false) == 0
+                port.insert(8, lapotron, true) == 1
                         && port.insert(8, supply, false) == 1
                         && port.take(8, 1, false).isEmpty(),
                 "advanced miner accepts compatible providers, never supplying them to automation");

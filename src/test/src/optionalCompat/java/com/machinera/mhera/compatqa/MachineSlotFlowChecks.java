@@ -78,7 +78,7 @@ final class MachineSlotFlowChecks {
                 "stranded old input and a fitted upgrade stay inside");
         stock.setItem(0, new ItemStack(Items.COAL, 2));
         var charged = new ItemStack(battery);
-        ToolCheckHost.charge(charged, 10000);
+        ToolCheckHost.charge(charged, 40000);
         upper.setItem(3, charged);
         tick(level, pos.above(), 20);
         tick(level, pos.below(), 12);
@@ -132,7 +132,7 @@ final class MachineSlotFlowChecks {
         Container stock = placeDevice(level, player, pos, "batbox");
         var sink = placeHopper(level, pos.below());
         var partial = new ItemStack(CompatHost.item("re_battery"));
-        ToolCheckHost.charge(partial, 9980);
+        ToolCheckHost.charge(partial, 39980);
         var full = partial.copy();
         ToolCheckHost.charge(full, 20);
         var in = MachineSideHost.item(level, pos, Direction.UP, partial);
@@ -140,22 +140,22 @@ final class MachineSlotFlowChecks {
                 in.insert(1, true) == 1 && stock.isEmpty() && in.insert(1, false) == 1,
                 "compatible charging workpiece accepts once");
         require(
-                ToolCheckHost.stored(stock.getItem(0)) == 9980,
+                ToolCheckHost.stored(stock.getItem(0)) == 39980,
                 "partial battery starts in charging work slot");
         var supply = MachineSideHost.item(level, pos, Direction.UP, full);
         require(
-                supply.insert(1, false) == 1 && ToolCheckHost.stored(stock.getItem(1)) == 10000,
+                supply.insert(1, false) == 1 && ToolCheckHost.stored(stock.getItem(1)) == 40000,
                 "donor enters power input");
         tick(level, pos.below(), 12);
         require(sink.isEmpty(), "incomplete workpiece and full donor cannot leave");
         tick(level, pos, 32);
-        require(ToolCheckHost.stored(stock.getItem(0)) == 10000, "station completes charging");
+        require(ToolCheckHost.stored(stock.getItem(0)) == 40000, "station completes charging");
         tick(level, pos.below(), 24);
         require(
                 stock.getItem(0).isEmpty()
                         && !stock.getItem(1).isEmpty()
                         && count(sink, full.getItem()) == 1
-                        && ToolCheckHost.stored(sink.getItem(0)) == 10000,
+                        && ToolCheckHost.stored(sink.getItem(0)) == 40000,
                 "only completed workpiece exits, donor stays in power slot");
         level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
@@ -185,7 +185,10 @@ final class MachineSlotFlowChecks {
         var state = node.getBlockState();
         BlockEntityTicker ticker =
                 ((EntityBlock) state.getBlock()).getTicker(level, state, node.getType());
-        for (int i = 0; i < steps; i++) ticker.tick(level, pos, level.getBlockState(pos), node);
+        for (int i = 0; i < steps; i++) {
+            OptionalCompatFixture.nextTick(level);
+            ticker.tick(level, pos, level.getBlockState(pos), node);
+        }
     }
 
     private static int count(Container stock, Item item) {

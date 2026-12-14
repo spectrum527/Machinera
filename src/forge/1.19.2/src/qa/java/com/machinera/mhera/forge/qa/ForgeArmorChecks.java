@@ -32,7 +32,7 @@ final class ForgeArmorChecks {
     private ForgeArmorChecks() {}
 
     static void run(ServerLevel level, BiConsumer<String, Boolean> check) {
-        var profile = new GameProfile(UUID.randomUUID(), "IC2ArmorQA");
+        var profile = new GameProfile(UUID.randomUUID(), "MheraArmorQA");
         var player = new ServerPlayer(level.getServer(), level, profile, null);
         player.connection = new FakePlayer(level, profile).connection;
         player.setPos(20.5, 128, 21.5);
@@ -84,14 +84,16 @@ final class ForgeArmorChecks {
                 "milk-does-not-clear-radiation",
                 Radiation.has(player) && !player.hasEffect(MobEffects.POISON));
 
-        var helmet = equip(player, EquipmentSlot.HEAD, "quantum_helmet", 31_000);
+        // Poison II costs 80,000 FE, radiation costs 40,000 FE and feeding costs 4,000 FE.
+        // Wither needs 200,000 FE, so it must remain when this budget is exhausted.
+        var helmet = equip(player, EquipmentSlot.HEAD, "quantum_helmet", 124_000);
         equip(player, EquipmentSlot.CHEST, "quantum_chestplate", 0);
         player.setRemainingFireTicks(60);
         player.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 1));
         player.addEffect(new MobEffectInstance(MobEffects.WITHER, 120));
         player.getFoodData().setFoodLevel(15);
         player.getInventory().setItem(10, new ItemStack(item("filled_tin_can")));
-        var leggings = equip(player, EquipmentSlot.LEGS, "quantum_leggings", 2_000);
+        var leggings = equip(player, EquipmentSlot.LEGS, "quantum_leggings", 8_000);
         double base = player.getAttributeValue(Attributes.MOVEMENT_SPEED);
         player.setSprinting(false);
         tick(player);
@@ -106,44 +108,44 @@ final class ForgeArmorChecks {
                         && player.getInventory().contains(new ItemStack(item("tin_can")))
                         && ForgeGear.stored(helmet) == 0);
         check.accept("quantum-chest-empty-leaves-fire", player.isOnFire());
-        var chest = equip(player, EquipmentSlot.CHEST, "quantum_chestplate", 200);
+        var chest = equip(player, EquipmentSlot.CHEST, "quantum_chestplate", 800);
         tick(player);
         check.accept(
                 "quantum-chest-extinguishes", !player.isOnFire() && ForgeGear.stored(chest) == 0);
         check.accept(
                 "quantum-walk-costs-zero",
-                ForgeGear.stored(leggings) == 2_000
+                ForgeGear.stored(leggings) == 8_000
                         && player.getAttributeValue(Attributes.MOVEMENT_SPEED) == base);
         player.setSprinting(true);
         for (int tick = 0; tick < 10; tick++) tick(player);
         check.accept(
-                "quantum-sprints-at-100-eu-per-tick",
+                "quantum-sprints-at-400-fe-per-tick",
                 player.getAttributeValue(Attributes.MOVEMENT_SPEED) > base
-                        && ForgeGear.stored(leggings) == 1_000);
+                        && ForgeGear.stored(leggings) == 4_000);
         player.setSprinting(false);
         player.removeEffect(MobEffects.WITHER);
         tick(player);
 
-        var quantumBoots = equip(player, EquipmentSlot.FEET, "quantum_boots", 9_000);
+        var quantumBoots = equip(player, EquipmentSlot.FEET, "quantum_boots", 36_000);
         player.setDeltaMovement(0, 0, 0);
         ArmorEffects.boost(player);
-        check.accept("grounded-quantum-boost-costs-zero", ForgeGear.stored(quantumBoots) == 9_000);
+        check.accept("grounded-quantum-boost-costs-zero", ForgeGear.stored(quantumBoots) == 36_000);
         player.setDeltaMovement(0, 0.42, 0);
         ArmorEffects.boost(player);
         check.accept(
-                "boosted-takeoff-costs-four-thousand",
-                ForgeGear.stored(quantumBoots) == 5_000 && player.getDeltaMovement().y > 0.42);
+                "boosted-takeoff-costs-16000-fe",
+                ForgeGear.stored(quantumBoots) == 20_000 && player.getDeltaMovement().y > 0.42);
         var at = new BlockPos(21, 125, 21);
         player.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
         var water = new BlockPos(player.getEyePosition());
         level.setBlockAndUpdate(water, Blocks.WATER.defaultBlockState());
         player.setAirSupply(5);
-        var poweredHelmet = equip(player, EquipmentSlot.HEAD, "quantum_helmet", 4_000);
+        var poweredHelmet = equip(player, EquipmentSlot.HEAD, "quantum_helmet", 16_000);
         tick(player);
         check.accept(
-                "submerged-quantum-breath-costs-one-thousand",
+                "submerged-quantum-breath-costs-4000-fe",
                 player.getAirSupply() == player.getMaxAirSupply()
-                        && ForgeGear.stored(poweredHelmet) == 3_000);
+                        && ForgeGear.stored(poweredHelmet) == 12_000);
         player.setAirSupply(5);
         equip(player, EquipmentSlot.HEAD, "quantum_helmet", 0);
         tick(player);
@@ -154,7 +156,7 @@ final class ForgeArmorChecks {
         var pack = equip(player, EquipmentSlot.CHEST, "batpack", 0);
         player.setPos(20.5, 125, 21.5);
         tick(player);
-        check.accept("sky-exposed-solar-helmet-charges-one-eu", ForgeGear.stored(pack) == 1);
+        check.accept("sky-exposed-solar-helmet-charges-four-fe", ForgeGear.stored(pack) == 4);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         equip(player, EquipmentSlot.FEET, "static_boots", 0);
         player.setOnGround(true);
@@ -163,7 +165,7 @@ final class ForgeArmorChecks {
             player.setPos(player.getX() + 1, player.getY(), player.getZ());
             tick(player);
         }
-        check.accept("static-boots-charge-two-eu-on-ten-blocks", ForgeGear.stored(pack) == 3);
+        check.accept("static-boots-charge-eight-fe-on-ten-blocks", ForgeGear.stored(pack) == 12);
         for (var slot :
                 new EquipmentSlot[] {
                     EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
@@ -175,8 +177,8 @@ final class ForgeArmorChecks {
         mountedPack(level, player, check);
         var priorDifficulty = level.getDifficulty();
         level.getServer().setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
-        poweredImpact(level, player, "nano", 12_500, check);
-        poweredImpact(level, player, "quantum", 50_000, check);
+        poweredImpact(level, player, "nano", 50_000, check);
+        poweredImpact(level, player, "quantum", 200_000, check);
         level.getServer().setDifficulty(priorDifficulty, true);
         miningAndNightVision(level, player, check);
         unchargedQuantumPieces(player, check);
@@ -188,7 +190,7 @@ final class ForgeArmorChecks {
         var electric = item("electric_jetpack");
         var plate = new ItemStack(item("jetpack_attachment_plate"));
         var charge = new ItemStack(electric);
-        ForgeGear.restoreEnergy(charge, 155.5);
+        ForgeGear.restoreEnergy(charge, 622);
         var armor = new ItemStack(Items.LEATHER_CHESTPLATE);
         armor.setDamageValue(20);
         var craft = new CraftingContainer(player.inventoryMenu, 2, 2);
@@ -201,21 +203,21 @@ final class ForgeArmorChecks {
                         .orElseThrow()
                         .assemble(craft);
         check.accept(
-                "native-jetpack-attachment-preserves-armor-and-eu",
+                "native-jetpack-attachment-preserves-armor-and-fe",
                 chest.is(Items.LEATHER_CHESTPLATE)
                         && chest.getDamageValue() == 20
-                        && JetpackMount.energy(chest) == 155.5);
-        ForgeGear.charge(chest, 30, 1);
+                        && JetpackMount.energy(chest) == 622);
+        ForgeGear.charge(chest, 120, 1);
         check.accept(
                 "attached-pack-independently-charges-and-flies",
-                JetpackMount.thrust(chest, true, false) && JetpackMount.energy(chest) == 178.5);
+                JetpackMount.thrust(chest, true, false) && JetpackMount.energy(chest) == 714);
         player.setItemSlot(EquipmentSlot.CHEST, chest);
         player.invulnerableTime = 0;
         player.hurt(DamageSource.CACTUS, 12);
         check.accept(
                 "intact-armor-keeps-pack",
                 !chest.isEmpty()
-                        && JetpackMount.energy(chest) == 178.5
+                        && JetpackMount.energy(chest) == 714
                         && !player.getInventory().contains(new ItemStack(electric)));
         chest.setDamageValue(chest.getMaxDamage() - 2);
         player.setHealth(20);
@@ -231,7 +233,7 @@ final class ForgeArmorChecks {
                 recovered = ForgeGear.stored(stack);
             }
         }
-        if (!chest.isEmpty() || count != 1 || recovered != 178.5) {
+        if (!chest.isEmpty() || count != 1 || recovered != 714) {
             throw new AssertionError(
                     "Broken armor state="
                             + chest
@@ -239,7 +241,7 @@ final class ForgeArmorChecks {
                             + chest.getDamageValue()
                             + ", recovered packs="
                             + count
-                            + " EU="
+                            + " FE="
                             + recovered);
         }
         check.accept("broken-armor-returns-one-original-pack", true);
@@ -282,7 +284,7 @@ final class ForgeArmorChecks {
                 family + "-empty-native-armor",
                 player.getArmorValue() == (family.equals("quantum") ? 10 : 0));
         for (String source : new String[] {"melee", "fire", "fall", "magic", "void"}) {
-            var stacks = suit(player, family, 200_000);
+            var stacks = suit(player, family, 800_000);
             player.setHealth(20);
             player.invulnerableTime = 0;
             impact(player, source, 10);
@@ -290,9 +292,9 @@ final class ForgeArmorChecks {
                     family + "-blocks-" + source,
                     player.getHealth() == 20
                             && stacks.stream()
-                                    .allMatch(piece -> ForgeGear.stored(piece) == 200_000 - cost));
+                                    .allMatch(piece -> ForgeGear.stored(piece) == 800_000 - cost));
         }
-        var stacks = suit(player, family, 200_000);
+        var stacks = suit(player, family, 800_000);
         player.setHealth(20);
         player.invulnerableTime = 0;
         impact(player, "magic", 25);
@@ -308,7 +310,7 @@ final class ForgeArmorChecks {
                         && player.getHealth() > 10
                         && stacks.stream().allMatch(piece -> ForgeGear.stored(piece) == 0));
 
-        stacks = suit(player, family, 200_000);
+        stacks = suit(player, family, 800_000);
         ForgeGear.restoreEnergy(stacks.get(0), 0);
         player.setHealth(20);
         player.invulnerableTime = 0;
@@ -318,27 +320,27 @@ final class ForgeArmorChecks {
                 Math.abs(player.getHealth() - 17.5F) < 0.0001F
                         && ForgeGear.stored(stacks.get(0)) == 0
                         && stacks.subList(1, 4).stream()
-                                .allMatch(piece -> ForgeGear.stored(piece) == 200_000 - cost));
+                                .allMatch(piece -> ForgeGear.stored(piece) == 800_000 - cost));
 
-        stacks = suit(player, family, 200_000);
+        stacks = suit(player, family, 800_000);
         var mixed =
                 equip(
                         player,
                         EquipmentSlot.HEAD,
                         (family.equals("nano") ? "quantum" : "nano") + "_helmet",
-                        200_000);
+                        800_000);
         player.setHealth(20);
         player.invulnerableTime = 0;
         impact(player, "magic", 10);
-        int otherCost = family.equals("nano") ? 50_000 : 12_500;
+        int otherCost = family.equals("nano") ? 200_000 : 50_000;
         check.accept(
                 family + "-mixed-suit-absorbs-per-piece",
                 player.getHealth() == 20
-                        && ForgeGear.stored(mixed) == 200_000 - otherCost
+                        && ForgeGear.stored(mixed) == 800_000 - otherCost
                         && stacks.subList(1, 4).stream()
-                                .allMatch(piece -> ForgeGear.stored(piece) == 200_000 - cost));
+                                .allMatch(piece -> ForgeGear.stored(piece) == 800_000 - cost));
 
-        stacks = suit(player, family, 200_000);
+        stacks = suit(player, family, 800_000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         player.setHealth(20);
         player.invulnerableTime = 0;
@@ -347,9 +349,9 @@ final class ForgeArmorChecks {
                 family + "-incomplete-suit-absorbs-three-quarters",
                 Math.abs(player.getHealth() - 17.5F) < 0.0001F
                         && stacks.subList(1, 4).stream()
-                                .allMatch(piece -> ForgeGear.stored(piece) == 200_000 - cost));
+                                .allMatch(piece -> ForgeGear.stored(piece) == 800_000 - cost));
 
-        stacks = suit(player, family, 200_000);
+        stacks = suit(player, family, 800_000);
         player.setHealth(20);
         player.invulnerableTime = 0;
         impact(player, "melee", 10);
@@ -362,7 +364,7 @@ final class ForgeArmorChecks {
 
     private static void miningAndNightVision(
             ServerLevel level, ServerPlayer player, BiConsumer<String, Boolean> check) {
-        suit(player, "quantum", 50_000);
+        suit(player, "quantum", 200_000);
         check.accept(
                 "quantum-vision-no-potion",
                 ArmorEffects.poweredQuantum(player) && !player.hasEffect(MobEffects.NIGHT_VISION));
@@ -385,7 +387,7 @@ final class ForgeArmorChecks {
                 "quantum-mining-speed-one-point-four", Math.abs(boosted - normal * 1.4F) < 0.0001F);
         check.accept("quantum-effect-stops-on-removal", !ArmorEffects.poweredQuantum(player));
         player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200));
-        suit(player, "quantum", 50_000);
+        suit(player, "quantum", 200_000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         tick(player);
         check.accept("player-night-vision-is-preserved", player.hasEffect(MobEffects.NIGHT_VISION));
@@ -406,10 +408,10 @@ final class ForgeArmorChecks {
     }
 
     private static void killBoundary(ServerLevel level, BiConsumer<String, Boolean> check) {
-        var profile = new GameProfile(UUID.randomUUID(), "IC2KillQA");
+        var profile = new GameProfile(UUID.randomUUID(), "MheraKillQA");
         var player = new ServerPlayer(level.getServer(), level, profile, null);
         player.connection = new FakePlayer(level, profile).connection;
-        suit(player, "quantum", 200_000);
+        suit(player, "quantum", 800_000);
         player.kill();
         check.accept("administrative-native-kill-still-kills", !player.isAlive());
     }

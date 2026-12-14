@@ -21,7 +21,7 @@ final class ToolCheckHost {
         double left = amount;
         while (left > 0) {
             double accepted = PortableGear.charge(stack, left, 4);
-            if (accepted <= 0) throw new AssertionError("Could not seed " + amount + " EU");
+            if (accepted <= 0) throw new AssertionError("Could not seed " + amount + " FE");
             left -= accepted;
         }
     }

@@ -19,7 +19,7 @@ final class PowerMenu extends DeviceAccessMenu {
     final boolean guest;
     final int playerStart;
     final PowerInventory live;
-    final SimpleContainerData data = new SimpleContainerData(18);
+    final SimpleContainerData data = new SimpleContainerData(22);
     private final Container contents;
     final int machineSlots;
 
@@ -179,6 +179,9 @@ final class PowerMenu extends DeviceAccessMenu {
         data.set(11, tank == null ? 0 : tank.hotCoolant);
         value(14, (int) n.capacity());
         data.set(16, n.saleSize);
+        // Refunds are separate from the normal buffer and never subject to the drop ratio.
+        value(18, (int) n.refundFe);
+        value(20, (int) (n.refundFe >>> 32));
         data.set(17, n.getBlockState().getValue(PowerBlock.ACTIVE) ? 1 : 0);
         value(
                 12,

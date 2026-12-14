@@ -42,7 +42,10 @@ final class WorkshopToolChecks {
                     "triple_insulated_iron_cable",
                     "glass_fibre_cable",
                     "detector_cable",
-                    "splitter_cable");
+                    "splitter_cable",
+                    "uhv_cable",
+                    "high_speed_detector_cable",
+                    "high_speed_splitter_cable");
 
     private WorkshopToolChecks() {}
 
@@ -57,7 +60,7 @@ final class WorkshopToolChecks {
         player.setShiftKeyDown(false);
         waterloggedCables(world, player);
         report.add(
-                "Waterlogging: all 14 cable items preserve a water source on placement, handle bucket pickup/refill, keep their arms and release the water on removal.");
+                "Waterlogging: all 17 cable items preserve a water source on placement, handle bucket pickup/refill, keep their arms and release the water on removal.");
         kiln(world, player);
         report.add(
                 "Coke kiln: only the controller opens, incomplete shells pause, coal gives 500 mB and logs 250 mB at 1200 steps; the controller draws from the grate's one real tank.");
@@ -65,10 +68,10 @@ final class WorkshopToolChecks {
         world.setBlockAndUpdate(new BlockPos(6, 126, 6), Blocks.STONE.defaultBlockState());
         for (var tool :
                 List.of(
-                        new Tool("chainsaw", 10, 100),
-                        new Tool("drill", 6, 50),
-                        new Tool("diamond_drill", 7, 80),
-                        new Tool("iridium_drill", 8, 800))) {
+                        new Tool("chainsaw", 10, 400),
+                        new Tool("drill", 6, 200),
+                        new Tool("diamond_drill", 7, 320),
+                        new Tool("iridium_drill", 8, 3200))) {
             hit(world, player, tool, tool.cost(), tool.damage(), 0, false);
             hit(world, player, tool, 2 * tool.cost(), tool.damage(), tool.cost(), false);
             hit(world, player, tool, tool.cost() - 1, 1, tool.cost() - 1, false);
@@ -76,7 +79,7 @@ final class WorkshopToolChecks {
             hit(world, player, tool, tool.cost(), 0, tool.cost(), true);
         }
         report.add(
-                "Powered melee: chainsaw 10/100 EU, drill 6/50, diamond 7/80, iridium 8/800. Attack speed, cooldown, empty, one EU short, immune targets and invulnerability frames checked.");
+                "Powered melee: chainsaw 10/400 FE, drill 6/200, diamond 7/320, iridium 8/3200. Attack speed, cooldown, empty, one FE short, immune targets and invulnerability frames checked.");
     }
 
     private record Tool(String path, int damage, int cost) {}
@@ -113,7 +116,7 @@ final class WorkshopToolChecks {
                 tool.path()
                         + " charged "
                         + before
-                        + " EU, expected "
+                        + " FE, expected "
                         + damage
                         + " damage but got "
                         + (health - target.getHealth()));

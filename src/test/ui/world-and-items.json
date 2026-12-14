@@ -361,7 +361,7 @@
       ]
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with mhera:cropnalyzer[mhera:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:cropnalyzer[mhera:fe=4000L]",
       "item replace entity {player} weapon.offhand with minecraft:air",
       "item replace entity {player} hotbar.1 with mhera:crop_seed_bag[mhera:crop_genome=\"potato,1,1,1,0\"]"
     ],
@@ -429,7 +429,7 @@
       }
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with mhera:scanner[mhera:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:scanner[mhera:fe=4000L]",
       "setblock 2 100 1 minecraft:diamond_ore",
       "setblock 5 100 0 minecraft:emerald_ore"
     ]
@@ -471,7 +471,7 @@
       }
     ],
     "setup": [
-      "item replace entity {player} weapon.mainhand with mhera:advanced_scanner[mhera:eu=1000.0d]",
+      "item replace entity {player} weapon.mainhand with mhera:advanced_scanner[mhera:fe=4000L]",
       "setblock 2 100 1 minecraft:diamond_ore",
       "setblock 5 100 0 minecraft:emerald_ore"
     ]
