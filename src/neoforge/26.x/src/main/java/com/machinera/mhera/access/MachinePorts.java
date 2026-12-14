@@ -12,20 +12,29 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 public final class MachinePorts {
     private MachinePorts() {}
 
+    /** Standard platform FE view backed by the shared tick allowance. */
+    public static net.neoforged.neoforge.transfer.energy.EnergyHandler energy(
+            BlockEntity machine, Direction side) {
+        return com.machinera.mhera.power.NativeEnergy.port(machine, side);
+    }
+
     /** Binds an item handler and preserves the original transaction and slot restrictions. */
     public static ResourceHandler<ItemResource> item(
             BlockEntity machine, Direction side, ResourceHandler<ItemResource> source) {
-        return new Sided<>(machine, side, source);
+        return new Sided<>(machine, side, source, MachineAccess.Channel.ITEM);
     }
 
     /** Binds a fluid handler and preserves the original transaction and resource identity. */
     public static ResourceHandler<FluidResource> fluid(
             BlockEntity machine, Direction side, ResourceHandler<FluidResource> source) {
-        return new Sided<>(machine, side, source);
+        return new Sided<>(machine, side, source, MachineAccess.Channel.FLUID);
     }
 
     private record Sided<T extends Resource>(
-            BlockEntity machine, Direction side, ResourceHandler<T> source)
+            BlockEntity machine,
+            Direction side,
+            ResourceHandler<T> source,
+            MachineAccess.Channel channel)
             implements ResourceHandler<T> {
         @Override
         public int size() {
@@ -49,31 +58,36 @@ public final class MachinePorts {
 
         @Override
         public boolean isValid(int slot, T type) {
-            return MachineAccess.allowsInput(machine, side) && source.isValid(slot, type);
+            return MachineAccess.permits(machine, side, channel, true)
+                    && source.isValid(slot, type);
         }
 
         @Override
         public int insert(int slot, T type, int amount, TransactionContext tx) {
-            return MachineAccess.allowsInput(machine, side)
+            return MachineAccess.permits(machine, side, channel, true)
                     ? source.insert(slot, type, amount, tx)
                     : 0;
         }
 
         @Override
         public int extract(int slot, T type, int amount, TransactionContext tx) {
-            return MachineAccess.allowsOutput(machine, side)
+            return MachineAccess.permits(machine, side, channel, false)
                     ? source.extract(slot, type, amount, tx)
                     : 0;
         }
 
         @Override
         public int insert(T type, int amount, TransactionContext tx) {
-            return MachineAccess.allowsInput(machine, side) ? source.insert(type, amount, tx) : 0;
+            return MachineAccess.permits(machine, side, channel, true)
+                    ? source.insert(type, amount, tx)
+                    : 0;
         }
 
         @Override
         public int extract(T type, int amount, TransactionContext tx) {
-            return MachineAccess.allowsOutput(machine, side) ? source.extract(type, amount, tx) : 0;
+            return MachineAccess.permits(machine, side, channel, false)
+                    ? source.extract(type, amount, tx)
+                    : 0;
         }
     }
 }

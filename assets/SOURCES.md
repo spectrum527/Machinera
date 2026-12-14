@@ -2621,3 +2621,49 @@
 | `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
 | `assets/mhera/era_wiki/entries/zh_cn/iv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 特高压能源适配器中文百科词条 | 2026-12-14 |
 | `assets/mhera/era_wiki/entries/en_us/iv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 特高压能源适配器英文百科词条 | 2026-12-14 |
+
+## 4.0 导线
+
+| resource_path | status | author | license | source | date |
+|---|---|---|---|---|---|
+| `assets/mhera/textures/blocks/wiring/cable/high_speed_detector_cable_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/high_speed_detector_cable_0_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/high_speed_splitter_cable_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/high_speed_splitter_cable_0_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_black.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_blue.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_brown.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_cyan.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_gray.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_green.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_light_blue.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_light_gray.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_lime.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_magenta.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_orange.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_pink.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_purple.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_red.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_white.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/blocks/wiring/cable/uhv_cable_0_yellow.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/items/cable/high_speed_detector_cable.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/items/cable/high_speed_splitter_cable.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/items/cable/uhv_cable.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 tools/art/generate_fe_cables.py | 2026-12-15 |
+| `assets/mhera/textures/items/resource/crushed/osmium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/purified/osmium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/osmium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/small_osmium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/crushed/nickel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/purified/nickel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/nickel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/small_nickel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/crushed/zinc.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/purified/zinc.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/zinc.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/textures/items/resource/dust/small_zinc.png` | new | Machinera 项目 | CC BY-SA 4.0 | 由本项目铁矿中间物调色，保留原像素轮廓和透明度 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/zh_cn/uhv_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 超高压导线 百科词条 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/zh_cn/high_speed_detector_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 高速检测导线 百科词条 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/zh_cn/high_speed_splitter_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 高速分流导线 百科词条 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/en_us/uhv_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 Ultra High Voltage Cable 百科词条 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/en_us/high_speed_detector_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 High-Speed Detector Cable 百科词条 | 2026-12-15 |
+| `assets/mhera/era_wiki/entries/en_us/high_speed_splitter_cable.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 High-Speed Splitter Cable 百科词条 | 2026-12-15 |

@@ -66,6 +66,8 @@ public final class MachineMenu extends DeviceAccessMenu {
 
                         @Override
                         public int getMaxStackSize(ItemStack stack) {
+                            if (kind == MachineKind.Slot.UPGRADE
+                                    && inventory.kind == MachineKind.GENERATOR) return 4;
                             return kind == MachineKind.Slot.CHARGE
                                             || kind == MachineKind.Slot.DISCHARGE
                                     ? Math.min(

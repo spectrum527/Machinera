@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pipe_extraction_nozzle> mounts onto any item pipe or fluid pipe face touching a non-pipe inventory or tank without requiring EU. One pipe segment can hold extraction nozzles on multiple faces to merge several machines into a single line, though nozzles cannot sit between two pipes of the same kind."
+          "text": "The §<item;mhera:pipe_extraction_nozzle> mounts onto any item pipe or fluid pipe face touching a non-pipe inventory or tank without requiring FE. One pipe segment can hold extraction nozzles on multiple faces to merge several machines into a single line, though nozzles cannot sit between two pipes of the same kind."
         },
         {
           "type": "table",

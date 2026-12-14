@@ -12,7 +12,8 @@ final class WorkshopAutomation {
 
     static boolean supported(WorkshopKind kind) {
         return switch (kind) {
-            case METAL_FORMER,
+            case SEMIFLUID,
+                    METAL_FORMER,
                     ORE_WASHER,
                     CENTRIFUGE,
                     INDUCTION,
@@ -36,6 +37,8 @@ final class WorkshopAutomation {
     }
 
     static boolean canInstall(WorkshopKind kind, ItemStack item) {
+        if (kind == WorkshopKind.SEMIFLUID)
+            return WorkshopPlatform.itemId(item).equals("mhera:transformer_upgrade");
         if (!supported(kind)) {
             return false;
         }

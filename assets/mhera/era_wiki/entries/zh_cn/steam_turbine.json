@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "先以钢板合成§<item;mhera:steam_turbine_blade>，再围绕§<item;mhera:iron_shaft>组装成§<item;mhera:steam_turbine>。将其放入§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>后，每刻消耗 100 mB 普通蒸汽可产出 200 KU/t（经动能发电机折算 50 EU/t），消耗 100 mB 过热蒸汽可产出 400 KU/t（折算 100 EU/t）并向背面排出 90 mB 普通蒸汽以供串联做功。"
+          "text": "先以钢板合成§<item;mhera:steam_turbine_blade>，再围绕§<item;mhera:iron_shaft>组装成§<item;mhera:steam_turbine>。将其放入§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>后，每刻消耗 100 mB 普通蒸汽可产出 200 KU/t（经动能发电机折算 200 FE/t），消耗 100 mB 过热蒸汽可产出 400 KU/t（折算 400 FE/t）并向背面排出 90 mB 普通蒸汽以供串联做功。"
         },
         {
           "type": "table",

@@ -31,7 +31,6 @@ import com.machinera.mhera.world.MachineAutomation;
 import com.machinera.mhera.world.PaintableTarget;
 import com.machinera.mhera.wrench.WrenchNative;
 import com.machinera.mhera.wrench.WrenchTarget;
-import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
@@ -254,12 +253,13 @@ class HostExtensibilityContractTest {
             assertEquals(20_000.0, ForgeGear.capacity(toolStack), 1e-6);
             assertEquals(2, EuItems.tier(toolStack));
             assertEquals(2, ForgeGear.tier(toolStack));
-            assertFalse(EuItems.acceptsCharge(toolStack, 1));
+            assertTrue(EuItems.acceptsCharge(toolStack, 1));
             assertTrue(EuItems.acceptsCharge(toolStack, 2));
             assertFalse(EuItems.chargeComplete(toolStack, 2));
 
             // Charging via EuItems and ForgeGear respects tier and transfer limit.
-            assertEquals(0.0, EuItems.charge(toolStack, 500.0, 1), 1e-6);
+            assertEquals(128.0, EuItems.charge(toolStack, 500.0, 1), 1e-6);
+            EuItems.restoreEnergy(toolStack, 0);
             assertEquals(128.0, EuItems.charge(toolStack, 500.0, 2), 1e-6);
             assertEquals(128.0, EuItems.stored(toolStack), 1e-6);
             assertEquals(128.0, ForgeGear.stored(toolStack), 1e-6);
@@ -278,7 +278,7 @@ class HostExtensibilityContractTest {
 
             // Discharging adapted provider battery via EuItems and ForgeGear.
             assertFalse(EuItems.canDischarge(toolStack, 4));
-            assertFalse(EuItems.canDischarge(batteryStack, 1));
+            assertTrue(EuItems.canDischarge(batteryStack, 1));
             assertTrue(EuItems.canDischarge(batteryStack, 2));
             assertFalse(EuItems.canSupplyCharge(batteryStack, 2));
             EuItems.restoreEnergy(batteryStack, 1_000.0);
@@ -294,7 +294,7 @@ class HostExtensibilityContractTest {
             assertEquals(128.0, EuItems.stored(toolStack), 1e-6);
             assertEquals(416.0, EuItems.stored(batteryStack), 1e-6);
 
-            // WrenchNative recognizes adapted electric tools and deducts EU.
+            // An arbitrary adapted tool is not the native electric wrench and pays no extra FE.
             Method canPay =
                     WrenchNative.class.getDeclaredMethod("canPay", ItemStack.class, int.class);
             canPay.setAccessible(true);
@@ -308,8 +308,8 @@ class HostExtensibilityContractTest {
             pay.setAccessible(true);
             assertTrue((Boolean) canPay.invoke(null, toolStack, 100));
             pay.invoke(null, toolStack, null, InteractionHand.MAIN_HAND, 100);
-            assertEquals(28.0, EuItems.stored(toolStack), 1e-6);
-            assertFalse((Boolean) canPay.invoke(null, toolStack, 100));
+            assertEquals(128.0, EuItems.stored(toolStack), 1e-6);
+            assertTrue((Boolean) canPay.invoke(null, toolStack, 400));
         } finally {
             EuItems.unregisterAdapter(plainTool);
             EuItems.unregisterAdapter(plainBattery);
@@ -390,11 +390,6 @@ class HostExtensibilityContractTest {
                     }
 
                     @Override
-                    public double packetLimit() {
-                        return 32;
-                    }
-
-                    @Override
                     public boolean ranThisTick(ServerLevel world) {
                         return true;
                     }
@@ -410,38 +405,17 @@ class HostExtensibilityContractTest {
                     }
                 };
         assertFalse(legacyPort.conducts());
-        assertEquals(0.0, legacyPort.lineLoss());
-        assertFalse(legacyPort.exposedConductor());
         assertFalse(legacyPort.passiveNetworkNode());
-        assertFalse(legacyPort.onOverload(null, 512.0));
-
-        // Simulate Computera 2.2.2 InvocationHandler returning JVM zero values for unknown methods
-        // and verify every 2.3.0 WorldPowerPort default method has zero-value polarity parity.
-        InvocationHandler zeroValueProxy =
-                (p, method, args) -> {
-                    Class<?> rt = method.getReturnType();
-                    if (rt == boolean.class) return false;
-                    if (rt == double.class) return 0.0;
-                    if (rt == int.class) return 0;
-                    return null;
-                };
-        Method conducts = WorldPowerPort.class.getMethod("conducts");
-        Method lineLoss = WorldPowerPort.class.getMethod("lineLoss");
-        Method exposed = WorldPowerPort.class.getMethod("exposedConductor");
-        Method passive = WorldPowerPort.class.getMethod("passiveNetworkNode");
-        Method onOverload =
-                WorldPowerPort.class.getMethod("onOverload", ServerLevel.class, double.class);
-        assertEquals(legacyPort.conducts(), zeroValueProxy.invoke(null, conducts, null));
-        assertEquals(legacyPort.lineLoss(), zeroValueProxy.invoke(null, lineLoss, null));
-        assertEquals(legacyPort.exposedConductor(), zeroValueProxy.invoke(null, exposed, null));
-        assertEquals(
-                legacyPort.passiveNetworkNode(),
-                zeroValueProxy.invoke(null, passive, null),
-                "Zero-value dynamic proxy must remain subject to ranThisTick()");
-        assertEquals(
-                legacyPort.onOverload(null, 512.0),
-                zeroValueProxy.invoke(null, onOverload, new Object[] {null, 512.0}),
-                "Zero-value dynamic proxy must fall through to WorldEnergy.defaultOverload");
+        assertEquals(4096, legacyPort.maxReceive());
+        assertEquals(0, legacyPort.extractFe(512, true));
+        assertEquals(0, legacyPort.receiveFe(512, true));
+        assertEquals(legacyPort, legacyPort.energyOwner());
+        assertThrows(NoSuchMethodException.class, () -> WorldPowerPort.class.getMethod("lineLoss"));
+        assertThrows(
+                NoSuchMethodException.class,
+                () ->
+                        WorldPowerPort.class.getMethod(
+                                "onOverload", ServerLevel.class, double.class));
 
         assertEquals(
                 "mhera:textures/gui/macerator.png", PanelGraphics.texture("macerator").toString());
@@ -458,10 +432,10 @@ class HostExtensibilityContractTest {
                 "ecera:machine.molecular",
                 IndustrialSounds.loopForBlock("ecera:molecular_transformer"));
 
-        assertEquals(32, MachineAutomation.tierVoltage(1));
-        assertEquals(128, MachineAutomation.tierVoltage(2));
-        assertEquals(512, MachineAutomation.tierVoltage(3));
-        assertEquals(2048, MachineAutomation.tierVoltage(4));
+        assertEquals(128, MachineAutomation.transferRate(1));
+        assertEquals(512, MachineAutomation.transferRate(2));
+        assertEquals(2048, MachineAutomation.transferRate(3));
+        assertEquals(8192, MachineAutomation.transferRate(4));
         assertEquals(0, MachineAutomation.fluidTransferRate(0));
         assertEquals(100, MachineAutomation.fluidTransferRate(1));
         assertEquals(400, MachineAutomation.fluidTransferRate(2));
@@ -471,7 +445,7 @@ class HostExtensibilityContractTest {
 
         var reading = EraMachineSupport.bufferedEu(500.0, 10_000.0);
         assertEquals(new EuBuffer.Reading(500.0, 10_000.0), reading);
-        assertEquals(128.0, EraMachineSupport.packetLimit(2, List.of()), 1e-6);
+        assertEquals(4096, EraMachineSupport.inputLimit(8, List.of()));
 
         var support = new EraMachineSupport();
         assertFalse(support.ranThisTick(null, null));

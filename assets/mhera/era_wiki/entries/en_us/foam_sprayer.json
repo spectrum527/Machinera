@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:foam_sprayer> dispenses liquid §<link;mhera:construction_foam#overview;Construction Foam> without requiring EU. Right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places 1 block at 100 mB per block."
+          "text": "The §<item;mhera:foam_sprayer> dispenses liquid §<link;mhera:construction_foam#overview;Construction Foam> without requiring FE. Right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places 1 block at 100 mB per block."
         },
         {
           "type": "table",

@@ -61,7 +61,7 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
             items.set(s, node.inventory.getItem(s));
         }
         ContainerHelper.saveAllItems(tag, items);
-        tag.putDouble("mhera_energy", node.energy);
+        tag.putLong("fe", (long) node.energy);
         tag.putString("mhera_routing", node.routing.serialize());
         for (int i = 0; i < ChemicalPoolLogic.EXPANDED_FLUID_SLOTS; i++) {
             saveTank(tag, "mhera_in_tank_" + i, node.inputTanks[i]);
@@ -86,7 +86,7 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
         for (int s = 0; s < items.size(); s++) {
             node.inventory.setItem(s, items.get(s));
         }
-        double stored = tag.getDouble("mhera_energy");
+        double stored = tag.getLong("fe");
         node.energy = Double.isFinite(stored) ? Math.max(0, stored) : 0;
         node.routing.deserialize(tag.getString("mhera_routing"));
         for (int i = 0; i < ChemicalPoolLogic.EXPANDED_FLUID_SLOTS; i++) {
@@ -120,6 +120,7 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+        if (!isRemoved() && cap == ForgeCapabilities.ENERGY) return automation.energy(side).cast();
         if (!isRemoved()) {
             var node = (ChemicalPoolNode) this;
             if (cap == ForgeCapabilities.ITEM_HANDLER) {

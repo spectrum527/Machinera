@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 90,
   "title": "创造模式发电器",
-  "summary": "仅供创造模式测试电网的无限 EU 电源，支持在界面内直接切换 1 至 5 级电压。",
+  "summary": "创造模式测试电源，六面共用所选输出上限。",
   "icon": "mhera:creative_generator",
   "tags": [
     "creative_generator",
@@ -18,58 +18,44 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与档位",
+      "title": "输出预设",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:creative_generator> 是无合成配方的创造模式专用测试方块，用于检验产线功耗、导线耐压上限与变压器配线。六个面均可无限制对外发包。"
+          "text": "创造模式测试电源，六面共用所选输出上限。"
         },
         {
           "type": "table",
           "headers": [
-            "切换档位",
-            "电压等级",
-            "最大电压",
-            "单刻输出 (EU/t)"
+            "预设",
+            "整机上限"
           ],
           "rows": [
             [
-              "档位 1（默认）",
               "1",
-              "32 EU/p",
-              "32 EU/t"
+              "128 FE/t"
             ],
             [
-              "档位 2",
               "2",
-              "128 EU/p",
-              "128 EU/t"
+              "512 FE/t"
             ],
             [
-              "档位 3",
               "3",
-              "512 EU/p",
-              "512 EU/t"
+              "2,048 FE/t"
             ],
             [
-              "档位 4",
               "4",
-              "2048 EU/p",
-              "2,048 EU/t"
+              "8,192 FE/t"
             ],
             [
-              "档位 5",
               "5",
-              "8192 EU/p",
-              "8,192 EU/t"
+              "32,768 FE/t"
+            ],
+            [
+              "6",
+              "131,072 FE/t"
             ]
           ]
-        },
-        {
-          "type": "callout",
-          "style": "info",
-          "title": "切换电压档位",
-          "text": "右键打开发电器界面，选择电压等级1至5。顶栏会显示当前等级和每刻输出功率。"
         }
       ]
     }

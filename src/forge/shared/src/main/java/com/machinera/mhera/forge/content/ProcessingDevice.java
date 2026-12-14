@@ -4,7 +4,6 @@ import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.ProcessingMachine.Recipe;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.MachineKind.Slot;
-import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.logistics.CellProcessing;
@@ -67,10 +66,10 @@ final class ProcessingDevice extends InventoryDevice {
 
         boolean upgradeChanged = refreshUpgrades();
         var battery = inventory.stack(Slot.DISCHARGE);
-        receive(ForgeGear.discharge(battery, capacity() - energy(), capacity(), itemTier()));
+        com.machinera.mhera.power.FeTransfer.discharge(this, battery, maxReceive());
         if ((battery.is(Items.REDSTONE) || WorkshopPlatform.tagged(battery, "c:dusts/redstone"))
-                && capacity() - energy() >= 800) {
-            receive(800);
+                && capacity() - energy() >= 3200) {
+            receive(3200);
             battery.shrink(1);
             inventory.setChanged();
         }
@@ -145,6 +144,13 @@ final class ProcessingDevice extends InventoryDevice {
             return null;
         }
         if (kind == MachineKind.IRON_FURNACE || kind == MachineKind.ELECTRIC_FURNACE) {
+            var ingot =
+                    com.machinera.mhera.content.CompatMaterialVisibility.current()
+                            .smelting()
+                            .get(id);
+            if (ingot != null)
+                return new Work(
+                        id, com.machinera.mhera.industrial.WorkshopPlatform.itemStack(ingot, 1));
             var single = new SimpleContainer(input);
             return level.getRecipeManager()
                     .getRecipeFor(RecipeType.SMELTING, single, level)
@@ -222,6 +228,11 @@ final class ProcessingDevice extends InventoryDevice {
     }
 
     @Override
+    public long maxReceive() {
+        return machine == null ? 0 : machine.inputLimit();
+    }
+
+    @Override
     public double energy() {
         return machine == null ? 0 : machine.energy();
     }
@@ -252,11 +263,6 @@ final class ProcessingDevice extends InventoryDevice {
     }
 
     @Override
-    public double inputRating() {
-        return com.machinera.mhera.energy.graph.PacketBudget.packetSize(itemTier());
-    }
-
-    @Override
     public double receive(double eu) {
         if (machine == null || !(energy() < capacity())) {
             return 0;
@@ -281,7 +287,7 @@ final class ProcessingDevice extends InventoryDevice {
             tag.putInt("mhera_fuel_capacity", heat == 0 ? 0 : fuelCapacity);
             tag.putString("mhera_smelting", smeltingItem);
         } else {
-            tag.putDouble("mhera_energy", machine.energy());
+            tag.putLong("fe", (long) machine.energy());
             tag.putString("mhera_recipe", machine.recipeKey());
             tag.putInt("mhera_duration", machine.duration());
         }
@@ -299,7 +305,7 @@ final class ProcessingDevice extends InventoryDevice {
                     Math.max(0, Math.min(IRON_FURNACE_DURATION - 1, tag.getInt("mhera_progress")));
         } else {
             refreshUpgrades();
-            double savedEnergy = tag.getDouble("mhera_energy");
+            double savedEnergy = tag.getLong("fe");
             double safeEnergy = Double.isFinite(savedEnergy) ? Math.max(0, savedEnergy) : 0;
             String safeRecipe = tag.getString("mhera_recipe");
             int savedDuration = Math.max(0, tag.getInt("mhera_duration"));

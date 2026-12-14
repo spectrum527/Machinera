@@ -41,7 +41,7 @@
             ],
             [
               "Power and redstone",
-              "Outputs reactor EU to cables and relays neighbor redstone signals to the core"
+              "Outputs reactor FE to cables and relays neighbor redstone signals to the core"
             ],
             [
               "Multi-core conflict",

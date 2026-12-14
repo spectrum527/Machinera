@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rci_rsh> 是面向 §<link;mhera:rsh_condensator#overview;红石冷凝模块> 的在线再生设备。将其背面紧贴 §<item;mhera:nuclear_reactor> 或已绑定的 §<item;mhera:reactor_chamber> 放置后，只要堆内任意红石冷凝模块累积热量超过 17,000 点（即超过 20,000 上限的 85%），注入器便会消耗 1 个红石块与 1,000 EU 将该模块热量立刻清零。"
+          "text": "§<item;mhera:rci_rsh> 是面向 §<link;mhera:rsh_condensator#overview;红石冷凝模块> 的在线再生设备。将其背面紧贴 §<item;mhera:nuclear_reactor> 或已绑定的 §<item;mhera:reactor_chamber> 放置后，只要堆内任意红石冷凝模块累积热量超过 17,000 点（即超过 20,000 上限的 85%），注入器便会消耗 1 个红石块与 4,000 FE 将该模块热量立刻清零。"
         },
         {
           "type": "table",
@@ -34,12 +34,12 @@
           ],
           "rows": [
             [
-              "默认电压",
-              "电压等级1，最大电压32 EU/p。安装高压升级后最高可达电压等级5，最大电压8192 EU/p。"
+              "电力输入",
+              "支持 FE 输入，可用 I/O升级提高传输上限。"
             ],
             [
               "内置储电容量",
-              "10,000 EU（每张储能升级额外增加 10,000 EU）"
+              "40,000 FE（每张储能升级额外增加 40,000 FE）"
             ],
             [
               "目标元件与触发阈值",
@@ -47,7 +47,7 @@
             ],
             [
               "单次注入消耗",
-              "1 个红石块（#c:storage_blocks/redstone）+ 1,000 EU"
+              "1 个红石块（#c:storage_blocks/redstone）+ 4,000 FE"
             ],
             [
               "物品槽布局",
@@ -55,7 +55,7 @@
             ],
             [
               "支持升级模块",
-              "储能与高压升级，以及普通或高级抽入升级"
+              "储能与I/O升级，以及普通或高级抽入升级"
             ]
           ]
         },

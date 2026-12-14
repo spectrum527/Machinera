@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:weighted_item_distributor> operates without EU. Its front face is the dedicated item intake (and pulls up to 16 items every 8 ticks from the front neighbor if a §<item;mhera:pulling_upgrade> sits in slot 25). Slots 18 to 23 set the priority weight of each world face by the stack count (1 to 64) placed inside each slot."
+          "text": "The §<item;mhera:weighted_item_distributor> operates without FE. Its front face is the dedicated item intake (and pulls up to 16 items every 8 ticks from the front neighbor if a §<item;mhera:pulling_upgrade> sits in slot 25). Slots 18 to 23 set the priority weight of each world face by the stack count (1 to 64) placed inside each slot."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "Power draw",
-              "0 EU/t"
+              "0 FE/t"
             ],
             [
               "Intake face",

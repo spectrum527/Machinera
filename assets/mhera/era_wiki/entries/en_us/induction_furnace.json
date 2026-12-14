@@ -3,12 +3,11 @@
   "category": "ore_material_machines",
   "order": 30,
   "title": "Induction Furnace",
-  "summary": "Two-lane electric furnace that preheats up to 10,000 HU to smelt two items simultaneously in 10 ticks. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Two-lane electric furnace that preheats up to 10,000 HU to smelt two items simultaneously in 10 ticks.",
   "icon": "mhera:induction_furnace",
   "tags": [
     "induction furnace",
     "smelting",
-    "Voltage tier 2",
     "heat"
   ],
   "item_bindings": [
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:induction_furnace> is a Tier 2 electric furnace with two parallel smelting lanes. Instead of using overclocker upgrades, its speed scales with internal induction heat from 0 to 10,000 HU. Each working tick advances progress by max(1, heat / 500) out of 200 ticks, so a fully heated furnace finishes two items every 10 ticks (0.5 seconds) at 16 EU/t (80 EU per item when both lanes are full)."
+          "text": "The §<item;mhera:induction_furnace> is a electric furnace with two parallel smelting lanes. Instead of using overclocker upgrades, its speed scales with internal induction heat from 0 to 10,000 HU. Each working tick advances progress by max(1, heat / 500) out of 200 ticks, so a fully heated furnace finishes two items every 10 ticks (0.5 seconds) at 64 FE/t (320 FE per item when both lanes are full)."
         },
         {
           "type": "table",
@@ -31,16 +30,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 2, max voltage 128 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Working consumption",
-              "16 EU/t (covers both smelting lanes)"
+              "64 FE/t (covers both smelting lanes)"
             ],
             [
               "Preheating draw",
-              "1 EU/t (+1 HU/t while heating or holding; -1 HU/t when idle)"
+              "4 FE/t (+1 HU/t while heating or holding; -1 HU/t when idle)"
             ],
             [
               "Maximum heat",
@@ -52,7 +51,7 @@
             ],
             [
               "Internal buffer",
-              "10,000 EU"
+              "40,000 FE"
             ],
             [
               "Inventory slots",
@@ -73,7 +72,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The furnace warms up automatically while smelting items, spending 1 EU/t to add 1 HU/t. Supplying a redstone signal keeps the heater active at 1 EU/t even while the input slots are empty, holding the furnace at 10,000 HU for immediate full-speed smelting."
+          "text": "The furnace warms up automatically while smelting items, spending 4 FE/t to add 1 HU/t. Supplying a redstone signal keeps the heater active at 4 FE/t even while the input slots are empty, holding the furnace at 10,000 HU for immediate full-speed smelting."
         },
         {
           "type": "callout",

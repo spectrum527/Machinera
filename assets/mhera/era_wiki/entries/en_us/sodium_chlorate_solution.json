@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:sodium_chlorate_solution_cell> holds Machinera's high-efficiency inorganic herbicide. It is synthesized in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat (300 mB §<link;mhera:chlorine#overview;Chlorine> + 600 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> -> 500 mB §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> + 100 mB Sodium Chlorate Solution, 160 ticks, 48 EU/t)."
+          "text": "§<item;mhera:sodium_chlorate_solution_cell> holds Machinera's high-efficiency inorganic herbicide. It is synthesized in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat (300 mB §<link;mhera:chlorine#overview;Chlorine> + 600 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> -> 500 mB §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> + 100 mB Sodium Chlorate Solution, 160 ticks, 192 FE/t)."
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "Crop-Matron cost",
-              "100 mB + 10 EU per operation"
+              "100 mB + 40 FE per operation"
             ],
             [
               "Fluid tag",

@@ -2,15 +2,15 @@
   "id": "hv_transformer",
   "category": "transformers",
   "order": 30,
-  "title": "Tier 3–4 Transformer",
-  "summary": "Reversible transformer bridging Tier 4 and Tier 3 power lines.",
+  "title": "Power Splitter and Merger III",
+  "summary": "The main face carries 10,240 FE/t. All five branches can each carry 2,048 FE/t at once.",
   "icon": "mhera:hv_transformer",
   "tags": [
-    "Tier 3–4 Transformer",
-    "transformer",
-    "step_down",
-    "step_up",
-    "voltage"
+    "hv_transformer",
+    "FE",
+    "Power Splitter and Merger III",
+    "split",
+    "merge"
   ],
   "item_bindings": [
     "mhera:hv_transformer"
@@ -18,11 +18,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Main face and branches",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:hv_transformer#overview;Tier 3–4 Transformer> converts packets losslessly between Tier 4 and Tier 3. Its marked front face is always the high-voltage terminal, and the other five single-dot faces are always the low-voltage terminals."
+          "text": "The five-dot face is the main face. Turn it with a §<link;mhera:wrench#overview;Wrench>. Splitting sends FE from that face to the branches. Merging reverses the flow."
         },
         {
           "type": "table",
@@ -32,43 +32,40 @@
           ],
           "rows": [
             [
-              "High-voltage face (front)",
-              "Voltage tier 4, max voltage 2048 EU/p"
+              "Main face",
+              "10,240 FE/t"
             ],
             [
-              "Low-voltage faces (other 5)",
-              "Voltage tier 3, max voltage 512 EU/p"
+              "Each branch",
+              "2,048 FE/t"
             ],
             [
-              "Step-down throughput",
-              "2,048 EU/t (up to 4 x 512 EU/p) out the 5 low-voltage faces"
-            ],
-            [
-              "Step-up throughput",
-              "1 high-voltage packet per tick out the front face once buffered"
-            ],
-            [
-              "Internal buffer",
-              "4,096 EU"
+              "Buffer",
+              "40,960 FE"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A single active branch still receives at most 2,048 FE/t. Active branches share available FE evenly, taking turns for any remainder."
         }
       ]
     },
     {
       "id": "crafting_and_modes",
-      "title": "Crafting and operating modes",
+      "title": "Crafting and modes",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:hv_transformer",
-          "title": "Tier 3–4 Transformer crafting recipe"
+          "title": "Crafting recipe"
         },
         {
           "type": "bullets",
           "items": [
-            "Redstone-controlled (default): steps high voltage down when unpowered, and switches to step-up when powered by redstone.",
-            "Fixed Step down / Fixed Step up: toggle in the transformer GUI or sneak-right-click the block to lock its direction regardless of nearby redstone signals."
+            "Mode 0 splits without redstone and merges with redstone.",
+            "Mode 1 always splits. Mode 2 always merges.",
+            "Changing modes preserves stored FE. Item and fluid settings do not change the direction of energy flow."
           ]
         }
       ]

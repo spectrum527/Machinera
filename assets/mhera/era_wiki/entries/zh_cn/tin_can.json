@@ -41,7 +41,7 @@
             ],
             [
               "量子头盔联动",
-              "佩戴§<link;mhera:quantum_helmet#overview;量子头盔>且饥饿值 <= 16 时，每消耗 1,000 EU 自动喂食 1 罐"
+              "佩戴§<link;mhera:quantum_helmet#overview;量子头盔>且饥饿值 <= 16 时，每消耗 4,000 FE 自动喂食 1 罐"
             ],
             [
               "回收利用",
@@ -65,11 +65,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 10,
+          "energy_per_tick": 40,
           "duration_ticks": 200,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extrude"
+          "progress_style": "extrude",
+          "energy_unit": "FE"
         }
       ]
     }

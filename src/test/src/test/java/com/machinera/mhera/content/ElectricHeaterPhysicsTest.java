@@ -48,21 +48,21 @@ class ElectricHeaterPhysicsTest {
                 int ratedHeat = ElectricHeaterPhysics.ratedHeatPerTick(coils, mode);
                 double ratedEu = ElectricHeaterPhysics.ratedEuPerTick(coils, mode);
                 assertEquals(current * current * r, ratedHeat);
-                assertEquals((current * current * (r + 1)) / 2.0, ratedEu, 1e-12);
+                assertEquals((current * current * (r + 1)) * 2.0, ratedEu, 1e-12);
                 assertEquals(ratedEu, ElectricHeaterPhysics.euCost(coils, ratedHeat), 1e-12);
-                // Strictly below 2.0 HU/EU rules out Stirling Generator (0.5 EU/HU) perpetual
+                // Strictly below 0.5 HU/FE rules out Stirling Generator (2 FE/HU) perpetual
                 // loops.
-                assertTrue(ratedHeat / ratedEu < 2.0);
+                assertTrue(ratedHeat / ratedEu < 0.5);
             }
         }
         assertEquals(80, ElectricHeaterPhysics.ratedHeatPerTick(10, 0));
         assertEquals(180, ElectricHeaterPhysics.ratedHeatPerTick(10, 1));
         assertEquals(320, ElectricHeaterPhysics.ratedHeatPerTick(10, 2));
         assertEquals(20, ElectricHeaterPhysics.ratedHeatPerTick(10, 3));
-        assertEquals(42.0, ElectricHeaterPhysics.ratedEuPerTick(10, 0), 1e-12);
-        assertEquals(94.5, ElectricHeaterPhysics.ratedEuPerTick(10, 1), 1e-12);
-        assertEquals(168.0, ElectricHeaterPhysics.ratedEuPerTick(10, 2), 1e-12);
-        assertEquals(10.5, ElectricHeaterPhysics.ratedEuPerTick(10, 3), 1e-12);
+        assertEquals(168.0, ElectricHeaterPhysics.ratedEuPerTick(10, 0), 1e-12);
+        assertEquals(378.0, ElectricHeaterPhysics.ratedEuPerTick(10, 1), 1e-12);
+        assertEquals(672.0, ElectricHeaterPhysics.ratedEuPerTick(10, 2), 1e-12);
+        assertEquals(42.0, ElectricHeaterPhysics.ratedEuPerTick(10, 3), 1e-12);
     }
 
     @Test
@@ -85,37 +85,37 @@ class ElectricHeaterPhysicsTest {
         // Extreme finite EU must not overflow availableEu * 2 * R.
         var maxEu = ElectricHeaterPhysics.calculateTransfer(10, 2, Double.MAX_VALUE, 0, 1_000);
         assertEquals(320, maxEu.heatUnits());
-        assertEquals(168.0, maxEu.euSpent(), 1e-9);
+        assertEquals(672.0, maxEu.euSpent(), 1e-9);
         assertTrue(Double.isFinite(maxEu.remainingEu()) && maxEu.remainingEu() >= 0.0);
 
         // Coils > MAX_COILS clamp to 10.
         assertEquals(
                 80, ElectricHeaterPhysics.calculateTransfer(25, 0, 10_000, 0, 500).heatUnits());
 
-        // Exact rational boundary: at 10 coils (R=20, r=1), 1 HU costs exactly 21/40 = 0.525 EU.
-        var exactOne = ElectricHeaterPhysics.calculateTransfer(10, 0, 0.525, 0, 100);
+        // Exact rational boundary: at 10 coils (R=20, r=1), 1 HU costs exactly 21/10 = 2.1 EU.
+        var exactOne = ElectricHeaterPhysics.calculateTransfer(10, 0, 2.1, 0, 100);
         assertEquals(1, exactOne.heatUnits());
-        assertEquals(0.525, exactOne.euSpent(), 1e-12);
+        assertEquals(2.1, exactOne.euSpent(), 1e-12);
         assertEquals(0.0, exactOne.remainingEu(), 1e-12);
 
-        var justBelowOne = ElectricHeaterPhysics.calculateTransfer(10, 0, 0.524999999, 0, 100);
+        var justBelowOne = ElectricHeaterPhysics.calculateTransfer(10, 0, 2.099999999, 0, 100);
         assertEquals(0, justBelowOne.heatUnits());
         assertEquals(0.0, justBelowOne.euSpent(), 1e-12);
-        assertEquals(0.524999999, justBelowOne.remainingEu(), 1e-12);
+        assertEquals(2.099999999, justBelowOne.remainingEu(), 1e-12);
 
-        var exactSixty = ElectricHeaterPhysics.calculateTransfer(10, 0, 31.5, 0, 100);
+        var exactSixty = ElectricHeaterPhysics.calculateTransfer(10, 0, 126.0, 0, 100);
         assertEquals(60, exactSixty.heatUnits());
-        assertEquals(31.5, exactSixty.euSpent(), 1e-12);
+        assertEquals(126.0, exactSixty.euSpent(), 1e-12);
         assertEquals(0.0, exactSixty.remainingEu(), 1e-12);
     }
 
     @Test
     void partialDemandAndMultiPullRespectDutyCycleAndTickCap() {
-        // Duty-cycle partial pull: 1 HU on 4 A overdrive (320 HU/t rated) spends only 0.525 EU.
+        // Duty-cycle partial pull: 1 HU on 4 A overdrive (320 HU/t rated) spends only 2.1 EU.
         var partial = ElectricHeaterPhysics.calculateTransfer(10, 2, 1_000.0, 0, 1);
         assertEquals(1, partial.heatUnits());
-        assertEquals(0.525, partial.euSpent(), 1e-12);
-        assertEquals(999.475, partial.remainingEu(), 1e-12);
+        assertEquals(2.1, partial.euSpent(), 1e-12);
+        assertEquals(997.9, partial.remainingEu(), 1e-12);
 
         // Multiple pulls within the same tick share the single-tick I^2*R cap (80 HU/t at mode 0).
         var first = ElectricHeaterPhysics.calculateTransfer(10, 0, 1_000.0, 0, 30);
@@ -133,13 +133,14 @@ class ElectricHeaterPhysicsTest {
 
     @Test
     void batboxSteelLineConservesEnergyAndReachesWarmupWithinBudget() {
-        // Simulates a 32,000 EU BatBox (32 EU/t for 1,000 ticks) feeding a default (2 A, 10-coil)
+        // Simulates a 128,000 FE from a BatBox (128 FE/t for 1,000 ticks) feeding a default (2 A,
+        // 10-coil)
         // Electric Heater connected to a Blast Furnace requiring 50,000 HU warmup + 6,000 cushion.
         double buffer = 0.0;
         long totalHeat = 0;
         int warmupTick = -1;
         for (int tick = 1; tick <= 1_000; tick++) {
-            buffer += 32.0;
+            buffer += 128.0;
             var result = ElectricHeaterPhysics.calculateTransfer(10, 0, buffer, 0, 100_000);
             assertTrue(result.remainingEu() >= 0.0);
             buffer = result.remainingEu();
@@ -149,9 +150,29 @@ class ElectricHeaterPhysicsTest {
             }
         }
         assertEquals(60_952L, totalHeat);
-        assertTrue(buffer >= 0.0 && buffer < 0.525);
+        assertTrue(buffer >= 0.0 && buffer < 2.1);
         assertTrue(warmupTick > 0 && warmupTick <= 900, "Warmup tick was " + warmupTick);
         assertTrue(totalHeat >= 56_000L, "Must exceed 50k warmup + 6k steel smelt cushion");
+    }
+
+    @Test
+    void prepaidHeatIsExactAcrossSplitsAndCoilChanges() {
+        for (int n = 1; n <= 10; n++) {
+            int credit = 0;
+            long spent = 0;
+            for (int i = 0; i < 1000; i++) {
+                var part = ElectricHeaterPhysics.supply(n, 2, 100, 0, 6, credit);
+                assertEquals(6, part.heatUnits());
+                credit = part.credit();
+                spent += part.feSpent();
+                assertTrue(credit >= 0 && credit < 2520);
+            }
+            assertEquals(6000L * (5040 + 2520 / n), spent * 2520 - credit);
+            if (n == 10) assertEquals(240, 13000 - spent - 160);
+        }
+        assertEquals(0, ElectricHeaterPhysics.supply(0, 0, 999, 0, 1, 0).heatUnits());
+        assertEquals(0, ElectricHeaterPhysics.supply(10, 2, 2, 0, 1, 0).heatUnits());
+        assertEquals(672, ElectricHeaterPhysics.supply(10, 2, Long.MAX_VALUE, 0, 321, 0).feSpent());
     }
 
     @Test

@@ -3,17 +3,17 @@
   "category": "overview",
   "order": 10,
   "title": "电网机制与开荒路线",
-  "summary": "机电纪元 EU 能量包电压等级与损耗规则，以及从橡胶采集到早期电力产线的起步流程。",
+  "summary": "从采集橡胶、搭建火力发电机，到为第一条加工线接通 FE 电网。",
   "icon": "mhera:wrench",
   "tags": [
     "getting_started",
     "overview",
     "eu",
-    "voltage",
+    "throughput",
     "rubber",
     "wrench",
     "电网",
-    "电压",
+    "供电",
     "橡胶",
     "起步"
   ],
@@ -21,59 +21,52 @@
   "sections": [
     {
       "id": "overview",
-      "title": "EU 能量包与电压等级",
+      "title": "接入 FE 电网",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "机电纪元使用能量单元（EU）作为电力计量标准，电能按包传输。最大电压（EU/p）表示每包允许的电量，功率（EU/t）表示每刻传输的总电量。每个供电端每游戏刻发出一包或多包电量，导线只决定单包耐受上限与每格损耗，多包并发不会因总功率叠加而烧毁导线。"
+          "text": "FE 表示电量，FE/t 表示每刻输送的电量。发电机和机器可以直连。远距离输电不消耗电量。"
         },
         {
           "type": "table",
           "headers": [
-            "电压等级",
-            "最大电压",
-            "代表设备"
+            "导线",
+            "每段上限"
           ],
           "rows": [
             [
-              "1",
-              "32 EU/p",
-              "低压储电箱，打粉机，提取机，电炉"
+              "§<link;mhera:tin_cable#overview;锡质导线>",
+              "128 FE/t"
             ],
             [
-              "2",
-              "128 EU/p",
-              "中压储电箱，方块切割机，热能离心机"
+              "§<link;mhera:copper_cable#overview;铜质导线>",
+              "512 FE/t"
             ],
             [
-              "3",
-              "512 EU/p",
-              "高压储电箱，动能发电机"
+              "§<link;mhera:gold_cable#overview;金质导线>",
+              "2,048 FE/t"
             ],
             [
-              "4",
-              "2048 EU/p",
-              "超高压储电箱，物质生成机，复制机"
+              "§<link;mhera:iron_cable#overview;高压导线>",
+              "8,192 FE/t"
             ],
             [
-              "5",
-              "8192 EU/p",
-              "玻璃纤维导线，超高压变压器高压端"
+              "§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>",
+              "32,768 FE/t"
+            ],
+            [
+              "§<link;mhera:uhv_cable#overview;超高压导线>",
+              "131,072 FE/t"
             ]
           ]
         },
         {
-          "type": "callout",
-          "style": "danger",
-          "title": "过压烧线与炸机规则",
-          "text": "实际传输的单包电量超过导线额定上限 1 EU 以上会烧毁导线。抵达用电设备的单包电压超过设备耐受上限会引发爆炸。储电箱和充电座的耐压与同档变压器降压时的单包输出相同。切换到升压模式后，正面输出会高出一档。从中压向低压机器供电时，先用 §<link;mhera:lv_transformer#overview;低压变压器> 降压，或在机器内安装 §<link;mhera:transformer_upgrade#overview;高压升级>。"
+          "type": "paragraph",
+          "text": "两条独立铜线可合计通过 1,024 FE/t。若共用一段铜线，该段合计最多通过 512 FE/t。裸线只要有电流就可能触电。可用橡胶绝缘或用建筑泡沫包覆。"
         },
         {
-          "type": "image",
-          "texture": "wikiera:textures/gui/illustrations/eu_network_diagram.png",
-          "width": 240,
-          "height": 84,
-          "caption": "变压器把 2 级电源（128 EU/p）降到 1 级（32 EU/p），再由低压储电箱为机器供电。"
+          "type": "paragraph",
+          "text": "一台§<link;mhera:generator#overview;火力发电机>可供 40 FE/t，足够同时带动打粉机、提取机、压缩机和电炉，合计 36 FE/t。通过§<link;mhera:meter#overview;电表>查看各处实测流量。"
         }
       ]
     },

@@ -2,15 +2,14 @@
   "id": "detector_cable",
   "category": "cables",
   "order": 60,
-  "title": "EU-Detector Cable",
-  "summary": "Sensor cable that emits a strength-15 redstone signal while EU flows through it. Voltage tier 5, max voltage 8192 EU/p.",
+  "title": "Detector Cable",
+  "summary": "Each segment carries up to 32,768 FE/t. Outputs a redstone signal of 15 while FE flows. The signal turns off after a sampling interval without delivery.",
   "icon": "mhera:detector_cable",
   "tags": [
     "detector_cable",
-    "cable",
-    "redstone",
-    "sensor",
-    "Voltage tier 5"
+    "Detector Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:detector_cable",
@@ -19,11 +18,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:detector_cable> is a Tier 5 inline current sensor. Whenever EU packets actively pass through the block, it lights up and emits a strength-15 redstone signal to adjacent blocks until current stops."
+          "text": "Outputs a redstone signal of 15 while FE flows. The signal turns off after a sampling interval without delivery."
         },
         {
           "type": "table",
@@ -33,33 +32,41 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 5, max voltage 8192 EU/p, shock-free"
+              "Combined flow",
+              "32,768 FE/t"
             ],
             [
-              "Line loss",
-              "0.5 EU/block"
+              "Dye",
+              "Unavailable"
             ],
             [
-              "Redstone polling",
-              "Updates every 32 ticks (1.6 seconds); emits signal 15 when active"
+              "Foam cover",
+              "Same throughput, no shock"
             ],
             [
-              "Foamed variant",
-              "§<item;mhera:detector_foam_cable> via CF Sprayer"
+              "Insulation",
+              "Fully insulated"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting recipe",
+      "title": "Crafting and wiring",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:detector_cable",
-          "title": "EU-Detector Cable crafting recipe"
+          "title": "Detector Cable crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

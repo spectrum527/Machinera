@@ -3,14 +3,13 @@
   "category": "cables",
   "order": 10,
   "title": "Tin Cable",
-  "summary": "Conductor family with 0.2 EU/block loss, including insulated and foamed variants. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Each segment carries up to 128 FE/t. Bare cable can shock nearby entities when FE flows. Insulation increases the safe current.",
   "icon": "mhera:insulated_tin_cable",
   "tags": [
     "tin_cable",
-    "insulated_tin_cable",
-    "cable",
-    "Voltage tier 1",
-    "foam"
+    "Tin Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:tin_cable",
@@ -21,46 +20,58 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_cable> and §<item;mhera:insulated_tin_cable> carry Tier 1 packets up to 32 EU/p at 0.2 EU loss per block. Under default path-loss rounding, runs of up to 4 blocks lose 0 EU, and every 5 blocks deduct 1 EU."
+          "text": "Bare cable can shock nearby entities when FE flows. Insulation increases the safe current."
         },
         {
           "type": "table",
           "headers": [
-            "Cable variant",
-            "Max voltage",
-            "Loss per block",
-            "Shock and painting"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "Tin Cable",
-              "32 EU/p",
-              "0.2 EU",
-              "Shocks nearby entities within 1 block while active; unpainted"
+              "Combined flow",
+              "128 FE/t"
             ],
             [
-              "Insulated Tin Cable",
-              "32 EU/p",
-              "0.2 EU",
-              "1 Rubber layer prevents shock; paintable in 16 colors"
+              "Dye",
+              "Insulated variants only"
             ],
             [
-              "Foam / Foam Insulated Tin Cable",
-              "32 EU/p",
-              "0.2 EU",
-              "Enclosed with 100 mB Construction Foam; shock-free full block"
+              "Foam cover",
+              "Same throughput, no shock"
+            ],
+            [
+              "Safe with 0 insulation layers",
+              "0 FE/t"
+            ],
+            [
+              "Safe with 1 insulation layers",
+              "512 FE/t"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each 256 FE above the safe limit causes 1 damage, rounded up to a maximum of 10. Range is one block for up to 128 excess FE and two blocks above that. Only the strongest hit applies each tick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and installation",
+      "title": "Crafting and wiring",
       "blocks": [
         {
           "type": "recipe",
@@ -73,11 +84,8 @@
           "title": "Insulated Tin Cable crafting recipe"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Can also be produced in a §<link;mhera:metal_former#overview;Metal Former> via Extruding (1 Tin Ingot to 3 Tin Cables) or Cutting (1 Tin Plate to 3 Tin Cables).",
-            "Spray placed cables with a §<link;mhera:foam_sprayer#overview;CF Sprayer> to encase them in Construction Foam, then let it cure or right-click with Sand to harden immediately. All cables can be waterlogged."
-          ]
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

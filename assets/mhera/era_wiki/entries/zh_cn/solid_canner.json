@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 130,
   "title": "固体装罐机",
-  "summary": "专用于固体物品装罐的设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 1 EU/t，耗时 100 刻。电压等级1，最大电压32 EU/p。",
+  "summary": "专用于固体物品装罐的设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 4 FE/t，耗时 100 刻。",
   "icon": "mhera:solid_canner",
   "tags": [
     "固体装罐机",
     "锡罐",
-    "核燃料棒",
-    "电压等级1"
+    "核燃料棒"
   ],
   "item_bindings": [
     "mhera:solid_canner"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:solid_canner>是省略了流体储罐与模式切换的专用固体装填机。它固定执行固体罐装配方，以 1 EU/t 在 100 刻（5.0 秒，100 EU）内完成核燃料棒装填或锡罐食物封装。"
+          "text": "§<item;mhera:solid_canner>是省略了流体储罐与模式切换的专用固体装填机。它固定执行固体罐装配方，以 4 FE/t 在 100 刻（5.0 秒，400 FE）内完成核燃料棒装填或锡罐食物封装。"
         },
         {
           "type": "table",
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "输入电压",
-              "电压等级1，最大电压32 EU/p"
+              "电力输入",
+              "FE"
             ],
             [
               "基础功耗",
-              "1 EU/t"
+              "4 FE/t"
             ],
             [
               "基础耗时",
-              "100 刻（5.0 秒，单次 100 EU）"
+              "100 刻（5.0 秒，单次 400 FE）"
             ],
             [
               "内置缓存",
-              "1,600 EU"
+              "6,400 FE"
             ],
             [
               "槽位配置",
@@ -83,11 +82,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 1,
+          "energy_per_tick": 4,
           "duration_ticks": 100,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

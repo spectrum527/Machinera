@@ -59,11 +59,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 10,
+          "energy_per_tick": 40,
           "duration_ticks": 200,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extrude"
+          "progress_style": "extrude",
+          "energy_unit": "FE"
         }
       ]
     }

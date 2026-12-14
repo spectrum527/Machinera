@@ -258,7 +258,8 @@
       "inventory": [8,84,142],
       "inventoryTitle": true,
       "source": "Machinera original guifluidgenerator.png panel with semifluid tank and energy meter layout",
-      "slots": {"0": [27,21],"9": [27,54],"26": [117,49]},
+      "slots": {"0": [27,21],"9": [27,54],"26": [117,49],"18":[149,8],"19":[149,26],"20":[149,44],"21":[149,62]},
+      "frames":[18,19,20,21],
       "meters": [{"value": "inlet","rect": [72,22,15,50],"direction": "up","overlay": ["guifluidgenerator",7,4,185,79,7,41]},{"value": "energy","rect": [110,27,28,12],"direction": "right"}]
     },
     "steam_generator": {

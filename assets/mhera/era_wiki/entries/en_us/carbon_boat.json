@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:carbon_boat> is molded from §<item;mhera:carbon_plate>. It adds +0.016 forward thrust without consuming EU and drops itself intact whenever recovered."
+          "text": "The §<item;mhera:carbon_boat> is molded from §<item;mhera:carbon_plate>. It adds +0.016 forward thrust without consuming FE and drops itself intact whenever recovered."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Bonus thrust",
-              "+0.016 (no EU required)"
+              "+0.016 (no FE required)"
             ],
             [
               "Recovery drop",

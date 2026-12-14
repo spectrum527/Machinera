@@ -15,11 +15,24 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class CableShockGameTests {
     private CableShockGameTests() {}
 
-    /** Proves the delivered packet, damage source and collision range together. */
-    @GameTest(template = "smoke")
+    /** Checks delivered FE, damage source and collision range together. */
+    @GameTest(template = "smoke", batch = "insulation", timeoutTicks = 180)
     public static void bareCableDamageUsesDeliveredEnergy(GameTestHelper helper) {
         var nearby = helper.absolutePos(BlockPos.ZERO);
-        var origin = new BlockPos((nearby.getX() & ~15) + 7, 96, (nearby.getZ() & ~15) + 7);
+        // Keep the twenty-seven independent circuits away from the other test structures.
+        var origin = new BlockPos((nearby.getX() & ~15) + 71, 148, (nearby.getZ() & ~15) + 71);
+        int cx = origin.getX() >> 4;
+        int cz = origin.getZ() >> 4;
+        helper.getLevel().setChunkForced(cx, cz, true);
+        helper.getLevel().getChunk(cx, cz);
+        arrange(helper, origin);
+    }
+
+    private static void arrange(GameTestHelper helper, BlockPos origin) {
+        if (!helper.getLevel().isPositionEntityTicking(origin)) {
+            helper.runAfterDelay(1, () -> arrange(helper, origin));
+            return;
+        }
         var checks =
                 new CableShockChecks(
                         helper.getLevel(),
@@ -27,17 +40,17 @@ public final class CableShockGameTests {
                         new CableShockChecks.Host(
                                 PlayableGameTests::block,
                                 id -> PlayableGameTests.stack(id).getItem(),
-                                (pos, eu) -> {
+                                (pos, fe) -> {
                                     var block = PlayableGameTests.machine(helper, pos);
                                     var saved = block.saveWithoutMetadata();
-                                    saved.putDouble("mhera_energy", eu);
+                                    saved.putLong("fe", fe);
                                     block.load(saved);
                                     block.setChanged();
                                 },
                                 pos ->
                                         PlayableGameTests.machine(helper, pos)
                                                 .saveWithoutMetadata()
-                                                .getDouble("mhera_energy"),
+                                                .getLong("fe"),
                                 EntityType.IRON_GOLEM::create,
                                 damage -> damage == DamageSource.MAGIC));
         checks.arrange();
@@ -47,6 +60,7 @@ public final class CableShockGameTests {
                 8,
                 () -> {
                     checks.verify((name, ok) -> PlayableGameTests.check(helper, ok, name));
+                    helper.getLevel().setChunkForced(origin.getX() >> 4, origin.getZ() >> 4, false);
                     helper.succeed();
                 });
     }

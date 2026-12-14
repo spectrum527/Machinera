@@ -189,22 +189,22 @@ public final class ArmorEffects {
         if (fullHazmat(player)
                 || player.isOnFire()
                         && wears(chest, "quantum_chestplate")
-                        && ArmorPlatform.spend(chest, 200)) player.clearFire();
+                        && ArmorPlatform.spend(chest, 800)) player.clearFire();
         boolean boost =
                 player.isSprinting()
                         && !player.isPassenger()
                         && !player.isUnderWater()
                         && wears(legs, "quantum_leggings")
-                        && ArmorPlatform.spend(legs, 100);
+                        && ArmorPlatform.spend(legs, 400);
         ArmorPlatform.sprint(player, boost);
         if (wears(head, "night_vision_goggles")
                 && ArmorPlatform.dark(level, player.blockPosition())
                 && !player.hasEffect(MobEffects.NIGHT_VISION)
-                && ArmorPlatform.spend(head, 200)) {
+                && ArmorPlatform.spend(head, 800)) {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 240, 0, false, false));
         }
         if (wears(head, "solar_helmet") && ArmorPlatform.sunlight(level, player)) {
-            ArmorPlatform.chargeWorn(player, 1);
+            ArmorPlatform.chargeWorn(player, 4);
         }
         if (wears(player, FEET, "static_boots")) {
             chargeByWalking(player, level);
@@ -223,18 +223,18 @@ public final class ArmorEffects {
         if (fluid.is(FluidTags.WATER)
                 && eyes.getY() + fluid.getHeight(level, eyes) > player.getEyeY()
                 && player.getAirSupply() <= 100
-                && ArmorPlatform.spend(helmet, 1_000)) {
+                && ArmorPlatform.spend(helmet, 4000)) {
             player.setAirSupply(player.getMaxAirSupply());
         }
         var poison = player.getEffect(MobEffects.POISON);
-        if (poison != null && ArmorPlatform.spend(helmet, 10_000.0 * (poison.getAmplifier() + 1))) {
+        if (poison != null && ArmorPlatform.spend(helmet, 40000.0 * (poison.getAmplifier() + 1))) {
             player.removeEffect(MobEffects.POISON);
         }
         var wither = player.getEffect(MobEffects.WITHER);
-        if (wither != null && ArmorPlatform.spend(helmet, 50_000.0 * (wither.getAmplifier() + 1))) {
+        if (wither != null && ArmorPlatform.spend(helmet, 200000.0 * (wither.getAmplifier() + 1))) {
             player.removeEffect(MobEffects.WITHER);
         }
-        if (Radiation.has(player) && ArmorPlatform.spend(helmet, 10_000)) {
+        if (Radiation.has(player) && ArmorPlatform.spend(helmet, 40000)) {
             Radiation.clear(player);
         }
         if (player.getFoodData().getFoodLevel() <= 16) ArmorPlatform.feed(player, helmet);
@@ -252,7 +252,7 @@ public final class ArmorEffects {
             if (stride <= 3) {
                 carried = old.distance() + stride;
                 if (carried >= 10) {
-                    ArmorPlatform.chargeWorn(player, 2);
+                    ArmorPlatform.chargeWorn(player, 8);
                     carried -= 10;
                 }
             }
@@ -288,7 +288,7 @@ public final class ArmorEffects {
                 && !player.isUnderWater()
                 && hasBoostBoots(player)
                 && player.getDeltaMovement().y > 0
-                && ArmorPlatform.spend(boots, 4_000)) {
+                && ArmorPlatform.spend(boots, 16000)) {
             var velocity = player.getDeltaMovement();
             player.setDeltaMovement(velocity.x, Math.max(velocity.y, 0.95), velocity.z);
             player.hurtMarked = true;
@@ -339,7 +339,12 @@ public final class ArmorEffects {
             var stack = player.getItemBySlot(slot);
             Suit material = full != null ? full : suit(stack);
             if (material == null) continue;
-            double cost = Math.max(material.minimum(), incoming * (double) material.perDamage());
+            double cost =
+                    Math.ceil(
+                            4
+                                    * Math.max(
+                                            material.minimum(),
+                                            incoming * (double) material.perDamage()));
             double charge = ArmorPlatform.energy(stack);
             double paid = Math.min(charge, cost);
             if (paid > 0) {

@@ -1,7 +1,7 @@
 package com.machinera.mhera.gametest;
 
 import com.machinera.mhera.content.IndustrialFluid;
-import com.machinera.mhera.energy.graph.PacketBudget;
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.PowerNode;
 import java.io.IOException;
@@ -83,7 +83,7 @@ final class PowerChecks {
         place(world, HV_SOURCE, "mfe", Direction.EAST);
         place(world, HV_SOURCE.east(), "mv_transformer", Direction.WEST);
         place(world, HV_SOURCE.east(2), "cesu", Direction.EAST);
-        check.accept("transformer-source-primed", box(world, HV_SOURCE).receive(1536) == 1536);
+        check.accept("transformer-source-primed", box(world, HV_SOURCE).receive(6144) == 6144);
         checkStoragePairs(world, true, check);
         for (IndustrialFluid f : IndustrialFluid.ALL) {
             var fluid = NativeGameplayFixture.block(f.path()).defaultBlockState().getFluidState();
@@ -102,7 +102,7 @@ final class PowerChecks {
         var stores = List.of("batbox", "cesu", "mfe", "mfsu");
         int offset = 8;
         for (int tier = 0; tier < stores.size(); tier++) {
-            double packet = PacketBudget.packetSize(tier + 1);
+            double packet = PowerGrid.rate(tier + 1);
             for (String suffix : List.of("", "_chargepad")) {
                 String id = stores.get(tier) + suffix;
                 var pos = CORE.below(offset);
@@ -112,14 +112,14 @@ final class PowerChecks {
                     place(world, pos.east(), id, Direction.EAST);
                     var transformer = unit(world, pos);
                     check.accept(
-                            "step-down-rating-" + id,
-                            transformer.packetLimit() == 4 * packet
+                            "splitter-rating-" + id,
+                            transformer.maxReceive() == 5 * packet
                                     && transformer.receive(4 * packet) == 4 * packet
-                                    && transformer.offer() == packet
-                                    && box(world, pos.east()).packetLimit() == packet);
+                                    && transformer.offer() == 4 * packet
+                                    && box(world, pos.east()).maxReceive() == packet);
                 } else {
                     check.accept(
-                            "step-down-delivered-" + id,
+                            "splitter-delivered-" + id,
                             world.getBlockState(pos.east()).is(NativeGameplayFixture.block(id))
                                     && box(world, pos.east()).energy() == 4 * packet
                                     && unit(world, pos).storedEu() == 0);
@@ -142,7 +142,7 @@ final class PowerChecks {
             check.accept(
                     "cold-chamber-generates",
                     box(world, CORE.east(2)).energy() > frozenReceived
-                            && core.reactorOutput() == 5);
+                            && core.reactorOutput() == 20);
             return true;
         }
         if (tick == 30) utilities.start(world, check);
@@ -154,20 +154,20 @@ final class PowerChecks {
             check.accept(
                     "runtime-rod-heat-and-pulses",
                     core.hullHeat() == 4 * core.componentUse(0)
-                            && core.reactorOutput() == 5
+                            && core.reactorOutput() == 20
                             && core.coreWidth() == 4);
-            check.accept("eu-exits-chamber", box(world, CORE.east(2)).energy() > 400);
+            check.accept("fe-exits-chamber", box(world, CORE.east(2)).energy() > 1600);
             world.setBlockAndUpdate(CORE.north(), Blocks.AIR.defaultBlockState());
         }
         if (tick < 550) return false;
         check.accept(
-                "wrench-face-transformer-4-packets",
-                next == 1536 && largestDelivery == 512 && box(world, HV_SOURCE).energy() == 0);
+                "mv-branch-respects-rated-output",
+                next == 6144 && largestDelivery == 512 && box(world, HV_SOURCE).energy() == 0);
         var player = FakePlayerFactory.getMinecraft(world);
         var menu = unit(world, GEO).createMenu(3, player.getInventory(), player);
         check.accept(
-                "lava-bucket-yields-ten-thousand-eu",
-                box(world, GEO.east()).energy() == 10000
+                "lava-bucket-yields-40000-fe",
+                box(world, GEO.east()).energy() == 40000
                         && menu.getSlot(1).getItem().is(Items.BUCKET));
         check.accept(
                 "unpowered-reactor-stopped", core.reactorOutput() == 0 && core.componentUse(0) > 0);

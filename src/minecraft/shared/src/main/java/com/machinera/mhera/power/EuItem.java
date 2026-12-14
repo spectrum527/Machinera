@@ -79,7 +79,6 @@ public interface EuItem {
         if (stack.isEmpty()
                 || stack.getCount() != 1
                 || !acceptsEuCharge(stack)
-                || tier < getEuTier(stack)
                 || !Double.isFinite(offer)
                 || offer <= 0) {
             return 0;
@@ -102,7 +101,6 @@ public interface EuItem {
     default double dischargeEu(ItemStack stack, double requested, double bufferCapacity, int tier) {
         if (stack.isEmpty()
                 || !canProvideEu(stack)
-                || tier < getEuTier(stack)
                 || !Double.isFinite(requested)
                 || requested <= 0) {
             return 0;

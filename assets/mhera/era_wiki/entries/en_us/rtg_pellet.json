@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rtg_pellet> encapsulates three §<item;mhera:plutonium> between six Dense Iron Plates. Installed one per slot up to six slots inside a §<link;mhera:rt_generator#overview;Radioisotope Thermoelectric Generator> or §<link;mhera:rt_heat_generator#overview;Radioisotope Heat Generator>, pellets never wear out and deliver continuous maintenance-free EU or HU."
+          "text": "§<item;mhera:rtg_pellet> encapsulates three §<item;mhera:plutonium> between six Dense Iron Plates. Installed one per slot up to six slots inside a §<link;mhera:rt_generator#overview;Radioisotope Thermoelectric Generator> or §<link;mhera:rt_heat_generator#overview;Radioisotope Heat Generator>, pellets never wear out and deliver continuous maintenance-free FE or HU."
         },
         {
           "type": "table",
@@ -36,32 +36,32 @@
           "rows": [
             [
               "1 pellet",
-              "1 EU/t",
+              "4 FE/t",
               "2 HU/t"
             ],
             [
               "2 pellets",
-              "2 EU/t",
+              "8 FE/t",
               "4 HU/t"
             ],
             [
               "3 pellets",
-              "4 EU/t",
+              "16 FE/t",
               "10 HU/t"
             ],
             [
               "4 pellets",
-              "8 EU/t",
+              "32 FE/t",
               "20 HU/t"
             ],
             [
               "5 pellets",
-              "16 EU/t",
+              "64 FE/t",
               "30 HU/t"
             ],
             [
               "6 pellets (full)",
-              "32 EU/t",
+              "128 FE/t",
               "40 HU/t"
             ]
           ]

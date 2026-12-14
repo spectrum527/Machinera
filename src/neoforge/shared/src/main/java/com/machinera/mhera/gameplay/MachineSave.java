@@ -19,8 +19,9 @@ record MachineSave(
             RecordCodecBuilder.create(
                     instance ->
                             instance.group(
-                                            Codec.doubleRange(0, Double.MAX_VALUE)
-                                                    .fieldOf("eu")
+                                            Codec.LONG
+                                                    .xmap(Long::doubleValue, Double::longValue)
+                                                    .fieldOf("fe")
                                                     .forGetter(MachineSave::energy),
                                             Codec.intRange(0, Integer.MAX_VALUE)
                                                     .fieldOf("fuel")

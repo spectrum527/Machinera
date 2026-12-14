@@ -35,9 +35,9 @@ public final class WaterKineticChecks {
     private ServerPlayer player;
     private int stage;
     private int stageTicks;
-    private double previousEu;
+    private double previousFe;
     private double receivedKu;
-    private double blockedEu;
+    private double blockedFe;
 
     public WaterKineticChecks(
             Function<String, Block> block,
@@ -158,11 +158,11 @@ public final class WaterKineticChecks {
             case 4 -> {
                 if (++stageTicks < 5) break;
                 check.accept(
-                        "water-to-eu-load",
+                        "water-to-fe-load",
                         menu(level, water).motion() == 4
                                 && menu(level, converter).motion() == 4
-                                && batteryEu(level, battery) > 0);
-                previousEu = totalEu(level);
+                                && batteryFe(level, battery) > 0);
+                previousFe = totalFe(level);
                 receivedKu = 0;
                 next();
             }
@@ -170,8 +170,8 @@ public final class WaterKineticChecks {
                 receivedKu += menu(level, converter).motion();
                 if (++stageTicks < 4) break;
                 check.accept(
-                        "four-ku-per-eu",
-                        Math.abs(totalEu(level) - previousEu - receivedKu / 4) < 0.0001);
+                        "one-ku-per-fe",
+                        Math.abs(totalFe(level) - previousFe - receivedKu) < 0.0001);
                 level.setBlockAndUpdate(water.west().above(3), Blocks.STONE.defaultBlockState());
                 next();
             }
@@ -181,12 +181,12 @@ public final class WaterKineticChecks {
                             "steel-radius-three-blocks",
                             menu(level, water).motion() == 0
                                     && menu(level, converter).motion() == 0);
-                    blockedEu = totalEu(level);
+                    blockedFe = totalFe(level);
                 }
                 if (stageTicks < 7) break;
                 check.accept(
                         "blocked-water-line-no-energy",
-                        Math.abs(totalEu(level) - blockedEu) < 0.0001);
+                        Math.abs(totalFe(level) - blockedFe) < 0.0001);
                 level.setBlockAndUpdate(water.west().above(3), Blocks.WATER.defaultBlockState());
                 level.setBlockAndUpdate(water.west().above(4), Blocks.STONE.defaultBlockState());
                 next();
@@ -223,7 +223,7 @@ public final class WaterKineticChecks {
                 check.accept(
                         "second-generator-aims-at-water",
                         direction(level, water.north()) == Direction.SOUTH);
-                previousEu = totalEu(level);
+                previousFe = totalFe(level);
                 receivedKu = 0;
                 next();
             }
@@ -237,7 +237,7 @@ public final class WaterKineticChecks {
                                 && menu(level, water.north()).motion() == 0);
                 check.accept(
                         "multiple-consumers-do-not-duplicate-available-work",
-                        Math.abs(totalEu(level) - previousEu - receivedKu / 4) < 0.0001);
+                        Math.abs(totalFe(level) - previousFe - receivedKu) < 0.0001);
                 level.setBlockAndUpdate(water.north(), Blocks.WATER.defaultBlockState());
                 level.setBlockAndUpdate(water.north().below(), Blocks.WATER.defaultBlockState());
                 wrench(level, Direction.NORTH);
@@ -249,10 +249,10 @@ public final class WaterKineticChecks {
                             "wrong-output-face-keeps-available-ku",
                             menu(level, water).motion() == 4
                                     && menu(level, converter).motion() == 0);
-                    blockedEu = totalEu(level);
+                    blockedFe = totalFe(level);
                 }
                 if (stageTicks < 7) break;
-                check.accept("wrong-face-no-energy", Math.abs(totalEu(level) - blockedEu) < 0.0001);
+                check.accept("wrong-face-no-energy", Math.abs(totalFe(level) - blockedFe) < 0.0001);
                 wrench(level, Direction.SOUTH);
                 next();
             }
@@ -441,7 +441,7 @@ public final class WaterKineticChecks {
                         menu.getCarried().is(item.apply("wooden_rotor")));
                 menu.setCarried(ItemStack.EMPTY);
                 install(menu, "steel_rotor");
-                previousEu = batteryEu(level, battery);
+                previousFe = batteryFe(level, battery);
                 next();
             }
             case 101 -> {
@@ -450,7 +450,7 @@ public final class WaterKineticChecks {
                         "restart-valid-rotor-and-line-recover",
                         menu(level, water).motion() == 4
                                 && menu(level, converter).motion() == 4
-                                && batteryEu(level, battery) > previousEu);
+                                && batteryFe(level, battery) > previousFe);
                 return true;
             }
             case 200 -> {
@@ -483,8 +483,8 @@ public final class WaterKineticChecks {
                 check.accept(
                         "biome-storage-" + phase,
                         expected > 0
-                                ? batteryEu(level, battery) > 0
-                                : batteryEu(level, battery) == 0);
+                                ? batteryFe(level, battery) > 0
+                                : batteryFe(level, battery) == 0);
                 return true;
             }
             default -> throw new IllegalStateException("Unexpected water test stage " + stage);
@@ -527,12 +527,12 @@ public final class WaterKineticChecks {
         install(menu, rotor);
     }
 
-    private double batteryEu(ServerLevel level, BlockPos pos) {
+    private double batteryFe(ServerLevel level, BlockPos pos) {
         return ((EuBuffer) level.getBlockEntity(pos)).bufferedEu().stored();
     }
 
-    private double totalEu(ServerLevel level) {
-        return batteryEu(level, battery)
+    private double totalFe(ServerLevel level) {
+        return batteryFe(level, battery)
                 + ((EuBuffer) node(level, converter)).bufferedEu().stored();
     }
 

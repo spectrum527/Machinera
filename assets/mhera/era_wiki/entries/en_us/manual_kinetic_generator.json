@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 70,
   "title": "Manual Kinetic Generator",
-  "summary": "Hand-cranked emergency kinetic source generating 40 KU (10 EU) per right-click.",
+  "summary": "Hand-cranked emergency kinetic source generating 40 KU (40 FE) per right-click.",
   "icon": "mhera:manual_kinetic_generator",
   "tags": [
     "manual_kinetic_generator",
@@ -32,11 +32,11 @@
           "rows": [
             [
               "Output per right-click",
-              "40 KU (10 EU through a Kinetic Generator)"
+              "40 KU (40 FE through a Kinetic Generator)"
             ],
             [
               "Internal KU buffer",
-              "120 KU maximum (30 EU)"
+              "120 KU maximum (120 FE)"
             ],
             [
               "Click cooldown",

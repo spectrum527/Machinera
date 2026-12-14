@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.ForgeHooks;
 
-/** Burns the host inventory's furnace fuel and persists the generator's buffered EU. */
+/** Burns the host inventory's furnace fuel and persists the generator's buffered FE. */
 public abstract class FuelGeneratorBlockEntity extends ForgeMachineBlockEntity {
     private static final String GENERATOR = "generator";
     private static final String FUEL_TICKS = "fuel_ticks";
-    private static final String STORED_ENERGY = "stored_energy";
+    private static final String STORED_ENERGY = "fe";
     private final FuelGenerator generator;
     private final BlockEntityBase components;
 
@@ -46,7 +46,7 @@ public abstract class FuelGeneratorBlockEntity extends ForgeMachineBlockEntity {
         return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
     }
 
-    /** Returns remaining fuel ticks and the current double-precision EU balance. */
+    /** Returns remaining fuel ticks and the current double-precision FE balance. */
     public final FuelGenerator.Snapshot savedState() {
         return generator.snapshot();
     }
@@ -62,8 +62,8 @@ public abstract class FuelGeneratorBlockEntity extends ForgeMachineBlockEntity {
         return generator.isActive();
     }
 
-    /** Debits at most one 32 EU packet. The calling network round controls the cadence. */
-    public final double drawPacket(double requested) {
+    /** Debits at most one 128 FE allowance. The calling network round controls the cadence. */
+    public final double drawRatedEnergy(double requested) {
         return draw(requested, generator::extractEnergy);
     }
 
@@ -90,7 +90,7 @@ public abstract class FuelGeneratorBlockEntity extends ForgeMachineBlockEntity {
         var payload = new CompoundTag();
         payload.putInt(FUEL_TICKS, state.fuelTicks());
         payload.putInt("fuel_capacity", generator.fuelCapacity());
-        payload.putDouble(STORED_ENERGY, state.storedEnergy());
+        payload.putLong(STORED_ENERGY, (long) state.storedEnergy());
         tag.put(GENERATOR, payload);
     }
 
@@ -115,7 +115,7 @@ public abstract class FuelGeneratorBlockEntity extends ForgeMachineBlockEntity {
             throw invalidState(FUEL_TICKS + " must be a nonnegative int, got " + ticks);
         }
         double energy = number(payload, STORED_ENERGY);
-        if (!(energy >= 0 && energy <= FuelGenerator.CAPACITY)) {
+        if (!(energy >= 0 && energy <= FuelGenerator.CAPACITY && energy == (long) energy)) {
             throw invalidState(STORED_ENERGY + " is outside the generator capacity: " + energy);
         }
         return new FuelGenerator.Snapshot((int) ticks, energy);

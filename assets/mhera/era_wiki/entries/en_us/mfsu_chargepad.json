@@ -3,13 +3,12 @@
   "category": "energy_storage",
   "order": 80,
   "title": "EV Charge Pad",
-  "summary": "Stores 40,000,000 EU. Voltage tier 4, max voltage 2048 EU/p. Stand on the pad to recharge the gear you carry.",
+  "summary": "Stores 160,000,000 FE. Input and output are each capped at 8,192 FE/t across the device.",
   "icon": "mhera:mfsu_chargepad",
   "tags": [
     "mfsu_chargepad",
     "chargepad",
     "storage",
-    "Voltage tier 4",
     "mfsu",
     "eu"
   ],
@@ -19,11 +18,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Storage and wiring",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mfsu_chargepad> combines a full §<link;mhera:mfsu#overview;EV Storage Unit> with a pressure-sensing top pad. Whenever a player stands directly on top of the block, it automatically recharges Tier 1 to 4 gear, QuantumSuit armor, and Lapotron Crystals across their main inventory, armor slots, offhand, and Curios back slot."
+          "text": "Use a §<link;mhera:wrench#overview;Wrench> to orient the dotted output face. The five inputs share 8,192 FE/t and can connect to any FE source."
         },
         {
           "type": "table",
@@ -33,43 +32,45 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 4, max voltage 2048 EU/p"
+              "Capacity",
+              "160,000,000 FE"
             ],
             [
-              "Storage capacity",
-              "40,000,000 EU (retains 80% of stored EU when dismantled by default)"
+              "Input / output",
+              "8,192 / 8,192 FE/t"
             ],
             [
-              "Standing charge support",
-              "Players standing on the block above; charges Tier 1 to 4 gear, QuantumSuit armor, and Lapotron Crystals"
+              "Time to fill",
+              "19,532 tick"
             ],
             [
-              "Grid and GUI features",
-              "Retains 1 charge slot, 1 discharge slot, dotted output face, comparator output, and 7 redstone modes"
-            ],
-            [
-              "Matching transformer",
-              "Connect to the step-down output of an §<link;mhera:ev_transformer#overview;EV-Transformer>"
+              "Retained on removal",
+              "80% by default, rounded down"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Stand on the pad to charge equipment. Players, equipment and grid output share one transfer allowance."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and floor installation",
+      "title": "Crafting and redstone",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:mfsu_chargepad",
-          "title": "EV Charge Pad crafting recipe"
+          "title": "Crafting recipe"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Flush-mount the pad into a walkway so the space directly above stays clear, and connect cables from underneath or the sides. Use a Wrench to aim the dotted output face sideways or downward if it also feeds downstream machines."
-          ]
+          "type": "paragraph",
+          "text": "A comparator reports the fill level from 0 to 15. Redstone thresholds use the rated output."
+        },
+        {
+          "type": "paragraph",
+          "text": "The seven modes follow the §<link;mhera:batbox#overview;LV Storage Unit>. The thresholds use one tick of rated output (8,192 FE) or twenty ticks (163,840 FE)."
         }
       ]
     }

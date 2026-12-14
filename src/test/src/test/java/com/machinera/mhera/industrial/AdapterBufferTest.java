@@ -2,7 +2,6 @@ package com.machinera.mhera.industrial;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.machinera.mhera.content.PowerGrid;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +9,8 @@ final class AdapterBufferTest {
     @Test
     void fiveTiersLimitAggregateTrafficEvenAcrossModeChanges() {
         int[] rates = {32, 128, 512, 2048, 8192};
-        assertEquals(rates.length, PowerGrid.ENERGY_ADAPTERS.size());
+        assertEquals(
+                rates.length, com.machinera.mhera.industrial.LegacyAdapters.ENERGY_ADAPTERS.size());
         for (int i = 0; i < rates.length; i++) {
             var buffer = new AdapterBuffer(i + 1);
             int eu = rates[i];
@@ -50,7 +50,8 @@ final class AdapterBufferTest {
         assertEquals(32, buffer.transferEu(true, 32, 8));
         assertFalse(buffer.active(10));
         buffer.load(0, 0);
-        assertEquals(1, PowerGrid.transfer(1, 0.2, false, v -> buffer.transferEu(true, v, 9)));
+        // Frozen 3.9.9 fixture including the 0.2 EU that was lost before delivery.
+        assertEquals(0.8, buffer.transferEu(true, 0.8, 9), 1e-12);
         assertEquals(3, buffer.transferFe(false, 4, 9, false));
         assertEquals(0.05, buffer.storedEu(), 1e-12);
         assertEquals(0, buffer.transferFe(false, 1, 10, false));

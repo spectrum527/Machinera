@@ -17,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
-/** Verifies the extended voltage and redstone devices in a real loaded chunk. */
+/** Verifies the FE storage and redstone devices in a real loaded chunk. */
 final class EnergyTierChecks {
     private static final BlockPos SOURCE = new BlockPos(18, 104, 29);
     private static final BlockPos SPLITTER = SOURCE.east();
@@ -35,14 +35,15 @@ final class EnergyTierChecks {
     void setup(ServerLevel level, BiConsumer<String, Boolean> check) {
         var player = FakePlayerFactory.getMinecraft(level);
         var source = new ItemStack(NativeGameplayFixture.item("batbox"));
-        source.set(energyComponent(), 3_200.0);
+        source.set(energyComponent(), 12_800L);
         NativeGameplayFixture.place(level, player, "batbox", SOURCE, source);
         NativeGameplayFixture.place(level, player, "splitter_cable", SPLITTER);
         NativeGameplayFixture.place(level, player, "glass_fibre_cable", INSULATOR);
         NativeGameplayFixture.place(level, player, "detector_cable", DETECTOR);
         NativeGameplayFixture.place(level, player, "batbox", SINK);
         int offset = 0;
-        for (var entry : Map.of("cesu", 300_000, "mfe", 4_000_000, "mfsu", 40_000_000).entrySet()) {
+        for (var entry :
+                Map.of("cesu", 1_200_000, "mfe", 16_000_000, "mfsu", 160_000_000).entrySet()) {
             var pos = GEAR.north(2 * offset++);
             NativeGameplayFixture.place(level, player, entry.getKey(), pos);
             check.accept(
@@ -55,7 +56,7 @@ final class EnergyTierChecks {
         var player = FakePlayerFactory.getMinecraft(level);
         var pos = GEAR.above(2);
         var seeded = new ItemStack(NativeGameplayFixture.item("batbox"));
-        seeded.set(energyComponent(), 1_000.0);
+        seeded.set(energyComponent(), 4_000L);
         NativeGameplayFixture.place(level, player, "batbox", pos, seeded);
         var wrench = new ItemStack(NativeGameplayFixture.item("wrench"));
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() - 2);
@@ -78,9 +79,9 @@ final class EnergyTierChecks {
         var replacement = dropped.getItem().copy();
         dropped.discard();
         check.accept(
-                "wrench-retains-800-eu", replacement.getOrDefault(energyComponent(), 0.0) == 800);
+                "wrench-retains-3200-fe", replacement.getOrDefault(energyComponent(), 0L) == 3200);
         NativeGameplayFixture.place(level, player, "batbox", pos, replacement);
-        check.accept("wrench-restored-800-eu", machine(level, pos).energy() == 800);
+        check.accept("wrench-restored-3200-fe", machine(level, pos).energy() == 3200);
     }
 
     boolean tick(ServerLevel level, BiConsumer<String, Boolean> check) {
@@ -91,17 +92,17 @@ final class EnergyTierChecks {
         var sink = machine(level, SINK);
         if (!powered && ticks >= 10) {
             check.accept(
-                    "splitter-blocked-unpowered", source.energy() == 3_200 && sink.energy() == 0);
+                    "splitter-blocked-unpowered", source.energy() == 12_800 && sink.energy() == 0);
             level.setBlockAndUpdate(SPLITTER.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
             powered = true;
         } else if (powered
                 && !cut
                 && sink.energy() > 0
                 && level.getBlockState(DETECTOR).getSignal(level, DETECTOR, Direction.UP) == 15) {
-            double packets = (3_200 - source.energy()) / 32;
+            double delivered = 12_800 - source.energy();
             check.accept(
-                    "detector-redstone-and-line-loss",
-                    packets > 0 && packets == (int) packets && sink.energy() == packets * 31);
+                    "detector-redstone-and-lossless-transfer",
+                    delivered > 0 && delivered % 128 == 0 && sink.energy() == delivered);
             beforeCut = sink.energy();
             sourceBeforeCut = source.energy();
             level.setBlockAndUpdate(SPLITTER.below(), Blocks.STONE.defaultBlockState());
@@ -117,15 +118,15 @@ final class EnergyTierChecks {
     }
 
     @SuppressWarnings("unchecked")
-    static DataComponentType<Double> energyComponent() {
-        return (DataComponentType<Double>)
+    static DataComponentType<Long> energyComponent() {
+        return (DataComponentType<Long>)
                 BuiltInRegistries.DATA_COMPONENT_TYPE.stream()
                         .filter(
                                 type ->
                                         BuiltInRegistries.DATA_COMPONENT_TYPE
                                                 .getKey(type)
                                                 .toString()
-                                                .equals("mhera:eu"))
+                                                .equals("mhera:fe"))
                         .findFirst()
                         .orElseThrow();
     }

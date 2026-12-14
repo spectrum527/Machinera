@@ -2,17 +2,13 @@
   "id": "transformer_upgrade",
   "category": "upgrades",
   "order": 20,
-  "title": "Transformer upgrade",
-  "summary": "Raises a machine's accepted EU packet tier by +1 per installed upgrade so high-voltage lines can feed it directly.",
+  "title": "I/O Upgrade",
+  "summary": "Each upgrade multiplies supported input, output or charging rates by four. Up to four take effect.",
   "icon": "mhera:transformer_upgrade",
   "tags": [
-    "upgrade",
-    "transformer",
-    "voltage",
-    "tier",
-    "高压升级",
-    "电压等级",
-    "防烧毁"
+    "FE",
+    "I/O",
+    "I/O Upgrade"
   ],
   "item_bindings": [
     "mhera:transformer_upgrade"
@@ -20,50 +16,50 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and tier progression",
+      "title": "Transfer limits",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a §<link;mhera:mv_transformer#overview;Tier 2–3 Transformer>, two Double-Insulated Gold Cables, an Electronic Circuit, and five Glass blocks, each §<item;mhera:transformer_upgrade> increments the host machine's EU tier by +1."
+          "text": "Each upgrade multiplies supported input, output or charging rates by four. Up to four take effect."
         },
         {
           "type": "table",
           "headers": [
-            "Upgrades on a tier 1 machine",
-            "Voltage tier",
-            "Max voltage"
+            "Count",
+            "Factor",
+            "Macerator input"
           ],
           "rows": [
             [
-              "0 upgrades",
+              "0",
+              "×1",
+              "4,096 FE/t"
+            ],
+            [
               "1",
-              "32 EU/p"
+              "×4",
+              "16,384 FE/t"
             ],
             [
-              "1 upgrade",
               "2",
-              "128 EU/p"
+              "×16",
+              "65,536 FE/t"
             ],
             [
-              "2 upgrades",
               "3",
-              "512 EU/p"
+              "×64",
+              "262,144 FE/t"
             ],
             [
-              "3 upgrades",
               "4",
-              "2048 EU/p"
-            ],
-            [
-              "4+ upgrades",
-              "5",
-              "8192 EU/p"
+              "×256",
+              "1,048,576 FE/t"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Accepted in standard and workshop electric processors, the Chemical Reaction Pool, §<link;mhera:magnetizer#overview;Magnetizer>, §<link;mhera:rci_rsh#overview;Reactor Coolant Injector (RSH)>, and §<link;mhera:rci_lzh#overview;Reactor Coolant Injector (LZH)>, where it also unlocks higher-tier battery discharge in the power slot."
+          "text": "The upgrade leaves generation, storage, cable limits and processing speed unchanged. Charging slots and grid output share the generator’s allowance."
         },
         {
           "type": "recipe",

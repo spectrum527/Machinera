@@ -2,9 +2,7 @@ package com.machinera.mhera.forge.content;
 
 import com.machinera.mhera.compat.CuriosBack;
 import com.machinera.mhera.content.PowerGrid;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.forge.ForgeVersion;
-import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.machinera.mhera.power.WorldPowerStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
-    static final String STORED_ENERGY = "mhera_energy";
+    static final String STORED_ENERGY = "mhera_fe";
     private final PowerGrid.Storage storage;
     private double energy;
     private int mode;
@@ -38,8 +36,8 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     void tick() {
         var charge = inventory().stack(MachineKind.Slot.CHARGE);
         var discharge = inventory().stack(MachineKind.Slot.DISCHARGE);
-        draw(ForgeGear.charge(charge, energy, storage.tier()));
-        receive(ForgeGear.discharge(discharge, capacity() - energy, capacity(), storage.tier()));
+        com.machinera.mhera.power.FeTransfer.charge(this, charge, maxExtract());
+        com.machinera.mhera.power.FeTransfer.discharge(this, discharge, maxReceive());
         charging = chargepad && chargePlayers();
         updateSignal();
     }
@@ -57,8 +55,9 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
         boolean transferred = false;
         for (var player : players) {
             for (var stack : CuriosBack.chargeableEquipment(player)) {
-                double accepted = ForgeGear.charge(stack, energy, storage.tier());
-                transferred |= accepted > 0 && draw(accepted) > 0;
+                double accepted =
+                        com.machinera.mhera.power.FeTransfer.charge(this, stack, maxExtract());
+                transferred |= accepted > 0;
             }
         }
         return transferred;
@@ -73,7 +72,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
         double ratio =
                 ForgePower.setting("balance/energyRetainedInStorageBlockDrops", Double.class, 0.8);
         if (energy > 0 && ratio > 0) {
-            stack.getOrCreateTag().putDouble(STORED_ENERGY, energy * ratio);
+            stack.getOrCreateTag().putLong(STORED_ENERGY, (long) (energy * ratio));
         }
     }
 
@@ -88,7 +87,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     }
 
     int redstoneSignal() {
-        double packet = PacketBudget.packetSize(storage.tier());
+        double packet = storage.rate();
         boolean emit =
                 switch (mode) {
                     case 1 -> energy >= capacity() - 20 * packet;
@@ -106,6 +105,16 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
             lastSignal = signal;
             level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
         }
+    }
+
+    @Override
+    public long maxReceive() {
+        return storage.rate();
+    }
+
+    @Override
+    public long maxExtract() {
+        return storage.rate();
     }
 
     @Override
@@ -130,12 +139,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
 
     @Override
     public double offers() {
-        boolean blocked =
-                mode == 5
-                        || (mode == 6
-                                && energy
-                                        <= capacity()
-                                                - 20 * PacketBudget.packetSize(storage.tier()));
+        boolean blocked = mode == 5 || (mode == 6 && energy <= capacity() - 20 * storage.rate());
         return blocked && level.hasNeighborSignal(getBlockPos()) ? 0 : storage.offer(energy);
     }
 
@@ -167,11 +171,6 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     }
 
     @Override
-    public double inputRating() {
-        return PacketBudget.packetSize(storage.tier());
-    }
-
-    @Override
     public double receive(double eu) {
         if (!Double.isFinite(eu) || eu <= 0) {
             return 0;
@@ -198,14 +197,14 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.putDouble(STORED_ENERGY, energy);
+        tag.putLong("fe", (long) energy);
         tag.putInt("mhera_redstone_mode", mode);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        double stored = tag.getDouble(STORED_ENERGY);
+        double stored = tag.getLong("fe");
         energy = Double.isFinite(stored) ? Mth.clamp(stored, 0, capacity()) : 0;
         int savedMode = tag.getInt("mhera_redstone_mode");
         mode = savedMode >= 0 && savedMode < 7 ? savedMode : 0;

@@ -856,8 +856,8 @@ final class TransportChecks {
         var player = FakePlayerFactory.getMinecraft(level);
         var stack = new ItemStack(NativeGameplayFixture.item("wrench"));
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        var hit = WrenchHits.pipeControl(level, pos, player, side);
         player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+        var hit = WrenchHits.pipeControl(level, pos, player, side);
         if (!player.gameMode
                 .useItemOn(player, level, stack, InteractionHand.MAIN_HAND, hit)
                 .consumesAction())

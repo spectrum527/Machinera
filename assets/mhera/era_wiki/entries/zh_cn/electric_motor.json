@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_motor>由 2 个§<item;mhera:coil>、2 个§<item;mhera:tin_casing>与 1 枚铁锭合成。除作为手持电动工具与抽入弹出升级的动力源外，装入§<link;mhera:electric_kinetic_generator#overview;电力动能发生机>内部槽位时，每台马达可按 1 EU 兑 4 KU 的比例提供最高 100 KU/t 的机械动能上限。"
+          "text": "§<item;mhera:electric_motor>由 2 个§<item;mhera:coil>、2 个§<item;mhera:tin_casing>与 1 枚铁锭合成。除作为手持电动工具与抽入弹出升级的动力源外，装入§<link;mhera:electric_kinetic_generator#overview;电力动能发生机>内部槽位时，每台马达可按 1 FE 兑 1 KU 的比例提供最高 100 KU/t 的机械动能上限。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "电力动能发生机单枚出力上限",
-              "100 KU/t（消耗 25 EU/t）"
+              "100 KU/t（消耗 100 FE/t）"
             ],
             [
               "合成下游",

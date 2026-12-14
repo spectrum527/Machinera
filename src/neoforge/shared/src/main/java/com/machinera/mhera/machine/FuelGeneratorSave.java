@@ -1,7 +1,5 @@
 package com.machinera.mhera.machine;
 
-import static com.machinera.mhera.machine.FuelGenerator.CAPACITY;
-
 import com.machinera.mhera.machine.NeoForgeMachineBlockEntity.SavedState;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -35,6 +33,29 @@ final class FuelGeneratorSave {
                 }
             };
 
+    private static final Codec<Double> STORED_FE =
+            new PrimitiveCodec<>() {
+                @Override
+                public <T> DataResult<Double> read(DynamicOps<T> ops, T input) {
+                    return ops.getNumberValue(input)
+                            .flatMap(
+                                    n -> {
+                                        long value = n.longValue();
+                                        if (value < 0
+                                                || value > FuelGenerator.CAPACITY
+                                                || value != n.doubleValue())
+                                            return DataResult.error(
+                                                    () -> "Invalid generator FE balance: " + n);
+                                        return DataResult.success((double) value);
+                                    });
+                }
+
+                @Override
+                public <T> T write(DynamicOps<T> ops, Double fe) {
+                    return ops.createLong(fe.longValue());
+                }
+            };
+
     private static final Codec<FuelGenerator.Snapshot> CODEC =
             RecordCodecBuilder.create(
                     instance ->
@@ -42,8 +63,8 @@ final class FuelGeneratorSave {
                                             FUEL_TICKS_CODEC
                                                     .fieldOf("fuel_ticks")
                                                     .forGetter(FuelGenerator.Snapshot::fuelTicks),
-                                            Codec.doubleRange(-0.0, CAPACITY)
-                                                    .fieldOf("stored_energy")
+                                            STORED_FE
+                                                    .fieldOf("fe")
                                                     .forGetter(
                                                             FuelGenerator.Snapshot::storedEnergy))
                                     .apply(instance, FuelGenerator.Snapshot::new));

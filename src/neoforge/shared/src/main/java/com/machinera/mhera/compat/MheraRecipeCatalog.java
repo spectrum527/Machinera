@@ -305,9 +305,13 @@ final class MheraRecipeCatalog {
             var outputs = new ArrayList<ItemStack>();
             for (var out : recipe.outputs()) {
                 var stack = WorkshopPlatform.itemStack(out.id(), out.count());
-                if (!stack.isEmpty()) outputs.add(stack);
+                if (stack.isEmpty()) {
+                    valid = false;
+                    break;
+                }
+                outputs.add(stack);
             }
-            if (outputs.isEmpty()) continue;
+            if (!valid || outputs.isEmpty()) continue;
             var fluidInputs = new ArrayList<FluidAmount>();
             String note = "";
             if (categoryId.equals("ore_washer")) {
@@ -491,9 +495,9 @@ final class MheraRecipeCatalog {
                 addFluidIfRegistered(fluidOut, entry.tertiaryFluid(), entry.tertiaryMb());
             }
             if (!fluidIn.isEmpty() && fluidOut.size() == entry.outputCount()) {
-                int euPerTick = entry.energyPerTick() > 0 ? entry.energyPerTick() : 32;
+                int euPerTick = entry.energyPerTick() > 0 ? entry.energyPerTick() : 128;
                 int duration = entry.durationTicks() > 0 ? entry.durationTicks() : 200;
-                String note = euPerTick + " EU/t · " + duration + "t";
+                String note = euPerTick + " FE/t · " + duration + "t";
                 result.add(
                         new MachineRecipe(
                                 "electrolyzer_fluid_" + (idx++),
@@ -518,8 +522,8 @@ final class MheraRecipeCatalog {
                 String note =
                         (delta > 0 ? "+" : "")
                                 + (Math.abs(delta) >= 1000
-                                        ? (delta / 1000) + "k EU"
-                                        : delta + " EU");
+                                        ? (delta / 1000) + "k FE"
+                                        : delta + " FE");
                 result.add(
                         new MachineRecipe(
                                 "classic_electrolyzer_" + (cellIdx++),
@@ -637,7 +641,7 @@ final class MheraRecipeCatalog {
                             List.copyOf(fluids),
                             List.of(),
                             List.of(),
-                            fuel.euPerTick() + " EU/t (" + (fuel.euPerMb() * 1000L) + " EU/B)"));
+                            fuel.euPerTick() + " FE/t (" + (fuel.euPerMb() * 1000L) + " FE/B)"));
         }
         return result;
     }
@@ -774,7 +778,7 @@ final class MheraRecipeCatalog {
                                             + "] "
                                     : "")
                             + recipe.effectiveEnergyPerTick()
-                            + " EU/t · "
+                            + " FE/t · "
                             + recipe.duration()
                             + "t";
             if (recipe.requiresFluidExpansion()) note += " [3L]";

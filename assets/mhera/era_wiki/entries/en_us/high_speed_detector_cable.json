@@ -1,0 +1,78 @@
+{
+  "id": "high_speed_detector_cable",
+  "category": "cables",
+  "order": 90,
+  "title": "High-Speed Detector Cable",
+  "summary": "Each segment carries up to 131,072 FE/t. Outputs a redstone signal of 15 while FE flows. The signal turns off after a sampling interval without delivery.",
+  "icon": "mhera:high_speed_detector_cable",
+  "tags": [
+    "high_speed_detector_cable",
+    "High-Speed Detector Cable",
+    "FE/t",
+    "Cable"
+  ],
+  "item_bindings": [
+    "mhera:high_speed_detector_cable",
+    "mhera:high_speed_detector_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Flow and insulation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Outputs a redstone signal of 15 while FE flows. The signal turns off after a sampling interval without delivery."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Combined flow",
+              "131,072 FE/t"
+            ],
+            [
+              "Dye",
+              "Unavailable"
+            ],
+            [
+              "Foam cover",
+              "Same throughput, no shock"
+            ],
+            [
+              "Insulation",
+              "Fully insulated"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and wiring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine one §<link;mhera:detector_cable#overview;Detector Cable> and one §<link;mhera:uhv_cable#overview;Ultra High Voltage Cable> in any arrangement."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_speed_detector_cable",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
+        }
+      ]
+    }
+  ]
+}

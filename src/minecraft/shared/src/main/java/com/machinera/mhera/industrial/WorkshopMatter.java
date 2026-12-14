@@ -2,7 +2,6 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UuValues;
-import com.machinera.mhera.power.WorldPowerStorage;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -12,7 +11,7 @@ final class WorkshopMatter {
     static final int FIRST_PATTERN = 14;
     private static final int END_PATTERNS = FIRST_PATTERN + 12;
     private static final String UU = "mhera:uu_matter";
-    private static final int UU_ENERGY = 1_000_000;
+    private static final int UU_ENERGY = 4_000_000;
 
     private WorkshopMatter() {}
 
@@ -51,19 +50,12 @@ final class WorkshopMatter {
             return false;
         }
         var result = WorkshopPlatform.stack(recipe.outputItemId(), 1);
-        if (result.isEmpty()
-                || !node.canOutputTo(0, result)
-                || !level.hasChunkAt(pos)
-                || !(level.getBlockEntity(pos) instanceof WorldPowerStorage storage)) {
-            return false;
-        }
+        if (result.isEmpty() || !node.canOutputTo(0, result)) return false;
         int delta = recipe.energyDeltaEu();
-        if (!storage.exchangeStoredEnergy(delta, true)) {
-            return false;
-        }
+        if (node.energy + delta < 0 || node.energy + delta > node.energyCapacity()) return false;
         int duration = recipe.durationTicks() > 0 ? recipe.durationTicks() : node.kind.duration;
         if (++node.progress >= duration) {
-            storage.exchangeStoredEnergy(delta, false);
+            node.energy += delta;
             node.inventory.removeItem(0, 1);
             node.appendOutput(result);
             node.progress = 0;

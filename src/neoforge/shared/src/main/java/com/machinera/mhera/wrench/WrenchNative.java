@@ -2,7 +2,6 @@ package com.machinera.mhera.wrench;
 
 import com.machinera.mhera.gameplay.PortableGear;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import com.machinera.mhera.power.EuItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +29,7 @@ public final class WrenchNative {
     }
 
     private static void onBlockUse(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getUseItem().isFalse()) return;
+        if (event.getUseItem().isFalse() || event.getUseBlock().isFalse()) return;
         var result =
                 WrenchUse.use(
                         event.getLevel(), event.getEntity(), event.getHand(), event.getHitVec());
@@ -40,8 +39,16 @@ public final class WrenchNative {
         }
     }
 
-    static boolean isWrench(ItemStack tool) {
+    static boolean configurator(ItemStack tool) {
         if (tool.isEmpty()) return false;
+        var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
+        return id != null
+                && id.getNamespace().equals("mekanism")
+                && id.getPath().equals("configurator");
+    }
+
+    static boolean isWrench(ItemStack tool) {
+        if (tool.isEmpty() || configurator(tool)) return false;
         var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
         return (id.getNamespace().equals("mhera")
                         && (id.getPath().equals("wrench")
@@ -50,7 +57,6 @@ public final class WrenchNative {
     }
 
     private static boolean electric(ItemStack tool) {
-        if (EuItems.resolve(tool) != null) return true;
         var id = BuiltInRegistries.ITEM.getKey(tool.getItem());
         return id.getNamespace().equals("mhera") && id.getPath().equals("electric_wrench");
     }

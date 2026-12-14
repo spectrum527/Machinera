@@ -47,7 +47,7 @@
             ],
             [
               "Energy toggle",
-              "Requires stored EU to match the sample when active"
+              "Requires stored FE to match the sample when active"
             ],
             [
               "Direction button (*/D/U/N/S/W/E)",

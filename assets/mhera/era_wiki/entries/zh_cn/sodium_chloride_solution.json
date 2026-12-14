@@ -28,7 +28,7 @@
         },
         {
           "type": "paragraph",
-          "text": "氯化钠溶液可直接通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱电解（每 200 mB 氯化钠溶液消耗 32 EU/t、200 刻，生成 200 mB 氢氧化钠溶液、100 mB 氯气与 100 mB 氢气），与加热化学反应池构成高回收率的氯碱化工闭环。"
+          "text": "氯化钠溶液可直接通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱电解（每 200 mB 氯化钠溶液消耗 128 FE/t、200 刻，生成 200 mB 氢氧化钠溶液、100 mB 氯气与 100 mB 氢气），与加热化学反应池构成高回收率的氯碱化工闭环。"
         },
         {
           "type": "table",

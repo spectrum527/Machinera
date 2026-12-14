@@ -6,7 +6,6 @@ import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.logistics.FluidContents;
 import com.machinera.mhera.logistics.FluidContentsProvider;
@@ -62,6 +61,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     final Tank tertiary;
     final ElectrolyzerFaceRouting faceRouting = new ElectrolyzerFaceRouting();
     double energy;
+    int heaterCredit;
     int heat;
     int heatFuelTicks;
     boolean solidProducesAsh;
@@ -176,6 +176,10 @@ public final class WorkshopNode extends WorkshopSaveBase
         }
         var upgrades = WorkshopAutomation.basic(this);
         var stats = WorkshopAutomation.stats(this, job.duration(), upgrades);
+        if (!stats.operable()) {
+            setActive(level, false);
+            return;
+        }
         int duration = stats.duration();
         if (cycleDuration != duration) {
             if (cycleDuration > 0) {
@@ -190,8 +194,8 @@ public final class WorkshopNode extends WorkshopSaveBase
             if (kind == WorkshopKind.CENTRIFUGE
                     && !preheated
                     && progress + 1 < duration
-                    && energy >= 1) {
-                energy -= 1;
+                    && energy >= 4) {
+                energy -= 4;
             }
             if (job.gasPerTick().amount() > 0) {
                 inlet.drain(job.gasPerTick().amount(), false);
@@ -207,19 +211,13 @@ public final class WorkshopNode extends WorkshopSaveBase
             }
             setChanged();
         }
-        if (!operating
-                && kind == WorkshopKind.CENTRIFUGE
-                && energy < kind.workingEu
-                && progress > 0) {
-            resetProgress();
-        }
         setActive(
                 level,
                 operating || kind == WorkshopKind.BLAST_FURNACE && heat >= BLAST_FURNACE_WORK_HEAT);
     }
 
     private void applyAdditionalOperations(ServerLevel level, WorkshopPlans.Job first, int count) {
-        for (int batch = 0; batch < count; batch++) {
+        for (int batch = 0; batch < Math.min(4096, count); batch++) {
             var next = WorkshopPlans.plan(this, level);
             if (next == null || !next.key().equals(first.key()) || !canWork(next, 0)) {
                 return;
@@ -355,10 +353,10 @@ public final class WorkshopNode extends WorkshopSaveBase
         int target = kind == WorkshopKind.INDUCTION ? 10_000 : job == null ? 0 : job.heat() + 1;
         boolean warm = job != null || WorkshopAutomation.effectiveSignal(this, level);
         int old = heat;
-        if (warm && heat < target && energy >= 1) {
-            energy -= 1;
+        if (warm && heat < target && energy >= 4) {
+            energy -= 4;
             heat++;
-        } else if ((!warm || energy < 1) && heat > 0) {
+        } else if ((!warm || energy < 4) && heat > 0) {
             heat--;
         }
         if (heat != old) {
@@ -388,6 +386,10 @@ public final class WorkshopNode extends WorkshopSaveBase
     void selectMode(int requested) {
         if (mode != requested) {
             mode = requested;
+            if (kind == WorkshopKind.CLASSIC_ELECTROLYZER) {
+                WorldEnergy.connect(this);
+                MachineAccess.refresh(this);
+            }
             resetProgress();
             setChanged();
         }
@@ -424,10 +426,10 @@ public final class WorkshopNode extends WorkshopSaveBase
         if (stack.isEmpty()) return;
         int tier = energyTier();
         if (kind.chargesItem()) {
-            draw(PowerPlatform.charge(stack, energy, tier));
+            com.machinera.mhera.power.FeTransfer.charge(this, stack, maxExtract());
         } else if (kind.dischargesItem()) {
             double room = energyCapacity() - energy;
-            if (room > 0) receive(PowerPlatform.discharge(stack, room, energyCapacity(), tier));
+            if (room > 0) com.machinera.mhera.power.FeTransfer.discharge(this, stack, maxReceive());
         }
     }
 
@@ -860,12 +862,13 @@ public final class WorkshopNode extends WorkshopSaveBase
             return 0;
         }
         var transfer =
-                ElectricHeaterPhysics.calculateTransfer(
-                        coils, mode, energy, deliveredHeat, maximum);
+                ElectricHeaterPhysics.supply(
+                        coils, mode, (long) energy, deliveredHeat, maximum, heaterCredit);
         if (transfer.heatUnits() > 0) {
             generatedHeatAt = time;
             deliveredHeat += transfer.heatUnits();
-            energy = transfer.remainingEu();
+            energy -= transfer.feSpent();
+            heaterCredit = transfer.credit();
             setChanged();
             return transfer.heatUnits();
         }
@@ -1115,19 +1118,52 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     @Override
     public Ports energyPorts() {
+        if (kind == WorkshopKind.CLASSIC_ELECTROLYZER)
+            return mode == 0
+                    ? new Ports(SIDES, Set.of(), false)
+                    : new Ports(Set.of(), SIDES, false);
         return kind.generatesPower()
                 ? new Ports(Set.of(), SIDES, false)
                 : new Ports(kind.capacity > 0 ? SIDES : Set.of(), Set.of(), false);
     }
 
     @Override
+    public long maxReceive() {
+        int power = kind.workingEu;
+        if (kind == WorkshopKind.ELECTROLYZER && inlet.amount > 0) {
+            var recipe =
+                    com.machinera.mhera.content.ThermalProcessRegistry.findElectrolyzer(
+                            inlet.id, tag -> WorkshopPlatform.fluidTagged(inlet.id, tag));
+            if (recipe != null && recipe.energyPerTick() > 0) power = recipe.energyPerTick();
+        }
+        return WorkshopAutomation.basic(this).inputLimit(power);
+    }
+
+    @Override
+    public long maxExtract() {
+        return WorkshopAutomation.basic(this)
+                .throughput(
+                        switch (kind) {
+                            case STIRLING -> 200;
+                            case KINETIC -> 2048;
+                            case CLASSIC_ELECTROLYZER -> 4096;
+                            default -> 128;
+                        });
+    }
+
+    @Override
     public double offer() {
-        return kind.generatesPower() ? Math.min(energy, packetLimit()) : 0;
+        return kind.generatesPower() || kind == WorkshopKind.CLASSIC_ELECTROLYZER && mode != 0
+                ? Math.min(energy, maxExtract())
+                : 0;
     }
 
     @Override
     public double draw(double requested) {
-        if (!Double.isFinite(requested) || requested <= 0 || !kind.generatesPower()) {
+        if (!Double.isFinite(requested)
+                || requested <= 0
+                || !(kind.generatesPower()
+                        || kind == WorkshopKind.CLASSIC_ELECTROLYZER && mode != 0)) {
             return 0;
         }
         double supplied = Math.min(energy, requested);
@@ -1184,17 +1220,12 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     int energyCapacity() {
         var upgrades = WorkshopAutomation.basic(this);
-        if (kind == WorkshopKind.FLUID_SPREADER) {
-            return (int) Math.min(Integer.MAX_VALUE, kind.capacity + 10_000L * upgrades.storage());
+        if (kind == WorkshopKind.FLUID_SPREADER || kind == WorkshopKind.SEMIFLUID) {
+            return (int) Math.min(Integer.MAX_VALUE, kind.capacity + 40_000L * upgrades.storage());
         }
         return upgrades.equals(ProcessingUpgrades.NONE) || !WorkshopAutomation.supported(kind)
                 ? kind.capacity
                 : WorkshopAutomation.stats(this, kind.duration, upgrades).capacity();
-    }
-
-    @Override
-    public double packetLimit() {
-        return PacketBudget.packetSize(energyTier());
     }
 
     int energyTier() {

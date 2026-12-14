@@ -472,6 +472,11 @@ public final class WorkshopPlatform {
     }
 
     static ItemStack smelt(ServerLevel level, ItemStack item) {
+        var ingot =
+                com.machinera.mhera.content.CompatMaterialVisibility.current()
+                        .smelting()
+                        .get(itemId(item));
+        if (ingot != null) return itemStack(ingot, 1);
         if (item.isEmpty()) {
             return ItemStack.EMPTY;
         }

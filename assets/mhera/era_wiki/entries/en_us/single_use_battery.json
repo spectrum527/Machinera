@@ -3,12 +3,11 @@
   "category": "batteries_packs",
   "order": 10,
   "title": "Single-Use Battery",
-  "summary": "Disposable Tier 1 power cell delivering 1,200 EU once and stacking up to 64.",
+  "summary": "Disposable power cell delivering 4,800 FE once and stacking up to 64.",
   "icon": "mhera:single_use_battery",
   "tags": [
     "single-use battery",
-    "disposable",
-    "Voltage tier 1"
+    "disposable"
   ],
   "item_bindings": [
     "mhera:single_use_battery"
@@ -20,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:single_use_battery> is a non-rechargeable Tier 1 cell crafted in batches or found in §<item;mhera:scrap_box> drops. Placing it in a machine discharge slot or right-clicking with a powered tool in the other hand transfers 1,200 EU and consumes one battery."
+          "text": "The §<item;mhera:single_use_battery> is a non-rechargeable cell crafted in batches or found in §<item;mhera:scrap_box> drops. Placing it in a machine discharge slot or right-clicking with a powered tool in the other hand transfers 4,800 FE and consumes one battery."
         },
         {
           "type": "table",
@@ -31,11 +30,7 @@
           "rows": [
             [
               "Energy per cell",
-              "1,200 EU (non-rechargeable)"
-            ],
-            [
-              "Discharge tier",
-              "Voltage tier 1"
+              "4,800 FE (non-rechargeable)"
             ],
             [
               "Stack size",
@@ -57,8 +52,8 @@
         {
           "type": "bullets",
           "items": [
-            "In machines with a buffer of at least 1,200 EU, a battery is consumed only when at least 1,200 EU of free room is available.",
-            "In machines with a buffer smaller than 1,200 EU, one battery tops up the buffer whenever room is > 0; full machines leave the stack untouched."
+            "In machines with a buffer of at least 4,800 FE, a battery is consumed only when at least 4,800 FE of free room is available.",
+            "In machines with a buffer smaller than 4,800 FE, one battery tops up the buffer whenever room is > 0; full machines leave the stack untouched."
           ]
         }
       ]

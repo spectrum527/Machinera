@@ -11,11 +11,11 @@ import net.minecraft.server.level.ServerLevel;
  */
 record ChemicalPoolFluidPort(ChemicalPoolNode node, Direction side) {
     boolean allowsInput() {
-        return MachineAccess.allowsInput(node, side);
+        return MachineAccess.permits(node, side, MachineAccess.Channel.FLUID, true);
     }
 
     boolean allowsOutput() {
-        return MachineAccess.allowsOutput(node, side);
+        return MachineAccess.permits(node, side, MachineAccess.Channel.FLUID, false);
     }
 
     int inputCount() {

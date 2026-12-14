@@ -103,12 +103,12 @@ final class GeneratorFixture {
             machine.insert(new ItemStack(Items.COAL, 2));
             return false;
         }
-        if (state.storedEnergy() < 370) {
+        if (state.storedEnergy() < 1480) {
             return false;
         }
         check.accept(
                 "generator-coal-after-37-ticks",
-                state.storedEnergy() == 370
+                state.storedEnergy() == 1480
                         && state.fuelTicks() == 363
                         && machine.workTicks == 37
                         && machine.isActive()
@@ -126,21 +126,21 @@ final class GeneratorFixture {
             check.accept(
                     "generator-cold-state",
                     machine.loadedState != null
-                            && machine.loadedState.storedEnergy() == 370
+                            && machine.loadedState.storedEnergy() == 1480
                             && machine.loadedState.fuelTicks() == 363
                             && machine.loadedOneCoal);
             recordState("loaded", machine.loadedState);
             readSave = true;
         }
         if (state.fuelTicks() > 0 || machine.isActive()) {
-            if (state.storedEnergy() != 4000 - 10 * state.fuelTicks() || !machine.hasOneCoal()) {
-                throw new AssertionError("Incorrect fuel/EU account after restart: " + state);
+            if (state.storedEnergy() != 16000 - 40 * state.fuelTicks() || !machine.hasOneCoal()) {
+                throw new AssertionError("Incorrect fuel/FE account after restart: " + state);
             }
             return false;
         }
         check.accept(
                 "generator-finished-one-coal",
-                state.storedEnergy() == 4000
+                state.storedEnergy() == 16000
                         && machine.hasOneCoal()
                         && machine.workTicks == 363
                         && machine.hostTicks > machine.workTicks);
@@ -148,23 +148,23 @@ final class GeneratorFixture {
         evidence.setProperty("generator.workTicks", String.valueOf(machine.workTicks));
         evidence.setProperty("generator.coal", String.valueOf(machine.fuel.getCount()));
         int dirtyBefore = machine.dirtyCount;
-        double drawn = machine.drawPacket(64);
+        double drawn = machine.drawRatedEnergy(256);
         check.accept(
-                "generator-one-output-packet",
-                drawn == 32
-                        && machine.savedState().storedEnergy() == 3968
+                "generator-rated-output",
+                drawn == 128
+                        && machine.savedState().storedEnergy() == 15872
                         && machine.dirtyCount > dirtyBefore);
-        evidence.setProperty("generator.drawnEU", String.valueOf(drawn));
+        evidence.setProperty("generator.drawnFE", String.valueOf(drawn));
         world.setChunkForced(POS.getX() >> 4, POS.getZ() >> 4, false);
         world.destroyBlock(POS, false);
         check.accept(
                 "generator-removed-port",
-                world.getBlockEntity(POS) == null && machine.drawPacket(32) == 0);
+                world.getBlockEntity(POS) == null && machine.drawRatedEnergy(32) == 0);
         return true;
     }
 
     private void recordState(String sample, FuelGenerator.Snapshot state) {
-        evidence.setProperty("generator." + sample + ".eu", String.valueOf(state.storedEnergy()));
+        evidence.setProperty("generator." + sample + ".fe", String.valueOf(state.storedEnergy()));
         evidence.setProperty(
                 "generator." + sample + ".fuelTicks", String.valueOf(state.fuelTicks()));
     }

@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 170,
   "title": "Chemical Reaction Pool",
-  "summary": "Multi-fluid and multi-item chemical reactor with four dedicated structural upgrades, wireless magnetic stirring, and per-face output whitelists. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Multi-fluid and multi-item chemical reactor with four dedicated structural upgrades, wireless magnetic stirring, and per-face output whitelists.",
   "icon": "mhera:chemical_reaction_pool",
   "tags": [
     "chemical reaction pool",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a Tier 1 multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
         },
         {
           "type": "table",
@@ -33,14 +33,14 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 1, max voltage 32 EU/p, 16,000 EU buffer",
-              "Expandable via Transformer and Energy Storage Upgrades"
+              "Power and storage",
+              "FE, 64,000 FE buffer",
+              "Expandable via I/O and Energy Storage Upgrades"
             ],
             [
               "Recipe draw and duration",
-              "4 to 16 EU/t, 40 to 200 ticks",
-              "0 EU/t pool draw during active Magnetic Stirring"
+              "16 to 64 FE/t, 40 to 200 ticks",
+              "0 FE/t pool draw during active Magnetic Stirring"
             ],
             [
               "Fluid tanks (8,000 mB each)",
@@ -68,6 +68,10 @@
           "type": "recipe",
           "item": "mhera:chemical_reaction_pool",
           "title": "Chemical Reaction Pool recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
         }
       ]
     },
@@ -81,7 +85,7 @@
             "§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>: unlocks the third input and output fluid tanks for three-fluid reactions. Both third tanks must be emptied (Shift+right-click tank in GUI) before removing this upgrade.",
             "§<link;mhera:item_tray_upgrade#overview;Item Tray Upgrade>: unlocks item slots 5 and 6 on both the input and output sides.",
             "§<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction Upgrade>: activates a second independent reaction arrow. Left-click an arrow to lock a recipe or leave it on automatic matching; right-click to pause or resume that lane.",
-            "§<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>: when a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly below the pool, the Magnetizer pays a flat 2 EU/t maintenance cost and the pool runs all ready lanes without spending its own EU.",
+            "§<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>: when a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly below the pool, the Magnetizer pays a flat 8 FE/t maintenance cost and the pool runs all ready lanes without spending its own FE.",
             "The Routing panel configures relative faces (Top, Bottom, Left, Right, Front, Back) independently with Auto-Out (250 mB/t base fluid push and 4 items every 4 ticks, increased by ejector upgrades) plus up to 6 whitelisted fluids and 6 whitelisted items per face."
           ]
         }
@@ -102,37 +106,37 @@
             [
               "Cold coolant",
               "1,000 mB Water + 4 Lapis Dust + 4 Snowballs",
-              "1,000 mB Coolant (120 ticks, 8 EU/t)"
+              "1,000 mB Coolant (120 ticks, 32 FE/t)"
             ],
             [
               "Pahoehoe superheated steam flashing",
               "400 mB Pahoehoe Lava + 400 mB Distilled Water",
-              "3,600 mB Superheated Steam + 1 Obsidian + 2 Sulfur Dust (100 ticks, 8 EU/t)"
+              "3,600 mB Superheated Steam + 1 Obsidian + 2 Sulfur Dust (100 ticks, 32 FE/t)"
             ],
             [
               "Fertilizer slurry",
               "1,000 mB Water + 4 Fertilizer",
-              "1,000 mB §<item;mhera:fertilizer_slurry> (100 ticks, 8 EU/t)"
+              "1,000 mB §<item;mhera:fertilizer_slurry> (100 ticks, 32 FE/t)"
             ],
             [
               "Organic herbicide",
               "500 mB Water + 2 §<item;mhera:organic_toxic_powder> + 1 Sulfur Dust",
-              "500 mB §<item;mhera:organic_herbicide> (120 ticks, 8 EU/t)"
+              "500 mB §<item;mhera:organic_herbicide> (120 ticks, 32 FE/t)"
             ],
             [
               "Wet gunpowder",
               "100 mB Water + 2 Coal Dust + 1 Sulfur Dust + 1 Redstone",
-              "3 Gunpowder (120 ticks, 8 EU/t)"
+              "3 Gunpowder (120 ticks, 32 FE/t)"
             ],
             [
               "Mineral salt dissolution",
               "250 mB Water + 1 §<item;mhera:mineral_salt>",
-              "250 mB §<item;mhera:brine> (40 ticks, 4 EU/t)"
+              "250 mB §<item;mhera:brine> (40 ticks, 16 FE/t)"
             ],
             [
               "Bulk salt-block dissolution",
               "1,000 mB Water + 1 §<item;mhera:mineral_salt_block>",
-              "1,000 mB §<item;mhera:brine> (120 ticks, 8 EU/t)"
+              "1,000 mB §<item;mhera:brine> (120 ticks, 32 FE/t)"
             ]
           ]
         }
@@ -157,22 +161,22 @@
             [
               "Hot-spring coolant blending (Advera, ambient)",
               "500 mB Healing Hot Spring + 500 mB Distilled Water + 2 Lapis Dust",
-              "1,000 mB Coolant (100 ticks, 12 EU/t)"
+              "1,000 mB Coolant (100 ticks, 48 FE/t)"
             ],
             [
               "Alkali-mana slag leaching (Advera, Heated Pool Medium)",
               "250 mB Sodium Hydroxide + 200 mB Inorganic Mana + 2 Slag + 2 Stone Dust + 1 Sulfur Dust",
-              "200 mB Hot Water + 3 Lapis Dust + 1 Silicon Dioxide Dust (180 ticks, 56 EU/t)"
+              "200 mB Hot Water + 3 Lapis Dust + 1 Silicon Dioxide Dust (180 ticks, 224 FE/t)"
             ],
             [
               "Natural-gas unstable mana catalysis (Ecolera + Advera, Heated Pool Medium, 3 tanks)",
               "500 mB Inorganic Mana + 500 mB Organic Mana + 500 mB Natural Gas",
-              "1,200 mB Unstable Mana + 250 mB Hot Water (160 ticks, 64 EU/t)"
+              "1,200 mB Unstable Mana + 250 mB Hot Water (160 ticks, 256 FE/t)"
             ],
             [
               "Chlor-alkali mana Sunnarium synthesis (Ecolera + Advera, Heated Pool High, 3 tanks)",
               "500 mB Chlorine + 500 mB Inorganic Mana + 500 mB Heavy Water + 2 Divine Crystal Dust + 2 Glowstone Dust + 1 Energium Dust",
-              "1 Sunnarium Part + 500 mB Hot Water (240 ticks, 112 EU/t)"
+              "1 Sunnarium Part + 500 mB Hot Water (240 ticks, 448 FE/t)"
             ]
           ]
         }

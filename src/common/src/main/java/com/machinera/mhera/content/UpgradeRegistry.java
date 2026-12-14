@@ -141,7 +141,7 @@ public final class UpgradeRegistry {
         return new ProcessingUpgrades.Stats(
                 Math.max(1, candidate.duration()),
                 Math.max(0, candidate.energyPerTick()),
-                Math.max(0, candidate.capacity()),
+                Math.max(candidate.energyPerTick(), Math.max(0, candidate.capacity())),
                 Math.max(1, candidate.operations()),
                 Math.max(1, candidate.tier()));
     }

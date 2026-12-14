@@ -10,7 +10,7 @@ import java.util.function.BiPredicate;
  */
 public final class ChemicalPoolLogic {
     /** Default EU storage buffer for the standard pool before Energy Storage Upgrades. */
-    public static final int BASE_CAPACITY_EU = 16_000;
+    public static final int BASE_CAPACITY_EU = 64_000;
 
     /** Default voltage tier for the standard pool (LV = 32 EU/t). */
     public static final int BASE_TIER = 1;
@@ -19,13 +19,13 @@ public final class ChemicalPoolLogic {
      * Default EU storage buffer for the Heated Chemical Reaction Pool before Energy Storage
      * Upgrades.
      */
-    public static final int HEATED_BASE_CAPACITY_EU = 32_000;
+    public static final int HEATED_BASE_CAPACITY_EU = 128_000;
 
     /** Default voltage tier for the Heated Chemical Reaction Pool (MV = 128 EU/t). */
     public static final int HEATED_BASE_TIER = 2;
 
     /** Default per-tick EU draw when a recipe omits an explicit value. */
-    public static final int BASE_ENERGY_PER_TICK = 8;
+    public static final int BASE_ENERGY_PER_TICK = 32;
 
     /** Default input and output fluid tank counts without Fluid Tank Expansion Upgrade. */
     public static final int BASE_FLUID_SLOTS = 2;
@@ -49,7 +49,7 @@ public final class ChemicalPoolLogic {
     public static final int MAGNETIZER_MAX_DEPTH = 5;
 
     /** Flat EU/t maintenance fee drawn from a powered Magnetizer during magnetic stirring. */
-    public static final double MAGNETIZER_MAINTENANCE_EU = 2.0;
+    public static final double MAGNETIZER_MAINTENANCE_EU = 8.0;
 
     /** Qualified ID of the Fluid Tank Expansion Upgrade (2 -> 3 fluid in/out slots, max 1). */
     public static final String FLUID_TANK_EXPANSION_UPGRADE = "mhera:fluid_tank_expansion_upgrade";

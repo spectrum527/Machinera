@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fertilizer_slurry_cell> holds liquid Fertilizer Slurry blended in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 4 §<link;mhera:fertilizer#overview;Fertilizer> (any #c:fertilizers) and 1,000 mB Water (100 ticks, 8 EU/t -> 1,000 mB Fertilizer Slurry)."
+          "text": "§<item;mhera:fertilizer_slurry_cell> holds liquid Fertilizer Slurry blended in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 4 §<link;mhera:fertilizer#overview;Fertilizer> (any #c:fertilizers) and 1,000 mB Water (100 ticks, 32 FE/t -> 1,000 mB Fertilizer Slurry)."
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "Crop-Matron cost",
-              "200 mB + 10 EU per operation"
+              "200 mB + 40 FE per operation"
             ],
             [
               "Fluid tag",

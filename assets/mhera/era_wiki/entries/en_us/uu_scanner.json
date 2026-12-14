@@ -3,14 +3,13 @@
   "category": "uu_machines",
   "order": 20,
   "title": "Scanner",
-  "summary": "Pattern analyzer that consumes one item sample over 3,300 ticks at 256 EU/t (844,800 EU) to record a replication pattern. Voltage tier 4, max voltage 2048 EU/p.",
+  "summary": "Pattern analyzer that consumes one item sample over 3,300 ticks at 1,024 FE/t (3,379,200 FE) to record a replication pattern.",
   "icon": "mhera:uu_scanner",
   "tags": [
     "scanner",
     "uu_scanner",
     "pattern",
-    "crystal memory",
-    "Voltage tier 4"
+    "crystal memory"
   ],
   "item_bindings": [
     "mhera:uu_scanner"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_scanner> is a Tier 4 analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 256 EU/t for 3,300 ticks (165 seconds, 844,800 EU total) to produce a reusable replication pattern."
+          "text": "The §<item;mhera:uu_scanner> is a analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 1,024 FE/t for 3,300 ticks (165 seconds, 3,379,200 FE total) to produce a reusable replication pattern."
         },
         {
           "type": "table",
@@ -32,20 +31,20 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 4, max voltage 2048 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Working consumption",
-              "256 EU/t"
+              "1,024 FE/t"
             ],
             [
               "Scan duration",
-              "3,300 ticks (165 s, 844,800 EU per scan)"
+              "3,300 ticks (165 s, 3,379,200 FE per scan)"
             ],
             [
               "Internal buffer",
-              "1,000,000 EU"
+              "4,000,000 FE"
             ],
             [
               "Eligible samples",

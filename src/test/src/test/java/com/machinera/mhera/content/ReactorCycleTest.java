@@ -43,12 +43,12 @@ class ReactorCycleTest {
         var grid = new Grid();
         grid.slots[2] = grid.slots[9] = "uranium_fuel_rod";
         machine.cycle(grid, 0, true, 1);
-        assertEquals(10, machine.output());
+        assertEquals(40, machine.output());
         assertEquals(8, machine.heat());
         grid.slots[2] = "";
         grid.slots[0] = "uranium_fuel_rod";
         machine.cycle(grid, 0, true, 1);
-        assertEquals(20, machine.output());
+        assertEquals(80, machine.output());
         assertEquals(32, machine.heat());
         machine.cycle(grid, 0, false, 1);
         assertEquals(0, machine.output());
@@ -65,11 +65,11 @@ class ReactorCycleTest {
         grid.use[0] = 19_998;
         machine.cycle(grid, 0, true, 1);
         assertEquals(12, machine.heat());
-        assertEquals(10, machine.output());
+        assertEquals(40, machine.output());
         assertEquals(29_999, grid.wear(1));
         machine.cycle(grid, 0, true, 1);
         assertEquals(24, machine.heat());
-        assertEquals(5, machine.output());
+        assertEquals(20, machine.output());
         assertEquals("", grid.part(1));
         assertEquals("depleted_uranium_fuel_rod", grid.part(0));
         machine.cycle(grid, 0, true, 1);

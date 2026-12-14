@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 40,
   "title": "Energy Crystal",
-  "summary": "Rechargeable Tier 3 energy cell storing 1,000,000 EU with a 2,048 EU/t transfer limit.",
+  "summary": "Rechargeable energy cell storing 4,000,000 FE with a 8,192 FE/t transfer limit.",
   "icon": "mhera:energy_crystal",
   "tags": [
     "energy crystal",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:energy_crystal> is a rechargeable Tier 3 portable power source with a capacity of 1,000,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:energy_crystal> is a rechargeable portable power source with a capacity of 4,000,000 FE. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in compatible machines and gear."
         },
         {
           "type": "table",
@@ -31,23 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "1,000,000 EU"
-            ],
-            [
-              "Electrical tier",
-              "Voltage tier 3"
+              "4,000,000 FE"
             ],
             [
               "Transfer limit",
-              "2,048 EU/t"
+              "8,192 FE/t"
             ],
             [
               "Empty stack size / charged stack",
               "16 / 1"
-            ],
-            [
-              "Minimum charger",
-              "§<link;mhera:mfe#overview;HV Storage Unit>"
             ]
           ]
         },
@@ -67,11 +59,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "compress"
+          "progress_style": "compress",
+          "energy_unit": "FE"
         }
       ]
     },
@@ -82,7 +75,7 @@
         {
           "type": "bullets",
           "items": [
-            "Supplies EU in machine discharge slots of equal or higher tier, or transfers power to a tool held in the opposite hand when right-clicked.",
+            "Supplies FE in machine discharge slots, or transfers power to a tool held in the opposite hand when right-clicked.",
             "Stacks up to 16 when completely empty and switches to stack size 1 while holding any charge."
           ]
         }

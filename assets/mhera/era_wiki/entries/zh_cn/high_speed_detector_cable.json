@@ -1,0 +1,78 @@
+{
+  "id": "high_speed_detector_cable",
+  "category": "cables",
+  "order": 90,
+  "title": "高速检测导线",
+  "summary": "每段合计上限 131,072 FE/t。有电流通过时输出 15 级红石信号。检测周期内未实际送电时，信号熄灭。",
+  "icon": "mhera:high_speed_detector_cable",
+  "tags": [
+    "high_speed_detector_cable",
+    "高速检测导线",
+    "FE/t",
+    "导线"
+  ],
+  "item_bindings": [
+    "mhera:high_speed_detector_cable",
+    "mhera:high_speed_detector_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "传输与绝缘",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "有电流通过时输出 15 级红石信号。检测周期内未实际送电时，信号熄灭。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "项目",
+            "数值"
+          ],
+          "rows": [
+            [
+              "每段总流量",
+              "131,072 FE/t"
+            ],
+            [
+              "染色",
+              "不支持"
+            ],
+            [
+              "泡沫包覆",
+              "保持传输上限，免触电"
+            ],
+            [
+              "绝缘",
+              "全绝缘"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同一段导线上的双向流量相加。超过上限的电量留在源端。空闲、试算和被拒绝的传输不计入流量。"
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "制作与接线",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 1 根§<link;mhera:detector_cable#overview;检测导线>和 1 根§<link;mhera:uhv_cable#overview;超高压导线>无序合成。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_speed_detector_cable",
+          "title": "合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "用调节器的能量模式点击端面可单独断开或恢复连接。普通检测导线或分流导线串入高速主干时，该路径最多通过 32,768 FE/t。"
+        }
+      ]
+    }
+  ]
+}

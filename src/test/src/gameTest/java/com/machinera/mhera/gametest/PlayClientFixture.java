@@ -207,12 +207,12 @@ public final class PlayClientFixture {
                         "bootEnergy",
                         mc.player
                                 .getItemBySlot(EquipmentSlot.FEET)
-                                .getOrDefault(PlayMenuFixture.energyComponent(), 0.0));
+                                .getOrDefault(PlayMenuFixture.energyComponent(), 0L));
                 result.addProperty(
                         "jetpackEnergy",
                         mc.player
                                 .getItemBySlot(EquipmentSlot.CHEST)
-                                .getOrDefault(PlayMenuFixture.energyComponent(), 0.0));
+                                .getOrDefault(PlayMenuFixture.energyComponent(), 0L));
                 if (mc.player.containerMenu instanceof MachineMenu machine) {
                     result.addProperty("machineCapacity", machine.capacity());
                     result.addProperty("machineDuration", machine.duration());

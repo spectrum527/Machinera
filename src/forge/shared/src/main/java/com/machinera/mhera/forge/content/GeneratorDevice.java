@@ -1,6 +1,5 @@
 package com.machinera.mhera.forge.content;
 
-import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.machinera.mhera.machine.FuelGenerator;
 import com.machinera.mhera.machine.FuelGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -12,7 +11,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 
-/** Forge 1.19.2 fuel generator block entity exposing EU and item capabilities. */
+/** Forge 1.19.2 fuel generator block entity exposing FE and item capabilities. */
 public final class GeneratorDevice extends FuelGeneratorBlockEntity
         implements ForgeDevice, ForgePower.Endpoint {
     private final boolean producing;
@@ -36,7 +35,7 @@ public final class GeneratorDevice extends FuelGeneratorBlockEntity
     void tick() {
         if (isLoadedServerMachine()) {
             var battery = inventory.stack(MachineKind.Slot.CHARGE);
-            drawLocalEnergy(ForgeGear.charge(battery, energy(), 1));
+            com.machinera.mhera.power.FeTransfer.charge(this, battery, maxExtract());
             if (producing) {
                 tickMachine();
             }
@@ -56,6 +55,11 @@ public final class GeneratorDevice extends FuelGeneratorBlockEntity
     @Override
     public MachineInventory inventory() {
         return inventory;
+    }
+
+    @Override
+    public long maxExtract() {
+        return 128L << (2 * Math.min(4, inventory.stack(MachineKind.Slot.UPGRADE).getCount()));
     }
 
     @Override
@@ -80,12 +84,12 @@ public final class GeneratorDevice extends FuelGeneratorBlockEntity
 
     @Override
     public double offers() {
-        return isLoadedServerMachine() ? Math.min(energy(), FuelGenerator.OUTPUT_PACKET_LIMIT) : 0;
+        return isLoadedServerMachine() ? Math.min(energy(), maxExtract()) : 0;
     }
 
     @Override
     public double draw(double eu) {
-        return drawPacket(eu);
+        return drawLocalEnergy(eu);
     }
 
     @Override
@@ -106,8 +110,18 @@ public final class GeneratorDevice extends FuelGeneratorBlockEntity
         super.setRemoved();
     }
 
+    final com.machinera.mhera.access.MachinePortCache automation =
+            new com.machinera.mhera.access.MachinePortCache(this);
+
+    @Override
+    public void invalidateMachinePorts() {
+        automation.invalidate();
+        inventory.refresh();
+    }
+
     @Override
     public void invalidateCaps() {
+        automation.invalidate();
         super.invalidateCaps();
         inventory.invalidate();
     }
@@ -120,6 +134,8 @@ public final class GeneratorDevice extends FuelGeneratorBlockEntity
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
+        if (!isRemoved() && capability == ForgeCapabilities.ENERGY)
+            return automation.energy(side).cast();
         if (!isRemoved() && capability == ForgeCapabilities.ITEM_HANDLER) {
             return inventory.handler(side).cast();
         }

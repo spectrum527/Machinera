@@ -136,6 +136,11 @@ public final class NativeGameplay {
     }
 
     static ItemStack smeltingResult(ServerLevel level, ItemStack input) {
+        var ingot =
+                com.machinera.mhera.content.CompatMaterialVisibility.current()
+                        .smelting()
+                        .get(itemId(input));
+        if (ingot != null) return stack(ingot, 1);
         var single = new SingleRecipeInput(input);
         return level.recipeAccess()
                 .getRecipeFor(RecipeType.SMELTING, single, level)
@@ -170,6 +175,28 @@ public final class NativeGameplay {
 
     static void registerAutomation(
             IEventBus bus, Supplier<BlockEntityType<IndustrialMachine>> type) {
+        bus.addListener(
+                net.neoforged.bus.api.EventPriority.LOWEST,
+                RegisterCapabilitiesEvent.class,
+                com.machinera.mhera.power.NativeItems::register);
+        bus.addListener(
+                RegisterCapabilitiesEvent.class,
+                event -> {
+                    event.registerBlockEntity(
+                            Capabilities.Energy.BLOCK, type.get(), MachinePorts::energy);
+                    var cables =
+                            net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                                    .filter(b -> b instanceof CableBlock)
+                                    .toArray(net.minecraft.world.level.block.Block[]::new);
+                    event.registerBlock(
+                            Capabilities.Energy.BLOCK,
+                            (level, pos, state, entity, side) ->
+                                    level instanceof ServerLevel server
+                                            ? com.machinera.mhera.power.NativeEnergy.port(
+                                                    server, pos, side)
+                                            : null,
+                            cables);
+                });
         bus.addListener(
                 RegisterCapabilitiesEvent.class,
                 event ->
@@ -369,7 +396,8 @@ public final class NativeGameplay {
         protected void affectNeighborsAfterRemoval(
                 BlockState state, ServerLevel level, BlockPos pos, boolean moving) {
             super.affectNeighborsAfterRemoval(state, level, pos, moving);
-            EnergyNetwork.invalidate(level);
+            com.machinera.mhera.power.CableSides.cableChanged(
+                    level, pos, state, level.getBlockState(pos));
         }
     }
 }

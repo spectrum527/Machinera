@@ -707,6 +707,16 @@ public final class TransportNode extends TransportSaveBase
         return entity instanceof TransportNode node && node.spec.kind() != Kind.TANK;
     }
 
+    static boolean fluidInput(BlockEntity machine, Direction face) {
+        return machine == null
+                || MachineAccess.permits(machine, face, MachineAccess.Channel.FLUID, true);
+    }
+
+    static boolean fluidOutput(BlockEntity machine, Direction face) {
+        return machine == null
+                || MachineAccess.permits(machine, face, MachineAccess.Channel.FLUID, false);
+    }
+
     static boolean machineInput(BlockEntity machine, Direction face) {
         return machine == null || MachineAccess.allowsInput(machine, face);
     }
@@ -983,7 +993,7 @@ public final class TransportNode extends TransportSaveBase
     }
 
     boolean toggle(Direction face) {
-        if (spec.kind() != Kind.FLUID_PIPE) return false;
+        if (spec.kind() == Kind.TANK || face == null) return false;
         if (open(face) && (nozzle(face) != Nozzle.NONE || pump(face) != 0)) return false;
         closed ^= 1 << face.ordinal();
         setChanged();

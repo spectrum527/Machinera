@@ -18,8 +18,8 @@ class ActiveConfigContractTest {
     @Test
     void allDeclaredPathsAndTypedDefaultsMatchTheApprovedTable() throws Exception {
         var rows = Files.readAllLines(Path.of(System.getProperty("mhera.activeKeysTable")));
-        assertEquals(60, rows.size());
-        assertEquals(59, ENTRIES.size());
+        assertEquals(48, rows.size());
+        assertEquals(47, ENTRIES.size());
         for (String row : rows.subList(1, rows.size())) {
             var fields = row.split("\t");
             var name = fields[0];

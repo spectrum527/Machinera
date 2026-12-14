@@ -2,6 +2,7 @@ package com.machinera.mhera.compat;
 
 import com.machinera.mhera.compat.MheraRecipeCatalog.CategorySpec;
 import com.machinera.mhera.compat.MheraRecipeCatalog.MachineRecipe;
+import com.machinera.mhera.content.CompatMaterialVisibility;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -20,6 +22,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -30,6 +33,40 @@ import net.minecraft.world.item.ItemStack;
 /** NeoForge 26.x JEI plugin exposing Machinera machine recipe categories and furnace catalysts. */
 @JeiPlugin
 public final class MheraJeiPlugin implements IModPlugin {
+    private final java.util.Set<String> hidden = new java.util.HashSet<>();
+    private final Runnable updateItems = () -> Minecraft.getInstance().execute(this::refreshItems);
+    private IJeiRuntime runtime;
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        this.runtime = runtime;
+        CompatMaterialVisibility.listen(updateItems);
+        refreshItems();
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        CompatMaterialVisibility.unlisten(updateItems);
+        runtime = null;
+        hidden.clear();
+    }
+
+    private void refreshItems() {
+        if (runtime == null) return;
+        var ingredients = runtime.getIngredientManager();
+        var catalog = CompatMaterialVisibility.current();
+        for (String id : CompatMaterialVisibility.itemIds()) {
+            ItemStack stack = WorkshopPlatform.itemStack(id, 1);
+            if (stack.isEmpty()) continue;
+            if (!catalog.visible(id)) {
+                if (hidden.add(id))
+                    ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(stack));
+            } else if (hidden.remove(id)) {
+                ingredients.addIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(stack));
+            }
+        }
+    }
+
     private static final Identifier UID = Identifier.fromNamespaceAndPath("mhera", "jei_plugin");
     private static final Map<String, IRecipeType<MachineRecipe>> TYPES = createTypes();
 

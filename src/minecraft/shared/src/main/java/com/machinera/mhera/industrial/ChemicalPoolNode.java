@@ -11,7 +11,6 @@ import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.HeatTier;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.logistics.FluidContents;
 import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
@@ -66,7 +65,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     double energy;
     int magneticDepth;
     HeatTier activeHeatTier = HeatTier.NONE;
-    int activeEuPerTick;
+    long activeEuPerTick;
     private long lastServerTick = Long.MIN_VALUE;
     private boolean lastHadItemTray;
     private boolean lastHadRapidReaction;
@@ -147,8 +146,33 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                 5, ChemicalPoolLogic.baseTier(isHeated()) + generalUpgrades().transformers());
     }
 
+    @Override
+    public long maxReceive() {
+        long power = 0;
+        for (int i = 0; i < activeChannelCount(); i++) power += plannedBase(channels[i]);
+        return generalUpgrades().inputLimit(power);
+    }
+
+    private int plannedBase(Channel lane) {
+        var recipe =
+                ChemicalReactionRecipes.byId(
+                        lane.activeRecipeId.isEmpty()
+                                ? lane.selectedRecipeId
+                                : lane.activeRecipeId);
+        return recipe == null ? (isHeated() ? 416 : 64) : recipe.effectiveEnergyPerTick();
+    }
+
     double energyCapacity() {
-        return ChemicalPoolLogic.baseCapacity(isHeated()) + 10_000.0 * generalUpgrades().storage();
+        var upgrades = generalUpgrades();
+        long cap = ChemicalPoolLogic.baseCapacity(isHeated()) + 40_000L * upgrades.storage();
+        for (int i = 0; i < activeChannelCount(); i++) {
+            int power = plannedBase(channels[i]);
+            var stats = upgrades.stats(100, power, 0, 1);
+            if (!stats.operable()) continue;
+            long debit = stats.energyPerTick();
+            cap = Math.max(cap, debit);
+        }
+        return Math.max(cap, energy);
     }
 
     int relativeFace(Direction worldSide) {
@@ -268,6 +292,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             var stats =
                     upgrades.stats(
                             recipe.duration(), recipe.effectiveEnergyPerTick(), baseCap, baseTier);
+            if (!stats.operable()) continue;
             if (ch.duration != stats.duration()) {
                 if (ch.duration > 0) {
                     ch.progress =
@@ -292,14 +317,14 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
 
         boolean anyWorking = false;
         boolean anyReady = ready[0] || ready[1];
-        int euDrawnThisTick = 0;
+        long euDrawnThisTick = 0;
         HeatTier workingTier = HeatTier.NONE;
         if (anyReady) {
             boolean magneticPowered =
                     magnetizer != null
                             && magnetizer.energy >= ChemicalPoolLogic.MAGNETIZER_MAINTENANCE_EU;
             if (magneticPowered) {
-                int totalHeatCost = 0;
+                long totalHeatCost = 0;
                 for (int lane = 0; lane < channelCount; lane++) {
                     if (ready[lane]) totalHeatCost += plannedHeatOnlyCost[lane];
                 }
@@ -346,7 +371,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                 }
             } else {
                 // Normal EU mode: concurrent channels sum their effective EU/t requirements.
-                int totalCost = 0;
+                long totalCost = 0;
                 for (int lane = 0; lane < channelCount; lane++) {
                     if (ready[lane]) totalCost += plannedStats[lane].energyPerTick();
                 }
@@ -404,7 +429,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         var ch = channels[lane];
         ch.progress++;
         if (ch.progress >= stats.duration()) {
-            int ops = Math.max(1, stats.operations());
+            int ops = Math.min(8192, stats.operations());
             for (int op = 0; op < ops; op++) {
                 var match = evaluateMatch(recipe);
                 if (!match.ready()) break;
@@ -434,13 +459,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     private void servicePowerItem() {
         var stack = inventory.getItem(ChemicalPoolInventory.POWER_SLOT);
         if (stack.isEmpty()) return;
-        double cap = energyCapacity();
-        if (energy >= cap) return;
-        double drawn = PowerPlatform.discharge(stack, cap - energy, cap, energyTier());
-        if (drawn > 0) {
-            energy = Math.min(cap, energy + drawn);
-            setChanged();
-        }
+        com.machinera.mhera.power.FeTransfer.discharge(this, stack, maxReceive());
     }
 
     private ChemicalReactionRecipe resolveRecipeForChannel(Channel channel) {
@@ -577,12 +596,13 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         for (int relFace = 0; relFace < ChemicalOutputRouting.FACE_COUNT; relFace++) {
             if (!routing.isAutoOutput(relFace)) continue;
             Direction worldSide = MachineAccess.worldSide(front, relFace);
-            if (!MachineAccess.allowsOutput(this, worldSide)) continue;
+            boolean fluids =
+                    MachineAccess.permits(this, worldSide, MachineAccess.Channel.FLUID, false);
             BlockPos neighbor = worldPosition.relative(worldSide);
             if (!level.hasChunkAt(neighbor)) continue;
 
             // Push matching output fluids
-            for (int t = 0; t < activeFluids; t++) {
+            for (int t = 0; fluids && t < activeFluids; t++) {
                 var tank = outputTanks[t];
                 if (tank.amount <= 0) continue;
                 if (!routing.allowsFluidOutput(
@@ -603,7 +623,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             }
 
             // Push matching output items
-            if (pushItemsThisTick) {
+            if (pushItemsThisTick && MachineAccess.allowsOutput(this, worldSide)) {
                 int budget = itemRate;
                 for (int i = 0; i < activeItems && budget > 0; i++) {
                     int slot = ChemicalPoolInventory.OUTPUT_START + i;
@@ -879,11 +899,6 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     @Override
     public Ports energyPorts() {
         return SINK_PORTS;
-    }
-
-    @Override
-    public double packetLimit() {
-        return PacketBudget.packetSize(energyTier());
     }
 
     double demand() {

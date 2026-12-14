@@ -31,9 +31,9 @@ public final class WindKineticChecks {
     private ServerPlayer player;
     private int stage;
     private int stageTicks;
-    private double previousEu;
+    private double previousFe;
     private double receivedKu;
-    private double blockedEu;
+    private double blockedFe;
 
     public WindKineticChecks(
             Function<String, Block> block,
@@ -129,16 +129,16 @@ public final class WindKineticChecks {
                         "wind-reaches-converter-and-load",
                         menu(level, wind).motion() > 0
                                 && menu(level, converter).motion() > 0
-                                && batteryEu(level) > 0);
-                previousEu = totalEu(level);
+                                && batteryFe(level) > 0);
+                previousFe = totalFe(level);
                 receivedKu = 0;
                 next();
             }
             case 3 -> {
                 receivedKu += menu(level, converter).motion();
                 if (++stageTicks < 4) break;
-                double gain = totalEu(level) - previousEu;
-                check.accept("four-ku-becomes-one-eu", Math.abs(gain - receivedKu / 4.0) < 0.0001);
+                double gain = totalFe(level) - previousFe;
+                check.accept("one-ku-becomes-one-fe", Math.abs(gain - receivedKu) < 0.0001);
                 level.setBlockAndUpdate(wind.west().above(4), Blocks.STONE.defaultBlockState());
                 next();
             }
@@ -148,12 +148,12 @@ public final class WindKineticChecks {
                             "steel-sweep-blocks-available-and-draw",
                             menu(level, wind).motion() == 0
                                     && menu(level, converter).motion() == 0);
-                    blockedEu = totalEu(level);
+                    blockedFe = totalFe(level);
                 }
                 if (stageTicks < 7) break;
                 check.accept(
                         "blocked-line-does-not-produce",
-                        Math.abs(totalEu(level) - blockedEu) < 0.0001);
+                        Math.abs(totalFe(level) - blockedFe) < 0.0001);
                 WorkshopMenu menu = menu(level, wind);
                 click(menu, 0, "PICKUP");
                 check.accept(
@@ -184,12 +184,12 @@ public final class WindKineticChecks {
                     check.accept(
                             "wrong-output-face-keeps-unloaded-ku",
                             menu(level, wind).motion() > 0 && menu(level, converter).motion() == 0);
-                    blockedEu = totalEu(level);
+                    blockedFe = totalFe(level);
                 }
                 if (stageTicks < 7) break;
                 check.accept(
                         "wrong-output-face-no-receiver-increment",
-                        Math.abs(totalEu(level) - blockedEu) < 0.0001);
+                        Math.abs(totalFe(level) - blockedFe) < 0.0001);
                 wrench(level, Direction.EAST);
                 check.accept(
                         "wrench-restores-output-face", direction(level, wind) == Direction.EAST);
@@ -256,12 +256,12 @@ public final class WindKineticChecks {
                 check.accept(
                         "restart-ku-chain-active",
                         menu(level, wind).motion() > 0 && menu(level, converter).motion() > 0);
-                previousEu = batteryEu(level);
+                previousFe = batteryFe(level);
                 next();
             }
             case 101 -> {
                 if (++stageTicks < 5) break;
-                check.accept("restart-storage-increases", batteryEu(level) > previousEu);
+                check.accept("restart-storage-increases", batteryFe(level) > previousFe);
                 return true;
             }
             default -> throw new IllegalStateException("Unexpected wind test stage " + stage);
@@ -311,12 +311,12 @@ public final class WindKineticChecks {
         }
     }
 
-    private double batteryEu(ServerLevel level) {
+    private double batteryFe(ServerLevel level) {
         return ((EuBuffer) level.getBlockEntity(battery)).bufferedEu().stored();
     }
 
-    private double totalEu(ServerLevel level) {
-        return batteryEu(level) + ((EuBuffer) node(level, converter)).bufferedEu().stored();
+    private double totalFe(ServerLevel level) {
+        return batteryFe(level) + ((EuBuffer) node(level, converter)).bufferedEu().stored();
     }
 
     private Direction direction(ServerLevel level, BlockPos pos) {

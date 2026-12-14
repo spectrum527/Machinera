@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 160,
   "title": "Recycler",
-  "summary": "Waste compactor that processes items in 45 ticks at 1 EU/t with a 1-in-8 (12.5%) chance to produce Scrap. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Waste compactor that processes items in 45 ticks at 4 FE/t with a 1-in-8 (12.5%) chance to produce Scrap.",
   "icon": "mhera:recycler",
   "tags": [
     "recycler",
     "scrap",
-    "scrap box",
-    "Voltage tier 1"
+    "scrap box"
   ],
   "item_bindings": [
     "mhera:recycler"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:recycler> is a Tier 1 compaction machine that consumes surplus blocks and items at 1 EU/t over 45 ticks (2.25 seconds, 45 EU per item). Every non-blacklisted item has a 1-in-8 (12.5%) chance to yield 1 §<item;mhera:scrap>."
+          "text": "The §<item;mhera:recycler> is a compaction machine that consumes surplus blocks and items at 4 FE/t over 45 ticks (2.25 seconds, 180 FE per item). Every non-blacklisted item has a 1-in-8 (12.5%) chance to yield 1 §<item;mhera:scrap>."
         },
         {
           "type": "table",
@@ -31,24 +30,24 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption",
-              "1 EU/t"
+              "4 FE/t"
             ],
             [
               "Base duration",
-              "45 ticks (2.25 s, 45 EU per item)"
+              "45 ticks (2.25 s, 180 FE per item)"
             ],
             [
               "Internal buffer",
-              "180 EU"
+              "720 FE"
             ],
             [
               "Scrap chance",
-              "12.5% (1 in 8; 360 EU average per Scrap)"
+              "12.5% (1 in 8; 1,440 FE average per Scrap)"
             ],
             [
               "Inventory slots",

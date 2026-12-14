@@ -80,8 +80,8 @@
         {
           "type": "bullets",
           "items": [
-            "Single dissolution: 250 mB Water + 1 §<item;mhera:mineral_salt> (or any #c:dusts/salt) in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> yields 250 mB §<item;mhera:brine> (40 ticks, 4 EU/t).",
-            "Bulk block dissolution: 1,000 mB Water + 1 §<item;mhera:mineral_salt_block> yields 1,000 mB §<item;mhera:brine> (120 ticks, 8 EU/t).",
+            "Single dissolution: 250 mB Water + 1 §<item;mhera:mineral_salt> (or any #c:dusts/salt) in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> yields 250 mB §<item;mhera:brine> (40 ticks, 16 FE/t).",
+            "Bulk block dissolution: 1,000 mB Water + 1 §<item;mhera:mineral_salt_block> yields 1,000 mB §<item;mhera:brine> (120 ticks, 32 FE/t).",
             "Electrolyze Brine in the §<link;mhera:electrolyzer#overview;Electrolyzer> to obtain §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
           ]
         }

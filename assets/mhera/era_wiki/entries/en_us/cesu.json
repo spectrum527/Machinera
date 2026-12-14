@@ -3,12 +3,11 @@
   "category": "energy_storage",
   "order": 20,
   "title": "MV Storage Unit",
-  "summary": "Stores 300,000 EU. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Stores 1,200,000 FE. Input and output are each capped at 512 FE/t across the device.",
   "icon": "mhera:cesu",
   "tags": [
     "cesu",
     "storage",
-    "Voltage tier 2",
     "bronze",
     "eu"
   ],
@@ -18,11 +17,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Storage and wiring",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cesu> is the Tier 2 energy storage unit. It pairs with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to power tier 2 processors such as the Ore Washing Plant and Thermal Centrifuge, and charges Tier 1 and Tier 2 electric items."
+          "text": "Use a §<link;mhera:wrench#overview;Wrench> to orient the dotted output face. The five inputs share 512 FE/t and can connect to any FE source."
         },
         {
           "type": "table",
@@ -32,24 +31,20 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 2, max voltage 128 EU/p, one packet per tick from the dotted front face"
+              "Capacity",
+              "1,200,000 FE"
             ],
             [
-              "Storage capacity",
-              "300,000 EU (retains 80% of stored EU when dismantled by default)"
+              "Input / output",
+              "512 / 512 FE/t"
             ],
             [
-              "Item slots",
-              "1 Tier 2 charge slot and 1 Tier 2 discharge slot"
+              "Time to fill",
+              "2,344 tick"
             ],
             [
-              "Redstone and comparator",
-              "Supports all 7 storage redstone modes and analog comparator readings"
-            ],
-            [
-              "Matching transformer",
-              "Connect to the step-down output of an §<link;mhera:mv_transformer#overview;MV-Transformer>"
+              "Retained on removal",
+              "80% by default, rounded down"
             ]
           ]
         }
@@ -57,18 +52,20 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and wiring",
+      "title": "Crafting and redstone",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:cesu",
-          "title": "MV Storage Unit crafting recipe"
+          "title": "Crafting recipe"
         },
         {
-          "type": "callout",
-          "style": "warning",
-          "title": "Step down before tier 1 machines",
-          "text": "Do not connect the 128 EU/p output face directly to Tin Cable or un-upgraded tier 1 machines. Route the output into the triple-dot face of a §<link;mhera:lv_transformer#overview;Tier 1–2 Transformer> first."
+          "type": "paragraph",
+          "text": "A comparator reports the fill level from 0 to 15. Redstone thresholds use the rated output."
+        },
+        {
+          "type": "paragraph",
+          "text": "The seven modes follow the §<link;mhera:batbox#overview;LV Storage Unit>. The thresholds use one tick of rated output (512 FE) or twenty ticks (10,240 FE)."
         }
       ]
     }

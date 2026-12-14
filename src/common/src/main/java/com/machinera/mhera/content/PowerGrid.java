@@ -1,96 +1,100 @@
 package com.machinera.mhera.content;
 
-import com.machinera.mhera.energy.graph.PacketBudget;
-import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
-/** Per-packet accounting shared by the loaded-world electricity networks. */
+/** Rated limits in whole FE shared by all platform networks. */
 public final class PowerGrid {
-    /** Number of whole FE represented by one EU in an energy adapter. */
-    public static final int FE_PER_EU = 4;
-
-    /** Energy adapter registry paths in ascending order, starting at tier one. */
-    public static final List<String> ENERGY_ADAPTERS =
-            List.of(
-                    "lv_energy_adapter",
-                    "mv_energy_adapter",
-                    "hv_energy_adapter",
-                    "ev_energy_adapter",
-                    "iv_energy_adapter");
-
     private PowerGrid() {}
 
     /** Returns the rated storage block, or throws if the registry path is not storage. */
     public static Storage storage(String path) {
         return switch (path) {
-            case "batbox" -> new Storage(40_000, 1);
-            case "cesu" -> new Storage(300_000, 2);
-            case "mfe" -> new Storage(4_000_000, 3);
-            case "mfsu" -> new Storage(40_000_000, 4);
+            case "batbox" -> new Storage(160_000, 1);
+            case "cesu" -> new Storage(1_200_000, 2);
+            case "mfe" -> new Storage(16_000_000, 3);
+            case "mfsu" -> new Storage(160_000_000, 4);
             default -> throw new IllegalArgumentException("Unknown storage: " + path);
         };
     }
 
-    /** Capacity in EU and nominal packet tier of a directional storage block. */
-    public record Storage(double capacity, int tier) {
-        /** Returns the single-round budget if the storage can form a complete packet. */
-        public double offer(double stored) {
-            double packet = PacketBudget.packetSize(tier);
-            return stored >= packet ? packet : 0;
+    /** Storage capacity in FE and index into the four nominal rates. */
+    public record Storage(long capacity, int tier) {
+        /** Combined allowance over every face, separately for input and output. */
+        public long rate() {
+            return PowerGrid.rate(tier);
+        }
+
+        /** Remaining energy can always be emptied, including the last FE. */
+        public long offer(double stored) {
+            return Math.max(0, Math.min((long) stored, rate()));
         }
     }
 
-    /** Per-segment unrounded line loss for a Machinera cable registry path. */
-    public static double cableLoss(String path) {
+    /** Rated FE/t for a numbered cable or device. */
+    public static long rate(int index) {
+        if (index < 1 || index > 6) throw new IllegalArgumentException("Unknown FE rate " + index);
+        return 128L << (2 * (index - 1));
+    }
+
+    /** Shared master side rate for five independent branches. */
+    public static long mainRate(int grade) {
+        if (grade < 1 || grade > 4)
+            throw new IllegalArgumentException("Unknown splitter grade " + grade);
+        return 5 * rate(grade);
+    }
+
+    /** Per-tick capacity of one physical cable. */
+    public static long cableRating(String id) {
+        String path = id.replace("_foam_cable", "_cable");
         return switch (path) {
-            case "tin_cable", "insulated_tin_cable", "copper_cable", "insulated_copper_cable" ->
-                    0.2;
-            case "gold_cable", "insulated_gold_cable", "double_insulated_gold_cable" -> 0.4;
+            case "tin_cable", "insulated_tin_cable" -> 128;
+            case "copper_cable", "insulated_copper_cable" -> 512;
+            case "gold_cable", "insulated_gold_cable", "double_insulated_gold_cable" -> 2048;
             case "iron_cable",
                     "insulated_iron_cable",
                     "double_insulated_iron_cable",
                     "triple_insulated_iron_cable" ->
-                    0.8;
-            case "glass_fibre_cable" -> 0.025;
-            case "detector_cable", "splitter_cable" -> 0.5;
-            default -> throw new IllegalArgumentException("Unknown conductor: " + path);
+                    8192;
+            case "glass_fibre_cable", "detector_cable", "splitter_cable" -> 32768;
+            case "uhv_cable", "high_speed_detector_cable", "high_speed_splitter_cable" -> 131072;
+            default -> throw new IllegalArgumentException("Unknown conductor " + id);
         };
     }
 
-    /** Returns the nominal packet rating of a cable by registry path. */
-    public static double cableRating(String path) {
+    /** Largest through-flow that does not expose a nearby entity. */
+    public static long safeCurrent(String path) {
+        if (path.endsWith("_foam_cable")) return Long.MAX_VALUE;
         return switch (path) {
-            case "tin_cable", "insulated_tin_cable" -> 32;
-            case "copper_cable", "insulated_copper_cable" -> 128;
-            case "gold_cable", "insulated_gold_cable", "double_insulated_gold_cable" -> 512;
-            case "iron_cable",
-                    "insulated_iron_cable",
-                    "double_insulated_iron_cable",
-                    "triple_insulated_iron_cable" ->
-                    2048;
-            case "glass_fibre_cable", "detector_cable", "splitter_cable" -> 8192;
-            default -> throw new IllegalArgumentException("Unknown conductor: " + path);
+            case "tin_cable", "copper_cable", "gold_cable", "iron_cable" -> 0;
+            case "insulated_tin_cable",
+                    "insulated_copper_cable",
+                    "insulated_gold_cable",
+                    "insulated_iron_cable" ->
+                    512;
+            case "double_insulated_gold_cable", "double_insulated_iron_cable" -> 2048;
+            case "triple_insulated_iron_cable" -> 8192;
+            default -> Long.MAX_VALUE;
         };
     }
 
-    /**
-     * Offers the budget after line loss to the sink. Returns the debit for the source. No energy is
-     * charged for an unreachable or entirely rejecting sink.
-     */
+    /** Damage based on the entire committed tick, capped at ten. */
+    public static int damage(long excess) {
+        return excess <= 0 ? 0 : (int) Math.min(10, 1 + (excess - 1) / 256);
+    }
+
+    /** Maximum distance in blocks for committed excess FE. */
+    public static int radius(long excess) {
+        return excess <= 0 ? 0 : excess <= 128 ? 1 : 2;
+    }
+
+    /** Lossless transfer. Retained for source compatibility with the 3.x test fixtures. */
     public static double transfer(
-            double budget, double rawLoss, boolean roundLoss, DoubleUnaryOperator receive) {
-        if (!Double.isFinite(budget) || !Double.isFinite(rawLoss) || rawLoss < 0) {
-            throw new IllegalArgumentException("Invalid energy settlement");
-        }
-        double loss = roundLoss ? Math.floor(rawLoss) : rawLoss;
-        if (budget <= loss) {
-            return 0;
-        }
-        double offer = budget - loss;
-        double accepted = receive.applyAsDouble(offer);
-        if (!(accepted >= 0 && accepted <= offer)) {
-            throw new IllegalArgumentException("Sink accepted an amount outside its offer");
-        }
-        return accepted == 0 ? 0 : Math.min(budget, accepted + loss);
+            double offered, double ignored, boolean unused, DoubleUnaryOperator receive) {
+        if (!Double.isFinite(offered) || offered < 0)
+            throw new IllegalArgumentException("Invalid offer");
+        double accepted = receive.applyAsDouble(offered);
+        if (!(accepted >= 0 && accepted <= offered))
+            throw new IllegalArgumentException("Invalid acceptance");
+        return accepted;
     }
 }

@@ -1,4 +1,4 @@
-"""Validate four-target common tags, vanilla symmetry, blasting recipes, and datagen invariants."""
+"""Validate five-target common tags, vanilla symmetry, blasting recipes, and datagen invariants."""
 
 import collections
 import csv
@@ -38,7 +38,7 @@ def _ingredient_value(entry):
 
 
 class CommonTagsAndRecipesTest(unittest.TestCase):
-    def test_four_targets_logistics_and_no_logistics_invariants(self):
+    def test_five_targets_logistics_and_no_logistics_invariants(self):
         with (ROOT / "spec/registry/industrial-fluids.tsv").open(encoding="utf-8") as stream:
             fluids = [row["path"] for row in csv.DictReader(stream, delimiter="\t")]
 
@@ -80,13 +80,12 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         if not forge and t_kind in ("items", "blocks", "fluids"):
                             bad_paths.append(("plural_on_121+", rel))
 
-                        # 2. Strict namespace isolation (only 4 dual-interop fluids allowed across ns)
-                        if forge and t_ns == "c":
-                            if t_kind != "fluids" or tag_name not in DUAL_INTEROP_FLUIDS:
-                                bad_paths.append(("c_leak_on_1192", rel))
-                        if not forge and t_ns == "forge":
-                            if t_kind != "fluid" or tag_name not in DUAL_INTEROP_FLUIDS:
-                                bad_paths.append(("forge_leak_on_121+", rel))
+                        # Dual-platform interoperability is limited to fluids and the three wrench aliases.
+                        other = "c" if forge else "forge"
+                        dual_fluid = t_kind == fluid_dir and tag_name in DUAL_INTEROP_FLUIDS
+                        wrench = t_kind == item_dir and tag_name in {"tools/wrench", "tools/wrenches", "wrenches"}
+                        if t_ns == other and not (dual_fluid or wrench):
+                            bad_paths.append(("unexpected_cross_namespace_tag", rel))
 
                         # 3. Anti-arbitrage red line (A37): IC2 must never publish wires/*
                         if tag_name == "wires" or tag_name.startswith("wires/"):
@@ -113,6 +112,17 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                                 elif t_kind == block_dir and short not in blocks:
                                     dangling.append((rel, vid))
 
+                    for namespace in ("c", "forge"):
+                        base = out / "data" / namespace / "tags" / item_dir
+                        self.assertCountEqual(
+                            json.loads((base/"tools/wrench.json").read_text())["values"],
+                            ["mhera:wrench", "mhera:electric_wrench"] if logistics else ["mhera:electric_wrench"])
+                        for alias in ("tools/wrenches.json", "wrenches.json"):
+                            self.assertEqual(json.loads((base/alias).read_text())["values"],
+                                             [f"#{namespace}:tools/wrench"])
+                    external = out / "data/mhera/tags" / item_dir / "external_configurators.json"
+                    self.assertEqual(json.loads(external.read_text())["values"],
+                                     [{"id": "mekanism:configurator", "required": False}])
                     self.assertEqual(bad_paths, [], f"{target} logistics={logistics}")
                     self.assertEqual(dangling, [], f"{target} logistics={logistics}")
 
@@ -177,7 +187,12 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
 
                     dups = [files for files in by_sig.values() if len(files) > 1]
                     self.assertEqual(dups, [], f"{target} logistics={logistics}")
-                    self.assertEqual(blasting_count, 27 if logistics else 6, f"{target} logistics={logistics}")
+                    compat = {path.stem for path in (recipes_root / "blasting/ore_compat").glob("*.json")}
+                    expected_compat = {pattern.format(metal) for metal in ("osmium", "nickel", "zinc")
+                                      for pattern in ("crushed_{}", "purified_{}", "{}_dust")}
+                    self.assertEqual(compat, expected_compat if logistics else set())
+                    self.assertEqual(blasting_count - len(compat), 27 if logistics else 6,
+                                     f"{target} logistics={logistics}")
 
                     # Full-build (--logistics) specific contracts
                     if not logistics:

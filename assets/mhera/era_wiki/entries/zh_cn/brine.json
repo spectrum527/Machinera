@@ -27,7 +27,7 @@
         },
         {
           "type": "paragraph",
-          "text": "将矿物盐水通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱法电解，每消耗 200 mB 矿物盐水（200 刻，32 EU/t）可同时生成 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、100 mB §<link;mhera:chlorine#overview;氯气>与 100 mB §<link;mhera:hydrogen#overview;氢气>。"
+          "text": "将矿物盐水通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱法电解，每消耗 200 mB 矿物盐水（200 刻，128 FE/t）可同时生成 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、100 mB §<link;mhera:chlorine#overview;氯气>与 100 mB §<link;mhera:hydrogen#overview;氢气>。"
         },
         {
           "type": "table",

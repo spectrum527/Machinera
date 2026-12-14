@@ -87,8 +87,8 @@ public final class ActiveConfig {
         } catch (IOException failure) {
             throw new UncheckedIOException(failure);
         }
-        if (entries.size() != 59) {
-            throw new IllegalStateException("Expected 59 active server configuration entries");
+        if (entries.size() != 47) {
+            throw new IllegalStateException("Expected 47 active server configuration entries");
         }
         return Collections.unmodifiableMap(entries);
     }

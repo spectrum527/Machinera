@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 90,
   "title": "Solar Distiller",
-  "summary": "Zero-EU daylight purifier converting 1 mB of Water into 1 mB of Distilled Water every 64 ticks.",
+  "summary": "Zero-FE daylight purifier converting 1 mB of Water into 1 mB of Distilled Water every 64 ticks.",
   "icon": "mhera:solar_distiller",
   "tags": [
     "solar_distiller",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_distiller> purifies ordinary Water into §<link;mhera:distilled_water#overview;Distilled Water> using sunlight with zero EU consumption. Under clear daytime sky light with no block obstructing the space above it, it distills 1 mB every 64 ticks (3.2 seconds)."
+          "text": "The §<item;mhera:solar_distiller> purifies ordinary Water into §<link;mhera:distilled_water#overview;Distilled Water> using sunlight with zero FE consumption. Under clear daytime sky light with no block obstructing the space above it, it distills 1 mB every 64 ticks (3.2 seconds)."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Power cost",
-              "0 EU (requires clear daytime and unobstructed sky above)"
+              "0 FE (requires clear daytime and unobstructed sky above)"
             ],
             [
               "Distillation rate",

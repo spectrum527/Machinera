@@ -108,7 +108,9 @@ public record ChemicalReactionRecipe(
         if (fluidOutputs.isEmpty() && itemOutputs.isEmpty()) {
             throw new IllegalArgumentException("Recipe " + id + " requires at least one output");
         }
-        if (duration < 1 || energyPerTick < 0) {
+        if (duration < 1
+                || energyPerTick < 0
+                || energyPerTick > Integer.MAX_VALUE - heatTier.heatingEnergyPerTick()) {
             throw new IllegalArgumentException("Recipe " + id + " has invalid timing or energy");
         }
     }

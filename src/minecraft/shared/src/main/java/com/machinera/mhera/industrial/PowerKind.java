@@ -1,6 +1,5 @@
 package com.machinera.mhera.industrial;
 
-import com.machinera.mhera.content.PowerGrid;
 import java.util.List;
 import java.util.Locale;
 
@@ -31,16 +30,10 @@ enum PowerKind {
     ENERGY_O_MAT,
     TELEPORTER,
     TESLA_COIL,
-    MAGNETIZER,
-    LV_ENERGY_ADAPTER,
-    MV_ENERGY_ADAPTER,
-    HV_ENERGY_ADAPTER,
-    EV_ENERGY_ADAPTER,
-    IV_ENERGY_ADAPTER;
+    MAGNETIZER;
 
     static final int GENERATOR_CHARGE_TIER = 1;
     final String path = name().toLowerCase(Locale.ROOT);
-    final int adapterTier = PowerGrid.ENERGY_ADAPTERS.indexOf(path) + 1;
     static final List<String> PARTS =
             List.of(
                     "fuel_rod",
@@ -139,12 +132,12 @@ enum PowerKind {
 
     boolean poweredPlayerMachine() {
         return switch (this) {
-            case RCI_RSH, RCI_LZH, ENERGY_O_MAT, TESLA_COIL, MAGNETIZER -> true;
+            case RCI_RSH, RCI_LZH, ENERGY_O_MAT, TELEPORTER, TESLA_COIL, MAGNETIZER -> true;
             default -> false;
         };
     }
 
     boolean connectsPower() {
-        return !chargeBlock() && !vesselPart() && this != TRADE_O_MAT && this != TELEPORTER;
+        return !chargeBlock() && !vesselPart() && this != TRADE_O_MAT;
     }
 }

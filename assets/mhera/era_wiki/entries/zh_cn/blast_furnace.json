@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:blast_furnace>用于冶炼钢材。它不直接消耗 EU，靠正面热接口贴住相邻热源吸收热量（HU）。炉温达到 50,000 HU 并以 1 mB/t 通入对应气体后，每 1 份铁料会产 1 枚§<item;mhera:steel_ingot>和 1 份§<item;mhera:slag>。其中，铁锭和铁粉用压缩空气或氧气，铁矿石、粗铁及粉碎铁矿石（含纯净的粉碎铁矿石）用氢气。"
+          "text": "§<item;mhera:blast_furnace>用于冶炼钢材。它不直接消耗 FE，靠正面热接口贴住相邻热源吸收热量（HU）。炉温达到 50,000 HU 并以 1 mB/t 通入对应气体后，每 1 份铁料会产 1 枚§<item;mhera:steel_ingot>和 1 份§<item;mhera:slag>。其中，铁锭和铁粉用压缩空气或氧气，铁矿石、粗铁及粉碎铁矿石（含纯净的粉碎铁矿石）用氢气。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "供能方式",
-              "正面热接口贴合热源吸收 HU，不消耗 EU"
+              "正面热接口贴合热源吸收 HU，不消耗 FE"
             ],
             [
               "热容与起炉阈值",
@@ -106,7 +106,8 @@
           "duration_ticks": 4000,
           "fluid_input": "4,000 mB 空气",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "machine_recipe",
@@ -136,7 +137,8 @@
           "duration_ticks": 800,
           "fluid_input": "800 mB 氧气",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "machine_recipe",
@@ -166,7 +168,8 @@
           "duration_ticks": 150,
           "fluid_input": "150 mB 氢气",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "bullets",

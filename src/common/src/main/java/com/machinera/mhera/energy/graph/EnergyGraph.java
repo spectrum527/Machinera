@@ -4,17 +4,14 @@ import com.machinera.mhera.platform.CapabilityFacade.Face;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
-import java.util.function.ToDoubleFunction;
 
 /** The effective energy topology of one world. Use it from the owning world thread. */
 public final class EnergyGraph {
@@ -53,71 +50,42 @@ public final class EnergyGraph {
         return List.copyOf(adjacent);
     }
 
-    /** A receiving endpoint and the unrounded loss of its cheapest connected path, in EU. */
-    public record Route(Position sink, double rawLoss, List<Position> conductors) {
-        /**
-         * Captures the exact conductor sequence used to rate this route, in source-to-sink order.
-         */
+    /** One lossless path. A cable at the entry is itself charged against its flow budget. */
+    public record Route(Position sink, List<Position> conductors) {
+        /** Freeze the path before exposing it. */
         public Route {
             conductors = List.copyOf(conductors);
         }
     }
 
-    /**
-     * Finds every reachable receiver through loaded conductors, retaining the least-loss path to
-     * each receiver. Source and sink contacts add 0.002 EU together, including direct connections.
-     * A device can terminate a route but cannot carry energy through to another device.
-     */
-    public List<Route> routes(Position source, ToDoubleFunction<Position> cableLoss) {
+    /** Breadth-first search of the residual network. Endpoints never forward power. */
+    public List<Route> routes(
+            Position source, boolean reverse, java.util.function.Predicate<Position> available) {
         Node start = nodes.get(source);
-        if (start == null || start.ports.conductor()) {
-            return List.of();
-        }
-        record Visit(Node node, double loss) {}
-        Comparator<Visit> order =
-                Comparator.comparingDouble(Visit::loss)
-                        .thenComparingInt(v -> v.node.position.x)
-                        .thenComparingInt(v -> v.node.position.y)
-                        .thenComparingInt(v -> v.node.position.z);
-        var frontier = new PriorityQueue<>(order);
-        Map<Node, Double> best = new IdentityHashMap<>();
-        Map<Node, Node> predecessors = new IdentityHashMap<>();
-        List<Route> routes = new ArrayList<>();
-        best.put(start, 0.0);
-        frontier.add(new Visit(start, 0.0));
-        while (!frontier.isEmpty()) {
-            Visit current = frontier.remove();
-            if (current.loss() > best.get(current.node())) {
-                continue;
-            }
-            if (current.node() != start && !current.node().ports.conductor()) {
-                List<Position> path = path(start, current.node(), predecessors);
-                routes.add(
-                        new Route(
-                                current.node().position,
-                                current.loss() + 0.002,
-                                path.subList(1, path.size() - 1)));
-                continue;
-            }
-            for (Node neighbor : current.node().outgoing) {
-                if (neighbor == null || neighbor == start) {
-                    continue;
-                }
-                double segment =
-                        neighbor.ports.conductor() ? cableLoss.applyAsDouble(neighbor.position) : 0;
-                if (!Double.isFinite(segment) || segment < 0) {
-                    throw new IllegalArgumentException(
-                            "Invalid cable loss at " + neighbor.position);
-                }
-                double next = current.loss() + segment;
-                if (next < best.getOrDefault(neighbor, Double.POSITIVE_INFINITY)) {
-                    best.put(neighbor, next);
-                    predecessors.put(neighbor, current.node());
-                    frontier.add(new Visit(neighbor, next));
+        if (start == null || start.ports.conductor() && !available.test(source)) return List.of();
+        var queue = new ArrayDeque<Node>();
+        Map<Node, Node> previous = new IdentityHashMap<>();
+        previous.put(start, start);
+        queue.add(start);
+        var result = new ArrayList<Route>();
+        while (!queue.isEmpty()) {
+            var from = queue.remove();
+            for (Node next : reverse ? from.incoming : from.outgoing) {
+                if (next == null || previous.containsKey(next)) continue;
+                if (next.ports.conductor() && !available.test(next.position)) continue;
+                previous.put(next, from);
+                if (next.ports.conductor()) queue.addLast(next);
+                else {
+                    var path = path(start, next, previous);
+                    result.add(
+                            new Route(
+                                    next.position,
+                                    path.subList(
+                                            start.ports.conductor() ? 0 : 1, path.size() - 1)));
                 }
             }
         }
-        return List.copyOf(routes);
+        return List.copyOf(result);
     }
 
     /**
@@ -169,6 +137,11 @@ public final class EnergyGraph {
                 node.outgoing[face.ordinal()] =
                         connects(node, face, neighbor, opposite) ? neighbor : null;
             }
+            if (node != null)
+                node.incoming[face.ordinal()] =
+                        connects(neighbor, opposite, node, face) ? neighbor : null;
+            neighbor.incoming[opposite.ordinal()] =
+                    node != null && connects(node, face, neighbor, opposite) ? node : null;
             neighbor.outgoing[opposite.ordinal()] =
                     node != null && connects(neighbor, opposite, node, face) ? node : null;
         }
@@ -241,6 +214,7 @@ public final class EnergyGraph {
     private static final class Node {
         private final Position position;
         private final Ports ports;
+        private final Node[] incoming = new Node[FACES.size()];
         private final Node[] outgoing = new Node[FACES.size()];
 
         private Node(Position position, Ports ports) {

@@ -3,13 +3,12 @@
   "category": "world_machines",
   "order": 80,
   "title": "Chunk Loader",
-  "summary": "Chunk-ticket anchor that consumes 8 EU/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Chunk-ticket anchor that consumes 32 FE/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded.",
   "icon": "mhera:chunk_loader",
   "tags": [
     "chunk loader",
     "force load",
-    "automation",
-    "Voltage tier 2"
+    "automation"
   ],
   "item_bindings": [
     "mhera:chunk_loader"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chunk_loader> is a Tier 2 world-loading anchor with a 10,000 EU buffer. While powered at 8 EU/t, it holds chunk tickets for both its own host chunk and one selectable target chunk offset up to 4 chunks away on X and Z."
+          "text": "The §<item;mhera:chunk_loader> is a world-loading anchor with a 40,000 FE buffer. While powered at 32 FE/t, it holds chunk tickets for both its own host chunk and one selectable target chunk offset up to 4 chunks away on X and Z."
         },
         {
           "type": "table",
@@ -31,12 +30,12 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 2, max voltage 128 EU/p, 10,000 EU buffer"
+              "Power and storage",
+              "FE, 40,000 FE buffer"
             ],
             [
               "Continuous draw",
-              "8 EU/t (0 EU/t when disabled or paused by redstone)"
+              "32 FE/t (0 FE/t when disabled or paused by redstone)"
             ],
             [
               "Loaded chunks",
@@ -44,7 +43,7 @@
             ],
             [
               "Inventory slots",
-              "Tier 2 battery discharge slot (slot 8)"
+              "battery discharge slot (slot 8)"
             ]
           ]
         },
@@ -64,7 +63,7 @@
           "items": [
             "Shift-right-click the top face to reset the target offset to (0, 0), loading only the host chunk.",
             "Shift-right-click the North, South, East, or West face to step the target chunk 1 chunk in that direction (clamped to ±4 chunks on each axis).",
-            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily release chunk tickets and stop EU draw."
+            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily release chunk tickets and stop FE draw."
           ]
         }
       ]

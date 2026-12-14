@@ -1,0 +1,82 @@
+{
+  "id": "uhv_cable",
+  "category": "cables",
+  "order": 80,
+  "title": "Ultra High Voltage Cable",
+  "summary": "Each segment carries up to 131,072 FE/t. Three fully loaded tier IV splitters use 122,880 FE/t, leaving 8,192 FE/t for other loads.",
+  "icon": "mhera:uhv_cable",
+  "tags": [
+    "uhv_cable",
+    "Ultra High Voltage Cable",
+    "FE/t",
+    "Cable"
+  ],
+  "item_bindings": [
+    "mhera:uhv_cable",
+    "mhera:uhv_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Flow and insulation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Three fully loaded tier IV splitters use 122,880 FE/t, leaving 8,192 FE/t for other loads."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Combined flow",
+              "131,072 FE/t"
+            ],
+            [
+              "Dye",
+              "All 16 colors"
+            ],
+            [
+              "Foam cover",
+              "Same throughput, no shock"
+            ],
+            [
+              "Insulation",
+              "Fully insulated"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and wiring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fill the top and bottom rows with Glass Fibre Cable. Put an Iridium Shard between two Carbon Plates in the middle row to craft six cables."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uhv_cable",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
+        }
+      ]
+    }
+  ]
+}

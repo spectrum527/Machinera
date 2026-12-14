@@ -12,13 +12,13 @@
 var result = CropAccess.planHarvest(level, pos);
 if (result.isEmpty()) return;
 var plan = result.get();
-var reservation = machine.reserve(plan.outputs(), plan.costEu());
+var reservation = machine.reserve(plan.outputs(), plan.costFe());
 if (reservation == null) return;
 if (plan.commit()) reservation.finish();
 else reservation.cancel();
 ```
 
-- `planHarvest` 预览采摘后的全部产物。内置收割机通常消耗 31 EU。破坏掉落、返还作物架和采摘后的生长阶段分别计算。
+- `planHarvest` 预览采摘后的全部产物。内置收割机通常消耗 124 FE。破坏掉落、返还作物架和采摘后的生长阶段分别计算。
 - `planPlant(level, pos, seed)` 接收真实输入栈，可以使用种植材料或有遗传记录的种子袋。`planCare(level, pos, supply)` 接收养护物品。`inputCount()` 是成功后由计划直接扣除的数量。调用者负责标记自己的库存变更，切勿再次扣料。
 - `plan(level, pos, CropAccess.Action.CLEAR_WEED, ItemStack.EMPTY)` 只清除杂草。新增架型使用 `CropFrameAccess.place` 放置，调用者预留并结算架设材料。
 - `outputs()` 每次返回物品副本，包含物品容器返还。预览不收取电量、不扣料。地块、输入栈、服务器刻或定义版本变化后，提交会失败。提交过的计划不能重用。
@@ -49,7 +49,7 @@ else reservation.cancel();
 | --- | --- |
 | `inputs` | 每一项是一次操作的替代来源。物品用 `item` 或 `tag`，数量 `count` 为 1 至 64，默认 1。标签使用完整 ID，省略 `#`。流体用完整 `fluid` ID 和 `amount`，剂量为 1 至 4,000 mB。 |
 | `effects` | `mhera:nutrients`、`mhera:hydration` 和 `mhera:protection` 分别补充养分、水分和防护。同类增量之和为 1 至 200，地块各项最多储存 200。防护可以清除杂草。 |
-| `cost.machine_eu` | 每次机器操作的 EU，默认 10。手持使用不扣机器电量。 |
+| `cost.machine_eu` | 保留数据包的计费单位，每单位折算 4 FE。默认 10 单位，每次操作消耗 40 FE。手持使用不扣机器电量。 |
 | `remainder` | 整批返还物品。每项使用 `item` 和可选的 `count`。使用流体单元时，根据实际剂量返还余液或空壳。 |
 | `priority` | 数值高者先匹配，同级按完整配方 ID 升序。若物品匹配配方但数量不足，不会改用更低优先级的配方。 |
 
@@ -64,7 +64,7 @@ else reservation.cancel();
 | 操作名 | 可调整字段 |
 | --- | --- |
 | `plant` | `count` 指定种植用量。 |
-| `care` | `nutrients`、`hydration`、`protection` 是操作完成后的储量，`clear_weed` 控制清除杂草，`cost` 是 EU 用量。 |
+| `care` | `nutrients`、`hydration`、`protection` 是操作完成后的储量，`clear_weed` 控制清除杂草，`cost` 是数据包计费单位数，每单位 4 FE。 |
 | `harvest` | `stage` 是采后阶段，`cost` 是机器能耗。要改变产物或破坏掉落，使用 `harvest(context, broken, result)`。 |
 | `scan` | `scan` 是本次鉴定后的进度或田间可见等级，`cost` 是分析器能耗。鉴定进度不参与遗传。 |
 | `cross_sticks`、`clear_weed` | 可拒绝叠架或清除杂草。 |

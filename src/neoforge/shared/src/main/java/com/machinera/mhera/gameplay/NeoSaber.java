@@ -22,8 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Powered saber transitions, charge use and standard game combat attributes. */
 final class NeoSaber {
-    private static final int SWING = 400;
-    private static final int IDLE = 64;
+    private static final int SWING = 1_600;
+    private static final int IDLE = 256;
     private static final int START_THRESHOLD = 16;
     private static Supplier<DataComponentType<Boolean>> state;
 

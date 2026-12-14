@@ -2,15 +2,14 @@
   "id": "iron_cable",
   "category": "cables",
   "order": 40,
-  "title": "Iron Cable",
-  "summary": "Iron conductor family with 0.8 EU/block loss and up to 3x rubber insulation. Voltage tier 4, max voltage 2048 EU/p.",
+  "title": "HV Cable",
+  "summary": "Each segment carries up to 8,192 FE/t. Bare cable can shock nearby entities when FE flows. Insulation increases the safe current.",
   "icon": "mhera:triple_insulated_iron_cable",
   "tags": [
     "iron_cable",
-    "triple_insulated_iron_cable",
-    "cable",
-    "Voltage tier 4",
-    "foam"
+    "HV Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:iron_cable",
@@ -25,57 +24,67 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<link;mhera:iron_cable#overview;Iron Cable> and its insulated variants carry Tier 4 packets up to 2,048 EU/p at 0.8 EU loss per block. They are used for short tier 4 jumpers around §<link;mhera:mfsu#overview;EV Storage Units> and transformers, and as ingredients in Tier 4–5 Transformers and control cables."
+          "text": "Bare cable can shock nearby entities when FE flows. Insulation increases the safe current."
         },
         {
           "type": "table",
           "headers": [
-            "Cable variant",
-            "Max voltage",
-            "Loss per block",
-            "Insulation and crafting role"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "Iron Cable",
-              "2,048 EU/p",
-              "0.8 EU",
-              "Bare metal shocks entities within 4 blocks; made in Metal Former"
+              "Combined flow",
+              "8,192 FE/t"
             ],
             [
-              "Insulated / 2x Ins. Iron Cable",
-              "2,048 EU/p",
-              "0.8 EU",
-              "1 or 2 Rubber layers prevent shock; paintable in 16 colors"
+              "Dye",
+              "Insulated variants only"
             ],
             [
-              "3x Ins. Iron Cable",
-              "2,048 EU/p",
-              "0.8 EU",
-              "3 Rubber layers; required for Tier 4–5 Transformers, Detector, and Splitter cables"
+              "Foam cover",
+              "Same throughput, no shock"
             ],
             [
-              "Foam Iron Cable variants (4)",
-              "2,048 EU/p",
-              "0.8 EU",
-              "Construction Foam block casing; shock-free and retains dye color"
+              "Safe with 0 insulation layers",
+              "0 FE/t"
+            ],
+            [
+              "Safe with 1 insulation layers",
+              "512 FE/t"
+            ],
+            [
+              "Safe with 2 insulation layers",
+              "2,048 FE/t"
+            ],
+            [
+              "Safe with 3 insulation layers",
+              "8,192 FE/t"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each 256 FE above the safe limit causes 1 damage, rounded up to a maximum of 10. Range is one block for up to 128 excess FE and two blocks above that. Only the strongest hit applies each tick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Metal Former production and insulation",
+      "title": "Crafting and wiring",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Bare Iron Cable cannot be cut by hand with a Cutter. Manufacture it in a §<link;mhera:metal_former#overview;Metal Former> set to Extruding (1 Iron Ingot to 4 Iron Cables) or Cutting (1 Iron Plate to 4 Iron Cables), then add up to three layers of Rubber shapelessly."
-        },
         {
           "type": "machine_recipe",
           "machine": "mhera:metal_former",
@@ -92,16 +101,21 @@
               "count": 4
             }
           ],
-          "energy_per_tick": 10,
+          "energy_per_tick": 40,
           "duration_ticks": 200,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "recipe",
           "item": "mhera:triple_insulated_iron_cable",
           "title": "3x Ins. Iron Cable crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

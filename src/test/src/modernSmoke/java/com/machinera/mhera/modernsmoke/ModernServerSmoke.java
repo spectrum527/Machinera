@@ -15,6 +15,8 @@ import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -34,11 +36,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.payload.RecipeContentPayload;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 /** Isolated 26.x server fixture; all machine behavior under test is production code. */
 @Mod("mhera_modern_smoke")
@@ -59,7 +64,7 @@ public final class ModernServerSmoke {
     private boolean roundTrip;
     private String minecraft;
     private String neoforge;
-    private String ic2Version;
+    private String machineraVersion;
 
     /** Installs only the development fixture and its server tick listener. */
     public ModernServerSmoke(IEventBus bus) {
@@ -79,19 +84,20 @@ public final class ModernServerSmoke {
             if (stage == 0) {
                 minecraft = SharedConstants.getCurrentVersion().name();
                 neoforge = version("neoforge");
-                ic2Version = version("mhera");
+                machineraVersion = version("mhera");
                 require(
                         minecraft.equals(System.getProperty("mhera.smoke.minecraft")),
                         "Minecraft version");
                 require(
                         neoforge.equals(System.getProperty("mhera.smoke.neoforge")),
                         "NeoForge version");
-                require(ModList.get().isLoaded("mhera"), "IC2 mod loaded");
+                require(ModList.get().isLoaded("mhera"), "Machinera loaded");
                 checkRecipeSync(world);
                 world.setChunkForced(POS.getX() >> 4, POS.getZ() >> 4, true);
                 require(
                         world.setBlockAndUpdate(POS, BLOCK.get().defaultBlockState()),
                         "Block placed");
+                testNativeFe(world);
                 machine(world).insert(new ItemStack(Items.LAVA_BUCKET));
                 stage = 1;
                 return;
@@ -110,8 +116,8 @@ public final class ModernServerSmoke {
                 return;
             }
             var snapshot = machine.savedState();
-            if (!roundTrip && snapshot.storedEnergy() >= 370) {
-                require(snapshot.equals(new FuelGenerator.Snapshot(363, 370)), "Coal at 37 ticks");
+            if (!roundTrip && snapshot.storedEnergy() >= 1480) {
+                require(snapshot.equals(new FuelGenerator.Snapshot(363, 1480)), "Coal at 37 ticks");
                 var tag = machine.saveWithFullMetadata(world.registryAccess());
                 var restored =
                         BlockEntity.loadStatic(
@@ -122,11 +128,11 @@ public final class ModernServerSmoke {
                         "Generator codec round trip");
                 roundTrip = true;
             }
-            if (snapshot.fuelTicks() == 0 && snapshot.storedEnergy() == 4000) {
-                require(roundTrip && machine.workTicks == 400, "One coal produced 4000 EU");
+            if (snapshot.fuelTicks() == 0 && snapshot.storedEnergy() == 16000) {
+                require(roundTrip && machine.workTicks == 400, "One coal produced 16000 FE");
                 require(machine.fuel.isEmpty(), "One coal consumed");
-                require(machine.drawPacket(64) == 32, "32 EU packet limit");
-                require(machine.savedState().storedEnergy() == 3968, "Packet debited");
+                require(machine.drawRatedEnergy(256) == 128, "128 FE output limit");
+                require(machine.savedState().storedEnergy() == 15872, "FE debited");
                 require(server.saveEverything(false, true, true), "World save");
                 writeSuccess();
                 stage = 3;
@@ -147,19 +153,100 @@ public final class ModernServerSmoke {
         }
     }
 
+    private static void testNativeFe(ServerLevel world) {
+        var box = POS.offset(4, 1, 4);
+        var wire = box.west();
+        var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:batbox"));
+        var cable = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:tin_cable"));
+        world.setBlockAndUpdate(
+                box,
+                block.defaultBlockState()
+                        .setValue(
+                                net.minecraft.world.level.block.state.properties
+                                        .BlockStateProperties.FACING,
+                                Direction.EAST));
+        world.setBlockAndUpdate(wire, cable.defaultBlockState());
+        var direct = world.getCapability(Capabilities.Energy.BLOCK, box, Direction.UP);
+        var other = world.getCapability(Capabilities.Energy.BLOCK, box, Direction.DOWN);
+        var line = world.getCapability(Capabilities.Energy.BLOCK, wire, Direction.WEST);
+        var out = world.getCapability(Capabilities.Energy.BLOCK, box, Direction.EAST);
+        require(direct != null && other != null && line != null && out != null, "FE capabilities");
+        require(direct.getCapacityAsLong() == 160000 && line.getAmountAsLong() == 0, "FE capacity");
+        var battery = BuiltInRegistries.ITEM.getValue(Identifier.parse("mhera:re_battery"));
+        var stack = new ItemStack(battery);
+        var item = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        require(item != null && item.getCapacityAsLong() == 40000, "portable FE capability");
+        try (var root = Transaction.openRoot()) {
+            require(direct.insert(17, root) == 17, "root reserve");
+            try (var child = Transaction.open(root)) {
+                int wired = line.insert(128, child);
+                int charged = item.insert(13, child);
+                require(
+                        wired == 111 && charged == 13,
+                        "nested reserve wire=" + wired + " battery=" + charged);
+                require(other.getAmountAsLong() == 128, "provisional balance");
+            }
+            require(other.getAmountAsLong() == 17 && item.getAmountAsLong() == 0, "child rollback");
+            try (var child = Transaction.open(root)) {
+                require(
+                        line.insert(128, child) == 111 && item.insert(400, child) == 400,
+                        "reusable allowances");
+                child.commit();
+            }
+            require(other.insert(1, root) == 0 && item.getAmountAsLong() == 400, "committed child");
+        }
+        require(direct.getAmountAsLong() == 0 && item.getAmountAsLong() == 0, "root rollback");
+        try (var root = Transaction.openRoot()) {
+            require(line.insert(999, root) == 128, "rollback restores cable throughput");
+            require(
+                    other.insert(1, root) == 0 && out.extract(1, root) == 0,
+                    "same tick multi-face budget");
+            require(item.insert(1, root) == 1, "charge one battery");
+            root.commit();
+        }
+        require(other.getAmountAsLong() == 128 && line.getAmountAsLong() == 0, "root commit");
+        require(item.getAmountAsLong() == 1 && stack.getMaxStackSize() == 1, "charged stack size");
+        try (var root = Transaction.openRoot()) {
+            require(out.extract(1, root) == 0, "cannot forward newly received storage energy");
+            require(item.extract(1, root) == 1, "discharge one battery");
+            root.commit();
+        }
+        require(stack.getMaxStackSize() == 64, "empty battery stacks");
+        for (int count : new int[] {16, 64}) {
+            var many = new ItemStack(battery, count);
+            var view = ItemAccess.forStack(many).getCapability(Capabilities.Energy.ITEM);
+            try (var root = Transaction.openRoot()) {
+                require(
+                        view != null && view.insert(1, root) == 0,
+                        "stack needs a separate output slot");
+                root.commit();
+            }
+            require(
+                    many.getCount() == count && view.getAmountAsLong() == 0,
+                    "unchanged empty stack");
+        }
+        world.removeBlock(wire, false);
+        world.removeBlock(box, false);
+        try (var root = Transaction.openRoot()) {
+            require(
+                    line.insert(1, root) == 0 && direct.getCapacityAsLong() == 0,
+                    "removed FE views");
+        }
+    }
+
     private void writeSuccess() throws IOException {
         var result = new Properties();
         result.setProperty("status", "passed");
         result.setProperty("runId", System.getProperty("mhera.smoke.runId"));
         result.setProperty("minecraft", minecraft);
         result.setProperty("neoforge", neoforge);
-        result.setProperty("ic2Version", ic2Version);
+        result.setProperty("machineraVersion", machineraVersion);
         result.setProperty("pid", Long.toString(ProcessHandle.current().pid()));
         result.setProperty(
                 "checks",
-                "ic2-loaded,crafting-recipe-sync,lava-rejected,coal-4000-eu,native-codec,packet-32,world-save");
-        result.setProperty("codecBeforeSave", "363 ticks, 370 EU");
-        result.setProperty("finalEnergy", "3968");
+                "mhera-loaded,crafting-recipe-sync,lava-rejected,coal-16000-fe,native-codec,output-128,fe-transactions,world-save");
+        result.setProperty("codecBeforeSave", "363 ticks, 1480 FE");
+        result.setProperty("finalEnergy", "15872");
         var temporary = Path.of("ready.properties.tmp");
         try (var writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {
             result.store(writer, "26.x dedicated server smoke");

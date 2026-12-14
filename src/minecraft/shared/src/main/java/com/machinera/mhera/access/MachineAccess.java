@@ -8,9 +8,22 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** Six machine-relative automation settings. Player interaction and EU use their original paths. */
+/** Three independent machine-relative face masks. */
 public final class MachineAccess {
     static final String SAVE_KEY = "mhera_machine_sides";
+
+    /** Independent permissions in persistent key order. */
+    public enum Channel {
+        ITEM("mhera_item_sides"),
+        FLUID("mhera_fluid_sides"),
+        ENERGY("mhera_fe_sides");
+        final String key;
+
+        Channel(String key) {
+            this.key = key;
+        }
+    }
+
     private static final int SIDE_COUNT = 6;
 
     /** Protocol and save values in stable order. Zero makes existing worlds fully accessible. */
@@ -34,9 +47,19 @@ public final class MachineAccess {
 
     /** Reads the compact six-face configuration used by native menu data slots. */
     public static int packed(BlockEntity node) {
-        return node instanceof MachineAccessTarget target && target.exposesMachineAccess()
-                ? AccessHost.read(node) & 0xfff
-                : 0;
+        return packed(node, Channel.ITEM);
+    }
+
+    /** Six two-bit permissions on the selected channel. Old masks cover items and fluids only. */
+    public static int packed(BlockEntity node, Channel channel) {
+        if (!(node instanceof MachineAccessTarget target) || !target.exposesMachineAccess())
+            return 0;
+        return AccessHost.read(
+                        node,
+                        channel != Channel.ENERGY && !node.getPersistentData().contains(channel.key)
+                                ? SAVE_KEY
+                                : channel.key)
+                & 0xfff;
     }
 
     /** Front of a placed machine, using north for blocks without a facing. */
@@ -99,6 +122,12 @@ public final class MachineAccess {
      * caller.
      */
     public static boolean set(BlockEntity node, int localFace, int mode) {
+        if (!set(node, Channel.ITEM, localFace, mode)) return false;
+        return set(node, Channel.FLUID, localFace, mode);
+    }
+
+    /** Assign a single face on exactly one channel after server authorization. */
+    public static boolean set(BlockEntity node, Channel channel, int localFace, int mode) {
         if (!(node instanceof MachineAccessTarget target)
                 || !target.exposesMachineAccess()
                 || node.isRemoved()
@@ -110,12 +139,11 @@ public final class MachineAccess {
                 || mode < 0
                 || mode >= MODES.length) return false;
         int shift = 2 * localFace;
-        int previous = packed(node);
+        int previous = packed(node, channel);
         int next = (previous & ~(3 << shift)) | (mode << shift);
         if (next != previous) {
             var tag = node.getPersistentData();
-            if (next == 0) tag.remove(SAVE_KEY);
-            else tag.putInt(SAVE_KEY, next);
+            tag.putInt(channel.key, next);
             node.setChanged();
             refresh(node);
         }
@@ -130,6 +158,8 @@ public final class MachineAccess {
                 && target.exposesMachineAccess()
                 && node.getLevel() instanceof ServerLevel level
                 && !node.isRemoved()) {
+            if (node instanceof com.machinera.mhera.power.WorldPowerPort)
+                com.machinera.mhera.power.FeNetwork.of(level).invalidate();
             AccessHost.refresh(level, node);
             target.visitAccessPorts(level, port -> AccessHost.refresh(level, port));
         }
@@ -139,8 +169,8 @@ public final class MachineAccess {
         return (mode.input ? 1 : 0) | (mode.output ? 2 : 0);
     }
 
-    private static int sideRights(BlockEntity node, Direction world) {
-        int bits = packed(node);
+    private static int sideRights(BlockEntity node, Direction world, Channel channel) {
+        int bits = packed(node, channel);
         if (bits == 0) return 3;
         if (world == null) {
             // An unsided automation query cannot bypass restrictions on a physical side.
@@ -157,27 +187,49 @@ public final class MachineAccess {
         throw new IllegalStateException("Unmapped world face " + world);
     }
 
-    private static int allowed(BlockEntity node, Direction face) {
+    private static int allowed(BlockEntity node, Direction face, Channel channel) {
         if (!(node instanceof MachineAccessTarget target) || !target.exposesMachineAccess())
             return 3;
         if (node.isRemoved()) return 0;
-        int local = sideRights(node, face);
-        return local == 0 ? 0 : local & sideRights(target.accessController(), face);
+        int local = sideRights(node, face, channel);
+        return local == 0 ? 0 : local & sideRights(target.accessController(), face, channel);
+    }
+
+    /** Tests one channel without enabling a disabled native direction. */
+    public static boolean permits(
+            BlockEntity machine, Direction side, Channel channel, boolean input) {
+        return !(channel == Channel.ENERGY && side == null)
+                && (allowed(machine, side, channel) & (input ? 1 : 2)) != 0;
+    }
+
+    /** Physical connection check for one resource. */
+    public static boolean connects(BlockEntity machine, Direction side, Channel channel) {
+        return allowed(machine, side, channel) != 0;
+    }
+
+    /** Resolves a clicked face and cycles full, input, output, blocked. */
+    public static boolean cycle(BlockEntity node, Player player, Direction side, Channel channel) {
+        if (!mayConfigure(node, player) || side == null) return false;
+        for (int i = 0; i < SIDE_COUNT; i++)
+            if (worldSide(front(node), i) == side) {
+                return set(node, channel, i, ((packed(node, channel) >>> (2 * i)) - 1) & 3);
+            }
+        return false;
     }
 
     /** Whether an automation handler may put a resource into the touched world face. */
     public static boolean allowsInput(BlockEntity machine, Direction side) {
-        return (allowed(machine, side) & 1) != 0;
+        return (allowed(machine, side, Channel.ITEM) & 1) != 0;
     }
 
     /** Whether an automation handler may take a resource out of the touched world face. */
     public static boolean allowsOutput(BlockEntity machine, Direction side) {
-        return (allowed(machine, side) & 2) != 0;
+        return (allowed(machine, side, Channel.ITEM) & 2) != 0;
     }
 
     /** Whether this face can form any physical item or fluid pipe connection. */
     public static boolean connects(BlockEntity machine, Direction side) {
-        return allowed(machine, side) != 0;
+        return connects(machine, side, Channel.ITEM) || connects(machine, side, Channel.FLUID);
     }
 
     /**
@@ -186,7 +238,7 @@ public final class MachineAccess {
     public static boolean allowsUpgrade(
             BlockEntity machine, Direction face, boolean eject, boolean fluid) {
         if (!(machine.getLevel() instanceof ServerLevel level)
-                || !(eject ? allowsOutput(machine, face) : allowsInput(machine, face)))
+                || !permits(machine, face, fluid ? Channel.FLUID : Channel.ITEM, !eject))
             return false;
         var adjacent = machine.getBlockPos().relative(face);
         if (!level.hasChunkAt(adjacent)) return false;

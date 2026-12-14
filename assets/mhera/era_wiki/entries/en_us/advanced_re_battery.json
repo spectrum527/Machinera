@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 30,
   "title": "Advanced RE-Battery",
-  "summary": "Rechargeable Tier 2 energy cell storing 100,000 EU with a 256 EU/t transfer limit.",
+  "summary": "Rechargeable energy cell storing 400,000 FE with a 1,024 FE/t transfer limit.",
   "icon": "mhera:advanced_re_battery",
   "tags": [
     "advanced re-battery",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable Tier 2 portable power source with a capacity of 100,000 EU. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in matching tier machines and gear."
+          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable portable power source with a capacity of 400,000 FE. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in compatible machines and gear."
         },
         {
           "type": "table",
@@ -31,23 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "100,000 EU"
-            ],
-            [
-              "Electrical tier",
-              "Voltage tier 2"
+              "400,000 FE"
             ],
             [
               "Transfer limit",
-              "256 EU/t"
+              "1,024 FE/t"
             ],
             [
               "Empty stack size / charged stack",
               "16 / 1"
-            ],
-            [
-              "Minimum charger",
-              "§<link;mhera:cesu#overview;MV Storage Unit>"
             ]
           ]
         },
@@ -65,7 +57,7 @@
         {
           "type": "bullets",
           "items": [
-            "Supplies EU in machine discharge slots of equal or higher tier, or transfers power to a tool held in the opposite hand when right-clicked.",
+            "Supplies FE in machine discharge slots, or transfers power to a tool held in the opposite hand when right-clicked.",
             "Stacks up to 16 when completely empty and switches to stack size 1 while holding any charge."
           ]
         }

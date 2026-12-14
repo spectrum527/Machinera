@@ -39,7 +39,7 @@ final class SlotRulesHost implements SlotRulesChecks.Host {
     }
 
     @Override
-    public void charge(ItemStack battery, double eu) {
-        com.machinera.mhera.gameplay.PortableGear.restoreEnergy(battery, eu);
+    public void charge(ItemStack battery, double fe) {
+        com.machinera.mhera.gameplay.PortableGear.restoreEnergy(battery, fe);
     }
 }

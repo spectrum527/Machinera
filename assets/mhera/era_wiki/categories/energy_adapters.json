@@ -2,9 +2,9 @@
   "id": "energy_adapters",
   "parent": "power_grid",
   "order": 25,
-  "icon": "mhera:lv_energy_adapter",
+  "icon": "mhera:lv_transformer",
   "title": {
-    "zh_cn": "能源适配器",
-    "en_us": "Energy Adapters"
+    "zh_cn": "旧能源适配器迁移",
+    "en_us": "Legacy adapter migration"
   }
 }

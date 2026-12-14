@@ -58,7 +58,11 @@ abstract class WorldSaveBase extends WorldStateBase {
     @Override
     protected void saveAdditional(ValueOutput tag) {
         super.saveAdditional(tag);
-        writeFields((key, value) -> tag.putDouble(key, value));
+        writeFields(
+                (key, value) -> {
+                    if (key.equals("fe")) tag.putLong(key, value.longValue());
+                    else tag.putDouble(key, value);
+                });
         writeStrings(tag::putString);
         var inventory = savedInventory();
         if (inventory == null) return;
@@ -73,7 +77,7 @@ abstract class WorldSaveBase extends WorldStateBase {
     @Override
     protected void loadAdditional(ValueInput tag) {
         super.loadAdditional(tag);
-        readFields(key -> tag.getDoubleOr(key, 0));
+        readFields(key -> key.equals("fe") ? tag.getLongOr(key, 0) : tag.getDoubleOr(key, 0));
         readStrings(key -> tag.getStringOr(key, ""));
         var inventory = savedInventory();
         if (inventory == null) return;

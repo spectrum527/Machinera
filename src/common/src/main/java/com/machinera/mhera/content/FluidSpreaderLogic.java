@@ -23,16 +23,16 @@ public final class FluidSpreaderLogic {
     public static final int TANK_CAPACITY_MB = 8_000;
 
     /** Base internal EU buffer capacity. */
-    public static final int ENERGY_CAPACITY_EU = 10_000;
+    public static final int ENERGY_CAPACITY_EU = 40_000;
 
     /** Base voltage tier (LV, 32 EU/t max packet). */
     public static final int ENERGY_TIER = 1;
 
     /** Continuous EU draw per tick while dispersing gases in Gas Mode. */
-    public static final int GAS_EU_PER_TICK = 4;
+    public static final int GAS_EU_PER_TICK = 16;
 
     /** Continuous EU draw per tick while atomizing liquids in Atomization Mode. */
-    public static final int ATOMIZE_EU_PER_TICK = 8;
+    public static final int ATOMIZE_EU_PER_TICK = 32;
 
     /** Maximum forward reach scanned from the nozzle face, in blocks. */
     public static final double MAX_SPREAD_RANGE = 6.5;

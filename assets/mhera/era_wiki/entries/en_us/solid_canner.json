@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 130,
   "title": "Solid Canning Machine",
-  "summary": "Dedicated solid-packing machine for nuclear fuel rods and canned food, running at 1 EU/t for 100 ticks. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Dedicated solid-packing machine for nuclear fuel rods and canned food, running at 4 FE/t for 100 ticks.",
   "icon": "mhera:solid_canner",
   "tags": [
     "solid canning machine",
     "tin can",
-    "fuel rod",
-    "Voltage tier 1"
+    "fuel rod"
   ],
   "item_bindings": [
     "mhera:solid_canner"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solid_canner> is a dedicated Tier 1 solid-packing machine without fluid tanks or mode buttons. It runs at 1 EU/t for 100 ticks (5.0 seconds, 100 EU per batch) to pack nuclear fuel rods and seal food into Tin Cans."
+          "text": "The §<item;mhera:solid_canner> is a dedicated solid-packing machine without fluid tanks or mode buttons. It runs at 4 FE/t for 100 ticks (5.0 seconds, 400 FE per batch) to pack nuclear fuel rods and seal food into Tin Cans."
         },
         {
           "type": "table",
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption",
-              "1 EU/t"
+              "4 FE/t"
             ],
             [
               "Base duration",
-              "100 ticks (5.0 s, 100 EU per batch)"
+              "100 ticks (5.0 s, 400 FE per batch)"
             ],
             [
               "Internal buffer",
-              "1,600 EU"
+              "6,400 FE"
             ],
             [
               "Inventory slots",
@@ -83,11 +82,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 1,
+          "energy_per_tick": 4,
           "duration_ticks": 100,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

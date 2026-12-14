@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 60,
   "title": "Water Mill",
-  "summary": "Early hydro generator supporting passive 3x3x3 water-block generation or 1 EU/t water-container fuel. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Early hydro generator supporting passive 3x3x3 water-block generation or 4 FE/t water-container fuel.",
   "icon": "mhera:water_generator",
   "tags": [
     "water_generator",
     "water",
     "renewable",
-    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:water_generator> is an early Tier 1 generator with two operating modes: consuming filled water containers at 1 EU/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
+          "text": "The §<item;mhera:water_generator> is an early generator with two operating modes: consuming filled water containers at 4 FE/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
         },
         {
           "type": "table",
@@ -32,22 +31,26 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 1, max voltage 32 EU/p, 4 EU internal buffer"
+              "Power and storage",
+              "FE, 16 FE internal buffer"
             ],
             [
               "Container mode",
-              "1 Water Bucket or Water Cell runs for 500 ticks at 1 EU/t (500 EU) and returns the empty container"
+              "1 Water Bucket or Water Cell runs for 500 ticks at 4 FE/t (2,000 FE) and returns the empty container"
             ],
             [
               "Passive water mode",
-              "Scans 3x3x3 area every 64 ticks; adds 0.01 EU/t per water block (up to 0.25 EU/t with 25 water blocks and 1 cable)"
+              "Scans 3x3x3 area every 64 ticks; adds 0.04 FE/t per water block (up to 1 FE/t with 25 water blocks and 1 cable)"
             ],
             [
               "Inventory slots",
-              "1 water container input, 1 empty container output, one tier 1 charge slot"
+              "1 water container input, 1 empty container output, one charge slot"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 16 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
         }
       ]
     },
@@ -63,7 +66,7 @@
         {
           "type": "bullets",
           "items": [
-            "Passive mode accumulates fractional EU each tick and emits whole EU integers as they cross 1.0.",
+            "Passive mode accumulates fractional FE each tick and emits whole FE integers as they cross 1.0.",
             "For large-scale hydro power in natural rivers or oceans, build a rotor-equipped §<link;mhera:water_kinetic_generator#overview;Water Turbine> coupled to a §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
           ]
         }

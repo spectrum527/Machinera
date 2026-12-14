@@ -2,6 +2,7 @@ package com.machinera.mhera.gametest;
 
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.gameplay.PortableGear;
+import com.machinera.mhera.power.PortableCharging;
 import com.machinera.mhera.wrenchtest.WrenchHits;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
@@ -35,7 +37,7 @@ final class GearChecks {
     void setup(ServerLevel level, BiConsumer<String, Boolean> check) {
         var player = FakePlayerFactory.getMinecraft(level);
         var seeded = new ItemStack(NativeGameplayFixture.item("batbox"));
-        seeded.set(EnergyTierChecks.energyComponent(), 500.0);
+        seeded.set(EnergyTierChecks.energyComponent(), 2_000L);
         NativeGameplayFixture.place(level, player, "batbox", BOX, seeded);
         check.accept(
                 "empty-drill-speed",
@@ -43,14 +45,29 @@ final class GearChecks {
         var box = (IndustrialMachine) level.getBlockEntity(BOX);
         var menu = box.createMenu(24, player.getInventory(), player);
         check.accept(
-                "charge-slot-accepts-low-tier-drill",
+                "charge-slot-accepts-both-powered-drills",
                 menu.slots.getFirst().mayPlace(drill)
-                        && !menu.slots
+                        && menu.slots
                                 .getFirst()
                                 .mayPlace(
-                                        new ItemStack(
-                                                NativeGameplayFixture.item("iridium_drill"))));
+                                        new ItemStack(NativeGameplayFixture.item("iridium_drill")))
+                        && !menu.slots.getFirst().mayPlace(new ItemStack(Items.IRON_PICKAXE)));
         box.setItem(0, drill);
+        var pack = new ItemStack(NativeGameplayFixture.item("batpack"));
+        var first = new ItemStack(NativeGameplayFixture.item("drill"));
+        var second = new ItemStack(NativeGameplayFixture.item("iridium_drill"));
+        PortableGear.restoreEnergy(pack, 1_000);
+        PortableGear.restoreEnergy(first, 119_900);
+        check.accept(
+                "portable-one-budget-across-two-hands",
+                PortableCharging.move(player, pack, pack, 400, false) == 0
+                        && PortableCharging.move(player, pack, first, 400, false) == 100
+                        && PortableCharging.move(player, pack, first, 400, false) == 0
+                        && PortableCharging.move(player, pack, second, 400, false) == 300
+                        && PortableCharging.move(player, pack, drill, 400, false) == 0
+                        && PortableGear.stored(pack) == 600
+                        && PortableGear.stored(first) == 120_000
+                        && PortableGear.stored(second) == 300);
         handTools(level, check);
     }
 
@@ -72,12 +89,12 @@ final class GearChecks {
         player.setItemInHand(InteractionHand.MAIN_HAND, tap);
         player.gameMode.useItemOn(player, level, tap, InteractionHand.MAIN_HAND, hole);
         check.accept("electric-tap-empty-leaves-resin", level.getBlockState(resin).equals(wet));
-        PortableGear.restoreEnergy(tap, 500);
+        PortableGear.restoreEnergy(tap, 2_000);
         var tapped = player.gameMode.useItemOn(player, level, tap, InteractionHand.MAIN_HAND, hole);
         check.accept(
                 "electric-tap-harvests-once",
                 tapped.consumesAction()
-                        && PortableGear.stored(tap) == 450
+                        && PortableGear.stored(tap) == 1_800
                         && level.getBlockState(resin).toString().contains("resin_hole=dry_north")
                         && tap.getDamageValue() == 0);
         double left = PortableGear.stored(tap);
@@ -87,7 +104,7 @@ final class GearChecks {
         var box = resin.east(3);
         NativeGameplayFixture.place(level, player, "batbox", box);
         var wrench = new ItemStack(NativeGameplayFixture.item("electric_wrench"));
-        PortableGear.restoreEnergy(wrench, 2_000);
+        PortableGear.restoreEnergy(wrench, 8_000);
         var side = WrenchHits.turn(level, box, Direction.SOUTH);
         player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
         var rotated =
@@ -97,7 +114,7 @@ final class GearChecks {
                 rotated.consumesAction()
                         && level.getBlockState(box).getValue(BlockStateProperties.FACING)
                                 == Direction.SOUTH
-                        && PortableGear.stored(wrench) == 1_900
+                        && PortableGear.stored(wrench) == 7_600
                         && wrench.getDamageValue() == 0);
         var beforeBreak = PortableGear.stored(wrench);
         var center = WrenchHits.center(level, box, Direction.NORTH);
@@ -107,19 +124,19 @@ final class GearChecks {
                 "electric-wrench-dismantles-and-debits",
                 dismantled.consumesAction()
                         && level.getBlockState(box).isAir()
-                        && PortableGear.stored(wrench) == beforeBreak - 1_000);
+                        && PortableGear.stored(wrench) == beforeBreak - 4_000);
 
         var wind = new ItemStack(NativeGameplayFixture.item("wind_meter"));
-        PortableGear.restoreEnergy(wind, 500);
+        PortableGear.restoreEnergy(wind, 2_000);
         player.setItemInHand(InteractionHand.MAIN_HAND, wind);
         check.accept(
                 "powered-wind-meter-reads-ambient",
                 player.gameMode
                                 .useItem(player, level, wind, InteractionHand.MAIN_HAND)
                                 .consumesAction()
-                        && PortableGear.stored(wind) == 450);
+                        && PortableGear.stored(wind) == 1_800);
         var saber = new ItemStack(NativeGameplayFixture.item("nano_saber"));
-        PortableGear.restoreEnergy(saber, 5_000);
+        PortableGear.restoreEnergy(saber, 20_000);
         player.setItemInHand(InteractionHand.MAIN_HAND, saber);
         player.gameMode.useItem(player, level, saber, InteractionHand.MAIN_HAND);
         check.accept("nano-saber-switches-on", activeSaber(saber));
@@ -146,7 +163,7 @@ final class GearChecks {
             done = laserModes(level, check);
             return done;
         }
-        if (drill.getOrDefault(EnergyTierChecks.energyComponent(), 0.0) < 500) return false;
+        if (drill.getOrDefault(EnergyTierChecks.energyComponent(), 0L) < 2_000) return false;
         var box = (IndustrialMachine) level.getBlockEntity(BOX);
         check.accept(
                 "charged-drill-account",
@@ -158,10 +175,10 @@ final class GearChecks {
         var iron = BOX.east();
         level.setBlockAndUpdate(iron, Blocks.IRON_ORE.defaultBlockState());
         check.accept(
-                "drill-mines-for-50-eu",
+                "drill-mines-for-200-fe",
                 player.gameMode.destroyBlock(iron)
-                        && chargedDrill.getOrDefault(EnergyTierChecks.energyComponent(), 0.0)
-                                == 450);
+                        && chargedDrill.getOrDefault(EnergyTierChecks.energyComponent(), 0L)
+                                == 1_800);
         fillJetpack(level, check);
         var names = new String[] {"rubber_boat", "carbon_boat", "electric_boat"};
         for (int i = 0; i < names.length; i++) {
@@ -205,14 +222,14 @@ final class GearChecks {
         player.setYRot(90);
         player.setYHeadRot(90);
         var laser = new ItemStack(NativeGameplayFixture.item("mining_laser"));
-        laser.set(EnergyTierChecks.energyComponent(), 2_000.0);
+        laser.set(EnergyTierChecks.energyComponent(), 8_000L);
         player.setItemInHand(InteractionHand.MAIN_HAND, laser);
         check.accept(
                 "laser-fires-and-debits",
                 player.gameMode
                                 .useItem(player, level, laser, InteractionHand.MAIN_HAND)
                                 .consumesAction()
-                        && laser.getOrDefault(EnergyTierChecks.energyComponent(), 0.0) == 750);
+                        && laser.getOrDefault(EnergyTierChecks.energyComponent(), 0L) == 3_000);
         firedLaser = true;
         nextShot = level.getGameTime() + 6;
         return false;
@@ -256,7 +273,7 @@ final class GearChecks {
     }
 
     private boolean laserModes(ServerLevel level, BiConsumer<String, Boolean> check) {
-        var costs = new int[] {1250, 100, 5000, 3000, 2500, 10000, 5000, 3000};
+        var costs = new int[] {5000, 400, 20000, 12000, 10000, 40000, 20000, 12000};
         var shots = new int[] {1, 1, 1, 1, 1, 25, 1, 9};
         var player = FakePlayerFactory.getMinecraft(level);
         var origin = LASER_ORIGIN.above(28).west();
@@ -264,7 +281,7 @@ final class GearChecks {
         player.setYRot(90);
         player.setYHeadRot(90);
         var stack = new ItemStack(NativeGameplayFixture.item("mining_laser"));
-        stack.set(EnergyTierChecks.energyComponent(), 12_000.0);
+        stack.set(EnergyTierChecks.energyComponent(), 48_000L);
         stack.set(laserModeComponent(), Math.min(modeCheck, 7));
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         player.setXRot(modeCheck == 8 ? 75 : 0);
@@ -276,8 +293,8 @@ final class GearChecks {
             check.accept(
                     "laser-steep-aim-costs-zero",
                     laserBolts(level, sight) == before
-                            && stack.getOrDefault(EnergyTierChecks.energyComponent(), 0.0)
-                                    == 12_000);
+                            && stack.getOrDefault(EnergyTierChecks.energyComponent(), 0L)
+                                    == 48_000);
             return true;
         }
         var result = player.gameMode.useItem(player, level, stack, InteractionHand.MAIN_HAND);
@@ -285,8 +302,8 @@ final class GearChecks {
                 "laser-mode-" + modeCheck,
                 result.consumesAction()
                         && laserBolts(level, sight) - before == shots[modeCheck]
-                        && stack.getOrDefault(EnergyTierChecks.energyComponent(), 0.0)
-                                == 12_000 - costs[modeCheck]);
+                        && stack.getOrDefault(EnergyTierChecks.energyComponent(), 0L)
+                                == 48_000 - costs[modeCheck]);
         modeCheck++;
         nextShot = level.getGameTime() + 6;
         return false;

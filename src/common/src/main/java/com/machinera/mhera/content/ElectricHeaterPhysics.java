@@ -108,7 +108,7 @@ public final class ElectricHeaterPhysics {
             return 0.0;
         }
         int totalResistance = resistance + INTERNAL_RESISTANCE_OHMS;
-        return (heatUnits * (double) totalResistance) / (HU_PER_EU_IDEAL * (double) resistance);
+        return (heatUnits * (double) totalResistance * 2) / resistance;
     }
 
     /**
@@ -122,7 +122,29 @@ public final class ElectricHeaterPhysics {
         }
         int current = currentAmps(mode);
         int totalResistance = resistance + INTERNAL_RESISTANCE_OHMS;
-        return (current * current * (double) totalResistance) / (double) HU_PER_EU_IDEAL;
+        return current * current * (double) totalResistance * 2;
+    }
+
+    /** Every permitted coil count divides this denominator. */
+    public static final int DENOMINATOR = 2520;
+
+    /** Committed heat and prepaid fractional FE to carry across pulls and restarts. */
+    public record Supply(int heatUnits, long feSpent, int credit) {}
+
+    /** Quotes a partial pull with the exact resistance cost, using whole FE only. */
+    public static Supply supply(
+            int coils, int mode, long available, int delivered, int requested, int credit) {
+        if (credit < 0 || credit >= DENOMINATOR || available < 0)
+            throw new IllegalArgumentException("Invalid heater ledger");
+        int n = clampCoils(coils);
+        int remaining = Math.min(requested, ratedHeatPerTick(n, mode) - Math.max(0, delivered));
+        if (n == 0 || remaining <= 0) return new Supply(0, 0, credit);
+        int price = 2 * DENOMINATOR + DENOMINATOR / n;
+        long funds = Math.min(available, 3L * remaining) * DENOMINATOR + credit;
+        int units = (int) Math.min(remaining, funds / price);
+        int due = units * price - credit;
+        long paid = due <= 0 ? 0 : 1 + (due - 1) / DENOMINATOR;
+        return new Supply(units, paid, (int) (paid * DENOMINATOR - due));
     }
 
     /**
@@ -155,11 +177,7 @@ public final class ElectricHeaterPhysics {
         if (safeEu >= targetCost) {
             units = target;
         } else {
-            units =
-                    (int)
-                            Math.floor(
-                                    (safeEu * (HU_PER_EU_IDEAL * (double) resistance))
-                                            / (double) totalResistance);
+            units = (int) Math.floor((safeEu * (0.5 * resistance)) / (double) totalResistance);
             if (units > target) {
                 units = target;
             }

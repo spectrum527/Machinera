@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:organic_herbicide_cell>所盛装的有机除草剂是机电纪元第二种除草剂，适合前期尚未建立氯碱热化工线时快速量产。在普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>中投入 500 mB 水、2 份§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>与 1 份硫粉（120 刻，8 EU/t），即可生成 500 mB 有机除草剂。"
+          "text": "§<item;mhera:organic_herbicide_cell>所盛装的有机除草剂是机电纪元第二种除草剂，适合前期尚未建立氯碱热化工线时快速量产。在普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>中投入 500 mB 水、2 份§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>与 1 份硫粉（120 刻，32 FE/t），即可生成 500 mB 有机除草剂。"
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "作物监管机单次消耗",
-              "200 mB ＋ 10 EU"
+              "200 mB ＋ 40 FE"
             ],
             [
               "流体标签",

@@ -3,15 +3,14 @@
   "category": "ore_material_machines",
   "order": 171,
   "title": "Heated Chemical Reaction Pool",
-  "summary": "Thermal chemical reactor with an analog Low/Medium/High heat pointer dial that switches automatically by recipe and accepts all Chemical Reaction Pool upgrades. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Thermal chemical reactor with an analog Low/Medium/High heat pointer dial that switches automatically by recipe and accepts all Chemical Reaction Pool upgrades.",
   "icon": "mhera:heated_chemical_reaction_pool",
   "tags": [
     "heated chemical reaction pool",
     "chemical reaction pool",
     "sodium chlorate solution",
     "sodium chloride solution",
-    "heat tiers",
-    "Voltage tier 2"
+    "heat tiers"
   ],
   "item_bindings": [
     "mhera:heated_chemical_reaction_pool"
@@ -23,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the Tier 2 thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
+          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
         },
         {
           "type": "table",
@@ -35,17 +34,17 @@
           "rows": [
             [
               "Low (LOW)",
-              "+16 EU/t",
+              "+64 FE/t",
               "Gentle warming, mild dissolution, and catalytic syntheses"
             ],
             [
               "Medium (MEDIUM)",
-              "+40 EU/t",
+              "+160 FE/t",
               "Hot-alkali chlorine disproportionation into §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> and §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> (5:1)"
             ],
             [
               "High (HIGH)",
-              "+88 EU/t",
+              "+352 FE/t",
               "High-temperature cracking, refining, and intensive synthesis"
             ]
           ]
@@ -58,8 +57,8 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 2, max voltage 128 EU/p, 32,000 EU buffer (expandable via Transformer and Energy Storage Upgrades)"
+              "Power and storage",
+              "FE, 128,000 FE buffer (expandable via I/O and Energy Storage Upgrades)"
             ],
             [
               "Tanks and item trays",
@@ -67,7 +66,7 @@
             ],
             [
               "Upgrade support",
-              "Accepts all four dedicated pool upgrades (§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion>, §<link;mhera:item_tray_upgrade#overview;Item Tray>, §<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction>, §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring>) plus general upgrades. Magnetic Stirring waives mechanical stirring EU while the electric heater still draws the active heat tier's EU/t"
+              "Accepts all four dedicated pool upgrades (§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion>, §<link;mhera:item_tray_upgrade#overview;Item Tray>, §<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction>, §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring>) plus general upgrades. Magnetic Stirring waives mechanical stirring FE while the electric heater still draws the active heat tier's FE/t"
             ]
           ]
         },
@@ -75,6 +74,10 @@
           "type": "recipe",
           "item": "mhera:heated_chemical_reaction_pool",
           "title": "Heated Chemical Reaction Pool recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
         }
       ]
     },
@@ -95,103 +98,103 @@
               "Thermal vulcanized rubber",
               "Low (LOW)",
               "200 mB Creosote + 2 Sticky Resin + 1 Sulfur Dust",
-              "8 Rubber (120 ticks, 24 EU/t)"
+              "8 Rubber (120 ticks, 96 FE/t)"
             ],
             [
               "Alkali lithium leaching",
               "Low (LOW)",
               "400 mB §<item;mhera:sodium_hydroxide> + 2 Clay Dust + 2 Stone Dust",
-              "200 mB Hot Water + 3 Tiny Piles of Lithium Dust + 2 Silicon Dioxide Dust (140 ticks, 24 EU/t)"
+              "200 mB Hot Water + 3 Tiny Piles of Lithium Dust + 2 Silicon Dioxide Dust (140 ticks, 96 FE/t)"
             ],
             [
               "Alkali biomass extraction",
               "Low (LOW)",
               "1,000 mB Water + 200 mB §<item;mhera:sodium_hydroxide> + 1 Plantball",
-              "1,250 mB Biomass + 400 mB §<item;mhera:fertilizer_slurry> (100 ticks, 24 EU/t)"
+              "1,250 mB Biomass + 400 mB §<item;mhera:fertilizer_slurry> (100 ticks, 96 FE/t)"
             ],
             [
               "Hydrothermal quartz growth",
               "Low (LOW)",
               "500 mB §<item;mhera:sodium_hydroxide> + 4 Silicon Dioxide Dust + 2 Sand",
-              "250 mB Water + 4 Nether Quartz (160 ticks, 24 EU/t)"
+              "250 mB Water + 4 Nether Quartz (160 ticks, 96 FE/t)"
             ],
             [
               "Alkali-softened direct coolant",
               "Low (LOW)",
               "2,000 mB Water + 100 mB §<item;mhera:sodium_hydroxide> + 2 Lapis Dust",
-              "2,000 mB Coolant (100 ticks, 24 EU/t)"
+              "2,000 mB Coolant (100 ticks, 96 FE/t)"
             ],
             [
               "Hot-alkali chlorate synthesis",
               "Medium (MEDIUM)",
               "300 mB §<item;mhera:chlorine> + 600 mB §<item;mhera:sodium_hydroxide>",
-              "500 mB §<item;mhera:sodium_chloride_solution> + 100 mB §<item;mhera:sodium_chlorate_solution> (5:1, 160 ticks, 48 EU/t)"
+              "500 mB §<item;mhera:sodium_chloride_solution> + 100 mB §<item;mhera:sodium_chlorate_solution> (5:1, 160 ticks, 192 FE/t)"
             ],
             [
               "Heavy water enrichment",
               "Medium (MEDIUM)",
               "1,000 mB Distilled Water + 200 mB Hydrogen",
-              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 56 EU/t)"
+              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 224 FE/t)"
             ],
             [
               "Pressure slag leaching (6 item slots)",
               "Medium (MEDIUM)",
               "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
-              "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 56 EU/t)"
+              "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 224 FE/t)"
             ],
             [
               "Chloride precious metal refining",
               "Medium (MEDIUM)",
               "200 mB §<item;mhera:chlorine> + 200 mB §<item;mhera:sodium_chloride_solution> + 2 Crushed Gold Ore",
-              "200 mB Hot Water + 3 Purified Crushed Gold Ore + 2 Tiny Piles of Silver Dust (160 ticks, 48 EU/t)"
+              "200 mB Hot Water + 3 Purified Crushed Gold Ore + 2 Tiny Piles of Silver Dust (160 ticks, 192 FE/t)"
             ],
             [
               "Creosote-coal catalytic gasification",
               "Medium (MEDIUM)",
               "1,000 mB Creosote + 1,000 mB Steam + 2 Coal Dust",
-              "2,200 mB Biogas + 200 mB Hot Water + 1 Ashes (120 ticks, 48 EU/t)"
+              "2,200 mB Biogas + 200 mB Hot Water + 1 Ashes (120 ticks, 192 FE/t)"
             ],
             [
               "Hydrodesulfurization coking",
               "Medium (MEDIUM)",
               "400 mB Creosote + 100 mB Hydrogen + 2 Coal Dust",
-              "100 mB Hot Water + 4 §<item;mhera:coke> + 1 Sulfur Dust (100 ticks, 48 EU/t)"
+              "100 mB Hot Water + 4 §<item;mhera:coke> + 1 Sulfur Dust (100 ticks, 192 FE/t)"
             ],
             [
               "Chlorinated carbon fibre polymerization",
               "Medium (MEDIUM)",
               "200 mB Creosote + 100 mB §<item;mhera:chlorine> + 4 Coal Dust",
-              "100 mB Hot Water + 2 Raw Carbon Fibre (140 ticks, 48 EU/t)"
+              "100 mB Hot Water + 2 Raw Carbon Fibre (140 ticks, 192 FE/t)"
             ],
             [
               "Catalytic biogas cracking (3 tanks)",
               "High (HIGH)",
               "100 mB Biomass + 400 mB Steam + 2 Coal Dust",
-              "3,800 mB Biogas + 200 mB Hot Water + 400 mB Creosote + 2 Fertilizer (120 ticks, 104 EU/t)"
+              "3,800 mB Biogas + 200 mB Hot Water + 400 mB Creosote + 2 Fertilizer (120 ticks, 416 FE/t)"
             ],
             [
               "Chlorate industrial TNT synthesis",
               "High (HIGH)",
               "200 mB §<item;mhera:sodium_chlorate_solution> + 2 Coal Dust + 2 Sulfur Dust + 4 Sand + 2 Flint",
-              "200 mB §<item;mhera:sodium_chloride_solution> + 4 Industrial TNT (120 ticks, 96 EU/t)"
+              "200 mB §<item;mhera:sodium_chloride_solution> + 4 Industrial TNT (120 ticks, 384 FE/t)"
             ],
             [
               "Biogas steam reforming for hydrogen",
               "High (HIGH)",
               "500 mB Steam + 250 mB Biogas",
-              "1,000 mB Hydrogen + 200 mB Hot Water (100 ticks, 96 EU/t)"
+              "1,000 mB Hydrogen + 200 mB Hot Water (100 ticks, 384 FE/t)"
             ],
             [
               "Deep cascade heavy water enrichment (3 tanks)",
               "High (HIGH)",
               "1,000 mB Distilled Water + 400 mB Hydrogen + 200 mB Steam",
-              "250 mB Heavy Water + 600 mB Hot Water (200 ticks, 104 EU/t)"
+              "250 mB Heavy Water + 600 mB Hot Water (200 ticks, 416 FE/t)"
             ],
             [
               "Molten-salt iridium extraction (3 tanks + 6 slots)",
               "High (HIGH)",
               "300 mB Chlorine + 300 mB Heavy Water + 200 mB Pahoehoe Lava + 4 Slag + 2 Crushed Uranium Ore + 1 Diamond Dust + 2 Sulfur Dust + 2 Obsidian Dust",
-              "400 mB Superheated Steam + 1 Iridium Shard + 2 Lead Dust + 2 Iron Dust (300 ticks, 104 EU/t)"
+              "400 mB Superheated Steam + 1 Iridium Shard + 2 Lead Dust + 2 Iron Dust (300 ticks, 416 FE/t)"
             ]
           ]
         }

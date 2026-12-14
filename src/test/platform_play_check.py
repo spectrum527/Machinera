@@ -139,14 +139,14 @@ def live_checks(client):
     client.chat_result("values", "corrected-values", lambda msg: "0.5/6000" in msg)
     client.act("menu")
     client.check("server-opened-menu", lambda s: s["screen"] == "SampleScreen"
-                 and s["title"] == "IC2 acceptance menu" and s["menuId"] > 0)
+                 and s["title"] == "Machinera acceptance menu" and s["menuId"] > 0)
     client.act("esc")
     client.check("server-menu-closed", lambda s: not s["screen"] and s["menuId"] == 0)
     lift = check_magnetizer(client, run.command, run.directory / "server.log")
     (run.directory / "magnetizer-checks.json").write_text(json.dumps(lift, indent=2) + "\n")
     client.act("macerator")
     client.check("production-machine-menu", lambda s: s["screen"] == "MachineScreen"
-                 and s.get("machineCapacity") == 1200 and s.get("machineDuration") == 300)
+                 and s.get("machineCapacity") == 4800 and s.get("machineDuration") == 300)
     client.check("macerator-audio-starts", lambda s: s["maceratorStarts"] == 1 and s["maceratorPlaying"])
     client.act("hide-chat")
     client.act("machine-screenshot")
@@ -157,8 +157,8 @@ def live_checks(client):
     client.act("laser-shot")
     client.check("laser-audio-plays-once", lambda s: s["laserStarts"] == 1)
     client.act("meter-open")
-    client.check("meter-native-fraction", lambda s: s["screen"] == "MeterScreen"
-                 and s.get("meterMode") == 0 and s.get("meterAmount") == 0.5)
+    client.check("meter-last-fe", lambda s: s["screen"] == "MeterScreen"
+                 and s.get("meterMode") == 0 and s.get("meterAmount") == 1)
     client.act("meter-shot")
     for mode in (1, 2, 3, 0):
         client.act("meter-next")
@@ -166,34 +166,34 @@ def live_checks(client):
     client.act("esc")
     client.check("meter-esc", lambda s: not s["screen"] and s["menuId"] == 0)
     client.act("flight-ready")
-    equipped = client.check("electric-jetpack-equipped", lambda s: s.get("jetpackEnergy") == 1200)
+    equipped = client.check("electric-jetpack-equipped", lambda s: s.get("jetpackEnergy") == 4800)
     client.act("flight-start")
     try:
-        client.check("electric-jetpack-thrust", lambda s: 0 < 1200 - s.get("jetpackEnergy", 1200)
-                     and (1200 - s["jetpackEnergy"]) % 8 == 0
+        client.check("electric-jetpack-thrust", lambda s: 0 < 4800 - s.get("jetpackEnergy", 4800)
+                     and (4800 - s["jetpackEnergy"]) % 32 == 0
                      and s.get("height", 0) > equipped["height"] + 2, timeout=12)
         before_hover = client.act("flight-hover")
     finally:
         client.act("flight-stop")
     hover = client.check("electric-jetpack-hover-entered",
-                         lambda s: before_hover["jetpackEnergy"] - s.get("jetpackEnergy", 1200) >= 35,
+                         lambda s: before_hover["jetpackEnergy"] - s.get("jetpackEnergy", 4800) >= 140,
                          timeout=12)
 
     def hovered(state):
-        used = hover["jetpackEnergy"] - state.get("jetpackEnergy", 1200)
-        return used >= 28 and used % 7 == 0 and abs(state["height"] - hover["height"]) <= 0.5
+        used = hover["jetpackEnergy"] - state.get("jetpackEnergy", 4800)
+        return used >= 112 and used % 28 == 0 and abs(state["height"] - hover["height"]) <= 0.5
 
     client.check("electric-jetpack-neutral-hover", hovered, timeout=12)
     client.act("flight-hover")
     client.check("electric-jetpack-lands",
                  lambda s: s.get("height", 0) <= equipped["height"] + 0.1, timeout=12)
     client.act("quantum-ready")
-    grounded = client.check("quantum-equipped", lambda s: s.get("bootEnergy") == 9000 and s.get("grounded"))
+    grounded = client.check("quantum-equipped", lambda s: s.get("bootEnergy") == 36000 and s.get("grounded"))
     client.act("quantum-boost")
-    client.check("quantum-grounded-keeps-charge", lambda s: s.get("bootEnergy") == 9000 and s.get("grounded"))
+    client.check("quantum-grounded-keeps-charge", lambda s: s.get("bootEnergy") == 36000 and s.get("grounded"))
     client.act("flight-start")
     try:
-        client.check("quantum-breaks-ground-for-4000-eu", lambda s: s.get("bootEnergy") == 5000
+        client.check("quantum-breaks-ground-for-16000-fe", lambda s: s.get("bootEnergy") == 20000
                      and s["height"] > grounded["height"] + 1.5, timeout=12)
     finally:
         client.act("flight-stop")

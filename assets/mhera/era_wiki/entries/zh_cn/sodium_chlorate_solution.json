@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:sodium_chlorate_solution_cell>所盛装的氯酸钠溶液是机电纪元第一种工业除草剂，由 300 mB §<link;mhera:chlorine#overview;氯气>与 600 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>（中热档，160 刻，48 EU/t）中反应制得，按 5:1 比例同时生成 500 mB §<link;mhera:sodium_chloride_solution#overview;氯化钠溶液>与 100 mB 氯酸钠溶液。"
+          "text": "§<item;mhera:sodium_chlorate_solution_cell>所盛装的氯酸钠溶液是机电纪元第一种工业除草剂，由 300 mB §<link;mhera:chlorine#overview;氯气>与 600 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>（中热档，160 刻，192 FE/t）中反应制得，按 5:1 比例同时生成 500 mB §<link;mhera:sodium_chloride_solution#overview;氯化钠溶液>与 100 mB 氯酸钠溶液。"
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "作物监管机单次消耗",
-              "100 mB ＋ 10 EU"
+              "100 mB ＋ 40 FE"
             ],
             [
               "流体标签",

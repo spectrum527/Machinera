@@ -140,13 +140,17 @@ final class MachineInventory extends SimpleContainer implements ProcessingSlots 
                             && burnTime(stack) / (kind == MachineKind.GENERATOR ? 4 : 1) > 0;
             case INPUT ->
                     !(owner instanceof ProcessingDevice machine) || machine.acceptsInput(stack);
-            case CHARGE -> ForgeGear.acceptsCharge(stack, kind.itemTier());
+            case CHARGE -> com.machinera.mhera.power.FeItems.canCharge(stack);
             case DISCHARGE ->
                     owner instanceof ProcessingDevice device
-                            ? ForgeGear.canDischarge(stack, device.itemTier())
+                            ? com.machinera.mhera.power.FeItems.canDischarge(stack)
                                     || device.electric() && isRedstoneFuel(stack)
-                            : ForgeGear.canDischarge(stack, kind.itemTier());
-            case UPGRADE -> MachineAutomation.isProcessingUpgrade(stack);
+                            : com.machinera.mhera.power.FeItems.canDischarge(stack);
+            case UPGRADE ->
+                    kind == MachineKind.GENERATOR
+                            ? com.machinera.mhera.world.MachineAutomation.id(stack)
+                                    .equals("mhera:transformer_upgrade")
+                            : MachineAutomation.isProcessingUpgrade(stack);
         };
     }
 
@@ -162,12 +166,12 @@ final class MachineInventory extends SimpleContainer implements ProcessingSlots 
                 || !canPlaceItem(index, stack)) return false;
         return switch (kind.slots.get(index)) {
             case INPUT, FUEL -> true;
-            case CHARGE -> !ForgeGear.chargeComplete(stack, kind.itemTier());
+            case CHARGE -> !com.machinera.mhera.power.FeItems.full(stack);
             case DISCHARGE ->
                     owner instanceof ProcessingDevice device
-                            ? ForgeGear.canSupplyCharge(stack, device.itemTier())
+                            ? com.machinera.mhera.power.FeItems.canSupply(stack)
                                     || device.electric() && isRedstoneFuel(stack)
-                            : ForgeGear.canSupplyCharge(stack, kind.itemTier());
+                            : com.machinera.mhera.power.FeItems.canSupply(stack);
             case OUTPUT, UPGRADE -> false;
         };
     }
@@ -182,7 +186,7 @@ final class MachineInventory extends SimpleContainer implements ProcessingSlots 
         return switch (kind.slots.get(index)) {
             case OUTPUT -> true;
             case FUEL -> isFuelProduct(stack);
-            case CHARGE -> ForgeGear.chargeComplete(stack, kind.itemTier());
+            case CHARGE -> com.machinera.mhera.power.FeItems.full(stack);
             default -> false;
         };
     }

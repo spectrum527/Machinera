@@ -1,7 +1,6 @@
 package com.machinera.mhera.power;
 
 import com.machinera.mhera.content.ProcessingUpgrades;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.world.MachineAutomation;
 import java.util.List;
 import java.util.function.BiPredicate;
@@ -95,10 +94,9 @@ public final class EraMachineSupport {
                 id -> MachineAutomation.countUpgrade(upgradeStacks, id));
     }
 
-    /** Computes effective packet EU/t limit for {@code baseTier} plus installed transformers. */
-    public static double packetLimit(int baseTier, List<ItemStack> upgradeStacks) {
-        int tier = Math.max(1, baseTier + upgrades(upgradeStacks).transformers());
-        return PacketBudget.packetSize(tier);
+    /** Total FE input, including recognized equivalent I/O upgrades. */
+    public static long inputLimit(long basePower, List<ItemStack> upgradeStacks) {
+        return upgrades(upgradeStacks).inputLimit(basePower);
     }
 
     /**

@@ -3,14 +3,13 @@
   "category": "ore_material_machines",
   "order": 60,
   "title": "Compressor",
-  "summary": "Compaction machine used to press Advanced Alloy, Carbon Plates, Dense Plates, Industrial Diamonds, and Compressed Air Cells. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Compaction machine used to press Advanced Alloy, Carbon Plates, Dense Plates, Industrial Diamonds, and Compressed Air Cells.",
   "icon": "mhera:compressor",
   "tags": [
     "compressor",
     "advanced alloy",
     "carbon plate",
-    "dense plate",
-    "Voltage tier 1"
+    "dense plate"
   ],
   "item_bindings": [
     "mhera:compressor"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:compressor> is a Tier 1 compaction processor running at 2 EU/t for 300 ticks (15.0 seconds) per cycle. It produces §<item;mhera:alloy>, §<item;mhera:carbon_plate>, §<item;mhera:energy_crystal>, dense metal plates, and §<item;mhera:air_cell>, and compacts nine tiny dust piles into full dusts."
+          "text": "The §<item;mhera:compressor> is a compaction processor running at 8 FE/t for 300 ticks (15.0 seconds) per cycle. It produces §<item;mhera:alloy>, §<item;mhera:carbon_plate>, §<item;mhera:energy_crystal>, dense metal plates, and §<item;mhera:air_cell>, and compacts nine tiny dust piles into full dusts."
         },
         {
           "type": "table",
@@ -32,20 +31,20 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption",
-              "2 EU/t"
+              "8 FE/t"
             ],
             [
               "Base duration",
-              "300 ticks (15.0 s, 600 EU per operation)"
+              "300 ticks (15.0 s, 2,400 FE per operation)"
             ],
             [
               "Internal buffer",
-              "1,200 EU (600 EU reserve + 600 EU cycle)"
+              "4,800 FE (2,400 FE reserve + 2,400 FE cycle)"
             ],
             [
               "Inventory slots",
@@ -80,11 +79,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "compress"
+          "progress_style": "compress",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

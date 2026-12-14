@@ -59,11 +59,11 @@ final class LiquidNetwork {
                 int legacyRate = node.pump(side);
                 var nozzle = node.nozzle(side);
                 if (legacyRate > 0 || nozzle == TransportNode.Nozzle.EXTRACTION) {
-                    if (!TransportNode.machineOutput(other, face)) continue;
+                    if (!TransportNode.fluidOutput(other, face)) continue;
                     int rate = legacyRate > 0 ? legacyRate : extractionBudget;
                     int drawn = pump(world, node, pos, side, face, tank, rate, tick);
                     if (legacyRate == 0) extractionBudget -= drawn;
-                } else if (TransportNode.machineInput(other, face)
+                } else if (TransportNode.fluidInput(other, face)
                         && (tank != null || TransportPlatform.hasFluidPort(world, pos, face))) {
                     ends.add(new End(pos, face, tank));
                 }

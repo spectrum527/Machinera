@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 90,
   "title": "Thermal Centrifuge",
-  "summary": "High-heat separator that extracts secondary metal dusts, Uranium-235, and Plutonium once recipe heat thresholds are met. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "High-heat separator that extracts secondary metal dusts, Uranium-235, and Plutonium once recipe heat thresholds are met.",
   "icon": "mhera:centrifuge",
   "tags": [
     "thermal centrifuge",
     "uranium",
     "plutonium",
-    "Voltage tier 2",
     "ore processing"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:centrifuge> is a Tier 2 mineral separator and nuclear fuel reprocessor. It consumes 48 EU/t for 500 ticks (25.0 seconds, 24,000 EU per batch) once its internal heater climbs above the recipe's minimum heat threshold (100 to 5,000 HU)."
+          "text": "The §<item;mhera:centrifuge> is a mineral separator and nuclear fuel reprocessor. It consumes 192 FE/t for 500 ticks (25.0 seconds, 96,000 FE per batch) once its internal heater climbs above the recipe's minimum heat threshold (100 to 5,000 HU)."
         },
         {
           "type": "table",
@@ -32,16 +31,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 2, max voltage 128 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Working consumption",
-              "48 EU/t (24,000 EU per batch)"
+              "192 FE/t (96,000 FE per batch)"
             ],
             [
               "Heater draw",
-              "1 EU/t (+1 HU/t while active or redstone-powered; -1 HU/t when idle)"
+              "4 FE/t (+1 HU/t while active or redstone-powered; -1 HU/t when idle)"
             ],
             [
               "Base duration",
@@ -49,7 +48,7 @@
             ],
             [
               "Internal buffer",
-              "48,000 EU"
+              "192,000 FE"
             ],
             [
               "Inventory slots",
@@ -117,7 +116,7 @@
           "type": "callout",
           "style": "warning",
           "title": "Power starvation and redstone standby",
-          "text": "Applying a redstone signal keeps the heater warm at 1 EU/t between batches. If stored energy drops below 48 EU/t during a run, progress on the current batch resets to zero."
+          "text": "Applying a redstone signal keeps the heater warm at 4 FE/t between batches. If stored energy drops below 192 FE/t during a run, progress on the current batch resets to zero."
         }
       ]
     }

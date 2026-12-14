@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 30,
   "title": "半流质发电机",
-  "summary": "燃烧沼气（16 EU/t）或杂酚油（8 EU/t）的流体发电机。电压等级1，最大电压32 EU/p。",
+  "summary": "燃烧沼气（64 FE/t）或杂酚油（32 FE/t）的流体发电机。",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
     "biogas",
     "creosote",
-    "电压等级1",
     "半流质发电机",
     "沼气",
     "杂酚油"
@@ -34,26 +33,26 @@
           ],
           "rows": [
             [
-              "电压",
-              "电压等级1，最大电压32 EU/p"
-            ],
-            [
               "沼气发电",
-              "消耗 1 mB/t，产出 16 EU/t（1,000 mB = 16,000 EU）"
+              "消耗 1 mB/t，产出 64 FE/t（1,000 mB = 64,000 FE）"
             ],
             [
               "杂酚油发电",
-              "消耗 1 mB/t，产出 8 EU/t（1,000 mB = 8,000 EU）"
+              "消耗 1 mB/t，产出 32 FE/t（1,000 mB = 32,000 FE）"
             ],
             [
               "储罐与电缓存",
-              "10,000 mB 燃料储罐，16,000 EU 电缓存"
+              "10,000 mB 燃料储罐，64,000 FE 电缓存"
             ],
             [
               "输电与充电",
-              "全部六个面均可输电，含流体容器槽与 1 级物品充电槽"
+              "全部六个面均可输电，含流体容器槽与 物品充电槽"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "缓存 64,000 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },

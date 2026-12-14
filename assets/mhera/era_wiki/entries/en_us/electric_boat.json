@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 260,
   "title": "Electric Boat",
-  "summary": "Powered speedboat drawing 4 EU/t from the rider's worn battery pack for +0.042 forward thrust.",
+  "summary": "Powered speedboat drawing 16 FE/t from the rider's worn battery pack for +0.042 forward thrust.",
   "icon": "mhera:electric_boat",
   "tags": [
     "electric boat",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_boat> is Machinera's fastest personal watercraft. It has no internal battery slot and draws 4 EU/t from a §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack> worn in the rider's chest or Curios back slot to deliver +0.042 thrust."
+          "text": "The §<item;mhera:electric_boat> is Machinera's fastest personal watercraft. It has no internal battery slot and draws 16 FE/t from a §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack> worn in the rider's chest or Curios back slot to deliver +0.042 thrust."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Power draw / bonus thrust",
-              "4 EU/t / +0.042"
+              "16 FE/t / +0.042"
             ],
             [
               "Unpowered fallback",

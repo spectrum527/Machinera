@@ -97,7 +97,7 @@ final class AnalyzerMenu extends AbstractContainerMenu {
         if (owner != null) {
             ItemStack battery = contents.getItem(2);
             if (!battery.isEmpty()) {
-                double space = WorldNative.charge(analyzer.copy(), 1000, 2);
+                double space = WorldNative.charge(analyzer.copy(), 4_000, 2);
                 if (space > 0) {
                     double supply = WorldNative.discharge(battery, space, 2);
                     if (supply > 0) {

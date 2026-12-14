@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 180,
   "title": "Solar Helmet",
-  "summary": "Unbreakable helmet that generates 1 EU/t in clear daylight to trickle-charge worn chest or back electrical gear.",
+  "summary": "Unbreakable helmet that generates 4 FE/t in clear daylight to trickle-charge worn chest or back electrical gear.",
   "icon": "mhera:solar_helmet",
   "tags": [
     "solar helmet",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_helmet> mounts a compact solar cell on the head slot and never wears out. Under an unobstructed sky during clear daytime, it delivers 1 EU/t into rechargeable equipment worn in the chest slot (or a Curios back slot)."
+          "text": "The §<item;mhera:solar_helmet> mounts a compact solar cell on the head slot and never wears out. Under an unobstructed sky during clear daytime, it delivers 4 FE/t into rechargeable equipment worn in the chest slot (or a Curios back slot)."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Output rate",
-              "1 EU/t in clear daylight with sky access"
+              "4 FE/t in clear daylight with sky access"
             ],
             [
               "Charge target",

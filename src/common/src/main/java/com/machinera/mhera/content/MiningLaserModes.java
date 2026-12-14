@@ -19,18 +19,18 @@ public final class MiningLaserModes {
 
     private static final List<Setting> MODES =
             List.of(
-                    new Setting("mining", new Mode(1_250, 1, 8, 20, false, false, false, false)),
-                    new Setting("low_focus", new Mode(100, 1, 1, 4, false, false, false, false)),
+                    new Setting("mining", new Mode(5000, 1, 8, 20, false, false, false, false)),
+                    new Setting("low_focus", new Mode(400, 1, 1, 4, false, false, false, false)),
                     new Setting(
-                            "long_range", new Mode(5_000, 1, 24, 40, false, false, false, false)),
+                            "long_range", new Mode(20000, 1, 24, 40, false, false, false, false)),
                     new Setting(
-                            "horizontal", new Mode(3_000, 1, 14, 25, true, false, false, false)),
-                    new Setting("super_heat", new Mode(2_500, 1, 8, 18, false, true, false, false)),
-                    new Setting("scatter", new Mode(10_000, 5, 3, 14, false, false, false, false)),
-                    new Setting("explosive", new Mode(5_000, 1, 1, 15, false, false, true, false)),
+                            "horizontal", new Mode(12000, 1, 14, 25, true, false, false, false)),
+                    new Setting("super_heat", new Mode(10000, 1, 8, 18, false, true, false, false)),
+                    new Setting("scatter", new Mode(40000, 5, 3, 14, false, false, false, false)),
+                    new Setting("explosive", new Mode(20000, 1, 1, 15, false, false, true, false)),
                     new Setting(
                             "three_by_three",
-                            new Mode(3_000, 3, 4, 16, false, false, false, true)));
+                            new Mode(12000, 3, 4, 16, false, false, false, true)));
 
     private MiningLaserModes() {}
 

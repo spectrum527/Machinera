@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Saves mounted flight units as a component and observes native armor break operations. */
 public final class MountPlatform {
-    private static Supplier<DataComponentType<Double>> mounted;
+    private static Supplier<DataComponentType<Long>> mounted;
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mhera");
     private static final Supplier<RecipeSerializer<?>> ATTACHMENT =
@@ -35,11 +35,11 @@ public final class MountPlatform {
         items.registerSimpleItem("jetpack_attachment_plate");
         mounted =
                 components.register(
-                        "mounted_jetpack",
+                        "mounted_jetpack_fe",
                         () ->
-                                DataComponentType.<Double>builder()
-                                        .persistent(Codec.doubleRange(0, 30_000))
-                                        .networkSynchronized(ByteBufCodecs.DOUBLE)
+                                DataComponentType.<Long>builder()
+                                        .persistent(Codec.LONG)
+                                        .networkSynchronized(ByteBufCodecs.VAR_LONG)
                                         .build());
         RECIPES.register(modBus);
         gameBus.addListener(
@@ -87,11 +87,11 @@ public final class MountPlatform {
 
     static double read(ItemStack stack) {
         if (mounted == null) return -1.0;
-        return stack.getOrDefault(mounted.get(), -1.0);
+        return stack.getOrDefault(mounted.get(), -1L);
     }
 
     static void write(ItemStack stack, double eu) {
-        stack.set(mounted.get(), eu);
+        stack.set(mounted.get(), (long) eu);
     }
 
     static ItemStack recover(double eu) {

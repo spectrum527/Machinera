@@ -3,7 +3,6 @@ package com.machinera.mhera.world;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.content.UpgradeIds;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.List;
 import java.util.function.BiPredicate;
@@ -46,12 +45,9 @@ public final class MachineAutomation {
         return WorldNative.itemId(stack);
     }
 
-    /**
-     * Nominal EU packet voltage for an energy tier (tier 1 = 32, tier 2 = 128, tier 3 = 512...).
-     */
-    public static int tierVoltage(int tier) {
-        double packet = PacketBudget.packetSize(Math.max(1, tier));
-        return packet >= Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) Math.round(packet);
+    /** Nominal FE/t of a particular storage or cable specification. */
+    public static long transferRate(int index) {
+        return com.machinera.mhera.content.PowerGrid.rate(index);
     }
 
     /** Counts total items matching {@code upgradeId} across {@code installed}. */

@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 50,
   "title": "Wind Mill",
-  "summary": "Rotorless passive wind generator whose output scales with altitude, clearance, and weather. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Rotorless passive wind generator whose output scales with altitude, clearance, and weather.",
   "icon": "mhera:wind_generator",
   "tags": [
     "wind_generator",
     "wind",
     "renewable",
-    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wind_generator> is a self-contained Tier 1 wind generator that runs without a separate rotor item. Its EU output is the product of the altitude response curve, a world-synchronized breeze factor, and the fraction of open air around the block."
+          "text": "The §<item;mhera:wind_generator> is a self-contained wind generator that runs without a separate rotor item. Its FE output is the product of the altitude response curve, a world-synchronized breeze factor, and the fraction of open air around the block."
         },
         {
           "type": "table",
@@ -32,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "Power",
+              "FE"
             ],
             [
               "Clearance box",
@@ -45,9 +44,13 @@
             ],
             [
               "Peak altitude and buffer",
-              "Altitude curve peaks near Y = 223; 32 EU buffer and one tier 1 charge slot"
+              "Altitude curve peaks near Y = 223; 128 FE buffer and one charge slot"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 128 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
         }
       ]
     },

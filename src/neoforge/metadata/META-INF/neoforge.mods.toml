@@ -10,7 +10,7 @@ displayURL="https://github.com/spectrum527/Machinera"
 logoFile="logo.png"
 logoBlur=false
 authors="Alex9125"
-description="Machinera (机电纪元) — an independent electromechanical industrial mod (core of the Era tech ecosystem) featuring EU power networks, machines, logistics, and nuclear technology."
+description="Machinera (机电纪元) — an independent electromechanical industrial mod (core of the Era tech ecosystem) featuring FE power networks, machines, logistics, and nuclear technology."
 
 [[dependencies.mhera]]
 modId="neoforge"
@@ -28,3 +28,10 @@ side="BOTH"
 
 [[mixins]]
 config="mhera.mixins.json"
+
+[[dependencies.mhera]]
+modId="wikiera"
+type="optional"
+versionRange="[4.0.0,5.0.0)"
+ordering="NONE"
+side="BOTH"

@@ -51,6 +51,8 @@ final class ForgeCreativeTabs {
         @Override
         public void fillItemList(NonNullList<ItemStack> items) {
             for (var path : category.entries()) {
+                if (!com.machinera.mhera.content.CompatMaterialVisibility.current()
+                        .visible("mhera:" + path)) continue;
                 var item = item(path);
                 if (item != null) item.fillItemCategory(this, items);
             }

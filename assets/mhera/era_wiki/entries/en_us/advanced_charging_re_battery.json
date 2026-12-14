@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 70,
   "title": "Advanced Charging Battery",
-  "summary": "Auto-feeding Tier 2 power cell holding 400,000 EU (1,024 EU/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-feeding power cell holding 1,600,000 FE (4,096 FE/t) that charges hotbar and offhand tools without occupying the chest slot.",
   "icon": "mhera:advanced_charging_re_battery",
   "tags": [
     "advanced charging battery",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_charging_re_battery> combines four §<item;mhera:advanced_re_battery> units into a 400,000 EU portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 1,024 EU/t each tick to compatible powered tools on the hotbar and offhand."
+          "text": "The §<item;mhera:advanced_charging_re_battery> combines four §<item;mhera:advanced_re_battery> units into a 1,600,000 FE portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 4,096 FE/t each tick to compatible powered tools on the hotbar and offhand."
         },
         {
           "type": "table",
@@ -31,23 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "400,000 EU"
-            ],
-            [
-              "Electrical tier",
-              "Voltage tier 2"
+              "1,600,000 FE"
             ],
             [
               "Transfer limit",
-              "1,024 EU/t"
+              "4,096 FE/t"
             ],
             [
               "Empty stack size / charged stack",
               "16 / 1"
-            ],
-            [
-              "Minimum charger",
-              "§<link;mhera:cesu#overview;MV Storage Unit>"
             ]
           ]
         },
@@ -66,7 +58,7 @@
           "type": "bullets",
           "items": [
             "Active only when sitting in hotbar slots 0 to 8 or the offhand; storing it in the upper inventory pauses automatic transfer.",
-            "Charges non-provider EU tools at or below its tier while leaving your chest armor slot free for protective armor or a jetpack."
+            "Charges non-provider FE tools while leaving your chest armor slot free for protective armor or a jetpack."
           ]
         }
       ]

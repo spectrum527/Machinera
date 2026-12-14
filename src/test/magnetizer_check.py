@@ -26,7 +26,7 @@ def check_magnetizer(client, command, server_log, height_key="height"):
         return read_number(f"data get entity {player} Pos[1]", r"entity data: ([-\d.]+)d")
 
     def energy():
-        return read_number(f"data get block {location} eu", r"block data: ([-\d.]+)d")
+        return read_number(f"data get block {location} fe", r"block data: (\d+)[lL]")
 
     for instruction in ("forceload add 32 32 47 47", "gamemode survival " + player,
                         f"item replace entity {player} armor.feet with minecraft:air",
@@ -37,24 +37,24 @@ def check_magnetizer(client, command, server_log, height_key="height"):
         command(instruction)
     client.check("magnetizer-standing", lambda state: abs(state.get(height_key, 0) - floor) < 0.02, 15)
 
-    for label, boots, charge in (("bare", "air", 500), ("unpowered", "iron_boots", 0)):
-        command(f"data merge block {location} {{eu:{charge}.0d}}")
+    for label, boots, charge in (("bare", "air", 400), ("unpowered", "iron_boots", 0)):
+        command(f"data merge block {location} {{fe:{charge}L}}")
         command(f"item replace entity {player} armor.feet with minecraft:{boots}")
         time.sleep(0.6)
         client.check("magnetizer-" + label, lambda state: abs(state.get(height_key, 0) - floor) < 0.02, 15)
         server_y, stored = server_height(), energy()
         if abs(server_y - floor) >= 0.02 or stored != charge:
-            raise AssertionError(f"{label}: expected rest at Y={floor} and {charge} EU, got {server_y}, {stored}")
+            raise AssertionError(f"{label}: expected rest at Y={floor} and {charge} FE, got {server_y}, {stored}")
 
-    command(f"data merge block {location} {{eu:500.0d}}")
+    command(f"data merge block {location} {{fe:400L}}")
     samples = []
     deadline = time.monotonic() + 12
     while time.monotonic() < deadline:
         local_y = client.act("state")[height_key]
         remote_y = server_height()
         remaining = energy()
-        samples.append({"clientY": local_y, "serverY": remote_y, "eu": remaining})
-        if min(local_y, remote_y) >= floor + 1.5 and remaining < 500:
+        samples.append({"clientY": local_y, "serverY": remote_y, "fe": remaining})
+        if min(local_y, remote_y) >= floor + 1.5 and remaining < 400:
             break
     else:
         raise AssertionError(f"Magnetizer did not lift the player on both sides: {samples}")

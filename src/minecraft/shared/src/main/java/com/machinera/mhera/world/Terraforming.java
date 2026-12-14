@@ -29,7 +29,7 @@ final class Terraforming {
 
     static boolean tick(WorldMachine machine, ServerLevel level, long time) {
         var plan = PLANS.get(WorldNative.itemId(machine.inventory.getItem(0)));
-        if (plan == null || !machine.canPay(80) || time % 4 != 0) return false;
+        if (plan == null || !machine.canPay(320) || time % 4 != 0) return false;
         var origin = machine.getBlockPos();
         for (int attempt = 0; attempt < 16; attempt++) {
             int index = Math.floorMod(machine.cursor++, AREA);
@@ -42,7 +42,7 @@ final class Terraforming {
             if (Math.abs(y - origin.getY()) > 8 || level.getBlockEntity(ground) != null) continue;
             if (modify(level, ground, origin.getY() - 1, plan)) {
                 machine.cursor %= AREA;
-                return machine.pay(80);
+                return machine.pay(320);
             }
         }
         machine.cursor %= AREA;

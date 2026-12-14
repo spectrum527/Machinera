@@ -63,7 +63,7 @@ final class AnalyzerScreen extends AuthoredScreen<AnalyzerMenu> {
             }
         }
         c.text(
-                Component.literal(((menu.data.get(0) & 0xffff) | (menu.data.get(1) << 16)) + " EU"),
+                Component.literal(((menu.data.get(0) & 0xffff) | (menu.data.get(1) << 16)) + " FE"),
                 14,
                 116,
                 TEXT,

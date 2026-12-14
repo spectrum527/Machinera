@@ -101,10 +101,7 @@ public final class PlayableGameTests {
                 () -> {
                     check(
                             helper,
-                            entity.saveWithoutMetadata()
-                                            .getCompound("generator")
-                                            .getDouble("stored_energy")
-                                    > 0,
+                            entity.saveWithoutMetadata().getCompound("generator").getLong("fe") > 0,
                             "The generator converted menu fuel through native ticking");
                     helper.succeed();
                 });
@@ -117,7 +114,7 @@ public final class PlayableGameTests {
         place(helper, player(helper, pos), pos, stack("macerator"));
         var entity = machine(helper, pos);
         CompoundTag initial = entity.saveWithoutMetadata();
-        initial.putDouble("mhera_energy", 1200);
+        initial.putLong("fe", 4_800L);
         entity.load(initial);
         entity.setChanged();
         var in =
@@ -151,10 +148,10 @@ public final class PlayableGameTests {
                             helper,
                             next == paid[0] + 1,
                             "Expected one paid tick at " + (paid[0] + 1));
-                    double energy = saved.getDouble("mhera_energy");
+                    long energy = saved.getLong("fe");
                     check(
                             helper,
-                            energy == 1200 - next * 2,
+                            energy == 4800 - next * 8,
                             "Incorrect energy after " + next + " ticks");
                     check(
                             helper,

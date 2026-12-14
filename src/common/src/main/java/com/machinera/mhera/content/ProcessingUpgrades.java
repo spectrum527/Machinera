@@ -2,7 +2,7 @@ package com.machinera.mhera.content;
 
 import java.util.function.ToIntFunction;
 
-/** Processing speed, capacity and packet tier after fitting the four upgrade slots. */
+/** Processing speed, capacity and FE throughput after fitting the four upgrade slots. */
 public record ProcessingUpgrades(int overclockers, int transformers, int storage) {
     /** An empty upgrade inventory. */
     public static final ProcessingUpgrades NONE = new ProcessingUpgrades(0, 0, 0);
@@ -10,7 +10,7 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
     /** Bounds upgrade counts to the capacity of four full item stacks. */
     public ProcessingUpgrades {
         overclockers = clamp(overclockers, 256);
-        transformers = clamp(transformers, 256 - overclockers);
+        transformers = clamp(transformers, Math.min(4, 256 - overclockers));
         storage = clamp(storage, 256 - overclockers - transformers);
     }
 
@@ -61,22 +61,41 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
         };
     }
 
+    /** Combined per-tick throughput with up to four I/O upgrades. */
+    public long throughput(long base) {
+        if (base < 0) throw new IllegalArgumentException("Negative FE limit");
+        return Math.multiplyExact(base, 1L << (2 * transformers));
+    }
+
+    /** Ordinary machine input is sized from the base cost before overclocking. */
+    public long inputLimit(long basePower) {
+        return throughput(Math.max(4096L, Math.multiplyExact(64L, basePower)));
+    }
+
     /** Uses the specified machine's original duration, drain and buffer reserve. */
     public Stats stats(int baseDuration, int baseEnergy, int reserve, int tier) {
-        double precise = baseDuration * Math.pow(0.7, overclockers);
-        int operations = Math.max(1, (int) Math.min(Integer.MAX_VALUE, Math.ceil(1 / precise)));
+        if (baseEnergy < 0 || baseDuration < 0 || reserve < 0)
+            throw new IllegalArgumentException("Invalid processing specification");
+        if (overclockers > 92) return stalled(reserve, tier);
+        double precise = Math.max(1, baseDuration) * Math.pow(0.7, overclockers);
+        double operationCount = Math.max(1, Math.ceil(1 / precise));
+        double power = baseEnergy * Math.pow(1.6, overclockers);
+        if (operationCount > Integer.MAX_VALUE || power > Integer.MAX_VALUE)
+            return stalled(reserve, tier);
+        int operations = (int) operationCount;
         int duration = Math.max(1, (int) Math.round(precise * operations));
-        int energy =
-                (int)
-                        Math.min(
-                                Integer.MAX_VALUE,
-                                Math.round(baseEnergy * Math.pow(1.6, overclockers)));
-        int capacity =
-                (int)
-                        Math.min(
-                                Integer.MAX_VALUE,
-                                reserve + 10_000L * storage + (long) duration * energy);
-        return new Stats(duration, energy, capacity, operations, tier + transformers);
+        int energy = (int) Math.round(power);
+        long capacity =
+                Math.addExact(
+                        Math.addExact((long) reserve, 40_000L * storage),
+                        Math.multiplyExact((long) duration, energy));
+        if (capacity > Integer.MAX_VALUE) return stalled(reserve, tier);
+        return new Stats(duration, energy, (int) capacity, operations, tier + transformers);
+    }
+
+    private Stats stalled(int reserve, int tier) {
+        // Retain the inventory and paid progress. This host cannot represent that batch.
+        return new Stats(1, Integer.MAX_VALUE, Math.max(1, reserve), 0, tier);
     }
 
     /**
@@ -86,6 +105,7 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
     public Stats stats(
             int baseDuration, int baseEnergy, int reserve, int tier, ToIntFunction<String> total) {
         Stats base = stats(baseDuration, baseEnergy, reserve, tier);
+        if (!base.operable()) return base;
         return UpgradeRegistry.applyModifiers(base, total, baseDuration, baseEnergy, reserve, tier);
     }
 
@@ -102,8 +122,15 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
         return count <= 0 ? 0 : 1 << (2 * Math.min(4, count - 1));
     }
 
-    /** Current operation duration, EU/t, EU buffer, maximum batch size and packet tier. */
-    public record Stats(int duration, int energyPerTick, int capacity, int operations, int tier) {}
+    /** Current operation duration, EU/t, EU buffer, maximum batch size and FE throughput. */
+    public record Stats(int duration, int energyPerTick, int capacity, int operations, int tier) {
+        /**
+         * An impossible upgrade configuration pauses the machine until the owner removes modules.
+         */
+        public boolean operable() {
+            return operations > 0;
+        }
+    }
 
     private static int clamp(int count, int max) {
         return Math.max(0, Math.min(max, count));

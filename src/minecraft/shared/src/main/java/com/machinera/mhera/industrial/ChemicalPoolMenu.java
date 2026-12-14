@@ -81,7 +81,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             16; // 6 tanks * 2 (fluidId, amount) = 12 ints -> 16..27
     private static final int D_HEAT_TIER = 28;
     private static final int D_ACTIVE_EU = 29;
-    private static final int DATA_SIZE = 30;
+    private static final int DATA_SIZE = 33;
 
     private static final int FLAG_ACTIVE = 1;
     private static final int FLAG_FLUID_EXP = 1 << 1;
@@ -328,8 +328,11 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         return isHeated() ? HeatTier.byLevel(data.get(D_HEAT_TIER)) : HeatTier.NONE;
     }
 
-    int activeEuPerTick() {
-        return Math.max(0, data.get(D_ACTIVE_EU));
+    long activeEuPerTick() {
+        long result = 0;
+        for (int i = 0; i < 4; i++)
+            result |= (long) (data.get(D_ACTIVE_EU + i) & 0xffff) << (16 * i);
+        return result;
     }
 
     boolean hasFluidExpansion() {
@@ -792,7 +795,8 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
                     case D_CH1_ACTIVE ->
                             ChemicalReactionRecipes.indexOf(node.channels[1].activeRecipeId);
                     case D_HEAT_TIER -> node.activeHeatTier.level();
-                    case D_ACTIVE_EU -> node.activeEuPerTick;
+                    case D_ACTIVE_EU, 30, 31, 32 ->
+                            (int) (node.activeEuPerTick >>> (16 * (index - D_ACTIVE_EU))) & 0xffff;
                     default -> 0;
                 };
             }

@@ -73,8 +73,12 @@
           "items": [
             "Clicking one of the four blue edge rectangles turns the block toward the matching world direction while keeping its inventory and tank contents.",
             "Clicking gaps between rectangles or unsupported directions cancels the action and spends no durability.",
-            "Dismantled energy storage blocks retain 80% of their stored EU by default."
+            "Dismantled energy storage blocks retain 80% of their stored FE by default."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "With a Configurator, item, fluid and energy modes change only the selected channel. Rotate mode faces the clicked side, or the opposite side while sneaking. Sneak and right-click in wrench mode to dismantle with permission."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 50,
   "title": "低压充电座",
-  "summary": "储电容量 40,000 EU。电压等级1，最大电压32 EU/p。站在充电座上即可为随身携带的 1 级电动装备充电。",
+  "summary": "容量 160,000 FE，整机输入和输出各 128 FE/t。",
   "icon": "mhera:batbox_chargepad",
   "tags": [
     "batbox_chargepad",
@@ -19,57 +19,59 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与参数",
+      "title": "储能与接线",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:batbox_chargepad> 是在 §<link;mhera:batbox#overview;低压储电箱> 基础上加装感应踏板的储电方块。玩家站在方块顶面时，充电座每刻会自动为背包与护甲栏，以及副手和 Curios 背部饰品槽内的 1 级电动工具与储电背包补充 EU。"
+          "text": "用§<link;mhera:wrench#overview;扳手>调整圆点输出面的朝向。其余五个输入面共用 128 FE/t 的额度，可直接连接任意 FE 电源。"
         },
         {
           "type": "table",
           "headers": [
-            "参数项",
-            "数值 / 规则"
+            "项目",
+            "数值"
           ],
           "rows": [
             [
-              "电压",
-              "电压等级1，最大电压32 EU/p"
+              "容量",
+              "160,000 FE"
             ],
             [
-              "最大蓄电量",
-              "40,000 EU（用扳手拆下默认保留 80% 电量）"
+              "输入 / 输出",
+              "128 / 128 FE/t"
             ],
             [
-              "踏板无线充能范围",
-              "方块正上方 1 格站立玩家，支持 1 级电动工具与储电背包"
+              "恒流充满",
+              "1,250 tick"
             ],
             [
-              "面板与电网功能",
-              "保留充放电槽、圆点单面输电、比较器读数与全部 7 档红石模式"
-            ],
-            [
-              "同档变压器",
-              "可接 §<link;mhera:lv_transformer#overview;低压变压器> 的降压输出端"
+              "拆除时保留",
+              "默认 80%，向下取整"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "站在充电座上即可给装备充电。多名玩家、多件装备和电网输出共用供电额度。"
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与铺设建议",
+      "title": "合成和红石控制",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:batbox_chargepad",
-          "title": "低压充电座合成配方"
+          "title": "合成配方"
         },
         {
-          "type": "bullets",
-          "items": [
-            "嵌入基地地板铺设时，请将顶面留空供玩家站立，从底面或侧面接入输入导线；若需同时向电网下游供电，可用扳手将圆点输出面朝向水平侧边或下方。"
-          ]
+          "type": "paragraph",
+          "text": "比较器按储电比例输出 0 至 15 级信号。红石模式按额定输出量判断余量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "七种模式与§<link;mhera:batbox#overview;低压储电箱>相同。本机一刻额定输出为 128 FE，二十刻为 2,560 FE。"
         }
       ]
     }

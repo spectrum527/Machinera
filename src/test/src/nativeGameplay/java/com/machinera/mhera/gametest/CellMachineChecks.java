@@ -54,8 +54,8 @@ final class CellMachineChecks {
                 "cell-machine-input-accepts-empty-universal-and-full-basic",
                 insert(world, COMPRESSOR, cell("fluid_cell", true))
                         && insert(world, EXTRACTOR, cell("basic_water_cell", true)));
-        compressor.receive(600);
-        extractor.receive(600);
+        compressor.receive(2400);
+        extractor.receive(2400);
 
         NativeGameplayFixture.place(world, owner, "pump", PUMP);
         world.setBlockAndUpdate(
@@ -66,7 +66,7 @@ final class CellMachineChecks {
         pumpMenu = pump.createMenu(50, owner.getInventory(), owner);
         pumpMenu.getSlot(0).set(cell("empty_cell", false));
         pumpMenu.getSlot(9).set(new ItemStack(Items.COBBLESTONE, 64));
-        pump.receive(40);
+        pump.receive(160);
 
         filler = canner(world, owner, FILLER, 1);
         drainer = canner(world, owner, DRAINER, 2);
@@ -137,7 +137,7 @@ final class CellMachineChecks {
                                             world, EXTRACTOR, Direction.DOWN, 1, false)
                                     == 1
                             && insert(world, EXTRACTOR, air));
-            extractor.receive(600);
+            extractor.receive(2400);
         }
         if (ticks == 630) {
             var empty = NativeTransferAccess.cargo(world, EXTRACTOR, Direction.DOWN);
@@ -165,7 +165,7 @@ final class CellMachineChecks {
                                 + mode
                                 + "}");
         var node = (WorkshopNode) world.getBlockEntity(pos);
-        node.receive(400);
+        node.receive(1600);
         return node;
     }
 

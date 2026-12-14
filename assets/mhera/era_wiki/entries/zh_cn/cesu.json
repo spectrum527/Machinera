@@ -3,15 +3,13 @@
   "category": "energy_storage",
   "order": 20,
   "title": "中压储电箱",
-  "summary": "储电容量 300,000 EU。电压等级2，最大电压128 EU/p。",
+  "summary": "容量 1,200,000 FE，整机输入和输出各 512 FE/t。",
   "icon": "mhera:cesu",
   "tags": [
     "cesu",
     "storage",
-    "电压等级2",
     "bronze",
-    "中压储电箱",
-    "中压"
+    "中压储电箱"
   ],
   "item_bindings": [
     "mhera:cesu"
@@ -19,38 +17,34 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与参数",
+      "title": "储能与接线",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cesu> 是衔接 1 级与 3 级电网的蓄电方块，适合搭配 §<link;mhera:copper_cable#overview;绝缘铜质导线> 为洗矿机、热能离心机与电磁铁供电，并为 §<link;mhera:advanced_re_battery#overview;高级充电电池> 及电钻等 2 级工具充电。"
+          "text": "用§<link;mhera:wrench#overview;扳手>调整圆点输出面的朝向。其余五个输入面共用 512 FE/t 的额度，可直接连接任意 FE 电源。"
         },
         {
           "type": "table",
           "headers": [
-            "参数项",
-            "数值 / 规则"
+            "项目",
+            "数值"
           ],
           "rows": [
             [
-              "电压",
-              "电压等级2，最大电压128 EU/p，带圆点的正面每刻输出一包"
+              "容量",
+              "1,200,000 FE"
             ],
             [
-              "最大蓄电量",
-              "300,000 EU（拆下时默认保留 80% 已存电量）"
+              "输入 / 输出",
+              "512 / 512 FE/t"
             ],
             [
-              "充放电槽位",
-              "1 个 2 级充电槽 + 1 个 2 级放电槽（向下兼容 1 级电力物品）"
+              "恒流充满",
+              "2,344 tick"
             ],
             [
-              "红石与比较器",
-              "具备与低压储电箱一致的 7 档红石模式及比较器比例输出"
-            ],
-            [
-              "同档变压器",
-              "可接 §<link;mhera:mv_transformer#overview;中压变压器> 的降压输出端"
+              "拆除时保留",
+              "默认 80%，向下取整"
             ]
           ]
         }
@@ -58,18 +52,20 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与降压提醒",
+      "title": "合成和红石控制",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:cesu",
-          "title": "中压储电箱合成配方"
+          "title": "合成配方"
         },
         {
-          "type": "callout",
-          "style": "warning",
-          "title": "不能直连电压等级1的机器",
-          "text": "中压储电箱正面发出 128 EU/p 数据包，直接连通未装高压升级的打粉机、电炉或锡质导线会导致烧线炸机；供电给 1 级设备前必须串联 §<link;mhera:lv_transformer#overview;低压变压器>。"
+          "type": "paragraph",
+          "text": "比较器按储电比例输出 0 至 15 级信号。红石模式按额定输出量判断余量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "七种模式与§<link;mhera:batbox#overview;低压储电箱>相同。本机一刻额定输出为 512 FE，二十刻为 10,240 FE。"
         }
       ]
     }

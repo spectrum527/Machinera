@@ -3,14 +3,13 @@
   "category": "cables",
   "order": 50,
   "title": "Glass Fibre Cable",
-  "summary": "Trunk cable losing only 0.025 EU per block (1 EU per 40 blocks). Voltage tier 5, max voltage 8192 EU/p.",
+  "summary": "Each segment carries up to 32,768 FE/t. A fully insulated trunk. An uncolored segment can join branches of different colors.",
   "icon": "mhera:glass_fibre_cable",
   "tags": [
     "glass_fibre_cable",
-    "cable",
-    "Voltage tier 5",
-    "energium",
-    "foam"
+    "Glass Fibre Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:glass_fibre_cable",
@@ -19,11 +18,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:glass_fibre_cable> is Machinera's lowest-loss, highest-voltage conductor. It handles Tier 5 packets up to 8,192 EU/p at 0.025 EU loss per block, never shocks entities, and accepts all 16 Painter dye colors."
+          "text": "A fully insulated trunk. An uncolored segment can join branches of different colors."
         },
         {
           "type": "table",
@@ -33,28 +32,36 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 5, max voltage 8192 EU/p"
+              "Combined flow",
+              "32,768 FE/t"
             ],
             [
-              "Line loss",
-              "0.025 EU/block (0 EU lost up to 39 blocks under default rounding; 1 EU per 40 blocks)"
+              "Dye",
+              "All 16 colors"
             ],
             [
-              "Safety and painting",
-              "Inherently shock-free; paintable in 16 colors to isolate parallel trunks"
+              "Foam cover",
+              "Same throughput, no shock"
             ],
             [
-              "Foamed variant",
-              "§<item;mhera:glass_fibre_foam_cable> via CF Sprayer, preserving dye and ratings"
+              "Insulation",
+              "Fully insulated"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and trunk wiring",
+      "title": "Crafting and wiring",
       "blocks": [
         {
           "type": "recipe",
@@ -62,11 +69,8 @@
           "title": "Glass Fibre Cable crafting recipe (crafts 6)"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Requires §<item;mhera:energium_dust> (crafted from 5 Redstone and 4 Diamond Dust) and Silver Dust from ore washing or thermal centrifugation.",
-            "Works equally well for collecting 1 EU/t solar arrays up to 39 blocks with zero rounded loss and for carrying thousands of EU/t from nuclear reactors or EV Storage Units."
-          ]
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

@@ -268,6 +268,38 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
         return state.hasProperty(arm) && state.getValue(arm);
     }
 
+    /** Pipe end controls do not apply to tanks. */
+    public boolean isPipe() {
+        return spec.kind() == Kind.FLUID_PIPE || spec.kind() == Kind.ITEM_PIPE;
+    }
+
+    /** Only the channel carried by this pipe may switch an end. */
+    public boolean matchesChannel(com.machinera.mhera.access.MachineAccess.Channel channel) {
+        return switch (channel) {
+            case ITEM -> spec.kind() == Kind.ITEM_PIPE;
+            case FLUID -> spec.kind() == Kind.FLUID_PIPE;
+            case ENERGY -> false;
+        };
+    }
+
+    /** Switches a validated pipe face and refreshes both ends of the connection. */
+    public boolean togglePipe(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            com.machinera.mhera.access.MachineAccess.Channel channel) {
+        if (side == null
+                || !matchesChannel(channel)
+                || !level.hasChunkAt(pos)
+                || level.getBlockState(pos).getBlock() != this
+                || !(level.getBlockEntity(pos) instanceof TransportNode node)
+                || !node.toggle(side)) return false;
+        node.invalidateMachinePorts();
+        refreshConnections(level, pos);
+        level.updateNeighborsAt(pos, this);
+        return true;
+    }
+
     @Override
     public boolean wrenchUsesLoot() {
         return true;
@@ -361,8 +393,11 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
                             ? TransportNode.acceptsDefaultOutput(state, side)
                             : node.permitsOutbound(side);
             boolean allowed =
-                    (intake && TransportNode.machineOutput(target, face))
-                            || (outlet && TransportNode.machineInput(target, face));
+                    spec.kind() == Kind.ITEM_PIPE
+                            ? (intake && TransportNode.machineOutput(target, face))
+                                    || (outlet && TransportNode.machineInput(target, face))
+                            : (intake && TransportNode.fluidOutput(target, face))
+                                    || (outlet && TransportNode.fluidInput(target, face));
             if (!allowed
                     && spec.kind() == Kind.ITEM_PIPE
                     && node != null

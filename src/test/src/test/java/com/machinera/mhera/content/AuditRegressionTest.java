@@ -88,7 +88,7 @@ class AuditRegressionTest {
     }
 
     @Test
-    void lossyCableRoutesPreserveArrivedVoltageForOvervoltageDetection() {
+    void longGoldRouteIsLosslessAtEveryPower() {
         var allFaces = EnumSet.allOf(Face.class);
         var sourcePorts = new Ports(Set.of(), allFaces, false);
         var sinkPorts = new Ports(allFaces, Set.of(), false);
@@ -103,18 +103,11 @@ class AuditRegressionTest {
         var sink = new Position(6, 0, 0);
         graph.put(sink, sinkPorts);
 
-        // 5 double-insulated gold cables (0.4 loss each -> rawLoss 2.002 -> rounded loss 2).
-        var route = graph.routes(source, pos -> 0.4).get(0);
-        double roundedLoss = Math.floor(route.rawLoss());
-        assertEquals(2.0, roundedLoss, 1e-9);
-
-        double arrivedRounded = 512.0 - roundedLoss;
-        assertTrue(arrivedRounded > 32.0, "512 EU/t over 5 gold cables must exceed LV 32 EU/t");
-
-        double arrivedUnrounded = 128.0 - route.rawLoss();
-        assertTrue(
-                arrivedUnrounded > 32.0,
-                "128 EU/t with roundEnetLoss=false must still exceed LV 32 EU/t");
+        var route = graph.routes(source, false, p -> true).get(0);
+        assertEquals(5, route.conductors().size());
+        assertEquals(512, PowerGrid.transfer(512, 0, true, n -> n));
+        assertEquals(128, PowerGrid.transfer(128, 0, false, n -> n));
+        assertTrue(graph.routes(source, false, p -> p.x() != 3).isEmpty());
     }
 
     @Test
@@ -132,24 +125,24 @@ class AuditRegressionTest {
         // Electric Heat Generator (Q = I^2 * R * t, max 10 coils -> 95.2% efficiency, 0.525 EU/HU):
         // Even at the 100% theoretical ceiling (0.5 EU/HU), neither Stirling nor Steam loops gain
         // net energy; with real 1-ohm internal resistance every loop is strictly net-negative.
-        double stirlingReturnPerHu = 0.5;
+        double stirlingReturnPerHu = 2;
         for (int coils = 1; coils <= ElectricHeaterPhysics.MAX_COILS; coils++) {
             assertTrue(
                     stirlingReturnPerHu < ElectricHeaterPhysics.euCost(coils, 1),
                     "Stirling loop must be strictly net-loss for " + coils + " coils");
         }
 
-        // Normal steam: boiler costs 110 HU -> turbine yields 200 KU (50 EU).
+        // Normal steam: boiler costs 110 HU -> turbine yields 200 KU (200 FE).
         double normalInputEu = ElectricHeaterPhysics.euCost(ElectricHeaterPhysics.MAX_COILS, 110);
-        double normalOutputEu = 200 * 0.25;
-        assertTrue(normalInputEu > 110 * 0.5);
+        double normalOutputEu = 200;
+        assertTrue(normalInputEu > 110 * 2);
         assertTrue(normalOutputEu < normalInputEu);
 
         // Superheated steam: boiler costs 300 HU ->
-        // first turbine yields 400 KU (100 EU) + 90 mB normal steam (<= 180 KU = 45 EU) = 145 EU.
+        // first turbine yields 400 KU (400 FE) + 90 mB normal steam (<= 180 KU = 180 FE) = 580 FE.
         double superInputEu = ElectricHeaterPhysics.euCost(ElectricHeaterPhysics.MAX_COILS, 300);
-        double superOutputEu = 400 * 0.25 + (90.0 / 100.0) * 200 * 0.25;
-        assertTrue(superInputEu > 300 * 0.5);
+        double superOutputEu = 400 + (90.0 / 100.0) * 200;
+        assertTrue(superInputEu > 300 * 2);
         assertTrue(superOutputEu < superInputEu);
     }
 
@@ -158,6 +151,24 @@ class AuditRegressionTest {
         var extreme = new ProcessingUpgrades(64, 4, 16).stats(300, 2, 32, 1200);
         assertTrue(extreme.duration() >= 1);
         assertTrue(extreme.energyPerTick() > 0);
-        assertTrue(extreme.capacity() >= extreme.energyPerTick());
+        assertFalse(extreme.operable());
+        assertFalse(new ProcessingUpgrades(256, 0, 0).stats(300, 8, 2400, 1).operable());
+        int[] chips = {0, 1, 8, 12, 14, 16, 20};
+        int[] costs = {8, 13, 344, 2252, 5765, 14757, 96714};
+        int[] durations = {300, 210, 17, 4, 2, 2, 1};
+        for (int i = 0; i < chips.length; i++) {
+            var stats = new ProcessingUpgrades(chips[i], 0, 0).stats(300, 8, 2400, 1);
+            assertEquals(costs[i], stats.energyPerTick());
+            assertEquals(durations[i], stats.duration());
+            assertTrue(stats.capacity() >= stats.energyPerTick());
+        }
+        for (int i = 0; i <= 6; i++) {
+            var u = new ProcessingUpgrades(0, i, 0);
+            assertEquals(4096L << (2 * Math.min(i, 4)), u.inputLimit(8));
+            assertEquals(8192L << (2 * Math.min(i, 4)), u.inputLimit(128));
+        }
+        assertThrows(
+                ArithmeticException.class,
+                () -> new ProcessingUpgrades(0, 4, 0).throughput(Long.MAX_VALUE));
     }
 }

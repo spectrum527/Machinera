@@ -199,7 +199,7 @@ public class MachineBlock extends ForgeVersion.MachineBlockBase implements Wrenc
         if (stack.hasTag()
                 && level.getBlockEntity(pos) instanceof StorageDevice device
                 && !level.isClientSide) {
-            device.receive(stack.getTag().getDouble(StorageDevice.STORED_ENERGY));
+            device.receive(stack.getTag().getLong(StorageDevice.STORED_ENERGY));
         }
     }
 
@@ -208,7 +208,7 @@ public class MachineBlock extends ForgeVersion.MachineBlockBase implements Wrenc
             ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         if (kind.storesEnergy() && stack.hasTag()) {
-            double stored = stack.getTag().getDouble(StorageDevice.STORED_ENERGY);
+            double stored = stack.getTag().getLong(StorageDevice.STORED_ENERGY);
             double capacity =
                     com.machinera.mhera.content.PowerGrid.storage(kind.storagePath()).capacity();
             if (stored > 0) {

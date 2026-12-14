@@ -3,13 +3,12 @@
   "category": "world_machines",
   "order": 120,
   "title": "Batch Crafter",
-  "summary": "Template-locked electric auto-crafter that completes one 3x3 crafting operation every 16 ticks for 32 EU. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Template-locked electric auto-crafter that completes one 3x3 crafting operation every 16 ticks for 128 FE.",
   "icon": "mhera:batch_crafter",
   "tags": [
     "batch crafter",
     "auto crafting",
-    "template",
-    "Voltage tier 2"
+    "template"
   ],
   "item_bindings": [
     "mhera:batch_crafter"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batch_crafter> is a Tier 2 automated crafting machine with a 10,000 EU buffer. After you lay out a recipe in its 3x3 template grid (slots 18 to 26), it crafts one operation every 16 ticks (0.8 seconds) at 32 EU per craft (2 EU/t average) whenever matching ingredients fill slots 0 to 8."
+          "text": "The §<item;mhera:batch_crafter> is a automated crafting machine with a 40,000 FE buffer. After you lay out a recipe in its 3x3 template grid (slots 18 to 26), it crafts one operation every 16 ticks (0.8 seconds) at 128 FE per craft (8 FE/t average) whenever matching ingredients fill slots 0 to 8."
         },
         {
           "type": "table",
@@ -31,12 +30,12 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 2, max voltage 128 EU/p, 10,000 EU buffer"
+              "Power and storage",
+              "FE, 40,000 FE buffer"
             ],
             [
               "Craft interval and cost",
-              "1 craft every 16 ticks (0.8 s) at 32 EU per craft"
+              "1 craft every 16 ticks (0.8 s) at 128 FE per craft"
             ],
             [
               "Redstone behavior",

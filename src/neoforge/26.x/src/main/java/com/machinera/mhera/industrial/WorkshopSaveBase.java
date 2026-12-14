@@ -89,7 +89,8 @@ abstract class WorkshopSaveBase extends BlockEntity {
             inventory.add(node.inventory.getItem(index));
         }
         output.store("items", ItemStack.OPTIONAL_CODEC.listOf(), inventory);
-        output.putDouble("mhera_energy", node.energy);
+        output.putLong("fe", (long) node.energy);
+        output.putInt("heater_credit", node.heaterCredit);
         output.putInt("mhera_heat", node.heat);
         output.putInt("mhera_heat_fuel", node.heatFuelTicks);
         if (node.inventory.isFuelProduct(node.inventory.getItem(0)))
@@ -127,7 +128,8 @@ abstract class WorkshopSaveBase extends BlockEntity {
             node.inventory.setItem(
                     index, index < inventory.size() ? inventory.get(index) : ItemStack.EMPTY);
         }
-        double stored = input.getDoubleOr("mhera_energy", 0);
+        node.heaterCredit = Math.max(0, Math.min(2519, input.getIntOr("heater_credit", 0)));
+        double stored = input.getLongOr("fe", 0);
         node.energy = Double.isFinite(stored) ? Math.max(0, stored) : 0;
         node.heat = Math.max(0, input.getIntOr("mhera_heat", 0));
         node.heatFuelTicks = Math.max(0, input.getIntOr("mhera_heat_fuel", 0));

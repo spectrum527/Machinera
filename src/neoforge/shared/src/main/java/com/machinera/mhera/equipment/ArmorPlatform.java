@@ -157,7 +157,7 @@ public final class ArmorPlatform {
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             var can = inventory.getItem(slot);
             if (!NativeArmor.isFilledCan(can)) continue;
-            if (!spend(helmet, 1_000)) return;
+            if (!spend(helmet, 4_000)) return;
             can.shrink(1);
             player.getFoodData().eat(1, 0.6F);
             var tin = NativeArmor.emptyCan();

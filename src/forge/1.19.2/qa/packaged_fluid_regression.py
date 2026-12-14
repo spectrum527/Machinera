@@ -61,7 +61,7 @@ def main():
         server.send('gamerule doMobSpawning false', 'forceload add 0 0 31 31',
             'fill 0 149 0 22 149 11 minecraft:stone',
             f'setblock {single} mhera:ore_washing_plant',
-            f'data merge block {single} {{mhera_energy:16000.0d,Items:[{{Slot:0b,id:"mhera:crushed_copper",Count:11b}},{{Slot:6b,id:"mhera:water_cell",Count:1b}}]}}',
+            f'data merge block {single} {{fe:64000L,Items:[{{Slot:0b,id:"mhera:crushed_copper",Count:11b}},{{Slot:6b,id:"mhera:water_cell",Count:1b}}]}}',
             f'setblock {queued} mhera:ore_washing_plant',
             f'data merge block {queued} {{Items:[{{Slot:6b,id:"mhera:water_cell",Count:9b}}]}}',
             f'setblock {no_power} mhera:ore_washing_plant',
@@ -73,9 +73,9 @@ def main():
             f'setblock {partial} mhera:geo_generator',
             f'data merge block {partial} {{Items:[{{Slot:0b,id:"mhera:fluid_cell",Count:1b,tag:{{Fluid:{{FluidName:"minecraft:lava",Amount:250}}}}}}]}}',
             f'setblock {geo7000} mhera:geo_generator',
-            f'data merge block {geo7000} {{eu:2400.0d,millibuckets:7000,Items:[{{Slot:0b,id:"mhera:lava_cell",Count:1b}}]}}',
+            f'data merge block {geo7000} {{fe:9600L,millibuckets:7000,Items:[{{Slot:0b,id:"mhera:lava_cell",Count:1b}}]}}',
             f'setblock {geo7001} mhera:geo_generator',
-            f'data merge block {geo7001} {{eu:2400.0d,millibuckets:7001,Items:[{{Slot:0b,id:"mhera:lava_cell",Count:1b}}]}}',
+            f'data merge block {geo7001} {{fe:9600L,millibuckets:7001,Items:[{{Slot:0b,id:"mhera:lava_cell",Count:1b}}]}}',
             f'setblock {semi} mhera:semifluid_generator',
             f'data merge block {semi} {{mhera_input_fluid:{{FluidName:"mhera:biogas",Amount:1000}},Items:[{{Slot:0b,id:"mhera:fluid_cell",Count:1b,tag:{{Fluid:{{FluidName:"mhera:biogas",Amount:1000}}}}}}]}}',
             f'setblock {heater} mhera:fluid_heat_generator[facing=east]',
@@ -87,16 +87,16 @@ def main():
             f'setblock {idle_furnace} mhera:blast_furnace',
             f'data merge block {idle_furnace} {{Items:[{{Slot:4b,id:"mhera:air_cell",Count:9b}}]}}',
             f'setblock {full_semi} mhera:semifluid_generator',
-            f'data merge block {full_semi} {{mhera_energy:16000.0d,mhera_input_fluid:{{FluidName:"mhera:biogas",Amount:9000}},'
+            f'data merge block {full_semi} {{fe:64000L,mhera_input_fluid:{{FluidName:"mhera:biogas",Amount:9000}},'
             'Items:[{Slot:0b,id:"mhera:fluid_cell",Count:1b,tag:{Fluid:{FluidName:"mhera:biogas",Amount:1000}}}]}',
             'scoreboard objectives add mherafluid dummy', 'say MHERA_FLUID_FIXTURE_READY')
         if not server.wait('[Server] MHERA_FLUID_FIXTURE_READY', 20):
             raise AssertionError('World setup did not finish')
         time.sleep(3)
         server.send(f'execute store result score #geo250 mherafluid run data get block {partial} millibuckets',
-                    f'execute store result score #geoEU mherafluid run data get block {partial} eu',
+                    f'execute store result score #geoFE mherafluid run data get block {partial} fe',
                     f'execute store result score #semi mherafluid run data get block {semi} mhera_input_fluid.Amount',
-                    f'execute store result score #semiEU mherafluid run data get block {semi} mhera_energy',
+                    f'execute store result score #semiFE mherafluid run data get block {semi} fe',
                     f'execute store result score #air mherafluid run data get block {furnace} mhera_input_fluid.Amount',
                     f'execute store result score #heat mherafluid run data get block {heater} mhera_input_fluid.Amount')
         server.require('idle_unpowered_washer_prefills_eight_of_nine', items(queued, 'mhera:water_cell', 1, 6),
@@ -113,10 +113,10 @@ def main():
                        f'if data block {geo7001} {{millibuckets:7001}}', f'unless data block {geo7001} Items[{{Slot:1b}}]')
         server.require('partial_lava_cell_returns_and_generates', f'unless data block {partial} Items[{{Slot:0b}}]',
                        items(partial, 'mhera:fluid_cell', 1, 1), 'if score #geo250 mherafluid matches 1..249',
-                       'if score #geoEU mherafluid matches 1..')
+                       'if score #geoFE mherafluid matches 1..')
         server.require('semifluid_prefills_queued_cell_and_generates', f'unless data block {semi} Items[{{Slot:0b}}]',
                        items(semi, 'mhera:fluid_cell', 1, 9), 'if score #semi mherafluid matches 1001..1999',
-                       'if score #semiEU mherafluid matches 1..')
+                       'if score #semiFE mherafluid matches 1..')
         server.require('heated_furnace_and_heater_prefill_both_cells', f'unless data block {furnace} Items[{{Slot:4b}}]',
                        items(furnace, 'mhera:fluid_cell', 2, 13), 'if score #air mherafluid matches 1001..1999',
                        f'unless data block {heater} Items[{{Slot:0b}}]', items(heater, 'mhera:fluid_cell', 2, 9),
@@ -128,7 +128,7 @@ def main():
                        f'if data block {idle_furnace} {{mhera_input_fluid:{{Amount:8000}}}}',
                        items(idle_furnace, 'mhera:air_cell', 1, 4), items(idle_furnace, 'mhera:fluid_cell', 8, 13))
         server.require('saturated_semifluid_fills_to_10000',
-                       f'if data block {full_semi} {{mhera_energy:16000.0d,mhera_input_fluid:{{Amount:10000}}}}',
+                       f'if data block {full_semi} {{fe:64000L,mhera_input_fluid:{{Amount:10000}}}}',
                        f'unless data block {full_semi} Items[{{Slot:0b}}]', items(full_semi, 'mhera:fluid_cell', 1, 9))
         server.send(f'data merge block {full_semi} {{Items:[{{Slot:0b,id:"mhera:fluid_cell",Count:1b,'
                     'tag:{Fluid:{FluidName:"mhera:biogas",Amount:1000}}}]}')
@@ -137,7 +137,7 @@ def main():
                        f'if data block {full_semi} {{mhera_input_fluid:{{Amount:10000}},Items:[{{Slot:0b,'
                        'id:"mhera:fluid_cell",tag:{Fluid:{FluidName:"mhera:biogas",Amount:1000}}}]}',
                        f'unless data block {full_semi} Items[{{Slot:9b}}]')
-        server.send(f'data merge block {queued} {{mhera_energy:16000.0d,Items:[{{Slot:0b,id:"mhera:crushed_copper",Count:1b}},'
+        server.send(f'data merge block {queued} {{fe:64000L,Items:[{{Slot:0b,id:"mhera:crushed_copper",Count:1b}},'
                     '{Slot:6b,id:"mhera:water_cell",Count:1b},{Slot:14b,id:"mhera:fluid_cell",Count:8b}]}')
         server.require('full_washer_starts_work_with_ninth_cell',
                        items(queued, 'mhera:water_cell', 1, 6), items(queued, 'mhera:fluid_cell', 8, 14),
@@ -154,7 +154,7 @@ def main():
                        f'unless data block {single} {{mhera_progress:0}}')
         for completed in range(1, 11):
             # Existing GameTest and Neo native tests verify natural cycle duration separately.
-            server.send(f'data merge block {single} {{mhera_energy:16000.0d,mhera_progress:499}}')
+            server.send(f'data merge block {single} {{fe:64000L,mhera_progress:499}}')
             fluid = (f'if data block {single} {{mhera_input_fluid:{{FluidName:"minecraft:water",Amount:{1000-completed*100}}}}}'
                      if completed < 10 else f'unless data block {single} mhera_input_fluid')
             server.require(f'washer_batch_{completed}_uses_100mb',
@@ -174,7 +174,7 @@ def main():
                     'setblock 48 150 47 mhera:reactor_chamber', 'setblock 48 150 49 mhera:reactor_chamber',
                     f'setblock {port} mhera:reactor_fluid_port',
                     f'setblock {bottler} mhera:fluid_bottler',
-                    f'data merge block {bottler} {{mhera_energy:400.0d,mhera_input_fluid:{{FluidName:"minecraft:water",Amount:7751}},'
+                    f'data merge block {bottler} {{fe:1600L,mhera_input_fluid:{{FluidName:"minecraft:water",Amount:7751}},'
                     'Items:[{Slot:1b,id:"mhera:fluid_cell",Count:1b,tag:{Fluid:{FluidName:"minecraft:water",Amount:250}}}]}')
         time.sleep(2)
         server.send(f'data merge block {core} {{coolant:9751,Items:[{{Slot:54b,id:"mhera:fluid_cell",Count:1b,'

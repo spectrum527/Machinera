@@ -3,16 +3,13 @@ protection/wrenchLogging	Bool	true	SERVER	bool	记录扳手拆机操作
 protection/nukeExplosionPowerLimit	Float32	60.0	SERVER	finite32	核装置爆炸威力上限（原版 TNT 为 4）
 protection/reactorExplosionPowerLimit	Float32	45.0	SERVER	finite32	反应堆爆炸威力上限，非正值关闭相应过热破坏
 protection/enableNuke	Bool	true	SERVER	bool	核装置启用开关
-balance/minerDischargeTier	Int32	1	SERVER	int32	采矿机可用放电物品的档位
 balance/teleporterUseInventoryWeight	Bool	true	SERVER	bool	传送能耗计入玩家背包重量
 balance/energyRetainedInStorageBlockDrops	Float64	0.8	SERVER	0..1	符合条件的储电方块拆取后保留的电量比例
-balance/massFabricatorTier	Int32	3	SERVER	int32	质量制造机的用电档位
-balance/matterFabricatorTier	Int32	3	SERVER	int32	物质制造机的用电档位
 balance/uuEnergyFactor	Float32	1.0	SERVER	finite32	UU 生产能耗倍率
 balance/recyclerBlacklist	List<String>	["minecraft:glass_pane","minecraft:stick","minecraft:snowball","minecraft:snow","minecraft:snow_block","mhera:wooden_scaffold"]	SERVER	recipe_inputs	回收排除项，白名单为空时使用
 balance/recyclerWhitelist	List<String>	[]	SERVER	recipe_inputs	回收允许项，非空时只接受匹配项
 balance/watermillAutomation	Bool	false	SERVER	bool	水力发电机水槽可由自动化操作
-balance/euPerChunk	Float32	1.0	SERVER	finite32	区块加载器维持每个区块的 EU/t
+balance/chunkLoaderFePerTick	Int32	32	SERVER	int32	区块加载器每台工作时的 FE/t
 balance/energy/generator/generator	Float32	1.0	SERVER	finite32	基础火力发电产出倍率
 balance/energy/generator/geothermal	Float32	1.0	SERVER	finite32	地热发电产出倍率
 balance/energy/generator/water	Float64	1.0	SERVER	finite64	水力发电产出倍率
@@ -47,14 +44,5 @@ balance/uu-values/predefined/mhera:iridium_shard	Float64	1333.0	SERVER	finite64	
 recipes/ignoreInvalidRecipes	Bool	false	SERVER	bool	处理不合法配方时允许跳过
 misc/hideSecretRecipes	Bool	true	SERVER	bool	隐藏带保密标记的配方
 misc/allowBurningScrap	Bool	true	SERVER	bool	废料可以用作燃料
-misc/useLinearTransferModel	Bool	false	SERVER	bool	选用线性的能量传输模型
-misc/roundEnetLoss	Bool	true	SERVER	bool	对能量网传输损耗向下取整
-misc/enableEnetExplosions	Bool	true	SERVER	bool	允许过压受能设备爆炸
-misc/enableEnetCableMeltdown	Bool	true	SERVER	bool	允许线缆因过载熔毁
 debug/logEmptyWrenchDrops	Bool	true	SERVER	bool	记录扳手拆机时无掉落物的情况
-debug/logGridUpdateIssues	Bool	true	SERVER	bool	记录电网拓扑更新异常
-debug/logEnetApiAccesses	Bool	false	SERVER	bool	记录能量网 API 的变更操作
-debug/logEnetApiAccessTraces	Bool	false	SERVER	bool	记录能量网变更操作的调用跟踪
-debug/logGridUpdatesVerbose	Bool	false	SERVER	bool	详细记录电网拓扑更新
-debug/logGridCalculationIssues	Bool	true	SERVER	bool	记录电网计算异常
 crops/defaultProfile	String	"mhera:standard"	SERVER	profile_id	作物架未指定且没有匹配规则时使用的作物配置 ID

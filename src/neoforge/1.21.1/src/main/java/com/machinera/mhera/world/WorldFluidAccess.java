@@ -33,6 +33,10 @@ final class WorldFluidAccess {
                 RegisterCapabilitiesEvent.class,
                 event -> {
                     event.registerBlockEntity(
+                            Capabilities.EnergyStorage.BLOCK,
+                            WorldPlatform.machineType(),
+                            MachinePorts::energy);
+                    event.registerBlockEntity(
                             Capabilities.ItemHandler.BLOCK,
                             WorldPlatform.machineType(),
                             (machine, side) ->

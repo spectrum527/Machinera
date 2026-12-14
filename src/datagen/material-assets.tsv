@@ -111,3 +111,15 @@ mhera:uranium_235	items/resource/nuclear/uranium_235	Uranium 235	铀-235
 mhera:uranium_238	items/resource/nuclear/uranium_238	Uranium 238	铀-238
 mhera:uranium_ingot	items/resource/ingot/uranium	Refined Uranium	铀锭
 mhera:uranium_pellet	items/resource/nuclear/uranium_pellet	Pellets of Enriched Uranium Nuclear Fuel	浓缩铀核燃料靶丸
+mhera:crushed_osmium	items/resource/crushed/osmium	Crushed Osmium Ore	粉碎锇矿石
+mhera:purified_osmium	items/resource/purified/osmium	Purified Crushed Osmium Ore	纯净的粉碎锇矿石
+mhera:osmium_dust	items/resource/dust/osmium	Osmium Dust	锇粉
+mhera:small_osmium_dust	items/resource/dust/small_osmium	Tiny Pile of Osmium Dust	小撮锇粉
+mhera:crushed_nickel	items/resource/crushed/nickel	Crushed Nickel Ore	粉碎镍矿石
+mhera:purified_nickel	items/resource/purified/nickel	Purified Crushed Nickel Ore	纯净的粉碎镍矿石
+mhera:nickel_dust	items/resource/dust/nickel	Nickel Dust	镍粉
+mhera:small_nickel_dust	items/resource/dust/small_nickel	Tiny Pile of Nickel Dust	小撮镍粉
+mhera:crushed_zinc	items/resource/crushed/zinc	Crushed Zinc Ore	粉碎锌矿石
+mhera:purified_zinc	items/resource/purified/zinc	Purified Crushed Zinc Ore	纯净的粉碎锌矿石
+mhera:zinc_dust	items/resource/dust/zinc	Zinc Dust	锌粉
+mhera:small_zinc_dust	items/resource/dust/small_zinc	Tiny Pile of Zinc Dust	小撮锌粉

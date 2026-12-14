@@ -77,7 +77,7 @@ public class MachineBlock extends NativeGameplay.MachineBlockBase implements Wre
         if (kind.storage()
                 && level instanceof ServerLevel
                 && level.getBlockEntity(pos) instanceof IndustrialMachine machine) {
-            machine.receive(stack.getOrDefault(IndustrialContent.EU.get(), 0.0));
+            machine.receive(stack.getOrDefault(IndustrialContent.FE.get(), 0L));
         }
     }
 

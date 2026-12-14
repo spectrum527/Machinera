@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 120,
   "title": "Mining Laser",
-  "summary": "Tier 3 ranged mining tool holding 300,000 EU with eight selectable beam modes for tunneling, smelting, and area clearing.",
+  "summary": "ranged mining tool holding 1,200,000 FE with eight selectable beam modes for tunneling, smelting, and area clearing.",
   "icon": "mhera:mining_laser",
   "tags": [
     "mining laser",
@@ -20,14 +20,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mining_laser> is a Tier 3 ranged excavation tool storing 300,000 EU with a 512 EU/t charge rate. Right-clicking fires a beam with a 5-tick cooldown, while sneak-right-clicking cycles through eight modes at no EU cost."
+          "text": "The §<item;mhera:mining_laser> is a ranged excavation tool storing 1,200,000 FE with a 2,048 FE/t charge rate. Right-clicking fires a beam with a 5-tick cooldown, while sneak-right-clicking cycles through eight modes at no FE cost."
         },
         {
           "type": "table",
           "headers": [
             "Index",
             "Mode",
-            "EU per shot",
+            "FE per shot",
             "Array and hits",
             "Behavior"
           ],
@@ -35,56 +35,56 @@
             [
               "1",
               "Mining",
-              "1,250 EU",
+              "5,000 FE",
               "1 beam, 8 hits",
               "Standard straight bore"
             ],
             [
               "2",
               "Low Focus",
-              "100 EU",
+              "400 FE",
               "1 beam, 1 hit",
               "Short-range single-block shot"
             ],
             [
               "3",
               "Long Range",
-              "5,000 EU",
+              "20,000 FE",
               "1 beam, 24 hits",
               "Extended straight tunnel"
             ],
             [
               "4",
               "Horizontal",
-              "3,000 EU",
+              "12,000 FE",
               "1 beam, 14 hits",
               "Fires level along the horizon; rejects steep pitch angles"
             ],
             [
               "5",
               "Super-Heat",
-              "2,500 EU",
+              "10,000 FE",
               "1 beam, 8 hits",
               "Smelts broken block drops in place"
             ],
             [
               "6",
               "Scatter",
-              "10,000 EU",
+              "40,000 FE",
               "5x5 diverging cone, 3 hits",
               "Clears wide caverns"
             ],
             [
               "7",
               "Explosive",
-              "5,000 EU",
+              "20,000 FE",
               "1 beam, 3x3x3 impact",
               "Breaks mineable blocks in a 3x3x3 cube on impact"
             ],
             [
               "8",
               "3x3",
-              "3,000 EU",
+              "12,000 FE",
               "3x3 parallel array, 4 hits",
               "Cuts uniform 3x3 corridors"
             ]
@@ -110,7 +110,7 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in Tier 3 or higher units such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or §<link;mhera:energy_pack#overview;Energy Pack>.",
+            "Recharges in or higher units such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or §<link;mhera:energy_pack#overview;Energy Pack>.",
             "Horizontal mode checks that vertical look pitch stays within 0.5 of level before firing."
           ]
         }

@@ -82,7 +82,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
                                                                                                             id),
                                                                                             Component
                                                                                                     .literal(
-                                                                                                            "IC2 acceptance"
+                                                                                                            "Machinera acceptance"
                                                                                                                     + " menu")));
                                                                             return 1;
                                                                         }))
@@ -149,7 +149,8 @@ public final class PlayMenuFixture implements IExtensionPoint {
                 snapshot.get(ActiveConfig.scalarKey("balance/fermenter/hU_per_run", Integer.class));
         context.getSource()
                 .sendSuccess(
-                        () -> Component.literal("IC2 checked values " + ratio + "/" + heat), false);
+                        () -> Component.literal("Machinera checked values " + ratio + "/" + heat),
+                        false);
         return 1;
     }
 
@@ -165,7 +166,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
         level.setBlockAndUpdate(pos, block.defaultBlockState());
         if (level.getBlockEntity(pos) instanceof IndustrialMachine machine) {
             machine.setItem(0, new ItemStack(Items.COAL, 2));
-            machine.receive(1_200);
+            machine.receive(4_800);
         }
         player.gameMode.useItemOn(
                 player,
@@ -192,7 +193,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
                         .getOptional(ResourceLocation.parse("mhera:mining_laser"))
                         .orElseThrow();
         var stack = new ItemStack(item);
-        stack.set(energyComponent(), 2_000.0);
+        stack.set(energyComponent(), 8_000L);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         player.gameMode.useItem(player, player.serverLevel(), stack, InteractionHand.MAIN_HAND);
         return 1;
@@ -212,8 +213,8 @@ public final class PlayMenuFixture implements IExtensionPoint {
         level.setBlockAndUpdate(source, box.setValue(BlockStateProperties.FACING, Direction.SOUTH));
         level.setBlockAndUpdate(
                 receiver, box.setValue(BlockStateProperties.FACING, Direction.EAST));
-        ((IndustrialMachine) level.getBlockEntity(source)).receive(32.5);
-        ((IndustrialMachine) level.getBlockEntity(receiver)).receive(39_999.5);
+        ((IndustrialMachine) level.getBlockEntity(source)).receive(130);
+        ((IndustrialMachine) level.getBlockEntity(receiver)).receive(159_999);
         var tool = equipment("meter");
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         player.gameMode.useItemOn(
@@ -229,7 +230,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var player = context.getSource().getPlayerOrException();
         var boots = equipment("quantum_boots");
-        boots.set(energyComponent(), 9_000.0);
+        boots.set(energyComponent(), 36_000L);
         player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
         player.setItemSlot(EquipmentSlot.FEET, boots);
         return 1;
@@ -264,12 +265,12 @@ public final class PlayMenuFixture implements IExtensionPoint {
                         .orElseThrow());
     }
 
-    static DataComponentType<Double> energyComponent() {
+    static DataComponentType<Long> energyComponent() {
         @SuppressWarnings("unchecked")
         var key =
-                (DataComponentType<Double>)
+                (DataComponentType<Long>)
                         BuiltInRegistries.DATA_COMPONENT_TYPE
-                                .getOptional(ResourceLocation.parse("mhera:eu"))
+                                .getOptional(ResourceLocation.parse("mhera:fe"))
                                 .orElseThrow();
         return key;
     }
@@ -282,7 +283,7 @@ public final class PlayMenuFixture implements IExtensionPoint {
                         BuiltInRegistries.ITEM
                                 .getOptional(ResourceLocation.parse("mhera:electric_jetpack"))
                                 .orElseThrow());
-        equipment.set(energyComponent(), 1_200.0);
+        equipment.set(energyComponent(), 4_800L);
         player.setItemSlot(EquipmentSlot.CHEST, equipment);
         return 1;
     }

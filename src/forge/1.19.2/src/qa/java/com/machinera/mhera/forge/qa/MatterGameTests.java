@@ -40,7 +40,7 @@ public final class MatterGameTests {
         world.setBlockAndUpdate(
                 source, block("mfsu").defaultBlockState().setValue(facing, Direction.EAST));
         var charged = machine(helper, source).saveWithoutMetadata();
-        charged.putDouble("mhera_energy", 3_600_000);
+        charged.putLong("fe", 14_400_000L);
         machine(helper, source).load(charged);
         for (var cable :
                 new BlockPos[] {

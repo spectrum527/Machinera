@@ -6,7 +6,7 @@ import com.machinera.mhera.content.PowerGrid;
 import java.util.List;
 
 enum MachineKind {
-    GENERATOR("generator", FUEL, CHARGE),
+    GENERATOR("generator", FUEL, CHARGE, UPGRADE),
     BATBOX("batbox", CHARGE, DISCHARGE),
     CESU("cesu", CHARGE, DISCHARGE),
     MFE("mfe", CHARGE, DISCHARGE),

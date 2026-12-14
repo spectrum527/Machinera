@@ -2,40 +2,28 @@
   "id": "ev_energy_adapter",
   "category": "energy_adapters",
   "order": 40,
-  "title": "EV Energy Adapter",
-  "summary": "Converts up to 2048 EU (8192 FE) per tick in either direction at 1 EU = 4 FE.",
-  "icon": "mhera:ev_energy_adapter",
+  "title": "Migrating the EV Energy Adapter",
+  "summary": "In a migrated copy of a 3.9.9 world this device becomes a Power Splitter and Merger IV.",
+  "icon": "mhera:ev_transformer",
   "tags": [
-    "EV Energy Adapter",
-    "EV",
-    "EU",
-    "FE",
-    "energy conversion"
+    "ev_energy_adapter",
+    "Migrating the EV Energy Adapter",
+    "3.9.9",
+    "FE"
   ],
-  "item_bindings": [
-    "mhera:ev_energy_adapter"
-  ],
+  "item_bindings": [],
   "sections": [
     {
       "id": "overview",
-      "title": "Wiring and direction",
+      "title": "World copy migration",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Connect FE to the red lightning bolt on the front and EU to any of the other five faces. Turn the front with a §<item;mhera:wrench>. Right-click to select EU → FE (default) or FE → EU. Both modes use the same connections and buffer."
+          "text": "Both blocks and items become a §<link;mhera:ev_transformer#overview;Power Splitter and Merger IV>. The original main face keeps its orientation. A former FE input selects fixed split mode and an FE output selects fixed merge mode."
         },
         {
-          "type": "bullets",
-          "items": [
-            "Tier 4, up to 2048 EU per packet. The five EU faces share a limit of 2048 EU per tick.",
-            "The front can push or pull FE. Input stops when the 16384 EU (65536 FE) buffer fills.",
-            "Conversion is lossless. EU cable losses and voltage limits still apply. The adapter has no upgrade slots."
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:ev_energy_adapter",
-          "title": "Crafting recipe"
+          "type": "paragraph",
+          "text": "Only the actual balance is converted. The main buffer holds up to 163,840 FE. The new device connects directly to FE networks."
         }
       ]
     }

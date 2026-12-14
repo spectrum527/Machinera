@@ -55,7 +55,7 @@ final class SlotRulesHost implements SlotRulesChecks.Host {
     }
 
     @Override
-    public void charge(ItemStack battery, double eu) {
-        PortableGear.restoreEnergy(battery, eu);
+    public void charge(ItemStack battery, double fe) {
+        PortableGear.restoreEnergy(battery, fe);
     }
 }

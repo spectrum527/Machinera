@@ -43,8 +43,18 @@ public abstract class InventoryDevice extends BlockEntity
         super.setRemoved();
     }
 
+    final com.machinera.mhera.access.MachinePortCache automation =
+            new com.machinera.mhera.access.MachinePortCache(this);
+
+    @Override
+    public void invalidateMachinePorts() {
+        automation.invalidate();
+        inventory.refresh();
+    }
+
     @Override
     public void invalidateCaps() {
+        automation.invalidate();
         super.invalidateCaps();
         inventory.invalidate();
     }
@@ -57,6 +67,8 @@ public abstract class InventoryDevice extends BlockEntity
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
+        if (!isRemoved() && capability == ForgeCapabilities.ENERGY)
+            return automation.energy(side).cast();
         if (!isRemoved() && capability == ForgeCapabilities.ITEM_HANDLER) {
             return inventory.handler(side).cast();
         }

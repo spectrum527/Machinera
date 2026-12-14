@@ -126,10 +126,14 @@ public final class ForgeContent {
                     "double_insulated_iron_cable",
                     "triple_insulated_iron_cable",
                     "glass_fibre_cable",
+                    "uhv_cable",
+                    "high_speed_detector_cable",
+                    "high_speed_splitter_cable",
                     "detector_cable",
                     "splitter_cable"
                 }) {
-            boolean specialized = path.equals("detector_cable") || path.equals("splitter_cable");
+            boolean specialized =
+                    path.endsWith("detector_cable") || path.endsWith("splitter_cable");
             CABLES.add(
                     block(
                             path,
@@ -171,6 +175,9 @@ public final class ForgeContent {
                                 new FuelMaterialItem(
                                         itemProperties(path),
                                         IndustrialMaterials.COKE_BURN_TIME_TICKS));
+            } else if (com.machinera.mhera.content.CompatMaterialVisibility.itemIds()
+                    .contains("mhera:" + path)) {
+                item(path, () -> new ForgeVersion.CreativeItem(itemProperties(path)) {});
             } else {
                 item(path, () -> new Item(itemProperties(path)));
             }

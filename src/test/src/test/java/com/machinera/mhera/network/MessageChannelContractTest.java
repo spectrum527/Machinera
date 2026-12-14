@@ -56,7 +56,7 @@ class MessageChannelContractTest {
 
     @Test
     void echoesEverySequenceToItsSourceWithoutProducingAnotherRequest() {
-        assertEquals("1", EchoProtocol.VERSION);
+        assertEquals("4", EchoProtocol.VERSION);
         channel.seal();
         assertTrue(echo.lastReply().isEmpty());
         for (long sequence :

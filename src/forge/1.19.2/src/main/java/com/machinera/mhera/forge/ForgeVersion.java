@@ -302,7 +302,11 @@ public final class ForgeVersion {
 
         @Override
         public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> output) {
-            if (allowedIn(tab)) {
+            var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(this);
+            if (allowedIn(tab)
+                    && id != null
+                    && com.machinera.mhera.content.CompatMaterialVisibility.current()
+                            .visible(id.toString())) {
                 ForgeGear.addCreativeStacks(this, output);
             }
         }

@@ -64,7 +64,7 @@ final class ChemicalPoolChecks {
     private int stage;
     private int stageStartTick;
     private int ticks;
-    private double magnetizerEuBefore;
+    private double magnetizerFeBefore;
     private boolean magnetizerLitDuringRun;
     private boolean ecoleraMagLitDuringRun;
 
@@ -101,9 +101,10 @@ final class ChemicalPoolChecks {
 
     private void setupStandaloneWrite(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
-        check("chem-builtin-23-loaded", ChemicalReactionRecipes.all().size() == 23);
+        int active = ChemicalReactionRecipes.all().size();
+        check("chem-builtin-recipes-" + active, active == 35);
 
-        // Scene 1: Real EU power line (Generator -> Insulated Copper Cable -> Chemical Reaction
+        // Scene 1: Real FE power line (Generator -> Insulated Copper Cable -> Chemical Reaction
         // Pool)
         NativeGameplayFixture.place(level, player, "generator", M_GEN);
         NativeGameplayFixture.place(level, player, "insulated_copper_cable", M_CABLE);
@@ -139,7 +140,7 @@ final class ChemicalPoolChecks {
 
         // Scene 2: Rapid Reaction Upgrade (dual concurrent lanes)
         placePool(level, player, M_POOL_RAPID, Direction.NORTH);
-        pool(level, M_POOL_RAPID).receive(16_000);
+        pool(level, M_POOL_RAPID).receive(64_000);
         var rapidMenu = openMenu(level, player, M_POOL_RAPID);
         var rapidUpg = new ItemStack(item("mhera:rapid_reaction_upgrade"), 2);
         // Dedicated slot 13 enforces max 1 per dedicated upgrade
@@ -160,7 +161,7 @@ final class ChemicalPoolChecks {
 
         // Scene 3: Fluid Tank Expansion Upgrade on Heated Pool (3-fluid gate + removal safety lock)
         placeHeatedPool(level, player, M_POOL_FLUID_EXP, Direction.NORTH);
-        pool(level, M_POOL_FLUID_EXP).receive(32_000);
+        pool(level, M_POOL_FLUID_EXP).receive(128_000);
         NativeTransferAccess.fillAny(
                 level, M_POOL_FLUID_EXP, Direction.UP, fluidStack("mhera:biomass", 1000), false);
         NativeTransferAccess.fillAny(
@@ -201,7 +202,7 @@ final class ChemicalPoolChecks {
 
         // Scene 4: Item Tray Upgrade on Heated Pool (5-in / 6-out Slag Leaching)
         placeHeatedPool(level, player, M_POOL_ITEM_TRAY, Direction.NORTH);
-        pool(level, M_POOL_ITEM_TRAY).receive(32_000);
+        pool(level, M_POOL_ITEM_TRAY).receive(128_000);
         var trayMenu = openMenu(level, player, M_POOL_ITEM_TRAY);
         check("chem-tray-slot4-locked-initially", !trayMenu.getSlot(4).isActive());
         check("chem-tray-slot10-locked-initially", !trayMenu.getSlot(10).isActive());
@@ -223,14 +224,14 @@ final class ChemicalPoolChecks {
         trayMenu.getSlot(4).set(new ItemStack(Items.SAND, 2));
         selectRecipe(level, player, M_POOL_ITEM_TRAY, 0, "mhera:chemical_reaction/slag_leaching");
 
-        // Scene 5: Magnetic Stirring Upgrade (ZERO EU on pool; Magnetizer 3 blocks below!)
+        // Scene 5: Magnetic Stirring Upgrade (ZERO FE on pool; Magnetizer 3 blocks below!)
         placePool(level, player, M_POOL_MAGNETIC, Direction.NORTH);
         level.setBlockAndUpdate(M_POOL_MAGNETIC.below(1), Blocks.STONE.defaultBlockState());
         level.setBlockAndUpdate(M_POOL_MAGNETIC.below(2), Blocks.STONE.defaultBlockState());
         NativeGameplayFixture.place(level, player, "magnetizer", M_MAGNETIZER);
         var magnetizer = (PowerNode) level.getBlockEntity(M_MAGNETIZER);
-        magnetizer.receive(4_000);
-        magnetizerEuBefore = magnetizer.bufferedEu().stored();
+        magnetizer.receive(16_000);
+        magnetizerFeBefore = magnetizer.bufferedEu().stored();
         var magMenu = openMenu(level, player, M_POOL_MAGNETIC);
         magMenu.getSlot(13).set(new ItemStack(item("mhera:magnetic_stirring_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -239,27 +240,27 @@ final class ChemicalPoolChecks {
                 level, M_POOL_MAGNETIC, Direction.UP, new FluidStack(Fluids.LAVA, 500), false);
         selectRecipe(level, player, M_POOL_MAGNETIC, 0, "mhera:chemical_reaction/stone_dust");
         check(
-                "chem-magnetic-pool-starts-zero-eu",
+                "chem-magnetic-pool-starts-zero-fe",
                 pool(level, M_POOL_MAGNETIC).bufferedEu().stored() == 0.0);
 
         // Scene 6: 6-Face Fine-Grained Output Routing + Auto-Output (also persisted for coldRead!)
         placePool(level, player, M_POOL_ROUTE, Direction.NORTH);
-        pool(level, M_POOL_ROUTE).receive(16_000);
-        // Place neighbor tanks on WEST (Left, face 2) and EAST (Right, face 3)
+        pool(level, M_POOL_ROUTE).receive(64_000);
+        // Place neighbor tanks on WEST (right, face 3) and EAST (left, face 2)
         // and barrels on UP (face 0) and DOWN (face 1)
         level.setBlockAndUpdate(M_POOL_ROUTE.west(), block("mhera:iron_tank").defaultBlockState());
         level.setBlockAndUpdate(M_POOL_ROUTE.east(), block("mhera:iron_tank").defaultBlockState());
         level.setBlockAndUpdate(M_POOL_ROUTE.above(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(M_POOL_ROUTE.below(), Blocks.BARREL.defaultBlockState());
         var routeMenu = openMenu(level, player, M_POOL_ROUTE);
-        // Face 2 (Left = WEST): Auto-Out ON + whitelist mhera:steam
-        routeMenu.clickMenuButton(player, BTN_AUTO_OUT + 2);
-        routeMenu.setCarried(new ItemStack(item("mhera:steam_cell"), 1));
-        routeMenu.clickMenuButton(player, BTN_ADD_CARRIED + 2);
-        // Face 3 (Right = EAST): Auto-Out ON + whitelist mhera:hot_water (blocks steam!)
+        // Face 3 (Right = WEST): Auto-Out ON + whitelist mhera:steam
         routeMenu.clickMenuButton(player, BTN_AUTO_OUT + 3);
-        routeMenu.setCarried(new ItemStack(item("mhera:hot_water_cell"), 1));
+        routeMenu.setCarried(new ItemStack(item("mhera:steam_cell"), 1));
         routeMenu.clickMenuButton(player, BTN_ADD_CARRIED + 3);
+        // Face 2 (Left = EAST): Auto-Out ON + whitelist mhera:hot_water (blocks steam!)
+        routeMenu.clickMenuButton(player, BTN_AUTO_OUT + 2);
+        routeMenu.setCarried(new ItemStack(item("mhera:hot_water_cell"), 1));
+        routeMenu.clickMenuButton(player, BTN_ADD_CARRIED + 2);
         // Face 0 (UP): Auto-Out ON + whitelist mhera:obsidian_dust
         routeMenu.clickMenuButton(player, BTN_AUTO_OUT + 0);
         routeMenu.setCarried(new ItemStack(item("mhera:obsidian_dust"), 1));
@@ -283,7 +284,7 @@ final class ChemicalPoolChecks {
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         // Verify Scene 6 state survived real save + JVM restart!
         var routeNode = pool(level, M_POOL_ROUTE);
-        check("chem-cold-eu-restored", routeNode.bufferedEu().stored() > 0);
+        check("chem-cold-fe-restored", routeNode.bufferedEu().stored() > 0);
         // Seed another batch of lava+water through SOUTH and let it run after cold restart
         NativeTransferAccess.fillAny(
                 level, M_POOL_ROUTE, Direction.SOUTH, new FluidStack(Fluids.WATER, 500), false);
@@ -308,7 +309,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_A: Same-input Group A (water_gas + hydrogen -> sabatier -> switch to FT creosote)
         placePool(level, player, E_POOL_A, Direction.NORTH);
-        pool(level, E_POOL_A).receive(16_000);
+        pool(level, E_POOL_A).receive(64_000);
         NativeTransferAccess.fillAny(
                 level, E_POOL_A, Direction.UP, fluidStack("ecera:water_gas", 500), false);
         NativeTransferAccess.fillAny(
@@ -317,7 +318,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_B: Same-input Group B (natural_gas + steam -> SMR -> switch to pyrolysis)
         placePool(level, player, E_POOL_B, Direction.NORTH);
-        pool(level, E_POOL_B).receive(16_000);
+        pool(level, E_POOL_B).receive(64_000);
         NativeTransferAccess.fillAny(
                 level, E_POOL_B, Direction.UP, fluidStack("ecera:natural_gas", 250), false);
         NativeTransferAccess.fillAny(
@@ -326,7 +327,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_C: Same-input Group C (water + 3 methane_ice -> dissociation -> switch to cryo)
         placePool(level, player, E_POOL_C, Direction.NORTH);
-        pool(level, E_POOL_C).receive(16_000);
+        pool(level, E_POOL_C).receive(64_000);
         NativeTransferAccess.fillAny(
                 level, E_POOL_C, Direction.UP, new FluidStack(Fluids.WATER, 250), false);
         openMenu(level, player, E_POOL_C)
@@ -338,17 +339,17 @@ final class ChemicalPoolChecks {
         // E_POOL_BIO: Anaerobic biomass digestion + 6-face routing (biogas->WEST, culture->EAST,
         // fertilizer->UP)
         placePool(level, player, E_POOL_BIO, Direction.NORTH);
-        pool(level, E_POOL_BIO).receive(16_000);
+        pool(level, E_POOL_BIO).receive(64_000);
         level.setBlockAndUpdate(E_POOL_BIO.west(), block("mhera:iron_tank").defaultBlockState());
         level.setBlockAndUpdate(E_POOL_BIO.east(), block("mhera:iron_tank").defaultBlockState());
         level.setBlockAndUpdate(E_POOL_BIO.above(), Blocks.BARREL.defaultBlockState());
         var bioMenu = openMenu(level, player, E_POOL_BIO);
-        bioMenu.clickMenuButton(player, BTN_AUTO_OUT + 2);
-        bioMenu.setCarried(new ItemStack(item("mhera:biogas_cell"), 1));
-        bioMenu.clickMenuButton(player, BTN_ADD_CARRIED + 2);
         bioMenu.clickMenuButton(player, BTN_AUTO_OUT + 3);
-        bioMenu.setCarried(new ItemStack(item("ecera:culture_medium_cell"), 1));
+        bioMenu.setCarried(new ItemStack(item("mhera:biogas_cell"), 1));
         bioMenu.clickMenuButton(player, BTN_ADD_CARRIED + 3);
+        bioMenu.clickMenuButton(player, BTN_AUTO_OUT + 2);
+        bioMenu.setCarried(new ItemStack(item("ecera:culture_medium_cell"), 1));
+        bioMenu.clickMenuButton(player, BTN_ADD_CARRIED + 2);
         bioMenu.clickMenuButton(player, BTN_AUTO_OUT + 0);
         bioMenu.setCarried(new ItemStack(item("mhera:fertilizer"), 1));
         bioMenu.clickMenuButton(player, BTN_ADD_CARRIED + 0);
@@ -368,7 +369,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_REFINERY: 3-in / 3-out fluid integrated_syngas_biorefinery (Fluid Tank Expansion)
         placePool(level, player, E_POOL_REFINERY, Direction.NORTH);
-        pool(level, E_POOL_REFINERY).receive(16_000);
+        pool(level, E_POOL_REFINERY).receive(64_000);
         var refMenu = openMenu(level, player, E_POOL_REFINERY);
         refMenu.getSlot(13).set(new ItemStack(item("mhera:fluid_tank_expansion_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -392,7 +393,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_GLASS: 3-fluid wet_irradiant_glass_coating (yield 6 -> 8!)
         placePool(level, player, E_POOL_GLASS, Direction.NORTH);
-        pool(level, E_POOL_GLASS).receive(16_000);
+        pool(level, E_POOL_GLASS).receive(64_000);
         var glassMenu = openMenu(level, player, E_POOL_GLASS);
         glassMenu.getSlot(13).set(new ItemStack(item("mhera:fluid_tank_expansion_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -413,7 +414,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_PLATE: 5-input item wet_irradiant_reinforced_plate (Item Tray Upgrade)
         placePool(level, player, E_POOL_PLATE, Direction.NORTH);
-        pool(level, E_POOL_PLATE).receive(16_000);
+        pool(level, E_POOL_PLATE).receive(64_000);
         var plateMenu = openMenu(level, player, E_POOL_PLATE);
         plateMenu.getSlot(13).set(new ItemStack(item("mhera:item_tray_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -434,7 +435,7 @@ final class ChemicalPoolChecks {
 
         // E_POOL_BIOLEACH: 5-in / 6-out bioleaching_slag_recovery (Item Tray Upgrade)
         placePool(level, player, E_POOL_BIOLEACH, Direction.NORTH);
-        pool(level, E_POOL_BIOLEACH).receive(16_000);
+        pool(level, E_POOL_BIOLEACH).receive(64_000);
         var leachMenu = openMenu(level, player, E_POOL_BIOLEACH);
         leachMenu.getSlot(13).set(new ItemStack(item("mhera:item_tray_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -457,9 +458,9 @@ final class ChemicalPoolChecks {
                 0,
                 "ecera:chemical_reaction/bioleaching_slag_recovery");
 
-        // E_POOL_MAG: Zero-EU Magnetic Stirring (4 blocks above a live-grid-powered Magnetizer).
-        // Magnetizer's internal buffer is 100 EU, so wiring a real coal Generator + Cable sustains
-        // the full 100-tick (200 EU) Ecolera methane_ice_coolant reaction wirelessly!
+        // E_POOL_MAG: Zero-FE Magnetic Stirring (4 blocks above a live-grid-powered Magnetizer).
+        // Magnetizer's internal buffer is 400 FE, so wiring a real coal Generator + Cable sustains
+        // the full 100-tick (800 FE) Ecolera methane_ice_coolant reaction wirelessly!
         placePool(level, player, E_POOL_MAG, Direction.NORTH);
         NativeGameplayFixture.place(level, player, "magnetizer", E_MAGNETIZER);
         NativeGameplayFixture.place(level, player, "insulated_copper_cable", E_MAGNETIZER.east());
@@ -596,9 +597,9 @@ final class ChemicalPoolChecks {
         var fluidMenu = openMenu(level, player, M_POOL_FLUID_EXP);
         // Non-trivial passive extraction routing check on M_POOL_FLUID_EXP (biogas + hot_water +
         // creosote sitting in tanks!):
-        // Whitelist EAST (face 3) to hot_water only -> biogas blocked (0), hot_water allowed (200)!
+        // Whitelist EAST (face 2) to hot_water only -> biogas blocked (0), hot_water allowed (200)!
         fluidMenu.setCarried(new ItemStack(item("mhera:hot_water_cell"), 1));
-        fluidMenu.clickMenuButton(player, BTN_ADD_CARRIED + 3);
+        fluidMenu.clickMenuButton(player, BTN_ADD_CARRIED + 2);
         fluidMenu.setCarried(ItemStack.EMPTY);
         check(
                 "chem-route-passive-drain-blocks-unlisted",
@@ -652,7 +653,7 @@ final class ChemicalPoolChecks {
             var diag = new StringBuilder("chem-item-tray-6-outputs failed: ");
             var tm = openMenu(level, player, M_POOL_ITEM_TRAY);
             diag.append("ticking=").append(level.isPositionEntityTicking(M_POOL_ITEM_TRAY));
-            diag.append(" eu=").append(pool(level, M_POOL_ITEM_TRAY).bufferedEu().stored());
+            diag.append(" fe=").append(pool(level, M_POOL_ITEM_TRAY).bufferedEu().stored());
             diag.append(" tanks=").append(pool(level, M_POOL_ITEM_TRAY).fluidContents());
             for (int s = 0; s < 14; s++) {
                 var st = tm.getSlot(s).getItem();
@@ -671,15 +672,15 @@ final class ChemicalPoolChecks {
                 trayMenu.getSlot(10).getItem().isEmpty()
                         && trayMenu.getSlot(11).getItem().isEmpty());
 
-        // Verify Scene 5: Magnetic Stirring (0 EU on pool, Magnetizer paid 2 EU/t and lit active)
+        // Verify Scene 5: Magnetic Stirring (0 FE on pool, Magnetizer paid 8 FE/t and lit active)
         var magPool = pool(level, M_POOL_MAGNETIC);
         var magnetizer = (PowerNode) level.getBlockEntity(M_MAGNETIZER);
         int magDust = countOutputItem(level, player, M_POOL_MAGNETIC, item("mhera:stone_dust"));
         check("chem-magnetic-wireless-produced", magDust >= 1);
-        check("chem-magnetic-pool-stayed-zero-eu", magPool.bufferedEu().stored() == 0.0);
+        check("chem-magnetic-pool-stayed-zero-fe", magPool.bufferedEu().stored() == 0.0);
         check(
-                "chem-magnetic-magnetizer-paid-eu-and-lit",
-                magnetizer.bufferedEu().stored() < magnetizerEuBefore && magnetizerLitDuringRun);
+                "chem-magnetic-magnetizer-paid-fe-and-lit",
+                magnetizer.bufferedEu().stored() < magnetizerFeBefore && magnetizerLitDuringRun);
 
         // Verify Scene 6: 6-Face Fine-Grained Output Routing + Auto-Output + Passive Drain Guard
         int westSteam =

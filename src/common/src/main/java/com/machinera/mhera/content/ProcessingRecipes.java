@@ -111,6 +111,7 @@ final class ProcessingRecipes {
         lines.addAll(IndustrialMaterials.rows("classic-processing.tsv"));
         for (String line : lines) {
             String[] row = line.split("\t");
+            if (row[1].startsWith(row[0] + "/compat_")) continue;
             register(
                     row[0],
                     row[2],
@@ -258,6 +259,8 @@ final class ProcessingRecipes {
 
     private boolean allowed(String machine, Recipe recipe) {
         if (recipe == null) return false;
+        var snapshot = CompatMaterialVisibility.current();
+        if (!snapshot.visible(recipe.input()) || !snapshot.visible(recipe.output())) return false;
         for (var filter : filters) {
             if (!filter.test(machine, recipe)) {
                 return false;
@@ -267,6 +270,11 @@ final class ProcessingRecipes {
     }
 
     Recipe find(String machine, String input, Predicate<String> matchesTag) {
+        var bound = CompatMaterialVisibility.current().forMachine(machine).get(input);
+        if (bound != null) {
+            var selected = bound.processing();
+            return allowed(machine, selected) ? selected : null;
+        }
         var exact = direct.getOrDefault(machine, Map.of()).get(input);
         if (allowed(machine, exact)) return exact;
 
@@ -458,6 +466,14 @@ final class ProcessingRecipes {
             }
             for (var ownerMap : dynamicAddonTagged.values()) {
                 addAllowedIngredients(machine, ownerMap.get(machine), list);
+            }
+        }
+        var bound = CompatMaterialVisibility.current().forMachine(machine);
+        if (!bound.isEmpty()) {
+            list.removeIf(recipe -> bound.containsKey(recipe.input()));
+            for (var record : bound.values()) {
+                var recipe = record.processing();
+                if (allowed(machine, recipe)) list.add(recipe);
             }
         }
         return List.copyOf(list);

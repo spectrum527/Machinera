@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 100,
   "title": "Iridium Drill",
-  "summary": "Tier 3 electric drill with netherite harvest level, 24.0 mining speed, 300,000 EU capacity, and 800 EU per block.",
+  "summary": "electric drill with netherite harvest level, 24.0 mining speed, 1,200,000 FE capacity, and 3,200 FE per block.",
   "icon": "mhera:iridium_drill",
   "tags": [
     "iridium drill",
@@ -31,11 +31,11 @@
           "rows": [
             [
               "Energy capacity",
-              "300,000 EU"
+              "1,200,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 3 / 1,000 EU/t"
+              "Charging rate",
+              "4,000 FE/t"
             ],
             [
               "Harvest level / speed",
@@ -43,7 +43,7 @@
             ],
             [
               "Cost per block or melee hit",
-              "800 EU"
+              "3,200 FE"
             ],
             [
               "Powered melee damage / speed",
@@ -60,13 +60,13 @@
     },
     {
       "id": "charging",
-      "title": "Tier 3 charging requirements",
+      "title": "charging requirements",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Requires a Tier 3 or higher power source such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal>.",
-            "Tier 1 and Tier 2 chargers cannot recharge this tool."
+            "Requires a or higher power source such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal>.",
+            "and chargers cannot recharge this tool."
           ]
         }
       ]

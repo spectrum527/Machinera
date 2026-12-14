@@ -55,7 +55,7 @@ final class ObscuredWall extends Block {
         if (material == null || state.hasProperty(MATERIAL) && state.getValue(MATERIAL) == material)
             return false;
         if (!(level instanceof ServerLevel)) return true;
-        if (!player.isCreative() && !WorldNative.spend(tool, 1000)) {
+        if (!player.isCreative() && !WorldNative.spend(tool, 4000)) {
             WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
             return true;
         }

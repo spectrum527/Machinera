@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 30,
   "title": "电路板",
-  "summary": "由铁板、红石与 6 根绝缘铜质导线组装的基础控制元件，广泛用于 1 级机器、电动工具与机器升级插件。",
+  "summary": "由铁板、红石与 6 根绝缘铜质导线组装的基础控制元件，广泛用于 基础机器、电动工具与机器升级插件。",
   "icon": "mhera:circuit",
   "tags": [
     "电路板",

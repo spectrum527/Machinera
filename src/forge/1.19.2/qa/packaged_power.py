@@ -4,7 +4,7 @@ import json
 import os
 import shutil
 from pathlib import Path
-from packaged_playable import block, boot, energy, items, merge, seed_eu
+from packaged_playable import block, boot, energy, items, merge, seed_fe
 from packaged_server import digest
 
 
@@ -22,7 +22,7 @@ def player_utilities(server):
                 merge('5 190 5','{Items:[{Slot:0b,id:"minecraft:diamond",Count:1b},{Slot:1b,id:"minecraft:coal",Count:2b},{Slot:2b,id:"minecraft:diamond",Count:3b}]}'),
                 block('5 200 5','mhera:nuclear_reactor'),block('6 200 5','mhera:rci_rsh[facing=east]'),
                 merge('5 200 5','{Items:[{Slot:0b,id:"mhera:rsh_condensator",Count:1b,tag:{mhera_reactor_use:17000}},{Slot:1b,id:"mhera:rsh_condensator",Count:1b,tag:{mhera_reactor_use:17001}}]}'),
-                merge('6 200 5','{eu:2000.0d,Items:[{Slot:0b,id:"minecraft:redstone_block",Count:2b}]}'),
+                merge('6 200 5','{fe:8000L,Items:[{Slot:0b,id:"minecraft:redstone_block",Count:2b}]}'),
                 block('8 211 8','mhera:iridium_storage_box'),
                 merge('8 211 8','{Items:[{Slot:0b,id:"minecraft:emerald",Count:3b},{Slot:125b,id:"minecraft:diamond",Count:7b}]}'),
                 'setblock 8 211 8 air destroy')
@@ -31,7 +31,7 @@ def player_utilities(server):
     server.require('vending_shop_two_atomic_trades','if data block 5 190 5 {trades:2,Items:[{Slot:2b,id:"minecraft:diamond",Count:1b},{Slot:3b,id:"minecraft:coal",Count:4b}]}','if data block 6 190 5 {Items:[{id:"minecraft:diamond",Count:2b}]}')
     server.require('injector_strict_threshold_and_payment',
                    'if data block 5 200 5 {Items:[{Slot:0b,tag:{mhera_reactor_use:17000}},{Slot:1b,tag:{mhera_reactor_use:0}}]}',
-                   'if data block 6 200 5 {eu:1000.0d,Items:[{Slot:0b,id:"minecraft:redstone_block",Count:1b}]}')
+                   'if data block 6 200 5 {fe:4000L,Items:[{Slot:0b,id:"minecraft:redstone_block",Count:1b}]}')
     server.send(block('3 230 5','mhera:itnt'),block('8 230 5','mhera:classic_nuke'),block('13 230 5','mhera:nuke'),
                 block('3 229 5','redstone_block'),block('8 229 5','redstone_block'),block('13 229 5','redstone_block'))
     server.require('two_native_fuses_empty_device_stays','if entity @e[type=mhera:nuke]','if entity @e[type=mhera:itnt]','if block 13 230 5 mhera:nuke')
@@ -69,15 +69,15 @@ def main():
                     block('5 150 3','mhera:batbox[facing=east]'),block('3 150 2','redstone_block'),
                     merge('3 150 3','{Items:[{Slot:0b,id:"mhera:uranium_fuel_rod",Count:1b}]}'),
                     block('3 150 7','mhera:geo_generator'),block('4 150 7','mhera:batbox[facing=east]'),merge('3 150 7','{Items:[{Slot:0b,id:"minecraft:lava_bucket",Count:1b}]}'),
-                    block('3 150 11','mhera:mfe[facing=east]'),block('4 150 11','mhera:mv_transformer[facing=west]'),block('5 150 11','mhera:cesu[facing=east]'),seed_eu('3 150 11',1536))
-        server.require('real_reactor_generates_5', 'if data block 3 150 3 {output:5.0d,chambers:1}', 'unless data block 5 150 3 {mhera_energy:0.0d}')
-        server.require('native_transformer_balanced',energy('5 150 11',1536),energy('3 150 11',0))
+                    block('3 150 11','mhera:mfe[facing=east]'),block('4 150 11','mhera:mv_transformer[facing=west]'),block('5 150 11','mhera:cesu[facing=east]'),seed_fe('3 150 11',6144))
+        server.require('real_reactor_generates_20_fe', 'if data block 3 150 3 {output:20.0d,chambers:1}', 'unless data block 5 150 3 {fe:0L}')
+        server.require('native_transformer_balanced',energy('5 150 11',6144),energy('3 150 11',0))
         server.send(block('3 150 2','air'))
         server.require('reactor_stopped','if data block 3 150 3 {output:0.0d}','unless data block 3 150 3 {hull_heat:0}')
         for key,path in [('heat','hull_heat'),('wear','Items[0].tag.mhera_reactor_use')]:
             server.send(f'execute store result storage power:baseline {key} int 1 run data get block 3 150 3 {path}')
-        server.send('execute store result storage power:baseline energy int 1 run data get block 5 150 3 mhera_energy')
-        server.require('geothermal_delivered_10000',energy('4 150 7',10000),items('3 150 7','minecraft:bucket',1,1),seconds=65)
+        server.send('execute store result storage power:baseline energy int 1 run data get block 5 150 3 fe')
+        server.require('geothermal_delivered_40000_fe',energy('4 150 7',40000),items('3 150 7','minecraft:bucket',1,1),seconds=65)
         player_utilities(server)
         record['write']=server.checks
     with boot(directory,command,'power-read') as server:
@@ -85,12 +85,12 @@ def main():
                     'execute store result score #oldheat measure run data get storage power:baseline heat',
                     'execute store result score #wear measure run data get block 3 150 3 Items[0].tag.mhera_reactor_use',
                     'execute store result score #oldwear measure run data get storage power:baseline wear',
-                    'execute store result score #eu measure run data get block 5 150 3 mhera_energy',
-                    'execute store result score #oldeu measure run data get storage power:baseline energy')
-        server.require('exact_restart_heat_wear_eu','if score #heat measure = #oldheat measure','if score #wear measure = #oldwear measure',
-                       'if score #eu measure = #oldeu measure','if score #wear measure matches 1..','if data block 3 150 3 {chambers:1,output:0.0d}')
+                    'execute store result score #fe measure run data get block 5 150 3 fe',
+                    'execute store result score #oldfe measure run data get storage power:baseline energy')
+        server.require('exact_restart_heat_wear_fe','if score #heat measure = #oldheat measure','if score #wear measure = #oldwear measure',
+                       'if score #fe measure = #oldfe measure','if score #wear measure matches 1..','if data block 3 150 3 {chambers:1,output:0.0d}')
         server.send(block('3 150 2','redstone_block'))
-        server.require('resumed_generation','if data block 3 150 3 {output:5.0d}')
+        server.require('resumed_generation','if data block 3 150 3 {output:20.0d}')
         record['read']=server.checks
     assert digest(jar)==fingerprint
     (directory/'result.json').write_text(json.dumps({'jar':jar.name,'sha256':fingerprint,'checks':record},indent=2)+'\n')

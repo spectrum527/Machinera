@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 30,
   "title": "银与伴生提纯体系",
-  "summary": "主要通过金矿热能离心伴生获取的贵金属，是合成玻璃纤维导线与高压变压部件的核心导电材料。",
+  "summary": "主要通过金矿热能离心伴生获取的贵金属，是合成玻璃纤维导线与分流合流器的核心导电材料。",
   "icon": "mhera:silver_ingot",
   "tags": [
     "银锭",
@@ -49,7 +49,7 @@
             [
               "核心工业用途",
               "银粉或银锭配合能量水晶粉与玻璃",
-              "制造高耐压§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>"
+              "制造高流量§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>"
             ]
           ]
         },

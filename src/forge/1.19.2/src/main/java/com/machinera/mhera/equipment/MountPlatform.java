@@ -25,7 +25,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Native crafting, stored mount charge and equipped armor break checks on Forge. */
 public final class MountPlatform {
-    private static final String MOUNTED = "mhera_mounted_jetpack";
+    private static final String MOUNTED = "mhera_mounted_jetpack_fe";
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
             DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, "mhera");
     private static final java.util.function.Supplier<RecipeSerializer<?>> ATTACHMENT =
@@ -78,12 +78,12 @@ public final class MountPlatform {
 
     static double read(ItemStack stack) {
         return stack.hasTag() && stack.getTag().contains(MOUNTED)
-                ? stack.getTag().getDouble(MOUNTED)
+                ? stack.getTag().getLong(MOUNTED)
                 : -1;
     }
 
     static void write(ItemStack stack, double eu) {
-        stack.getOrCreateTag().putDouble(MOUNTED, eu);
+        stack.getOrCreateTag().putLong(MOUNTED, (long) eu);
     }
 
     static ItemStack recover(double eu) {

@@ -106,13 +106,13 @@ def machine_menu(client):
     session = client.run
     for command in ("forceload add 25 25", "fill 24 89 22 27 89 27 minecraft:stone",
                     "setblock 25 90 25 mhera:batbox[facing=north]",
-                    "data merge block 25 90 25 {mhera_energy:35000.0d}",
+                    "data merge block 25 90 25 {fe:140000L}",
                     "tp P2Tester 25.5 90 23.5"):
         session.command(command)
     client.check("native-batbox-arrived", lambda state: state.get("nativeMachine") == "mhera:batbox")
     client.act("use-native-machine")
     client.check("native-batbox-screen", lambda state: state["screen"] == "MachineScreen"
-                 and state.get("machineEnergy") == 35000 and state.get("machineCapacity") == 40000)
+                 and state.get("machineEnergy") == 140000 and state.get("machineCapacity") == 160000)
     client.act("cycle-native-redstone")
     client.check("native-batbox-mode-roundtrip", lambda state: state.get("machineRedstone") == 1)
     client.act("snapshot-native-machine")
@@ -127,7 +127,7 @@ def workshop_menu(client):
     for command in ("forceload add 29 25",
                     "fill 28 89 22 30 89 26 minecraft:stone",
                     "setblock 29 90 25 mhera:metal_former[facing=north]",
-                    'data merge block 29 90 25 {mhera_energy:3500.0d,mhera_mode:1,'
+                    'data merge block 29 90 25 {fe:14000L,mhera_mode:1,'
                     'Items:[{Slot:0b,id:"minecraft:copper_ingot",Count:2b},'
                     '{Slot:18b,id:"mhera:overclocker_upgrade",Count:1b}]}',
                     "tp P2Tester 29.5 90 23.5"):
@@ -154,7 +154,7 @@ def workshop_menu(client):
     client.check("native-former-closed", lambda state: not state["screen"])
 
     session.command("setblock 29 90 25 mhera:ore_washing_plant[facing=north]")
-    session.command('data merge block 29 90 25 {mhera_energy:16000.0d,'
+    session.command('data merge block 29 90 25 {fe:64000L,'
                     'mhera_input_fluid:{FluidName:"minecraft:water",Amount:2000},'
                     'Items:[{Slot:0b,id:"mhera:crushed_tin",Count:2b}]}')
     client.check("native-washer-arrived", lambda state: state.get("nativeWorkshop") == "mhera:ore_washing_plant")

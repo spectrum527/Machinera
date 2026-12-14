@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:blast_furnace> smelts iron into steel without using EU. It draws Heat Units (HU) through its front thermal face from an adjacent heater or heat exchanger. At 50,000 HU or above, supplying the matching gas at 1 mB/t turns 1 iron input into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Compressed Air and Oxygen work with Iron Ingots and Iron Dust; Hydrogen works with Iron Ore, Raw Iron, Crushed Iron Ore, and Purified Crushed Iron Ore."
+          "text": "The §<item;mhera:blast_furnace> smelts iron into steel without using FE. It draws Heat Units (HU) through its front thermal face from an adjacent heater or heat exchanger. At 50,000 HU or above, supplying the matching gas at 1 mB/t turns 1 iron input into 1 §<item;mhera:steel_ingot> and 1 §<item;mhera:slag>. Compressed Air and Oxygen work with Iron Ingots and Iron Dust; Hydrogen works with Iron Ore, Raw Iron, Crushed Iron Ore, and Purified Crushed Iron Ore."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "Power source",
-              "Heat Units (HU) through front thermal face (0 EU/t)"
+              "Heat Units (HU) through front thermal face (0 FE/t)"
             ],
             [
               "Heat capacity and threshold",
@@ -106,7 +106,8 @@
           "duration_ticks": 4000,
           "fluid_input": "4,000 mB Air",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "machine_recipe",
@@ -136,7 +137,8 @@
           "duration_ticks": 800,
           "fluid_input": "800 mB Oxygen",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "machine_recipe",
@@ -166,7 +168,8 @@
           "duration_ticks": 150,
           "fluid_input": "150 mB Hydrogen",
           "fluid_output": "",
-          "progress_style": "smelt"
+          "progress_style": "smelt",
+          "energy_unit": "HU"
         },
         {
           "type": "bullets",

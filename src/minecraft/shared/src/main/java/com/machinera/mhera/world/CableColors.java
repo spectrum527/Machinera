@@ -6,13 +6,15 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /** Shared cable block-state dye for display, saves, and electrical connections. */
 public final class CableColors {
-    public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 15);
+    public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 16);
 
     private CableColors() {}
 
     /** Identifies insulation and glass fibre that can carry a painted color. */
     public static boolean paintable(String cable) {
-        return cable.contains("insulated_") || cable.equals("glass_fibre_cable");
+        return cable.contains("insulated_")
+                || cable.equals("glass_fibre_cable")
+                || cable.equals("uhv_cable");
     }
 
     /** Returns the persisted dye number, with zero representing unpainted cable. */
@@ -29,7 +31,7 @@ public final class CableColors {
 
     static int dye(String name) {
         for (DyeColor dye : DyeColor.values()) {
-            if (dye.getName().equals(name)) return dye == DyeColor.BLACK ? 0 : dye.getId() + 1;
+            if (dye.getName().equals(name)) return dye == DyeColor.BLACK ? 16 : dye.getId() + 1;
         }
         return -1;
     }

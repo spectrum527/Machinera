@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 70,
   "title": "Pump attachment (32 mB/t)",
-  "summary": "Fluid-pipe-only attachment that pulls up to 32 mB/t (640 mB/s) from an adjacent tank or machine without drawing EU.",
+  "summary": "Fluid-pipe-only attachment that pulls up to 32 mB/t (640 mB/s) from an adjacent tank or machine without drawing FE.",
   "icon": "mhera:pump_cover_lv",
   "tags": [
     "logistics",

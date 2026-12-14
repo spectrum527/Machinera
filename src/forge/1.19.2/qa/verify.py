@@ -84,7 +84,7 @@ def world(directory, launch=None):
                                                "reloaded-removed", "reloaded-retained"})
         specific.update({"generator-item-placement", "generator-lava-retained", "generator-saved-37"}
                         if phase == "write" else {"generator-native-cold-read", "generator-full-idle",
-                                                  "generator-max-packet", "generator-removed-port"})
+                                                  "generator-rated-output", "generator-removed-port"})
         machine_samples(phase, result)
         if (result["phase"] != phase or result["status"] != "passed" or result["failedChecks"] != "0"
                 or int(result["passedChecks"]) != len(checks) or len(set(checks)) != len(checks)
@@ -93,7 +93,7 @@ def world(directory, launch=None):
         lifetime = (directory / f"lifecycle-{phase}.txt").read_text().splitlines()
         config = (directory / f"config-{phase}.txt").read_text().splitlines()
         capabilities = (directory / f"capability-{phase}.txt").read_text().splitlines()
-        expected_config = ({"59 generated defaults and snapshot values", "denied-permission-0 0.8/4000",
+        expected_config = ({"47 generated defaults and snapshot values", "denied-permission-0 0.8/4000",
                             "reloaded 0.25/5000", "rejected-candidate 0.25/5000", "recovered 0.5/6000"}
                            if phase == "write" else {"reopened 0.5/6000"})
         if (lifetime[-1] != "stop" or not expected_config.issubset(config)
@@ -124,12 +124,12 @@ def smoke(directory, launch=None):
     if not expected.issubset(names) or failed or not required or int(required[1]) < len(expected):
         raise AssertionError(f"Missing executed Forge GameTest smoke or required success count in {log}")
     rejected = (directory / "generator-rejections.txt").read_text().splitlines()
-    if len(set(rejected)) != 14 or len(rejected) != 14:
+    if len(set(rejected)) != 15 or len(rejected) != 15:
         raise AssertionError(f"Incomplete corrupt native NBT diagnostics: {rejected}")
     binary = directory / "generator-fractional.nbt"
     return {"cases": names, "requiredPassed": int(required[1]), "requiredFailed": 0, "processExit": exit_code,
-            "nativeNbt": {"new": {"fuelTicks": 0, "storedEU": 0},
-                          "roundTrip": {"fuelTicks": 123, "storedEU": 1200.5, "file": binary.name,
+            "nativeNbt": {"new": {"fuelTicks": 0, "storedFE": 0},
+                          "roundTrip": {"fuelTicks": 123, "storedFE": 4802, "file": binary.name,
                                         "sha256": sha256(binary.read_bytes()).hexdigest()},
                           "corrupt": {"count": len(rejected), "diagnosedAndPreserved": rejected}}}
 

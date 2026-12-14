@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:blank_tfbp> is the blank cartridge used to craft six active Terraformer Blueprints. Inserted into a §<link;mhera:terraformer#overview;Terraformer>, a blueprint modifies surface blocks across a 25x25 square (radius 12, within +/-8 vertical blocks) at 80 EU per modified column every 4 ticks."
+          "text": "§<item;mhera:blank_tfbp> is the blank cartridge used to craft six active Terraformer Blueprints. Inserted into a §<link;mhera:terraformer#overview;Terraformer>, a blueprint modifies surface blocks across a 25x25 square (radius 12, within +/-8 vertical blocks) at 320 FE per modified column every 4 ticks."
         },
         {
           "type": "table",

@@ -3,14 +3,13 @@
   "category": "cables",
   "order": 20,
   "title": "Copper Cable",
-  "summary": "Conductor family with 0.2 EU/block loss, used across grids and circuit crafting. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Each segment carries up to 512 FE/t. Bare cable can shock nearby entities when FE flows. Insulation increases the safe current.",
   "icon": "mhera:insulated_copper_cable",
   "tags": [
     "copper_cable",
-    "insulated_copper_cable",
-    "cable",
-    "Voltage tier 2",
-    "foam"
+    "Copper Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:copper_cable",
@@ -21,46 +20,58 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:copper_cable> and §<item;mhera:insulated_copper_cable> handle Tier 2 packets up to 128 EU/p at 0.2 EU loss per block (up to 4 blocks lossless under default rounding, 1 EU lost at 5 blocks). Insulated Copper Cable is also a core ingredient in §<link;mhera:circuit#overview;Electronic Circuits>, RE-Batteries, and Coils."
+          "text": "Bare cable can shock nearby entities when FE flows. Insulation increases the safe current."
         },
         {
           "type": "table",
           "headers": [
-            "Cable variant",
-            "Max voltage",
-            "Loss per block",
-            "Shock and painting"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "Copper Cable",
-              "128 EU/p",
-              "0.2 EU",
-              "Shocks nearby entities while carrying current; unpainted"
+              "Combined flow",
+              "512 FE/t"
             ],
             [
-              "Insulated Copper Cable",
-              "128 EU/p",
-              "0.2 EU",
-              "1 Rubber layer prevents shock; paintable in 16 colors"
+              "Dye",
+              "Insulated variants only"
             ],
             [
-              "Foam / Foam Insulated Copper Cable",
-              "128 EU/p",
-              "0.2 EU",
-              "Construction Foam casing prevents shock and hides wiring"
+              "Foam cover",
+              "Same throughput, no shock"
+            ],
+            [
+              "Safe with 0 insulation layers",
+              "0 FE/t"
+            ],
+            [
+              "Safe with 1 insulation layers",
+              "512 FE/t"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each 256 FE above the safe limit causes 1 damage, rounded up to a maximum of 10. Range is one block for up to 128 excess FE and two blocks above that. Only the strongest hit applies each tick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and extrusion yield",
+      "title": "Crafting and wiring",
       "blocks": [
         {
           "type": "recipe",
@@ -73,10 +84,8 @@
           "title": "Insulated Copper Cable crafting recipe"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Cutting 1 Copper Plate yields 2 Copper Cables, whereas extruding 1 Copper Ingot directly in a §<link;mhera:metal_former#overview;Metal Former> produces 3 Copper Cables (+50% yield per ingot)."
-          ]
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

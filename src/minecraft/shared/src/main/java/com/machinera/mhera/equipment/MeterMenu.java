@@ -12,12 +12,12 @@ import net.minecraft.world.item.ItemStack;
 
 /** Container data for a meter, synchronized independently of the player's held item. */
 public final class MeterMenu extends AbstractContainerMenu {
-    /** Number of selectable readings, including voltage tier. */
+    /** Number of selectable readings, including through-flow. */
     public static final int MODES = 4;
 
     static final int RESET = MODES;
 
-    private final SimpleContainerData data = new SimpleContainerData(8);
+    private final SimpleContainerData data = new SimpleContainerData(14);
     private final ServerLevel level;
     private final BlockPos position;
     private final MeterSampling.Watch watch;
@@ -54,31 +54,34 @@ public final class MeterMenu extends AbstractContainerMenu {
         if (watch != null) {
             var sample = watch.read(mode());
             data.set(1, sample.count());
-            setFloat(2, sample.min());
-            setFloat(4, sample.max());
-            setFloat(6, sample.average());
+            setReading(2, sample.min());
+            setReading(6, sample.max());
+            setReading(10, sample.average());
         }
         super.broadcastChanges();
     }
 
-    private void setFloat(int index, double quantity) {
-        int bits = Float.floatToIntBits((float) quantity);
-        data.set(index, bits >>> 16);
-        data.set(index + 1, bits & 0xffff);
+    private void setReading(int index, double quantity) {
+        long bits = Double.doubleToLongBits(quantity);
+        for (int word = 0; word < 4; word++)
+            data.set(index + word, (int) (bits >>> (word * 16)) & 0xffff);
     }
 
-    private float getFloat(int index) {
-        return Float.intBitsToFloat((data.get(index) << 16) | (data.get(index + 1) & 0xffff));
+    private double getReading(int index) {
+        long bits = 0;
+        for (int word = 0; word < 4; word++)
+            bits |= (long) (data.get(index + word) & 0xffff) << (word * 16);
+        return Double.longBitsToDouble(bits);
     }
 
-    /** Reports the selected input, output, gain, or voltage reading. */
+    /** Reports the selected input, output, gain, or cable flow reading. */
     public int mode() {
         return data.get(0);
     }
 
     /** Reports the synchronized current sample statistics. */
     public MeterSampling.Reading reading() {
-        return new MeterSampling.Reading(data.get(1), getFloat(2), getFloat(4), getFloat(6));
+        return new MeterSampling.Reading(data.get(1), getReading(2), getReading(6), getReading(10));
     }
 
     @Override

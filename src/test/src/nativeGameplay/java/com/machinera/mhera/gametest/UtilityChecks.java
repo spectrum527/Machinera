@@ -187,16 +187,24 @@ final class UtilityChecks {
                         .setValue(BlockStateProperties.FACING, Direction.EAST));
         var injector = menu(level, INJECTOR, player);
         injector.getSlot(0).set(new ItemStack(Items.REDSTONE_BLOCK, 2));
-        node(level, INJECTOR).receive(2000);
+        node(level, INJECTOR).receive(8000);
         var grid = menu(level, INJECTOR.west(), player);
         grid.getSlot(0).set(worn("rsh_condensator", 17000));
         grid.getSlot(1).set(worn("rsh_condensator", 17001));
         block(level, PAD, "teleporter");
         block(level, PAD.east(6), "teleporter");
         block(level, PAD.west(), "batbox");
-        storage(level, PAD.west()).receive(1800);
+        level.setBlockAndUpdate(
+                PAD.west(),
+                level.getBlockState(PAD.west())
+                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        storage(level, PAD.west()).receive(4_000);
         block(level, PAD.south(), "cesu");
-        storage(level, PAD.south()).receive(1900);
+        level.setBlockAndUpdate(
+                PAD.south(),
+                level.getBlockState(PAD.south())
+                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        storage(level, PAD.south()).receive(10_800);
         var transmitter = stack("frequency_transmitter");
         interact(level, player, PAD, transmitter);
         interact(level, player, PAD.east(6), transmitter);
@@ -375,9 +383,19 @@ final class UtilityChecks {
         block(level, transformer, "lv_transformer");
         player.setPos(transformer.getX() + .5, transformer.getY() + 1, transformer.getZ() + .5);
         var transform = menu(level, transformer, player);
-        check.accept(
-                "authored-transformer-control",
-                transform.clickMenuButton(player, 0) && transform.clickMenuButton(player, 0));
+        var previous = player.containerMenu;
+        check.accept("inactive-splitter-menu-denied", !transform.clickMenuButton(player, 0));
+        player.containerMenu = transform;
+        try {
+            check.accept(
+                    "authored-splitter-control",
+                    transform.clickMenuButton(player, 0)
+                            && node(level, transformer).energyPorts().inputs().size() == 1
+                            && transform.clickMenuButton(player, 0)
+                            && node(level, transformer).energyPorts().inputs().size() == 5);
+        } finally {
+            player.containerMenu = previous;
+        }
         var boxPos = PACK.above(11);
         block(level, boxPos, "cesu");
         player.setPos(boxPos.getX() + .5, boxPos.getY() + .5, boxPos.getZ() + .5);
@@ -443,8 +461,8 @@ final class UtilityChecks {
         }
         if (tick == 12) {
             check.accept(
-                    "one-payment-1000-eu-credit",
-                    node(level, STORE.above(4)).receive(2000) == 1000);
+                    "one-payment-4000-fe-credit",
+                    node(level, STORE.above(4)).receive(8000) == 4000);
         }
         if (tick == 40) {
             var core = node(level, SHELL);
@@ -483,8 +501,8 @@ final class UtilityChecks {
             level.setBlockAndUpdate(SHELL.west(3), Blocks.REDSTONE_BLOCK.defaultBlockState());
             var forSale = menu(level, STORE.above(4), player).getSlot(3).getItem();
             check.accept(
-                    "energy-shop-gives-only-purchased-eu",
-                    com.machinera.mhera.gameplay.PortableGear.stored(forSale) == 1000
+                    "energy-shop-gives-only-purchased-fe",
+                    com.machinera.mhera.gameplay.PortableGear.stored(forSale) == 4000
                             && node(level, STORE.above(4)).storedEu() == 0
                             && quantity(
                                             (Container) level.getBlockEntity(STORE.above(4).east()),
@@ -500,7 +518,7 @@ final class UtilityChecks {
                     "injector-exact-threshold-material-and-charge",
                     node(level, INJECTOR.west()).componentUse(0) == 17000
                             && node(level, INJECTOR.west()).componentUse(1) == 0
-                            && node(level, INJECTOR).storedEu() == 1000
+                            && node(level, INJECTOR).storedEu() == 4000
                             && i.getSlot(0).getItem().getCount() == 1);
             var moved =
                     level.getEntitiesOfClass(
@@ -508,10 +526,11 @@ final class UtilityChecks {
                             new AABB(PAD.east(6)).inflate(2),
                             e -> e.getItem().is(Items.IRON_NUGGET));
             check.accept(
-                    "teleporter-linked-pair-item-3482-eu",
+                    "teleporter-linked-pair-item-13928-fe",
                     moved.size() == 1
-                            && storage(level, PAD.west()).energy() == 59
-                            && storage(level, PAD.south()).energy() == 159);
+                            && storage(level, PAD.west()).energy() == 0
+                            && storage(level, PAD.south()).energy() == 0
+                            && node(level, PAD).storedEu() == 872);
         }
         if (tick == 55) {
             var single =
@@ -527,14 +546,15 @@ final class UtilityChecks {
         }
         if (tick == 85) {
             check.accept(
-                    "teleporter-one-of-64-coins-costs-34",
+                    "teleporter-single-item-costs-136-fe",
                     !level.getEntitiesOfClass(
                                             ItemEntity.class,
                                             new AABB(PAD.east(6)).inflate(2),
                                             e -> e.getItem().is(Items.REDSTONE))
                                     .isEmpty()
-                            && storage(level, PAD.west()).energy() == 42
-                            && storage(level, PAD.south()).energy() == 142);
+                            && storage(level, PAD.west()).energy() == 0
+                            && storage(level, PAD.south()).energy() == 0
+                            && node(level, PAD).storedEu() == 736);
         }
         if (tick == 160) {
             var core = node(level, SHELL);

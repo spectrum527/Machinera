@@ -3,14 +3,13 @@
   "category": "ore_material_machines",
   "order": 60,
   "title": "压缩机",
-  "summary": "压制成型设备，用于压制高级合金与碳板，以及致密金属板、工业钻石和压缩空气单元。电压等级1，最大电压32 EU/p。",
+  "summary": "压制成型设备，用于压制高级合金与碳板，以及致密金属板、工业钻石和压缩空气单元。",
   "icon": "mhera:compressor",
   "tags": [
     "压缩机",
     "高级合金",
     "碳板",
-    "致密板",
-    "电压等级1"
+    "致密板"
   ],
   "item_bindings": [
     "mhera:compressor"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:compressor>是压制成型设备，基础功耗 2 EU/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
+          "text": "§<item;mhera:compressor>是压制成型设备，基础功耗 8 FE/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
         },
         {
           "type": "table",
@@ -32,20 +31,20 @@
           ],
           "rows": [
             [
-              "输入电压",
-              "电压等级1，最大电压32 EU/p"
+              "电力输入",
+              "FE"
             ],
             [
               "基础功耗",
-              "2 EU/t"
+              "8 FE/t"
             ],
             [
               "基础耗时",
-              "300 刻（15.0 秒，单次 600 EU）"
+              "300 刻（15.0 秒，单次 2,400 FE）"
             ],
             [
               "内置缓存",
-              "1,200 EU（600 EU 储备 + 600 EU 周期缓存）"
+              "4,800 FE（2,400 FE 储备 + 2,400 FE 周期缓存）"
             ],
             [
               "槽位配置",
@@ -80,11 +79,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "compress"
+          "progress_style": "compress",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

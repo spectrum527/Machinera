@@ -2,10 +2,8 @@ package com.machinera.mhera.compatqa;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.access.MachineAccessTarget;
-import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.industrial.BoxNode;
-import com.machinera.mhera.industrial.PowerNode;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -61,26 +59,21 @@ final class FixedMenuCensus {
                 if (!(menu instanceof DeviceAccessMenu access))
                     throw new AssertionError("Fixed machine lacks side menu: " + name);
                 player.containerMenu = menu;
-                int sideButton = DeviceAccessMenu.accessButton(4, 3);
-                if (PowerGrid.ENERGY_ADAPTERS.contains(name)) {
-                    // Adapters have fixed energy ports, no item or fluid side configuration.
-                    if (access.showsAccessPanel()
-                            || menu.clickMenuButton(player, sideButton)
-                            || MachineAccess.packed(placed) != 0)
+                if (!access.showsAccessPanel())
+                    throw new AssertionError("Missing face controls: " + name);
+                for (var channel : MachineAccess.Channel.values()) {
+                    int index = channel.ordinal();
+                    if (!menu.clickMenuButton(player, DeviceAccessMenu.channelButton(index))
+                            || !menu.clickMenuButton(
+                                    player, DeviceAccessMenu.accessButton(4, 3 - index)))
                         throw new AssertionError(
-                                "Adapter accepted item or fluid settings: " + name);
-                    if (!(placed instanceof PowerNode adapter)
-                            || adapter.source()
-                            || !menu.clickMenuButton(player, 1)
-                            || !adapter.source()
-                            || !menu.clickMenuButton(player, 0)
-                            || adapter.source())
-                        throw new AssertionError("Adapter failed to reverse energy flow: " + name);
-                } else if (!access.showsAccessPanel()
-                        || !menu.clickMenuButton(player, sideButton)
-                        || MachineAccess.packed(placed) != (3 << 8))
-                    throw new AssertionError(
-                            "Fixed machine rejects authorized side settings: " + name);
+                                "Device rejects authorized side settings: " + name + " " + channel);
+                    for (var other : MachineAccess.Channel.values()) {
+                        int expected = other.ordinal() > index ? 0 : (3 - other.ordinal()) << 8;
+                        if (MachineAccess.packed(placed, other) != expected)
+                            throw new AssertionError("Channels crossed: " + name + " " + other);
+                    }
+                }
                 opened.add(name);
                 player.containerMenu = previous;
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
@@ -89,12 +82,15 @@ final class FixedMenuCensus {
             player.containerMenu = previous;
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
-        if (!opened.containsAll(PowerGrid.ENERGY_ADAPTERS)
+        if (MachineSideHost.registeredBlocks().stream()
+                        .anyMatch(id -> id.endsWith("_energy_adapter"))
                 || !opened.containsAll(
                         List.of(
                                 "macerator",
                                 "ore_washing_plant",
                                 "mfsu",
+                                "lv_transformer",
+                                "ev_transformer",
                                 "metal_former",
                                 "tank",
                                 "personal_chest",

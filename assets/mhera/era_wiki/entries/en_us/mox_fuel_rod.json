@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 20,
   "title": "MOX fuel rods",
-  "summary": "10,000-cycle plutonium-uranium mixed oxide rods whose EU output scales up to 5x with reactor hull heat.",
+  "summary": "10,000-cycle plutonium-uranium mixed oxide rods whose FE output scales up to 5x with reactor hull heat.",
   "icon": "mhera:mox_fuel_rod",
   "tags": [
     "nuclear",
@@ -33,41 +33,41 @@
         },
         {
           "type": "paragraph",
-          "text": "In electric mode, MOX electrical output scales linearly with the reactor's current hull heat ratio: 5 * C * P * (1 + 4 * heat / maxHeat) EU/t. Output starts at 1.0x at cold hull (0 heat), reaches 3.0x at 50% hull heat, and hits 4.4x at 85% hull heat. Fluid mode disables direct EU output without boosting heat output, so pre-heated hull operation applies only to electric reactors."
+          "text": "In electric mode, MOX electrical output scales linearly with the reactor's current hull heat ratio: 5 * C * P * (1 + 4 * heat / maxHeat) FE/t. Output starts at 1.0x at cold hull (0 heat), reaches 3.0x at 50% hull heat, and hits 4.4x at 85% hull heat. Fluid mode disables direct FE output without boosting heat output, so pre-heated hull operation applies only to electric reactors."
         },
         {
           "type": "table",
           "headers": [
             "Variant",
             "Isolated heat/cycle",
-            "EU/t at 0% heat",
-            "EU/t at 50% heat",
-            "EU/t at 85% heat",
+            "FE/t at 0% heat",
+            "FE/t at 50% heat",
+            "FE/t at 85% heat",
             "Spent item"
           ],
           "rows": [
             [
               "Fuel Rod (MOX)",
               "4 heat",
-              "5 EU/t",
-              "15 EU/t",
-              "22 EU/t",
+              "20 FE/t",
+              "60 FE/t",
+              "88 FE/t",
               "Fuel Rod (Depleted MOX)"
             ],
             [
               "Dual Fuel Rod (MOX)",
               "24 heat",
-              "20 EU/t",
-              "60 EU/t",
-              "88 EU/t",
+              "80 FE/t",
+              "240 FE/t",
+              "352 FE/t",
               "Dual Fuel Rod (Depleted MOX)"
             ],
             [
               "Quad Fuel Rod (MOX)",
               "96 heat",
-              "60 EU/t",
-              "180 EU/t",
-              "264 EU/t",
+              "240 FE/t",
+              "720 FE/t",
+              "1,056 FE/t",
               "Quad Fuel Rod (Depleted MOX)"
             ]
           ]
@@ -98,9 +98,10 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 1,
+          "energy_per_tick": 4,
           "duration_ticks": 100,
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "recipe",

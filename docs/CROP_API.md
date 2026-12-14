@@ -145,7 +145,7 @@ public final class GardenCrops implements MachineraExtensionProvider {
 
 - `CropSeedAccess.catalog()` 获取当前快照，重载后重新查询。`create`、`read` 和 `status` 负责种子袋。状态分别为 `NOT_A_SEED`、`CORRUPT`、`MISSING` 和 `VALID`。
 - `CropFrameAccess.place(level, pos, frameId, crossed)` 在已加载区域放置作物架。调用者负责权限检查和成功后的架设材料结算。
-- `CropAccess.inspect(level, pos)` 查看地块。`planPlant`、`planCare`、`planHarvest` 或 `plan` 返回单次可用的预览。机器须先确认 `outputs()` 能整批入库并预留 `costEu()` 所需电量，再调用 `commit()`。提交成功后由调用方入库和扣电。输入物品由预览本身扣除一次。过期、被拒绝或重复提交时，调用者不能再结算。
+- `CropAccess.inspect(level, pos)` 查看地块。`planPlant`、`planCare`、`planHarvest` 或 `plan` 返回单次可用的预览。机器须先确认 `outputs()` 能整批入库并预留 `costFe()` 所需电量，再调用 `commit()`。提交成功后由调用方入库和扣电。输入物品由预览本身扣除一次。过期、被拒绝或重复提交时，调用者不能再结算。
 - 旧方块和旧五段种子袋继续可读。机电纪元承载的品种暂时缺失时保留原始记录，待兼容定义恢复后再用。用 `CropCatalog.unresolved()` 检查缺失依赖，用 `frameAvailable(id)` 检查架型及绑定算法。外部模组独立注册的方块和物品需要自行安排迁移。
 
 ### 修改一个品种的性状

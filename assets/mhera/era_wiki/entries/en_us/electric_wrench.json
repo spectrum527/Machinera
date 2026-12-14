@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 60,
   "title": "Electric Wrench",
-  "summary": "Tier 1 powered wrench holding 12,000 EU, spending 100 EU to rotate blocks and 1,000 EU to dismantle them.",
+  "summary": "powered wrench holding 48,000 FE, spending 400 FE to rotate blocks and 4,000 FE to dismantle them.",
   "icon": "mhera:electric_wrench",
   "tags": [
     "electric wrench",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_wrench> uses the same blue-edge and red-center surface overlay as the bronze §<link;mhera:wrench#overview;Wrench> while running on EU instead of durability. Turning a block costs 100 EU, and dismantling via the red center zone costs 1,000 EU."
+          "text": "The §<item;mhera:electric_wrench> uses the same blue-edge and red-center surface overlay as the bronze §<link;mhera:wrench#overview;Wrench> while running on FE instead of durability. Turning a block costs 400 FE, and dismantling via the red center zone costs 4,000 FE."
         },
         {
           "type": "table",
@@ -31,23 +31,19 @@
           "rows": [
             [
               "Energy capacity",
-              "12,000 EU"
-            ],
-            [
-              "Charger tier",
-              "Voltage tier 1"
+              "48,000 FE"
             ],
             [
               "Transfer limit",
-              "250 EU/t"
+              "1,000 FE/t"
             ],
             [
               "Rotate cost (blue zone)",
-              "100 EU"
+              "400 FE"
             ],
             [
               "Dismantle cost (red center)",
-              "1,000 EU"
+              "4,000 FE"
             ]
           ]
         },
@@ -66,7 +62,7 @@
           "type": "bullets",
           "items": [
             "One full charge supports 12 block removals or 120 rotations.",
-            "Refuses to operate when stored EU is below the required cost, so a low battery cannot break a machine.",
+            "Refuses to operate when stored FE is below the required cost, so a low battery cannot break a machine.",
             "Works from the main hand, or from the offhand when the main hand is empty."
           ]
         }

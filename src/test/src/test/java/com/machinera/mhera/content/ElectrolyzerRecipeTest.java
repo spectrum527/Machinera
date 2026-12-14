@@ -60,7 +60,7 @@ class ElectrolyzerRecipeTest {
         assertEquals("mhera:hydrogen", brine.tertiaryFluid());
         assertEquals(100, brine.tertiaryMb());
         assertEquals(200, brine.durationTicks());
-        assertEquals(32, brine.energyPerTick());
+        assertEquals(128, brine.energyPerTick());
         assertEquals(brine.secondaryMb(), brine.tertiaryMb(), "Brine Cl2:H2 ratio must be 1:1");
         assertEquals(
                 2 * brine.secondaryMb(), brine.primaryMb(), "Brine NaOH:Cl2 ratio must be 2:1");

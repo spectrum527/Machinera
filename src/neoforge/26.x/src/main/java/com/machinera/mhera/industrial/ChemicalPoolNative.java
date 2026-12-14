@@ -68,6 +68,10 @@ final class ChemicalPoolNative {
                 RegisterCapabilitiesEvent.class,
                 event -> {
                     event.registerBlockEntity(
+                            Capabilities.Energy.BLOCK,
+                            ChemicalPoolPlatform.type(),
+                            MachinePorts::energy);
+                    event.registerBlockEntity(
                             Capabilities.Item.BLOCK,
                             ChemicalPoolPlatform.type(),
                             (node, side) ->
@@ -100,8 +104,71 @@ final class ChemicalPoolNative {
                                 Identifier.fromNamespaceAndPath("mhera", "chemical_reaction"),
                                 (ResourceManagerReloadListener) ChemicalPoolNative::reloadRecipes));
         gameBus.addListener(
+                net.neoforged.neoforge.event.ModifyRecipeJsonsEvent.class,
+                ChemicalPoolNative::bindOreCooking);
+        gameBus.addListener(
                 TagsUpdatedEvent.class,
                 event -> MheraRecipeLoader.reapplyFilter(livePresenceFilter()));
+    }
+
+    private static void bindOreCooking(net.neoforged.neoforge.event.ModifyRecipeJsonsEvent event) {
+        var lookup = event.lookupOrThrow(Registries.ITEM).getter();
+        var recipes = event.getRecipeJsons();
+        recipes.keySet()
+                .removeIf(
+                        key ->
+                                key.getNamespace().equals("mhera")
+                                        && (key.getPath().startsWith("ore_compat/")
+                                                || key.getPath()
+                                                        .startsWith("blasting/ore_compat/")));
+        var order = java.util.List.of("mekanism", "thermal", "create");
+        for (var metal : com.machinera.mhera.content.CompatMaterialVisibility.METALS) {
+            var result =
+                    java.util.stream.Stream.of("c", "forge")
+                            .flatMap(
+                                    namespace ->
+                                            lookup
+                                                    .get(
+                                                            TagKey.create(
+                                                                    Registries.ITEM,
+                                                                    Identifier.fromNamespaceAndPath(
+                                                                            namespace,
+                                                                            "ingots/" + metal)))
+                                                    .stream())
+                            .flatMap(set -> set.stream())
+                            .map(holder -> BuiltInRegistries.ITEM.getKey(holder.value()))
+                            .filter(
+                                    id ->
+                                            id != null
+                                                    && !id.getNamespace().equals("mhera")
+                                                    && !id.toString().equals("minecraft:air"))
+                            .min(
+                                    java.util.Comparator.<Identifier>comparingInt(
+                                                    id -> {
+                                                        int rank = order.indexOf(id.getNamespace());
+                                                        return rank < 0 ? order.size() : rank;
+                                                    })
+                                            .thenComparing(Identifier::toString))
+                            .orElse(null);
+            if (result == null) continue;
+            for (var input :
+                    java.util.List.of("crushed_" + metal, "purified_" + metal, metal + "_dust")) {
+                for (boolean blast : new boolean[] {false, true}) {
+                    var json = new com.google.gson.JsonObject();
+                    json.addProperty("type", blast ? "minecraft:blasting" : "minecraft:smelting");
+                    json.addProperty("ingredient", "mhera:" + input);
+                    var output = new com.google.gson.JsonObject();
+                    output.addProperty("id", result.toString());
+                    json.add("result", output);
+                    json.addProperty("experience", 0f);
+                    json.addProperty("cookingtime", blast ? 100 : 200);
+                    recipes.put(
+                            Identifier.fromNamespaceAndPath(
+                                    "mhera", (blast ? "blasting/" : "") + "ore_compat/" + input),
+                            json);
+                }
+            }
+        }
     }
 
     private static void preloadBundledRecipes() {
@@ -194,6 +261,16 @@ final class ChemicalPoolNative {
                 if (key == null) return false;
                 var fluid = BuiltInRegistries.FLUID.getOptional(key).orElse(null);
                 return fluid != null && fluid != Fluids.EMPTY;
+            }
+
+            @Override
+            public java.util.List<String> itemTagMembers(String tagName) {
+                var loc = Identifier.tryParse(tagName);
+                if (loc == null) return java.util.List.of();
+                return BuiltInRegistries.ITEM.get(TagKey.create(Registries.ITEM, loc)).stream()
+                        .flatMap(set -> set.stream())
+                        .map(holder -> BuiltInRegistries.ITEM.getKey(holder.value()).toString())
+                        .toList();
             }
 
             @Override

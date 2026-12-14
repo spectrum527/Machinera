@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:blank_tfbp>是地形转换程序的空白载体，与对应材料合成后可写入 6 种地表改造方案。将已编程模板放入§<link;mhera:terraformer#overview;地形转换机>后，机器在以自身为中心 25×25 水平范围（半径 12 格、垂直高差 8 格内）每 4 刻消耗 80 EU 改造一格地表。"
+          "text": "§<item;mhera:blank_tfbp>是地形转换程序的空白载体，与对应材料合成后可写入 6 种地表改造方案。将已编程模板放入§<link;mhera:terraformer#overview;地形转换机>后，机器在以自身为中心 25×25 水平范围（半径 12 格、垂直高差 8 格内）每 4 刻消耗 320 FE 改造一格地表。"
         },
         {
           "type": "table",

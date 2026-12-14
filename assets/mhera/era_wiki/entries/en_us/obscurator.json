@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 210,
   "title": "Obscurator",
-  "summary": "Tier 2 camouflage tool holding 100,000 EU that copies supported block textures and applies them to Construction Foam Walls for 1,000 EU.",
+  "summary": "camouflage tool holding 400,000 FE that copies supported block textures and applies them to Construction Foam Walls for 4,000 FE.",
   "icon": "mhera:obscurator",
   "tags": [
     "obscurator",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:obscurator> disguises hardened §<link;mhera:foam_wall#overview;Construction Foam Walls> to match surrounding architecture. Sneak-right-clicking a supported block samples its texture at no energy cost, and normal right-clicking a foam wall applies the saved appearance for 1,000 EU."
+          "text": "The §<item;mhera:obscurator> disguises hardened §<link;mhera:foam_wall#overview;Construction Foam Walls> to match surrounding architecture. Sneak-right-clicking a supported block samples its texture at no energy cost, and normal right-clicking a foam wall applies the saved appearance for 4,000 FE."
         },
         {
           "type": "table",
@@ -31,19 +31,19 @@
           "rows": [
             [
               "Energy capacity",
-              "100,000 EU"
+              "400,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 2 / 250 EU/t"
+              "Charging rate",
+              "1,000 FE/t"
             ],
             [
               "Sampling cost (sneak-click)",
-              "0 EU"
+              "0 FE"
             ],
             [
               "Application cost",
-              "1,000 EU per block"
+              "4,000 FE per block"
             ]
           ]
         },

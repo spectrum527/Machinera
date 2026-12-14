@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:power_unit> combines three §<item;mhera:re_battery> cells, copper cables, iron casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> into the 30,000 EU grip assembly for the §<link;mhera:drill#overview;Mining Drill> and §<link;mhera:chainsaw#overview;Chainsaw>."
+          "text": "The §<item;mhera:power_unit> combines three §<item;mhera:re_battery> cells, copper cables, iron casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> into the 120,000 FE grip assembly for the §<link;mhera:drill#overview;Mining Drill> and §<link;mhera:chainsaw#overview;Chainsaw>."
         },
         {
           "type": "table",

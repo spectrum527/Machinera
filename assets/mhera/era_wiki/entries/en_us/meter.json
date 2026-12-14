@@ -2,14 +2,13 @@
   "id": "meter",
   "category": "tools_weapons",
   "order": 140,
-  "title": "EU-Reader",
-  "summary": "Unpowered grid diagnostic meter that measures rolling 20-tick input, output, net gain, and peak packet tier on cables and machines.",
+  "title": "Energy Meter",
+  "summary": "Right-click a cable or powered machine to inspect actual input, output, net change or cable flow.",
   "icon": "mhera:meter",
   "tags": [
-    "eu-reader",
-    "meter",
-    "voltage",
-    "telemetry"
+    "Energy Meter",
+    "FE/t",
+    "Flow"
   ],
   "item_bindings": [
     "mhera:meter"
@@ -17,54 +16,26 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview",
+      "title": "Reading the grid",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:meter> inspects live electrical traffic on generators, storage units, transformers, machines, and cables. Right-clicking a grid block opens a telemetry panel showing minimum, maximum, and average values across a 20-tick rolling window."
-        },
-        {
-          "type": "table",
-          "headers": [
-            "Property",
-            "Value"
-          ],
-          "rows": [
-            [
-              "Registry ID",
-              "mhera:meter"
-            ],
-            [
-              "Power and durability",
-              "Requires no EU and never wears out"
-            ],
-            [
-              "Sampling window",
-              "20 game ticks (including zero-flow ticks)"
-            ],
-            [
-              "Measured modes",
-              "Input EU/t, Output EU/t, Net EU/t, and peak voltage tier"
-            ]
-          ]
+          "text": "Right-click a cable or powered machine to inspect actual input, output, net change or cable flow."
         },
         {
           "type": "recipe",
           "item": "mhera:meter",
-          "title": "EU-Reader recipe"
+          "title": "Crafting recipe"
         }
       ]
     },
     {
       "id": "usage",
-      "title": "Diagnostic notes",
+      "title": "Readings",
       "blocks": [
         {
-          "type": "bullets",
-          "items": [
-            "On cables, records every delivered packet traversing that conductor along with its packet tier.",
-            "Clicking reset restarts your local observation window without disturbing other open readers."
-          ]
+          "type": "paragraph",
+          "text": "Choose a sampling period to see the minimum, maximum and average rate. Idle ticks count toward the average. Cable flow adds traffic in both directions. Simulated transfers do not affect the readings."
         }
       ]
     }

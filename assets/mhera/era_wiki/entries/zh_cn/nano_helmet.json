@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 100,
   "title": "纳米头盔",
-  "summary": "由碳板与能量水晶构建的 3 级电动头部护甲，单件储电 1,000,000 EU，依靠电能按份额抵消伤害。",
+  "summary": "由碳板与能量水晶构建的 电动头部护甲，单件储电 4,000,000 FE，依靠电能按份额抵消伤害。",
   "icon": "mhera:nano_helmet",
   "tags": [
     "纳米头盔",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:nano_helmet>属于 3 级动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 EU 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
+          "text": "§<item;mhera:nano_helmet>属于 动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 FE 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
         },
         {
           "type": "table",
@@ -36,15 +36,15 @@
             ],
             [
               "单件最大储电量",
-              "1,000,000 EU"
+              "4,000,000 FE"
             ],
             [
-              "充电等级 / 速率",
-              "电压等级3 / 1,600 EU/t"
+              "充电速率",
+              "6,400 FE/t"
             ],
             [
               "单件受击耗电计算",
-              "max(5,000 EU, 原始伤害 × 1,250 EU)"
+              "max(20,000 FE, 原始伤害 × 5,000 FE)"
             ],
             [
               "断电基础护甲值",

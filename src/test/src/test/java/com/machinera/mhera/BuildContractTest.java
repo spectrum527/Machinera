@@ -160,7 +160,7 @@ class BuildContractTest {
                     for (String type :
                             Set.of(
                                     "energy/graph/EnergyGraph",
-                                    "energy/graph/PacketBudget",
+                                    "content/PowerGrid",
                                     "machine/BlockEntityBase",
                                     "machine/FuelGenerator",
                                     "machine/ForgeMachineBlockEntity",
@@ -249,7 +249,7 @@ class BuildContractTest {
     }
 
     @Test
-    void adaptersHaveNativePortsAndCompleteBlockAndItemResources() throws IOException {
+    void retiredAdapterRecipesAndPortsAreAbsentButMigrationArticlesRemain() throws IOException {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {
                 String assets = "assets/mhera/";
@@ -258,8 +258,9 @@ class BuildContractTest {
                         platform.isForge()
                                 ? "data/mhera/loot_tables/blocks/"
                                 : "data/mhera/loot_table/blocks/";
-                assertNotNull(jar.getJarEntry("com/machinera/mhera/industrial/AdapterPort.class"));
-                for (String id : PowerGrid.ENERGY_ADAPTERS) {
+                assertNull(jar.getJarEntry("com/machinera/mhera/industrial/AdapterPort.class"));
+                assertNotNull(jar.getJarEntry("com/machinera/mhera/power/NativeEnergy.class"));
+                for (String id : com.machinera.mhera.industrial.LegacyAdapters.ENERGY_ADAPTERS) {
                     for (String path :
                             List.of(
                                     recipes,
@@ -267,15 +268,14 @@ class BuildContractTest {
                                     assets + "blockstates/",
                                     assets + "models/item/",
                                     assets + "models/block/",
-                                    assets + "era_wiki/entries/en_us/",
-                                    assets + "era_wiki/entries/zh_cn/")) {
-                        assertNotNull(
+                                    assets + "items/"))
+                        assertNull(
                                 jar.getJarEntry(path + id + ".json"),
                                 platform.target() + " " + path + id);
-                    }
-                    assertNotNull(jar.getJarEntry(assets + "models/block/" + id + "_active.json"));
-                    if (platform.target().startsWith("26."))
-                        assertNotNull(jar.getJarEntry(assets + "items/" + id + ".json"));
+                    for (String lang : List.of("en_us", "zh_cn"))
+                        assertNotNull(
+                                jar.getJarEntry(
+                                        assets + "era_wiki/entries/" + lang + "/" + id + ".json"));
                     for (String suffix :
                             List.of("front", "front_active", "side", "side_active", "top")) {
                         String texture =

@@ -1,0 +1,82 @@
+{
+  "id": "uhv_cable",
+  "category": "cables",
+  "order": 80,
+  "title": "超高压导线",
+  "summary": "每段合计上限 131,072 FE/t。三台四级分流合流器同时满载时，主干还剩 8,192 FE/t。",
+  "icon": "mhera:uhv_cable",
+  "tags": [
+    "uhv_cable",
+    "超高压导线",
+    "FE/t",
+    "导线"
+  ],
+  "item_bindings": [
+    "mhera:uhv_cable",
+    "mhera:uhv_foam_cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "传输与绝缘",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "三台四级分流合流器同时满载时，主干还剩 8,192 FE/t。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "项目",
+            "数值"
+          ],
+          "rows": [
+            [
+              "每段总流量",
+              "131,072 FE/t"
+            ],
+            [
+              "染色",
+              "支持 16 色"
+            ],
+            [
+              "泡沫包覆",
+              "保持传输上限，免触电"
+            ],
+            [
+              "绝缘",
+              "全绝缘"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "同一段导线上的双向流量相加。超过上限的电量留在源端。空闲、试算和被拒绝的传输不计入流量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "不同颜色的导线不能直接相连。未染色的导线可连接任意颜色。黑色是独立颜色，用空白油漆刷可清除染色。"
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "制作与接线",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "工作台上、下两行各放 3 根玻璃纤维导线，中间一行依次放碳板、铱碎片、碳板，得到 6 根超高压导线。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uhv_cable",
+          "title": "合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "用调节器的能量模式点击端面可单独断开或恢复连接。普通检测导线或分流导线串入高速主干时，该路径最多通过 32,768 FE/t。"
+        }
+      ]
+    }
+  ]
+}

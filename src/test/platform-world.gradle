@@ -8,7 +8,7 @@ def required = [write: ['observed-block-registration','placed-24','placed-28','d
                         'removed-provider','chunk-unloaded-before','chunk-unloaded-after','event-forwarded-once',
                         'external-block-tag','external-item-tag','removed-is-air','retained-axis-x'],
                 read: ['reloaded-world','reloaded-run','reloaded-dimension','reloaded-removed','reloaded-retained',
-                       'generator-cold-state','generator-finished-one-coal','generator-one-output-packet','generator-removed-port',
+                       'generator-cold-state','generator-finished-one-coal','generator-rated-output','generator-removed-port',
                        'external-block-tag','external-item-tag','removed-is-air','retained-axis-x']]
 def readReport = { File directory, String phase ->
     def file = new File(directory, "${phase}.properties")
@@ -108,7 +108,7 @@ simulation-distance=2
             }
             def config = new File(dir, "config-${phase}.txt")
             def expectedConfig = phase == 'write' ?
-                    ['59 generated defaults and snapshot values','reloaded 0.25/5000',
+                    ['47 generated defaults and snapshot values','reloaded 0.25/5000',
                      'rejected-candidate 0.25/5000','recovered 0.5/6000'] : ['reopened 0.5/6000']
             if (!config.isFile() || !config.readLines().containsAll(expectedConfig)) {
                 throw new GradleException("No completed configuration check for ${phase}")

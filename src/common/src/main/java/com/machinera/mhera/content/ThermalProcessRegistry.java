@@ -260,7 +260,7 @@ public final class ThermalProcessRegistry {
                             "mhera:hydrogen",
                             100,
                             200,
-                            32),
+                            128),
                     new ElectrolyzerRecipe(
                             "mhera:sodium_chloride_solution_electrolysis",
                             "mhera:sodium_chloride_solution",
@@ -272,7 +272,7 @@ public final class ThermalProcessRegistry {
                             "mhera:hydrogen",
                             100,
                             200,
-                            32));
+                            128));
 
     private static final List<ClassicElectrolyzerRecipe> BUILTIN_CLASSIC_ELECTROLYZER =
             List.of(
@@ -281,18 +281,18 @@ public final class ThermalProcessRegistry {
                             false,
                             "mhera:water_cell",
                             "mhera:electrolyzed_water_cell",
-                            -20_000,
+                            -80_000,
                             0),
                     new ClassicElectrolyzerRecipe(
                             "mhera:discharge_water_cell",
                             true,
                             "mhera:electrolyzed_water_cell",
                             "mhera:water_cell",
-                            18_000,
+                            72_000,
                             0));
 
     private static final Map<String, Integer> BUILTIN_AMPLIFIERS =
-            Map.of("mhera:scrap", 150_000, "mhera:scrap_box", 1_350_000);
+            Map.of("mhera:scrap", 600_000, "mhera:scrap_box", 5_400_000);
 
     private static final List<FermenterRecipe> ADDON_FERMENTER = new CopyOnWriteArrayList<>();
     private static final List<CokeKilnRecipe> ADDON_COKE_KILN = new CopyOnWriteArrayList<>();

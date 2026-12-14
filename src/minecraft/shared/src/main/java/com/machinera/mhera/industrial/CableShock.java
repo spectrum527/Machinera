@@ -1,6 +1,6 @@
 package com.machinera.mhera.industrial;
 
-import com.machinera.mhera.energy.graph.PacketBudget;
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.equipment.ArmorEffects;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,21 +23,22 @@ public final class CableShock {
         };
     }
 
-    /** Adds one successful delivery on a bare segment, using the same EU as the conductor meter. */
+    /** Adds one successful delivery on a bare segment, using the same FE as the conductor meter. */
     public void record(BlockPos pos, double delivered) {
         if (delivered > 0) current.merge(pos.immutable(), delivered, Double::sum);
     }
 
     /**
-     * Applies the strongest nearby exposure once per living entity after all packets have settled.
+     * Applies the strongest nearby exposure once per living entity after all transfers have
+     * settled.
      */
     public void apply(ServerLevel level) {
         if (current.isEmpty()) return;
         var damage = new HashMap<LivingEntity, Integer>();
         current.forEach(
                 (pos, eu) -> {
-                    int radius = radius(eu);
-                    int points = (int) Math.ceil(eu / 64);
+                    int radius = PowerGrid.radius(eu.longValue());
+                    int points = PowerGrid.damage(eu.longValue());
                     var center = Vec3.atCenterOf(pos);
                     for (var entity :
                             level.getEntitiesOfClass(
@@ -54,13 +55,6 @@ public final class CableShock {
                     if (!ArmorEffects.fullHazmat(entity))
                         PowerPlatform.shock(level, entity, points);
                 });
-    }
-
-    private static int radius(double current) {
-        for (int tier = 1; tier < 5; tier++) {
-            if (current <= PacketBudget.packetSize(tier)) return tier;
-        }
-        return 5;
     }
 
     private static boolean withinReach(Vec3 center, AABB box, int radius) {

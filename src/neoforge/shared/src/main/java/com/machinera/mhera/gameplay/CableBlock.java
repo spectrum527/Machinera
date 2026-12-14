@@ -1,6 +1,5 @@
 package com.machinera.mhera.gameplay;
 
-import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.industrial.ChemicalPoolBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
@@ -33,7 +32,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Connectable cable with a collision shape matching its visible branches. */
 public class CableBlock extends NativeGameplay.CableBlockBase
-        implements SimpleWaterloggedBlock, WrenchTarget {
+        implements SimpleWaterloggedBlock, WrenchTarget, com.machinera.mhera.power.CableSides.View {
+    @Override
+    public String cablePath() {
+        return this instanceof Foamed ? path.replace("_cable", "_foam_cable") : path;
+    }
+
     @Override
     public boolean wrenchUsesLoot() {
         return true;
@@ -61,13 +65,12 @@ public class CableBlock extends NativeGameplay.CableBlockBase
     final String path;
     final boolean exposed;
     private final int size;
-    private final double packetLimit;
 
     private CableBlock(Properties properties, String path) {
         super(properties);
         this.path = path;
         exposed = !(this instanceof Foamed) && CableShock.isBare(path);
-        packetLimit = PowerGrid.cableRating(path);
+
         size = size(path);
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (var property : CONNECTIONS.values()) {
@@ -78,7 +81,11 @@ public class CableBlock extends NativeGameplay.CableBlockBase
 
     static CableBlock create(Properties properties, String path) {
         return switch (path) {
-            case "detector_cable", "splitter_cable" -> new Controlled(properties, path);
+            case "detector_cable",
+                    "splitter_cable",
+                    "high_speed_detector_cable",
+                    "high_speed_splitter_cable" ->
+                    new Controlled(properties, path);
             default ->
                     CableColors.paintable(path)
                             ? new Colored(properties, path)
@@ -94,8 +101,9 @@ public class CableBlock extends NativeGameplay.CableBlockBase
 
     /** Applies a painter and refreshes both the visual arms and the cached EU routes. */
     public static boolean paint(Level level, BlockPos pos, BlockState state, int color) {
-        if (!(state.getBlock() instanceof Colored cable) || color == CableColors.color(state))
-            return false;
+        if (!(state.getBlock() instanceof CableBlock cable)
+                || !state.hasProperty(CableColors.COLOR)
+                || color == CableColors.color(state)) return false;
         if (!(level instanceof ServerLevel server)) return true;
         var painted = state.setValue(CableColors.COLOR, color);
         for (Direction side : Direction.values()) {
@@ -114,16 +122,13 @@ public class CableBlock extends NativeGameplay.CableBlockBase
         return true;
     }
 
-    boolean conducts(BlockState state) {
-        return !path.equals("splitter_cable") || state.getValue(ACTIVE);
+    @Override
+    public boolean conducts(BlockState state) {
+        return !path.endsWith("splitter_cable") || state.getValue(ACTIVE);
     }
 
     boolean detector() {
-        return path.equals("detector_cable");
-    }
-
-    double packetLimit() {
-        return packetLimit;
+        return path.endsWith("detector_cable");
     }
 
     @Override
@@ -158,7 +163,7 @@ public class CableBlock extends NativeGameplay.CableBlockBase
                             neighbor,
                             context.getLevel().getBlockState(neighbor));
         }
-        if (path.equals("splitter_cable")) {
+        if (path.endsWith("splitter_cable")) {
             state =
                     state.setValue(
                             ACTIVE, context.getLevel().hasNeighborSignal(context.getClickedPos()));
@@ -174,7 +179,6 @@ public class CableBlock extends NativeGameplay.CableBlockBase
                         ? CableColors.compatible(state, neighbor)
                         : block instanceof CableConnectable connectable
                                         && connectable.connectsCable(neighbor, side.getOpposite())
-                                || NativeGameplay.isCableConnectableTag(neighbor)
                                 || block instanceof WorldMachineBlock world && world.acceptsPower()
                                 || block instanceof WorkshopBlock workshop
                                         && workshop.acceptsPower()
@@ -192,6 +196,12 @@ public class CableBlock extends NativeGameplay.CableBlockBase
             Direction side,
             BlockPos neighborPos,
             BlockState neighbor) {
+        if (level instanceof ServerLevel server) {
+            return state.setValue(
+                    CONNECTIONS.get(side),
+                    com.machinera.mhera.power.CableSides.connects(
+                            server, pos, state, side, neighborPos, neighbor));
+        }
         var updated = updateConnection(state, side, neighbor);
         if (neighbor.getBlock() instanceof CableBlock) return updated;
         var property = CONNECTIONS.get(side);
@@ -210,6 +220,15 @@ public class CableBlock extends NativeGameplay.CableBlockBase
             return updated.setValue(property, true);
         }
         return updated;
+    }
+
+    @Override
+    public BlockState refreshArm(
+            ServerLevel level, BlockPos pos, BlockState state, Direction side) {
+        var neighbor = pos.relative(side);
+        if (!level.hasChunkAt(neighbor)) return state.setValue(CONNECTIONS.get(side), false);
+        return updateWorldConnection(
+                level, pos, state, side, neighbor, level.getBlockState(neighbor));
     }
 
     static void refreshNeighbors(ServerLevel level, BlockPos pos) {
@@ -235,6 +254,7 @@ public class CableBlock extends NativeGameplay.CableBlockBase
             BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
         if (level instanceof ServerLevel server && old.getBlock() != this) {
+            com.machinera.mhera.power.CableSides.cableChanged(server, pos, old, state);
             EnergyNetwork.invalidate(server);
             if (detector()) {
                 server.scheduleTick(pos, this, DETECTOR_INTERVAL);
@@ -244,7 +264,8 @@ public class CableBlock extends NativeGameplay.CableBlockBase
 
     @Override
     void updatePower(Level level, BlockPos pos, BlockState state) {
-        if (path.equals("splitter_cable") && level instanceof ServerLevel server) {
+        if (level instanceof ServerLevel server) EnergyNetwork.invalidate(server);
+        if (path.endsWith("splitter_cable") && level instanceof ServerLevel server) {
             boolean active = server.hasNeighborSignal(pos);
             if (state.getValue(ACTIVE) != active) {
                 server.setBlockAndUpdate(pos, state.setValue(ACTIVE, active));
@@ -289,8 +310,8 @@ public class CableBlock extends NativeGameplay.CableBlockBase
 
     private static int size(String path) {
         if (path.startsWith("triple_insulated_")
-                || path.equals("detector_cable")
-                || path.equals("splitter_cable")) return 3;
+                || path.endsWith("detector_cable")
+                || path.endsWith("splitter_cable")) return 3;
         if (path.startsWith("double_insulated_") || path.equals("insulated_iron_cable")) return 2;
         if (path.startsWith("insulated_") || path.equals("iron_cable")) return 1;
         return 0;

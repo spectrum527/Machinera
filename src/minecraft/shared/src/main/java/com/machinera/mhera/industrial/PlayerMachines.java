@@ -1,7 +1,6 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
-import com.machinera.mhera.power.WorldPowerStorage;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,7 +37,7 @@ final class PlayerMachines {
     }
 
     private static boolean inject(PowerNode device, ServerLevel level) {
-        if (device.energy < 1000) return false;
+        if (device.energy < 4000) return false;
         int input = 0;
         while (input < 9 && !device.inventory.canPlaceItem(input, device.inventory.getItem(input)))
             input++;
@@ -63,7 +62,7 @@ final class PlayerMachines {
                 core.inventory.wear(i, 0);
                 core.setChanged();
                 device.inventory.removeItem(input, 1);
-                device.energy -= 1000;
+                device.energy -= 4000;
                 device.setChanged();
                 return true;
             }
@@ -245,23 +244,24 @@ final class PlayerMachines {
                         e -> !e.isSpectator() && !e.isPassenger())) {
             int weight = travelWeight(entity);
             if (weight == 0) continue;
-            int cost =
-                    (int)
-                            (weight
-                                    * 5.0
-                                    * Math.pow(
-                                            Math.sqrt(pad.target.distSqr(pad.getBlockPos())) + 10,
-                                            .7));
-            List<WorldPowerStorage> stores = new ArrayList<>(6);
-            for (Direction side : Direction.values()) {
-                BlockPos source = pad.getBlockPos().relative(side);
-                if (level.hasChunkAt(source)
-                        && level.getBlockEntity(source) instanceof WorldPowerStorage storage
-                        && storage.availableStoredEnergy() > 0) stores.add(storage);
-            }
-            if (!WorldPowerStorage.withdraw(stores, cost)) continue;
-            entity.teleportTo(
-                    pad.target.getX() + .5, pad.target.getY() + 1.02, pad.target.getZ() + .5);
+            long cost =
+                    Math.multiplyExact(
+                            4L,
+                            (long)
+                                    (weight
+                                            * 5.0
+                                            * Math.pow(
+                                                    Math.sqrt(pad.target.distSqr(pad.getBlockPos()))
+                                                            + 10,
+                                                    .7)));
+            pad.teleportQuote = cost;
+            if (pad.energy < cost) continue;
+            double x = pad.target.getX() + .5,
+                    y = pad.target.getY() + 1.02,
+                    z = pad.target.getZ() + .5;
+            entity.teleportTo(x, y, z);
+            if (entity.distanceToSqr(x, y, z) > .01) continue;
+            pad.energy -= cost;
             dest.cooldownUntil = level.getGameTime() + 20;
             pad.cooldownUntil = level.getGameTime() + 10;
             dest.setChanged();
@@ -292,16 +292,16 @@ final class PlayerMachines {
 
     private static boolean shock(PowerNode coil, ServerLevel level) {
         if (!level.hasNeighborSignal(coil.getBlockPos())
-                || coil.energy < 400
+                || coil.energy < 1600
                 || level.getGameTime() % 20 != 0) return false;
         for (LivingEntity victim :
                 level.getEntitiesOfClass(
                         LivingEntity.class,
                         new AABB(coil.getBlockPos()).inflate(4),
                         e -> e.isAlive() && !e.isSpectator())) {
-            int damage = Math.min(8, (int) (coil.energy / 400));
+            int damage = Math.min(8, (int) (coil.energy / 1600));
             if (PowerPlatform.shock(level, victim, damage)) {
-                coil.energy -= 400 * damage;
+                coil.energy -= 1600 * damage;
                 coil.setChanged();
                 return true;
             }
@@ -347,7 +347,7 @@ final class PlayerMachines {
             if (!onPost && !userPos.below().equals(p)) continue;
             var motion = user.getDeltaMovement();
             double vertical = magnet.liftContacts.verticalStep(user, tick);
-            boolean powered = magnet.energy >= 2;
+            boolean powered = magnet.energy >= 8;
             if (user.isShiftKeyDown() && vertical < 0) {
                 user.setDeltaMovement(motion.x, vertical * (powered ? .8 : .9), motion.z);
             } else if (powered) {
@@ -359,7 +359,7 @@ final class PlayerMachines {
             // Send from the block tick before player gravity can overwrite this impulse.
             user.connection.send(new ClientboundSetEntityMotionPacket(user));
             if (powered) {
-                magnet.energy -= 2;
+                magnet.energy -= 8;
                 active = true;
             }
         }

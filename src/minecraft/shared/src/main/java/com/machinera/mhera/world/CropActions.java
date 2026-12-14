@@ -260,8 +260,8 @@ public final class CropActions {
         }
 
         @Override
-        public int costEu() {
-            return cost;
+        public long costFe() {
+            return 4L * cost;
         }
 
         @Override
@@ -384,7 +384,7 @@ public final class CropActions {
 
     private static boolean charge(Player player, ItemStack analyzer, int cost) {
         if (cost < 0) return false;
-        if (cost == 0 || player.isCreative() || WorldNative.spend(analyzer, cost)) return true;
+        if (cost == 0 || player.isCreative() || WorldNative.spend(analyzer, 4L * cost)) return true;
         WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
         return false;
     }

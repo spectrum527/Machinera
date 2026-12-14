@@ -144,23 +144,25 @@ public final class PowerPlatform {
     }
 
     static boolean acceptsCharge(ItemStack stack, int tier) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.acceptsCharge(stack, tier);
+        return com.machinera.mhera.power.FeItems.canCharge(stack);
     }
 
     static boolean canDischarge(ItemStack stack, int tier) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.canDischarge(stack, tier);
+        return com.machinera.mhera.power.FeItems.canDischarge(stack);
     }
 
     static double discharge(ItemStack stack, double room, double capacity, int tier) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.discharge(stack, room, capacity, tier);
+        return com.machinera.mhera.power.EuItems.isElectric(stack)
+                ? com.machinera.mhera.power.EuItems.discharge(stack, room, capacity, tier)
+                : com.machinera.mhera.power.FeItems.discharge(stack, (long) room);
     }
 
     static double storedEnergy(ItemStack stack) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.stored(stack);
+        return com.machinera.mhera.power.FeItems.stored(stack);
     }
 
     static double equipmentCapacity(ItemStack stack) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.capacity(stack);
+        return com.machinera.mhera.power.FeItems.capacity(stack);
     }
 
     static int powerSlotLimit(ItemStack stack) {
@@ -168,7 +170,7 @@ public final class PowerPlatform {
     }
 
     static double charge(ItemStack stack, double energy, int tier) {
-        return com.machinera.mhera.forge.equipment.ForgeGear.charge(stack, energy, tier);
+        return com.machinera.mhera.power.FeItems.charge(stack, (long) energy);
     }
 
     static String blockId(net.minecraft.world.level.block.state.BlockState state) {

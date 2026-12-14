@@ -44,7 +44,7 @@
             ],
             [
               "§<link;mhera:chemical_reaction_pool#overview;化学反应池>硫化",
-              "黏性树脂 ×1 + 硫粉 ×1 + 杂酚油 200 mB（8 EU/t，120 刻）",
+              "黏性树脂 ×1 + 硫粉 ×1 + 杂酚油 200 mB（32 FE/t，120 刻）",
               "§<item;mhera:rubber> ×4（高产率硫化）"
             ]
           ]
@@ -65,11 +65,12 @@
               "count": 3
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extract"
+          "progress_style": "extract",
+          "energy_unit": "FE"
         }
       ]
     }

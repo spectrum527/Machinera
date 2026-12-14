@@ -9,7 +9,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.level.ServerLevel;
@@ -109,7 +108,7 @@ final class GeneratorFixture {
                 "generator-saved-37",
                 generator.workTicks == 37
                         && generator.isActive()
-                        && state.equals(new FuelGenerator.Snapshot(363, 370))
+                        && state.equals(new FuelGenerator.Snapshot(363, 1480))
                         && oneCoal(generator.fuel));
         record("saved", state, generator.fuel, generator.workTicks);
         NbtIo.writeCompressed(generator.saveWithFullMetadata(), new File("generator-write.nbt"));
@@ -125,7 +124,7 @@ final class GeneratorFixture {
                     "generator-native-cold-read",
                     saved != null
                             && generator.ticksAtLoad == 0
-                            && generator.stateAtLoad.equals(new FuelGenerator.Snapshot(363, 370))
+                            && generator.stateAtLoad.equals(new FuelGenerator.Snapshot(363, 1480))
                             && oneCoal(generator.slotAtLoad)
                             && "mhera_qa:fuel_generator".equals(saved.getString("id"))
                             && saved.getInt("x") == POS.getX()
@@ -133,17 +132,18 @@ final class GeneratorFixture {
                             && saved.getInt("z") == POS.getZ()
                             && IntTag.valueOf(363)
                                     .equals(saved.getCompound("generator").get("fuel_ticks"))
-                            && DoubleTag.valueOf(370)
-                                    .equals(saved.getCompound("generator").get("stored_energy"))
+                            && net.minecraft.nbt.LongTag.valueOf(1480)
+                                    .equals(saved.getCompound("generator").get("fe"))
                             && oneCoal(ItemStack.of(saved.getCompound("qa_slot"))));
             record("cold", generator.stateAtLoad, generator.slotAtLoad, generator.ticksAtLoad);
             NbtIo.writeCompressed(saved, new File("generator-read.nbt"));
         }
         var state = generator.savedState();
         if (state.fuelTicks() != 0 || generator.isActive()) {
-            if (state.storedEnergy() != 4000 - state.fuelTicks() * 10 || !oneCoal(generator.fuel)) {
+            if (state.storedEnergy() != 16000 - state.fuelTicks() * 40
+                    || !oneCoal(generator.fuel)) {
                 throw new AssertionError(
-                        "Incorrect fuel or EU while resuming the saved coal: " + state);
+                        "Incorrect fuel or FE while resuming the saved coal: " + state);
             }
             return false;
         }
@@ -151,20 +151,20 @@ final class GeneratorFixture {
                 "generator-full-idle",
                 generator.nativeTicks > generator.workTicks
                         && generator.workTicks == 363
-                        && state.equals(new FuelGenerator.Snapshot(0, 4000))
+                        && state.equals(new FuelGenerator.Snapshot(0, 16000))
                         && oneCoal(generator.fuel));
         record("full", state, generator.fuel, generator.workTicks);
-        var port = (java.util.function.DoubleUnaryOperator) generator::drawPacket;
+        var port = (java.util.function.DoubleUnaryOperator) generator::drawRatedEnergy;
         int before = generator.dirtyNotifications;
-        double drawn = port.applyAsDouble(64);
+        double drawn = port.applyAsDouble(256);
         check.accept(
-                "generator-max-packet",
-                drawn == 32
+                "generator-rated-output",
+                drawn == 128
                         && generator.dirtyNotifications > before
-                        && generator.savedState().equals(new FuelGenerator.Snapshot(0, 3968))
+                        && generator.savedState().equals(new FuelGenerator.Snapshot(0, 15872))
                         && oneCoal(generator.fuel));
-        record("afterPacket", generator.savedState(), generator.fuel, generator.workTicks);
-        evidence.setProperty("generator.drawnEU", Double.toString(drawn));
+        record("afterOutput", generator.savedState(), generator.fuel, generator.workTicks);
+        evidence.setProperty("generator.drawnFE", Double.toString(drawn));
         world.setChunkForced(POS.getX() >> 4, POS.getZ() >> 4, false);
         boolean destroyed = world.destroyBlock(POS, false);
         double fromOldPort = port.applyAsDouble(32);
@@ -174,8 +174,8 @@ final class GeneratorFixture {
                         && world.getBlockEntity(POS) == null
                         && world.getBlockState(POS).isAir()
                         && fromOldPort == 0
-                        && generator.savedState().storedEnergy() == 3968);
-        evidence.setProperty("generator.removedPortEU", Double.toString(fromOldPort));
+                        && generator.savedState().storedEnergy() == 15872);
+        evidence.setProperty("generator.removedPortFE", Double.toString(fromOldPort));
         return true;
     }
 
@@ -186,7 +186,7 @@ final class GeneratorFixture {
     private void record(String sample, FuelGenerator.Snapshot state, ItemStack slot, int ticks) {
         String key = "generator." + sample + ".";
         evidence.setProperty(key + "fuelTicks", Integer.toString(state.fuelTicks()));
-        evidence.setProperty(key + "eu", Double.toString(state.storedEnergy()));
+        evidence.setProperty(key + "fe", Double.toString(state.storedEnergy()));
         evidence.setProperty(key + "item", ForgeRegistries.ITEMS.getKey(slot.getItem()).toString());
         evidence.setProperty(key + "count", Integer.toString(slot.getCount()));
         evidence.setProperty(key + "workTicks", Integer.toString(ticks));

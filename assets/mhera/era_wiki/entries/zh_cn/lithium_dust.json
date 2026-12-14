@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lithium_dust>与§<item;mhera:sulfur_dust>是中压电池与化学反应池高频消耗的化工原料。锂粉用于合成 100,000 EU 电池与反应堆§<link;mhera:lithium_fuel_rod#overview;燃料棒(锂)>；硫粉用于合成高级充电电池与除草剂，也用于配制火药和硫化橡胶。"
+          "text": "§<item;mhera:lithium_dust>与§<item;mhera:sulfur_dust>是中压电池与化学反应池高频消耗的化工原料。锂粉用于合成 400,000 FE 电池与反应堆§<link;mhera:lithium_fuel_rod#overview;燃料棒(锂)>；硫粉用于合成高级充电电池与除草剂，也用于配制火药和硫化橡胶。"
         },
         {
           "type": "table",

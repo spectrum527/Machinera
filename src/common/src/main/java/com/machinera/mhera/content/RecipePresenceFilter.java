@@ -56,6 +56,16 @@ public interface RecipePresenceFilter {
      */
     boolean itemTagHasEntries(String tagName);
 
+    /** Concrete item members, empty until the loader has bound its item tags. */
+    default List<String> itemTagMembers(String tagName) {
+        return List.of();
+    }
+
+    /** Native namespace to query first when both conventional tags exist. */
+    default String preferredItemTagNamespace() {
+        return "c";
+    }
+
     /**
      * Returns whether the fluid tag {@code tagName} (without leading {@code #}) resolves to at
      * least one registered fluid (or is provisionally accepted before tag binding completes).

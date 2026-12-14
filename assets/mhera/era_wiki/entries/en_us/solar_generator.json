@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 40,
   "title": "Solar Panel",
-  "summary": "Passive photovoltaic generator producing 1 EU/t under clear daylight. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Passive photovoltaic generator producing 4 FE/t under clear daylight.",
   "icon": "mhera:solar_generator",
   "tags": [
     "solar_generator",
     "solar",
     "renewable",
-    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_generator> is a fuel-free Tier 1 generator that produces 1 EU/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
+          "text": "The §<item;mhera:solar_generator> is a fuel-free generator that produces 4 FE/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
         },
         {
           "type": "table",
@@ -32,22 +31,26 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "Power",
+              "FE"
             ],
             [
               "Generation rate",
-              "1 EU/t in clear daylight"
+              "4 FE/t in clear daylight"
             ],
             [
               "Internal buffer",
-              "2 EU"
+              "8 FE"
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; one tier 1 item charge slot"
+              "Outputs on all 6 faces; one item charge slot"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 8 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
         }
       ]
     },
@@ -63,7 +66,7 @@
         {
           "type": "bullets",
           "items": [
-            "Wire solar arrays with §<link;mhera:tin_cable#overview;Insulated Tin Cable> (0.2 EU/block loss) or §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> so 1 EU packets are not eaten by long cable runs when loss rounding is disabled.",
+            "Store spare daytime power for nights and rain. Eighteen generators supply 72 FE/t in clear daylight.",
             "When Ecolera is installed, Solar Panels can be upgraded into §<link;ecera:advanced_solar_panel#overview;Advanced Solar Panels> and higher photovoltaic tiers."
           ]
         }

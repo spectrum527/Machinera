@@ -8,7 +8,7 @@ COLORS = ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", 
           "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black")
 CABLES = ("copper", "insulated_copper", "tin", "insulated_tin", "gold", "insulated_gold",
           "double_insulated_gold", "iron", "insulated_iron", "double_insulated_iron",
-          "triple_insulated_iron", "glass_fibre", "detector", "splitter")
+          "triple_insulated_iron", "glass_fibre", "detector", "splitter","uhv","high_speed_detector","high_speed_splitter")
 SIDES = ("down", "up", "north", "south", "west", "east")
 HORIZONTAL = ("north", "east", "south", "west")
 

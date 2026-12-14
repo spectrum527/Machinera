@@ -127,7 +127,7 @@ final class SoloProductionLineChecks {
         level.setBlockAndUpdate(basinCenter, Blocks.LAVA.defaultBlockState());
         placeFacing(level, LAVA_PUMP, "pump", Direction.DOWN);
         var pumpPower = new ItemStack(NativeGameplayFixture.item("batbox"));
-        pumpPower.set(EnergyTierChecks.energyComponent(), 10_000.0);
+        pumpPower.set(EnergyTierChecks.energyComponent(), 40000L);
         NativeGameplayFixture.place(level, player, "batbox", PUMP_BATBOX, pumpPower);
         setFacing(level, PUMP_BATBOX, Direction.EAST);
 
@@ -158,7 +158,7 @@ final class SoloProductionLineChecks {
         placeFacing(level, LINE_BATBOX, "batbox", Direction.EAST);
 
         var mfeStack = new ItemStack(NativeGameplayFixture.item("mfe"));
-        mfeStack.set(EnergyTierChecks.energyComponent(), 200_000.0);
+        mfeStack.set(EnergyTierChecks.energyComponent(), 800000L);
         NativeGameplayFixture.place(level, player, "mfe", LINE_MFE, mfeStack);
         setFacing(level, LINE_MFE, Direction.EAST);
         placeFacing(level, LINE_MV_TX, "mv_transformer", Direction.WEST);
@@ -243,9 +243,9 @@ final class SoloProductionLineChecks {
 
     private void setupCentrifugeRecyclerMassFab(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
-        // Thermal Centrifuge (Tier 2 / 128 EU/t) powered by CESU (Tier 2 / 128 EU/t)
+        // Thermal Centrifuge (512 FE/t) powered by CESU (512 FE/t)
         var centPower = new ItemStack(NativeGameplayFixture.item("cesu"));
-        centPower.set(EnergyTierChecks.energyComponent(), 200_000.0);
+        centPower.set(EnergyTierChecks.energyComponent(), 800000L);
         NativeGameplayFixture.place(level, player, "cesu", CENTRIFUGE_MFE, centPower);
         setFacing(level, CENTRIFUGE_MFE, Direction.EAST);
         placeHorizontal(level, CENTRIFUGE, "centrifuge", Direction.SOUTH);
@@ -257,7 +257,7 @@ final class SoloProductionLineChecks {
 
         // Recycler powered by LV BatBox: first test blacklisted mhera:wooden_scaffold
         var recPower = new ItemStack(NativeGameplayFixture.item("batbox"));
-        recPower.set(EnergyTierChecks.energyComponent(), 40_000.0);
+        recPower.set(EnergyTierChecks.energyComponent(), 160000L);
         NativeGameplayFixture.place(level, player, "batbox", RECYCLER_BATBOX, recPower);
         setFacing(level, RECYCLER_BATBOX, Direction.EAST);
         placeHorizontal(level, RECYCLER, "recycler", Direction.SOUTH);
@@ -269,7 +269,7 @@ final class SoloProductionLineChecks {
 
         // Mass Fabricator powered by MFSU + scrap amplifier
         var mfsuStack = new ItemStack(NativeGameplayFixture.item("mfsu"));
-        mfsuStack.set(EnergyTierChecks.energyComponent(), 2_000_000.0);
+        mfsuStack.set(EnergyTierChecks.energyComponent(), 8000000L);
         NativeGameplayFixture.place(level, player, "mfsu", MASS_MFSU, mfsuStack);
         setFacing(level, MASS_MFSU, Direction.EAST);
         placeHorizontal(level, MASS_FAB, "mass_fabricator", Direction.SOUTH);
@@ -284,18 +284,18 @@ final class SoloProductionLineChecks {
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         var saw = new ItemStack(NativeGameplayFixture.item("chainsaw"));
         float emptySpeed = saw.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState());
-        PortableGear.restoreEnergy(saw, 30_000);
+        PortableGear.restoreEnergy(saw, 120_000);
         float chargedSpeed = saw.getDestroySpeed(Blocks.OAK_LOG.defaultBlockState());
         level.setBlockAndUpdate(CHAINSAW_LOG, Blocks.OAK_LOG.defaultBlockState());
         player.setItemInHand(InteractionHand.MAIN_HAND, saw);
         boolean broke = player.gameMode.destroyBlock(CHAINSAW_LOG);
         check.accept(
-                "solo-chainsaw-cuts-log-using-eu",
+                "solo-chainsaw-cuts-log-using-fe",
                 emptySpeed <= 1.0f
                         && chargedSpeed > emptySpeed
                         && broke
                         && level.getBlockState(CHAINSAW_LOG).isAir()
-                        && PortableGear.stored(saw) == 29_900
+                        && PortableGear.stored(saw) == 119_600
                         && saw.getDamageValue() == 0);
     }
 
@@ -308,9 +308,9 @@ final class SoloProductionLineChecks {
             throw new UncheckedIOException(e);
         }
         int savedPlates = Integer.parseInt(saved.getProperty("outputPlates"));
-        double savedSolarEu = Double.parseDouble(saved.getProperty("solarBatboxEu"));
-        double savedGeoEu = Double.parseDouble(saved.getProperty("geoBatboxEu"));
-        double savedMfeEu = Double.parseDouble(saved.getProperty("lineMfeEu"));
+        double savedSolarFe = Double.parseDouble(saved.getProperty("solarBatboxFe"));
+        double savedGeoFe = Double.parseDouble(saved.getProperty("geoBatboxFe"));
+        double savedMfeFe = Double.parseDouble(saved.getProperty("lineMfeFe"));
         int savedUu = Integer.parseInt(saved.getProperty("uuMatter"));
 
         int actualPlates =
@@ -327,14 +327,14 @@ final class SoloProductionLineChecks {
                 "solo-cold-output-plates-persisted",
                 actualPlates == savedPlates && actualPlates >= 4);
         check.accept(
-                "solo-cold-solar-eu-persisted",
-                machine(level, SOLAR_BATBOX).energy() == savedSolarEu && savedSolarEu > 0);
+                "solo-cold-solar-fe-persisted",
+                machine(level, SOLAR_BATBOX).energy() == savedSolarFe && savedSolarFe > 0);
         check.accept(
-                "solo-cold-geo-eu-persisted",
-                machine(level, GEO_BATBOX).energy() == savedGeoEu && savedGeoEu > 0);
+                "solo-cold-geo-fe-persisted",
+                machine(level, GEO_BATBOX).energy() == savedGeoFe && savedGeoFe > 0);
         check.accept(
-                "solo-cold-mfe-eu-persisted",
-                machine(level, LINE_MFE).energy() == savedMfeEu && savedMfeEu < 200_000);
+                "solo-cold-mfe-fe-persisted",
+                machine(level, LINE_MFE).energy() == savedMfeFe && savedMfeFe < 800_000);
         check.accept("solo-cold-uu-matter-persisted", actualUu == savedUu && actualUu >= 1);
 
         // Feed 1 more raw_iron after cold restart -> expect +2 more iron_plate in Output Chest
@@ -358,15 +358,15 @@ final class SoloProductionLineChecks {
             return true;
         }
 
-        if (!solarDone && machine(level, SOLAR_BATBOX).energy() >= 20) {
-            check.accept("solo-solar-panel-generated-eu", true);
+        if (!solarDone && machine(level, SOLAR_BATBOX).energy() >= 80) {
+            check.accept("solo-solar-panel-generated-fe", true);
             solarDone = true;
         }
 
         if (!geoDone
                 && !level.getFluidState(LAVA_PUMP.below()).isSource()
-                && machine(level, GEO_BATBOX).energy() >= 200) {
-            check.accept("solo-pump-fluid-pipe-geo-generated-eu", true);
+                && machine(level, GEO_BATBOX).energy() >= 800) {
+            check.accept("solo-pump-fluid-pipe-geo-generated-fe", true);
             geoDone = true;
         }
 
@@ -377,8 +377,8 @@ final class SoloProductionLineChecks {
                             NativeGameplayFixture.item("iron_plate"));
             if (plates >= 4) {
                 check.accept(
-                        "solo-transformer-cascade-transferred-eu",
-                        machine(level, LINE_MFE).energy() < 200_000
+                        "solo-transformer-cascade-transferred-fe",
+                        machine(level, LINE_MFE).energy() < 800_000
                                 && machine(level, LINE_CESU).energy() > 0);
                 check.accept("solo-chained-3stage-pipe-production-line", plates == 4);
                 pipelineDone = true;
@@ -439,9 +439,9 @@ final class SoloProductionLineChecks {
                                     (Container) level.getBlockEntity(OUTPUT_CHEST),
                                     NativeGameplayFixture.item("iron_plate"))));
             state.setProperty(
-                    "solarBatboxEu", Double.toString(machine(level, SOLAR_BATBOX).energy()));
-            state.setProperty("geoBatboxEu", Double.toString(machine(level, GEO_BATBOX).energy()));
-            state.setProperty("lineMfeEu", Double.toString(machine(level, LINE_MFE).energy()));
+                    "solarBatboxFe", Double.toString(machine(level, SOLAR_BATBOX).energy()));
+            state.setProperty("geoBatboxFe", Double.toString(machine(level, GEO_BATBOX).energy()));
+            state.setProperty("lineMfeFe", Double.toString(machine(level, LINE_MFE).energy()));
             var massMenu = workshop(level, MASS_FAB).createMenu(24, player.getInventory(), player);
             state.setProperty(
                     "uuMatter", Integer.toString(massMenu.slots.get(9).getItem().getCount()));
@@ -462,11 +462,11 @@ final class SoloProductionLineChecks {
         var massMenu = workshop(level, MASS_FAB).createMenu(27, player.getInventory(), player);
         return "solar="
                 + solarDone
-                + "(eu="
+                + "(fe="
                 + machine(level, SOLAR_BATBOX).energy()
                 + ") geo="
                 + geoDone
-                + "(eu="
+                + "(fe="
                 + machine(level, GEO_BATBOX).energy()
                 + ",lavaSrc="
                 + level.getFluidState(LAVA_PUMP.below()).isSource()

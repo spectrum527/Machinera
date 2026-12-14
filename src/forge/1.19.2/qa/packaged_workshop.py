@@ -1,4 +1,4 @@
-"""Drive actual heat, air, water, and EU production lines using the Forge release JAR."""
+"""Drive actual heat, air, water, and FE production lines using the Forge release JAR."""
 
 import argparse
 import json
@@ -9,7 +9,7 @@ import shutil
 import time
 import zipfile
 
-from packaged_playable import block, boot, energy, feed, items, merge, seed_eu
+from packaged_playable import block, boot, energy, feed, items, merge, seed_fe
 from packaged_server import digest
 from workshop_connected import advanced_lines, kinetic_routes, matter_lines, metal_lines, steam_lines, thermal_lines
 
@@ -40,7 +40,7 @@ def workshop(server):
     washer = "2 158 10"
     server.send(block("0 158 10", "mhera:batbox[facing=east]"),
                 block("1 158 10", "mhera:insulated_copper_cable"),
-                block(washer, "mhera:ore_washing_plant"), seed_eu("0 158 10", 16000),
+                block(washer, "mhera:ore_washing_plant"), seed_fe("0 158 10", 64000),
                 *feed(washer, "mhera:crushed_tin", 1), *pumped_input(washer, "minecraft:water", 1000))
 
     canner = fuelled_line(server, 13, "canner", 3, "mhera:bio_chaff", 1)
@@ -53,7 +53,7 @@ def workshop(server):
                 block(heater, "mhera:electric_heat_generator[facing=east]"),
                 block(furnace, "mhera:blast_furnace[facing=west]"),
                 merge(heater, '{Items:[{Slot:4b,id:"mhera:coil",Count:10b}]}'),
-                seed_eu("6 158 1", 32000), *feed(furnace, "minecraft:iron_ingot", 1),
+                seed_fe("6 158 1", 128000), *feed(furnace, "minecraft:iron_ingot", 1),
                 *pumped_input(furnace, "mhera:air", 4000))
 
     server.require("native_air_and_heat_started_steel", f"if block {furnace} mhera:blast_furnace[active=true]",
@@ -62,7 +62,7 @@ def workshop(server):
     server.require("former_rolls_one_copper_plate", items(plate, "mhera:copper_plate", 1, 9))
     server.require("former_cuts_two_copper_cables", items(cut, "mhera:copper_cable", 2, 9))
     for machine in (extrusion, plate, cut):
-        server.require("former_paid_2000_eu_" + machine.split()[-1], energy(machine, 2000))
+        server.require("former_paid_8000_fe_" + machine.split()[-1], energy(machine, 8000))
     server.require("native_canner_enriched_1000_mb",
                    f'if data block {canner} {{mhera_output_fluid:{{FluidName:"mhera:biomass",Amount:1000}}}}',
                    f"unless data block {canner} mhera_input_fluid")
@@ -109,8 +109,8 @@ def bottled_plant(server):
               f"unless data block {INPUT_BARREL} Items[0]",
               f"unless data block {WATER_TANK} mhera_fluid")
     server.require("item_and_fluid_pipes_cross_chunk_boundaries", *inputs)
-    server.send(seed_eu(STORAGE, 64))
-    server.require("eu_cable_ran_32_ticks_and_stopped", energy(STORAGE, 0), energy(BOTTLER, 0),
+    server.send(seed_fe(STORAGE, 256))
+    server.require("fe_cable_ran_32_ticks_and_stopped", energy(STORAGE, 0), energy(BOTTLER, 0),
                    f"if data block {BOTTLER} {{mhera_progress:32}}", *inputs)
     server.send("save-all flush", "forceload remove " + AUTOMATION_CHUNKS)
     if not server.wait("Unmarked", 10):
@@ -137,7 +137,7 @@ def resume_bottling(server):
                    items(BOTTLER, "mhera:empty_cell", 5),
                    f'if data block {BOTTLER} {{mhera_input_fluid:{{FluidName:"minecraft:water",Amount:5000}}}}')
     server.send(*feed(GENERATOR, "minecraft:coal", 1))
-    server.require("fuel_item_fluid_and_eu_line_exported_five_water_cells",
+    server.require("fuel_item_fluid_and_fe_line_exported_five_water_cells",
                    items(OUTPUT_BARREL, "mhera:basic_water_cell", 5), f"unless data block {BOTTLER} Items[0]",
                    *(f"unless data block 320 158 {z} mhera_fluid" for z in (321, 322, 323)),
                    f"unless data block {BOTTLER} mhera_input_fluid")
@@ -156,7 +156,7 @@ def resume_bottling(server):
     server.require("induction_preserved_two_equal_output_lanes",
                    items(dual, "minecraft:iron_ingot", 1, 9), items(dual, "minecraft:iron_ingot", 1, 10))
     server.require("blacklisted_input_consumed_without_scrap",
-                   energy(recycler, 180), f"unless data block {recycler} Items[0]",
+                   energy(recycler, 720), f"unless data block {recycler} Items[0]",
                    f"if block {recycler} mhera:recycler[active=false]")
     server.state(BOTTLER, OUTPUT_BARREL, drain, dual, recycler)
 

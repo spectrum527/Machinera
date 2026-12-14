@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 150,
   "title": "Windmeter",
-  "summary": "Tier 1 handheld instrument holding 10,000 EU that reads ambient wind or live wind generator output for 50 EU per reading.",
+  "summary": "handheld instrument holding 40,000 FE that reads ambient wind or live wind generator output for 200 FE per reading.",
   "icon": "mhera:wind_meter",
   "tags": [
     "windmeter",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wind_meter> measures wind conditions for siting turbines. Right-clicking in the air reports ambient wind at your altitude, while clicking a §<link;mhera:wind_generator#overview;Wind Mill> or §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> reports live EU/t or KU/t output."
+          "text": "The §<item;mhera:wind_meter> measures wind conditions for siting turbines. Right-clicking in the air reports ambient wind at your altitude, while clicking a §<link;mhera:wind_generator#overview;Wind Mill> or §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> reports live FE/t or KU/t output."
         },
         {
           "type": "table",
@@ -31,19 +31,19 @@
           "rows": [
             [
               "Energy capacity",
-              "10,000 EU"
+              "40,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 1 / 100 EU/t"
+              "Charging rate",
+              "400 FE/t"
             ],
             [
               "Cost per reading",
-              "50 EU"
+              "200 FE"
             ],
             [
               "Reported metrics",
-              "Ambient wind, Wind Mill EU/t, or Wind Turbine KU/t"
+              "Ambient wind, Wind Mill FE/t, or Wind Turbine KU/t"
             ]
           ]
         },
@@ -61,7 +61,7 @@
         {
           "type": "bullets",
           "items": [
-            "Clicking a Wind Turbine with no rotor installed shows a missing-rotor notice without spending EU.",
+            "Clicking a Wind Turbine with no rotor installed shows a missing-rotor notice without spending FE.",
             "Compare ambient wind against a rotor's max safe wind rating (MCW) to avoid 4x over-wind wear."
           ]
         }

@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.CompatMaterialVisibility;
 import com.machinera.mhera.content.RecyclerRules;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -236,7 +237,22 @@ public final class WorkshopRecipeRegistry {
 
     private static List<WorkshopRecipe> computePublic(String machineType) {
         var combined = new ArrayList<WorkshopRecipe>();
+        var snapshot = CompatMaterialVisibility.current();
+        for (var entry : snapshot.forMachine(machineType).values()) {
+            var dto =
+                    new WorkshopRecipe(
+                            entry.id(),
+                            List.of(
+                                    new WorkshopIngredient(
+                                            entry.input().id(), entry.input().count())),
+                            entry.outputs().stream()
+                                    .map(out -> new WorkshopOutput(out.id(), out.count()))
+                                    .toList(),
+                            entry.requirements());
+            if (allowed(machineType, dto)) combined.add(dto);
+        }
         for (var builtIn : WorkshopRecipes.builtinForType(machineType)) {
+            if (builtIn.id().startsWith(machineType + "/compat_")) continue;
             var dto = toPublic(builtIn);
             if (allowed(machineType, dto)) {
                 combined.add(dto);
@@ -276,6 +292,10 @@ public final class WorkshopRecipeRegistry {
     }
 
     private static boolean allowed(String machineType, WorkshopRecipe recipe) {
+        var snapshot = CompatMaterialVisibility.current();
+        if (recipe.inputs().stream().anyMatch(in -> !snapshot.visible(in.id()))
+                || recipe.outputs().stream().anyMatch(out -> !snapshot.visible(out.id())))
+            return false;
         for (var filter : FILTERS) {
             if (!filter.test(machineType, recipe)) {
                 return false;

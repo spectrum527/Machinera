@@ -1,6 +1,5 @@
 package com.machinera.mhera.content;
 
-import com.machinera.mhera.energy.graph.PacketBudget;
 import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -97,7 +96,7 @@ public final class ElectricalTooltipCatalog {
         machine(map, "stirling_generator", 1);
         machine(map, "semifluid_generator", 1);
         machine(map, "kinetic_generator", 3);
-        map.put("creative_generator", new Entry(KEY_MACHINE, "1-5", "32-8192"));
+        map.put("creative_generator", new Entry(KEY_MACHINE, "128–131072"));
         map.put("nuclear_reactor", new Entry(KEY_REACTOR));
         map.put("reactor_chamber", new Entry(KEY_REACTOR));
 
@@ -154,15 +153,12 @@ public final class ElectricalTooltipCatalog {
         transformer(map, "hv_transformer", 4, 3);
         transformer(map, "ev_transformer", 5, 4);
 
-        for (int i = 0; i < PowerGrid.ENERGY_ADAPTERS.size(); i++) {
-            int eu = (int) PacketBudget.packetSize(i + 1);
-            map.put(
-                    PowerGrid.ENERGY_ADAPTERS.get(i),
-                    new Entry(
-                            KEY_ADAPTER,
-                            Integer.toString(eu),
-                            Integer.toString(eu * PowerGrid.FE_PER_EU)));
-        }
+        machine(map, "heated_chemical_reaction_pool", 1);
+        machine(map, "teleporter", 1);
+        machine(map, "classic_electrolyzer", 1);
+        cable(map, "uhv_cable");
+        cable(map, "high_speed_detector_cable");
+        cable(map, "high_speed_splitter_cable");
 
         // Conductors & insulated cables
         cable(map, "tin_cable");
@@ -184,22 +180,49 @@ public final class ElectricalTooltipCatalog {
     }
 
     private static void machine(Map<String, Entry> map, String path, int tier) {
-        long maxVoltage = Math.round(PacketBudget.packetSize(tier));
-        map.put(path, new Entry(KEY_MACHINE, Integer.toString(tier), Long.toString(maxVoltage)));
+        long rate =
+                switch (path) {
+                    case "batbox",
+                            "cesu",
+                            "mfe",
+                            "mfsu",
+                            "batbox_chargepad",
+                            "cesu_chargepad",
+                            "mfe_chargepad",
+                            "mfsu_chargepad" ->
+                            PowerGrid.rate(tier);
+                    case "generator",
+                            "solar_generator",
+                            "water_generator",
+                            "wind_generator",
+                            "geo_generator",
+                            "rt_generator",
+                            "semifluid_generator" ->
+                            128;
+                    case "kinetic_generator" -> 2048;
+                    case "stirling_generator" -> 200;
+                    case "electrolyzer", "block_cutter", "replicator" -> 8192;
+                    case "centrifuge" -> 12288;
+                    case "uu_scanner" -> 65536;
+                    case "chemical_reaction_pool" -> 4096;
+                    case "heated_chemical_reaction_pool" -> 26624;
+                    default -> 4096;
+                };
+        map.put(path, new Entry(KEY_MACHINE, Long.toString(rate)));
     }
 
-    private static void transformer(
-            Map<String, Entry> map, String path, int highTier, int lowTier) {
-        long highVoltage = Math.round(PacketBudget.packetSize(highTier));
-        long lowVoltage = Math.round(PacketBudget.packetSize(lowTier));
+    private static void transformer(Map<String, Entry> map, String path, int ignored, int grade) {
         map.put(
                 path,
-                new Entry(KEY_TRANSFORMER, Long.toString(highVoltage), Long.toString(lowVoltage)));
+                new Entry(
+                        KEY_TRANSFORMER,
+                        Long.toString(PowerGrid.mainRate(grade)),
+                        Long.toString(PowerGrid.rate(grade))));
     }
 
     private static void cable(Map<String, Entry> map, String path) {
-        long maxLoad = Math.round(PowerGrid.cableRating(path));
-        String loss = formatDecimal(PowerGrid.cableLoss(path));
-        map.put(path, new Entry(KEY_CABLE, Long.toString(maxLoad), loss));
+        var entry = new Entry(KEY_CABLE, Long.toString(PowerGrid.cableRating(path)));
+        map.put(path, entry);
+        map.put(path.replace("_cable", "_foam_cable"), entry);
     }
 }

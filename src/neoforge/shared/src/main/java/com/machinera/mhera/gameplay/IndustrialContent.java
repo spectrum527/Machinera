@@ -48,13 +48,13 @@ public final class IndustrialContent {
             ActiveConfig.scalarKey("balance/energyRetainedInStorageBlockDrops", Double.class);
     private static ConfigFacade settings;
 
-    static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> EU =
+    static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> FE =
             COMPONENTS.register(
-                    "eu",
+                    "fe",
                     () ->
-                            DataComponentType.<Double>builder()
-                                    .persistent(Codec.doubleRange(0, Double.MAX_VALUE))
-                                    .networkSynchronized(ByteBufCodecs.DOUBLE)
+                            DataComponentType.<Long>builder()
+                                    .persistent(Codec.LONG)
+                                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
                                     .build());
 
     static final List<MachineKind> MACHINE_KINDS = List.of(MachineKind.values());
@@ -117,6 +117,9 @@ public final class IndustrialContent {
                         "double_insulated_iron_cable",
                         "triple_insulated_iron_cable",
                         "glass_fibre_cable",
+                        "uhv_cable",
+                        "high_speed_detector_cable",
+                        "high_speed_splitter_cable",
                         "detector_cable",
                         "splitter_cable")) {
             block(
@@ -191,6 +194,9 @@ public final class IndustrialContent {
                                     .displayItems(
                                             (parameters, output) -> {
                                                 for (var path : group.entries()) {
+                                                    if (!com.machinera.mhera.content
+                                                            .CompatMaterialVisibility.current()
+                                                            .visible("mhera:" + path)) continue;
                                                     var stack =
                                                             NativeGameplay.stack(
                                                                     "mhera:" + path, 1);
@@ -225,7 +231,7 @@ public final class IndustrialContent {
             double fraction = settings.current().map(values -> values.get(RETAINED_EU)).orElse(0.8);
             double retained = fraction * machine.energy();
             if (retained > 0) {
-                stack.set(EU.get(), retained);
+                stack.set(FE.get(), (long) retained);
             }
         }
     }

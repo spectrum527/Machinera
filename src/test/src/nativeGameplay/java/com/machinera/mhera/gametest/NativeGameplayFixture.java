@@ -246,7 +246,7 @@ public final class NativeGameplayFixture {
                         new CableShockChecks.Host(
                                 NativeGameplayFixture::block,
                                 NativeGameplayFixture::item,
-                                (pos, eu) ->
+                                (pos, fe) ->
                                         commands.performPrefixedCommand(
                                                 console,
                                                 "data merge block "
@@ -255,9 +255,9 @@ public final class NativeGameplayFixture {
                                                         + pos.getY()
                                                         + " "
                                                         + pos.getZ()
-                                                        + " {machine:{eu:"
-                                                        + eu
-                                                        + ".0d}}"),
+                                                        + " {machine:{fe:"
+                                                        + fe
+                                                        + "L}}"),
                                 pos -> machine(level, pos).energy(),
                                 NativeCableShockActors::ironGolem,
                                 damage -> damage.is(DamageTypes.MAGIC)));
@@ -285,7 +285,7 @@ public final class NativeGameplayFixture {
         check(
                 "native-processor-menu",
                 millMenu.duration() == 300
-                        && millMenu.capacity() == 1_200
+                        && millMenu.capacity() == 4_800
                         && millMenu.machineSlots() == 7
                         && !millMenu.slots.get(1).mayPlace(new ItemStack(item("raw_tin"))));
         supply(level, GENERATOR.above(), new ItemStack(Items.COAL, 3));
@@ -393,11 +393,11 @@ public final class NativeGameplayFixture {
         check(
                 "cold-machine",
                 mill.progress() == intValue(written, "progress")
-                        && mill.energy() == doubleValue(written, "millEu")
+                        && mill.energy() == doubleValue(written, "millFe")
                         && mill.getItem(0).getCount() == 2);
         check(
                 "cold-storage",
-                machine(level, STORAGE).energy() == doubleValue(written, "storageEu")
+                machine(level, STORAGE).energy() == doubleValue(written, "storageFe")
                         && level.getBlockState(STORAGE).getValue(BlockStateProperties.FACING)
                                 == Direction.EAST);
         transport.readStart(level, this::check);
@@ -554,8 +554,8 @@ public final class NativeGameplayFixture {
         checks.setProperty("fuel", Integer.toString(generator.fuelRemaining()));
         checks.setProperty("coal", Integer.toString(generator.getItem(0).getCount()));
         checks.setProperty("progress", Integer.toString(mill.progress()));
-        checks.setProperty("millEu", Double.toString(mill.energy()));
-        checks.setProperty("storageEu", Double.toString(storage.energy()));
+        checks.setProperty("millFe", Double.toString(mill.energy()));
+        checks.setProperty("storageFe", Double.toString(storage.energy()));
         return true;
     }
 
@@ -598,7 +598,7 @@ public final class NativeGameplayFixture {
         }
         check(
                 "cut-line-no-energy-transfer",
-                generator.energy() == sourceAtDisconnection + 200
+                generator.energy() == sourceAtDisconnection + 800
                         && storage.energy() <= storageAtDisconnection);
         check(
                 "generator-break",

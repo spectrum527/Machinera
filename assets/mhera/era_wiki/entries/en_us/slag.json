@@ -39,12 +39,12 @@
             ],
             [
               "Slag chemical leaching",
-              "2x Slag + 2x Stone Dust + 1x Coal Dust + 1x Sulfur Dust + 1x Sand + 500 mB Distilled Water + 100 mB Oxygen (16 EU/t, 200 ticks)",
+              "2x Slag + 2x Stone Dust + 1x Coal Dust + 1x Sulfur Dust + 1x Sand + 500 mB Distilled Water + 100 mB Oxygen (64 FE/t, 200 ticks)",
               "1x Iron, Copper, Tin, and Lead Dust, 1x Tiny Gold Dust, 1x Silicon Dioxide"
             ],
             [
               "Ashes fertilizer blend",
-              "1x Ashes + 2x Bone Meal + 250 mB Biomass in Chemical Reaction Pool (8 EU/t, 120 ticks)",
+              "1x Ashes + 2x Bone Meal + 250 mB Biomass in Chemical Reaction Pool (32 FE/t, 120 ticks)",
               "4x §<item;mhera:fertilizer> + 100 mB Water"
             ]
           ]

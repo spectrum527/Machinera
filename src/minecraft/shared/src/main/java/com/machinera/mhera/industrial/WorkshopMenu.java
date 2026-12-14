@@ -158,6 +158,10 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         if (kind == WorkshopKind.FLUID_BOTTLER && slot < 2) {
             return WorkshopInventory.acceptsBottlerInput(slot, item);
         }
+        if (kind == WorkshopKind.SEMIFLUID
+                && slot >= WorkshopInventory.UPGRADE_START
+                && slot < WorkshopInventory.UPGRADE_END)
+            return WorkshopAutomation.canInstall(kind, item);
         if ((kind == WorkshopKind.FLUID_HEAT || kind == WorkshopKind.SEMIFLUID) && slot == 0) {
             return WorkshopInventory.acceptsFluidFuel(kind, item);
         }

@@ -35,7 +35,7 @@
             ],
             [
               "Power and durability",
-              "Requires no EU and does not wear out"
+              "Requires no FE and does not wear out"
             ],
             [
               "Supported machine",
@@ -57,7 +57,7 @@
         {
           "type": "bullets",
           "items": [
-            "Once linked, supply EU from an adjacent storage block and apply a redstone signal to teleport entities standing on the pad.",
+            "Once linked, supply FE from an adjacent storage block and apply a redstone signal to teleport entities standing on the pad.",
             "Clicking another Teleporter overwrites the saved coordinates to establish a new route."
           ]
         }

@@ -45,7 +45,7 @@ public final class PowerBlock extends WorkshopBlockBase
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         var side =
-                kind.lowTier() > 0 || kind.adapterTier > 0
+                kind.lowTier() > 0
                         ? context.getNearestLookingDirection()
                         : context.getHorizontalDirection();
         return defaultBlockState().setValue(BlockStateProperties.FACING, side.getOpposite());
@@ -58,8 +58,7 @@ public final class PowerBlock extends WorkshopBlockBase
 
     @Override
     public boolean connectsCable(BlockState state, Direction side) {
-        return acceptsPower()
-                && (kind.adapterTier == 0 || side != state.getValue(BlockStateProperties.FACING));
+        return acceptsPower();
     }
 
     @Override
@@ -107,6 +106,11 @@ public final class PowerBlock extends WorkshopBlockBase
     }
 
     @Override
+    public boolean wrenchUsesLoot() {
+        return kind.lowTier() > 0;
+    }
+
+    @Override
     public boolean wrenchable(BlockState state) {
         return !kind.chargeBlock()
                 && kind != PowerKind.REACTOR_VESSEL
@@ -145,9 +149,9 @@ public final class PowerBlock extends WorkshopBlockBase
                 && (device.owner == null || device.owner.equals(player.getUUID()))) {
             device.saleSize =
                     switch (device.saleSize) {
-                        case 1000 -> 5000;
-                        case 5000 -> 10_000;
-                        default -> 1000;
+                        case 4000 -> 20000;
+                        case 20000 -> 40000;
+                        default -> 4000;
                     };
             device.setChanged();
             player.sendSystemMessage(
@@ -158,6 +162,24 @@ public final class PowerBlock extends WorkshopBlockBase
         if ((CellPlatform.isCell(stack)
                         || stack.getItem() instanceof net.minecraft.world.item.BucketItem)
                 && CellItem.interactWithBlock(server, pos, side, player, hand)) return true;
+        if (kind.lowTier() > 0
+                && !com.machinera.mhera.access.MachineAccess.mayConfigure(device, player))
+            return true;
+        if (kind.lowTier() > 0
+                && device.refundFe > 0
+                && stack.getCount() == 1
+                && com.machinera.mhera.power.EuItems.canDischarge(stack, 1)) {
+            long accepted = com.machinera.mhera.power.FeItems.charge(stack, device.refundFe);
+            if (accepted > 0) {
+                device.refundFe -= accepted;
+                device.setChanged();
+                player.getInventory().setChanged();
+            }
+            player.sendSystemMessage(
+                    net.minecraft.network.chat.Component.translatable(
+                            "mhera.refund.result", accepted, device.refundFe));
+            return true;
+        }
         if (kind.lowTier() > 0 && player.isShiftKeyDown()) device.cycleTransformerMode();
         else if (kind == PowerKind.REACTOR_CHAMBER) {
             PowerNode core = device.controller(server);

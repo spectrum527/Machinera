@@ -23,7 +23,7 @@ class CombustionSaveCodecContractTest {
             tag.put("fuel_ticks", fuel);
         }
         if (energy != null) {
-            tag.put("stored_energy", energy);
+            tag.put("fe", energy);
         }
         return tag;
     }
@@ -52,10 +52,10 @@ class CombustionSaveCodecContractTest {
                                 .encodeStart(NbtOps.INSTANCE, new Snapshot(0, 0))
                                 .getOrThrow());
         assertEquals(IntTag.valueOf(0), zero.get("fuel_ticks"));
-        assertEquals(DoubleTag.valueOf(0), zero.get("stored_energy"));
+        assertEquals(LongTag.valueOf(0), zero.get("fe"));
         assertEquals(new Snapshot(0, 0), decode(zero));
-        var saved = state(IntTag.valueOf(17), DoubleTag.valueOf(42.5));
-        assertEquals(new Snapshot(17, 42.5), readPresent(saved));
+        var saved = state(IntTag.valueOf(17), LongTag.valueOf(170));
+        assertEquals(new Snapshot(17, 170), readPresent(saved));
 
         var missingField = state(IntTag.valueOf(1), null);
         var original = missingField.copy();
@@ -70,10 +70,10 @@ class CombustionSaveCodecContractTest {
     }
 
     @Test
-    void integerFuelAndFractionalEnergyRoundTripThroughRealNbtCodec() {
-        var input = state(IntTag.valueOf(123), DoubleTag.valueOf(1200.5));
+    void integerFuelAndWholeFeRoundTripThroughRealNbtCodec() {
+        var input = state(IntTag.valueOf(123), LongTag.valueOf(4802));
         var snapshot = decode(input);
-        assertEquals(new Snapshot(123, 1200.5), snapshot);
+        assertEquals(new Snapshot(123, 4802), snapshot);
         var encoded =
                 FuelGeneratorSave.FORMAT
                         .codec()
@@ -81,11 +81,11 @@ class CombustionSaveCodecContractTest {
                         .getOrThrow();
         var saved = assertInstanceOf(CompoundTag.class, encoded);
         assertEquals(IntTag.valueOf(123), saved.get("fuel_ticks"));
-        assertEquals(DoubleTag.valueOf(1200.5), saved.get("stored_energy"));
+        assertEquals(LongTag.valueOf(4802), saved.get("fe"));
         assertEquals(snapshot, decode(saved));
         assertEquals(
-                new Snapshot(Integer.MAX_VALUE, 4000),
-                decode(state(IntTag.valueOf(Integer.MAX_VALUE), DoubleTag.valueOf(4000))));
+                new Snapshot(Integer.MAX_VALUE, 16000),
+                decode(state(IntTag.valueOf(Integer.MAX_VALUE), LongTag.valueOf(16000))));
         assertEquals(
                 0.0, decode(state(IntTag.valueOf(0), DoubleTag.valueOf(-0.0))).storedEnergy(), 0.0);
     }
@@ -100,6 +100,7 @@ class CombustionSaveCodecContractTest {
                         state(null, DoubleTag.valueOf(10)),
                         state(StringTag.valueOf("1"), DoubleTag.valueOf(10)),
                         state(IntTag.valueOf(1), StringTag.valueOf("10")),
+                        state(IntTag.valueOf(1), LongTag.valueOf(16001)),
                         state(DoubleTag.valueOf(1.5), DoubleTag.valueOf(10)),
                         state(IntTag.valueOf(-1), DoubleTag.valueOf(10)),
                         state(LongTag.valueOf((long) Integer.MAX_VALUE + 1), DoubleTag.valueOf(10)),

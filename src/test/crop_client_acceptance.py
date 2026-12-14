@@ -94,7 +94,7 @@ def dynamic(client, language, case):
     command = client.run.command
     label = NAMES[language][0]
     command("clear P2Tester")
-    command("item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer[mhera:eu=1000.0d]")
+    command("item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer[mhera:fe=4000L]")
     command('item replace entity P2Tester hotbar.1 with mhera:crop_seed_bag[mhera:crop_genome="'
             + genome(3) + '"]')
     client.check("login-catalog", lambda s: any(

@@ -89,6 +89,8 @@ def _start(role, directory, port, manifest, mode):
            if name in ENVIRONMENT or name.startswith("LC_")}
     env.update(launch["environment"])
     jvm = list(launch["jvmArgs"])
+    if role == "client" and sys.platform == "darwin" and "-XstartOnFirstThread" not in jvm:
+        jvm.insert(0, "-XstartOnFirstThread")
     args = list(launch["args"])
     if role == "client" and mode == "bad":
         original = manifest["productionClasses"]

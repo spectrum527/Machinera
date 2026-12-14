@@ -3,13 +3,12 @@
   "category": "armor_vehicles",
   "order": 100,
   "title": "NanoSuit Helmet",
-  "summary": "Tier 3 powered head armor storing 1,000,000 EU that absorbs incoming damage using stored energy instead of durability.",
+  "summary": "powered head armor storing 4,000,000 FE that absorbs incoming damage using stored energy instead of durability.",
   "icon": "mhera:nano_helmet",
   "tags": [
     "nanosuit helmet",
     "nanosuit",
-    "carbon plate",
-    "Voltage tier 3"
+    "carbon plate"
   ],
   "item_bindings": [
     "mhera:nano_helmet"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:nano_helmet> is a Tier 3 electric armor piece built from §<item;mhera:carbon_plate> and an §<item;mhera:energy_crystal>. It absorbs incoming damage by spending stored EU without taking physical wear, and upgrades into the corresponding QuantumSuit piece."
+          "text": "The §<item;mhera:nano_helmet> is a electric armor piece built from §<item;mhera:carbon_plate> and an §<item;mhera:energy_crystal>. It absorbs incoming damage by spending stored FE without taking physical wear, and upgrades into the corresponding QuantumSuit piece."
         },
         {
           "type": "table",
@@ -36,15 +35,15 @@
             ],
             [
               "Energy capacity",
-              "1,000,000 EU"
+              "4,000,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 3 / 1,600 EU/t"
+              "Charging rate",
+              "6,400 FE/t"
             ],
             [
-              "EU cost per hit (per piece)",
-              "max(5,000 EU, incoming damage x 1,250 EU)"
+              "FE cost per hit (per piece)",
+              "max(20,000 FE, incoming damage x 5,000 FE)"
             ],
             [
               "Unpowered armor value",
@@ -66,7 +65,7 @@
         {
           "type": "bullets",
           "items": [
-            "Each worn NanoSuit piece covers one quarter of an incoming hit, scaling proportionally if a piece holds less EU than the full hit cost.",
+            "Each worn NanoSuit piece covers one quarter of an incoming hit, scaling proportionally if a piece holds less FE than the full hit cost.",
             "Recharges in an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or HV or EV Charge Pad."
           ]
         }

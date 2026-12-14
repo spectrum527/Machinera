@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 20,
   "title": "Cropnalyzer",
-  "summary": "A Tier 2 scanner that identifies crop species and traits in the field or in seed bags. Stores 100,000 EU.",
+  "summary": "A scanner that identifies crop species and traits in the field or in seed bags. Stores 400,000 FE.",
   "icon": "mhera:cropnalyzer",
   "tags": [
     "cropnalyzer",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropnalyzer> stores 100,000 EU and charges at 128 EU/t on tier 2. Use it on a plant to inspect its traits. Four scans reveal Growth, Gain and Resistance on a standard seed bag. Added crops can have different traits and scan counts. Scroll to see more than three rows."
+          "text": "The §<item;mhera:cropnalyzer> stores 400,000 FE and charges at 512 FE/t. Use it on a plant to inspect its traits. Four scans reveal Growth, Gain and Resistance on a standard seed bag. Added crops can have different traits and scan counts. Scroll to see more than three rows."
         },
         {
           "type": "table",
@@ -31,15 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "100,000 EU"
+              "400,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 2 / 128 EU/t"
+              "Charging rate",
+              "512 FE/t"
             ],
             [
               "Default scan cost",
-              "`60 + stage x 30` EU (90, 120, 150, and 180 EU across stages 1 to 4)"
+              "`60 + stage x 30` FE (90, 120, 150, and 720 FE across stages 1 to 4)"
             ],
             [
               "Analyzer menu",

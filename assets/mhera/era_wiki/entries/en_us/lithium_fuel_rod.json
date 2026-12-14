@@ -46,7 +46,7 @@
             ],
             [
               "Neighbor effect",
-              "Adds +1 heat pulse to adjacent fuel rods without increasing EU/t"
+              "Adds +1 heat pulse to adjacent fuel rods without increasing FE/t"
             ],
             [
               "Inventory radiation",

@@ -103,7 +103,9 @@ final class FoamEquip extends Item {
                                             onScaffold
                                                     && WorldNative.blockId(old.getBlock())
                                                             .startsWith("mhera:reinforced_"));
+            int closed = onCable ? com.machinera.mhera.power.CableSides.mask(server, pos) : 0;
             if (result == null || !server.setBlockAndUpdate(pos, result)) continue;
+            if (closed != 0) com.machinera.mhera.power.CableSides.restore(server, pos, closed);
             placed++;
             for (Direction direction : Direction.values()) {
                 if (!onScaffold && !onCable && direction.getAxis() == side.getAxis()) continue;

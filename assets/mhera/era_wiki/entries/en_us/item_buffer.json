@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:item_buffer> requires no EU and holds 26 storage slots (slots 0 to 25) plus one dedicated §<item;mhera:ejector_upgrade> slot (slot 26). Automation can insert items through any permitted face, while external extraction is restricted to the front face."
+          "text": "The §<item;mhera:item_buffer> requires no FE and holds 26 storage slots (slots 0 to 25) plus one dedicated §<item;mhera:ejector_upgrade> slot (slot 26). Automation can insert items through any permitted face, while external extraction is restricted to the front face."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Power draw",
-              "0 EU/t"
+              "0 FE/t"
             ],
             [
               "Inventory layout",

@@ -2,40 +2,28 @@
   "id": "hv_energy_adapter",
   "category": "energy_adapters",
   "order": 30,
-  "title": "高压能源适配器",
-  "summary": "按 1 EU = 4 FE 双向转换，每刻最多转换 512 EU（2048 FE）。",
-  "icon": "mhera:hv_energy_adapter",
+  "title": "旧版高压能源适配器迁移",
+  "summary": "3.9.9 的旧设备在迁移副本时替换为三级分流合流器。",
+  "icon": "mhera:hv_transformer",
   "tags": [
-    "高压能源适配器",
-    "HV",
-    "EU",
-    "FE",
-    "能源转换"
+    "hv_energy_adapter",
+    "旧版高压能源适配器迁移",
+    "3.9.9",
+    "FE"
   ],
-  "item_bindings": [
-    "mhera:hv_energy_adapter"
-  ],
+  "item_bindings": [],
   "sections": [
     {
       "id": "overview",
-      "title": "接线与转换方向",
+      "title": "副本迁移",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "带红色闪电的正面接 FE，另外五面接 EU。用§<item;mhera:wrench>调整正面朝向。右键打开界面，选择 EU → FE（默认）或 FE → EU。切换方向时，接线和缓存电量保持不变。"
+          "text": "方块与物品都替换为§<link;mhera:hv_transformer#overview;三级分流合流器>。原主面朝向不变。主面原来接收 FE 时固定为分流，原来输出 FE 时固定为合流。"
         },
         {
-          "type": "bullets",
-          "items": [
-            "电压等级 3，单包上限 512 EU。五个 EU 接口共用每刻 512 EU 的额度。",
-            "正面可主动收发 FE。缓存容量为 4096 EU（16384 FE），存满后暂停接收。",
-            "转换本身无损，EU 线路仍有线损和过压风险。设备不支持升级组件。"
-          ]
-        },
-        {
-          "type": "recipe",
-          "item": "mhera:hv_energy_adapter",
-          "title": "合成配方"
+          "type": "paragraph",
+          "text": "只转换实际余额。主缓冲最多保存 40,960 FE。新设备可直接接入 FE 网络。"
         }
       ]
     }

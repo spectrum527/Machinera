@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "Stirling Kinetic Generator",
-  "summary": "Heat-driven kinetic unit converting 3 HU/t and 1 mB/t of water into 12 KU/t and 1 mB/t of Hot Water.",
+  "summary": "Converts 6 HU and 1 mB of water into 13 KU and 1 mB of hot water, at most once per tick.",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -18,53 +18,30 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Heat, motion and water",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:stirling_kinetic_generator> uses external heat to warm water while driving a kinetic shaft. Its rear face draws Heat Units (HU) from an adjacent heat source, its front face delivers KU into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>, and its bottom face ejects §<link;mhera:hot_water#overview;Hot Water>."
+          "text": "Converts 6 HU and 1 mB of water into 13 KU and 1 mB of hot water, at most once per tick."
         },
         {
-          "type": "table",
-          "headers": [
-            "Property",
-            "Value"
-          ],
-          "rows": [
-            [
-              "Inputs per active tick",
-              "3 HU/t on rear face + 1 mB/t Water or Distilled Water"
-            ],
-            [
-              "Outputs per active tick",
-              "12 KU/t on front face (3 EU/t) + 1 mB/t Hot Water (pushed down)"
-            ],
-            [
-              "Thermal efficiency",
-              "1 HU = 4 KU = 1 EU (double the EU per HU of a Stirling Generator)"
-            ],
-            [
-              "Fluid tanks",
-              "10,000 mB water inlet tank, 10,000 mB Hot Water outlet tank (100 mB/t down)"
-            ]
-          ]
+          "type": "paragraph",
+          "text": "Connect a heat source at the back and a §<link;mhera:kinetic_generator#overview;Kinetic Generator> at the front. Drain §<link;mhera:hot_water#overview;Hot Water> below. Heat intake stops without water, room for hot water, or demand for 13 KU."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and alignment",
+      "title": "Crafting and energy balance",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:stirling_kinetic_generator",
-          "title": "Stirling Kinetic Generator crafting recipe"
+          "title": "Crafting recipe"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Point the front shaft into the Kinetic Generator, place the heat source's output port directly against the opposite rear face, and pipe or store Hot Water from underneath so the 10,000 mB outlet tank does not fill and stall work."
-          ]
+          "type": "paragraph",
+          "text": "With ten heater coils, 1,000 cycles yield 13,000 FE. Heating costs 12,600 FE and pumping a full bucket costs 160 FE, leaving 240 FE and a bucket of hot water."
         }
       ]
     }

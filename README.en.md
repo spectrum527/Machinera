@@ -4,9 +4,10 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-> 3.9.9 is the final 3.x release of the Era mods. Future versions will overhaul the power system.
+> `main` tracks 4.x. [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. Stop the server and [migrate a copy](tools/migration/README.md) before opening an old world. Keep the original world and its 3.9.9 installation. Migration is one-way.
+> [4.0.0 changes and upgrade notes](docs/4.0.0.md#english-release-notes)
 
-**Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod inspired by IC2 that features extensive original mechanics, covering EU power networks, processing machines, pipe logistics, and nuclear technology.
+**Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod inspired by IC2 that features extensive original mechanics, covering FE power networks, processing machines, pipe logistics, and nuclear technology.
 
 ## Gallery
 
@@ -49,25 +50,25 @@ Click an image to view it at full size.
 
 ## Download and install
 
-**The current stable release is 3.9.9 "Chemical Era" (Mod ID: `mhera`).** Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
+The following filenames refer to local 4.0.0 builds. Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-3.9.9.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-3.9.9.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-3.9.9.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-3.9.9.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-3.9.9.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.0.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.0.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.0.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.0.0.jar` |
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
 Fit an extraction or injection nozzle to any item or fluid pipe. Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. See [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md).
 
-The One Probe, JEI / EMI, Jade / WTHIT, and Curios are optional. Information mods display a machine's stored EU and tank fluid levels. Curios adds a back slot so you can wear a battery pack or electric jetpack on your back and charge it by standing on a charge pad of the matching tier. See [Integration behavior and tests](spec/platform/optional-integrations.md).
+The One Probe, JEI / EMI, Jade / WTHIT, and Curios are optional. Information mods display a machine's stored FE and tank fluid levels. Curios adds a back slot so you can wear a battery pack or electric jetpack on your back and charge it by standing on a powered charge pad. See [Integration behavior and tests](spec/platform/optional-integrations.md).
 
 ## Era Mod Ecosystem
 
-Machinera (`mhera`) provides the industrial and EU energy foundation for these add-on mods:
+Machinera (`mhera`) provides the industrial and FE power systems for these add-on mods:
 
 | Add-on mod | Gameplay and integration | Current progress |
 | --- | --- | --- |

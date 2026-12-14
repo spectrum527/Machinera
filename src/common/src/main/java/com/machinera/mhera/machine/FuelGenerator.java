@@ -3,18 +3,18 @@ package com.machinera.mhera.machine;
 import java.util.Objects;
 import java.util.function.IntSupplier;
 
-/** Converts host-provided fuel to EU in the basic generator. */
+/** Converts host-provided fuel to FE in the basic generator. */
 public final class FuelGenerator implements BlockEntityBase.Component {
-    /** EU produced per working tick at the default configuration. */
-    public static final int DEFAULT_ENERGY_PER_TICK = 10;
+    /** FE produced per working tick at the default configuration. */
+    public static final int DEFAULT_ENERGY_PER_TICK = 40;
 
-    /** Internal energy capacity in EU. */
-    public static final int CAPACITY = 4_000;
+    /** Internal energy capacity in FE. */
+    public static final int CAPACITY = 16_000;
 
-    /** Maximum EU in the generator's single output packet per network round. */
-    public static final int OUTPUT_PACKET_LIMIT = 32;
+    /** Maximum FE per tick before I/O upgrades. */
+    public static final int BASE_OUTPUT_PER_TICK = 128;
 
-    /** Persistent generator state with remaining working ticks and buffered EU. */
+    /** Persistent generator state with remaining working ticks and buffered FE. */
     public record Snapshot(int fuelTicks, double storedEnergy) {
         /** Validates that the persisted values are within the generator's normal domain. */
         public Snapshot {
@@ -33,7 +33,7 @@ public final class FuelGenerator implements BlockEntityBase.Component {
     private boolean active;
 
     /**
-     * Uses the host's rounded EU per working tick. The supplier reads the current non-lava fuel's
+     * Uses the host's rounded FE per working tick. The supplier reads the current non-lava fuel's
      * raw burn time without changing inventory, or returns zero for ineligible fuel. Each consume
      * call removes one item from that same fuel source.
      */
@@ -74,12 +74,15 @@ public final class FuelGenerator implements BlockEntityBase.Component {
         active = false;
     }
 
-    /** Debits one lossless packet for a finite, nonnegative request. The host controls cadence. */
+    /**
+     * Debits up to the base output limit for a finite, nonnegative request. The host controls
+     * cadence.
+     */
     public double extractEnergy(double requested) {
         if (!Double.isFinite(requested)) {
             throw new IllegalArgumentException("Invalid generator output request");
         }
-        return extractLocalEnergy(Math.min(requested, OUTPUT_PACKET_LIMIT));
+        return extractLocalEnergy(Math.min(requested, BASE_OUTPUT_PER_TICK));
     }
 
     /** Debits a local item charge. The charging slot enforces the item's transfer limit. */

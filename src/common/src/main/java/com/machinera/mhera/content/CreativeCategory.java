@@ -30,7 +30,7 @@ public enum CreativeCategory {
             """
             generator solar_generator geo_generator wind_generator water_generator batbox cesu mfe mfsu
             lv_transformer mv_transformer hv_transformer ev_transformer
-            lv_energy_adapter mv_energy_adapter hv_energy_adapter ev_energy_adapter iv_energy_adapter
+            uhv_cable high_speed_detector_cable high_speed_splitter_cable
             copper_cable
             insulated_copper_cable tin_cable insulated_tin_cable gold_cable iron_cable glass_fibre_cable
             re_battery advanced_re_battery energy_crystal lapotron_crystal advanced_charging_re_battery
@@ -97,6 +97,9 @@ public enum CreativeCategory {
             carbon_fibre carbon_mesh carbon_plate clay_dust coal_ball coal_block coal_chunk coal_dust
             coal_fuel_dust coil coin coke compressed_hydrated_coal compressed_plants copper_boiler
             copper_dust crushed_copper crushed_gold crushed_iron crushed_lead
+            crushed_osmium purified_osmium osmium_dust small_osmium_dust
+            crushed_nickel purified_nickel nickel_dust small_nickel_dust
+            crushed_zinc purified_zinc zinc_dust small_zinc_dust
             crushed_silver crushed_tin crystal_memory deepslate_lead_ore deepslate_tin_ore
             dense_bronze_plate dense_copper_plate dense_gold_plate dense_iron_plate dense_lapis_plate
             dense_lead_plate dense_obsidian_plate dense_steel_plate dense_tin_plate

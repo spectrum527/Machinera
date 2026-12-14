@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 70,
   "title": "金属成型机",
-  "summary": "金属加工机床，具备挤压、轧制与剪切三种模式，无需消耗手工工具即可加工金属板与金属外壳，以及裸导线和转轴。电压等级1，最大电压32 EU/p。",
+  "summary": "金属加工机床，具备挤压、轧制与剪切三种模式，无需消耗手工工具即可加工金属板与金属外壳，以及裸导线和转轴。",
   "icon": "mhera:metal_former",
   "tags": [
     "金属成型机",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:metal_former>是替代手工§<item;mhera:forge_hammer>与§<item;mhera:cutter>的数控金属加工设备。基础功耗为 10 EU/t，单次作业耗时 200 刻（10.0 秒，消耗 2,000 EU），可通过界面模式按钮在挤压、轧制与剪切三种工序间切换。"
+          "text": "§<item;mhera:metal_former>是替代手工§<item;mhera:forge_hammer>与§<item;mhera:cutter>的数控金属加工设备。基础功耗为 40 FE/t，单次作业耗时 200 刻（10.0 秒，消耗 8,000 FE），可通过界面模式按钮在挤压、轧制与剪切三种工序间切换。"
         },
         {
           "type": "table",
@@ -32,20 +32,20 @@
           ],
           "rows": [
             [
-              "输入电压",
-              "电压等级1，最大电压32 EU/p"
+              "电力输入",
+              "FE"
             ],
             [
               "基础功耗",
-              "10 EU/t"
+              "40 FE/t"
             ],
             [
               "基础耗时",
-              "200 刻（10.0 秒，单次 2,000 EU）"
+              "200 刻（10.0 秒，单次 8,000 FE）"
             ],
             [
               "内置缓存",
-              "4,000 EU"
+              "16,000 FE"
             ],
             [
               "运行模式",

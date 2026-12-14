@@ -63,7 +63,7 @@ public final class WorldChecks {
     private boolean changedSpeed;
     private boolean checkedDrain;
     private int tickSpeedChanged;
-    private int euBeforeSpeedChange;
+    private int feBeforeSpeedChange;
     private int firstBatchTick;
     private boolean batchRetemplated;
     private boolean poweredChunkObserved;
@@ -103,11 +103,11 @@ public final class WorldChecks {
     /** Reads a real processor's native menu data. */
     @FunctionalInterface
     public interface ProcessorMeter {
-        /** Samples paid progress, duration and EU from the installed host menu. */
+        /** Samples paid progress, duration and FE from the installed host menu. */
         ProcessorValues read(net.minecraft.world.inventory.AbstractContainerMenu menu);
     }
 
-    /** Native progress and EU values used by the processor regression. */
+    /** Native progress and FE values used by the processor regression. */
     public record ProcessorValues(int progress, int duration, int energy, int capacity) {}
 
     /** Fills an actual portable item using the production charging helper. */
@@ -117,7 +117,7 @@ public final class WorldChecks {
         double fill(ItemStack stack, double amount, int tier);
     }
 
-    /** Loads the physical test plots, places the sticks, and starts the EU machines. */
+    /** Loads the physical test plots, places the sticks, and starts the FE machines. */
     public void setup(ServerLevel level, ServerPlayer player) {
         for (int x = 3; x <= 8; x++) {
             for (int z = 4; z <= 5; z++) {
@@ -196,7 +196,7 @@ public final class WorldChecks {
                 "experimental-matron-fluid-upgrade-slot",
                 matron.slots.get(9).mayPlace(liquidUpgrade));
         matron.slots.get(9).set(liquidUpgrade);
-        port(level, MATRON).receive(900);
+        port(level, MATRON).receive(3600);
 
         set(level, MINER, block("miner"));
         set(level, MINER.below(), Blocks.IRON_ORE);
@@ -204,7 +204,7 @@ public final class WorldChecks {
         var miner = device(level, player, MINER);
         miner.slots.get(0).set(stack("drill"));
         miner.slots.get(2).set(stack("mining_pipe"));
-        port(level, MINER).receive(1000);
+        port(level, MINER).receive(4000);
         setupMiningPipeWaterlogging(level, player);
 
         set(level, ADVANCED, block("advanced_miner"));
@@ -218,7 +218,7 @@ public final class WorldChecks {
         var inverter = stack("redstone_inverter_upgrade");
         verify("advanced-miner-allows-redstone-inverter", advanced.slots.get(9).mayPlace(inverter));
         advanced.slots.get(9).set(inverter);
-        port(level, ADVANCED).receive(4000);
+        port(level, ADVANCED).receive(16000);
 
         set(level, TERRAFORMER, block("terraformer"));
         for (int x = -3; x <= 3; x++) {
@@ -227,7 +227,7 @@ public final class WorldChecks {
             }
         }
         device(level, player, TERRAFORMER).slots.get(0).set(stack("mushroom_tfbp"));
-        port(level, TERRAFORMER).receive(8000);
+        port(level, TERRAFORMER).receive(32000);
         previewWoodwork(level, player);
         prepareAutomation(level, player);
         prepareProcessors(level, player);
@@ -307,7 +307,7 @@ public final class WorldChecks {
         var batch = device(level, player, BATCH);
         batch.slots.get(0).set(new ItemStack(Items.OAK_LOG));
         batch.slots.get(18).set(new ItemStack(Items.OAK_LOG));
-        port(level, BATCH).receive(4000);
+        port(level, BATCH).receive(16000);
         verify(
                 "batch-output-protected",
                 !batch.slots.get(9).mayPlace(new ItemStack(Items.OAK_LOG)));
@@ -330,7 +330,7 @@ public final class WorldChecks {
         sorter.slots.get(0).set(new ItemStack(Items.DIAMOND, 4));
         sorter.slots.get(1).set(new ItemStack(Items.COBBLESTONE, 8));
         sorter.slots.get(18 + Direction.EAST.ordinal()).set(new ItemStack(Items.DIAMOND));
-        port(level, SORTER).receive(4000);
+        port(level, SORTER).receive(16000);
 
         set(level, DISTRIBUTOR, block("weighted_item_distributor"));
         set(level, DISTRIBUTOR.east(), Blocks.CHEST);
@@ -353,7 +353,7 @@ public final class WorldChecks {
         for (int i = 0; i < 3; i++)
             click(level, player, CHUNK_LOADER, Direction.EAST, ItemStack.EMPTY);
         player.setShiftKeyDown(false);
-        port(level, CHUNK_LOADER).receive(18_000);
+        port(level, CHUNK_LOADER).receive(72000);
     }
 
     /** Samples the live batch recipe, then verifies changing configuration without a restart. */
@@ -399,7 +399,7 @@ public final class WorldChecks {
                 && (processorMeter == null
                         || checkedDrain
                                 && processorMeter.read(device(level, player, UPGRADE_MILL)).energy()
-                                        == 2);
+                                        == 11);
     }
 
     /** Samples the native tick outcomes after energy, crops and terrain have updated. */
@@ -421,7 +421,7 @@ public final class WorldChecks {
                         .orElseThrow()
                         .copy();
         var analyzer = stack("cropnalyzer");
-        for (int i = 0; i < 10; i++) charge.fill(analyzer, 100, 2);
+        for (int i = 0; i < 10; i++) charge.fill(analyzer, 400, 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, analyzer);
         player.setItemInHand(InteractionHand.OFF_HAND, bag);
         for (int i = 0; i < 4; i++)
@@ -529,12 +529,15 @@ public final class WorldChecks {
         var state = processorMeter.read(menu);
         if (changedSpeed && tick == tickSpeedChanged + 1) {
             verify(
-                    "upgraded-processor-pays-three-eu-per-tick",
-                    state.progress() == 106 && state.energy() == euBeforeSpeedChange - 3);
+                    "upgraded-processor-pays-thirteen-fe-per-tick",
+                    state.progress() == 106 && state.energy() == feBeforeSpeedChange - 13);
             checkedDrain = true;
         }
         if (!changedSpeed && state.progress() == 150) {
-            euBeforeSpeedChange = state.energy();
+            // One redstone supplies 3200 FE. After 150 base ticks, 2000 FE pay for
+            // 153 upgraded ticks at 13 FE/t, leaving 11 FE and 48 ticks of the next batch.
+            feBeforeSpeedChange = state.energy();
+            verify("base-processor-drain", feBeforeSpeedChange == 2000);
             var at = UPGRADE_MILL;
             var server = level.getServer();
             server.getCommands()
@@ -554,15 +557,15 @@ public final class WorldChecks {
                     "legacy-processor-duration-field-optional",
                     legacy.duration() == 300
                             && legacy.progress() == 150
-                            && legacy.energy() == euBeforeSpeedChange);
+                            && legacy.energy() == feBeforeSpeedChange);
             menu.slots.get(3).set(stack("overclocker_upgrade"));
             state = processorMeter.read(menu);
             verify(
                     "upgrade-preserves-paid-progress",
                     state.progress() == 105
                             && state.duration() == 210
-                            && state.capacity() == 1230
-                            && state.energy() == euBeforeSpeedChange);
+                            && state.capacity() == 5130
+                            && state.energy() == feBeforeSpeedChange);
             tickSpeedChanged = tick;
             changedSpeed = true;
         }
@@ -575,11 +578,11 @@ public final class WorldChecks {
         var menu = device(level, player, UPGRADE_MILL);
         var values = processorMeter.read(menu);
         verify(
-                "upgraded-processor-retains-eu-and-progress-on-restart",
+                "upgraded-processor-retains-fe-and-progress-on-restart",
                 values.duration() == 210
-                        && values.capacity() == 1230
-                        && values.energy() == 2
-                        && values.progress() == 61
+                        && values.capacity() == 5130
+                        && values.energy() == 11
+                        && values.progress() == 48
                         && menu.slots.get(3).getItem().is(items.apply("overclocker_upgrade"))
                         && menu.slots.get(outputSlot).getItem().is(items.apply("coal_dust")));
         var plant = CropAccess.inspect(level, POTATO).orElseThrow();
@@ -669,7 +672,7 @@ public final class WorldChecks {
         click(level, player, FOAM.above(), Direction.NORTH, stack("blue_painter"));
         verify("wall-recolors", level.getBlockState(FOAM.above()).is(block("blue_wall")));
         var obscurator = stack("obscurator");
-        for (int i = 0; i < 5; i++) charge.fill(obscurator, 250, 2);
+        for (int i = 0; i < 5; i++) charge.fill(obscurator, 1000, 2);
         player.setShiftKeyDown(true);
         click(level, player, FOAM, Direction.UP, obscurator);
         player.setShiftKeyDown(false);
@@ -792,8 +795,8 @@ public final class WorldChecks {
                     (boolean) matches.invoke(rule, worn) && !(boolean) matches.invoke(rule, other);
             var battery = stack("re_battery");
             var different = stack("re_battery");
-            for (int i = 0; i < 2; i++) charge.fill(battery, 50, 2);
-            for (int i = 0; i < 4; i++) charge.fill(different, 50, 2);
+            for (int i = 0; i < 2; i++) charge.fill(battery, 200, 2);
+            for (int i = 0; i < 4; i++) charge.fill(different, 200, 2);
             menu.setCarried(battery);
             click.invoke(menu, 3, 0, pickup, player);
             menu.clickMenuButton(player, 1);
@@ -1084,7 +1087,7 @@ public final class WorldChecks {
         var wetMiner = device(level, player, WET_MINER);
         wetMiner.slots.get(0).set(stack("drill"));
         wetMiner.slots.get(2).set(new ItemStack(items.apply("mining_pipe"), 2));
-        port(level, WET_MINER).receive(2000);
+        port(level, WET_MINER).receive(8000);
     }
 
     private void tickWetMiner(ServerLevel level, ServerPlayer player) {

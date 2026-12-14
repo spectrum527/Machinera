@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中以 1,000 mB 蒸馏水与 200 mB 氢气在 16 EU/t 下反应 200 刻富集制得（每周期产出 100 mB 重水与 500 mB 热水），亦支持合成调配。"
+          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中以 1,000 mB 蒸馏水与 200 mB 氢气在 64 FE/t 下反应 200 刻富集制得（每周期产出 100 mB 重水与 500 mB 热水），亦支持合成调配。"
         },
         {
           "type": "paragraph",

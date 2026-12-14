@@ -7,7 +7,6 @@ import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.ProcessingMachine.Recipe;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.gameplay.MachineKind.SlotRole;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.industrial.WorkshopPlatform;
@@ -39,7 +38,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** Server-owned machine inventory, ticking logic, and EU port. */
+/** Server-owned machine inventory, ticking logic, and FE port. */
 public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         implements com.machinera.mhera.access.MachineAccessTarget,
                 ProcessingSlots,
@@ -375,19 +374,14 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         var discharge = item(SlotRole.DISCHARGE);
         int tier = itemTier();
         boolean changed =
-                receive(PortableGear.discharge(discharge, capacity() - energy(), capacity(), tier))
-                        > 0;
-        if (processor != null && isRedstoneFuel(discharge) && capacity() - energy() >= 800) {
-            receive(800);
+                com.machinera.mhera.power.FeTransfer.discharge(this, discharge, maxReceive()) > 0;
+        if (processor != null && isRedstoneFuel(discharge) && capacity() - energy() >= 3200) {
+            receive(3200);
             discharge.shrink(1);
             changed = true;
         }
-        double accepted = PortableGear.charge(item(SlotRole.CHARGE), energy(), tier);
-        if (accepted > 0) {
-            changed = true;
-            if (generator == null) draw(accepted);
-            else generator.extractLocalEnergy(accepted);
-        }
+        if (com.machinera.mhera.power.FeTransfer.charge(this, item(SlotRole.CHARGE), maxExtract())
+                > 0) changed = true;
         return changed;
     }
 
@@ -414,8 +408,9 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         boolean worked = false;
         for (var player : players) {
             for (var stack : CuriosBack.chargeableEquipment(player)) {
-                double accepted = PortableGear.charge(stack, energy(), itemTier());
-                worked |= accepted > 0 && draw(accepted) > 0;
+                double accepted =
+                        com.machinera.mhera.power.FeTransfer.charge(this, stack, maxExtract());
+                worked |= accepted > 0;
             }
         }
         return worked;
@@ -426,7 +421,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         return new EuBuffer.Reading(energy(), capacity());
     }
 
-    /** Buffered EU, including fractional EU remaining after cable losses. */
+    /** Whole FE available to this device. */
     public double energy() {
         if (generator != null) {
             return generator.snapshot().storedEnergy();
@@ -434,7 +429,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         return processor == null ? stored : processor.energy();
     }
 
-    /** Maximum stored EU of this machine. */
+    /** Maximum stored FE of this machine. */
     public double capacity() {
         if (generator != null) {
             return FuelGenerator.CAPACITY;
@@ -483,14 +478,23 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
     }
 
     @Override
-    public double packetLimit() {
-        return PacketBudget.packetSize(itemTier());
+    public long maxReceive() {
+        return storage != null ? storage.rate() : processor != null ? processor.inputLimit() : 0;
+    }
+
+    @Override
+    public long maxExtract() {
+        return storage != null
+                ? storage.rate()
+                : generator != null
+                        ? 128L << (2 * Math.min(4, item(SlotRole.UPGRADE).getCount()))
+                        : 0;
     }
 
     @Override
     public double offer() {
         if (generator != null) {
-            return Math.min(energy(), FuelGenerator.OUTPUT_PACKET_LIMIT);
+            return Math.min(energy(), maxExtract());
         }
         if (storage != null && allowsRedstoneOutput()) {
             return storage.offer(stored);
@@ -519,7 +523,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
     public double draw(double requested) {
         double acted;
         if (generator != null) {
-            acted = generator.extractEnergy(requested);
+            acted = generator.extractLocalEnergy(requested);
         } else {
             acted = Math.min(requested, stored);
             stored -= acted;
@@ -555,7 +559,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         if (storage == null) {
             return 0;
         }
-        double packet = PacketBudget.packetSize(storage.tier());
+        double packet = storage.rate();
         return switch (redstoneMode) {
             case 1 -> stored >= storage.capacity() - 20 * packet ? 15 : 0;
             case 2 -> stored > packet && stored < storage.capacity() - packet ? 15 : 0;
@@ -570,9 +574,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
             return true;
         }
         return !level.hasNeighborSignal(worldPosition)
-                || redstoneMode == 6
-                        && stored
-                                > storage.capacity() - 20 * PacketBudget.packetSize(storage.tier());
+                || redstoneMode == 6 && stored > storage.capacity() - 20 * storage.rate();
     }
 
     int redstoneMode() {
@@ -625,9 +627,9 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
             return false;
         return switch (kind.slots.get(slot)) {
             case INPUT, FUEL -> true;
-            case CHARGE -> !PortableGear.chargeComplete(stack, itemTier());
+            case CHARGE -> !com.machinera.mhera.power.FeItems.full(stack);
             case DISCHARGE ->
-                    PortableGear.canSupplyCharge(stack, itemTier())
+                    com.machinera.mhera.power.FeItems.canSupply(stack)
                             || processor != null && isRedstoneFuel(stack);
             case OUTPUT, UPGRADE -> false;
         };
@@ -639,7 +641,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         return switch (kind.slots.get(slot)) {
             case OUTPUT -> true;
             case FUEL -> isFuelProduct(stack);
-            case CHARGE -> PortableGear.chargeComplete(stack, itemTier());
+            case CHARGE -> com.machinera.mhera.power.FeItems.full(stack);
             default -> false;
         };
     }
@@ -664,12 +666,15 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         return switch (kind.slots.get(slot)) {
             case INPUT -> getLevel() instanceof ServerLevel level && result(level, stack) != null;
             case FUEL -> fuelValue(stack) >= (generator == null ? 1 : 4);
-            case CHARGE -> PortableGear.acceptsCharge(stack, itemTier());
+            case CHARGE -> com.machinera.mhera.power.FeItems.canCharge(stack);
             case DISCHARGE ->
-                    PortableGear.canDischarge(stack, itemTier())
+                    com.machinera.mhera.power.FeItems.canDischarge(stack)
                             || processor != null && isRedstoneFuel(stack);
             case OUTPUT -> false;
-            case UPGRADE -> MachineAutomation.isProcessingUpgrade(stack);
+            case UPGRADE ->
+                    generator != null
+                            ? MachineAutomation.id(stack).equals("mhera:transformer_upgrade")
+                            : MachineAutomation.isProcessingUpgrade(stack);
         };
     }
 

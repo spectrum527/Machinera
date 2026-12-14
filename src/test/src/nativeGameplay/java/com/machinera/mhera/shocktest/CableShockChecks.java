@@ -18,9 +18,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** Single-packet, disconnected, and overlapping live-wire worlds observed at native boundaries. */
+/** Observes delivered FE, insulation boundaries and overlapping wires in the running world. */
 public final class CableShockChecks {
-    private static final int FULL = 40_000_000;
+    private static final int FULL = 160_000_000;
     private static final int NO_SINK = -1;
     private static final String COPPER = "copper_cable";
     private static final String IRON = "iron_cable";
@@ -62,14 +62,14 @@ public final class CableShockChecks {
         line("full-sink", blocked, CESU, 128, COPPER, 1, FULL, 0);
         observe("full-sink-unhurt", blocked, 0, 1.4, 0);
 
-        range("tin-32", floor(2), BATBOX, 32, "tin_cable", 1, 1, false);
+        range("tin-128", floor(2), BATBOX, 128, "tin_cable", 1, 1, false);
         var medium = floor(3);
-        range("copper-128", medium, CESU, 128, COPPER, 2, 2, false);
+        range("copper-512", medium, CESU, 512, COPPER, 2, 2, false);
         observe("copper-diagonal-inside-sphere", medium, -1.65, 1.65, 2);
         observe("copper-diagonal-outside-sphere", medium, 2.4, 2.4, 0);
-        range("gold-512", floor(4), MFE, 512, GOLD, 3, 8, false);
-        range("iron-2048", floor(5), MFSU, 2048, IRON, 4, 32, false);
-        range("iron-two-origins-4096", floor(6), MFSU, 2048, IRON, 5, 64, true);
+        range("gold-2048", floor(4), MFE, 2048, GOLD, 2, 8, false);
+        range("iron-8192", floor(5), MFSU, 8192, IRON, 2, 10, false);
+        range("iron-two-origins-8192", floor(6), MFSU, 4096, IRON, 2, 10, true);
 
         var cover = floor(7);
         safeCover("insulated-copper", cover, "insulated_copper_cable");
@@ -78,31 +78,54 @@ public final class CableShockChecks {
 
         var partial = floor(10);
         line("partial-delivery", partial, MFSU, 2048, IRON, 1, FULL - 10, 10);
-        observe("partial-delivery-ten-eu-near-one-hp", partial, 0, 1.35, 1);
+        observe("partial-delivery-ten-fe-near-one-hp", partial, 0, 1.35, 1);
         observe("partial-delivery-radius-one", partial, 0, -2.35, 0);
 
         var longer = floor(11);
-        line("three-segments", longer, CESU, 128, COPPER, 3, 0, 128);
+        line("three-segments", longer, CESU, 512, COPPER, 3, 0, 512);
         observe("one-hit-across-three-segments", longer.east(), 0, 1.45, 2);
 
         var branched = floor(12);
-        line("dead-branch", branched, BATBOX, 32, COPPER, 1, 0, 32);
+        line("dead-branch", branched, BATBOX, 128, COPPER, 1, 0, 128);
         for (int step = 1; step <= 6; step++) wires.add(new Wire(branched.south(step), COPPER));
         observe("dead-branch-live-trunk-hurts", branched, 0, -1.35, 1);
         observe("dead-branch-end-unhurt", branched, 0, 7.15, 0);
 
         var crossing = floor(13);
-        line("overlap-weaker-line", crossing, CESU, 128, COPPER, 1, 0, 128);
-        line("overlap-stronger-line", crossing.south(3), MFE, 512, GOLD, 1, 0, 512);
+        line("overlap-weaker-line", crossing, CESU, 512, COPPER, 1, 0, 512);
+        line("overlap-stronger-line", crossing.south(3), MFE, 2048, GOLD, 1, 0, 2048);
         observe("overlap-takes-only-strongest-hit", crossing, 0, 1.65, 8);
         observe("overlap-farther-witness-takes-weaker-hit", crossing, 0, -1.5, 2);
 
         var hazmat = floor(14);
-        line("hazmat-live-line", hazmat, CESU, 128, COPPER, 1, 0, 128);
+        line("hazmat-live-line", hazmat, CESU, 512, COPPER, 1, 0, 512);
         var protectedActor = observe("full-suit-immune", hazmat, 0, 1.4, 0);
         suit(protectedActor, true);
         var unprotectedActor = observe("three-pieces-still-shocked", hazmat, 0, -1.4, 2);
         suit(unprotectedActor, false);
+
+        String singleGold = "insulated_gold_cable";
+        line("insulation-threshold", floor(15), MFE, 512, singleGold, 1, 0, 512);
+        observe("at-threshold-unhurt", floor(15), 0, 1.35, 0);
+        range("excess-1", floor(16), MFE, 513, singleGold, 1, 1, false);
+        range("excess-128", floor(17), MFE, 640, singleGold, 1, 1, false);
+        range("excess-129", floor(18), MFE, 641, singleGold, 2, 1, false);
+        range("excess-256", floor(19), MFE, 768, singleGold, 2, 1, false);
+        range("excess-257", floor(20), MFE, 769, singleGold, 2, 2, false);
+        range("insulated-gold-full", floor(21), MFE, 2048, singleGold, 2, 6, false);
+        range("insulated-iron-full", floor(22), MFSU, 8192, "insulated_iron_cable", 2, 10, false);
+        line("double-gold", floor(23), MFE, 2048, "double_insulated_gold_cable", 1, 0, 2048);
+        observe("double-gold-full-safe", floor(23), 0, 1.35, 0);
+        line("triple-iron", floor(24), MFSU, 8192, "triple_insulated_iron_cable", 1, 0, 8192);
+        observe("triple-iron-full-safe", floor(24), 0, 1.35, 0);
+
+        // A high-output donor must pass 256 FE in two ticks through a 128 FE/t segment.
+        // The witness outside radius one would be hit if a single call bypassed that limit.
+        line("mfsu-tin-throttled", floor(25), MFSU, 256, "tin_cable", 1, 0, 256);
+        observe("tin-limits-every-tick", floor(25), 0, 2.35, 0);
+        observe("tin-with-hurt-cooldown", floor(25), 0, -1.35, 1);
+        line("uhv-lossless", floor(26), MFSU, 8192, "uhv_cable", 4, 0, 8192);
+        observe("uhv-safe", floor(26), 0, 1.35, 0);
     }
 
     /** Connects all one-shot routes within one server call, before the next world tick. */
@@ -124,11 +147,17 @@ public final class CableShockChecks {
 
     /** Records the actual source debit, storage uptake, witness health and native damage source. */
     public void verify(BiConsumer<String, Boolean> check) {
+        for (var wire : wires) {
+            if (world.getBlockState(wire.pos()).getBlock() != host.block().apply(wire.path())) {
+                throw new AssertionError("Cable unexpectedly removed at " + wire.pos());
+            }
+        }
+        check.accept("all-segments-remain-intact", true);
         for (var reading : readings) {
             assertValue(
                     check,
                     reading.name(),
-                    reading.eu(),
+                    reading.fe(),
                     host.storedEnergy().applyAsDouble(reading.pos()));
         }
         for (var witness : witnesses) {
@@ -144,21 +173,21 @@ public final class CableShockChecks {
     }
 
     private BlockPos floor(int row) {
-        return origin.above(13 * row);
+        return origin.above(8 * row);
     }
 
     private void range(
             String id,
             BlockPos cable,
             String donor,
-            int packet,
+            int offered,
             String wire,
             int radius,
             int damage,
             boolean dual) {
-        line(id, cable, donor, packet, wire, 1, 0, packet * (dual ? 2 : 1));
+        line(id, cable, donor, offered, wire, 1, 0, offered * (dual ? 2 : 1));
         if (dual) {
-            storage(cable.north(), donor, Direction.SOUTH, packet);
+            storage(cable.north(), donor, Direction.SOUTH, offered);
             readings.add(new Reading(id + "-second-source", cable.north(), 0));
         }
         // Each golem is 1.4 blocks wide. The first center is outside the radius, but its box is
@@ -176,18 +205,18 @@ public final class CableShockChecks {
             String id,
             BlockPos first,
             String donor,
-            int packet,
+            int offered,
             String wire,
             int length,
             int held,
             int delivered) {
         var source = first.west();
         var sink = first.east(length);
-        storage(source, donor, Direction.EAST, packet);
-        readings.add(new Reading(id + "-source-eu", source, Math.max(0, packet - delivered)));
+        storage(source, donor, Direction.EAST, offered);
+        readings.add(new Reading(id + "-source-fe", source, Math.max(0, offered - delivered)));
         if (held != NO_SINK) {
             storage(sink, MFSU, Direction.EAST, held);
-            readings.add(new Reading(id + "-sink-eu", sink, held + delivered));
+            readings.add(new Reading(id + "-sink-fe", sink, held + delivered));
         }
         for (int segment = 0; segment < length; segment++)
             wires.add(new Wire(first.east(segment), wire));
@@ -205,7 +234,7 @@ public final class CableShockChecks {
         if (energy != 0) host.seedEnergy().accept(pos, energy);
         double actual = host.storedEnergy().applyAsDouble(pos);
         if (actual != energy)
-            throw new AssertionError(path + " initialized with " + actual + " EU");
+            throw new AssertionError(path + " initialized with " + actual + " FE");
     }
 
     private LivingEntity observe(String label, BlockPos cable, double dx, double dz, int damage) {
@@ -245,7 +274,7 @@ public final class CableShockChecks {
 
     private record Wire(BlockPos pos, String path) {}
 
-    private record Reading(String name, BlockPos pos, int eu) {}
+    private record Reading(String name, BlockPos pos, int fe) {}
 
     private record Witness(String name, LivingEntity actor, int health) {}
 }

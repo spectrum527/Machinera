@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fertilizer_slurry_cell>所盛装的肥浆由 4 份§<link;mhera:fertilizer#overview;肥料>（兼容 #c:fertilizers）与 1,000 mB 水在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中混匀制得（100 刻，8 EU/t，产出 1,000 mB 肥浆）。"
+          "text": "§<item;mhera:fertilizer_slurry_cell>所盛装的肥浆由 4 份§<link;mhera:fertilizer#overview;肥料>（兼容 #c:fertilizers）与 1,000 mB 水在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中混匀制得（100 刻，32 FE/t，产出 1,000 mB 肥浆）。"
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "作物监管机单次消耗",
-              "200 mB ＋ 10 EU"
+              "200 mB ＋ 40 FE"
             ],
             [
               "流体标签",

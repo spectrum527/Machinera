@@ -3,14 +3,13 @@
   "category": "world_machines",
   "order": 20,
   "title": "Advanced Miner",
-  "summary": "Pipe-free selective ore miner that harvests ores across a 17x17 column at 128 EU per block with whitelist and blacklist filters. Voltage tier 3, max voltage 512 EU/p.",
+  "summary": "Pipe-free selective ore miner that harvests ores across a 17x17 column at 512 FE per block with whitelist and blacklist filters.",
   "icon": "mhera:advanced_miner",
   "tags": [
     "advanced miner",
     "quarry",
     "whitelist",
-    "blacklist",
-    "Voltage tier 3"
+    "blacklist"
   ],
   "item_bindings": [
     "mhera:advanced_miner"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_miner> is a Tier 3 selective mining machine with a 60,000 EU buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
+          "text": "The §<item;mhera:advanced_miner> is a selective mining machine with a 240,000 FE buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
         },
         {
           "type": "table",
@@ -32,8 +31,8 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 3, max voltage 512 EU/p, 60,000 EU buffer"
+              "Power and storage",
+              "FE, 240,000 FE buffer"
             ],
             [
               "Scan cadence",
@@ -41,7 +40,7 @@
             ],
             [
               "Cost per ore block",
-              "128 EU (harvested at Netherite pickaxe tier)"
+              "512 FE (harvested at Netherite pickaxe tier)"
             ],
             [
               "Coverage area",

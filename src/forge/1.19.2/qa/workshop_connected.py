@@ -1,6 +1,6 @@
 """Acceptance checks for physical fluid, heat and kinetic transitions on a release-only Forge server."""
 
-from packaged_playable import block, energy, feed, items, merge, seed_eu
+from packaged_playable import block, energy, feed, items, merge, seed_fe
 
 
 def kinetic_routes(server):
@@ -16,14 +16,14 @@ def kinetic_routes(server):
                     block(storage, "mhera:mfe"))
         if cable:
             server.send(block(cable, "mhera:gold_cable"))
-        server.send(merge(motor, '{mhera_energy:800.0d,Items:[{Slot:0b,id:"mhera:electric_motor",Count:1b}]}'))
-        server.require("motor_paid_and_mfe_received_800_" + facing,
-                       energy(motor, 0), energy(converter, 0), energy(storage, 800))
+        server.send(merge(motor, '{fe:3200L,Items:[{Slot:0b,id:"mhera:electric_motor",Count:1b}]}'))
+        server.require("motor_paid_and_mfe_received_3200_" + facing,
+                       energy(motor, 0), energy(converter, 0), energy(storage, 3200))
         server.state(motor, converter, storage)
         if cable:
             server.send(block(motor, f"mhera:manual_kinetic_generator[facing={facing}]"),
                         merge(motor, "{mhera_heat:40}"))
-            server.require("one_crank_added_10_eu_on_same_cable", energy(storage, 810))
+            server.require("one_crank_added_40_fe_on_same_cable", energy(storage, 3240))
 
 
 def thermal_lines(server):
@@ -55,7 +55,7 @@ def thermal_lines(server):
         block("4 157 19", "mhera:bronze_tank"),
         merge("4 157 19", '{mhera_fluid:{FluidName:"minecraft:water",Amount:40}}'),
         block("5 158 19", "mhera:fluid_regulator[facing=east]"),
-        seed_eu("5 158 19", 10000),
+        seed_fe("5 158 19", 40000),
         block("6 158 19", "mhera:bronze_fluid_pipe_medium"),
         block("7 158 19", "mhera:bronze_fluid_pipe_medium"),
         block("8 158 19", "mhera:electrolyzer"),
@@ -71,14 +71,14 @@ def thermal_lines(server):
         block("33 190 26", "mhera:glass_fibre_cable"),
         block("34 190 26", "mhera:mfe"),
     )
-    server.require("wind_without_rotor_yields_no_eu", energy("34 190 26", 0),
+    server.require("wind_without_rotor_yields_no_fe", energy("34 190 26", 0),
                    f"if block 32 190 25 mhera:wind_kinetic_generator[active=false]")
     server.send(*feed("32 190 25", "mhera:carbon_rotor", 1))
-    server.require("rotor_supplied_actual_kinetic_eu", f"if block 32 190 25 mhera:wind_kinetic_generator[active=true]",
-                   f"unless data block 34 190 26 {{mhera_energy:0.0d}}")
+    server.require("rotor_supplied_actual_kinetic_fe", f"if block 32 190 25 mhera:wind_kinetic_generator[active=true]",
+                   f"unless data block 34 190 26 {{fe:0L}}")
     server.send(block("32 190 24", "minecraft:stone"))
     server.require("wind_obstruction_stopped_rotor", f"if block 32 190 25 mhera:wind_kinetic_generator[active=false]")
-    server.require("solid_heat_stirling_actually_supplied_storage", f"unless data block 7 158 3 {{mhera_energy:0.0d}}",
+    server.require("solid_heat_stirling_actually_supplied_storage", f"unless data block 7 158 3 {{fe:0L}}",
                    "unless data block 2 158 3 Items[0]")
     server.require("pump_and_regulator_delivered_distinct_gases_to_real_tanks",
                    'if data block 8 157 19 {mhera_fluid:{FluidName:"mhera:hydrogen",Amount:26}}',
@@ -194,14 +194,14 @@ def advanced_lines(server):
     for pos, path in ((assembly, "uu_assembly_bench"), (canner, "classic_canner")):
         x, y, z = map(int, pos.split())
         source = f"{x-2} {y} {z}"
-        server.send(block(source, "mhera:batbox[facing=east]"), seed_eu(source, 1200),
+        server.send(block(source, "mhera:batbox[facing=east]"), seed_fe(source, 4800),
                     block(f"{x-1} {y} {z}", "mhera:insulated_copper_cable"), block(pos, "mhera:" + path))
     server.send(
         merge(assembly, '{Items:[{Slot:0b,id:"mhera:uu_matter",Count:1b},{Slot:1b,id:"mhera:uu_matter",Count:1b}]}'),
         merge(canner, '{Items:[{Slot:0b,id:"mhera:coalfuel_cell",Count:6b},{Slot:1b,id:"mhera:empty_fuel_can",Count:1b}]}'),
         block("40 155 52", "mhera:classic_electrolyzer[facing=east]"),
-        block("41 155 52", "mhera:mfsu[facing=east]"),
-        seed_eu("41 155 52", 3500000),
+        block("41 155 52", "mhera:mfsu[facing=west]"),
+        seed_fe("41 155 52", 80000),
         *feed("40 155 52", "mhera:water_cell", 1),
         block("40 155 55", "mhera:classic_electrolyzer[facing=east]"),
         block("41 155 55", "mhera:mfsu[facing=east]"),
@@ -241,7 +241,7 @@ def advanced_lines(server):
                    items(kiln, "minecraft:oak_log", 1), "unless data block 40 147 65 mhera_fluid")
     server.send(block(shell, "mhera:refractory_bricks"))
     server.require("exchanger_makes_10_hu_from_exactly_one_available_mb",
-                   energy("46 155 47", 5),
+                   energy("46 155 47", 20),
                    'if data block 43 155 47 {mhera_input_fluid:{FluidName:"mhera:hot_coolant",Amount:99}}')
     server.require("classic_canner_preserved_measured_15288_fuel_value",
                    'if data block 40 155 43 Items[{Slot:9b,id:"mhera:filled_fuel_can",Count:1b,tag:{value:15288}}]',
@@ -249,10 +249,10 @@ def advanced_lines(server):
     server.require("uu_assembly_kept_template_and_made_eight_logs",
                    items(assembly, "minecraft:oak_log", 8, 9), items(assembly, "mhera:uu_matter", 1),
                    f"unless data block {assembly} Items[{{Slot:1b}}]")
-    server.require("classic_electrolyzer_stored_cell_removed_exactly_20000_eu",
-                   items("40 155 52", "mhera:electrolyzed_water_cell", 1, 9), energy("41 155 52", 3480000))
-    server.require("classic_electrolyzer_restored_cell_returned_exactly_18000_eu",
-                   items("40 155 55", "mhera:water_cell", 1, 9), energy("41 155 55", 18000))
+    server.require("classic_electrolyzer_stored_cell_removed_exactly_80000_fe",
+                   items("40 155 52", "mhera:electrolyzed_water_cell", 1, 9), energy("41 155 52", 0), energy("40 155 52", 0))
+    server.require("classic_electrolyzer_restored_cell_returned_exactly_72000_fe",
+                   items("40 155 55", "mhera:water_cell", 1, 9), energy("41 155 55", 72000), energy("40 155 55", 0))
     server.require("daylight_preserved_exact_water_sum",
                    'if data block 38 157 52 {mhera_input_fluid:{FluidName:"minecraft:water",Amount:94},'
                    'mhera_output_fluid:{FluidName:"mhera:distilled_water",Amount:6}}', seconds=45)
@@ -280,7 +280,7 @@ def steam_lines(server):
         block("52 153 58", "mhera:bronze_tank"),
         merge("51 153 58", '{mhera_mode:1,mhera_input_fluid:{FluidName:"mhera:distilled_water",Amount:50}}'),
         block("53 153 36", "mhera:batbox[facing=east]"),
-        seed_eu("53 153 36", 1400),
+        seed_fe("53 153 36", 5600),
         block("54 153 36", "mhera:insulated_copper_cable"),
         block("55 153 36", "mhera:steam_repressurizer[facing=east]"),
         block("56 153 36", "mhera:bronze_tank"),
@@ -306,14 +306,14 @@ def steam_lines(server):
     server.require("powered_repressurizer_moved_3200_mb_steam",
                    'if data block 56 153 36 {mhera_fluid:{FluidName:"mhera:steam",Amount:3200}}',
                    "unless data block 55 153 36 mhera_input_fluid")
-    server.require("turbine_delivered_distilled_water_and_real_eu",
+    server.require("turbine_delivered_distilled_water_and_real_fe",
                    "unless data block 55 153 43 mhera_input_fluid",
                    'if data block 56 152 43 {mhera_fluid:{FluidName:"mhera:distilled_water",Amount:10}}',
-                   "unless data block 59 153 43 {mhera_energy:0.0d}",
+                   "unless data block 59 153 43 {fe:0L}",
                    "unless data block 56 153 43 mhera_input_fluid")
     server.require("superheated_turbine_continued_when_condenser_connected",
                    'if data block 55 153 47 {mhera_input_fluid:{FluidName:"mhera:steam",Amount:900}}',
-                   "unless data block 59 153 47 {mhera_energy:0.0d}",
+                   "unless data block 59 153 47 {fe:0L}",
                    "unless data block 56 153 47 mhera_input_fluid")
 
     for z, gas in ((54, "steam"), (58, "superheated_steam")):
@@ -332,7 +332,7 @@ def matter_lines(server):
         device = f"{x} 154 {z}"
         server.send(
             block(source, "mhera:mfsu[facing=east]"),
-            seed_eu(source, 1_200_000),
+            seed_fe(source, 4800000),
             block(f"{x-1} 154 {z}", "mhera:glass_fibre_cable"),
             block(device, f"mhera:{machine}[facing=east]"),
             *feed(device, "mhera:scrap", 1),
@@ -340,13 +340,13 @@ def matter_lines(server):
     server.send(
         block("71 154 61", "mhera:bronze_tank"),
         block("70 154 64", "mhera:mass_fabricator"),
-        merge("70 154 64", '{mhera_energy:1000000.0d,Items:[{Slot:9b,id:"mhera:uu_matter",Count:64b}]}'),
+        merge("70 154 64", '{fe:4000000L,Items:[{Slot:9b,id:"mhera:uu_matter",Count:64b}]}'),
     )
-    server.require("fabricator_does_not_spend_one_million_with_full_output",
-                   energy("70 154 64", 1000000),
+    server.require("fabricator_does_not_spend_four_million_with_full_output",
+                   energy("70 154 64", 4000000),
                    items("70 154 64", "mhera:uu_matter", 64, 9))
     server.send(merge("70 154 64", "{Items:[]}"))
-    server.require("completed_fabricator_charges_exactly_one_million_after_clear",
+    server.require("completed_fabricator_charges_exactly_four_million_after_clear",
                    energy("70 154 64", 0),
                    items("70 154 64", "mhera:uu_matter", 1, 9))
     for z in (55, 58):

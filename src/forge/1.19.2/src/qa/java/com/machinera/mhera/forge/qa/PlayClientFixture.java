@@ -234,7 +234,7 @@ final class PlayClientFixture {
             }
             result.add("uiInventory", stored);
             if (held.hasTag()) {
-                result.addProperty("uiHeldEu", held.getTag().getDouble("mhera_energy"));
+                result.addProperty("uiHeldFe", held.getTag().getLong("mhera_fe"));
             }
         }
         if (!(minecraft.screen instanceof AbstractContainerScreen<?> screen)) return;

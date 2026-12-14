@@ -25,7 +25,7 @@ public final class MeterSampling {
         if (watched == null) return;
         var emitter = watched.get(source);
         var receiver = watched.get(sink);
-        int tier = tier(packet);
+        int tier = 0;
         if (emitter != null) emitter.add(0, debit, tier);
         if (receiver != null) receiver.add(accepted, 0, tier);
     }
@@ -35,7 +35,7 @@ public final class MeterSampling {
         var watched = WORLDS.get(level);
         if (watched == null) return;
         var samples = watched.get(pos);
-        if (samples != null) samples.add(amount, amount, tier(packet));
+        if (samples != null) samples.add(amount, amount, amount);
     }
 
     /** Whether the current level needs telemetry work this tick. */
@@ -57,12 +57,6 @@ public final class MeterSampling {
                         .computeIfAbsent(immutable, ignored -> new Samples());
         samples.viewers++;
         return new Watch(level, immutable, samples);
-    }
-
-    private static int tier(double packet) {
-        int tier = 1;
-        for (double limit = 32; packet > limit && tier < 16; limit *= 4) tier++;
-        return tier;
     }
 
     /** Sample count and summary for one measurement in its original units. */
@@ -112,22 +106,22 @@ public final class MeterSampling {
         private long ticks;
         private double in;
         private double out;
-        private double voltage;
+        private double through;
 
         void add(double accepted, double sent, double tier) {
             in += accepted;
             out += sent;
-            voltage = Math.max(voltage, tier);
+            through += tier;
         }
 
         void advance() {
             history[0][cursor] = in;
             history[1][cursor] = out;
             history[2][cursor] = in - out;
-            history[3][cursor] = voltage;
+            history[3][cursor] = through;
             cursor = (cursor + 1) % WINDOW;
             ticks++;
-            in = out = voltage = 0;
+            in = out = through = 0;
         }
 
         Reading read(int mode, int count) {

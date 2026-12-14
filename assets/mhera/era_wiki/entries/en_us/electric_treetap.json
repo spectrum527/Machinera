@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 20,
   "title": "Electric Treetap",
-  "summary": "Tier 1 powered resin harvester holding 10,000 EU and spending 50 EU per tap without durability loss.",
+  "summary": "powered resin harvester holding 40,000 FE and spending 200 FE per tap without durability loss.",
   "icon": "mhera:electric_treetap",
   "tags": [
     "electric treetap",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_treetap> is the powered counterpart to the §<link;mhera:treetap#overview;Treetap>. Each tap on a wet resin hole yields 1 to 3 §<item;mhera:resin> for 50 EU, giving 200 taps per full charge without breaking."
+          "text": "The §<item;mhera:electric_treetap> is the powered counterpart to the §<link;mhera:treetap#overview;Treetap>. Each tap on a wet resin hole yields 1 to 3 §<item;mhera:resin> for 200 FE, giving 200 taps per full charge without breaking."
         },
         {
           "type": "table",
@@ -31,19 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "10,000 EU"
-            ],
-            [
-              "Charger tier",
-              "Voltage tier 1"
+              "40,000 FE"
             ],
             [
               "Transfer limit",
-              "100 EU/t"
+              "400 FE/t"
             ],
             [
               "Cost per tap",
-              "50 EU"
+              "200 FE"
             ]
           ]
         },
@@ -61,9 +57,9 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in an §<link;mhera:batbox#overview;LV Storage Unit>, higher-tier storage block, or charge pad.",
+            "Recharges in an §<link;mhera:batbox#overview;LV Storage Unit>, other storage block, or charge pad.",
             "Draws power automatically while held if the player wears a §<link;mhera:batpack#overview;BatPack> or carries a charging battery on the hotbar.",
-            "Stops tapping below 50 EU without destroying the item."
+            "Stops tapping below 200 FE without destroying the item."
           ]
         }
       ]

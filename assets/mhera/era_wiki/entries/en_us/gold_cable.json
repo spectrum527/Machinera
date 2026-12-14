@@ -3,15 +3,13 @@
   "category": "cables",
   "order": 30,
   "title": "Gold Cable",
-  "summary": "Conductor family with 0.4 EU/block loss and up to 2x rubber insulation. Voltage tier 3, max voltage 512 EU/p.",
+  "summary": "Each segment carries up to 2,048 FE/t. Bare cable can shock nearby entities when FE flows. Insulation increases the safe current.",
   "icon": "mhera:double_insulated_gold_cable",
   "tags": [
     "gold_cable",
-    "insulated_gold_cable",
-    "double_insulated_gold_cable",
-    "cable",
-    "Voltage tier 3",
-    "foam"
+    "Gold Cable",
+    "FE/t",
+    "Cable"
   ],
   "item_bindings": [
     "mhera:gold_cable",
@@ -24,52 +22,62 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and specifications",
+      "title": "Flow and insulation",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Gold Cables carry Tier 3 power up to 512 EU/p at 0.4 EU loss per block (2 blocks lossless under default rounding, 1 EU lost at 3 blocks, 2 EU per 5 blocks)."
+          "text": "Bare cable can shock nearby entities when FE flows. Insulation increases the safe current."
         },
         {
           "type": "table",
           "headers": [
-            "Cable variant",
-            "Max voltage",
-            "Loss per block",
-            "Insulation and crafting role"
+            "Property",
+            "Value"
           ],
           "rows": [
             [
-              "Gold Cable",
-              "512 EU/p",
-              "0.4 EU",
-              "Bare metal shocks nearby entities; unpainted"
+              "Combined flow",
+              "2,048 FE/t"
             ],
             [
-              "Insulated Gold Cable",
-              "512 EU/p",
-              "0.4 EU",
-              "1 Rubber layer prevents shock; paintable; used in 128 mB/t Pump Attachments"
+              "Dye",
+              "Insulated variants only"
             ],
             [
-              "2x Ins. Gold Cable",
-              "512 EU/p",
-              "0.4 EU",
-              "2 Rubber layers; paintable; required for HV Storage Units and Tier 3–4 Transformers"
+              "Foam cover",
+              "Same throughput, no shock"
             ],
             [
-              "Foam Gold Cable variants (3)",
-              "512 EU/p",
-              "0.4 EU",
-              "Construction Foam block casing; shock-free and retains dye color"
+              "Safe with 0 insulation layers",
+              "0 FE/t"
+            ],
+            [
+              "Safe with 1 insulation layers",
+              "512 FE/t"
+            ],
+            [
+              "Safe with 2 insulation layers",
+              "2,048 FE/t"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each 256 FE above the safe limit causes 1 damage, rounded up to a maximum of 10. Range is one block for up to 128 excess FE and two blocks above that. Only the strongest hit applies each tick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting recipes",
+      "title": "Crafting and wiring",
       "blocks": [
         {
           "type": "recipe",
@@ -82,10 +90,8 @@
           "title": "2x Ins. Gold Cable crafting recipe"
         },
         {
-          "type": "bullets",
-          "items": [
-            "Hand cutting, Metal Former Cutting, and Metal Former Extruding all produce 4 Gold Cables per Gold Plate or Gold Ingot. Add one Rubber per shapeless craft to reach 1x and 2x insulation."
-          ]
+          "type": "paragraph",
+          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
         }
       ]
     }

@@ -3,14 +3,13 @@
   "category": "ore_material_machines",
   "order": 110,
   "title": "Block Cutting Machine",
-  "summary": "Sawing machine that slices metal blocks and obsidian into 9 plates and logs into 6 planks using tiered cutting blades. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Sawing machine that slices metal blocks and obsidian into 9 plates and logs into 6 planks using tiered cutting blades.",
   "icon": "mhera:block_cutter",
   "tags": [
     "block cutting machine",
     "cutting blade",
     "plates",
-    "planks",
-    "Voltage tier 2"
+    "planks"
   ],
   "item_bindings": [
     "mhera:block_cutter"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:block_cutter> is a Tier 2 sawing machine operating at 32 EU/t for 500 ticks (25.0 seconds, 16,000 EU per cut). It requires a cutting blade in its auxiliary slot whose hardness rating meets or exceeds the material's hardness; installed blades do not lose durability."
+          "text": "The §<item;mhera:block_cutter> is a sawing machine operating at 128 FE/t for 500 ticks (25.0 seconds, 64,000 FE per cut). It requires a cutting blade in its auxiliary slot whose hardness rating meets or exceeds the material's hardness; installed blades do not lose durability."
         },
         {
           "type": "table",
@@ -32,20 +31,20 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 2, max voltage 128 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption",
-              "32 EU/t"
+              "128 FE/t"
             ],
             [
               "Base duration",
-              "500 ticks (25.0 s, 16,000 EU per cut)"
+              "500 ticks (25.0 s, 64,000 FE per cut)"
             ],
             [
               "Internal buffer",
-              "32,000 EU"
+              "128,000 FE"
             ],
             [
               "Inventory slots",

@@ -26,7 +26,6 @@ final class PowerInventory extends SimpleContainer
     }
 
     static int size(PowerKind kind) {
-        if (kind.adapterTier > 0) return 0;
         if (kind == PowerKind.NUCLEAR_REACTOR) return 58;
         return kind == PowerKind.RCI_LZH || kind == PowerKind.RCI_RSH ? 14 : 9;
     }
@@ -34,6 +33,7 @@ final class PowerInventory extends SimpleContainer
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         String part = PowerPlatform.path(stack);
+        if (device.kind.chargeSlot() >= 0 && slot == 8) return part.equals("transformer_upgrade");
         if (slot == device.kind.chargeSlot())
             return PowerPlatform.acceptsCharge(stack, PowerKind.GENERATOR_CHARGE_TIER);
         if (device.kind == PowerKind.NUCLEAR_REACTOR && slot >= 54) {
@@ -115,6 +115,7 @@ final class PowerInventory extends SimpleContainer
     boolean acceptsAutomation(int slot, ItemStack stack) {
         if (slot < 0 || slot >= getContainerSize() || stack.isEmpty() || !canPlaceItem(slot, stack))
             return false;
+        if (device.kind.chargeSlot() >= 0 && slot == 8) return false;
         if (slot == device.kind.chargeSlot()) return needsCharge(stack);
         if (slot == dischargeSlot()) return PowerPlatform.storedEnergy(stack) > 0;
         return switch (device.kind) {
@@ -199,7 +200,7 @@ final class PowerInventory extends SimpleContainer
 
     @Override
     public int getMaxStackSize() {
-        return device.kind == PowerKind.RT_GENERATOR ? 1 : 64;
+        return 64;
     }
 
     int limit(ItemStack stack) {
@@ -207,6 +208,8 @@ final class PowerInventory extends SimpleContainer
     }
 
     int limit(int slot, ItemStack stack) {
+        if (device.kind.chargeSlot() >= 0 && slot == 8) return 4;
+        if (device.kind == PowerKind.RT_GENERATOR && slot < 6) return 1;
         if (device.kind == PowerKind.NUCLEAR_REACTOR && slot < 54) {
             var spec = ReactorComponentRegistry.get(reactorPartId(stack));
             if (spec == null || !spec.isStackableInReactor()) {

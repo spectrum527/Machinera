@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 110,
   "title": "Chainsaw",
-  "summary": "Tier 1 electric axe and melee weapon holding 30,000 EU, cutting wood and leaves at speed 12.0 and dealing 10 melee damage.",
+  "summary": "electric axe and melee weapon holding 120,000 FE, cutting wood and leaves at speed 12.0 and dealing 10 melee damage.",
   "icon": "mhera:chainsaw",
   "tags": [
     "chainsaw",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chainsaw> is a Tier 1 powered axe and close-combat tool. While charged with at least 100 EU, it fells logs and clears leaves at speed 12.0 and deals 10 base damage on main-hand melee hits."
+          "text": "The §<item;mhera:chainsaw> is a powered axe and close-combat tool. While charged with at least 400 FE, it fells logs and clears leaves at speed 12.0 and deals 10 base damage on main-hand melee hits."
         },
         {
           "type": "table",
@@ -32,11 +32,11 @@
           "rows": [
             [
               "Energy capacity",
-              "30,000 EU"
+              "120,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 1 / 100 EU/t"
+              "Charging rate",
+              "400 FE/t"
             ],
             [
               "Supported blocks / speed",
@@ -44,7 +44,7 @@
             ],
             [
               "Cost per block or melee hit",
-              "100 EU"
+              "400 FE"
             ],
             [
               "Powered melee damage / speed",
@@ -67,7 +67,7 @@
           "type": "bullets",
           "items": [
             "Holds enough charge for 300 block breaks or damaging hits.",
-            "Spends 100 EU on melee attacks only after the server confirms health damage on the target."
+            "Spends 400 FE on melee attacks only after the server confirms health damage on the target."
           ]
         }
       ]

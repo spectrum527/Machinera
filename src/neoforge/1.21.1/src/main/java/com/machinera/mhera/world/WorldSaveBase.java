@@ -61,7 +61,11 @@ abstract class WorldSaveBase extends WorldStateBase {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        writeFields((key, value) -> tag.putDouble(key, value));
+        writeFields(
+                (key, value) -> {
+                    if (key.equals("fe")) tag.putLong(key, value.longValue());
+                    else tag.putDouble(key, value);
+                });
         writeStrings(tag::putString);
         var inventory = savedInventory();
         if (inventory == null) return;

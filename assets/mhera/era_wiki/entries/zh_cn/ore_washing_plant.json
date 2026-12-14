@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 80,
   "title": "洗矿机",
-  "summary": "水力选矿设备，每批消耗 100 mB 水将粉碎矿石洗选为纯净粉碎矿石并回收小撮金属粉。电压等级1，最大电压32 EU/p。",
+  "summary": "水力选矿设备，每批消耗 100 mB 水将粉碎矿石洗选为纯净粉碎矿石并回收小撮金属粉。",
   "icon": "mhera:ore_washing_plant",
   "tags": [
     "洗矿机",
     "选矿",
-    "纯净矿石",
-    "电压等级1"
+    "纯净矿石"
   ],
   "item_bindings": [
     "mhera:ore_washing_plant"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:ore_washing_plant>是矿物精炼中游的水洗选矿设备。它以 16 EU/t 运行 500 刻（25.0 秒，消耗 8,000 EU）并消耗 100 mB 清水，将§<link;mhera:macerator#overview;打粉机>产出的粉碎矿石洗选为纯净的粉碎矿石、小撮金属粉（或硫粉）与§<item;mhera:stone_dust>。"
+          "text": "§<item;mhera:ore_washing_plant>是矿物精炼中游的水洗选矿设备。它以 64 FE/t 运行 500 刻（25.0 秒，消耗 32,000 FE）并消耗 100 mB 清水，将§<link;mhera:macerator#overview;打粉机>产出的粉碎矿石洗选为纯净的粉碎矿石、小撮金属粉（或硫粉）与§<item;mhera:stone_dust>。"
         },
         {
           "type": "table",
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "输入电压",
-              "电压等级1，最大电压32 EU/p"
+              "电力输入",
+              "FE"
             ],
             [
               "基础功耗",
-              "16 EU/t"
+              "64 FE/t"
             ],
             [
               "基础耗时",
-              "500 刻（25.0 秒，单次 8,000 EU）"
+              "500 刻（25.0 秒，单次 32,000 FE）"
             ],
             [
               "内置缓存",
-              "16,000 EU"
+              "64,000 FE"
             ],
             [
               "进水储罐容量",
@@ -91,11 +90,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 16,
+          "energy_per_tick": 64,
           "duration_ticks": 500,
           "fluid_input": "100 mB 水",
           "fluid_output": "",
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

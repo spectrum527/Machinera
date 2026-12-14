@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 60,
   "title": "电动扳手",
-  "summary": "以电力驱动机器转向与无损拆卸的 1 级工具，容量 12,000 EU，转向耗电 100 EU，拆卸耗电 1,000 EU。",
+  "summary": "以电力驱动机器转向与无损拆卸的 工具，容量 48,000 FE，转向耗电 400 FE，拆卸耗电 4,000 FE。",
   "icon": "mhera:electric_wrench",
   "tags": [
     "电动扳手",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_wrench>共享与普通§<link;mhera:wrench#overview;扳手>相同的表面蓝红分区交互逻辑，并以电力替代耐久损耗。调整设备朝向消耗 100 EU，点击红色中心拆卸方块消耗 1,000 EU。"
+          "text": "§<item;mhera:electric_wrench>共享与普通§<link;mhera:wrench#overview;扳手>相同的表面蓝红分区交互逻辑，并以电力替代耐久损耗。调整设备朝向消耗 400 FE，点击红色中心拆卸方块消耗 4,000 FE。"
         },
         {
           "type": "table",
@@ -31,23 +31,19 @@
           "rows": [
             [
               "最大储电量",
-              "12,000 EU"
-            ],
-            [
-              "充电等级",
-              "电压等级1"
+              "48,000 FE"
             ],
             [
               "充电传输速率",
-              "250 EU/t"
+              "1,000 FE/t"
             ],
             [
               "蓝区转向耗电",
-              "100 EU"
+              "400 FE"
             ],
             [
               "红区拆卸耗电",
-              "1,000 EU"
+              "4,000 FE"
             ]
           ]
         },

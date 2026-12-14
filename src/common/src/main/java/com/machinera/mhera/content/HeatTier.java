@@ -15,11 +15,11 @@ public enum HeatTier {
     /** Ambient temperature reaction (standard Chemical Reaction Pool). */
     NONE("none", 0, 0),
     /** Low-heat reaction tier (e.g. gentle warming / mild solution synthesis). */
-    LOW("low", 1, 16),
+    LOW("low", 1, 64),
     /** Medium-heat reaction tier (e.g. hot alkali disproportionation and cracking). */
-    MEDIUM("medium", 2, 40),
+    MEDIUM("medium", 2, 160),
     /** High-heat reaction tier (e.g. intensive thermal synthesis and catalytic conversion). */
-    HIGH("high", 3, 88);
+    HIGH("high", 3, 352);
 
     private final String id;
     private final int level;
@@ -44,7 +44,7 @@ public enum HeatTier {
         return level;
     }
 
-    /** Additional EU/t consumed by the electric heating element at this heat tier. */
+    /** Additional FE/t consumed by the electric heating element at this heat tier. */
     public int heatingEnergyPerTick() {
         return heatingEnergyPerTick;
     }

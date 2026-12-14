@@ -77,10 +77,10 @@ public final class FluidFuelRegistry {
 
     private static final List<SemifluidFuel> BUILTIN_SEMIFLUID =
             List.of(
-                    new SemifluidFuel("mhera:biogas", 16, 1),
-                    new SemifluidFuel("#c:biogas", 16, 1),
-                    new SemifluidFuel("mhera:creosote", 8, 1),
-                    new SemifluidFuel("#c:creosote", 8, 1));
+                    new SemifluidFuel("mhera:biogas", 64, 1),
+                    new SemifluidFuel("#c:biogas", 64, 1),
+                    new SemifluidFuel("mhera:creosote", 32, 1),
+                    new SemifluidFuel("#c:creosote", 32, 1));
 
     private static final List<FluidHeatFuel> BUILTIN_FLUID_HEAT =
             List.of(

@@ -4,10 +4,10 @@ import java.util.List;
 
 /** Local, transactional access to electricity already stored in a physical battery box. */
 public interface WorldPowerStorage {
-    /** Whole EU presently available for a direct consumer. */
+    /** Whole FE presently available for a direct consumer. */
     int availableStoredEnergy();
 
-    /** Adds positive EU or removes negative EU only if the complete transaction fits. */
+    /** Adds positive FE or removes negative FE only if the complete transaction fits. */
     boolean exchangeStoredEnergy(int delta, boolean simulate);
 
     /**

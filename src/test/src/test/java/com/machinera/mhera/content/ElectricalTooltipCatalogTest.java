@@ -11,60 +11,56 @@ final class ElectricalTooltipCatalogTest {
 
     @Test
     void coversPoweredMachinesGeneratorsAndStorage() {
-        assertEntry("mhera:macerator", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:generator", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:batbox", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:cesu", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
-        assertEntry("mhera:mfe", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
-        assertEntry("mhera:mfsu", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
-        assertEntry("mhera:batbox_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:cesu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
-        assertEntry("mhera:mfe_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
-        assertEntry("mhera:mfsu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
-        assertEntry("mhera:centrifuge", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
-        assertEntry("mhera:kinetic_generator", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
-        assertEntry("mhera:mass_fabricator", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
-        assertEntry(
-                "mhera:chemical_reaction_pool", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:fluid_spreader", ElectricalTooltipCatalog.KEY_MACHINE, "1", "32");
-        assertEntry("mhera:tesla_coil", ElectricalTooltipCatalog.KEY_MACHINE, "2", "128");
-        assertEntry("mhera:energy_o_mat", ElectricalTooltipCatalog.KEY_MACHINE, "4", "2048");
-        assertEntry("mhera:advanced_miner", ElectricalTooltipCatalog.KEY_MACHINE, "3", "512");
-        assertEntry(
-                "mhera:creative_generator", ElectricalTooltipCatalog.KEY_MACHINE, "1-5", "32-8192");
+        assertEntry("mhera:macerator", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:generator", ElectricalTooltipCatalog.KEY_MACHINE, "128");
+        assertEntry("mhera:batbox", ElectricalTooltipCatalog.KEY_MACHINE, "128");
+        assertEntry("mhera:cesu", ElectricalTooltipCatalog.KEY_MACHINE, "512");
+        assertEntry("mhera:mfe", ElectricalTooltipCatalog.KEY_MACHINE, "2048");
+        assertEntry("mhera:mfsu", ElectricalTooltipCatalog.KEY_MACHINE, "8192");
+        assertEntry("mhera:batbox_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "128");
+        assertEntry("mhera:cesu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "512");
+        assertEntry("mhera:mfe_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "2048");
+        assertEntry("mhera:mfsu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "8192");
+        assertEntry("mhera:centrifuge", ElectricalTooltipCatalog.KEY_MACHINE, "12288");
+        assertEntry("mhera:kinetic_generator", ElectricalTooltipCatalog.KEY_MACHINE, "2048");
+        assertEntry("mhera:mass_fabricator", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:chemical_reaction_pool", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:fluid_spreader", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:tesla_coil", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:energy_o_mat", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:advanced_miner", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
+        assertEntry("mhera:creative_generator", ElectricalTooltipCatalog.KEY_MACHINE, "128–131072");
         assertEntry("mhera:nuclear_reactor", ElectricalTooltipCatalog.KEY_REACTOR);
         assertEntry("mhera:reactor_chamber", ElectricalTooltipCatalog.KEY_REACTOR);
     }
 
     @Test
     void coversTransformersAndCables() {
-        assertEntry("mhera:lv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "128", "32");
-        assertEntry("mhera:mv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "512", "128");
+        assertEntry("mhera:lv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "640", "128");
         assertEntry(
-                "mhera:hv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "2048", "512");
+                "mhera:mv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "2560", "512");
         assertEntry(
-                "mhera:ev_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "8192", "2048");
+                "mhera:hv_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "10240", "2048");
+        assertEntry(
+                "mhera:ev_transformer", ElectricalTooltipCatalog.KEY_TRANSFORMER, "40960", "8192");
 
-        assertEntry("mhera:tin_cable", ElectricalTooltipCatalog.KEY_CABLE, "32", "0.2");
+        assertEntry("mhera:tin_cable", ElectricalTooltipCatalog.KEY_CABLE, "128");
+        assertEntry("mhera:insulated_copper_cable", ElectricalTooltipCatalog.KEY_CABLE, "512");
+        assertEntry("mhera:gold_cable", ElectricalTooltipCatalog.KEY_CABLE, "2048");
         assertEntry(
-                "mhera:insulated_copper_cable", ElectricalTooltipCatalog.KEY_CABLE, "128", "0.2");
-        assertEntry("mhera:gold_cable", ElectricalTooltipCatalog.KEY_CABLE, "512", "0.4");
-        assertEntry(
-                "mhera:triple_insulated_iron_cable",
-                ElectricalTooltipCatalog.KEY_CABLE,
-                "2048",
-                "0.8");
-        assertEntry("mhera:glass_fibre_cable", ElectricalTooltipCatalog.KEY_CABLE, "8192", "0.025");
-        assertEntry("mhera:splitter_cable", ElectricalTooltipCatalog.KEY_CABLE, "8192", "0.5");
+                "mhera:triple_insulated_iron_cable", ElectricalTooltipCatalog.KEY_CABLE, "8192");
+        assertEntry("mhera:glass_fibre_cable", ElectricalTooltipCatalog.KEY_CABLE, "32768");
+        assertEntry("mhera:splitter_cable", ElectricalTooltipCatalog.KEY_CABLE, "32768");
     }
 
     @Test
-    void coversBothAdapterRates() {
-        assertEntry("lv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "32", "128");
-        assertEntry("mv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "128", "512");
-        assertEntry("hv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "512", "2048");
-        assertEntry("ev_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "2048", "8192");
-        assertEntry("iv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "8192", "32768");
+    void coversAllNewLinesAndExcludesRetiredAdapters() {
+        for (String path : com.machinera.mhera.industrial.LegacyAdapters.ENERGY_ADAPTERS)
+            assertNull(ElectricalTooltipCatalog.lookup(path));
+        for (String path : java.util.List.of("uhv", "high_speed_detector", "high_speed_splitter")) {
+            for (String suffix : java.util.List.of("_cable", "_foam_cable"))
+                assertEntry(path + suffix, ElectricalTooltipCatalog.KEY_CABLE, "131072");
+        }
     }
 
     @Test
@@ -77,7 +73,7 @@ final class ElectricalTooltipCatalogTest {
         assertNull(ElectricalTooltipCatalog.lookup("mhera:wind_kinetic_generator"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfe"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfsu"));
-        assertEquals(86, ElectricalTooltipCatalog.all().size());
+        assertEquals(104, ElectricalTooltipCatalog.all().size());
     }
 
     private static void assertEntry(String id, String expectedKey, String... expectedArgs) {

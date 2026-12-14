@@ -3,7 +3,7 @@
   "category": "reactor_blocks",
   "order": 70,
   "title": "Reactor coolant injector (RSH)",
-  "summary": "Consumes Redstone Blocks and EU to reset heated RSH-Condensators inside an adjacent nuclear reactor.",
+  "summary": "Consumes Redstone Blocks and FE to reset heated RSH-Condensators inside an adjacent nuclear reactor.",
   "icon": "mhera:rci_rsh",
   "tags": [
     "nuclear",
@@ -34,12 +34,12 @@
           ],
           "rows": [
             [
-              "Default voltage",
-              "Voltage tier 1, max voltage 32 EU/p. Transformer Upgrades raise it to tier 5 (8192 EU/p)."
+              "FE connection",
+              "Accepts FE. I/O Upgrades raise the input limit."
             ],
             [
-              "Internal EU buffer",
-              "10,000 EU (+10,000 EU per Energy Storage Upgrade)"
+              "Internal FE buffer",
+              "40,000 FE (+40,000 FE per Energy Storage Upgrade)"
             ],
             [
               "Target and threshold",
@@ -47,7 +47,7 @@
             ],
             [
               "Cost per injection",
-              "1 Block of Redstone (#c:storage_blocks/redstone) + 1,000 EU"
+              "1 Block of Redstone (#c:storage_blocks/redstone) + 4,000 FE"
             ],
             [
               "Inventory layout",
@@ -55,7 +55,7 @@
             ],
             [
               "Accepted upgrades",
-              "Energy Storage, Transformer, Pulling, and Advanced Pulling Upgrades"
+              "Energy Storage, I/O, Pulling, and Advanced Pulling Upgrades"
             ]
           ]
         },
@@ -74,7 +74,7 @@
           "type": "bullets",
           "items": [
             "The injection port is on the face opposite the front panel, so the back of the machine must touch the reactor core or one of its reactor chambers.",
-            "Each server tick resets at most one condensator above 17,000 heat; high-output cores using multiple condensators need steady EU delivery and an ample stock of Redstone Blocks.",
+            "Each server tick resets at most one condensator above 17,000 heat; high-output cores using multiple condensators need steady FE delivery and an ample stock of Redstone Blocks.",
             "Installed Pulling Upgrades cycle across the 9 input slots once every 8 ticks to restock Redstone Blocks from adjacent storage."
           ]
         }

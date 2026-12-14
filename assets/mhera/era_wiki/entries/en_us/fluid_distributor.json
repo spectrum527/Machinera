@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_distributor> requires 0 EU, orients toward any of the six block faces, and buffers up to 1,000 mB of fluid. Its interface toggles between Distribute and Concentrate modes to split a single supply line across five branches or merge five return lines into one trunk."
+          "text": "The §<item;mhera:fluid_distributor> requires 0 FE, orients toward any of the six block faces, and buffers up to 1,000 mB of fluid. Its interface toggles between Distribute and Concentrate modes to split a single supply line across five branches or merge five return lines into one trunk."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Power draw and tank",
-              "0 EU/t, 1,000 mB internal buffer"
+              "0 FE/t, 1,000 mB internal buffer"
             ],
             [
               "Mode 0: Distribute",

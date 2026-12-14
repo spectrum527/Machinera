@@ -7,7 +7,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
-final class PowerSettings {
+public final class PowerSettings {
     static ConfigFacade config;
 
     private PowerSettings() {}
@@ -22,6 +22,20 @@ final class PowerSettings {
         return config.current()
                 .map(s -> s.get(ActiveConfig.scalarKey(key, Float.class)))
                 .orElse(1.0F);
+    }
+
+    /** FE charged once per active chunk loader tick. */
+    public static int chunkLoaderFe() {
+        return Math.max(
+                0,
+                config.current()
+                        .map(
+                                s ->
+                                        s.get(
+                                                ActiveConfig.scalarKey(
+                                                        "balance/chunkLoaderFePerTick",
+                                                        Integer.class)))
+                        .orElse(32));
     }
 
     static boolean inventoryWeight() {

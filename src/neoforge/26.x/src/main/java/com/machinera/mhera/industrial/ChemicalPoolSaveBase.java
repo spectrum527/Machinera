@@ -84,7 +84,7 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
             items.add(node.inventory.getItem(s));
         }
         output.store("items", ItemStack.OPTIONAL_CODEC.listOf(), items);
-        output.putDouble("mhera_energy", node.energy);
+        output.putLong("fe", (long) node.energy);
         output.putString("mhera_routing", node.routing.serialize());
         for (int i = 0; i < ChemicalPoolLogic.EXPANDED_FLUID_SLOTS; i++) {
             output.putString("mhera_in_fluid_" + i, node.inputTanks[i].id);
@@ -110,7 +110,7 @@ abstract class ChemicalPoolSaveBase extends BlockEntity {
         for (int s = 0; s < ChemicalPoolInventory.SIZE; s++) {
             node.inventory.setItem(s, s < items.size() ? items.get(s) : ItemStack.EMPTY);
         }
-        double stored = input.getDoubleOr("mhera_energy", 0);
+        double stored = input.getLongOr("fe", 0);
         node.energy = Double.isFinite(stored) ? Math.max(0, stored) : 0;
         node.routing.deserialize(input.getStringOr("mhera_routing", ""));
         for (int i = 0; i < ChemicalPoolLogic.EXPANDED_FLUID_SLOTS; i++) {

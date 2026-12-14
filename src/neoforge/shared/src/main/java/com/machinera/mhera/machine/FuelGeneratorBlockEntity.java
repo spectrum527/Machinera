@@ -14,7 +14,7 @@ public abstract class FuelGeneratorBlockEntity
     private final FuelGenerator generator;
     private final BlockEntityBase components;
 
-    /** Uses the host's configured EU per working tick. */
+    /** Uses the host's configured FE per working tick. */
     protected FuelGeneratorBlockEntity(
             BlockEntityType<?> type, BlockPos pos, BlockState state, int energyPerTick) {
         super(type, pos, state, FuelGeneratorSave.FORMAT);
@@ -33,7 +33,7 @@ public abstract class FuelGeneratorBlockEntity
     /** Consumes one accepted item from the fuel stack and handles its inventory remainder. */
     protected abstract void consumeFuel();
 
-    /** Returns the remaining working ticks and stored EU. */
+    /** Returns the remaining working ticks and stored FE. */
     @Override
     public final FuelGenerator.Snapshot savedState() {
         return generator.snapshot();
@@ -44,8 +44,8 @@ public abstract class FuelGeneratorBlockEntity
         return generator.isActive();
     }
 
-    /** Debits at most one 32 EU packet on the loaded server. The caller controls cadence. */
-    public final double drawPacket(double requested) {
+    /** Debits at most one 128 FE allowance on the loaded server. The caller controls cadence. */
+    public final double drawRatedEnergy(double requested) {
         if (!(getLevel() instanceof ServerLevel) || isRemoved() || !components.isLoaded()) {
             return 0;
         }

@@ -46,7 +46,11 @@ public final class MheraDataRecipes {
                     CATEGORY_FERMENTER,
                     CATEGORY_BLAST_FURNACE,
                     CATEGORY_CHEMICAL_SPRAY,
-                    CATEGORY_UU_AMPLIFIER);
+                    CATEGORY_UU_AMPLIFIER,
+                    "macerator",
+                    "ore_washer",
+                    "centrifuge",
+                    "compressor");
 
     /** Parsed Electrolyzer recipe paired with optional required mod IDs. */
     public record ElectrolyzerEntry(ElectrolyzerRecipe recipe, List<String> requiredMods) {
@@ -138,6 +142,71 @@ public final class MheraDataRecipes {
 
     private MheraDataRecipes() {}
 
+    /** Parses a single-input ore recipe. Concrete results are chosen after tag binding. */
+    public static CompatMaterialVisibility.Rule parseProcessing(
+            String machine, String id, String json) {
+        var obj = parseRootObject(id, json);
+        if (Boolean.TRUE.equals(obj.get("remove"))) {
+            return new CompatMaterialVisibility.Rule(
+                    id, machine, null, List.of(), Map.of(), List.of(), List.of(), true);
+        }
+        var input = processingStack(obj.get("input"), false, id);
+        var outputs = new ArrayList<CompatMaterialVisibility.Stack>();
+        if (obj.containsKey("output") && obj.containsKey("outputs")) {
+            throw new IllegalArgumentException("Specify one of output or outputs for " + id);
+        }
+        if (obj.get("outputs") instanceof List<?> list) {
+            for (Object output : list) outputs.add(processingStack(output, true, id));
+        } else {
+            outputs.add(processingStack(obj.get("output"), true, id));
+        }
+        var priority = new ArrayList<String>();
+        if (obj.get("namespace_priority") instanceof List<?> namespaces) {
+            for (Object namespace : namespaces) {
+                if (!(namespace instanceof String key) || !key.matches("[a-z0-9_.-]+")) {
+                    throw new IllegalArgumentException("Invalid namespace_priority for " + id);
+                }
+                priority.add(key);
+            }
+        }
+        Map<String, Integer> requirements =
+                switch (machine) {
+                    case "ore_washer" -> Map.of("amount", positiveField(obj, "water_mb", 100, id));
+                    case "centrifuge" ->
+                            Map.of("minHeat", positiveField(obj, "min_heat", 1000, id));
+                    default -> Map.of();
+                };
+        return new CompatMaterialVisibility.Rule(
+                id, machine, input, outputs, requirements, readRequiredMods(obj), priority, false);
+    }
+
+    private static int positiveField(Map<?, ?> obj, String key, int fallback, String id) {
+        if (!obj.containsKey(key)) return fallback;
+        if (!(obj.get(key) instanceof Number number)
+                || number.doubleValue() != number.intValue()
+                || number.intValue() <= 0) {
+            throw new IllegalArgumentException("Invalid " + key + " in " + id);
+        }
+        return number.intValue();
+    }
+
+    private static CompatMaterialVisibility.Stack processingStack(
+            Object value, boolean output, String id) {
+        String tagKey = output ? "output_tag" : "tag";
+        if (!(value instanceof Map<?, ?> stack)
+                || stack.containsKey("item") == stack.containsKey(tagKey)) {
+            throw new IllegalArgumentException("Expected one of item or " + tagKey + " in " + id);
+        }
+        String item =
+                stack.containsKey("item")
+                        ? requireString(stack, "item", id)
+                        : "#" + requireString(stack, tagKey, id);
+        if (stack.containsKey("item") && item.startsWith("#")) {
+            throw new IllegalArgumentException("Use " + tagKey + " for tag references in " + id);
+        }
+        return new CompatMaterialVisibility.Stack(item, positiveField(stack, "count", 1, id));
+    }
+
     /** Parses one {@code mhera_recipes/electrolyzer/*.json} definition. */
     public static ElectrolyzerEntry parseElectrolyzer(String id, String json) {
         var obj = parseRootObject(id, json);
@@ -154,7 +223,9 @@ public final class MheraDataRecipes {
                 obj.containsKey("duration")
                         ? optInt(obj, "duration", 200)
                         : optInt(obj, "duration_ticks", 200);
-        int energyPerTick = optInt(obj, "energy_per_tick", 32);
+        if (obj.containsKey("energy_per_tick"))
+            throw new IllegalArgumentException("Legacy or mixed energy_per_tick in " + id);
+        int energyPerTick = optInt(obj, "fe_per_tick", 128);
         var recipe =
                 new ElectrolyzerRecipe(
                         id.trim(),

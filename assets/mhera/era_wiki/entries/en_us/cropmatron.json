@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 90,
   "title": "Crop-Matron",
-  "summary": "Three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control.",
   "icon": "mhera:cropmatron",
   "tags": [
     "crop-matron",
@@ -11,8 +11,7 @@
     "fertilizer",
     "fertilizer slurry",
     "sodium chlorate solution",
-    "organic herbicide",
-    "Voltage tier 1"
+    "organic herbicide"
   ],
   "item_bindings": [
     "mhera:cropmatron"
@@ -24,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropmatron> is a Tier 1 agricultural tending machine with a 10,000 EU buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 10 EU per care action."
+          "text": "The §<item;mhera:cropmatron> is a agricultural tending machine with a 40,000 FE buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 40 FE per care action."
         },
         {
           "type": "table",
@@ -34,12 +33,12 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 1, max voltage 32 EU/p, 10,000 EU buffer"
+              "Power and storage",
+              "FE, 40,000 FE buffer"
             ],
             [
               "Coverage and action cost",
-              "9x3x9 volume (12 plots every 4 ticks); 10 EU per care action"
+              "9x3x9 volume (12 plots every 4 ticks); 40 FE per care action"
             ],
             [
               "Internal tanks (4,000 mB each)",
@@ -77,9 +76,9 @@
         {
           "type": "bullets",
           "items": [
-            "Dual-mode fertilizing: when a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> + 10 EU (+100 nutrients, capped at 200), or falls back to 1 solid §<item;mhera:fertilizer> + 200 mB Water + 10 EU.",
-            "Irrigation: when a planted non-weed crop drops below 50 hydration, it spends 200 mB Water + 10 EU to restore hydration to 200. Empty sticks and weeds never waste fertilizer or water.",
-            "Dual-fluid weed control: protects empty and crossed breeding sticks as well as planted crops whenever protection drops below 20, and immediately clears active weeds while restoring protection to 100. Consumes 100 mB §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 10 EU per operation."
+            "Dual-mode fertilizing: when a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> + 40 FE (+100 nutrients, capped at 200), or falls back to 1 solid §<item;mhera:fertilizer> + 200 mB Water + 40 FE.",
+            "Irrigation: when a planted non-weed crop drops below 50 hydration, it spends 200 mB Water + 40 FE to restore hydration to 200. Empty sticks and weeds never waste fertilizer or water.",
+            "Dual-fluid weed control: protects empty and crossed breeding sticks as well as planted crops whenever protection drops below 20, and immediately clears active weeds while restoring protection to 100. Consumes 100 mB §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 40 FE per operation."
           ]
         }
       ]

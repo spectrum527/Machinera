@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 30,
   "title": "Electric Heater",
-  "summary": "Joule-heating source (Q = I²Rt) holding up to 10 Coils (2 Ω each) with 4 selectable current gears (1–4 A) up to 320 HU/t. Voltage tier 4, max voltage 2048 EU/p.",
+  "summary": "Joule-heating source (Q = I²Rt) holding up to 10 Coils (2 Ω each) with 4 selectable current gears (1–4 A) up to 320 HU/t.",
   "icon": "mhera:electric_heat_generator",
   "tags": [
     "electric_heat_generator",
@@ -11,7 +11,6 @@
     "coil",
     "heat",
     "hu",
-    "Voltage tier 4",
     "joule"
   ],
   "item_bindings": [
@@ -24,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_heat_generator> follows Joule's law (Q = I²Rt). Up to 10 §<link;mhera:coil#overview;Coil> items are wired in series at 2 Ω each (R = 2N Ω) alongside a fixed 1 Ω internal lead resistance (r = 1 Ω). It delivers HU on demand out its front heat port and draws zero EU whenever no adjacent machine requests heat."
+          "text": "The §<item;mhera:electric_heat_generator> follows Joule's law (Q = I²Rt). Up to 10 §<link;mhera:coil#overview;Coil> items are wired in series at 2 Ω each (R = 2N Ω) alongside a fixed 1 Ω internal lead resistance (r = 1 Ω). It delivers HU on demand out its front heat port and draws zero FE whenever no adjacent machine requests heat."
         },
         {
           "type": "table",
@@ -34,12 +33,12 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 4, max voltage 2048 EU/p, input on all six faces"
+              "FE connection",
+              "FE, input on all six faces"
             ],
             [
               "Internal buffer",
-              "10,000 EU (includes 1 Tier 4 battery discharge slot)"
+              "40,000 FE (includes 1 battery discharge slot)"
             ],
             [
               "Rated thermal output",
@@ -50,8 +49,8 @@
               "4 selectable settings: 2 A (Standard, default), 3 A (High), 4 A (Overdrive), 1 A (Low) via GUI button or Shift+Right-Click"
             ],
             [
-              "Efficiency & EU cost",
-              "Thermal efficiency η = R / (R + 1) (66.7% at 1 Coil up to 95.2% at 10 Coils); costs (R + 1) / (2R) EU per HU"
+              "Efficiency & FE cost",
+              "Thermal efficiency η = R / (R + 1) (66.7% at 1 Coil up to 95.2% at 10 Coils); costs (2N + 1) / N FE per HU"
             ]
           ]
         },
@@ -60,7 +59,7 @@
           "headers": [
             "Coils N (R)",
             "Efficiency η",
-            "1 A (max EU/t)",
+            "1 A (max FE/t)",
             "2 A [default]",
             "3 A",
             "4 A"
@@ -69,36 +68,40 @@
             [
               "1 (2 Ω)",
               "66.7%",
-              "2 HU/t (1.5 EU/t)",
-              "8 HU/t (6 EU/t)",
-              "18 HU/t (13.5 EU/t)",
-              "32 HU/t (24 EU/t)"
+              "2 HU/t (6 FE/t)",
+              "8 HU/t (24 FE/t)",
+              "18 HU/t (54 FE/t)",
+              "32 HU/t (96 FE/t)"
             ],
             [
               "2 (4 Ω)",
               "80.0%",
-              "4 HU/t (2.5 EU/t)",
-              "16 HU/t (10 EU/t)",
-              "36 HU/t (22.5 EU/t)",
-              "64 HU/t (40 EU/t)"
+              "4 HU/t (10 FE/t)",
+              "16 HU/t (40 FE/t)",
+              "36 HU/t (90 FE/t)",
+              "64 HU/t (160 FE/t)"
             ],
             [
               "5 (10 Ω)",
               "90.9%",
-              "10 HU/t (5.5 EU/t)",
-              "40 HU/t (22 EU/t)",
-              "90 HU/t (49.5 EU/t)",
-              "160 HU/t (88 EU/t)"
+              "10 HU/t (22 FE/t)",
+              "40 HU/t (88 FE/t)",
+              "90 HU/t (198 FE/t)",
+              "160 HU/t (352 FE/t)"
             ],
             [
               "10 (20 Ω)",
               "95.2%",
-              "20 HU/t (10.5 EU/t)",
-              "80 HU/t (42 EU/t)",
-              "180 HU/t (94.5 EU/t)",
-              "320 HU/t (168 EU/t)"
+              "20 HU/t (42 FE/t)",
+              "80 HU/t (168 FE/t)",
+              "180 HU/t (378 FE/t)",
+              "320 HU/t (672 FE/t)"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Supplying H heat units costs H × (2N + 1) / N FE. Fractional prepayments carry over between draws. Ten draws of 6 HU with ten coils consume 126 FE."
         }
       ]
     },
@@ -116,7 +119,7 @@
           "items": [
             "With 0 Coils installed the circuit is open (R = 0 Ω) and outputs no heat. Installing all 10 Coils maximizes thermal efficiency at 95.2%, while switching current gears (1–4 A) scales output quadratically as I².",
             "The LCD bar reports live delivered output against rated capacity (current / max HU/t), while the right panel displays series resistance R and the clickable current-gear button with full Q = I²Rt hover telemetry.",
-            "Use 1 A (2–20 HU/t) for efficient temperature holding, 2 A (8–80 HU/t) on tier 1 or 2 power lines, and 3–4 A (up to 180–320 HU/t) on tier 2 or 3 grids to rapidly preheat §<link;mhera:blast_furnace#overview;Blast Furnaces>, saturate §<link;mhera:fermenter#overview;Fermenters>, or drive §<link;mhera:steam_generator#overview;Steam Boilers>."
+            "Use 1 A (2–20 HU/t) for efficient temperature holding, 2 A (8–80 HU/t), and 3–4 A (up to 180–320 HU/t) on grids to rapidly preheat §<link;mhera:blast_furnace#overview;Blast Furnaces>, saturate §<link;mhera:fermenter#overview;Fermenters>, or drive §<link;mhera:steam_generator#overview;Steam Boilers>."
           ]
         }
       ]

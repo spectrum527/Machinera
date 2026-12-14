@@ -1,8 +1,8 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
-import com.machinera.mhera.energy.graph.PacketBudget;
 import com.machinera.mhera.logistics.FluidContents;
 import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
@@ -47,8 +47,7 @@ public final class PowerNode extends PowerSaveBase
     private static final int LAVA_PER_TICK = 2;
     final PowerKind kind;
     final PowerInventory inventory;
-    final AdapterBuffer adapter;
-    private AdapterPort fePort;
+    long refundFe;
     final PlayerMachines.LiftContacts liftContacts;
     final ElectricReactor reactor = new ElectricReactor();
     int chambers;
@@ -88,7 +87,7 @@ public final class PowerNode extends PowerSaveBase
     boolean stepUp;
     int fuel;
     java.util.UUID owner;
-    int saleSize = 1000;
+    int saleSize = 4000;
     int trades;
     double credit;
     BlockPos target;
@@ -107,7 +106,6 @@ public final class PowerNode extends PowerSaveBase
     public PowerNode(BlockPos pos, BlockState state) {
         super(PowerPlatform.type(), pos, state);
         kind = ((PowerBlock) state.getBlock()).kind;
-        adapter = kind.adapterTier == 0 ? null : new AdapterBuffer(kind.adapterTier);
         inventory = new PowerInventory(this);
         liftContacts = kind == PowerKind.MAGNETIZER ? new PlayerMachines.LiftContacts() : null;
     }
@@ -132,20 +130,11 @@ public final class PowerNode extends PowerSaveBase
             linked = true;
         }
         boolean active = false;
-        if (adapter != null) {
-            int amount = adapter.transferFe(adapter.toEu(), Integer.MAX_VALUE, now, true);
-            if (amount > 0) {
-                Direction face = MachineAccess.front(this);
-                BlockPos targetPos = worldPosition.relative(face);
-                if (level.hasChunkAt(targetPos)) {
-                    fePort(face).exchange(level, targetPos, amount);
-                }
-            }
-            active = adapter.active(now);
-        } else if (kind.lowTier() > 0) {
+        if (kind.lowTier() > 0) {
             boolean next = mode == 2 || mode == 0 && level.hasNeighborSignal(worldPosition);
             if (stepUp != next) {
                 stepUp = next;
+                MachineAccess.refresh(this);
                 WorldEnergy.connect(this);
                 setChanged();
             }
@@ -210,18 +199,8 @@ public final class PowerNode extends PowerSaveBase
         } else if (kind.playerMachine()) {
             int dischargeSlot = inventory.dischargeSlot();
             if (dischargeSlot >= 0) {
-                double room =
-                        kind == PowerKind.ENERGY_O_MAT ? Math.min(credit, capacity()) : capacity();
-                double used =
-                        PowerPlatform.discharge(
-                                inventory.getItem(dischargeSlot),
-                                Math.max(0, room - energy),
-                                capacity(),
-                                kind == PowerKind.ENERGY_O_MAT ? 4 : upgradeTier());
-                if (used > 0) {
-                    energy += used;
-                    setChanged();
-                }
+                com.machinera.mhera.power.FeTransfer.discharge(
+                        this, inventory.getItem(dischargeSlot), maxReceive());
             }
             if ((kind == PowerKind.RCI_LZH || kind == PowerKind.RCI_RSH) && now % 8 == 0) {
                 var upgrades =
@@ -246,6 +225,12 @@ public final class PowerNode extends PowerSaveBase
             }
         } else if (kind != PowerKind.REACTOR_CHAMBER) {
             double generated = generate(level, now, first);
+            if (generated > 0 && kind != PowerKind.WATER_GENERATOR && energy < capacity()) {
+                double total = generated + waterFraction;
+                generated = Math.floor(total);
+                waterFraction = total - generated;
+                setChanged();
+            }
             if (generated > 0 && energy < capacity()) {
                 energy = Math.min(capacity(), energy + generated);
                 setChanged();
@@ -254,13 +239,8 @@ public final class PowerNode extends PowerSaveBase
         }
         int chargeSlot = kind.chargeSlot();
         if (chargeSlot >= 0) {
-            double output =
-                    PowerPlatform.charge(
-                            inventory.getItem(chargeSlot), energy, PowerKind.GENERATOR_CHARGE_TIER);
-            if (output > 0) {
-                energy -= output;
-                setChanged();
-            }
+            com.machinera.mhera.power.FeTransfer.charge(
+                    this, inventory.getItem(chargeSlot), maxExtract());
         }
         BlockState current = getBlockState();
         if (current.getValue(PowerBlock.ACTIVE) != active)
@@ -271,17 +251,17 @@ public final class PowerNode extends PowerSaveBase
         switch (kind) {
             case SOLAR_GENERATOR:
                 return PowerSettings.sun(level, worldPosition)
-                        ? PowerSettings.multiplier("solar")
+                        ? 4 * PowerSettings.multiplier("solar")
                         : 0;
             case RT_GENERATOR:
                 int pellets = 0;
                 for (int i = 0; i < 6; i++) if (inventory.part(i).equals("rtg_pellet")) pellets++;
                 return pellets == 0
                         ? 0
-                        : (1 << (pellets - 1)) * PowerSettings.multiplier("radioisotope");
+                        : (4 << (pellets - 1)) * PowerSettings.multiplier("radioisotope");
             case GEO_GENERATOR:
                 refillLava();
-                double gain = 20 * PowerSettings.multiplier("geothermal");
+                double gain = 80 * PowerSettings.multiplier("geothermal");
                 if (capacity() - energy < gain || liquid < LAVA_PER_TICK) return 0;
                 liquid -= LAVA_PER_TICK;
                 setChanged();
@@ -301,6 +281,7 @@ public final class PowerNode extends PowerSaveBase
                 return com.machinera.mhera.content.WindHeight.response(worldPosition.getY())
                         * breeze(level, now)
                         * com.machinera.mhera.content.WindHeight.clearance(windObstructions)
+                        * 4
                         * PowerSettings.multiplier("wind");
             case WATER_GENERATOR:
                 if (fuel == 0 && energy < capacity()) {
@@ -314,7 +295,7 @@ public final class PowerNode extends PowerSaveBase
                 if (fuel > 0) {
                     fuel--;
                     setChanged();
-                    return PowerSettings.multiplier("water");
+                    return 4 * PowerSettings.multiplier("water");
                 }
                 if (first || Math.floorMod(now + worldPosition.asLong(), 64) == 0) {
                     nearbyWater = 0;
@@ -327,7 +308,7 @@ public final class PowerNode extends PowerSaveBase
                     }
                 }
                 if (nearbyWater > 0 && energy < capacity()) {
-                    waterFraction += nearbyWater * 0.01 * PowerSettings.multiplier("water");
+                    waterFraction += nearbyWater * 0.04 * PowerSettings.multiplier("water");
                     int whole = (int) waterFraction;
                     waterFraction -= whole;
                     setChanged();
@@ -359,6 +340,7 @@ public final class PowerNode extends PowerSaveBase
         if (kind != PowerKind.WIND_GENERATOR) return -1;
         return ambientWind(level, worldPosition.getY())
                 * com.machinera.mhera.content.WindHeight.clearance(windObstructions)
+                * 4
                 * PowerSettings.multiplier("wind");
     }
 
@@ -473,47 +455,20 @@ public final class PowerNode extends PowerSaveBase
 
     /** Current stored EU, excluding temporary reactor offers. */
     public double storedEu() {
-        return adapter == null ? energy : adapter.storedEu();
+        return energy;
     }
 
     int powerMode() {
-        return adapter == null ? mode : adapter.toEu() ? 1 : 0;
+        return mode;
     }
 
     void loadPower(double stored, int savedMode) {
-        if (adapter != null) {
-            adapter.load(stored, savedMode);
-        } else {
-            energy = stored;
-            mode = savedMode;
-        }
+        energy = stored;
+        mode = kind.lowTier() > 0 ? Math.max(0, Math.min(2, savedMode)) : savedMode;
+        stepUp = mode == 2;
     }
 
-    void setAdapterDirection(boolean toEu) {
-        if (adapter.toEu() == toEu) return;
-        adapter.setToEu(toEu);
-        WorldEnergy.connect(this);
-        MachineAccess.refresh(this);
-        setChanged();
-    }
-
-    // One port and one transaction journal for both sided and unsided capability lookups.
-    AdapterPort fePort(Direction side) {
-        if (adapter == null || isRemoved()) return null;
-        Direction front = MachineAccess.front(this);
-        if (side != null && side != front) return null;
-        if (fePort == null || fePort.face != front) fePort = new AdapterPort(this, front);
-        return fePort;
-    }
-
-    private double transferAdapterEu(boolean input, double requested) {
-        if (isRemoved() || !(getLevel() instanceof ServerLevel level)) return 0;
-        double moved = adapter.transferEu(input, requested, level.getGameTime());
-        if (moved > 0) setChanged();
-        return moved;
-    }
-
-    /** Active component grid width. */
+    /** Effective reactor width in slots. */
     public int coreWidth() {
         return ElectricReactor.width(chambers);
     }
@@ -525,6 +480,12 @@ public final class PowerNode extends PowerSaveBase
 
     void cycleTransformerMode() {
         mode = (mode + 1) % 3;
+        stepUp =
+                mode == 2
+                        || mode == 0
+                                && getLevel() != null
+                                && getLevel().hasNeighborSignal(worldPosition);
+        MachineAccess.refresh(this);
         WorldEnergy.connect(this);
         setChanged();
     }
@@ -540,12 +501,6 @@ public final class PowerNode extends PowerSaveBase
             return kind.poweredPlayerMachine()
                     ? new Ports(ALL, Set.of(), false)
                     : new Ports(Set.of(), Set.of(), false);
-        if (adapter != null) {
-            var euFaces = EnumSet.complementOf(EnumSet.of(front()));
-            return adapter.toEu()
-                    ? new Ports(Set.of(), euFaces, false)
-                    : new Ports(euFaces, Set.of(), false);
-        }
         if (kind.lowTier() == 0) return OUTPUT;
         var high = EnumSet.of(front());
         var others = EnumSet.complementOf(high);
@@ -553,6 +508,7 @@ public final class PowerNode extends PowerSaveBase
     }
 
     private int upgradeCount(String id) {
+        if (kind.chargeSlot() >= 0) return inventory.part(8).equals(id) ? inventory.count(8) : 0;
         int start =
                 kind == PowerKind.MAGNETIZER
                         ? 2
@@ -647,74 +603,82 @@ public final class PowerNode extends PowerSaveBase
         core.setChanged();
     }
 
+    long teleportQuote;
+
     double capacity() {
-        if (adapter != null) return adapter.capacity;
-        if (kind.lowTier() > 0) return 8 * PacketBudget.packetSize(kind.lowTier());
+        if (kind.lowTier() > 0) return 4 * PowerGrid.mainRate(kind.lowTier());
         return switch (kind) {
-            case RCI_RSH, RCI_LZH -> 10_000 + 10_000 * upgradeCount("energy_storage_upgrade");
-            case ENERGY_O_MAT -> 10_000;
-            case TESLA_COIL -> 10_000;
-            case MAGNETIZER -> 100 + 10_000 * upgradeCount("energy_storage_upgrade");
-            case GEO_GENERATOR -> 2400;
-            case RT_GENERATOR -> 20000;
-            case WATER_GENERATOR -> 4;
-            case WIND_GENERATOR -> 32;
-            case SOLAR_GENERATOR -> 2;
+            case RCI_RSH, RCI_LZH -> 40_000 + 40_000 * upgradeCount("energy_storage_upgrade");
+            case TELEPORTER -> Math.max(energy, Math.max(4_000_000, teleportQuote));
+            case ENERGY_O_MAT -> 40_000;
+            case TESLA_COIL -> 40_000;
+            case MAGNETIZER -> 400 + 40_000 * upgradeCount("energy_storage_upgrade");
+            case GEO_GENERATOR -> 9600;
+            case RT_GENERATOR -> 80000;
+            case WATER_GENERATOR -> 16;
+            case WIND_GENERATOR -> 128;
+            case SOLAR_GENERATOR -> 8;
             default -> 0;
         };
     }
 
     @Override
-    public double packetLimit() {
-        if (adapter != null) return adapter.rate;
-        if (kind.lowTier() > 0) return PacketBudget.packetSize(kind.lowTier() + (stepUp ? 0 : 1));
-        if (kind == PowerKind.MAGNETIZER || kind == PowerKind.RCI_RSH || kind == PowerKind.RCI_LZH)
-            return PacketBudget.packetSize(upgradeTier());
-        return switch (kind) {
-            case ENERGY_O_MAT -> 2048;
-            case TESLA_COIL -> 128;
-            default -> 32;
-        };
-    }
-
-    private double packet() {
-        return kind.lowTier() > 0
-                ? PacketBudget.packetSize(kind.lowTier() + (stepUp ? 1 : 0))
-                : packetLimit();
+    public WorldPowerPort energyOwner() {
+        if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel level) {
+            var core = controller(level);
+            if (core != null) return core;
+        }
+        return this;
     }
 
     @Override
-    public int packetsPerTick() {
-        return kind.lowTier() > 0 && !stepUp ? Math.min(4, (int) (energy / packet())) : 1;
+    public long maxReceive() {
+        if (kind.lowTier() > 0) return PowerGrid.mainRate(kind.lowTier());
+        return 4096L << (2 * Math.min(4, upgradeCount("transformer_upgrade")));
+    }
+
+    @Override
+    public long maxExtract() {
+        if (kind.lowTier() > 0) return PowerGrid.mainRate(kind.lowTier());
+        if (kind == PowerKind.CREATIVE_GENERATOR)
+            return PowerGrid.rate(Math.max(1, Math.min(6, mode + 1)));
+        if (kind == PowerKind.NUCLEAR_REACTOR) return Long.MAX_VALUE;
+        return 128L << (2 * Math.min(4, upgradeCount("transformer_upgrade")));
+    }
+
+    @Override
+    public long faceLimit(Direction side, boolean input) {
+        return kind.lowTier() > 0 && side != MachineAccess.front(this)
+                ? PowerGrid.rate(kind.lowTier())
+                : Long.MAX_VALUE;
+    }
+
+    @Override
+    public long receiveFe(long amount, boolean simulate) {
+        if (kind == PowerKind.ENERGY_O_MAT)
+            amount = Math.min(amount, Math.max(0, (long) (credit - energy)));
+        return WorldPowerPort.super.receiveFe(amount, simulate);
     }
 
     @Override
     public boolean source() {
-        return adapter == null ? WorldPowerPort.super.source() : adapter.toEu();
+        return WorldPowerPort.super.source();
     }
 
     @Override
     public double offer() {
-        if (adapter != null)
-            return !isRemoved() && getLevel() instanceof ServerLevel level
-                    ? adapter.offer(level.getGameTime())
-                    : 0;
         if (kind.playerMachine()) return 0;
-        if (kind == PowerKind.CREATIVE_GENERATOR)
-            return PacketBudget.packetSize(Math.max(1, Math.min(5, mode + 1)));
+        if (kind == PowerKind.CREATIVE_GENERATOR) return maxExtract();
         if (kind == PowerKind.NUCLEAR_REACTOR) return remaining;
         if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel level) {
             var core = controller(level);
             return core == null ? 0 : core.offer();
         }
-        double packet = packet();
-        if (kind.lowTier() > 0 && energy < packet) return 0;
-        return Math.min(energy, packet);
+        return Math.min(energy, maxExtract());
     }
 
     @Override
     public double draw(double eu) {
-        if (adapter != null) return transferAdapterEu(false, eu);
         if (eu <= 0) return 0;
         if (kind == PowerKind.CREATIVE_GENERATOR) return eu;
         if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel level) {
@@ -734,7 +698,6 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public double receive(double eu) {
-        if (adapter != null) return transferAdapterEu(true, eu);
         if ((kind.lowTier() == 0 && !kind.poweredPlayerMachine())
                 || !Double.isFinite(eu)
                 || eu <= 0) return 0;

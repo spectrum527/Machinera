@@ -4,7 +4,7 @@
   "order": 10,
   "icon": "mhera:geo_generator",
   "title": {
-    "zh_cn": "EU 发电机",
-    "en_us": "EU generators"
+    "zh_cn": "FE 发电机",
+    "en_us": "FE generators"
   }
 }

@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 150,
   "title": "QuantumSuit Bodyarmor",
-  "summary": "Tier 4 electric chestplate storing 10,000,000 EU that absorbs damage and spends 200 EU to extinguish fire on the wearer.",
+  "summary": "electric chestplate storing 40,000,000 FE that absorbs damage and spends 800 FE to extinguish fire on the wearer.",
   "icon": "mhera:quantum_chestplate",
   "tags": [
     "quantumsuit bodyarmor",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:quantum_chestplate> is a Tier 4 chestplate with a 10,000,000 EU buffer and 4 base armor points. Whenever the wearer catches fire, it spends 200 EU to extinguish the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
+          "text": "The §<item;mhera:quantum_chestplate> is a chestplate with a 40,000,000 FE buffer and 4 base armor points. Whenever the wearer catches fire, it spends 800 FE to extinguish the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
         },
         {
           "type": "table",
@@ -31,23 +31,23 @@
           "rows": [
             [
               "Energy capacity",
-              "10,000,000 EU"
+              "40,000,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 4 / 12,000 EU/t"
+              "Charging rate",
+              "48,000 FE/t"
             ],
             [
               "Base armor points",
               "4"
             ],
             [
-              "EU cost per hit (per piece)",
-              "max(20,000 EU, incoming damage x 5,000 EU)"
+              "FE cost per hit (per piece)",
+              "max(80,000 FE, incoming damage x 20,000 FE)"
             ],
             [
               "Extinguish burning player",
-              "200 EU"
+              "800 FE"
             ]
           ]
         },
@@ -67,7 +67,7 @@
           "items": [
             "Wearing all four charged QuantumSuit pieces enables full-suit absorption, potion-free low-light visibility, and a 1.4x mining speed multiplier.",
             "With all four pieces powered, the suit also blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and reduces Sodium Hydroxide damage to 25% without Blindness.",
-            "An attached Electric Jetpack tracks its 30,000 EU flight tank separately alongside the chestplate's 10,000,000 EU reserve."
+            "An attached Electric Jetpack tracks its 120,000 FE flight tank separately alongside the chestplate's 40,000,000 FE reserve."
           ]
         }
       ]

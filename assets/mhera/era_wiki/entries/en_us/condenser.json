@@ -3,13 +3,12 @@
   "category": "heat_steam",
   "order": 80,
   "title": "Condenser",
-  "summary": "Steam condenser converting 1,000 mB of exhaust steam into 1 mB of Distilled Water for 2 EU. Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Steam condenser converting 1,000 mB of exhaust steam into 1 mB of Distilled Water for 8 FE.",
   "icon": "mhera:condenser",
   "tags": [
     "condenser",
     "steam",
-    "distilled_water",
-    "Voltage tier 2"
+    "distilled_water"
   ],
   "item_bindings": [
     "mhera:condenser"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:condenser> is a Tier 2 electric machine that condenses exhaust §<link;mhera:steam#overview;Steam> or §<link;mhera:superheated_steam#overview;Superheated Steam> into §<link;mhera:distilled_water#overview;Distilled Water> without requiring heat vents, pushing Distilled Water out its front face."
+          "text": "The §<item;mhera:condenser> is a electric machine that condenses exhaust §<link;mhera:steam#overview;Steam> or §<link;mhera:superheated_steam#overview;Superheated Steam> into §<link;mhera:distilled_water#overview;Distilled Water> without requiring heat vents, pushing Distilled Water out its front face."
         },
         {
           "type": "table",
@@ -31,12 +30,12 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 2, max voltage 128 EU/p, 32,000 EU buffer (1 battery discharge slot)"
+              "Power and storage",
+              "FE, 128,000 FE buffer (1 battery discharge slot)"
             ],
             [
               "Condensation rate and cost",
-              "1,000 mB Steam to 1 mB Distilled Water per tick at 2 EU/t"
+              "1,000 mB Steam to 1 mB Distilled Water per tick at 8 FE/t"
             ],
             [
               "Fluid tanks",

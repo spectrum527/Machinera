@@ -1,6 +1,13 @@
 package com.machinera.mhera.wrench;
 
+import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.access.MachineAccessTarget;
+import com.machinera.mhera.compat.mekanism.ConfiguratorBridge;
+import com.machinera.mhera.compat.mekanism.ConfiguratorBridge.Mode;
 import com.machinera.mhera.content.PortableEquipment;
+import com.machinera.mhera.logistics.TransportBlock;
+import com.machinera.mhera.power.CableSides;
+import com.machinera.mhera.power.PowerCable;
 import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -50,6 +57,9 @@ public final class WrenchUse {
         var hand = hand(player);
         if (hand == null || player.isSpectator()) return null;
         var pos = hit.getBlockPos();
+        if (!level.hasChunkAt(pos)
+                || player.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) > 64)
+            return null;
         var state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof WrenchTarget target)
                 || !target.wrenchable(state)
@@ -70,7 +80,12 @@ public final class WrenchUse {
     static InteractionResult use(
             Level level, Player player, InteractionHand packetHand, BlockHitResult hit) {
         var pos = hit.getBlockPos();
+        if (!level.hasChunkAt(pos)) return InteractionResult.PASS;
         var state = level.getBlockState(pos);
+        var held = player.getItemInHand(packetHand);
+        if (WrenchNative.configurator(held)) {
+            return configure(level, player, packetHand, hit, ConfiguratorBridge.mode(held));
+        }
         var hand = hand(player);
         if (hand == null
                 || player.isSpectator()
@@ -82,7 +97,7 @@ public final class WrenchUse {
         if (preview == null || preview.selected() == null) return InteractionResult.FAIL;
         var selected = preview.selected();
         var tool = player.getItemInHand(hand);
-        int cost = selected.center() ? 1000 : PortableEquipment.ELECTRIC_WRENCH.cost;
+        int cost = selected.center() ? 4000 : PortableEquipment.ELECTRIC_WRENCH.cost;
         if (!player.isCreative() && !WrenchNative.canPay(tool, cost)) return InteractionResult.FAIL;
         if (level instanceof ServerLevel server) {
             if (!(player instanceof ServerPlayer operator)) return InteractionResult.FAIL;
@@ -94,5 +109,64 @@ public final class WrenchUse {
             if (!player.isCreative()) WrenchNative.pay(tool, operator, hand, cost);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static InteractionResult configure(
+            Level level, Player player, InteractionHand hand, BlockHitResult hit, Mode mode) {
+        if (mode == Mode.PASS) return InteractionResult.PASS;
+        var pos = hit.getBlockPos();
+        var state = level.getBlockState(pos);
+        var block = state.getBlock();
+        var node = level.getBlockEntity(pos);
+        var face = hit.getDirection();
+        WrenchTarget target =
+                block instanceof WrenchTarget candidate && candidate.wrenchable(state)
+                        ? candidate
+                        : null;
+        var access = node instanceof MachineAccessTarget machine && machine.exposesMachineAccess();
+        var cable = block instanceof PowerCable;
+        var pipe = block instanceof TransportBlock transport && transport.isPipe();
+        if (mode.channel() != null) {
+            if (cable && mode != Mode.ENERGY) return InteractionResult.PASS;
+            if (pipe && !((TransportBlock) block).matchesChannel(mode.channel()))
+                return InteractionResult.PASS;
+            if (!cable && !pipe && !access) return InteractionResult.PASS;
+        } else if (target == null) return InteractionResult.PASS;
+        if (player.isSpectator()
+                || !player.mayBuild()
+                || player.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) > 64
+                || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, face, player.getItemInHand(hand))
+                || (target != null && !target.wrenchPermits(level, pos, player))) {
+            return InteractionResult.FAIL;
+        }
+        boolean remove = mode == Mode.WRENCH && player.isShiftKeyDown();
+        var direction = mode == Mode.ROTATE && player.isShiftKeyDown() ? face.getOpposite() : face;
+        if (mode.channel() == null
+                && !remove
+                && (pipe || cable || !target.wrenchSide(state, direction)))
+            return InteractionResult.PASS;
+        if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer operator)) return InteractionResult.FAIL;
+        boolean changed;
+        if (remove) {
+            changed = target.wrenchRemove(server, pos, state, operator);
+        } else if (mode.channel() == null) {
+            changed = target.wrenchTurn(server, pos, state, direction);
+        } else if (cable) {
+            changed = CableSides.toggle(server, pos, face);
+        } else if (pipe) {
+            changed = ((TransportBlock) block).togglePipe(server, pos, face, mode.channel());
+        } else {
+            var controller = ((MachineAccessTarget) node).accessController();
+            changed =
+                    MachineAccess.mayConfigure(node, player)
+                            && MachineAccess.cycle(
+                                    controller == null ? node : controller,
+                                    player,
+                                    face,
+                                    mode.channel());
+        }
+        return changed ? InteractionResult.SUCCESS : InteractionResult.FAIL;
     }
 }

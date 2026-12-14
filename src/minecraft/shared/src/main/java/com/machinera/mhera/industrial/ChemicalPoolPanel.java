@@ -801,11 +801,11 @@ final class ChemicalPoolPanel {
 
         // Recessed LCD readout below dial: tier name + live EU/t
         canvas.fittedText(heatTierLabel(tier), 24, 175, 30, heatTierColor(tier));
-        int shownEu = menu.activeEuPerTick();
+        long shownEu = menu.activeEuPerTick();
         String euText =
                 shownEu > 0
-                        ? shownEu + " EU/t"
-                        : (tier.isHeated() ? "+" + tier.heatingEnergyPerTick() + " EU" : "0 EU/t");
+                        ? shownEu + " FE/t"
+                        : (tier.isHeated() ? "+" + tier.heatingEnergyPerTick() + " FE" : "0 FE/t");
         canvas.fittedText(Component.literal(euText), 24, 190, 30, shownEu > 0 ? LCD : LCD_LIGHT);
     }
 

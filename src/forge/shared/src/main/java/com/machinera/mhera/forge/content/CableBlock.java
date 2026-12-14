@@ -39,7 +39,16 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedBlock, WrenchTarget {
+public class CableBlock extends Block
+        implements EntityBlock,
+                SimpleWaterloggedBlock,
+                WrenchTarget,
+                com.machinera.mhera.power.CableSides.View {
+    @Override
+    public String cablePath() {
+        return this instanceof Foamed ? path.replace("_cable", "_foam_cable") : path;
+    }
+
     @Override
     public boolean wrenchUsesLoot() {
         return true;
@@ -51,7 +60,13 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     private static final VoxelShape CORE = box(6, 6, 6, 10, 10, 10);
     private static final VoxelShape[] SHAPES = buildShapes();
-    private final double loss;
+    private final String path;
+
+    @Override
+    public boolean conducts(BlockState state) {
+        return mode != Mode.SPLITTER || state.getValue(ACTIVE);
+    }
+
     private final double rating;
     private final Mode mode;
     private final boolean exposed;
@@ -73,7 +88,7 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
     private CableBlock(String path, Mode mode, Properties settings) {
         super(settings);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
-        loss = PowerGrid.cableLoss(path);
+        this.path = path;
         rating = PowerGrid.cableRating(path);
         this.mode = mode;
         exposed = !(this instanceof Foamed) && CableShock.isBare(path);
@@ -89,8 +104,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
 
     /** Applies a dye, refreshes the visible arms, and updates the installed conductor. */
     public static boolean paint(Level level, BlockPos pos, BlockState state, int color) {
-        if (!(state.getBlock() instanceof Colored cable) || color == CableColors.color(state))
-            return false;
+        if (!(state.getBlock() instanceof CableBlock cable)
+                || !state.hasProperty(CableColors.COLOR)
+                || color == CableColors.color(state)) return false;
         if (!(level instanceof ServerLevel server)) return true;
         var painted = state.setValue(CableColors.COLOR, color);
         for (Direction side : Direction.values()) {
@@ -168,8 +184,7 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         if (block instanceof CableBlock) {
             return CableColors.compatible(state, neighbor);
         }
-        return neighbor.is(CABLE_CONNECTABLE)
-                || block instanceof WorldMachineBlock world && world.acceptsPower()
+        return block instanceof WorldMachineBlock world && world.acceptsPower()
                 || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
                 || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()
                 || block instanceof MachineBlock machine
@@ -197,6 +212,15 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             Direction side,
             BlockPos neighborPos,
             BlockState neighbor) {
+        if (side != null && level instanceof ServerLevel server) {
+            return com.machinera.mhera.power.CableSides.connects(
+                    server,
+                    neighborPos.relative(side.getOpposite()),
+                    state,
+                    side,
+                    neighborPos,
+                    neighbor);
+        }
         if (neighbor.getBlock() instanceof CableBlock) {
             return CableColors.compatible(state, neighbor);
         }
@@ -213,6 +237,26 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         }
         return level instanceof ServerLevel server
                 && ForgePower.connectsFace(server, neighborPos, neighborFace);
+    }
+
+    @Override
+    public BlockState refreshArm(
+            ServerLevel level, BlockPos pos, BlockState state, Direction side) {
+        var neighbor = pos.relative(side);
+        boolean connected =
+                level.hasChunkAt(neighbor)
+                        && connectsInWorld(
+                                level, state, side, neighbor, level.getBlockState(neighbor));
+        return state.setValue(arm(side), connected);
+    }
+
+    @Override
+    public void onRemove(
+            BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (level instanceof ServerLevel server) {
+            com.machinera.mhera.power.CableSides.cableChanged(server, pos, state, next);
+        }
+        super.onRemove(state, level, pos, next, moving);
     }
 
     static void refreshNeighbors(ServerLevel level, BlockPos pos) {
@@ -286,6 +330,8 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             Block neighbor,
             BlockPos source,
             boolean moving) {
+        if (level instanceof ServerLevel server)
+            com.machinera.mhera.power.FeNetwork.of(server).invalidate();
         if (mode == Mode.SPLITTER && !level.isClientSide) {
             updateSwitch(level, pos, state);
         }
@@ -338,9 +384,9 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         Foamed(String path) {
             super(
                     path,
-                    path.equals("detector_cable")
+                    path.endsWith("detector_cable")
                             ? Mode.DETECTOR
-                            : path.equals("splitter_cable") ? Mode.SPLITTER : Mode.NORMAL,
+                            : path.endsWith("splitter_cable") ? Mode.SPLITTER : Mode.NORMAL,
                     ForgeVersion.metalProperties()
                             .strength(1.5F, 8)
                             .sound(SoundType.STONE)
@@ -405,7 +451,7 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
 
     static final class Special extends CableBlock {
         Special(String path) {
-            super(path, path.equals("detector_cable") ? Mode.DETECTOR : Mode.SPLITTER);
+            super(path, path.endsWith("detector_cable") ? Mode.DETECTOR : Mode.SPLITTER);
             registerDefaultState(defaultBlockState().setValue(ACTIVE, false));
         }
 
@@ -423,7 +469,8 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
         SPLITTER
     }
 
-    static final class Conductor extends BlockEntity implements ForgePower.Endpoint {
+    static final class Conductor extends BlockEntity
+            implements ForgePower.Endpoint, com.machinera.mhera.power.CableSides.Cache {
         private long lastTransfer = Long.MIN_VALUE;
 
         Conductor(BlockPos pos, BlockState state) {
@@ -440,12 +487,18 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
 
         @Override
         public boolean accepts(Direction face) {
-            return connected();
+            return connected()
+                    && (!(level instanceof ServerLevel server)
+                            || com.machinera.mhera.power.CableSides.open(
+                                    server, getBlockPos(), face));
         }
 
         @Override
         public boolean emits(Direction face) {
-            return connected();
+            return connected()
+                    && (!(level instanceof ServerLevel server)
+                            || com.machinera.mhera.power.CableSides.open(
+                                    server, getBlockPos(), face));
         }
 
         @Override
@@ -453,21 +506,26 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             return true;
         }
 
+        private final com.machinera.mhera.access.MachinePortCache cache =
+                new com.machinera.mhera.access.MachinePortCache(this);
+
         @Override
-        public double loss() {
-            return cable().loss;
+        public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(
+                net.minecraftforge.common.capabilities.Capability<T> capability, Direction side) {
+            if (capability == net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY)
+                return cache.energy(side).cast();
+            return super.getCapability(capability, side);
         }
 
-        boolean overCurrent(double debit) {
-            return debit > cable().rating + 1;
+        @Override
+        public void invalidateCaps() {
+            super.invalidateCaps();
+            cache.invalidate();
         }
 
-        void markTransfer(CableShock shocks, double delivered) {
-            var cable = cable();
-            if (cable.exposed) shocks.record(getBlockPos(), delivered);
-            if (cable.mode == Mode.DETECTOR) {
-                lastTransfer = level.getGameTime();
-            }
+        @Override
+        public void invalidateEnergy() {
+            cache.invalidate();
         }
 
         private void sample(Level level, BlockPos pos, BlockState state) {
@@ -475,7 +533,8 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
                 return;
             }
             boolean active =
-                    lastTransfer != Long.MIN_VALUE && level.getGameTime() - lastTransfer < 32;
+                    level instanceof ServerLevel server
+                            && com.machinera.mhera.power.FeNetwork.of(server).active(pos, 32);
             if (state.getValue(ACTIVE) != active) {
                 level.setBlockAndUpdate(pos, state.setValue(ACTIVE, active));
             }

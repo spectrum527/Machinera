@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_motor> combines two §<item;mhera:coil> units, two §<item;mhera:tin_casing> pieces, and one Iron Ingot. Beyond crafting power units and automation upgrades, installing motors inside an §<link;mhera:electric_kinetic_generator#overview;Electric Motor> block grants up to 100 KU/t of output capacity per installed motor item (at 4 KU per EU)."
+          "text": "The §<item;mhera:electric_motor> combines two §<item;mhera:coil> units, two §<item;mhera:tin_casing> pieces, and one Iron Ingot. Beyond crafting power units and automation upgrades, installing motors inside an §<link;mhera:electric_kinetic_generator#overview;Electric Motor> block grants up to 100 KU/t of output capacity per installed motor item (at 1 KU per FE)."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Output in Electric Kinetic Generator",
-              "Up to 100 KU/t per installed motor (25 EU/t)"
+              "Up to 100 KU/t per installed motor (100 FE/t)"
             ],
             [
               "Primary uses",

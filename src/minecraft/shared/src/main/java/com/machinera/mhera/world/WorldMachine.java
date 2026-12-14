@@ -193,7 +193,9 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     boolean loadChunks(ServerLevel level) {
-        if (!chunkEnabled || level.hasNeighborSignal(worldPosition) || !pay(8)) {
+        if (!chunkEnabled
+                || level.hasNeighborSignal(worldPosition)
+                || !pay(com.machinera.mhera.industrial.PowerSettings.chunkLoaderFe())) {
             releaseChunks(level);
             return false;
         }
@@ -226,7 +228,7 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     private boolean cropWork(ServerLevel level, long time) {
-        if (energy < 1 || Math.floorMod(time, 4) != 0) return false;
+        if (energy < 4 || Math.floorMod(time, 4) != 0) return false;
         boolean changed = false;
         for (int step = 0; step < 12; step++) {
             int next = cursor++ % 243;
@@ -238,7 +240,7 @@ public final class WorldMachine extends WorldSaveBase
                             ? harvest(level, crop)
                             : cultivate(level, crop);
             changed |= worked;
-            if (energy < 1) break;
+            if (energy < 4) break;
         }
         cursor %= 243;
         return changed;
@@ -249,14 +251,14 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     private boolean commit(CropActions.Prepared plan, Runnable consume) {
-        if (plan == null || !canPay(plan.costEu())) return false;
+        if (plan == null || !canPay(plan.costFe())) return false;
         var store = inventory.prepareOutput(plan.outputs());
         if (store == null) return false;
         return plan.commit(
                 () -> {
                     consume.run();
                     store.run();
-                    pay(plan.costEu());
+                    pay(plan.costFe());
                     setChanged();
                 });
     }
@@ -565,11 +567,11 @@ public final class WorldMachine extends WorldSaveBase
         return energy;
     }
 
-    boolean canPay(double cost) {
-        return energy >= cost;
+    boolean canPay(long cost) {
+        return cost >= 0 && energy >= cost;
     }
 
-    boolean pay(double cost) {
+    boolean pay(long cost) {
         if (!canPay(cost)) return false;
         energy -= cost;
         setChanged();
@@ -577,7 +579,7 @@ public final class WorldMachine extends WorldSaveBase
     }
 
     private double capacity() {
-        return kind.packet <= 32 ? 10_000 : 60_000;
+        return kind.packet <= 32 ? 40_000 : 240_000;
     }
 
     int itemTier() {
@@ -587,11 +589,6 @@ public final class WorldMachine extends WorldSaveBase
     @Override
     public Ports energyPorts() {
         return INPUT;
-    }
-
-    @Override
-    public double packetLimit() {
-        return kind.packet;
     }
 
     @Override
@@ -639,7 +636,7 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     void writeFields(BiConsumer<String, Double> state) {
-        number(state, "eu", energy);
+        number(state, "fe", energy);
         number(state, "water", water);
         number(state, "fertilizer_slurry", fertilizerSlurry);
         number(state, "herbicide", herbicide);
@@ -661,7 +658,7 @@ public final class WorldMachine extends WorldSaveBase
 
     @Override
     void readFields(ToDoubleFunction<String> state) {
-        double saved = state.applyAsDouble("eu");
+        double saved = state.applyAsDouble("fe");
         energy = Double.isFinite(saved) ? Math.max(0, Math.min(capacity(), saved)) : 0;
         water = Math.min(CropMatronLogic.TANK_CAPACITY_MB, integer(state, "water"));
         fertilizerSlurry =

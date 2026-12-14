@@ -2,17 +2,13 @@
   "id": "transformer_upgrade",
   "category": "upgrades",
   "order": 20,
-  "title": "高压升级",
-  "summary": "每枚将机器可承受的电网电压等级提高 1 级，使低等级设备安全接入更高等级供电干线。",
+  "title": "I/O升级",
+  "summary": "每片将支持的输入、输出或充放电槽速率乘 4，最多 4 片生效。",
   "icon": "mhera:transformer_upgrade",
   "tags": [
-    "upgrade",
-    "transformer",
-    "voltage",
-    "tier",
-    "高压升级",
-    "电压等级",
-    "防烧毁"
+    "FE",
+    "I/O",
+    "I/O升级"
   ],
   "item_bindings": [
     "mhera:transformer_upgrade"
@@ -20,55 +16,55 @@
   "sections": [
     {
       "id": "overview",
-      "title": "概述与电压跃迁阶梯",
+      "title": "吞吐量",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:transformer_upgrade> 由 1 台 §<item;mhera:mv_transformer> 与 2 根 §<item;mhera:double_insulated_gold_cable>，配合 1 块电路板和 5 块玻璃合成。每安装 1 枚，机器的电压等级提高 1 级，省去在每台超频机器前单独摆放变压器的占地开销。"
+          "text": "每片将支持的输入、输出或充放电槽速率乘 4，最多 4 片生效。"
         },
         {
           "type": "table",
           "headers": [
-            "安装数量（初始电压等级1）",
-            "电压等级",
-            "最大电压"
+            "片数",
+            "倍率",
+            "打粉机输入"
           ],
           "rows": [
             [
-              "0 枚（默认）",
+              "0",
+              "×1",
+              "4,096 FE/t"
+            ],
+            [
               "1",
-              "32 EU/p"
+              "×4",
+              "16,384 FE/t"
             ],
             [
-              "1 枚",
               "2",
-              "128 EU/p"
+              "×16",
+              "65,536 FE/t"
             ],
             [
-              "2 枚",
               "3",
-              "512 EU/p"
+              "×64",
+              "262,144 FE/t"
             ],
             [
-              "3 枚",
               "4",
-              "2048 EU/p"
-            ],
-            [
-              "4 枚及以上",
-              "5",
-              "8192 EU/p"
+              "×256",
+              "1,048,576 FE/t"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "除支持全部基础与进阶加工机器及化学反应池外，还可安装在 §<link;mhera:magnetizer#overview;磁化机>、§<link;mhera:rci_rsh#overview;反应堆冷却液注入器(RSH)> 与 §<link;mhera:rci_lzh#overview;反应堆冷却液注入器(LZH)> 中，同时提高电池放电槽允许放入的高级电池等级。"
+          "text": "升级不增加发电量、缓存、导线流量上限或加工速度。发电机充电槽和电网输出共用额度。"
         },
         {
           "type": "recipe",
           "item": "mhera:transformer_upgrade",
-          "title": "高压升级合成配方"
+          "title": "合成配方"
         }
       ]
     }

@@ -24,8 +24,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Powered saber transitions, genuine melee modifiers on Forge 1.19.2. */
 final class ForgeSaber {
     private static final String STATE = "mhera_saber_active";
-    private static final int SWING = 400;
-    private static final int IDLE = 64;
+    private static final int SWING = 1_600;
+    private static final int IDLE = 256;
     private static final int START_THRESHOLD = 16;
     private static final AttributeModifier ACTIVE_DAMAGE =
             new AttributeModifier(

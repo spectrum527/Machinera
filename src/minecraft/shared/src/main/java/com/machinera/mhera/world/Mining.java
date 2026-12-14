@@ -36,7 +36,7 @@ final class Mining {
     private static boolean descend(WorldMachine machine, ServerLevel level) {
         if (!machine.inventory.canPlaceItem(0, machine.inventory.getItem(0))
                 || !machine.inventory.has(2, "mhera:mining_pipe")
-                || !machine.canPay(40)) return false;
+                || !machine.canPay(160)) return false;
         var origin = machine.getBlockPos();
         var head = origin.below(machine.pipeDepth + 1);
         if (head.getY() < WorldNative.minY(level)) return false;
@@ -56,14 +56,14 @@ final class Mining {
             for (var pos :
                     BlockPos.betweenClosed(
                             head.offset(-radius, 0, -radius), head.offset(radius, 0, radius))) {
-                if (pos.equals(head) || !level.hasChunkAt(pos) || !machine.canPay(80)) continue;
+                if (pos.equals(head) || !level.hasChunkAt(pos) || !machine.canPay(320)) continue;
                 var found = level.getBlockState(pos);
                 if (ore(found)
                         && canDrill(level, pos, found)
                         && canHarvest(found, tool)
                         && machine.inventory.store(WorldNative.drops(level, pos, found, tool))) {
                     level.removeBlock(pos, false);
-                    machine.pay(40);
+                    machine.pay(160);
                 }
             }
         }
@@ -75,11 +75,11 @@ final class Mining {
         level.setBlockAndUpdate(head, pipeState(tip, level, head));
         machine.inventory.removeItem(2, 1);
         machine.pipeDepth++;
-        return machine.pay(40);
+        return machine.pay(160);
     }
 
     private static boolean withdraw(WorldMachine machine, ServerLevel level) {
-        if (machine.pipeDepth <= 0 || !machine.canPay(20)) return false;
+        if (machine.pipeDepth <= 0 || !machine.canPay(80)) return false;
         var head = machine.getBlockPos().below(machine.pipeDepth);
         var pipe = WorldNative.block("mhera:mining_pipe");
         var tip = WorldNative.block("mhera:mining_pipe_tip");
@@ -90,7 +90,7 @@ final class Mining {
         if (level.getBlockState(head.above()).is(pipe))
             level.setBlockAndUpdate(head.above(), pipeState(tip, level, head.above()));
         machine.pipeDepth--;
-        return machine.pay(20);
+        return machine.pay(80);
     }
 
     private static BlockState pipeState(Block block, ServerLevel level, BlockPos pos) {
@@ -105,7 +105,7 @@ final class Mining {
     private static boolean advanced(WorldMachine machine, ServerLevel level) {
         eject(machine, level);
         if (!machine.inventory.canPlaceItem(0, machine.inventory.getItem(0))
-                || !machine.canPay(128)
+                || !machine.canPay(512)
                 || level.hasNeighborSignal(machine.getBlockPos())
                         != machine.inventory.has(9, "mhera:redstone_inverter_upgrade"))
             return false;
@@ -131,7 +131,7 @@ final class Mining {
                         advanceCursor(machine);
                         level.removeBlock(pos, false);
                         eject(machine, level);
-                        return machine.pay(128);
+                        return machine.pay(512);
                     }
                 }
             }

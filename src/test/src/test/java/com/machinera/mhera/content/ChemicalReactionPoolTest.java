@@ -73,7 +73,7 @@ class ChemicalReactionPoolTest {
         assertNotNull(cracking);
         assertTrue(cracking.isHeated());
         assertEquals(HeatTier.HIGH, cracking.heatTier());
-        assertEquals(104, cracking.effectiveEnergyPerTick());
+        assertEquals(416, cracking.effectiveEnergyPerTick());
         assertEquals(120, cracking.duration());
         assertEquals(2, cracking.fluidInputs().size());
         assertEquals(3, cracking.fluidOutputs().size());
@@ -85,7 +85,7 @@ class ChemicalReactionPoolTest {
         assertNotNull(leaching);
         assertTrue(leaching.isHeated());
         assertEquals(HeatTier.MEDIUM, leaching.heatTier());
-        assertEquals(56, leaching.effectiveEnergyPerTick());
+        assertEquals(224, leaching.effectiveEnergyPerTick());
         assertFalse(leaching.requiresFluidExpansion());
         assertTrue(leaching.requiresItemTray());
 
@@ -117,7 +117,7 @@ class ChemicalReactionPoolTest {
         assertEquals("mhera:brine", brineFromSalt.fluidOutputs().get(0).fluidId());
         assertEquals(250, brineFromSalt.fluidOutputs().get(0).amountMb());
         assertEquals(40, brineFromSalt.duration());
-        assertEquals(4, brineFromSalt.energyPerTick());
+        assertEquals(16, brineFromSalt.energyPerTick());
 
         var brineFromBlock =
                 ChemicalReactionRecipes.byId(
@@ -130,7 +130,7 @@ class ChemicalReactionPoolTest {
         assertEquals("mhera:brine", brineFromBlock.fluidOutputs().get(0).fluidId());
         assertEquals(1000, brineFromBlock.fluidOutputs().get(0).amountMb());
         assertEquals(120, brineFromBlock.duration());
-        assertEquals(8, brineFromBlock.energyPerTick());
+        assertEquals(32, brineFromBlock.energyPerTick());
 
         // Organic herbicide (replaced weed_ex / grin_powder), Fertilizer slurry, and Heated 5:1
         // Sodium Chlorate
@@ -171,7 +171,7 @@ class ChemicalReactionPoolTest {
                 chlorate.fluidOutputs().get(0).amountMb(),
                 chlorate.fluidOutputs().get(1).amountMb() * 5,
                 "Sodium chloride to sodium chlorate output ratio must be 5:1");
-        assertEquals(48, chlorate.effectiveEnergyPerTick());
+        assertEquals(192, chlorate.effectiveEnergyPerTick());
 
         // New low / medium / high heated chemical recipes & coke burn-time contract
         assertEquals(3_200, IndustrialMaterials.COKE_BURN_TIME_TICKS);
@@ -248,7 +248,7 @@ class ChemicalReactionPoolTest {
                     {"item": "minecraft:charcoal", "count": 1}
                   ],
                   "duration": 60,
-                  "energy_per_tick": 12
+                  "fe_per_tick": 12
                 }
                 """;
         var parsed = ChemicalReactionRecipes.parseJson("pack:custom_coal_wash", customJson);

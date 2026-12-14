@@ -94,6 +94,7 @@ if (explicitWikieraJarPath != null && !explicitWikieraJarPath.trim().isEmpty()) 
         sourceSets.main.java.exclude('com/machinera/mhera/compat/wikiera/**')
         tasks.named('processResources') {
             exclude 'META-INF/services/com.wikiera.core.api.EraRecipeProvider'
+            exclude 'META-INF/services/com.wikiera.core.api.EraWikiProvider'
         }
         logger.info('Wikiera SPI sources/JAR not found; hasWikieraCompat=false')
     }

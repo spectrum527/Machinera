@@ -41,7 +41,7 @@
             ],
             [
               "QuantumSuit Helmet",
-              "Automatically feeds 1 can for 1,000 EU whenever hunger drops to 16 or below"
+              "Automatically feeds 1 can for 4,000 FE whenever hunger drops to 16 or below"
             ],
             [
               "Recycling",
@@ -65,11 +65,12 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 10,
+          "energy_per_tick": 40,
           "duration_ticks": 200,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extrude"
+          "progress_style": "extrude",
+          "energy_unit": "FE"
         }
       ]
     }

@@ -37,7 +37,7 @@ public final class JetpackMount {
     /** Pays for one thrust or hover tick from the separately tracked attached pack. */
     public static boolean thrust(ItemStack stack, boolean hover, boolean creative) {
         if (!installed(stack)) return false;
-        int cost = hover ? 7 : 8;
+        int cost = hover ? 28 : 32;
         double energy = PACK.stored(MountPlatform.read(stack));
         if (energy < cost) return false;
         if (!creative) MountPlatform.write(stack, energy - cost);

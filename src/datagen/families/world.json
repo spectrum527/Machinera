@@ -442,6 +442,18 @@
       "customModel": true,
       "worldBlockOnly": true
     },
+    "uhv_foam_cable": {
+      "customModel": true,
+      "worldBlockOnly": true
+    },
+    "high_speed_splitter_foam_cable": {
+      "customModel": true,
+      "worldBlockOnly": true
+    },
+    "high_speed_detector_foam_cable": {
+      "customModel": true,
+      "worldBlockOnly": true
+    },
     "glass_fibre_foam_cable": {
       "customModel": true,
       "worldBlockOnly": true

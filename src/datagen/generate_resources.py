@@ -67,7 +67,9 @@ def _blasting_eligible(value):
         return False
     res = value.get('result')
     out_id = res.get('id', res.get('item')) if isinstance(res, dict) else res
-    return isinstance(out_id, str) and out_id.endswith('_ingot')
+    return isinstance(out_id, str) and (
+        out_id.endswith('_ingot') or out_id.split(':')[-1].startswith('ingot_')
+    )
 
 def write(path, value):
     is_recipe = path.startswith(("data/mhera/recipes/", "data/mhera/recipe/"))
@@ -88,7 +90,8 @@ def write(path, value):
             blast_recipe = dict(value)
             blast_recipe['type'] = 'minecraft:blasting'
             blast_recipe['cookingtime'] = 100
-            write(f"data/mhera/{'recipes' if forge else 'recipe'}/blasting/{blast_stem}", blast_recipe)
+            family = 'ore_compat/' if '/ore_compat/' in path else ''
+            write(f"data/mhera/{'recipes' if forge else 'recipe'}/blasting/{family}{blast_stem}", blast_recipe)
 
 def asset(path, value): write('assets/mhera/' + path, value)
 def data(path, value): write('data/mhera/' + path, value)
@@ -209,7 +212,7 @@ if extended_energy:
 # Multipart cable geometry: independent centre and six arms match native connections.
 directions = ('north','south','west','east','down','up')
 dye_order = ('white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
-             'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red')
+             'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red','black')
 cables = [
     ('copper_cable', 'copper_cable_0', 'copper_cable_0', 6, False),
     ('insulated_copper_cable', 'copper_cable_1_black', 'copper_cable_1', 5, False),
@@ -225,12 +228,15 @@ if extended_energy:
         ('insulated_iron_cable','iron_cable_1_black','iron_cable_1',4,False),
         ('double_insulated_iron_cable','iron_cable_2_black','iron_cable_2',3,False),
         ('triple_insulated_iron_cable','iron_cable_3_black','iron_cable_3',2,False),
-        ('glass_fibre_cable','glass_cable_0_white','glass_cable',6,False),
+        ('uhv_cable','uhv_cable_0_white','uhv_cable',5,False),
+        ('high_speed_detector_cable','high_speed_detector_cable_0','high_speed_detector_cable',4,True),
+        ('high_speed_splitter_cable','high_speed_splitter_cable_0','high_speed_splitter_cable',4,True),
+        ('glass_fibre_cable','glass_cable_0_white' ,'glass_cable',6,False),
         ('detector_cable','detector_cable_0','detector_cable',4,True),
         ('splitter_cable','splitter_cable_0','splitter_cable',4,True),
     ]
 for name, world_tex, icon, lo, has_active in cables:
-    paintable = 'insulated_' in name or name == 'glass_fibre_cable'
+    paintable = 'insulated_' in name or name in ('glass_fibre_cable','uhv_cable')
     hi=16-lo
     ends={'north':([lo,lo,0],[hi,hi,lo]),'south':([lo,lo,hi],[hi,hi,16]),
           'west':([0,lo,lo],[lo,hi,hi]),'east':([hi,lo,lo],[16,hi,hi]),
@@ -498,16 +504,9 @@ if args.logistics:
     shapeless['pump_cover_lv']=(['mhera:bronze_fluid_pipe_medium','minecraft:piston','mhera:insulated_copper_cable'],1)
     shapeless['pump_cover_mv']=(['mhera:steel_fluid_pipe_medium','minecraft:piston','mhera:insulated_gold_cable'],1)
 # Independent recipes keep replacements affordable without consuming lower tiers.
-adapter_parts = {
-    'lv_energy_adapter': ('insulated_tin_cable', 'circuit'),
-    'mv_energy_adapter': ('insulated_copper_cable', 'circuit'),
-    'hv_energy_adapter': ('double_insulated_gold_cable', 'circuit'),
-    'ev_energy_adapter': ('triple_insulated_iron_cable', 'advanced_circuit'),
-    'iv_energy_adapter': ('glass_fibre_cable', 'advanced_circuit'),
-}
-for name, (wire, board) in adapter_parts.items():
-    R[name] = ([' C ', 'WMW', ' R '],
-               {'C': mod(board), 'W': mod(wire), 'M': mod('machine'), 'R': 'minecraft:redstone'}, 1)
+R['uhv_cable'] = (['GGG', 'CIC', 'GGG'], {'G': mod('glass_fibre_cable'), 'C': mod('carbon_plate'), 'I': mod('iridium_shard')}, 6)
+for cable in ('detector_cable','splitter_cable'):
+    shapeless['high_speed_'+cable] = ([mod(cable),mod('uhv_cable')],1)
 recipe_dir = 'recipes/' if forge else 'recipe/'
 def ingredient(name):
     name = common_tag_for(name, forge)
@@ -526,6 +525,31 @@ for source, product, xp in base_smelting:
     data(recipe_dir + product + '_from_' + source, {'type':'minecraft:smelting', 'ingredient':ingredient(mod(source)),
         'result': mod(product) if forge else {'id': mod(product)}, 'experience':xp, 'cookingtime':200})
 if materials_enabled:
+    # Conditioned fallback for known providers. The loader replaces this reserved family
+    # with one concrete tag winner, including modpack-defined ingot IDs.
+    for metal, ingots in {
+            'osmium': ('mekanism:ingot_osmium',),
+            'nickel': ('thermal:nickel_ingot',),
+            'zinc': ('create:zinc_ingot',),
+    }.items():
+        condition_ns = 'forge' if forge else 'neoforge'
+        present = []
+        for ingot in ingots:
+            exists = ({'type': 'neoforge:registered', 'registry': 'minecraft:item', 'value': ingot}
+                      if newest else {'type': condition_ns + ':item_exists', 'item': ingot})
+            conditions = [exists, {'type': condition_ns + ':not', 'value': {
+                'type': condition_ns + ':tag_empty',
+                'tag': ('forge' if forge else 'c') + ':ingots/' + metal,
+            }}] + [{'type': condition_ns + ':not', 'value': earlier} for earlier in present]
+            present.append(exists)
+            for source in ('crushed_' + metal, 'purified_' + metal, metal + '_dust'):
+                data(recipe_dir + 'ore_compat/' + source, {
+                    'type': 'minecraft:smelting',
+                    ('conditions' if forge else 'neoforge:conditions'): conditions,
+                    'ingredient': ingredient(mod(source)),
+                    'result': ingot if forge else {'id': ingot},
+                    'experience': 0.0, 'cookingtime': 200,
+                })
     observed = json.loads((Path(__file__).parent / 'observed-material-recipes.json').read_text(encoding='utf-8'))
     current_names = set(R) | set(shapeless)
     for entry in observed['recipes']:
@@ -613,7 +637,7 @@ if args.logistics:
     pickaxe += [f'{material}_{kind}_pipe_{size}' for material in ('bronze','steel')
                 for kind in ('item','fluid') for size in ('tiny','small','medium','large')]
 pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_spreader','tank']
-pickaxe.extend(adapter_parts)
+
 minecraft_tag('mineable/pickaxe', pickaxe)
 minecraft_tag('needs_stone_tool', ('tin_ore','deepslate_tin_ore'))
 minecraft_tag('mineable/axe', ('rubber_log','wooden_storage_box'))
@@ -805,7 +829,7 @@ with (repo / 'spec/registry/chemical-reaction-recipes.tsv').open(encoding='utf-8
             'fluid_outputs': parse_fluids(row['fluid_outputs']),
             'item_outputs': parse_item_out(row['item_outputs']),
             'duration': int(row['duration'].strip()),
-            'energy_per_tick': int(row['energy_per_tick'].strip()),
+            'fe_per_tick': int(row['energy_per_tick'].strip()),
         }
         heat_tier = (row.get('heat_tier') or '').strip().lower()
         if heat_tier and heat_tier != 'none':
@@ -835,7 +859,7 @@ cross_mod_chemical_reactions = {
             {'item': 'mhera:silicon_dioxide_dust', 'count': 1},
         ],
         'duration': 180,
-        'energy_per_tick': 16,
+        'fe_per_tick': 64,
         'heat_tier': 'medium',
     },
     'hot_spring_coolant': {
@@ -852,7 +876,7 @@ cross_mod_chemical_reactions = {
         ],
         'item_outputs': [],
         'duration': 100,
-        'energy_per_tick': 12,
+        'fe_per_tick': 48,
     },
     'natural_gas_unstable_mana': {
         'required_mods': ['ecera', 'avera'],
@@ -868,7 +892,7 @@ cross_mod_chemical_reactions = {
         ],
         'item_outputs': [],
         'duration': 160,
-        'energy_per_tick': 24,
+        'fe_per_tick': 96,
         'heat_tier': 'medium',
     },
     'chloralkali_mana_sunnarium': {
@@ -890,7 +914,7 @@ cross_mod_chemical_reactions = {
             {'item': 'ecera:sunnarium_part', 'count': 1},
         ],
         'duration': 240,
-        'energy_per_tick': 24,
+        'fe_per_tick': 96,
         'heat_tier': 'high',
     },
 }
@@ -908,7 +932,7 @@ data('mhera_recipes/electrolyzer/organic_mana_electrolysis', {
     'tertiary_fluid': 'mhera:oxygen',
     'tertiary_mb': 50,
     'duration': 200,
-    'energy_per_tick': 32,
+    'fe_per_tick': 128,
 })
 
 data('mhera_recipes/fermenter/organic_mana_fermentation', {

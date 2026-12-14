@@ -56,8 +56,7 @@ final class MeterPanel {
     }
 
     private static Component value(int mode, double amount) {
-        return Component.literal(
-                mode == MeterMenu.MODES - 1 ? decimal(amount) : decimal(amount) + " EU/t");
+        return Component.literal(decimal(amount) + " FE/t");
     }
 
     private static String decimal(double amount) {

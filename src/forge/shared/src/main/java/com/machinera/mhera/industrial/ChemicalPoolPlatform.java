@@ -131,12 +131,17 @@ public final class ChemicalPoolPlatform {
                 (FMLCommonSetupEvent event) ->
                         event.enqueueWork(ChemicalPoolPlatform::preloadBundledRecipes));
         gameBus.addListener(
-                (AddReloadListenerEvent event) ->
-                        event.addListener(
-                                (ResourceManagerReloadListener)
-                                        ChemicalPoolPlatform::reloadRecipes));
+                (AddReloadListenerEvent event) -> {
+                    OreSmelting.prepare(event.getServerResources().getRecipeManager());
+                    event.addListener(
+                            (ResourceManagerReloadListener) ChemicalPoolPlatform::reloadRecipes);
+                });
         gameBus.addListener(
-                (TagsUpdatedEvent event) -> MheraRecipeLoader.reapplyFilter(livePresenceFilter()));
+                (TagsUpdatedEvent event) -> {
+                    MheraRecipeLoader.reapplyFilter(livePresenceFilter());
+                    if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
+                        OreSmelting.bind();
+                });
     }
 
     private static void preloadBundledRecipes() {
@@ -236,6 +241,25 @@ public final class ChemicalPoolPlatform {
                 if (key == null || !ForgeRegistries.FLUIDS.containsKey(key)) return false;
                 var fluid = ForgeRegistries.FLUIDS.getValue(key);
                 return fluid != null && fluid != Fluids.EMPTY;
+            }
+
+            @Override
+            public String preferredItemTagNamespace() {
+                return "forge";
+            }
+
+            @Override
+            public java.util.List<String> itemTagMembers(String tagName) {
+                var tags = ForgeRegistries.ITEMS.tags();
+                var loc = ResourceLocation.tryParse(tagName);
+                if (tags == null || loc == null) return java.util.List.of();
+                var key = ForgeVersion.itemTag(loc);
+                if (!tags.isKnownTagName(key)) return java.util.List.of();
+                return tags.getTag(key).stream()
+                        .map(ForgeRegistries.ITEMS::getKey)
+                        .filter(java.util.Objects::nonNull)
+                        .map(Object::toString)
+                        .toList();
             }
 
             @Override

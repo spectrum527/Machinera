@@ -35,7 +35,7 @@ public final class SlotRulesChecks {
         Port port(ServerLevel level, BlockPos pos, Direction side);
 
         /** Sets the known test item's native charge. */
-        void charge(ItemStack battery, double eu);
+        void charge(ItemStack battery, double fe);
     }
 
     private final BlockPos origin;
@@ -154,7 +154,7 @@ public final class SlotRulesChecks {
                         && empty.getCount() == 3);
         batteryBox.getSlot(0).set(ItemStack.EMPTY);
         var full = items.apply("re_battery");
-        host.charge(full, 10_000);
+        host.charge(full, 40_000);
         check.accept(
                 "processing-batbox-full-battery-routes-to-discharge-and-is-protected",
                 box.offer(full, false) == 1
@@ -163,7 +163,7 @@ public final class SlotRulesChecks {
                         && box.take(false).isEmpty());
         batteryBox.getSlot(1).set(ItemStack.EMPTY);
         var partial = items.apply("re_battery");
-        host.charge(partial, 9_950);
+        host.charge(partial, 39_800);
         check.accept(
                 "processing-batbox-direct-discharge-admits-partial-battery",
                 box.offerAt(1, partial, true) == 1
@@ -182,7 +182,7 @@ public final class SlotRulesChecks {
         check.accept(
                 "processing-batbox-charged-with-local-power",
                 ((WorldPowerStorage) level.getBlockEntity(boxPos))
-                        .exchangeStoredEnergy(100, false));
+                        .exchangeStoredEnergy(400, false));
     }
 
     private void checkProcessor(
@@ -214,7 +214,7 @@ public final class SlotRulesChecks {
         check.accept(
                 "processing-empty-supply-battery-refused-" + kind,
                 port.offer(battery, false) == 0 && menu.getSlot(batterySlot).getItem().isEmpty());
-        host.charge(battery, 30);
+        host.charge(battery, 120);
         check.accept(
                 "processing-supply-battery-simulation-and-one-accepted-" + kind,
                 port.offer(battery, true) == 1

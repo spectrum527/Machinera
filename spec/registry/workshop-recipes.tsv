@@ -365,3 +365,12 @@ ore_washer	ore_washer/crushed_silver_to_purified_silver	mhera:crushed_silver@1	m
 ore_washer	ore_washer/crushed_tin_to_purified_tin	mhera:crushed_tin@1	mhera:purified_tin@1,mhera:small_tin_dust@2,mhera:stone_dust@1	{"amount":100}
 ore_washer	ore_washer/crushed_uranium_to_purified_uranium	mhera:crushed_uranium@1	mhera:purified_uranium@1,mhera:small_lead_dust@2,mhera:stone_dust@1	{"amount":100}
 ore_washer	ore_washer/gravel_to_stone_dust	#forge:gravel@1	mhera:stone_dust@1	{"amount":100}
+ore_washer	ore_washer/compat_osmium_crushed	#forge:crushed_raw_materials/osmium@1	mhera:purified_osmium@1,mhera:small_osmium_dust@2,mhera:stone_dust@1	{"amount":100}
+centrifuge	centrifuge/compat_osmium_crushed	#forge:crushed_raw_materials/osmium@1	mhera:osmium_dust@1,mhera:stone_dust@1	{"minHeat":2000}
+centrifuge	centrifuge/compat_osmium_purified	#forge:purified_ores/osmium@1	mhera:osmium_dust@1,mhera:small_iron_dust@1	{"minHeat":2000}
+ore_washer	ore_washer/compat_nickel_crushed	#forge:crushed_raw_materials/nickel@1	mhera:purified_nickel@1,mhera:small_nickel_dust@2,mhera:stone_dust@1	{"amount":100}
+centrifuge	centrifuge/compat_nickel_crushed	#forge:crushed_raw_materials/nickel@1	mhera:nickel_dust@1,mhera:stone_dust@1	{"minHeat":1500}
+centrifuge	centrifuge/compat_nickel_purified	#forge:purified_ores/nickel@1	mhera:nickel_dust@1,mhera:small_copper_dust@1	{"minHeat":1500}
+ore_washer	ore_washer/compat_zinc_crushed	#forge:crushed_raw_materials/zinc@1	mhera:purified_zinc@1,mhera:small_zinc_dust@2,mhera:stone_dust@1	{"amount":100}
+centrifuge	centrifuge/compat_zinc_crushed	#forge:crushed_raw_materials/zinc@1	mhera:zinc_dust@1,mhera:stone_dust@1	{"minHeat":1000}
+centrifuge	centrifuge/compat_zinc_purified	#forge:purified_ores/zinc@1	mhera:zinc_dust@1,mhera:small_tin_dust@1	{"minHeat":1000}

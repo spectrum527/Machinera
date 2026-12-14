@@ -28,7 +28,7 @@ final class WorldAutomation {
     }
 
     private static boolean craft(WorldMachine node, ServerLevel level) {
-        if (!node.canPay(32) || level.hasNeighborSignal(node.getBlockPos())) return false;
+        if (!node.canPay(128) || level.hasNeighborSignal(node.getBlockPos())) return false;
         var grid = new ArrayList<ItemStack>(9);
         boolean configured = false;
         for (int i = 0; i < 9; i++) {
@@ -66,7 +66,7 @@ final class WorldAutomation {
             if (returnedToGrid[i] == null) node.inventory.removeItem(i, 1);
             else node.inventory.setItem(i, returnedToGrid[i]);
         }
-        return node.pay(32);
+        return node.pay(128);
     }
 
     private static boolean buffer(WorldMachine node, ServerLevel server) {
@@ -76,7 +76,7 @@ final class WorldAutomation {
     }
 
     private static boolean sort(WorldMachine node, ServerLevel server) {
-        if (!node.canPay(2) || server.hasNeighborSignal(node.getBlockPos())) return false;
+        if (!node.canPay(8) || server.hasNeighborSignal(node.getBlockPos())) return false;
         for (int input = 0; input < ROUTER_INPUT; input++) {
             var stack = node.inventory.getItem(input);
             if (stack.isEmpty()) continue;
@@ -88,7 +88,7 @@ final class WorldAutomation {
                     break;
                 }
             }
-            if (push(node, server, input, output, 16) > 0) return node.pay(2);
+            if (push(node, server, input, output, 16) > 0) return node.pay(8);
         }
         return false;
     }

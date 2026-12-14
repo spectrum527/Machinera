@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
+import com.machinera.mhera.content.CompatMaterialVisibility;
 import com.machinera.mhera.content.MheraDataRecipes;
 import com.machinera.mhera.content.MheraDataRecipes.BlastFurnaceEntry;
 import com.machinera.mhera.content.MheraDataRecipes.ChemicalSprayEntry;
@@ -54,7 +55,8 @@ public final class MheraRecipeLoader {
             List<FermenterEntry> fermenter,
             List<BlastFurnaceEntry> blastFurnace,
             List<ChemicalSprayEntry> chemicalSpray,
-            List<UuAmplifierEntry> uuAmplifier) {
+            List<UuAmplifierEntry> uuAmplifier,
+            List<CompatMaterialVisibility.Rule> processing) {
         /** Copies all recipe lists defensively. */
         public RawBundle {
             chemicalReactions =
@@ -64,6 +66,7 @@ public final class MheraRecipeLoader {
             blastFurnace = blastFurnace == null ? List.of() : List.copyOf(blastFurnace);
             chemicalSpray = chemicalSpray == null ? List.of() : List.copyOf(chemicalSpray);
             uuAmplifier = uuAmplifier == null ? List.of() : List.copyOf(uuAmplifier);
+            processing = processing == null ? List.of() : List.copyOf(processing);
         }
     }
 
@@ -153,8 +156,30 @@ public final class MheraRecipeLoader {
                         ex.getMessage());
             }
         }
+        var processing = new ArrayList<CompatMaterialVisibility.Rule>();
+        for (String category : CompatMaterialVisibility.MACHINES) {
+            for (var entry : entriesFor(mheraRecipesByCategory, category)) {
+                try {
+                    processing.add(
+                            MheraDataRecipes.parseProcessing(
+                                    category, entry.getKey(), entry.getValue()));
+                } catch (IllegalArgumentException ex) {
+                    LOG.warn(
+                            "Skipping invalid {} recipe {}: {}",
+                            category,
+                            entry.getKey(),
+                            ex.getMessage());
+                }
+            }
+        }
         return new RawBundle(
-                chemical, electrolyzer, fermenter, blastFurnace, chemicalSpray, uuAmplifier);
+                chemical,
+                electrolyzer,
+                fermenter,
+                blastFurnace,
+                chemicalSpray,
+                uuAmplifier,
+                processing);
     }
 
     /**
@@ -165,6 +190,11 @@ public final class MheraRecipeLoader {
         if (bundle == null) {
             return;
         }
+        var processing =
+                CompatMaterialVisibility.resolve(
+                        filter == null ? RecipePresenceFilter.ALLOW_ALL : filter,
+                        bundle.processing(),
+                        problem -> LOG.warn("Ore processing: {}", problem));
         lastBundle = bundle;
         ChemicalReactionRecipes.applyDatapack(bundle.chemicalReactions(), filter);
         ThermalProcessRegistry.applyDatapackElectrolyzer(
@@ -180,6 +210,8 @@ public final class MheraRecipeLoader {
                 DATAPACK_OWNER,
                 WorkshopRecipeRegistry.BLAST_FURNACE,
                 toWorkshopBlastRecipes(activeBlast));
+        CompatMaterialVisibility.publish(processing);
+        WorkshopRecipeRegistry.invalidateCache();
     }
 
     /**
@@ -198,6 +230,8 @@ public final class MheraRecipeLoader {
     /** Clears datapack overlays and cached raw bundle; intended strictly for isolated tests. */
     public static synchronized void clearForTest() {
         lastBundle = null;
+        CompatMaterialVisibility.publish(
+                new CompatMaterialVisibility.Snapshot(Map.of(), Map.of(), Map.of()));
         ChemicalReactionRecipes.resetToBuiltin();
         ThermalProcessRegistry.clearDatapackForTest();
         PortableSprayRegistry.clearDatapackForTest();

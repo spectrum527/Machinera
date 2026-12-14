@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The industrial §<link;mhera:electrolyzer#overview;Electrolyzer> splits 40 mB Water at an exact 2:1 ratio into 40 mB Hydrogen and 20 mB Oxygen (pushed from the top face by default, reconfigurable via 6-face routing, carried in §<item;mhera:oxygen_cell> and §<item;mhera:oxygen_bucket>). The §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit> exchanges energy with an adjacent storage block, spending 20,000 EU to convert a §<item;mhera:water_cell> into an §<item;mhera:electrolyzed_water_cell> and returning 18,000 EU when reversed."
+          "text": "The industrial §<link;mhera:electrolyzer#overview;Electrolyzer> splits 40 mB Water at an exact 2:1 ratio into 40 mB Hydrogen and 20 mB Oxygen (pushed from the top face by default, reconfigurable via 6-face routing, carried in §<item;mhera:oxygen_cell> and §<item;mhera:oxygen_bucket>). The §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit> exchanges energy with an adjacent storage block, spending 80,000 FE to convert a §<item;mhera:water_cell> into an §<item;mhera:electrolyzed_water_cell> and returning 72,000 FE when reversed."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "§<item;mhera:electrolyzed_water_cell>",
-              "Reversible 20,000 EU / 18,000 EU chemical buffer for the §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>; empties in an Extractor"
+              "Reversible 80,000 FE / 72,000 FE chemical buffer for the §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>; empties in an Extractor"
             ]
           ]
         },

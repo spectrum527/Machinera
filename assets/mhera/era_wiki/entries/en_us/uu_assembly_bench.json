@@ -3,14 +3,13 @@
   "category": "uu_machines",
   "order": 50,
   "title": "UU Assembly Bench",
-  "summary": "Solid UU-Matter template fabricator that converts solid UU-Matter into ores and materials at 4 EU/t without scanning. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Solid UU-Matter template fabricator that converts solid UU-Matter into ores and materials at 16 FE/t without scanning.",
   "icon": "mhera:uu_assembly_bench",
   "tags": [
     "uu assembly bench",
     "uu-matter",
     "iridium ore",
-    "diamond",
-    "Voltage tier 1"
+    "diamond"
   ],
   "item_bindings": [
     "mhera:uu_assembly_bench"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_assembly_bench> is a Tier 1 template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 4 EU/t over 160 ticks (8.0 seconds, 640 EU per batch)."
+          "text": "The §<item;mhera:uu_assembly_bench> is a template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 16 FE/t over 160 ticks (8.0 seconds, 2,560 FE per batch)."
         },
         {
           "type": "table",
@@ -32,16 +31,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption and time",
-              "4 EU/t for 160 ticks (8.0 s, 640 EU per batch)"
+              "16 FE/t for 160 ticks (8.0 s, 2,560 FE per batch)"
             ],
             [
               "Internal buffer",
-              "1,600 EU"
+              "6,400 FE"
             ],
             [
               "Automation protection",

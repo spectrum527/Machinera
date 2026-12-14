@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rtg_pellet> 由 6 张致密铁板（共耗铁 54 锭）包覆 3 块 §<item;mhera:plutonium> 合成。装入 §<link;mhera:rt_generator#overview;放射性同位素温差发电机> 或 §<link;mhera:rt_heat_generator#overview;放射性同位素热源机> 的 6 个独立单格槽位后，无需燃料补给或红石控制即可永久持续产出 EU 或 HU 热能。"
+          "text": "§<item;mhera:rtg_pellet> 由 6 张致密铁板（共耗铁 54 锭）包覆 3 块 §<item;mhera:plutonium> 合成。装入 §<link;mhera:rt_generator#overview;放射性同位素温差发电机> 或 §<link;mhera:rt_heat_generator#overview;放射性同位素热源机> 的 6 个独立单格槽位后，无需燃料补给或红石控制即可永久持续产出 FE 或 HU 热能。"
         },
         {
           "type": "table",
@@ -36,32 +36,32 @@
           "rows": [
             [
               "1 枚",
-              "1 EU/t",
+              "4 FE/t",
               "2 HU/t"
             ],
             [
               "2 枚",
-              "2 EU/t",
+              "8 FE/t",
               "4 HU/t"
             ],
             [
               "3 枚",
-              "4 EU/t",
+              "16 FE/t",
               "10 HU/t"
             ],
             [
               "4 枚",
-              "8 EU/t",
+              "32 FE/t",
               "20 HU/t"
             ],
             [
               "5 枚",
-              "16 EU/t",
+              "64 FE/t",
               "30 HU/t"
             ],
             [
               "6 枚（满载）",
-              "32 EU/t",
+              "128 FE/t",
               "40 HU/t"
             ]
           ]

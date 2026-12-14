@@ -65,7 +65,7 @@ final class WorkshopKinetic {
 
     private static boolean convert(WorkshopNode node, ServerLevel level, Direction facing) {
         var pos = node.getBlockPos().relative(facing);
-        int room = (int) ((node.kind.capacity - node.energy) * 4);
+        int room = (int) (node.kind.capacity - node.energy);
         if (room <= 0
                 || !level.hasChunkAt(pos)
                 || !(level.getBlockEntity(pos) instanceof WorldKineticSource input)) {
@@ -78,7 +78,7 @@ final class WorkshopKinetic {
         if (obtained <= 0) {
             return false;
         }
-        node.energy += obtained * 0.25;
+        node.energy += obtained;
         node.setChanged();
         return true;
     }
@@ -127,8 +127,8 @@ final class WorkshopKinetic {
 
     private static int motor(WorkshopNode node, int maximum) {
         int motors = node.inventory.installedComponents("mhera:electric_motor");
-        int provided = Math.min(maximum, Math.min((int) (node.energy * 4), motors * 100));
-        node.energy -= provided * 0.25;
+        int provided = Math.min(maximum, Math.min((int) node.energy, motors * 100));
+        node.energy -= provided;
         return provided;
     }
 
@@ -233,16 +233,19 @@ final class WorkshopKinetic {
 
     private static int stirling(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
         String hotWater = "mhera:hot_water";
-        if (maximum < 12 || node.inlet.amount <= 0 || node.outlet.fill(hotWater, 1, true) != 1) {
+        if (maximum < 13 || node.inlet.amount <= 0 || node.outlet.fill(hotWater, 1, true) != 1) {
             return 0;
         }
-        int heat = WorkshopDevices.neighboringHeat(node, level, side.getOpposite(), 3);
-        if (heat < 3) {
+        node.heat +=
+                WorkshopDevices.neighboringHeat(node, level, side.getOpposite(), 6 - node.heat);
+        if (node.heat < 6) {
+            node.setChanged();
             return 0;
         }
         node.inlet.drain(1, false);
         node.outlet.fill(hotWater, 1, false);
-        return 12;
+        node.heat -= 6;
+        return 13;
     }
 
     private static int turbine(WorkshopNode node, ServerLevel level, Direction side, int maximum) {

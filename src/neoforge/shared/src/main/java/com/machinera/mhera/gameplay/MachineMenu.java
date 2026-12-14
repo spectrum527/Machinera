@@ -63,6 +63,9 @@ public final class MachineMenu extends DeviceAccessMenu {
                     new Slot(container, i, position.x(), position.y()) {
                         @Override
                         public boolean mayPlace(ItemStack stack) {
+                            if (role == SlotRole.UPGRADE && kind == MachineKind.GENERATOR)
+                                return com.machinera.mhera.world.MachineAutomation.id(stack)
+                                        .equals("mhera:transformer_upgrade");
                             if (role == SlotRole.UPGRADE)
                                 return com.machinera.mhera.world.MachineAutomation
                                         .isProcessingUpgrade(stack);
@@ -72,6 +75,7 @@ public final class MachineMenu extends DeviceAccessMenu {
 
                         @Override
                         public int getMaxStackSize(ItemStack stack) {
+                            if (role == SlotRole.UPGRADE && kind == MachineKind.GENERATOR) return 4;
                             return role == SlotRole.CHARGE || role == SlotRole.DISCHARGE
                                     ? Math.min(
                                             super.getMaxStackSize(stack),

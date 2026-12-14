@@ -28,6 +28,12 @@ import net.minecraft.world.item.ItemStack;
 public final class MheraEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
+        // EMI reconstructs this registry on reload. Evaluate the live tag snapshot in the filter.
+        registry.removeEmiStacks(
+                stack ->
+                        stack.getId() != null
+                                && !com.machinera.mhera.content.CompatMaterialVisibility.current()
+                                        .visible(stack.getId().toString()));
         var all = MheraRecipeCatalog.buildAll();
         for (var spec : MheraRecipeCatalog.CATEGORIES) {
             var category = createCategory(spec);

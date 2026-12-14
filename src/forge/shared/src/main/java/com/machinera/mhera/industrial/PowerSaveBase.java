@@ -28,19 +28,20 @@ abstract class PowerSaveBase extends BlockEntity {
         for (int slot = 0; slot < stacks.size(); slot++)
             stacks.set(slot, node.inventory.getItem(slot));
         ContainerHelper.saveAllItems(tag, stacks);
-        tag.putDouble("eu", node.storedEu());
+        tag.putLong("fe", (long) node.storedEu());
         tag.putDouble("water_fraction", node.waterFraction);
         tag.putInt("fuel", node.fuel);
         tag.putInt("millibuckets", node.liquid);
         tag.putInt("mode", node.powerMode());
+        if (node.refundFe > 0) tag.putLong("refund_fe", node.refundFe);
         tag.putLong("transfer_cooldown", node.cooldownUntil);
         tag.putInt("chambers", node.chambers);
         tag.putInt("coolant", node.coolant);
         tag.putInt("hot_coolant", node.hotCoolant);
         if (node.owner != null) tag.putString("trade_owner", node.owner.toString());
-        tag.putInt("offer_eu", node.saleSize);
+        tag.putInt("offer_fe", node.saleSize);
         tag.putInt("trades", node.trades);
-        tag.putDouble("credit", node.credit);
+        tag.putLong("credit_fe", (long) node.credit);
         if (node.target != null) {
             tag.putBoolean("linked", true);
             tag.putLong("peer", node.target.asLong());
@@ -57,7 +58,8 @@ abstract class PowerSaveBase extends BlockEntity {
         ContainerHelper.loadAllItems(tag, stacks);
         for (int slot = 0; slot < stacks.size(); slot++)
             node.inventory.setItem(slot, stacks.get(slot));
-        node.loadPower(nonNegative(tag.getDouble("eu")), Math.max(0, tag.getInt("mode")));
+        node.refundFe = Math.max(0, tag.getLong("refund_fe"));
+        node.loadPower(nonNegative(tag.getLong("fe")), Math.max(0, tag.getInt("mode")));
         node.waterFraction = nonNegative(tag.getDouble("water_fraction"));
         node.fuel = Math.max(0, tag.getInt("fuel"));
         node.liquid = Math.max(0, tag.getInt("millibuckets"));
@@ -66,9 +68,9 @@ abstract class PowerSaveBase extends BlockEntity {
         node.hotCoolant =
                 Math.min(ReactorVessel.TANK_CAPACITY, Math.max(0, tag.getInt("hot_coolant")));
         node.owner = parseUuid(tag.getString("trade_owner"));
-        node.saleSize = tag.contains("offer_eu") ? Math.max(1, tag.getInt("offer_eu")) : 1000;
+        node.saleSize = tag.contains("offer_fe") ? Math.max(1, tag.getInt("offer_fe")) : 4000;
         node.trades = tag.getInt("trades");
-        node.credit = nonNegative(tag.getDouble("credit"));
+        node.credit = nonNegative(tag.getLong("credit_fe"));
         node.target = tag.getBoolean("linked") ? BlockPos.of(tag.getLong("peer")) : null;
         node.cooldownUntil = tag.getLong("transfer_cooldown");
         node.reactor.restore(
@@ -88,20 +90,14 @@ abstract class PowerSaveBase extends BlockEntity {
         }
     }
 
-    private LazyOptional<AdapterPort> energyPort;
     private final MachinePortCache automation = new MachinePortCache(this);
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
+        if (!isRemoved() && cap == ForgeCapabilities.ENERGY) return automation.energy(side).cast();
         if (!isRemoved()) {
             var node = (PowerNode) this;
-            if (cap == ForgeCapabilities.ENERGY && node.adapter != null) {
-                var port = node.fePort(side);
-                if (port == null) return LazyOptional.empty();
-                if (energyPort == null) energyPort = LazyOptional.of(() -> port);
-                return energyPort.cast();
-            }
-            if (cap == ForgeCapabilities.ITEM_HANDLER && node.adapter == null)
+            if (cap == ForgeCapabilities.ITEM_HANDLER)
                 return automation
                         .item(
                                 side,
@@ -118,11 +114,6 @@ abstract class PowerSaveBase extends BlockEntity {
     /** Refreshes listeners for automation and energy on this device. */
     public void invalidateMachinePorts() {
         automation.invalidate();
-        if (energyPort != null) {
-            var previous = energyPort;
-            energyPort = null;
-            previous.invalidate();
-        }
     }
 
     @Override

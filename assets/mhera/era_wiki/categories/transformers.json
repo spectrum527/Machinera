@@ -4,7 +4,7 @@
   "order": 20,
   "icon": "mhera:lv_transformer",
   "title": {
-    "zh_cn": "变压器",
-    "en_us": "Transformers"
+    "zh_cn": "分流合流器",
+    "en_us": "Power splitters and mergers"
   }
 }

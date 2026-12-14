@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 50,
   "title": "Extractor",
-  "summary": "Extraction processor that yields 3 Rubber per Sticky Resin at 2 EU/t over 300 ticks. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Extraction processor that yields 3 Rubber per Sticky Resin at 8 FE/t over 300 ticks.",
   "icon": "mhera:extractor",
   "tags": [
     "extractor",
     "rubber",
-    "sticky resin",
-    "Voltage tier 1"
+    "sticky resin"
   ],
   "item_bindings": [
     "mhera:extractor"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:extractor> is a Tier 1 material extraction machine. Its primary early-game role is converting 1 §<item;mhera:resin> into 3 §<item;mhera:rubber>, tripling the output of furnace smelting, while also extracting 1 §<item;mhera:rubber> from §<item;mhera:rubber_log> or §<item;mhera:rubber_sapling>."
+          "text": "The §<item;mhera:extractor> is a material extraction machine. Its primary early-game role is converting 1 §<item;mhera:resin> into 3 §<item;mhera:rubber>, tripling the output of furnace smelting, while also extracting 1 §<item;mhera:rubber> from §<item;mhera:rubber_log> or §<item;mhera:rubber_sapling>."
         },
         {
           "type": "table",
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption",
-              "2 EU/t"
+              "8 FE/t"
             ],
             [
               "Base duration",
-              "300 ticks (15.0 s, 600 EU per operation)"
+              "300 ticks (15.0 s, 2,400 FE per operation)"
             ],
             [
               "Internal buffer",
-              "1,200 EU (600 EU reserve + 600 EU cycle)"
+              "4,800 FE (2,400 FE reserve + 2,400 FE cycle)"
             ],
             [
               "Inventory slots",
@@ -79,11 +78,12 @@
               "count": 3
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extract"
+          "progress_style": "extract",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

@@ -37,7 +37,7 @@ public final class GeneratorNbtTests {
     private static CompoundTag fields(Tag ticks, Tag eu) {
         var body = new CompoundTag();
         if (ticks != null) body.put("fuel_ticks", ticks);
-        if (eu != null) body.put("stored_energy", eu);
+        if (eu != null) body.put("fe", eu);
         return body;
     }
 
@@ -58,12 +58,12 @@ public final class GeneratorNbtTests {
     @GameTest(template = "smoke")
     public static void generatorNewState(GameTestHelper test) {
         var machine = probe();
-        machine.load(nativeTag(fields(IntTag.valueOf(17), DoubleTag.valueOf(42.5))));
+        machine.load(nativeTag(fields(IntTag.valueOf(17), DoubleTag.valueOf(170))));
         machine.load(new CompoundTag());
         require(machine.savedState().equals(new FuelGenerator.Snapshot(0, 0)), "new snapshot");
         var saved = machine.saveWithFullMetadata().getCompound("generator");
         require(IntTag.valueOf(0).equals(saved.get("fuel_ticks")), "new integer fuel");
-        require(DoubleTag.valueOf(0).equals(saved.get("stored_energy")), "new double EU");
+        require(LongTag.valueOf(0).equals(saved.get("fe")), "new long FE");
         test.succeed();
     }
 
@@ -71,21 +71,21 @@ public final class GeneratorNbtTests {
     @GameTest(template = "smoke")
     public static void generatorFractionalNbt(GameTestHelper test) throws IOException {
         var source = probe();
-        source.load(nativeTag(fields(IntTag.valueOf(123), DoubleTag.valueOf(1200.5))));
+        source.load(nativeTag(fields(IntTag.valueOf(123), LongTag.valueOf(4802))));
         var file = new File("generator-fractional.nbt");
         NbtIo.writeCompressed(source.saveWithFullMetadata(), file);
         var data = NbtIo.readCompressed(file);
         var saved = data.getCompound("generator");
         require(IntTag.valueOf(123).equals(saved.get("fuel_ticks")), "integer fuel tag");
-        require(DoubleTag.valueOf(1200.5).equals(saved.get("stored_energy")), "fractional EU tag");
+        require(LongTag.valueOf(4802).equals(saved.get("fe")), "whole FE tag");
         var target = probe();
         target.load(data);
         require(
-                target.savedState().equals(new FuelGenerator.Snapshot(123, 1200.5)),
+                target.savedState().equals(new FuelGenerator.Snapshot(123, 4802)),
                 "binary NBT reload");
-        target.load(nativeTag(fields(IntTag.valueOf(Integer.MAX_VALUE), DoubleTag.valueOf(4000))));
+        target.load(nativeTag(fields(IntTag.valueOf(Integer.MAX_VALUE), DoubleTag.valueOf(16000))));
         require(
-                target.savedState().equals(new FuelGenerator.Snapshot(Integer.MAX_VALUE, 4000)),
+                target.savedState().equals(new FuelGenerator.Snapshot(Integer.MAX_VALUE, 16000)),
                 "upper limits");
         target.load(nativeTag(fields(IntTag.valueOf(0), DoubleTag.valueOf(-0.0))));
         require(target.savedState().storedEnergy() == 0, "negative zero");
@@ -114,13 +114,14 @@ public final class GeneratorNbtTests {
                         new Bad("overflow", fields(LongTag.valueOf(2147483648L), ten)),
                         new Bad("nan-ticks", fields(DoubleTag.valueOf(Double.NaN), ten)),
                         new Bad("negative-eu", fields(one, DoubleTag.valueOf(-0.01))),
-                        new Bad("over-capacity", fields(one, DoubleTag.valueOf(4000.01))),
+                        new Bad("fractional-fe", fields(one, DoubleTag.valueOf(0.5))),
+                        new Bad("over-capacity", fields(one, DoubleTag.valueOf(16001))),
                         new Bad("nan-eu", fields(one, DoubleTag.valueOf(Double.NaN))),
                         new Bad(
                                 "infinite-eu",
                                 fields(one, DoubleTag.valueOf(Double.POSITIVE_INFINITY))));
         var machine = probe();
-        machine.load(nativeTag(fields(IntTag.valueOf(17), DoubleTag.valueOf(42.5))));
+        machine.load(nativeTag(fields(IntTag.valueOf(17), DoubleTag.valueOf(170))));
         var previous = machine.savedState();
         var rejected = new ArrayList<String>();
         for (var sample : cases) {

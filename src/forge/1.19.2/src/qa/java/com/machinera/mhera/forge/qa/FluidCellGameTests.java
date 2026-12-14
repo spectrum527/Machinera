@@ -168,12 +168,12 @@ public final class FluidCellGameTests {
         var state = node.saveWithoutMetadata();
         state.putInt("mhera_mode", mode);
         node.load(state);
-        node.receive(400);
+        node.receive(1600);
     }
 
     private static void charge(net.minecraft.world.level.block.entity.BlockEntity machine) {
         var tag = machine.saveWithoutMetadata();
-        tag.putDouble("mhera_energy", 600);
+        tag.putLong("fe", 2_400L);
         machine.load(tag);
     }
 
@@ -208,7 +208,7 @@ public final class FluidCellGameTests {
                             "Idle unpowered washer must fill eight whole cells and retain ninth");
                     menu.getSlot(0).set(stack("crushed_copper"));
                     state = washer.saveWithoutMetadata();
-                    state.putDouble("mhera_energy", 16000);
+                    state.putLong("fe", 64_000L);
                     washer.load(state);
                 });
         helper.runAfterDelay(
@@ -253,7 +253,7 @@ public final class FluidCellGameTests {
         menu.getSlot(0).set(crushed);
         menu.getSlot(6).set(stack("water_cell"));
         var initial = washer.saveWithoutMetadata();
-        initial.putDouble("mhera_energy", 16000);
+        initial.putLong("fe", 64_000L);
         washer.load(initial);
         int[] batches = {0};
         int[] dryTicks = {0};
@@ -294,7 +294,7 @@ public final class FluidCellGameTests {
                         // Here accelerate progress only; every completion is still a native machine
                         // tick.
                         state.putInt("mhera_progress", 499);
-                        state.putDouble("mhera_energy", 16000);
+                        state.putLong("fe", 64_000L);
                         washer.load(state);
                     }
                 });
@@ -311,7 +311,7 @@ public final class FluidCellGameTests {
         menu.getSlot(0).set(stack("crushed_copper"));
         menu.getSlot(6).set(stack("lava_cell"));
         var state = washer.saveWithoutMetadata();
-        state.putDouble("mhera_energy", 16000);
+        state.putLong("fe", 64_000L);
         washer.load(state);
         helper.runAfterDelay(
                 5,
@@ -394,7 +394,7 @@ public final class FluidCellGameTests {
                             "Geothermal consumed wrong liquid");
                     check(
                             helper,
-                            generator.saveWithoutMetadata().getDouble("eu") == 0,
+                            generator.saveWithoutMetadata().getLong("fe") == 0,
                             "Wrong liquid generated energy");
                     menu.getSlot(0).set(stack("lava_cell"));
                     menu.getSlot(1).set(new ItemStack(Items.STONE, 64));
@@ -426,7 +426,7 @@ public final class FluidCellGameTests {
                             "Lava cell shell was not returned");
                     check(
                             helper,
-                            state.getDouble("eu") > 0 && state.getInt("millibuckets") > 0,
+                            state.getLong("fe") > 0 && state.getInt("millibuckets") > 0,
                             "Lava cell did not generate electricity");
                     helper.succeed();
                 });
@@ -451,7 +451,7 @@ public final class FluidCellGameTests {
                 "Pipe filled 7001 mB");
         menu.getSlot(0).set(stack("lava_cell"));
         var saved = generator.saveWithoutMetadata();
-        saved.putDouble("eu", 2400);
+        saved.putLong("fe", 9_600L);
         generator.load(saved);
         helper.runAfterDelay(
                 5,
@@ -459,7 +459,7 @@ public final class FluidCellGameTests {
                     var state = generator.saveWithoutMetadata();
                     check(
                             helper,
-                            state.getDouble("eu") == 2400
+                            state.getLong("fe") == 9600
                                     && state.getInt("millibuckets") == 7001
                                     && menu.getSlot(0).getItem().is(stack("lava_cell").getItem())
                                     && menu.getSlot(1).getItem().isEmpty(),
@@ -479,7 +479,7 @@ public final class FluidCellGameTests {
                     var state = generator.saveWithoutMetadata();
                     check(
                             helper,
-                            state.getDouble("eu") == 2400
+                            state.getLong("fe") == 9600
                                     && state.getInt("millibuckets") == 8000
                                     && menu.getSlot(0).getItem().isEmpty()
                                     && menu.getSlot(1).getItem().is(stack("fluid_cell").getItem()),
@@ -512,7 +512,7 @@ public final class FluidCellGameTests {
                                             .isEmpty()
                                     && state.getInt("millibuckets") > 0
                                     && state.getInt("millibuckets") < 250
-                                    && state.getDouble("eu") > 0,
+                                    && state.getLong("fe") > 0,
                             "250 mB cell generated and returned the empty universal cell");
                     helper.succeed();
                 });
@@ -552,7 +552,7 @@ public final class FluidCellGameTests {
                                             > 1000
                                     && state.getCompound("mhera_input_fluid").getInt("Amount")
                                             < 2000
-                                    && state.getDouble("mhera_energy") > 0,
+                                    && state.getLong("fe") > 0,
                             "Both liters were filled and biogas was consumed");
                     helper.succeed();
                 });
@@ -779,7 +779,7 @@ public final class FluidCellGameTests {
         menu.getSlot(6).set(stack("water_cell"));
         menu.getSlot(0).set(stack("crushed_copper"));
         var initial = washer.saveWithoutMetadata();
-        initial.putDouble("mhera_energy", 16000);
+        initial.putLong("fe", 64_000L);
         washer.load(initial);
         helper.runAfterDelay(
                 5,
@@ -831,7 +831,7 @@ public final class FluidCellGameTests {
                 "Bottler starts with 7751 mB");
         menu.getSlot(1).set(filledCell(new FluidStack(Fluids.WATER, 250)));
         var initial = bottler.saveWithoutMetadata();
-        initial.putDouble("mhera_energy", 400);
+        initial.putLong("fe", 1_600L);
         bottler.load(initial);
         helper.runAfterDelay(
                 10,
@@ -1017,7 +1017,7 @@ public final class FluidCellGameTests {
                 port.fill(new FluidStack(biogas, 9000), FluidAction.EXECUTE) == 9000,
                 "Native pipe filled nine liters of biogas");
         var state = generator.saveWithoutMetadata();
-        state.putDouble("mhera_energy", 16000);
+        state.putLong("fe", 64_000L);
         generator.load(state);
         menu.getSlot(0).set(filledCell(new FluidStack(biogas, 1000)));
         helper.runAfterDelay(
@@ -1026,7 +1026,7 @@ public final class FluidCellGameTests {
                     var current = generator.saveWithoutMetadata();
                     check(
                             helper,
-                            current.getDouble("mhera_energy") == 16000
+                            current.getLong("fe") == 64_000
                                     && current.getCompound("mhera_input_fluid").getInt("Amount")
                                             == 10000
                                     && menu.getSlot(0).getItem().isEmpty()

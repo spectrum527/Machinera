@@ -1,7 +1,6 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.gui.AuthoredScreen;
-import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.gui.PanelCanvas;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -27,19 +26,12 @@ final class PowerScreen extends AuthoredScreen<PowerMenu> {
 
     @Override
     protected Component tooltipAt(int x, int y) {
-        if (menu.kind.adapterTier > 0) return AdapterPanel.tooltip(menu, x, y);
         return PowerPanel.creativeTooltip(menu, x, y);
     }
 
     @Override
     protected int actionAt(int x, int y, int button) {
         if (button != 0) return -1;
-        if (menu.kind.adapterTier > 0) {
-            int mode = AdapterPanel.buttonAt(x, y);
-            if (mode < 0 || !DeviceAccessMenu.accessEditable(menu.accessData())) return -1;
-            clickSound();
-            return mode;
-        }
         if (menu.kind == PowerKind.CREATIVE_GENERATOR) {
             int tier = PowerPanel.creativeTierAt(x, y);
             if (tier >= 0) {

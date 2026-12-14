@@ -67,6 +67,10 @@ final class ChemicalPoolNative {
                 RegisterCapabilitiesEvent.class,
                 event -> {
                     event.registerBlockEntity(
+                            Capabilities.EnergyStorage.BLOCK,
+                            ChemicalPoolPlatform.type(),
+                            MachinePorts::energy);
+                    event.registerBlockEntity(
                             Capabilities.ItemHandler.BLOCK,
                             ChemicalPoolPlatform.type(),
                             (node, side) ->
@@ -94,12 +98,18 @@ final class ChemicalPoolNative {
                 event -> event.enqueueWork(ChemicalPoolNative::preloadBundledRecipes));
         gameBus.addListener(
                 AddReloadListenerEvent.class,
-                event ->
-                        event.addListener(
-                                (ResourceManagerReloadListener) ChemicalPoolNative::reloadRecipes));
+                event -> {
+                    OreSmelting.prepare(event.getServerResources().getRecipeManager());
+                    event.addListener(
+                            (ResourceManagerReloadListener) ChemicalPoolNative::reloadRecipes);
+                });
         gameBus.addListener(
                 TagsUpdatedEvent.class,
-                event -> MheraRecipeLoader.reapplyFilter(livePresenceFilter()));
+                event -> {
+                    MheraRecipeLoader.reapplyFilter(livePresenceFilter());
+                    if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
+                        OreSmelting.bind();
+                });
     }
 
     private static void preloadBundledRecipes() {
@@ -199,6 +209,16 @@ final class ChemicalPoolNative {
                 if (key == null) return false;
                 var fluid = BuiltInRegistries.FLUID.getOptional(key).orElse(null);
                 return fluid != null && fluid != Fluids.EMPTY;
+            }
+
+            @Override
+            public java.util.List<String> itemTagMembers(String tagName) {
+                var loc = ResourceLocation.tryParse(tagName);
+                if (loc == null) return java.util.List.of();
+                return BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, loc)).stream()
+                        .flatMap(set -> set.stream())
+                        .map(holder -> BuiltInRegistries.ITEM.getKey(holder.value()).toString())
+                        .toList();
             }
 
             @Override

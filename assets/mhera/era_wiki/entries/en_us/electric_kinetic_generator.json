@@ -3,13 +3,12 @@
   "category": "kinetic_generators",
   "order": 60,
   "title": "Electric Motor",
-  "summary": "Electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays. Voltage tier 4, max voltage 2048 EU/p.",
+  "summary": "Electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays.",
   "icon": "mhera:electric_kinetic_generator",
   "tags": [
     "electric_kinetic_generator",
     "electric_motor",
-    "ku",
-    "Voltage tier 4"
+    "ku"
   ],
   "item_bindings": [
     "mhera:electric_kinetic_generator"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_kinetic_generator> block converts EU into Kinetic Units (KU) on demand out its front shaft face. It houses 10 component bays for §<link;mhera:electric_motor#overview;Electric Motor> items and draws zero EU while idle."
+          "text": "The §<item;mhera:electric_kinetic_generator> block converts FE into Kinetic Units (KU) on demand out its front shaft face. It houses 10 component bays for §<link;mhera:electric_motor#overview;Electric Motor> items and draws zero FE while idle."
         },
         {
           "type": "table",
@@ -31,16 +30,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 4, max voltage 2048 EU/p, input on all six faces"
+              "FE connection",
+              "FE, input on all six faces"
             ],
             [
               "Internal buffer",
-              "10,000 EU (includes 1 Tier 4 battery discharge slot)"
+              "40,000 FE (includes 1 battery discharge slot)"
             ],
             [
               "Conversion and scaling",
-              "1 EU = 4 KU; 100 KU/t per installed Electric Motor item (up to 1,000 KU/t at 250 EU/t with 10 motors)"
+              "1 FE = 1 KU; 100 KU/t per installed Electric Motor item (up to 1,000 KU/t at 1,000 FE/t with 10 motors)"
             ]
           ]
         }

@@ -255,8 +255,9 @@ public final class ChemicalReactionRecipes {
             requiredMods.add(singleMod);
         }
         int duration = intField(top, "duration", 100);
-        int energyPerTick =
-                intField(top, "energy_per_tick", ChemicalPoolLogic.BASE_ENERGY_PER_TICK);
+        if (top.contains("\"energy_per_tick\""))
+            throw new IllegalArgumentException("Legacy or mixed power units in " + id);
+        int energyPerTick = intField(top, "fe_per_tick", ChemicalPoolLogic.BASE_ENERGY_PER_TICK);
         HeatTier heatTier = HeatTier.byId(stringField(top, "heat_tier"));
         return new ChemicalReactionRecipe(
                 id,

@@ -40,7 +40,7 @@ public final class WaterNaturalChecks {
     private ServerPlayer player;
     private int stage;
     private int stageTicks;
-    private double previousEu;
+    private double previousFe;
 
     public WaterNaturalChecks(
             Function<String, Block> block,
@@ -162,14 +162,14 @@ public final class WaterNaturalChecks {
                 }
                 check.accept(
                         isolated() ? "closed-basin-low-output" : "natural-water-high-output", true);
-                previousEu = totalEu(level);
+                previousFe = totalFe(level);
                 next();
             }
             case 3 -> {
                 int target = isolated() ? 4 : expected;
                 check.accept(
-                        "ku-eu-exact-one-tick",
-                        Math.abs(totalEu(level) - previousEu - target / 4.0) < 0.0001);
+                        "ku-fe-exact-one-tick",
+                        Math.abs(totalFe(level) - previousFe - target) < 0.0001);
                 if (!isolated()) return true;
                 setGate(level, 0, true);
                 next();
@@ -177,13 +177,13 @@ public final class WaterNaturalChecks {
             case 4 -> {
                 if (!waitFor(level, expected)) break;
                 check.accept("open-first-gate-reaches-natural-water", true);
-                previousEu = totalEu(level);
+                previousFe = totalFe(level);
                 next();
             }
             case 5 -> {
                 check.accept(
-                        "open-gate-eu-conversion",
-                        Math.abs(totalEu(level) - previousEu - expected / 4.0) < 0.0001);
+                        "open-gate-fe-conversion",
+                        Math.abs(totalFe(level) - previousFe - expected) < 0.0001);
                 if (phase.equals("waterCanal")) setGate(level, 1, true);
                 next();
             }
@@ -274,7 +274,7 @@ public final class WaterNaturalChecks {
         return menu;
     }
 
-    private double totalEu(ServerLevel level) {
+    private double totalFe(ServerLevel level) {
         return ((EuBuffer) level.getBlockEntity(battery)).bufferedEu().stored()
                 + ((EuBuffer) node(level, converter)).bufferedEu().stored();
     }

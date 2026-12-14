@@ -16,7 +16,7 @@ final class AccessPanel {
     private static final int ENTRY_HEIGHT = 20;
     private static final int GEAR_SIZE = 16;
     private static final int ROW_HEIGHT = 22;
-    private static final int FIRST_ROW = 38;
+    private static final int FIRST_ROW = 61;
     private static final int TEXT = 0xff263340;
     private static final String KEY = "gui.mhera.access.";
     private static final String[] FACES = {"up", "down", "left", "right", "front", "back"};
@@ -39,6 +39,7 @@ final class AccessPanel {
     private int width;
     private int height;
     private int lastState = -1;
+    private int lastChannel = -1;
 
     AccessPanel(DeviceAccessMenu menu, IntConsumer publish) {
         this.menu = menu;
@@ -79,7 +80,7 @@ final class AccessPanel {
             lastState = -1;
         }
         int state = menu.accessData();
-        if (open && lastState != state) rebuild(state);
+        if (open && (lastState != state || lastChannel != menu.accessChannel())) rebuild(state);
     }
 
     private void open() {
@@ -105,20 +106,39 @@ final class AccessPanel {
     private void rebuild(int state) {
         choices.clear();
         lastState = state;
+        lastChannel = menu.accessChannel();
         width = Math.min(246, screenWidth - 8);
-        int maxRows = Math.max(1, (screenHeight - 72) / ROW_HEIGHT);
+        int maxRows = Math.max(1, (screenHeight - FIRST_ROW - 38) / ROW_HEIGHT);
         rows = Math.min(screenWidth < 360 || screenHeight < 260 ? 3 : 6, maxRows);
         height = FIRST_ROW + rows * ROW_HEIGHT + 30;
         left = (screenWidth - width) / 2;
         top = (screenHeight - height) / 2;
         page = Math.min(page, (FACES.length - 1) / rows);
         boolean editable = DeviceAccessMenu.accessEditable(state);
+        int channelWidth = (width - 18) / 3;
+        for (int index = 0; index < 3; index++) {
+            int choice = index;
+            var label = message("channel." + choice);
+            button(
+                    left + 8 + choice * channelWidth,
+                    top + 36,
+                    channelWidth - 2,
+                    choice == lastChannel
+                            ? Component.literal("[")
+                                    .append(label)
+                                    .append("]")
+                                    .withStyle(ChatFormatting.YELLOW)
+                            : label,
+                    () -> publish.accept(DeviceAccessMenu.channelButton(choice)),
+                    true);
+        }
         int optionWidth = Math.max(19, Math.min(38, (width - 66) / MODES.length));
         int optionStart = left + width - 8 - MODES.length * (optionWidth + 2);
         for (int row = 0; row < rows && row + page * rows < FACES.length; row++) {
             int face = row + page * rows;
             int y = top + FIRST_ROW + row * ROW_HEIGHT;
-            for (int mode = 0; mode < MODES.length; mode++) {
+            for (int column = 0; column < MODES.length; column++) {
+                int mode = (-column) & 3;
                 Component caption = message("mode." + MODES[mode]);
                 if (DeviceAccessMenu.accessMode(state, face) == mode) {
                     caption =
@@ -129,7 +149,7 @@ final class AccessPanel {
                 }
                 int assignment = DeviceAccessMenu.accessButton(face, mode);
                 button(
-                        optionStart + mode * (optionWidth + 2),
+                        optionStart + column * (optionWidth + 2),
                         y,
                         optionWidth,
                         caption,

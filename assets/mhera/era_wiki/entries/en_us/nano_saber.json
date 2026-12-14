@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 130,
   "title": "Nano Saber",
-  "summary": "Tier 3 toggleable melee weapon holding 160,000 EU that grants +20 attack damage while active.",
+  "summary": "toggleable melee weapon holding 640,000 FE that grants +20 attack damage while active.",
   "icon": "mhera:nano_saber",
   "tags": [
     "nano saber",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:nano_saber> is a Tier 3 energy weapon with a 160,000 EU buffer. Right-clicking toggles the blade on or off; while active with at least 400 EU stored, its main-hand attack damage modifier rises from +4 to +20 (21 total base damage)."
+          "text": "The §<item;mhera:nano_saber> is a energy weapon with a 640,000 FE buffer. Right-clicking toggles the blade on or off; while active with at least 1,600 FE stored, its main-hand attack damage modifier rises from +4 to +20 (21 total base damage)."
         },
         {
           "type": "table",
@@ -31,23 +31,23 @@
           "rows": [
             [
               "Energy capacity",
-              "160,000 EU"
+              "640,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 3 / 500 EU/t"
+              "Charging rate",
+              "2,000 FE/t"
             ],
             [
-              "Minimum EU to activate",
-              "16 EU"
+              "Minimum FE to activate",
+              "64 FE"
             ],
             [
               "Active idle drain",
-              "64 EU every 16 ticks (4 EU/t)"
+              "256 FE every 16 ticks (16 FE/t)"
             ],
             [
               "Cost per player attack hit",
-              "400 EU"
+              "1,600 FE"
             ],
             [
               "Attack damage modifier",
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "An active blade drains 64 EU every 16 ticks anywhere in the player's inventory, so turn it off between fights.",
-            "Automatically powers down when stored EU drops below the idle or strike cost."
+            "An active blade drains 256 FE every 16 ticks anywhere in the player's inventory, so turn it off between fights.",
+            "Automatically powers down when stored FE drops below the idle or strike cost."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 170,
   "title": "UU-Matter",
-  "summary": "Universal precursor generated at 1,000,000 EU per unit (~166,667 EU with Scrap) in both solid form for the UU Assembly Bench and fluid form for the Replicator.",
+  "summary": "Universal precursor generated at 4,000,000 FE per unit (~666,667 FE with Scrap) in both solid form for the UU Assembly Bench and fluid form for the Replicator.",
   "icon": "mhera:uu_matter",
   "tags": [
     "uu-matter",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "UU-Matter exists in both fluid and solid item forms. The fluid §<link;mhera:matter_generator#overview;Matter Fabricator> produces 1 mB of fluid UU-Matter (stored in §<item;mhera:uu_matter_cell> or §<item;mhera:uu_matter_bucket>) per 1,000,000 EU for the §<link;mhera:replicator#overview;Replicator>, whereas classic Mass Fabricators output solid §<item;mhera:uu_matter> items used in the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench>."
+          "text": "UU-Matter exists in both fluid and solid item forms. The fluid §<link;mhera:matter_generator#overview;Matter Fabricator> produces 1 mB of fluid UU-Matter (stored in §<item;mhera:uu_matter_cell> or §<item;mhera:uu_matter_bucket>) per 4,000,000 FE for the §<link;mhera:replicator#overview;Replicator>, whereas classic Mass Fabricators output solid §<item;mhera:uu_matter> items used in the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench>."
         },
         {
           "type": "table",

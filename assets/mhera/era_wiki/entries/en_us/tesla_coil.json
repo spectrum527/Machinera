@@ -3,13 +3,12 @@
   "category": "world_machines",
   "order": 70,
   "title": "Tesla Coil",
-  "summary": "Redstone-triggered defense coil that shocks living entities within 4 blocks every 20 ticks for up to 8 damage (3,200 EU). Voltage tier 2, max voltage 128 EU/p.",
+  "summary": "Redstone-triggered defense coil that shocks living entities within 4 blocks every 20 ticks for up to 8 damage (12,800 FE).",
   "icon": "mhera:tesla_coil",
   "tags": [
     "tesla coil",
     "defense",
-    "shock",
-    "Voltage tier 2"
+    "shock"
   ],
   "item_bindings": [
     "mhera:tesla_coil"
@@ -21,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:tesla_coil> is a Tier 2 perimeter defense device with a 10,000 EU internal buffer. While powered by a neighbor redstone signal and holding at least 400 EU, it discharges once every 20 ticks (1.0 second) into a living entity inside a 9x9x9 box (4 blocks in each axis)."
+          "text": "The §<item;mhera:tesla_coil> is a perimeter defense device with a 40,000 FE internal buffer. While powered by a neighbor redstone signal and holding at least 1,600 FE, it discharges once every 20 ticks (1.0 second) into a living entity inside a 9x9x9 box (4 blocks in each axis)."
         },
         {
           "type": "table",
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "Voltage and buffer",
-              "Voltage tier 2, max voltage 128 EU/p, 10,000 EU buffer"
+              "Power and storage",
+              "FE, 40,000 FE buffer"
             ],
             [
               "Activation",
-              "Requires an active redstone signal and at least 400 EU"
+              "Requires an active redstone signal and at least 1,600 FE"
             ],
             [
               "Discharge interval and area",
               "1 target every 20 ticks (1.0 s) within ±4 blocks (9x9x9)"
             ],
             [
-              "Damage and EU cost",
-              "1 damage per 400 EU stored, capped at 8 damage (4 hearts, 3,200 EU)"
+              "Damage and FE cost",
+              "1 damage per 1,600 FE stored, capped at 8 damage (4 hearts, 12,800 FE)"
             ]
           ]
         },

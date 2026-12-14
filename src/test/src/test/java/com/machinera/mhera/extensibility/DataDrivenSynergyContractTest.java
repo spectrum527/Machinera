@@ -51,7 +51,7 @@ class DataDrivenSynergyContractTest {
                   ],
                   "item_outputs": [],
                   "duration": 100,
-                  "energy_per_tick": 12
+                  "fe_per_tick": 12
                 }
                 """;
         String dualModJson =
@@ -70,7 +70,7 @@ class DataDrivenSynergyContractTest {
                   ],
                   "item_outputs": [],
                   "duration": 160,
-                  "energy_per_tick": 24
+                  "fe_per_tick": 24
                 }
                 """;
 
@@ -211,7 +211,7 @@ class DataDrivenSynergyContractTest {
                           "tertiary_fluid": "mhera:oxygen",
                           "tertiary_mb": 50,
                           "duration": 200,
-                          "energy_per_tick": 32
+                          "fe_per_tick": 32
                         }
                         """);
         var fermenter =

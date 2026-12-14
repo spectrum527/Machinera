@@ -322,7 +322,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 recipe.duration(),
                 fluidIn,
                 fluidOut,
-                heated ? WikiBlock.ProgressStyle.SMELT : WikiBlock.ProgressStyle.ARROW);
+                heated ? WikiBlock.ProgressStyle.SMELT : WikiBlock.ProgressStyle.ARROW,
+                "FE");
     }
 
     private static WikiMachineRecipe toElectrolyzerRecipe(ElectrolyzerRecipe recipe) {
@@ -334,7 +335,7 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
         if (recipe.hasTertiary()) {
             outs.add(recipe.tertiaryMb() + " mB " + recipe.tertiaryFluid());
         }
-        int euPerTick = recipe.energyPerTick() > 0 ? recipe.energyPerTick() : 32;
+        int euPerTick = recipe.energyPerTick() > 0 ? recipe.energyPerTick() : 128;
         int duration = recipe.durationTicks() > 0 ? recipe.durationTicks() : 200;
         return new WikiMachineRecipe(
                 "mhera:electrolyzer",
@@ -345,7 +346,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 duration,
                 recipe.inputMb() + " mB " + recipe.inputFluid(),
                 String.join(" + ", outs),
-                WikiBlock.ProgressStyle.ENERGY);
+                WikiBlock.ProgressStyle.ENERGY,
+                "FE");
     }
 
     private static WikiMachineRecipe toFermenterRecipe(FermenterRecipe recipe) {
@@ -362,7 +364,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 recipe.heatCost(),
                 recipe.inputMb() + " mB " + recipe.inputFluid() + " (" + recipe.heatCost() + " HU)",
                 recipe.outputMb() + " mB " + recipe.outputFluid(),
-                WikiBlock.ProgressStyle.SMELT);
+                WikiBlock.ProgressStyle.SMELT,
+                "FE");
     }
 
     private static WikiMachineRecipe toCokeKilnRecipe(CokeKilnRecipe recipe, String matchedInput) {
@@ -379,7 +382,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 recipe.durationTicks() > 0 ? recipe.durationTicks() : 1200,
                 "",
                 fluidOut,
-                WikiBlock.ProgressStyle.SMELT);
+                WikiBlock.ProgressStyle.SMELT,
+                "FE");
     }
 
     private static WikiMachineRecipe toClassicElectrolyzerRecipe(ClassicElectrolyzerRecipe recipe) {
@@ -389,11 +393,13 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 "Classic Electrolyzer",
                 List.of(WikiItemStack.of(recipe.inputItemId(), 1)),
                 List.of(WikiItemStack.of(recipe.outputItemId(), 1)),
-                delta,
-                Math.max(1, recipe.durationTicks()),
+                0,
+                recipe.durationTicks() > 0 ? recipe.durationTicks() : 200,
                 "",
                 "",
-                WikiBlock.ProgressStyle.ENERGY);
+                WikiBlock.ProgressStyle.ENERGY,
+                "FE",
+                delta);
     }
 
     private static WikiMachineRecipe toProcessingRecipe(
@@ -417,11 +423,12 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 name,
                 List.of(toDisplayStack(recipe.input(), recipe.inputCount(), matchedInput)),
                 List.of(WikiItemStack.of(recipe.output(), recipe.outputCount())),
-                2,
+                8,
                 300,
                 "",
                 "",
-                style);
+                style,
+                "FE");
     }
 
     private static WikiMachineRecipe toWorkshopRecipe(
@@ -445,8 +452,25 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
             }
         }
         String fluidIn = "";
-        int duration = recipe.requirements().getOrDefault("duration", 200);
-        int euPerTick = isBlast ? 0 : 16;
+        int duration =
+                recipe.requirements()
+                        .getOrDefault(
+                                "duration",
+                                switch (machine) {
+                                    case "ore_washer", "centrifuge", "block_cutter" -> 500;
+                                    case "canner_bottle", "canner_enrich" -> 100;
+                                    case "blast_furnace" -> 4000;
+                                    default -> 200;
+                                });
+        int euPerTick =
+                switch (machine) {
+                    case "blast_furnace" -> 0;
+                    case "ore_washer" -> 64;
+                    case "centrifuge" -> 192;
+                    case "block_cutter" -> 128;
+                    case "canner_bottle", "canner_enrich" -> 4;
+                    default -> 40;
+                };
         if (isBlast && !recipe.inputs().isEmpty()) {
             var gas = recipe.inputs().get(0);
             fluidIn = gas.count() + " mB " + gas.id();
@@ -466,7 +490,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 duration,
                 fluidIn,
                 fluidOut,
-                workshopStyle(machine));
+                workshopStyle(machine),
+                "FE");
     }
 
     private static WikiMachineRecipe toAmplifierRecipe(String itemId, int value) {
@@ -479,7 +504,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 1,
                 "",
                 value + " amp",
-                WikiBlock.ProgressStyle.ENERGY);
+                WikiBlock.ProgressStyle.ENERGY,
+                "FE");
     }
 
     private static WikiMachineRecipe toUuAssemblyRecipe(UuValues.AssemblyRecipe recipe) {
@@ -494,7 +520,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 1,
                 "",
                 "",
-                WikiBlock.ProgressStyle.ARROW);
+                WikiBlock.ProgressStyle.ARROW,
+                "FE");
     }
 
     private static WikiMachineRecipe toSemifluidRecipe(SemifluidFuel fuel) {
@@ -506,8 +533,9 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 fuel.euPerTick(),
                 1,
                 fuel.mbPerTick() + " mB/t " + fuel.idOrTag(),
-                fuel.euPerTick() + " EU/t",
-                WikiBlock.ProgressStyle.ENERGY);
+                fuel.euPerTick() + " FE/t",
+                WikiBlock.ProgressStyle.ENERGY,
+                "FE");
     }
 
     private static WikiMachineRecipe toFluidHeatRecipe(FluidHeatFuel fuel) {
@@ -520,7 +548,8 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 1,
                 fuel.mbPerTick() + " mB/t " + fuel.idOrTag(),
                 fuel.huPerTick() + " HU/t",
-                WikiBlock.ProgressStyle.SMELT);
+                WikiBlock.ProgressStyle.SMELT,
+                "HU");
     }
 
     private static boolean matchesWorkshopInput(

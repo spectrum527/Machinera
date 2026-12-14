@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 100,
   "title": "BatPack",
-  "summary": "Wearable Tier 1 power pack storing 60,000 EU (100 EU/t) that powers held tools and the Electric Boat.",
+  "summary": "Wearable power pack storing 240,000 FE (400 FE/t) that powers held tools and the Electric Boat.",
   "icon": "mhera:batpack",
   "tags": [
     "batpack",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batpack> is a wearable Tier 1 battery pack with a 60,000 EU buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+          "text": "The §<item;mhera:batpack> is a wearable battery pack with a 240,000 FE buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
         },
         {
           "type": "table",
@@ -31,23 +31,15 @@
           "rows": [
             [
               "Energy capacity",
-              "60,000 EU"
-            ],
-            [
-              "Electrical tier",
-              "Voltage tier 1"
+              "240,000 FE"
             ],
             [
               "Transfer limit",
-              "100 EU/t"
+              "400 FE/t"
             ],
             [
               "Equip slot",
               "Chest armor slot (or Curios back slot)"
-            ],
-            [
-              "Minimum charger",
-              "§<link;mhera:batbox#overview;LV Storage Unit>"
             ]
           ]
         },
@@ -66,7 +58,7 @@
           "type": "bullets",
           "items": [
             "Automatically recharges compatible tools held in the main hand and offhand every tick.",
-            "Supplies the 4 EU/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
+            "Supplies the 16 FE/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
             "Accepts trickle charging from a worn §<link;mhera:solar_helmet#overview;Solar Helmet> or §<link;mhera:static_boots#overview;Static Boots>."
           ]
         }

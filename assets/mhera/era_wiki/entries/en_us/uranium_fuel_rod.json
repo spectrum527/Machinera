@@ -34,41 +34,41 @@
         },
         {
           "type": "paragraph",
-          "text": "Let C be the internal cell count (1, 2, or 4) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor containing another fuel rod or a neutron reflector adds +1 pulse to both heat and EU; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat generation only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 5 * C * P EU/t."
+          "text": "Let C be the internal cell count (1, 2, or 4) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor containing another fuel rod or a neutron reflector adds +1 pulse to both heat and FE; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat generation only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 5 * C * P FE/t."
         },
         {
           "type": "table",
           "headers": [
             "Variant",
             "Cells (C)",
-            "Isolated EU/t",
+            "Isolated FE/t",
             "Isolated heat/cycle",
-            "Total EU (isolated)",
+            "Total FE (isolated)",
             "Spent item"
           ],
           "rows": [
             [
               "Fuel Rod (Uranium)",
               "1",
-              "5 EU/t",
+              "20 FE/t",
               "4 heat",
-              "2,000,000 EU",
+              "8,000,000 FE",
               "Fuel Rod (Depleted Uranium)"
             ],
             [
               "Dual Fuel Rod (Uranium)",
               "2",
-              "20 EU/t",
+              "80 FE/t",
               "24 heat",
-              "8,000,000 EU",
+              "32,000,000 FE",
               "Dual Fuel Rod (Depleted Uranium)"
             ],
             [
               "Quad Fuel Rod (Uranium)",
               "4",
-              "60 EU/t",
+              "240 FE/t",
               "96 heat",
-              "24,000,000 EU",
+              "96,000,000 FE",
               "Quad Fuel Rod (Depleted Uranium)"
             ]
           ]
@@ -99,9 +99,10 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 1,
+          "energy_per_tick": 4,
           "duration_ticks": 100,
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "recipe",
@@ -115,7 +116,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A single §<item;mhera:uranium_fuel_rod> can also be crafted shapelessly from §<item;mhera:re_enriched_uranium> and Coal Dust. Spent rods turn into depleted uranium rods, which process in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (48 EU/t, 500 ticks, minimum heat 4,000) to yield Plutonium for MOX and RTG production."
+          "text": "A single §<item;mhera:uranium_fuel_rod> can also be crafted shapelessly from §<item;mhera:re_enriched_uranium> and Coal Dust. Spent rods turn into depleted uranium rods, which process in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (192 FE/t, 500 ticks, minimum heat 4,000) to yield Plutonium for MOX and RTG production."
         },
         {
           "type": "table",

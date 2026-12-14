@@ -154,7 +154,7 @@ class EcosystemAuditRegressionTest {
 
         // Running the tag-matched recipe through ProcessingMachine completes in 300 ticks.
         var macerator = new ProcessingMachine("macerator");
-        macerator.receive(1200);
+        macerator.receive(4800);
         for (int tick = 1; tick <= 300; tick++) {
             assertEquals(tick == 300, macerator.tick(maceratedRawTin, 1, 64));
         }

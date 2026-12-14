@@ -3,13 +3,12 @@
   "category": "ore_material_machines",
   "order": 40,
   "title": "打粉机",
-  "summary": "矿物粉碎与制粉设备，可将 1 份粗矿粉碎为 2 份粉碎矿石，耗时 300 刻，功耗 2 EU/t。电压等级1，最大电压32 EU/p。",
+  "summary": "矿物粉碎与制粉设备，可将 1 份粗矿粉碎为 2 份粉碎矿石，耗时 300 刻，功耗 8 FE/t。",
   "icon": "mhera:macerator",
   "tags": [
     "打粉机",
     "粉碎",
-    "双倍矿物",
-    "电压等级1"
+    "双倍矿物"
   ],
   "item_bindings": [
     "mhera:macerator"
@@ -31,20 +30,20 @@
           ],
           "rows": [
             [
-              "输入电压",
-              "电压等级1，最大电压32 EU/p"
+              "电力输入",
+              "FE"
             ],
             [
               "基础功耗",
-              "2 EU/t"
+              "8 FE/t"
             ],
             [
               "基础耗时",
-              "300 刻（15.0 秒，单次 600 EU）"
+              "300 刻（15.0 秒，单次 2,400 FE）"
             ],
             [
               "内置缓存",
-              "1,200 EU（600 EU 储备 + 600 EU 周期缓存）"
+              "4,800 FE（2,400 FE 储备 + 2,400 FE 周期缓存）"
             ],
             [
               "槽位配置",
@@ -79,11 +78,12 @@
               "count": 2
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "macerate"
+          "progress_style": "macerate",
+          "energy_unit": "FE"
         },
         {
           "type": "bullets",

@@ -3,14 +3,13 @@
   "category": "world_machines",
   "order": 30,
   "title": "Pump",
-  "summary": "Six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides.",
   "icon": "mhera:pump",
   "tags": [
     "pump",
     "water",
     "lava",
-    "fluid",
-    "Voltage tier 1"
+    "fluid"
   ],
   "item_bindings": [
     "mhera:pump"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pump> is a Tier 1 six-directional fluid extraction machine. At base speed it draws 2 EU/t over 20 ticks (1.0 second, 40 EU per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
+          "text": "The §<item;mhera:pump> is a six-directional fluid extraction machine. At base speed it draws 8 FE/t over 20 ticks (1.0 second, 160 FE per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
         },
         {
           "type": "table",
@@ -32,16 +31,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Base consumption and time",
-              "2 EU/t for 20 ticks (1.0 s, 40 EU per 1,000 mB)"
+              "8 FE/t for 20 ticks (1.0 s, 160 FE per 1,000 mB)"
             ],
             [
               "Internal buffer",
-              "40 EU (expandable with Energy Storage Upgrades)"
+              "160 FE (expandable with Energy Storage Upgrades)"
             ],
             [
               "Internal tank",

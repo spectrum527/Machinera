@@ -20,19 +20,20 @@ public final class ProcessingMachine {
     private int progress;
     private String recipeKey = "";
     private boolean active;
+    private boolean blocked;
 
     /** Constructs a processor for an unqualified Machinera registry path. */
     public ProcessingMachine(String machinePath) {
         switch (machinePath) {
             case "macerator", "compressor", "extractor" -> {
                 baseDuration = 300;
-                baseEnergy = 2;
-                reserve = 600;
+                baseEnergy = 8;
+                reserve = 2400;
             }
             case "electric_furnace" -> {
                 baseDuration = 100;
-                baseEnergy = 3;
-                reserve = 300;
+                baseEnergy = 12;
+                reserve = 1200;
             }
             default ->
                     throw new IllegalArgumentException(
@@ -67,12 +68,26 @@ public final class ProcessingMachine {
 
     /** Recalculates speed, throughput and EU capacity while retaining the paid progress ratio. */
     public boolean setUpgrades(ProcessingUpgrades installed) {
-        if (upgrades.equals(installed)) return false;
+        if (upgrades.equals(installed)) {
+            blocked = false;
+            return false;
+        }
+        var next = installed.stats(baseDuration, baseEnergy, reserve, baseTier);
+        if (!next.operable()) {
+            blocked = true;
+            return false;
+        }
+        blocked = false;
         int oldDuration = stats.duration();
         upgrades = Objects.requireNonNull(installed);
         stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
         progress = ProcessingUpgrades.progress(progress, oldDuration, stats.duration());
         return true;
+    }
+
+    /** Combined input allowance in FE/t across all accessible sides. */
+    public long inputLimit() {
+        return upgrades.inputLimit(baseEnergy);
     }
 
     /** Supplies the current operation parameters to the inventory and EU host. */
@@ -249,6 +264,7 @@ public final class ProcessingMachine {
     public boolean tick(Recipe recipe, int availableInput, int outputSpace) {
         active = false;
         completedOperations = 0;
+        if (blocked) return false;
         int operations =
                 recipe == null
                         ? 0
@@ -315,7 +331,7 @@ public final class ProcessingMachine {
 
     /** Maximum buffer in EU. */
     public double capacity() {
-        return stats.capacity();
+        return Math.max(energy, stats.capacity());
     }
 
     /** Identity of the input and result for which the current progress was earned. */

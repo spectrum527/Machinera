@@ -120,12 +120,10 @@ public final class WorkshopGameTests {
                             "Default extrusion produced three uninsulated copper cables");
                     check(
                             helper,
-                            sourceTag.getDouble("stored_energy") == 0
-                                    && machine(helper, former)
-                                                    .saveWithoutMetadata()
-                                                    .getDouble("mhera_energy")
-                                            == 2000,
-                            "One 4000-EU coal paid exactly 2000 EU for the 200-tick metal former job");
+                            sourceTag.getLong("fe") == 0
+                                    && machine(helper, former).saveWithoutMetadata().getLong("fe")
+                                            == 8000,
+                            "One 16000-FE coal paid exactly 8000 FE for the 200-tick metal former job");
                 });
     }
 
@@ -136,7 +134,7 @@ public final class WorkshopGameTests {
         place(helper, player(helper, pos), pos, stack("ore_washing_plant"));
         var washer = machine(helper, pos);
         var loaded = washer.saveWithoutMetadata();
-        loaded.putDouble("mhera_energy", 20000);
+        loaded.putLong("fe", 64_000L);
         washer.load(loaded);
         check(
                 helper,
@@ -150,8 +148,7 @@ public final class WorkshopGameTests {
                     var dry = washer.saveWithoutMetadata();
                     check(
                             helper,
-                            dry.getInt("mhera_progress") == 0
-                                    && dry.getDouble("mhera_energy") == 20_000,
+                            dry.getInt("mhera_progress") == 0 && dry.getLong("fe") == 64_000,
                             "Dry washer preserved energy and input");
                     var port =
                             washer.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.NORTH)
@@ -195,14 +192,14 @@ public final class WorkshopGameTests {
                 });
     }
 
-    /** Samples one centrifuge batch against the independently measured preheated EU ledger. */
+    /** Samples one centrifuge batch against the independently measured preheated FE ledger. */
     @GameTest(template = "smoke", timeoutTicks = 530)
     public static void preheatedCentrifugeBatch(GameTestHelper helper) {
         var pos = helper.absolutePos(new BlockPos(1, 4, 1));
         place(helper, player(helper, pos), pos, stack("centrifuge"));
         var centrifuge = machine(helper, pos);
         var state = centrifuge.saveWithoutMetadata();
-        state.putDouble("mhera_energy", 48000);
+        state.putLong("fe", 192_000L);
         state.putInt("mhera_heat", 1000);
         centrifuge.load(state);
         check(
@@ -229,21 +226,20 @@ public final class WorkshopGameTests {
                     var saved = centrifuge.saveWithoutMetadata();
                     check(
                             helper,
-                            saved.getDouble("mhera_energy") == 23501
-                                    && saved.getInt("mhera_heat") == 1001,
-                            "500 native job ticks used exactly 24499 EU including heat support");
+                            saved.getLong("fe") == 94_004 && saved.getInt("mhera_heat") == 1001,
+                            "500 native job ticks used exactly 97996 FE including heat support");
                 });
     }
 
-    /** Fits an actual native upgrade item and checks its duration and exact paid EU balance. */
+    /** Fits an actual native upgrade item and checks its duration and exact paid FE balance. */
     @GameTest(template = "smoke", timeoutTicks = 165)
-    public static void overclockedFormerPaysRealEu(GameTestHelper helper) {
+    public static void overclockedFormerPaysRealFe(GameTestHelper helper) {
         var pos = helper.absolutePos(new BlockPos(1, 4, 1));
         var owner = player(helper, pos);
         place(helper, owner, pos, stack("metal_former"));
         var former = machine(helper, pos);
         var saved = former.saveWithoutMetadata();
-        saved.putDouble("mhera_energy", 4000);
+        saved.putLong("fe", 16_000L);
         former.load(saved);
         var menu = ((MenuProvider) former).createMenu(4, owner.getInventory(), owner);
         var upgrade = stack("overclocker_upgrade");
@@ -271,8 +267,8 @@ public final class WorkshopGameTests {
                             "One overclocker yields the actual job before tick 165");
                     check(
                             helper,
-                            former.saveWithoutMetadata().getDouble("mhera_energy") == 1760,
-                            "Paid exactly 140 ticks at 16 EU");
+                            former.saveWithoutMetadata().getLong("fe") == 7040,
+                            "Paid exactly 140 ticks at 64 FE");
                 });
     }
 
@@ -321,7 +317,7 @@ public final class WorkshopGameTests {
                 furnacePos,
                 world.getBlockState(furnacePos)
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
-        setEnergy(helper, heaterPos, 10_000);
+        setEnergy(helper, heaterPos, 40_000);
         var menu =
                 (WorkshopMenu)
                         ((MenuProvider) machine(helper, heaterPos))
@@ -364,7 +360,10 @@ public final class WorkshopGameTests {
                 });
     }
 
-    /** Exercises the actual discharge and generator charge slots, including tier and capacity. */
+    /**
+     * Exercises the actual discharge and generator charge slots, including cross-battery
+     * compatibility and capacity.
+     */
     @GameTest(template = "smoke")
     public static void portableEnergyThroughWorkshopMenus(GameTestHelper helper) {
         var pos = helper.absolutePos(new BlockPos(1, 2, 1));
@@ -372,37 +371,36 @@ public final class WorkshopGameTests {
         var induction = menu(helper, pos.east(), "induction_furnace");
         var generator = menu(helper, pos.above(3), "semifluid_generator");
         var owner = player(helper, pos);
-        var tooHigh = battery("advanced_re_battery", 1000);
-        put(owner, former, 26, tooHigh);
+        setEnergy(helper, pos, 15_840);
+        setEnergy(helper, pos.above(3), 1400);
+        put(owner, former, 26, battery("advanced_re_battery", 4000));
         check(
                 helper,
-                former.getSlot(26).getItem().isEmpty() && former.getCarried() == tooHigh,
-                "A tier two battery cannot discharge into a tier one machine");
-        setEnergy(helper, pos, 3960);
-        setEnergy(helper, pos.above(3), 350);
-        put(owner, former, 26, battery("re_battery", 1000));
-        put(owner, induction, 26, battery("advanced_re_battery", 250));
-        put(owner, generator, 26, battery("re_battery", 9980));
+                former.getSlot(26).getItem().is(stack("advanced_re_battery").getItem())
+                        && former.getCarried().isEmpty(),
+                "An advanced FE battery can supply a metal former without a tier gate");
+        put(owner, induction, 26, battery("advanced_re_battery", 1000));
+        put(owner, generator, 26, battery("re_battery", 39_920));
         helper.runAfterDelay(
                 4,
                 () -> {
                     check(
                             helper,
-                            former.energy() == 4000 && batteryEnergy(former) == 960,
-                            "Metal former stopped exactly at its 4000 EU capacity");
+                            former.energy() == 16_000 && batteryEnergy(former) == 3840,
+                            "Metal former stopped exactly at its 16000 FE capacity");
                     check(
                             helper,
-                            induction.energy() == 250 && batteryEnergy(induction) == 0,
-                            "Induction furnace received the exact tier two battery debit");
+                            induction.energy() == 1000 && batteryEnergy(induction) == 0,
+                            "Induction furnace received the exact FE battery debit");
                     check(
                             helper,
-                            generator.energy() == 330 && batteryEnergy(generator) == 10000,
-                            "Generator charged its battery to capacity with an exact 20 EU debit");
+                            generator.energy() == 1320 && batteryEnergy(generator) == 40_000,
+                            "Generator charged its battery to capacity with an exact 80 FE debit");
                     var formerBlock = machine(helper, pos);
                     formerBlock.load(formerBlock.saveWithoutMetadata());
                     check(
                             helper,
-                            former.energy() == 4000 && batteryEnergy(former) == 960,
+                            former.energy() == 16_000 && batteryEnergy(former) == 3840,
                             "The former reload retained its battery and energy together");
                     helper.succeed();
                 });
@@ -425,14 +423,14 @@ public final class WorkshopGameTests {
         put(owner, menu, 19, stack("transformer_upgrade"));
         put(owner, menu, 20, stack("energy_storage_upgrade"));
         put(owner, menu, 21, stack("fluid_ejector_upgrade"));
-        put(owner, menu, 26, battery("advanced_re_battery", 500));
+        put(owner, menu, 26, battery("advanced_re_battery", 2000));
         helper.runAfterDelay(
                 25,
                 () -> {
                     check(
                             helper,
-                            menu.capacity() == 10042 && menu.energy() == 458,
-                            "Pump paid exactly 14 ticks × 3 EU with working upgrades");
+                            menu.capacity() == 40_182 && menu.energy() == 1818,
+                            "Pump paid exactly 14 ticks × 13 FE with working upgrades");
                     check(
                             helper,
                             menu.tank(0).amount() == 1000
@@ -450,7 +448,7 @@ public final class WorkshopGameTests {
                                 check(
                                         helper,
                                         menu.tank(0).amount() == 0
-                                                && menu.energy() == 458
+                                                && menu.energy() == 1818
                                                 && menu.getSlot(0).getItem().isEmpty()
                                                 && menu.getSlot(9)
                                                         .getItem()
@@ -476,13 +474,13 @@ public final class WorkshopGameTests {
     private static void setEnergy(GameTestHelper helper, BlockPos pos, int amount) {
         var node = machine(helper, pos);
         var nbt = node.saveWithoutMetadata();
-        nbt.putDouble("mhera_energy", amount);
+        nbt.putLong("fe", amount);
         node.load(nbt);
     }
 
     private static ItemStack battery(String item, int charge) {
         var battery = stack(item);
-        battery.getOrCreateTag().putDouble("mhera_energy", charge);
+        battery.getOrCreateTag().putLong("mhera_fe", charge);
         return battery;
     }
 

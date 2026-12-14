@@ -595,71 +595,6 @@
     "slots": {},
     "basis": "Machinera original dedicated GUI atlas"
   },
-  "lv_energy_adapter": {
-    "texture": "common",
-    "style": "assembled",
-    "width": 176,
-    "height": 203,
-    "inventory": [
-      8,
-      121,
-      179
-    ],
-    "slots": {},
-    "basis": "Machinera common frame with a dual-port meter and direction selector"
-  },
-  "mv_energy_adapter": {
-    "texture": "common",
-    "style": "assembled",
-    "width": 176,
-    "height": 203,
-    "inventory": [
-      8,
-      121,
-      179
-    ],
-    "slots": {},
-    "basis": "Machinera common frame with a dual-port meter and direction selector"
-  },
-  "hv_energy_adapter": {
-    "texture": "common",
-    "style": "assembled",
-    "width": 176,
-    "height": 203,
-    "inventory": [
-      8,
-      121,
-      179
-    ],
-    "slots": {},
-    "basis": "Machinera common frame with a dual-port meter and direction selector"
-  },
-  "ev_energy_adapter": {
-    "texture": "common",
-    "style": "assembled",
-    "width": 176,
-    "height": 203,
-    "inventory": [
-      8,
-      121,
-      179
-    ],
-    "slots": {},
-    "basis": "Machinera common frame with a dual-port meter and direction selector"
-  },
-  "iv_energy_adapter": {
-    "texture": "common",
-    "style": "assembled",
-    "width": 176,
-    "height": 203,
-    "inventory": [
-      8,
-      121,
-      179
-    ],
-    "slots": {},
-    "basis": "Machinera common frame with a dual-port meter and direction selector"
-  },
   "geo_generator": {
     "texture": "guifluidgenerator",
     "style": "painted",
@@ -682,6 +617,10 @@
       "2": [
         117,
         49
+      ],
+      "8": [
+        149,
+        47
       ]
     },
     "basis": "Machinera original dedicated GUI atlas"
@@ -842,6 +781,10 @@
       "0": [
         81,
         25
+      ],
+      "8": [
+        149,
+        47
       ]
     },
     "basis": "Machinera common GUI frame with original solar_sun overlay"
@@ -860,6 +803,10 @@
       "0": [
         81,
         27
+      ],
+      "8": [
+        149,
+        47
       ]
     },
     "basis": "Machinera common GUI frame with wind-generator slot layout"
@@ -886,6 +833,10 @@
       "2": [
         81,
         18
+      ],
+      "8": [
+        149,
+        47
       ]
     },
     "basis": "Machinera common GUI frame with input, charge, and returned-container slots"
@@ -928,6 +879,10 @@
       "6": [
         119,
         52
+      ],
+      "8": [
+        149,
+        47
       ]
     },
     "basis": "Machinera common GUI frame with two-row fuel bank and charging slot"

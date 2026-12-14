@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 120,
   "title": "能量水晶储电背包",
-  "summary": "穿戴于胸甲槽或饰品背部槽位的 3 级储电背包，容量 2,000,000 EU，每刻为主副手工具及电动艇供电。",
+  "summary": "穿戴于胸甲槽或饰品背部槽位的 储电背包，容量 8,000,000 FE，每刻为主副手工具及电动艇供电。",
   "icon": "mhera:energy_pack",
   "tags": [
     "能量水晶储电背包",
@@ -31,23 +31,15 @@
           "rows": [
             [
               "最大储电量",
-              "2,000,000 EU"
-            ],
-            [
-              "供电与充电等级",
-              "电压等级3"
+              "8,000,000 FE"
             ],
             [
               "单刻最大传输速率",
-              "1,000 EU/t"
+              "4,000 FE/t"
             ],
             [
               "穿戴位置",
               "胸甲槽（安装 Curios 时亦支持背部饰品槽）"
-            ],
-            [
-              "最低充电设备",
-              "§<link;mhera:mfe#overview;高压储电箱>"
             ]
           ]
         },
@@ -66,7 +58,7 @@
           "type": "bullets",
           "items": [
             "穿戴期间每刻自动向玩家主手与副手持有的兼容工具（等级不高于背包等级）传输电量。",
-            "驾驶§<link;mhera:electric_boat#overview;电动艇>全速航行时，每刻从所穿储电背包扣除 4 EU。",
+            "驾驶§<link;mhera:electric_boat#overview;电动艇>全速航行时，每刻从所穿储电背包扣除 16 FE。",
             "头戴§<link;mhera:solar_helmet#overview;太阳能头盔>或脚穿§<link;mhera:static_boots#overview;静电靴>时，产生的微电流可直接充入背包。"
           ]
         }

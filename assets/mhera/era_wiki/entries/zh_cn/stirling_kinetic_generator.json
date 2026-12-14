@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "斯特林动能发生机",
-  "summary": "背面吸取 3 HU/t 并将水加热为热水，同时从正面输出 12 KU/t 的热动换能设备。",
+  "summary": "用 6 HU 和 1 mB 水产生 13 KU 和 1 mB 热水。每刻最多运行一轮。",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -20,53 +20,30 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与参数",
+      "title": "热量、动能和水",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:stirling_kinetic_generator> 结合了温差做功与水加热功能：背面紧贴热源吸取热量，内部将普通水或蒸馏水按 1:1 加热为 §<link;mhera:hot_water#overview;热水>，正面传动轴向 §<link;mhera:kinetic_generator#overview;动能发电机> 输出动能。"
+          "text": "用 6 HU 和 1 mB 水产生 13 KU 和 1 mB 热水。每刻最多运行一轮。"
         },
         {
-          "type": "table",
-          "headers": [
-            "参数项",
-            "数值 / 规则"
-          ],
-          "rows": [
-            [
-              "单刻消耗",
-              "背面吸取 3 HU/t + 输入槽消耗 1 mB/t 水或蒸馏水"
-            ],
-            [
-              "单刻产出",
-              "正面输出 12 KU/t（折合 3 EU/t）+ 产 1 mB/t 热水（底部自动排出）"
-            ],
-            [
-              "热电折算比",
-              "1 HU = 4 KU = 1 EU（热电转化效率为普通斯特林发电机的 2 倍）"
-            ],
-            [
-              "内置储罐",
-              "10,000 mB 进水储罐，10,000 mB 热水输出储罐（底部每刻最多排 100 mB）"
-            ]
-          ]
+          "type": "paragraph",
+          "text": "背面接热源，正面接§<link;mhera:kinetic_generator#overview;动能发电机>，底部排出§<link;mhera:hot_water#overview;热水>。缺水、热水无处排放或下游无法接收 13 KU 时暂停取热。"
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与接口朝向",
+      "title": "合成与收支",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:stirling_kinetic_generator",
-          "title": "斯特林动能发生机合成配方"
+          "title": "合成配方"
         },
         {
-          "type": "bullets",
-          "items": [
-            "摆放时需对齐三个朝向的接口：正面轴口对准动能发电机，正背面紧贴热源导热面，底面连接流体管道或储罐导出热水（输出罐满时机器会暂停运行）。"
-          ]
+          "type": "paragraph",
+          "text": "十线圈电力加热机供热时，1,000 轮回收 13,000 FE。扣除加热的 12,600 FE 和泵取一桶水的 160 FE，余 240 FE，同时产出一桶热水。"
         }
       ]
     }

@@ -45,7 +45,7 @@ final class FluidExtraChecks {
         bottler = (WorkshopNode) world.getBlockEntity(BOTTLER);
         bottlerMenu = (WorkshopMenu) bottler.createMenu(40, owner.getInventory(), owner);
         bottlerMenu.getSlot(1).set(new ItemStack(NativeGameplayFixture.item("water_cell"), 7));
-        bottler.receive(400);
+        bottler.receive(1600);
         NativeGameplayFixture.place(world, owner, "fluid_heat_generator", IDLE_HEATER);
         NativeGameplayFixture.place(world, owner, "blast_furnace", IDLE_FURNACE);
         NativeGameplayFixture.place(world, owner, "semifluid_generator", FULL_SEMI);
@@ -75,7 +75,7 @@ final class FluidExtraChecks {
                 .getCommands()
                 .performPrefixedCommand(
                         world.getServer().createCommandSourceStack().withSuppressedOutput(),
-                        "data merge block 21 145 25 {mhera_energy:16000.0d}");
+                        "data merge block 21 145 25 {fe:64000L}");
         fullSemiMenu
                 .getSlot(0)
                 .set(
@@ -128,7 +128,7 @@ final class FluidExtraChecks {
                             && furnaceMenu.getSlot(13).getItem().getCount() == 8);
             check.accept(
                     "semifluid-saturated-prefills-10000",
-                    fullSemi.bufferedEu().stored() == 16000
+                    fullSemi.bufferedEu().stored() == 64000
                             && fullSemi.fluidContents().getFirst().amount() == 10000
                             && fullSemiMenu.getSlot(0).getItem().isEmpty()
                             && fullSemiMenu
@@ -155,7 +155,7 @@ final class FluidExtraChecks {
                                     == 1000
                             && fullSemiMenu.getSlot(9).getItem().isEmpty());
         }
-        if (ticks % 50 == 0) bottler.receive(400);
+        if (ticks % 50 == 0) bottler.receive(1600);
         int output = bottler.fluidContents().getFirst().amount();
         if (bottlerStage == 0 && output == 7000) {
             check.accept(

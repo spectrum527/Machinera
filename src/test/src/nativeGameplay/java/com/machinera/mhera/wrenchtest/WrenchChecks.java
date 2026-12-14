@@ -48,7 +48,7 @@ public final class WrenchChecks {
         player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() - 1.5);
         var manual = new ItemStack(items.apply("wrench"));
         var electric = new ItemStack(items.apply("electric_wrench"));
-        charge.accept(electric, 2500);
+        charge.accept(electric, 10_000);
         for (var face : Direction.values()) {
             for (var target : Direction.values()) {
                 if (face.getAxis() == target.getAxis()) continue;
@@ -109,7 +109,7 @@ public final class WrenchChecks {
                                 == Direction.EAST
                         && level.getBlockEntity(pos) == entity
                         && manual.getDamageValue() == damage + 1
-                        && stored.applyAsDouble(electric) == 2500);
+                        && stored.applyAsDouble(electric) == 10_000);
         check.accept(
                 "wrench-already-facing-is-free",
                 !use(level, player, WrenchHits.turn(level, pos, Direction.EAST))
@@ -118,12 +118,12 @@ public final class WrenchChecks {
         player.setShiftKeyDown(false);
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         check.accept(
-                "wrench-empty-main-offhand-spends-only-rotation-eu",
+                "wrench-empty-main-offhand-spends-only-rotation-fe",
                 use(level, player, WrenchHits.turn(level, pos, Direction.WEST))
                         && level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING)
                                 == Direction.WEST
                         && stored.applyAsDouble(electric)
-                                == 2500 - PortableEquipment.ELECTRIC_WRENCH.cost
+                                == 10_000 - PortableEquipment.ELECTRIC_WRENCH.cost
                         && electric.getDamageValue() == 0);
         var center = WrenchHits.center(level, pos, Direction.SOUTH);
         var boundary =
@@ -133,14 +133,14 @@ public final class WrenchChecks {
                 "wrench-adventure-central-denied",
                 !use(level, player, center) && level.getBlockEntity(pos) == entity);
         player.setGameMode(GameType.SURVIVAL);
-        charge.accept(electric, 999);
+        charge.accept(electric, 3_999);
         check.accept(
                 "wrench-uncharged-for-dismantling-leaves-inventory",
                 !use(level, player, center)
                         && level.getBlockEntity(pos) == entity
-                        && stored.applyAsDouble(electric) == 999
+                        && stored.applyAsDouble(electric) == 3_999
                         && menu.getSlot(0).getItem().getCount() == 3);
-        charge.accept(electric, 1000);
+        charge.accept(electric, 4_000);
         check.accept(
                 "wrench-red-edge-inclusive-dismantles-without-crouching",
                 use(level, player, boundary)

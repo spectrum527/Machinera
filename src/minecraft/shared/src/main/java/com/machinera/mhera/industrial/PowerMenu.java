@@ -1,6 +1,5 @@
 package com.machinera.mhera.industrial;
 
-import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -13,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 /** Synchronizes live measurements and protects each input, output and owner-editable shop slot. */
 final class PowerMenu extends DeviceAccessMenu {
     static final int CREATIVE_TIER_BASE = 10;
-    static final int CREATIVE_TIER_COUNT = 5;
+    static final int CREATIVE_TIER_COUNT = 6;
 
     final PowerKind kind;
     final PowerLayout layout;
@@ -66,6 +65,8 @@ final class PowerMenu extends DeviceAccessMenu {
                         @Override
                         public boolean mayPlace(ItemStack stack) {
                             if (!isActive()) return false;
+                            if (kind.chargeSlot() >= 0 && backing == 8)
+                                return PowerPlatform.path(stack).equals("transformer_upgrade");
                             if (live != null) {
                                 return permitted(index, player.player)
                                         && live.canPlaceItem(backing, stack);
@@ -86,6 +87,7 @@ final class PowerMenu extends DeviceAccessMenu {
 
                         @Override
                         public int getMaxStackSize(ItemStack stack) {
+                            if (kind.chargeSlot() >= 0 && backing == 8) return 4;
                             return live == null
                                     ? stack.getMaxStackSize()
                                     : Math.min(stack.getMaxStackSize(), live.limit(backing, stack));
@@ -122,7 +124,7 @@ final class PowerMenu extends DeviceAccessMenu {
 
     @Override
     public boolean showsAccessPanel() {
-        return kind.adapterTier == 0;
+        return true;
     }
 
     @Override
@@ -130,10 +132,7 @@ final class PowerMenu extends DeviceAccessMenu {
         if (live == null || !stillValid(who)) return false;
         var device = live.device;
         if (!(device.getLevel() instanceof net.minecraft.server.level.ServerLevel)) return false;
-        if (kind.adapterTier > 0) {
-            if ((action != 0 && action != 1) || !canEdit(who)) return false;
-            device.setAdapterDirection(action == 1);
-        } else if (kind.lowTier() > 0 && action == 0) device.cycleTransformerMode();
+        if (kind.lowTier() > 0 && action == 0 && canEdit(who)) device.cycleTransformerMode();
         else if (kind == PowerKind.CREATIVE_GENERATOR) {
             if (action >= CREATIVE_TIER_BASE && action < CREATIVE_TIER_BASE + CREATIVE_TIER_COUNT) {
                 device.mode = action - CREATIVE_TIER_BASE;
@@ -148,8 +147,8 @@ final class PowerMenu extends DeviceAccessMenu {
                 && !guest
                 && who.getUUID().equals(device.owner)
                 && (action == 0 || action == 1)) {
-            int[] rates = {1000, 5000, 10000};
-            int current = device.saleSize == 5000 ? 1 : device.saleSize == 10000 ? 2 : 0;
+            int[] rates = {4000, 20000, 40000};
+            int current = device.saleSize == 20000 ? 1 : device.saleSize == 40000 ? 2 : 0;
             device.saleSize = rates[Math.floorMod(current + (action == 1 ? 1 : -1), rates.length)];
             device.setChanged();
         } else return false;
@@ -169,13 +168,6 @@ final class PowerMenu extends DeviceAccessMenu {
     private void measure() {
         if (live == null) return;
         var n = live.device;
-        if (n.adapter != null) {
-            // A whole FE is one quarter EU. The two-word fields also cover a full IV buffer.
-            value(2, n.adapter.storedFe());
-            value(12, n.powerMode());
-            value(14, n.adapter.capacity * PowerGrid.FE_PER_EU);
-            return;
-        }
         data.set(0, n.coreWidth());
         data.set(1, n.isFluidReactor() ? 1 : 0);
         value(2, (int) Math.round(n.storedEu()));

@@ -33,8 +33,8 @@ public final class CropAccess {
         /** Defensive copies of the complete output batch, including container returns. */
         List<ItemStack> outputs();
 
-        /** Energy charge in EU for a machine performing this operation. */
-        int costEu();
+        /** Energy charge in FE for a machine performing this operation. */
+        long costFe();
 
         /** Number of items removed from the input by a successful commit. */
         int inputCount();

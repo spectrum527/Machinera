@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 170,
   "title": "OV扫描器",
-  "summary": "扫描周围 13×13×13 立方区域内矿石数量的 2 级广域探矿仪，容量 1,000,000 EU，单次耗电 250 EU。",
+  "summary": "扫描周围 13×13×13 立方区域内矿石数量的 2 级广域探矿仪，容量 4,000,000 FE，单次耗电 1,000 FE。",
   "icon": "mhera:advanced_scanner",
   "tags": [
     "OV扫描器",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:advanced_scanner>是§<link;mhera:scanner#overview;OD扫描器>的进阶型号。手持右击消耗 250 EU，一次性检索以玩家为中心半径 6 格（13×13×13 立方区域）内的全部矿石分布。"
+          "text": "§<item;mhera:advanced_scanner>是§<link;mhera:scanner#overview;OD扫描器>的进阶型号。手持右击消耗 1,000 FE，一次性检索以玩家为中心半径 6 格（13×13×13 立方区域）内的全部矿石分布。"
         },
         {
           "type": "table",
@@ -31,11 +31,11 @@
           "rows": [
             [
               "最大储电量",
-              "1,000,000 EU"
+              "4,000,000 FE"
             ],
             [
-              "充电等级 / 速率",
-              "电压等级2 / 512 EU/t"
+              "充电速率",
+              "2,048 FE/t"
             ],
             [
               "手持扫描范围",
@@ -43,11 +43,7 @@
             ],
             [
               "单次扫描耗电",
-              "250 EU"
-            ],
-            [
-              "充电设备要求",
-              "§<link;mhera:cesu#overview;中压储电箱>及更高等级储电设备"
+              "1,000 FE"
             ]
           ]
         },

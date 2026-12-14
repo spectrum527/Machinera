@@ -44,7 +44,7 @@
             ],
             [
               "§<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> vulcanization",
-              "1x Sticky Resin + 1x Sulfur Dust + 200 mB Creosote (8 EU/t, 120 ticks)",
+              "1x Sticky Resin + 1x Sulfur Dust + 200 mB Creosote (32 FE/t, 120 ticks)",
               "4x §<item;mhera:rubber>"
             ]
           ]
@@ -65,11 +65,12 @@
               "count": 3
             }
           ],
-          "energy_per_tick": 2,
+          "energy_per_tick": 8,
           "duration_ticks": 300,
           "fluid_input": "",
           "fluid_output": "",
-          "progress_style": "extract"
+          "progress_style": "extract",
+          "energy_unit": "FE"
         }
       ]
     }

@@ -80,8 +80,8 @@
         {
           "type": "bullets",
           "items": [
-            "单份溶盐：在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中用 250 mB 水 ＋ 1 §<item;mhera:mineral_salt>（兼容 #c:dusts/salt）→ 250 mB §<item;mhera:brine>（40 刻，4 EU/t）。",
-            "整块批量溶盐：用 1,000 mB 水 ＋ 1 §<item;mhera:mineral_salt_block> → 1,000 mB §<item;mhera:brine>（120 刻，8 EU/t）。",
+            "单份溶盐：在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中用 250 mB 水 ＋ 1 §<item;mhera:mineral_salt>（兼容 #c:dusts/salt）→ 250 mB §<item;mhera:brine>（40 刻，16 FE/t）。",
+            "整块批量溶盐：用 1,000 mB 水 ＋ 1 §<item;mhera:mineral_salt_block> → 1,000 mB §<item;mhera:brine>（120 刻，32 FE/t）。",
             "制得的矿物盐水送入§<link;mhera:electrolyzer#overview;电解机>进行氯碱电解，一次性产出§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
           ]
         }

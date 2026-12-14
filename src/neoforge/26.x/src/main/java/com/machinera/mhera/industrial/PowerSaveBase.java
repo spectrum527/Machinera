@@ -27,19 +27,20 @@ abstract class PowerSaveBase extends BlockEntity {
                         .mapToObj(node.inventory::getItem)
                         .toList();
         tag.store("items", ItemStack.OPTIONAL_CODEC.listOf(), contents);
-        tag.putDouble("eu", node.storedEu());
+        tag.putLong("fe", (long) node.storedEu());
         tag.putDouble("water_fraction", node.waterFraction);
         tag.putInt("fuel", node.fuel);
         tag.putInt("millibuckets", node.liquid);
         tag.putInt("mode", node.powerMode());
+        if (node.refundFe > 0) tag.putLong("refund_fe", node.refundFe);
         tag.putLong("transfer_cooldown", node.cooldownUntil);
         tag.putInt("chambers", node.chambers);
         tag.putInt("coolant", node.coolant);
         tag.putInt("hot_coolant", node.hotCoolant);
         if (node.owner != null) tag.putString("trade_owner", node.owner.toString());
-        tag.putInt("offer_eu", node.saleSize);
+        tag.putInt("offer_fe", node.saleSize);
         tag.putInt("trades", node.trades);
-        tag.putDouble("credit", node.credit);
+        tag.putLong("credit_fe", (long) node.credit);
         if (node.target != null) {
             tag.putBoolean("linked", true);
             tag.putLong("peer", node.target.asLong());
@@ -56,7 +57,8 @@ abstract class PowerSaveBase extends BlockEntity {
                 tag.read("items", ItemStack.OPTIONAL_CODEC.listOf()).orElseGet(java.util.List::of);
         for (int slot = 0; slot < node.inventory.getContainerSize(); slot++)
             node.inventory.setItem(slot, slot < stacks.size() ? stacks.get(slot) : ItemStack.EMPTY);
-        node.loadPower(nonNegative(tag.getDoubleOr("eu", 0)), Math.max(0, tag.getIntOr("mode", 0)));
+        node.refundFe = Math.max(0, tag.getLongOr("refund_fe", 0));
+        node.loadPower(nonNegative(tag.getLongOr("fe", 0)), Math.max(0, tag.getIntOr("mode", 0)));
         node.waterFraction = nonNegative(tag.getDoubleOr("water_fraction", 0));
         node.fuel = Math.max(0, tag.getIntOr("fuel", 0));
         node.liquid = Math.max(0, tag.getIntOr("millibuckets", 0));
@@ -66,9 +68,9 @@ abstract class PowerSaveBase extends BlockEntity {
         node.hotCoolant =
                 Math.min(ReactorVessel.TANK_CAPACITY, Math.max(0, tag.getIntOr("hot_coolant", 0)));
         node.owner = tag.getString("trade_owner").map(PowerSaveBase::parseUuid).orElse(null);
-        node.saleSize = Math.max(1, tag.getIntOr("offer_eu", 1000));
+        node.saleSize = Math.max(1, tag.getIntOr("offer_fe", 4000));
         node.trades = tag.getIntOr("trades", 0);
-        node.credit = nonNegative(tag.getDoubleOr("credit", 0));
+        node.credit = nonNegative(tag.getLongOr("credit_fe", 0));
         node.target =
                 tag.getBooleanOr("linked", false) ? BlockPos.of(tag.getLongOr("peer", 0)) : null;
         node.cooldownUntil = tag.getLongOr("transfer_cooldown", 0);
@@ -95,5 +97,32 @@ abstract class PowerSaveBase extends BlockEntity {
         super.preRemoveSideEffects(pos, state);
         if (getLevel() instanceof ServerLevel server)
             Containers.dropContents(server, pos, ((PowerNode) this).inventory);
+    }
+
+    @Override
+    protected void collectImplicitComponents(
+            net.minecraft.core.component.DataComponentMap.Builder out) {
+        super.collectImplicitComponents(out);
+        var node = (PowerNode) this;
+        if (node.kind.lowTier() > 0 && node.refundFe > 0) {
+            var tag = new net.minecraft.nbt.CompoundTag();
+            tag.putLong("refund_fe", node.refundFe);
+            out.set(
+                    net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                    net.minecraft.world.item.component.CustomData.of(tag));
+            out.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
+        super.applyImplicitComponents(input);
+        var data = input.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        if (data == null) return;
+        var tag = data.copyTag();
+        var node = (PowerNode) this;
+        if (node.kind.lowTier() > 0)
+            node.refundFe =
+                    Math.max(node.refundFe, Math.min(98304L, tag.getLongOr("refund_fe", 0)));
     }
 }

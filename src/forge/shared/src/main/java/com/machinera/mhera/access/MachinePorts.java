@@ -14,6 +14,12 @@ import net.minecraftforge.items.IItemHandler;
 public final class MachinePorts {
     private MachinePorts() {}
 
+    /** Standard platform FE view backed by the shared tick allowance. */
+    public static net.minecraftforge.energy.IEnergyStorage energy(
+            BlockEntity machine, Direction side) {
+        return com.machinera.mhera.power.NativeEnergy.port(machine, side);
+    }
+
     /** Wraps an inventory supplied by the machine for this world face. */
     public static IItemHandler item(BlockEntity machine, Direction side, IItemHandler original) {
         return new Inventory(machine, side, original);
@@ -80,24 +86,27 @@ public final class MachinePorts {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack fluid) {
-            return MachineAccess.allowsInput(machine, side) && source.isFluidValid(tank, fluid);
+            return MachineAccess.permits(machine, side, MachineAccess.Channel.FLUID, true)
+                    && source.isFluidValid(tank, fluid);
         }
 
         @Override
         public int fill(FluidStack fluid, FluidAction action) {
-            return MachineAccess.allowsInput(machine, side) ? source.fill(fluid, action) : 0;
+            return MachineAccess.permits(machine, side, MachineAccess.Channel.FLUID, true)
+                    ? source.fill(fluid, action)
+                    : 0;
         }
 
         @Override
         public FluidStack drain(FluidStack fluid, FluidAction action) {
-            return MachineAccess.allowsOutput(machine, side)
+            return MachineAccess.permits(machine, side, MachineAccess.Channel.FLUID, false)
                     ? source.drain(fluid, action)
                     : FluidStack.EMPTY;
         }
 
         @Override
         public FluidStack drain(int amount, FluidAction action) {
-            return MachineAccess.allowsOutput(machine, side)
+            return MachineAccess.permits(machine, side, MachineAccess.Channel.FLUID, false)
                     ? source.drain(amount, action)
                     : FluidStack.EMPTY;
         }

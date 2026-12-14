@@ -54,7 +54,7 @@ class CropMatronAndHeatPoolTest {
                   "fluid_inputs": [{"fluid": "minecraft:water", "amount": 500}],
                   "fluid_outputs": [{"fluid": "mhera:hot_water", "amount": 500}],
                   "duration": 80,
-                  "energy_per_tick": 8,
+                  "fe_per_tick": 8,
                   "heat_tier": "low"
                 }
                 """;
@@ -64,7 +64,7 @@ class CropMatronAndHeatPoolTest {
                   "fluid_inputs": [{"fluid": "mhera:pahoehoe_lava", "amount": 100}],
                   "fluid_outputs": [{"fluid": "mhera:superheated_steam", "amount": 200}],
                   "duration": 100,
-                  "energy_per_tick": 8,
+                  "fe_per_tick": 8,
                   "heat_tier": "high"
                 }
                 """;

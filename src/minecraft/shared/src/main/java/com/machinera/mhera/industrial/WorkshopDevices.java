@@ -205,11 +205,14 @@ final class WorkshopDevices {
         }
         var stats =
                 WorkshopAutomation.stats(node, node.kind.duration, WorkshopAutomation.basic(node));
-        if (node.energy < stats.energyPerTick() || node.inlet.amount >= node.inlet.capacity) {
+        if (!stats.operable()
+                || node.energy < stats.energyPerTick()
+                || node.inlet.amount >= node.inlet.capacity) {
             return false;
         }
         var input = node.getBlockPos().relative(facing);
-        if (!MachineAccess.allowsInput(node, facing) || !level.hasChunkAt(input)) {
+        if (!MachineAccess.permits(node, facing, MachineAccess.Channel.FLUID, true)
+                || !level.hasChunkAt(input)) {
             return false;
         }
         var state = level.getBlockState(input);
@@ -266,7 +269,7 @@ final class WorkshopDevices {
                 continue;
             }
             var worldSide = MachineAccess.worldSide(front, relFace);
-            if (!MachineAccess.allowsOutput(node, worldSide)) {
+            if (!MachineAccess.permits(node, worldSide, MachineAccess.Channel.FLUID, false)) {
                 continue;
             }
             int slot = node.faceRouting.outputSlot(relFace);
@@ -304,9 +307,10 @@ final class WorkshopDevices {
         int baseEu = recipe.energyPerTick() > 0 ? recipe.energyPerTick() : node.kind.workingEu;
         var upgrades = WorkshopAutomation.basic(node);
         var stats = WorkshopAutomation.stats(node, baseDuration, baseEu, upgrades);
+        if (!stats.operable()) return false;
         int duration = stats.duration();
         int workingEu = stats.energyPerTick();
-        int debit = legacy ? Math.max(0, workingEu - (node.progress % 2) * 16) : workingEu;
+        int debit = legacy ? Math.max(0, workingEu - (node.progress % 2) * 64) : workingEu;
         if (node.energy < debit || !canCommitElectrolyzer(node, recipe)) {
             return false;
         }
@@ -323,7 +327,7 @@ final class WorkshopDevices {
         }
         node.energy -= debit;
         if (++node.progress >= duration) {
-            int batches = Math.max(1, stats.operations());
+            int batches = Math.min(4096, stats.operations());
             for (int batch = 0; batch < batches; batch++) {
                 if (!canCommitElectrolyzer(node, recipe)) {
                     break;
@@ -374,10 +378,10 @@ final class WorkshopDevices {
     }
 
     private static boolean stirling(WorkshopNode node, ServerLevel level, Direction facing) {
-        int demand = Math.min(100, (int) ((node.kind.capacity - node.energy) * 2));
+        int demand = Math.min(100, (int) ((node.kind.capacity - node.energy) / 2));
         int obtained = neighboringHeat(node, level, facing, demand);
         if (obtained > 0) {
-            node.energy += obtained * 0.5;
+            node.energy += obtained * 2;
             node.setChanged();
             return true;
         }
@@ -394,7 +398,8 @@ final class WorkshopDevices {
             ServerLevel level,
             Direction direction,
             int maximum) {
-        if (tank.amount == 0 || !MachineAccess.allowsOutput(node, direction)) {
+        if (tank.amount == 0
+                || !MachineAccess.permits(node, direction, MachineAccess.Channel.FLUID, false)) {
             return 0;
         }
         var pos = node.getBlockPos().relative(direction);

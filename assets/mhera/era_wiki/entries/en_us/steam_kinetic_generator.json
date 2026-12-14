@@ -29,20 +29,20 @@
           "headers": [
             "Input fluid (100 mB/t)",
             "KU output",
-            "EU equivalent",
+            "FE equivalent",
             "Byproducts and auto-eject faces"
           ],
           "rows": [
             [
               "Steam",
               "200 KU/t",
-              "50 EU/t",
+              "200 FE/t",
               "1 mB Distilled Water every 10 ticks (auto-pushed down)"
             ],
             [
               "Superheated Steam",
               "400 KU/t",
-              "100 EU/t",
+              "400 FE/t",
               "90 mB/t Steam out rear face + 1 mB Distilled Water/10 ticks down"
             ]
           ]

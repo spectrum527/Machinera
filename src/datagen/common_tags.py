@@ -123,6 +123,18 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:crushed_gold": "crushed_raw_materials/gold",
     "mhera:crushed_iron": "crushed_raw_materials/iron",
     "mhera:crushed_lead": "crushed_raw_materials/lead",
+    "mhera:crushed_osmium": "crushed_raw_materials/osmium",
+    "mhera:purified_osmium": "purified_ores/osmium",
+    "mhera:osmium_dust": "dusts/osmium",
+    "mhera:small_osmium_dust": "small_dusts/osmium",
+    "mhera:crushed_nickel": "crushed_raw_materials/nickel",
+    "mhera:purified_nickel": "purified_ores/nickel",
+    "mhera:nickel_dust": "dusts/nickel",
+    "mhera:small_nickel_dust": "small_dusts/nickel",
+    "mhera:crushed_zinc": "crushed_raw_materials/zinc",
+    "mhera:purified_zinc": "purified_ores/zinc",
+    "mhera:zinc_dust": "dusts/zinc",
+    "mhera:small_zinc_dust": "small_dusts/zinc",
     "mhera:crushed_silver": "crushed_raw_materials/silver",
     "mhera:crushed_tin": "crushed_raw_materials/tin",
     "mhera:crushed_uranium": "crushed_raw_materials/uranium",
@@ -210,11 +222,11 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "copper_cable", "insulated_copper_cable", "tin_cable", "insulated_tin_cable",
     "gold_cable", "insulated_gold_cable", "double_insulated_gold_cable",
     "iron_cable", "insulated_iron_cable", "double_insulated_iron_cable", "triple_insulated_iron_cable",
-    "glass_fibre_cable", "detector_cable", "splitter_cable",
+    "glass_fibre_cable", "uhv_cable", "high_speed_detector_cable", "high_speed_splitter_cable", "detector_cable", "splitter_cable",
     "copper_foam_cable", "insulated_copper_foam_cable", "tin_foam_cable", "insulated_tin_foam_cable",
     "gold_foam_cable", "insulated_gold_foam_cable", "double_insulated_gold_foam_cable",
     "iron_foam_cable", "insulated_iron_foam_cable", "double_insulated_iron_foam_cable",
-    "triple_insulated_iron_foam_cable", "glass_fibre_foam_cable", "detector_foam_cable", "splitter_foam_cable",
+    "triple_insulated_iron_foam_cable", "glass_fibre_foam_cable", "uhv_foam_cable", "high_speed_detector_foam_cable", "high_speed_splitter_foam_cable", "detector_foam_cable", "splitter_foam_cable",
     # Logistics tanks & pipes
     "bronze_tank", "iron_tank", "steel_tank", "iridium_tank",
     "bronze_item_pipe_tiny", "bronze_item_pipe_small", "bronze_item_pipe_medium", "bronze_item_pipe_large",
@@ -226,7 +238,6 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     # Power, nuclear, transformers, teleporter & trading
     "nuclear_reactor", "reactor_chamber", "solar_generator", "water_generator", "geo_generator",
     "rt_generator", "creative_generator", "lv_transformer", "mv_transformer", "hv_transformer", "ev_transformer",
-    "lv_energy_adapter", "mv_energy_adapter", "hv_energy_adapter", "ev_energy_adapter", "iv_energy_adapter",
     "wind_generator", "rci_lzh", "rci_rsh", "trade_o_mat", "energy_o_mat",
     "teleporter", "tesla_coil", "magnetizer", "reactor_vessel", "reactor_redstone_port",
     "reactor_fluid_port", "reactor_access_hatch", "nuke", "classic_nuke",
@@ -380,6 +391,7 @@ def generate(repo, out, forge, modern, write):
         "salt": ["mhera:mineral_salt"],
         "silicon_dioxide": ["mhera:silicon_dioxide_dust"],
         "silver": ["mhera:silver_dust"],
+        **{name: [f"mhera:{name}_dust"] for name in ("osmium", "nickel", "zinc")},
         "stone": ["mhera:stone_dust"],
         "sulfur": ["mhera:sulfur_dust"],
         "tin": ["mhera:tin_dust"],
@@ -388,7 +400,7 @@ def generate(repo, out, forge, modern, write):
     # ---- Small / Tiny Dusts ----
     small_dusts = [
         "bronze", "copper", "diamond", "emerald", "gold", "iron",
-        "lapis", "lead", "lithium", "obsidian", "silver", "sulfur", "tin",
+        "lapis", "lead", "lithium", "obsidian", "silver", "sulfur", "tin", "osmium", "nickel", "zinc",
     ]
     emitted_tiny, emitted_small = [], []
     for name in small_dusts:
@@ -467,7 +479,13 @@ def generate(repo, out, forge, modern, write):
         emit(item_dir, "raw_ores", emitted_raw_ores)
 
     processed_metals = ["copper", "gold", "iron", "lead", "silver", "tin", "uranium"]
-    emit_group(item_dir, "crushed_raw_materials", {name: [f"mhera:crushed_{name}"] for name in processed_metals})
+    optional_metals = ("osmium", "nickel", "zinc")
+    processed_metals.extend(optional_metals)
+    emit_group(item_dir, "crushed_raw_materials", {
+        name: [f"mhera:crushed_{name}"] + (
+            [{"id": f"create:crushed_raw_{name}", "required": False}] if name in optional_metals else []
+        ) for name in processed_metals
+    })
     emit_group(item_dir, "purified_ores", {name: [f"mhera:purified_{name}"] for name in processed_metals})
 
     # ---- Ores (Blocks & Items) ----
@@ -635,9 +653,13 @@ def generate(repo, out, forge, modern, write):
 
     # Common tool & armor tags
     tool_parent_values = []
-    if emit(item_dir, "tools/wrench", wrenches):
-        emit(item_dir, "wrenches", [f"#{ns}:tools/wrench"])
-        tool_parent_values.append(f"#{ns}:tools/wrench")
+    for tool_ns in ("c", "forge"):
+        if emit(item_dir, "tools/wrench", wrenches, namespace=tool_ns):
+            emit(item_dir, "tools/wrenches", [f"#{tool_ns}:tools/wrench"], namespace=tool_ns)
+            emit(item_dir, "wrenches", [f"#{tool_ns}:tools/wrench"], namespace=tool_ns)
+            if tool_ns == ns:
+                tool_parent_values.append(f"#{ns}:tools/wrench")
+    emit(item_dir, "external_configurators", [{"id": "mekanism:configurator", "required": False}], namespace="mhera")
     if forge:
         for sub, members in (
             ("pickaxes", pickaxes), ("axes", axes), ("shovels", shovels),

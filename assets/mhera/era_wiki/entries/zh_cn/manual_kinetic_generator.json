@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 70,
   "title": "手摇动能发生机",
-  "summary": "玩家右键摇动曲柄每次注入 40 KU（折合 10 EU）的应急手动动能发生设备。",
+  "summary": "玩家右键摇动曲柄每次注入 40 KU（折合 40 FE）的应急手动动能发生设备。",
   "icon": "mhera:manual_kinetic_generator",
   "tags": [
     "manual_kinetic_generator",
@@ -34,11 +34,11 @@
           "rows": [
             [
               "单次右键产出",
-              "40 KU（经动能发电机折合 10 EU）"
+              "40 KU（经动能发电机折合 40 FE）"
             ],
             [
               "内置动能上限",
-              "最高暂存 120 KU（折合 30 EU）"
+              "最高暂存 120 KU（折合 120 FE）"
             ],
             [
               "交互冷却",

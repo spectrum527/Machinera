@@ -242,6 +242,13 @@ def generate(repo, out, target, write):
         path = "loot_tables" if forge else "loot_table"
         drop = entry.get("drop", name)
         loot = {"type":"minecraft:item","name":"mhera:" + drop}
+        if name in ("lv_transformer","mv_transformer","hv_transformer","ev_transformer"):
+            if forge:
+                loot["functions"]=[{"function":"minecraft:copy_nbt","source":"block_entity","ops":[
+                    {"source":"refund_fe","target":"BlockEntityTag.refund_fe","op":"replace"}]}]
+            else:
+                loot["functions"]=[{"function":"minecraft:copy_components","source":"block_entity",
+                                     "include":["minecraft:custom_data","minecraft:max_stack_size"]}]
         if entry.get("portable"):
             if forge:
                 ops = [{"source":"Items","target":"BlockEntityTag.Items","op":"replace"}]

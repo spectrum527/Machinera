@@ -26,8 +26,8 @@ class FluidSpreaderTest {
         assertNotNull(chlorine);
         assertNotNull(naoh);
 
-        assertEquals(4, FluidSpreaderLogic.energyPerTick(FluidSpreaderLogic.MODE_GAS));
-        assertEquals(8, FluidSpreaderLogic.energyPerTick(FluidSpreaderLogic.MODE_ATOMIZE));
+        assertEquals(16, FluidSpreaderLogic.energyPerTick(FluidSpreaderLogic.MODE_GAS));
+        assertEquals(32, FluidSpreaderLogic.energyPerTick(FluidSpreaderLogic.MODE_ATOMIZE));
 
         // Roughly 1/4 of Chemical Sprayer's per-tick consumption.
         assertEquals(2, FluidSpreaderLogic.fluidMbPerTick(chlorine));
@@ -183,7 +183,7 @@ class FluidSpreaderTest {
         var tooltip = ElectricalTooltipCatalog.lookup("mhera:fluid_spreader");
         assertNotNull(tooltip);
         assertEquals(ElectricalTooltipCatalog.KEY_MACHINE, tooltip.translationKey());
-        assertArrayEquals(new String[] {"1", "32"}, tooltip.args());
+        assertArrayEquals(new String[] {"4096"}, tooltip.args());
     }
 
     @Test

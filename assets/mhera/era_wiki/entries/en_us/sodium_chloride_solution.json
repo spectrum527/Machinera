@@ -27,7 +27,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Feed Sodium Chloride Solution straight back into the §<link;mhera:electrolyzer#overview;Electrolyzer> (200 mB at 32 EU/t for 200 ticks -> 200 mB Sodium Hydroxide Solution + 100 mB Chlorine + 100 mB Hydrogen) to form a high-recovery industrial chlor-alkali cycle."
+          "text": "Feed Sodium Chloride Solution straight back into the §<link;mhera:electrolyzer#overview;Electrolyzer> (200 mB at 128 FE/t for 200 ticks -> 200 mB Sodium Hydroxide Solution + 100 mB Chlorine + 100 mB Hydrogen) to form a high-recovery industrial chlor-alkali cycle."
         },
         {
           "type": "table",

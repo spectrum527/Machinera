@@ -114,7 +114,7 @@ final class FluidCellChecks {
                                 .mayPlace(new ItemStack(NativeGameplayFixture.item("lava_cell"))));
         singleMenu.getSlot(0).set(ore);
         singleMenu.getSlot(6).set(water);
-        single.receive(16_000);
+        single.receive(64_000);
         doubleMenu.getSlot(6).set(twoWater);
         noPowerMenu.getSlot(6).set(new ItemStack(NativeGameplayFixture.item("water_cell")));
         check.accept(
@@ -185,8 +185,8 @@ final class FluidCellChecks {
         geo7001Menu.getSlot(0).set(new ItemStack(NativeGameplayFixture.item("lava_cell")));
         var commands = world.getServer().getCommands();
         var console = world.getServer().createCommandSourceStack().withSuppressedOutput();
-        commands.performPrefixedCommand(console, "data merge block 25 140 18 {eu:2400.0d}");
-        commands.performPrefixedCommand(console, "data merge block 30 140 24 {eu:2400.0d}");
+        commands.performPrefixedCommand(console, "data merge block 25 140 18 {fe:9600L}");
+        commands.performPrefixedCommand(console, "data merge block 30 140 24 {fe:9600L}");
         boundaries.setup(world, check);
     }
 
@@ -251,7 +251,7 @@ final class FluidCellChecks {
                             && doubleMenu.getSlot(14).getItem().getCount() == 8
                             && doubled.fluidContents().getFirst().amount() == 8000);
             doubleMenu.getSlot(0).set(new ItemStack(NativeGameplayFixture.item("crushed_copper")));
-            doubled.receive(16_000);
+            doubled.receive(64_000);
             check.accept(
                     "washer-blocked-products-still-prefill",
                     noPowerMenu.getSlot(6).getItem().isEmpty()
@@ -276,13 +276,13 @@ final class FluidCellChecks {
                                     .getItem()
                                     .is(NativeGameplayFixture.item("fluid_cell"))
                             && geoFuelled.fluidContents().getFirst().amount() == 8000
-                            && geoFuelled.bufferedEu().stored() == 2400);
+                            && geoFuelled.bufferedEu().stored() == 9600);
             check.accept(
                     "geothermal-saturated-7001-preserves-whole-cell",
                     geo7001Menu.getSlot(0).getItem().is(NativeGameplayFixture.item("lava_cell"))
                             && geo7001Menu.getSlot(1).getItem().isEmpty()
                             && geo7001.fluidContents().getFirst().amount() == 7001
-                            && geo7001.bufferedEu().stored() == 2400);
+                            && geo7001.bufferedEu().stored() == 9600);
             check.accept(
                     "geothermal-pipe-may-partially-fill-999-mb-gap",
                     NativeTransferAccess.fill(
@@ -355,7 +355,7 @@ final class FluidCellChecks {
                             && semiEmpty.fluidContents().getFirst().amount() < 1000
                             && semiEmpty.bufferedEu().stored() > 0);
         }
-        if (elapsed % 50 == 0) single.receive(16_000);
+        if (elapsed % 50 == 0) single.receive(64_000);
         int produced = singleMenu.getSlot(9).getItem().getCount();
         if (produced > batches) {
             check.accept(

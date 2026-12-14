@@ -60,6 +60,7 @@ final class WorldInteractions {
                     level, pos, player, stack, state, item.equals("mhera:lava_sheet"));
         if (item.equals("mhera:obscurator"))
             return ObscuredWall.use(level, pos, player, stack, state);
+        if (item.equals("mhera:painter")) return WorldNative.paintCable(level, pos, state, 0);
         if (item.startsWith("mhera:") && item.endsWith("_painter")) {
             String dye = item.substring("mhera:".length(), item.length() - "_painter".length());
             int color = CableColors.dye(dye);
@@ -245,7 +246,7 @@ final class WorldInteractions {
 
     private static void scanOre(
             ServerLevel world, Player player, ItemStack tool, boolean advanced) {
-        if (!player.isCreative() && !WorldNative.spend(tool, advanced ? 250 : 50)) {
+        if (!player.isCreative() && !WorldNative.spend(tool, advanced ? 1_000 : 200)) {
             WorldNative.reply(player, Component.translatable("mhera.world.empty_charge"));
             return;
         }

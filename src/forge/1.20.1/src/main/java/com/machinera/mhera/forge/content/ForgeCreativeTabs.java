@@ -27,6 +27,9 @@ final class ForgeCreativeTabs {
                                     .displayItems(
                                             (params, output) -> {
                                                 for (var path : category.entries()) {
+                                                    if (!com.machinera.mhera.content
+                                                            .CompatMaterialVisibility.current()
+                                                            .visible("mhera:" + path)) continue;
                                                     var entry = item(path);
                                                     if (entry != null) {
                                                         ForgeGear.addCreativeStacks(

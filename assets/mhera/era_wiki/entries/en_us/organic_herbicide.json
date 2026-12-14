@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:organic_herbicide_cell> holds Machinera's early-game botanical herbicide, brewed in the standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 500 mB Water, 2 §<link;mhera:organic_toxic_powder#overview;Organic Toxic Powder>, and 1 Sulfur Dust (120 ticks, 8 EU/t -> 500 mB Organic Herbicide)."
+          "text": "§<item;mhera:organic_herbicide_cell> holds Machinera's early-game botanical herbicide, brewed in the standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 500 mB Water, 2 §<link;mhera:organic_toxic_powder#overview;Organic Toxic Powder>, and 1 Sulfur Dust (120 ticks, 32 FE/t -> 500 mB Organic Herbicide)."
         },
         {
           "type": "paragraph",
@@ -42,7 +42,7 @@
             ],
             [
               "Crop-Matron cost",
-              "200 mB + 10 EU per operation"
+              "200 mB + 40 FE per operation"
             ],
             [
               "Fluid tag",

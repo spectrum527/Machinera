@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 30,
   "title": "Semifluid Generator",
-  "summary": "Liquid-fuel generator producing 16 EU/t from Biogas or 8 EU/t from Creosote. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Liquid-fuel generator producing 64 FE/t from Biogas or 32 FE/t from Creosote.",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
     "biogas",
     "creosote",
-    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:semifluid_generator> is a Tier 1 fluid generator that burns §<link;mhera:biogas#overview;Biogas> from a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:creosote#overview;Creosote> from a §<link;mhera:coke_kiln#overview;Coke Kiln>."
+          "text": "The §<item;mhera:semifluid_generator> is a fluid generator that burns §<link;mhera:biogas#overview;Biogas> from a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:creosote#overview;Creosote> from a §<link;mhera:coke_kiln#overview;Coke Kiln>."
         },
         {
           "type": "table",
@@ -32,26 +31,30 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "Power",
+              "FE"
             ],
             [
               "Biogas output",
-              "16 EU/t at 1 mB/t (1,000 mB = 16,000 EU)"
+              "64 FE/t at 1 mB/t (1,000 mB = 64,000 FE)"
             ],
             [
               "Creosote output",
-              "8 EU/t at 1 mB/t (1,000 mB = 8,000 EU)"
+              "32 FE/t at 1 mB/t (1,000 mB = 32,000 FE)"
             ],
             [
-              "Fuel tank and EU buffer",
-              "10,000 mB tank, 16,000 EU internal buffer"
+              "Fuel tank and FE buffer",
+              "10,000 mB tank, 64,000 FE internal buffer"
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; container input/return slots and one tier 1 charge slot"
+              "Outputs on all 6 faces; container input/return slots and one charge slot"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 64,000 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
         }
       ]
     },
@@ -67,7 +70,7 @@
         {
           "type": "bullets",
           "items": [
-            "Fuel consumption pauses automatically whenever the 16,000 EU buffer cannot hold the next tick's output.",
+            "Fuel consumption pauses automatically whenever the 64,000 FE buffer cannot hold the next tick's output.",
             "Accepts Biogas and Creosote through fluid pipes, hand-held buckets or cells, or the internal container input slot."
           ]
         }

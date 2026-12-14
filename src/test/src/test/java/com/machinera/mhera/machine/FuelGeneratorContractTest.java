@@ -40,24 +40,24 @@ class FuelGeneratorContractTest {
     }
 
     @Test
-    void real1600TickFuelBurnsFor400TicksAndProduces4000Eu() {
-        assertEquals(10, FuelGenerator.DEFAULT_ENERGY_PER_TICK);
-        assertEquals(4000, FuelGenerator.CAPACITY);
-        assertEquals(32, FuelGenerator.OUTPUT_PACKET_LIMIT);
+    void real1600TickFuelBurnsFor400TicksAndProduces16000Fe() {
+        assertEquals(40, FuelGenerator.DEFAULT_ENERGY_PER_TICK);
+        assertEquals(16000, FuelGenerator.CAPACITY);
+        assertEquals(128, FuelGenerator.BASE_OUTPUT_PER_TICK);
         var fuel = new Fuel(1600, 1);
         var generator = generator(fuel);
         var block = new BlockEntityBase(generator);
         block.onLoad();
         assertFalse(generator.isActive());
         ticks(block, 399);
-        assertEquals(new Snapshot(1, 3990), generator.snapshot());
+        assertEquals(new Snapshot(1, 15960), generator.snapshot());
         assertEquals(1, fuel.consumed);
         assertTrue(generator.isActive());
         block.serverTick();
-        assertEquals(new Snapshot(0, 4000), generator.snapshot());
+        assertEquals(new Snapshot(0, 16000), generator.snapshot());
         assertTrue(generator.isActive());
         block.serverTick();
-        assertEquals(new Snapshot(0, 4000), generator.snapshot());
+        assertEquals(new Snapshot(0, 16000), generator.snapshot());
         assertFalse(generator.isActive());
         assertEquals(1, fuel.consumed);
     }
@@ -67,23 +67,23 @@ class FuelGeneratorContractTest {
         var fuel = new Fuel(1600, 1);
         var generator = generator(fuel);
         var block = new BlockEntityBase(generator);
-        generator.restore(new Snapshot(0, 3991));
+        generator.restore(new Snapshot(0, 15964));
         block.onLoad();
         assertFalse(block.serverTick());
-        assertEquals(new Snapshot(0, 3991), generator.snapshot());
+        assertEquals(new Snapshot(0, 15964), generator.snapshot());
         assertEquals(0, fuel.consumed);
         assertFalse(generator.isActive());
-        generator.restore(new Snapshot(0, 3990));
+        generator.restore(new Snapshot(0, 15960));
         assertTrue(block.serverTick());
-        assertEquals(new Snapshot(399, 4000), generator.snapshot());
+        assertEquals(new Snapshot(399, 16000), generator.snapshot());
         assertEquals(1, fuel.consumed);
         assertTrue(block.serverTick());
-        assertEquals(new Snapshot(398, 4000), generator.snapshot());
+        assertEquals(new Snapshot(398, 16000), generator.snapshot());
         assertTrue(generator.isActive());
 
-        generator.restore(new Snapshot(10, 4000));
+        generator.restore(new Snapshot(10, 16000));
         ticks(block, 10);
-        assertEquals(new Snapshot(0, 4000), generator.snapshot());
+        assertEquals(new Snapshot(0, 16000), generator.snapshot());
         assertTrue(generator.isActive());
         assertFalse(block.serverTick());
         assertFalse(generator.isActive());
@@ -107,7 +107,7 @@ class FuelGeneratorContractTest {
         var block = new BlockEntityBase(generator);
         block.onLoad();
         block.serverTick();
-        assertEquals(new Snapshot(0, 10), generator.snapshot());
+        assertEquals(new Snapshot(0, 40), generator.snapshot());
         assertEquals(1, fuel.consumed);
         assertTrue(generator.isActive());
         block.serverTick();
@@ -121,7 +121,7 @@ class FuelGeneratorContractTest {
         firstBlock.onLoad();
         ticks(firstBlock, 25);
         var saved = first.snapshot();
-        assertEquals(new Snapshot(375, 250), saved);
+        assertEquals(new Snapshot(375, 1000), saved);
         firstBlock.onUnload();
         assertFalse(first.isActive());
         ticks(firstBlock, 1000);
@@ -133,26 +133,26 @@ class FuelGeneratorContractTest {
         assertFalse(second.isActive());
         secondBlock.onLoad();
         ticks(secondBlock, 17);
-        assertEquals(new Snapshot(358, 420), second.snapshot());
+        assertEquals(new Snapshot(358, 1680), second.snapshot());
         assertEquals(saved, first.snapshot());
         firstBlock.onLoad();
         firstBlock.serverTick();
-        assertEquals(new Snapshot(374, 260), first.snapshot());
-        assertEquals(new Snapshot(358, 420), second.snapshot());
+        assertEquals(new Snapshot(374, 1040), first.snapshot());
+        assertEquals(new Snapshot(358, 1680), second.snapshot());
     }
 
     @Test
-    void losslessExtractionUsesAtMostOneTierOnePacketAndAllowsPartialPackets() {
+    void losslessExtractionRespectsOutputLimitAndLastWholeFe() {
         var generator = generator(new Fuel(0, 0));
         var block = new BlockEntityBase(generator);
-        generator.restore(new Snapshot(0, 100));
+        generator.restore(new Snapshot(0, 400));
         block.onLoad();
-        assertEquals(32.0, generator.extractEnergy(100), 0.0);
-        assertEquals(new Snapshot(0, 68), generator.snapshot());
-        assertEquals(10.0, generator.extractEnergy(10), 0.0);
-        assertEquals(new Snapshot(0, 58), generator.snapshot());
-        generator.restore(new Snapshot(0, 10));
-        assertEquals(10.0, generator.extractEnergy(100), 0.0);
+        assertEquals(128.0, generator.extractEnergy(400), 0.0);
+        assertEquals(new Snapshot(0, 272), generator.snapshot());
+        assertEquals(40.0, generator.extractEnergy(40), 0.0);
+        assertEquals(new Snapshot(0, 232), generator.snapshot());
+        generator.restore(new Snapshot(0, 40));
+        assertEquals(40.0, generator.extractEnergy(100), 0.0);
         assertEquals(0.0, generator.extractEnergy(100), 0.0);
         assertEquals(new Snapshot(0, 0), generator.snapshot());
     }

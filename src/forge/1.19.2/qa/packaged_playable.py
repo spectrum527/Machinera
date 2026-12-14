@@ -128,11 +128,11 @@ def feed(pos, item, count):
 
 
 def energy(pos, value):
-    return f"if data block {pos} {{mhera_energy:{value}.0d}}"
+    return f"if data block {pos} {{fe:{value}L}}"
 
 
 def generator(pos, ticks, eu):
-    return f"if data block {pos} {{generator:{{fuel_ticks:{ticks},stored_energy:{eu}.0d}}}}"
+    return f"if data block {pos} {{generator:{{fuel_ticks:{ticks},fe:{eu}L}}}}"
 
 
 def items(pos, item, count, slot=0):
@@ -156,7 +156,7 @@ def setup(server):
         *(block(pos, "mhera:copper_cable") for pos in LOSS[1:6]),
         block(LOSS[6], "mhera:batbox"),
         block(RESTART[0], "mhera:generator"), block(RESTART[2], "mhera:macerator"),
-        f"data merge block {RESTART[2]} {{mhera_energy:200.0d}}",
+        f"data merge block {RESTART[2]} {{fe:800L}}",
         *feed(MAIN[0], "minecraft:coal", 1),
         *feed(MAIN[4], "minecraft:coal", 2),
         *feed(GAP[0], "minecraft:coal", 1),
@@ -168,11 +168,11 @@ def setup(server):
     server.require("saved_partial_job", energy(RESTART[2], 0),
                    f"if data block {RESTART[2]} {{mhera_progress:100}}",
                    items(RESTART[2], "minecraft:raw_copper", 1))
-    server.require("disconnected_generator_retained_4000_eu", generator(GAP[0], 0, 4000), energy(GAP[2], 0))
-    server.require("five_cable_loss_3600_eu", generator(LOSS[0], 0, 0), energy(LOSS[6], 3600))
+    server.require("disconnected_generator_retained_16000_fe", generator(GAP[0], 0, 16000), energy(GAP[2], 0))
+    server.require("five_cables_lossless_16000_fe", generator(LOSS[0], 0, 0), energy(LOSS[6], 16000))
     server.require("two_coal_dust_delivered_to_chest", items(FIRST_CHEST, "mhera:coal_dust", 2))
-    server.require("chain_eu_conserved", generator(MAIN[0], 0, 0), energy(MAIN[2], 1600),
-                   energy(MAIN[4], 1200), energy(SIDECAR, 0))
+    server.require("chain_fe_conserved", generator(MAIN[0], 0, 0), energy(MAIN[2], 6400),
+                   energy(MAIN[4], 4800), energy(SIDECAR, 0))
     server.state(MAIN[0], MAIN[2], MAIN[4], FIRST_CHEST, RESTART[2], GAP[0], GAP[2], LOSS[6])
     setup_energy_devices(server)
     setup_logistics(server)
@@ -180,15 +180,15 @@ def setup(server):
 
 
 def restart(server):
-    server.require("persisted_balances_and_product", energy(MAIN[2], 1600),
-                   energy(MAIN[4], 1200), items(FIRST_CHEST, "mhera:coal_dust", 2), energy(LOSS[6], 3600))
+    server.require("persisted_balances_and_product", energy(MAIN[2], 6400),
+                   energy(MAIN[4], 4800), items(FIRST_CHEST, "mhera:coal_dust", 2), energy(LOSS[6], 16000))
     server.require("persisted_partial_job", energy(RESTART[2], 0),
                    f"if data block {RESTART[2]} {{mhera_progress:100}}",
                    items(RESTART[2], "minecraft:raw_copper", 1))
-    server.require("persisted_disconnected_source", generator(GAP[0], 0, 4000), energy(GAP[2], 0))
+    server.require("persisted_disconnected_source", generator(GAP[0], 0, 16000), energy(GAP[2], 0))
     server.send(block(GAP[1], "mhera:tin_cable"),
                 block(RESTART[1], "mhera:insulated_copper_cable"))
-    server.require("reconnected_4000_eu", generator(GAP[0], 0, 0), energy(GAP[2], 4000))
+    server.require("reconnected_16000_fe", generator(GAP[0], 0, 0), energy(GAP[2], 16000))
     server.require("resumed_copper_job", items(RESTART[2], "mhera:crushed_copper", 2, 2))
     server.send(f"setblock {RESTART[2]} minecraft:air destroy")
     server.require("destroy_dropped_inventory",
@@ -212,8 +212,8 @@ def merge(pos, value):
     return f"data merge block {pos} {value}"
 
 
-def seed_eu(pos, value):
-    return merge(pos, f"{{mhera_energy:{value}.0d}}")
+def seed_fe(pos, value):
+    return merge(pos, f"{{fe:{value}L}}")
 
 
 def water(amount):
@@ -232,27 +232,27 @@ def setup_energy_devices(server):
         source, conductor, sink = (f"{x} 150 {z}" for x in (20, 21, 22))
         routes.append((cable, source, conductor, sink))
         server.send(block(source, "mhera:batbox[facing=east]"), block(conductor, f"mhera:{cable}"),
-                    block(sink, "mhera:batbox"), seed_eu(source, 3200))
+                    block(sink, "mhera:batbox"), seed_fe(source, 12800))
     server.send(block("21 149 43", "minecraft:stone"), block("21 150 43", "minecraft:redstone_wire"))
     _, src, cable, sink = routes[-1]
-    server.require("unpowered_splitter_is_open", energy(src, 3200), energy(sink, 0))
+    server.require("unpowered_splitter_is_open", energy(src, 12800), energy(sink, 0))
     server.require("detector_output_fifteen", "if block 21 150 43 minecraft:redstone_wire[power=15]")
     server.send(block(above(cable), "minecraft:redstone_block"))
     for name, source, conductor, receiver in routes:
         server.require("conducts_" + name, f"if block {conductor} mhera:{name}",
-                       energy(source, 0), energy(receiver, 3200))
+                       energy(source, 0), energy(receiver, 12800))
     server.require("detector_output_idle", "if block 21 150 43 minecraft:redstone_wire[power=0]")
     for offset, (kind, cable_name, total) in enumerate(
             (("cesu", "copper_cable", 640), ("mfe", "gold_cable", 2560),
              ("mfsu", "iron_cable", 10240))):
-        # Keep each voltage tier's vertical cable out of the neighboring network.
+        # Keep each storage type's vertical cable out of the neighboring network.
         x = 28 + offset * 4
         source = f"{x} 150 20"
         cable_pos = f"{x} 151 20"
         sink = f"{x} 152 20"
         server.send(block(source, f"mhera:{kind}[facing=up]"), block(cable_pos, f"mhera:{cable_name}"),
-                    block(sink, f"mhera:{kind}"), seed_eu(source, total))
-        server.require("vertical_" + kind + "_tier_transfer", energy(source, 0), energy(sink, total))
+                    block(sink, f"mhera:{kind}"), seed_fe(source, total))
+        server.require("vertical_" + kind + "_fe_transfer", energy(source, 0), energy(sink, total))
 
 
 def setup_logistics(server):

@@ -49,7 +49,7 @@ public final class CropScenario {
             for (int i = 0; i < 32 && plot(level, CENTER).age() < 9; i++) tick(level, CENTER);
             check(plot(level, CENTER).age() == 9, "dynamic stage");
             var harvest = CropAccess.planHarvest(level, CENTER).orElseThrow();
-            check(harvest.outputs().size() == 2 && harvest.costEu() == 31, "multi-output harvest");
+            check(harvest.outputs().size() == 2 && harvest.costFe() == 124, "multi-output harvest");
             check(harvest.commit() && !harvest.commit(), "single commit");
             var fertilizer = new ItemStack(Items.KELP);
             var care = CropAccess.planCare(level, CENTER, fertilizer).orElseThrow();

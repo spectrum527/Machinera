@@ -1,6 +1,6 @@
 package com.machinera.mhera.industrial;
 
-import static com.machinera.mhera.content.PowerGrid.FE_PER_EU;
+import static com.machinera.mhera.industrial.LegacyAdapters.FE_PER_EU;
 
 import com.machinera.mhera.energy.graph.PacketBudget;
 

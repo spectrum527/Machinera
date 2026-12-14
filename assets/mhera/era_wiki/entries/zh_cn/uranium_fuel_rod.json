@@ -34,7 +34,7 @@
         },
         {
           "type": "paragraph",
-          "text": "设燃料棒自身单元数为 C（单棒为 1，双联为 2，四联为 4），基础自脉冲数为 P₀（单棒为 1，双联为 2，四联为 3）。上下左右相邻格每存在 1 个燃料棒或中子反射板，发电与产热脉冲 P 各加 1；相邻格若为增殖棒（§<item;mhera:lithium_fuel_rod> 或 §<item;mhera:depleted_isotope_fuel_rod>），则仅使产热脉冲加 1。每周期产热为 2×C×P×(P+1)，发电功率为 5×C×P EU/t。"
+          "text": "设燃料棒自身单元数为 C（单棒为 1，双联为 2，四联为 4），基础自脉冲数为 P₀（单棒为 1，双联为 2，四联为 3）。上下左右相邻格每存在 1 个燃料棒或中子反射板，发电与产热脉冲 P 各加 1；相邻格若为增殖棒（§<item;mhera:lithium_fuel_rod> 或 §<item;mhera:depleted_isotope_fuel_rod>），则仅使产热脉冲加 1。每周期产热为 2×C×P×(P+1)，发电功率为 5×C×P FE/t。"
         },
         {
           "type": "table",
@@ -50,25 +50,25 @@
             [
               "燃料棒(铀)",
               "1",
-              "5 EU/t",
+              "20 FE/t",
               "4 热/周期",
-              "2,000,000 EU",
+              "8,000,000 FE",
               "燃料棒(枯竭铀)"
             ],
             [
               "双联燃料棒(铀)",
               "2",
-              "20 EU/t",
+              "80 FE/t",
               "24 热/周期",
-              "8,000,000 EU",
+              "32,000,000 FE",
               "双联燃料棒(枯竭铀)"
             ],
             [
               "四联燃料棒(铀)",
               "4",
-              "60 EU/t",
+              "240 FE/t",
               "96 热/周期",
-              "24,000,000 EU",
+              "96,000,000 FE",
               "四联燃料棒(枯竭铀)"
             ]
           ]
@@ -99,9 +99,10 @@
               "count": 1
             }
           ],
-          "energy_per_tick": 1,
+          "energy_per_tick": 4,
           "duration_ticks": 100,
-          "progress_style": "arrow"
+          "progress_style": "arrow",
+          "energy_unit": "FE"
         },
         {
           "type": "recipe",
@@ -115,7 +116,7 @@
         },
         {
           "type": "paragraph",
-          "text": "除装罐外，1 个 §<item;mhera:re_enriched_uranium> 与 1 份煤粉无序合成也可制得 1 根 §<item;mhera:uranium_fuel_rod>。燃料棒耗尽后转化为对应的枯竭铀棒，送入预热至 4,000 热量的 §<link;mhera:centrifuge#overview;热能离心机>（48 EU/t，500 刻）可提取钚与铀-238。"
+          "text": "除装罐外，1 个 §<item;mhera:re_enriched_uranium> 与 1 份煤粉无序合成也可制得 1 根 §<item;mhera:uranium_fuel_rod>。燃料棒耗尽后转化为对应的枯竭铀棒，送入预热至 4,000 热量的 §<link;mhera:centrifuge#overview;热能离心机>（192 FE/t，500 刻）可提取钚与铀-238。"
         },
         {
           "type": "table",

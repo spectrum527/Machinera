@@ -6,7 +6,6 @@ import com.machinera.mhera.industrial.WorkshopNode;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -87,7 +86,7 @@ final class WorkshopChecks {
                                 false)
                         == 1);
         var washer = (WorkshopNode) world.getBlockEntity(WASHER);
-        check.accept("native-ore-washer-receives-eu", washer.receive(16_000) >= 8_000);
+        check.accept("native-ore-washer-receives-fe", washer.receive(64_000) >= 32_000);
         check.accept(
                 "native-ore-washer-accepts-crushed-copper",
                 NativeTransferAccess.insert(
@@ -99,7 +98,7 @@ final class WorkshopChecks {
                         == 1);
 
         var charged = new ItemStack(NativeGameplayFixture.item("batbox"));
-        charged.set(energyComponent(), 36_000.0);
+        charged.set(EnergyTierChecks.energyComponent(), 144_000L);
         NativeGameplayFixture.place(world, player, "batbox", POWER, charged);
         NativeGameplayFixture.place(world, player, "insulated_copper_cable", POWER.east());
         NativeGameplayFixture.place(world, player, "electric_heat_generator", HEATER);
@@ -148,7 +147,7 @@ final class WorkshopChecks {
                         == 4000);
         NativeGameplayFixture.place(world, player, "fluid_bottler", BOTTLER);
         var bottler = (WorkshopNode) world.getBlockEntity(BOTTLER);
-        check.accept("native-bottler-receives-400-eu", bottler.receive(400) == 400);
+        check.accept("native-bottler-receives-1600-fe", bottler.receive(1600) == 1600);
         check.accept(
                 "native-bottler-accepts-two-empty-cells",
                 NativeTransferAccess.insert(
@@ -173,7 +172,7 @@ final class WorkshopChecks {
         world.setBlockAndUpdate(ELECTROLYZER.above(), tank);
         world.setBlockAndUpdate(ELECTROLYZER.below(), tank);
         var electrolyzer = (WorkshopNode) world.getBlockEntity(ELECTROLYZER);
-        check.accept("native-electrolyzer-receives-2560-eu", electrolyzer.receive(2560) == 2560);
+        check.accept("native-electrolyzer-receives-10240-fe", electrolyzer.receive(10240) == 10240);
         check.accept(
                 "native-electrolyzer-accepts-water",
                 NativeTransferAccess.fill(
@@ -399,7 +398,7 @@ final class WorkshopChecks {
                             && NativeTransferAccess.volume(world, BOTTLER, Direction.NORTH) == 0);
             var electrolyzer = (WorkshopNode) world.getBlockEntity(ELECTROLYZER);
             check.accept(
-                    "electrolysis-2560-eu-does-not-finish-a-6400-eu-batch",
+                    "electrolysis-10240-fe-does-not-finish-a-25600-fe-batch",
                     electrolyzer.fluidContents().getFirst().amount() == 40
                             && electrolyzer.bufferedEu().stored() == 0
                             && NativeTransferAccess.volume(
@@ -408,7 +407,8 @@ final class WorkshopChecks {
                             && NativeTransferAccess.volume(
                                             world, ELECTROLYZER.above(), Direction.DOWN)
                                     == 0);
-            check.accept("electrolysis-pays-remaining-3840-eu", electrolyzer.receive(3840) == 3840);
+            check.accept(
+                    "electrolysis-pays-remaining-15360-fe", electrolyzer.receive(15360) == 15360);
         }
         if (elapsed == 1350) {
             check.accept(
@@ -419,7 +419,7 @@ final class WorkshopChecks {
                                     == 20);
             var electrolyzer = (WorkshopNode) world.getBlockEntity(ELECTROLYZER);
             check.accept(
-                    "native-electrolysis-used-exactly-6400-eu-and-40-mb",
+                    "native-electrolysis-used-exactly-25600-fe-and-40-mb",
                     electrolyzer.fluidContents().getFirst().amount() == 0
                             && electrolyzer.bufferedEu().stored() == 0);
         }
@@ -453,19 +453,5 @@ final class WorkshopChecks {
         check.accept("native-steel-no-shortcut-before-4000-ticks", elapsed >= 4000);
         complete = true;
         return true;
-    }
-
-    @SuppressWarnings("unchecked")
-    private static DataComponentType<Double> energyComponent() {
-        return (DataComponentType<Double>)
-                BuiltInRegistries.DATA_COMPONENT_TYPE.stream()
-                        .filter(
-                                type ->
-                                        BuiltInRegistries.DATA_COMPONENT_TYPE
-                                                .getKey(type)
-                                                .toString()
-                                                .equals("mhera:eu"))
-                        .findFirst()
-                        .orElseThrow();
     }
 }

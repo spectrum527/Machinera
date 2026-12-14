@@ -80,7 +80,7 @@ def region_generator(directory, phase):
         if actual[key] != compare[key]:
             raise AssertionError(f"{phase} native block data differs from the saved generator at {key}")
     if (actual["id"] != (8, "mhera_qa:fuel_generator") or actual["generator"][1]["fuel_ticks"] != (3, 363)
-            or actual["generator"][1]["stored_energy"] != (6, 370.0)
+            or actual["generator"][1]["fe"] != (4, 1480)
             or actual["qa_slot"][1]["id"] != (8, "minecraft:coal") or actual["qa_slot"][1]["Count"] != (1, 1)):
         raise AssertionError("Persisted generator fields have unexpected types or values")
     return {"region": str(region.relative_to(directory)), "chunk": [cx, cz], "position": [x, y, z],
@@ -89,17 +89,17 @@ def region_generator(directory, phase):
 
 
 def machine_samples(phase, result):
-    expected = ({"lava": (0, 0, 0, "minecraft:lava_bucket"), "saved": (37, 363, 370, "minecraft:coal")}
-                if phase == "write" else {"cold": (0, 363, 370, "minecraft:coal"),
-                                          "full": (363, 0, 4000, "minecraft:coal"),
-                                          "afterPacket": (363, 0, 3968, "minecraft:coal")})
+    expected = ({"lava": (0, 0, 0, "minecraft:lava_bucket"), "saved": (37, 363, 1480, "minecraft:coal")}
+                if phase == "write" else {"cold": (0, 363, 1480, "minecraft:coal"),
+                                          "full": (363, 0, 16000, "minecraft:coal"),
+                                          "afterOutput": (363, 0, 15872, "minecraft:coal")})
     if result["generator.position"] != "29, 90, 25":
         raise AssertionError("Generator coordinates changed")
     for sample, values in expected.items():
         key = "generator." + sample + "."
         seen = (int(result[key + "workTicks"]), int(result[key + "fuelTicks"]),
-                float(result[key + "eu"]), result[key + "item"])
+                float(result[key + "fe"]), result[key + "item"])
         if seen != values or int(result[key + "count"]) != 1:
             raise AssertionError(f"{sample}: {seen}, expected {values} with exactly one item")
-    if phase == "read" and (float(result["generator.drawnEU"]), float(result["generator.removedPortEU"])) != (32, 0):
-        raise AssertionError("Loaded and removed port debits differ from 32 and 0 EU")
+    if phase == "read" and (float(result["generator.drawnFE"]), float(result["generator.removedPortFE"])) != (128, 0):
+        raise AssertionError("Loaded and removed port debits differ from 128 and 0 FE")

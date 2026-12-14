@@ -50,6 +50,8 @@ jobs:
         run: python3 -m unittest discover -s src/test -p test_runtime_jar.py
       - name: Test installed release JAR discovery
         run: python3 -m unittest discover -s tools/qa -p 'test_*.py'
+      - name: Verify offline world migration and checkpoint recovery
+        run: python3 -B -m unittest discover -s tools/migration -p 'test_*.py'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -81,13 +83,19 @@ jobs:
           gradle-home-cache-strict-match: true
           gradle-home-cache-excludes: |
             caches/build-cache-*
-      - name: Fetch Wikiera 3.9.9 SPI JAR (compileOnly, never bundled)
+      - name: Check out the Wikiera 4.x compile-time API
+        uses: actions/checkout@v4
+        with:
+          repository: spectrum527/Wikiera
+          ref: ec27a0ce8c6478d05b3c933f73e5becc0df903be
+          path: build/dependencies/Wikiera
+          persist-credentials: false
+      - name: Build the pinned Wikiera API
         run: |
-          mkdir -p "$RUNNER_TEMP/wikiera-spi"
-          curl -fsSL --retry 3 \
-            "https://github.com/spectrum527/Wikiera/releases/download/v3.9.9/wikiera-forge-1.20.1-3.9.9.jar" \
-            -o "$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar"
-          echo "MHERA_WIKIERA_COMMON_JAR=$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar" >> "$GITHUB_ENV"
+          cd build/dependencies/Wikiera
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          ./gradlew :common:jar
+          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
       - name: Build target and verify JAR contract
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
       - name: Run 1.21.1 GameTests
@@ -199,13 +207,19 @@ jobs:
           gradle-home-cache-strict-match: true
           gradle-home-cache-excludes: |
             caches/build-cache-*
-      - name: Fetch Wikiera 3.9.9 SPI JAR (compileOnly, never bundled)
+      - name: Check out the Wikiera 4.x compile-time API
+        uses: actions/checkout@v4
+        with:
+          repository: spectrum527/Wikiera
+          ref: ec27a0ce8c6478d05b3c933f73e5becc0df903be
+          path: build/dependencies/Wikiera
+          persist-credentials: false
+      - name: Build the pinned Wikiera API
         run: |
-          mkdir -p "$RUNNER_TEMP/wikiera-spi"
-          curl -fsSL --retry 3 \
-            "https://github.com/spectrum527/Wikiera/releases/download/v3.9.9/wikiera-forge-1.20.1-3.9.9.jar" \
-            -o "$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar"
-          echo "MHERA_WIKIERA_COMMON_JAR=$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar" >> "$GITHUB_ENV"
+          cd build/dependencies/Wikiera
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          ./gradlew :common:jar
+          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
       - name: Build Forge 1.19.2 production JAR and verify contracts
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
       - name: Prepare Forge 1.19.2 QA server launch and fixture JAR
@@ -293,13 +307,19 @@ jobs:
           gradle-home-cache-strict-match: true
           gradle-home-cache-excludes: |
             caches/build-cache-*
-      - name: Fetch Wikiera 3.9.9 SPI JAR (compileOnly, never bundled)
+      - name: Check out the Wikiera 4.x compile-time API
+        uses: actions/checkout@v4
+        with:
+          repository: spectrum527/Wikiera
+          ref: ec27a0ce8c6478d05b3c933f73e5becc0df903be
+          path: build/dependencies/Wikiera
+          persist-credentials: false
+      - name: Build the pinned Wikiera API
         run: |
-          mkdir -p "$RUNNER_TEMP/wikiera-spi"
-          curl -fsSL --retry 3 \
-            "https://github.com/spectrum527/Wikiera/releases/download/v3.9.9/wikiera-forge-1.20.1-3.9.9.jar" \
-            -o "$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar"
-          echo "MHERA_WIKIERA_COMMON_JAR=$RUNNER_TEMP/wikiera-spi/wikiera-common-3.9.9.jar" >> "$GITHUB_ENV"
+          cd build/dependencies/Wikiera
+          sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
+          ./gradlew :common:jar
+          echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
       - name: Build Forge 1.20.1 production JAR, run unit tests, and verify contracts
         run: >-
           python3 tools/qa/retry_gradle.py --

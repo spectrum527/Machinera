@@ -130,6 +130,10 @@ final class WorkshopNative {
                 RegisterCapabilitiesEvent.class,
                 event -> {
                     event.registerBlockEntity(
+                            Capabilities.Energy.BLOCK,
+                            WorkshopPlatform.type(),
+                            MachinePorts::energy);
+                    event.registerBlockEntity(
                             Capabilities.Item.BLOCK,
                             WorkshopPlatform.type(),
                             (node, side) ->

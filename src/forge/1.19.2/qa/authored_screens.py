@@ -23,15 +23,15 @@ ELECTROLYZER_WELLS = ((78, 16), (36, 61), (57, 61), (78, 61), (99, 61), (120, 61
 
 def initial_state(path):
     if path == "metal_former":
-        return ('{mhera_energy:3500.0d,mhera_mode:1,Items:['
+        return ('{fe:14000L,mhera_mode:1,Items:['
                 '{Slot:0b,id:"minecraft:copper_ingot",Count:2b},'
                 '{Slot:18b,id:"mhera:overclocker_upgrade",Count:1b}]}')
     if path == "ore_washing_plant":
-        return ('{mhera_energy:16000.0d,'
+        return ('{fe:64000L,'
                 'Items:[{Slot:0b,id:"mhera:crushed_tin",Count:2b},'
                 '{Slot:6b,id:"minecraft:water_bucket",Count:1b}]}')
     if path == "semifluid_generator":
-        return '{mhera_energy:350.0d}'
+        return '{fe:1400L}'
     if path == "pump":
         return '{mhera_input_fluid:{FluidName:"minecraft:water",Amount:1000}}'
     return None
@@ -198,23 +198,23 @@ def owner_clicks(client, item, corner):
 
 def energize_workshop(client, path, layout):
     item, initial, final, delta = {
-        "metal_former": ("mhera:re_battery", 300, 0, 300),
-        "induction_furnace": ("mhera:advanced_re_battery", 250, 0, 250),
-        "semifluid_generator": ("mhera:re_battery", 9980, 10000, -20),
+        "metal_former": ("mhera:re_battery", 1200, 0, 1200),
+        "induction_furnace": ("mhera:advanced_re_battery", 1000, 0, 1000),
+        "semifluid_generator": ("mhera:re_battery", 39920, 40000, -80),
     }[path]
     corner = layout["slots"]["26"]
     before = client.act("state")["workshopEnergy"]
-    owner_clicks(client, f"{item}{{mhera_energy:{initial}.0d}}", corner)
+    owner_clicks(client, f"{item}{{mhera_fe:{initial}L}}", corner)
 
     def matches(state):
         slots = state.get("uiPanel", {}).get("slots", [])
         battery = next((slot for slot in slots if slot["index"] == 26), {})
-        charge = re.search(r"mhera_energy:([0-9.]+)d", battery.get("tag", ""))
+        charge = re.search(r"mhera_fe:([0-9]+)[Ll]", battery.get("tag", ""))
         return (state.get("workshopEnergy") == before + delta
                 and item_matches(battery, {"item": item})
-                and (float(charge[1]) if charge else 0) == final)
+                and (int(charge[1]) if charge else 0) == final)
 
-    client.check(path + "-real-battery-exchanged-exact-eu", matches, timeout=8)
+    client.check(path + "-real-battery-exchanged-exact-fe", matches, timeout=8)
     file, frame = capture(client, path + "_battery")
     return {"item": item, "slot": corner, "itemBefore": initial, "itemAfter": final,
             "machineBefore": before, "machineAfter": before + delta,
@@ -501,7 +501,7 @@ def audit(client, devices, layouts):
             def restored(state):
                 returned = any(item_matches(stack, device["onCloseItem"])
                                for stack in state.get("uiInventory", []))
-                return returned and state.get("uiHeldEu", 1000) < device.get("priorEu", 1000)
+                return returned and state.get("uiHeldFe", 4000) < device.get("priorFe", 4000)
 
             try:
                 client.check(path + "-returned-analysis-on-close", restored, timeout=10)
@@ -520,7 +520,7 @@ def load_devices(file):
             path = row["id"].removeprefix("mhera:")
             if path in ("scanner", "advanced_scanner"):
                 row["setup"] = [
-                    f"item replace entity P2Tester weapon.mainhand with mhera:{path}{{mhera_energy:1000.0d}}",
+                    f"item replace entity P2Tester weapon.mainhand with mhera:{path}{{mhera_fe:4000L}}",
                     "setblock 31 90 24 minecraft:diamond_ore",
                     "setblock 34 90 23 minecraft:emerald_ore",
                 ]
@@ -575,7 +575,7 @@ def load_devices(file):
             ]
         if path == "cropnalyzer":
             seed = 'mhera:crop_seed_bag{mhera_crop_genome:"potato,1,1,1,0"}'
-            row["setup"] = ["item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer{mhera_energy:1000.0d}",
+            row["setup"] = ["item replace entity P2Tester weapon.mainhand with mhera:cropnalyzer{mhera_fe:4000L}",
                             f"item replace entity P2Tester hotbar.1 with {seed}"]
             row["retainedMainHand"] = True
             expected = {"at": [41, 7], "item": "mhera:crop_seed_bag", "tag": "potato,1,1,1,1"}

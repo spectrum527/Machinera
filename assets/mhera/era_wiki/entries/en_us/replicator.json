@@ -3,14 +3,13 @@
   "category": "uu_machines",
   "order": 40,
   "title": "Replicator",
-  "summary": "Liquid UU-Matter fabricator that reads an adjacent Pattern Storage and replicates items in 3 ticks (96 EU) with microliter precision. Voltage tier 4, max voltage 2048 EU/p.",
+  "summary": "Liquid UU-Matter fabricator that reads an adjacent Pattern Storage and replicates items in 3 ticks (384 FE) with microliter precision.",
   "icon": "mhera:replicator",
   "tags": [
     "replicator",
     "uu-matter",
     "iridium",
-    "pattern storage",
-    "Voltage tier 4"
+    "pattern storage"
   ],
   "item_bindings": [
     "mhera:replicator"
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:replicator> is the Tier 4 fabrication unit at the end of the liquid UU-Matter pipeline. Reading the active pattern from an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage>, it consumes liquid §<item;mhera:uu_matter> from its 16,000 mB tank and produces 1 item every 3 ticks (0.15 seconds) at 32 EU/t (96 EU per item)."
+          "text": "The §<item;mhera:replicator> is the fabrication unit at the end of the liquid UU-Matter pipeline. Reading the active pattern from an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage>, it consumes liquid §<item;mhera:uu_matter> from its 16,000 mB tank and produces 1 item every 3 ticks (0.15 seconds) at 128 FE/t (384 FE per item)."
         },
         {
           "type": "table",
@@ -32,16 +31,16 @@
           ],
           "rows": [
             [
-              "Input voltage",
-              "Voltage tier 4, max voltage 2048 EU/p"
+              "FE connection",
+              "FE"
             ],
             [
               "Working consumption and time",
-              "32 EU/t for 3 ticks (96 EU per replicated item)"
+              "128 FE/t for 3 ticks (384 FE per replicated item)"
             ],
             [
               "Internal buffer",
-              "2,000,000 EU"
+              "8,000,000 FE"
             ],
             [
               "UU-Matter inlet tank",

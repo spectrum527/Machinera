@@ -30,28 +30,28 @@
           "headers": [
             "Connected water body",
             "Output (KU/t)",
-            "Equivalent EU/t (via Kinetic Generator)"
+            "Equivalent FE/t (via Kinetic Generator)"
           ],
           "rows": [
             [
               "Artificial pool or unverified water",
               "4 KU/t",
-              "1 EU/t"
+              "4 FE/t"
             ],
             [
               "Natural River or Frozen River",
               "150 KU/t",
-              "37.5 EU/t"
+              "150 FE/t"
             ],
             [
               "Natural Ocean (all shallow variants)",
               "300 KU/t",
-              "75 EU/t"
+              "300 FE/t"
             ],
             [
               "Natural Deep Ocean (all deep variants)",
               "400 KU/t",
-              "100 EU/t"
+              "400 FE/t"
             ]
           ]
         }

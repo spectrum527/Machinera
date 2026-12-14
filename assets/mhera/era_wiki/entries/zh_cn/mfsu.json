@@ -3,12 +3,11 @@
   "category": "energy_storage",
   "order": 40,
   "title": "超高压储电箱",
-  "summary": "储电容量 40,000,000 EU。电压等级4，最大电压2048 EU/p。",
+  "summary": "容量 160,000,000 FE，整机输入和输出各 8,192 FE/t。",
   "icon": "mhera:mfsu",
   "tags": [
     "mfsu",
     "storage",
-    "电压等级4",
     "lapotron",
     "超高压储电箱",
     "超高压"
@@ -19,34 +18,34 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备概述与参数",
+      "title": "储能与接线",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mfsu> 是最高等级的 4 级（EV）电网储能装置，用于缓冲核反应堆、高级光伏阵列与 UU 物质产线，并可为 §<link;mhera:lapotron_crystal#overview;兰波顿水晶> 及量子盔甲充电。"
+          "text": "用§<link;mhera:wrench#overview;扳手>调整圆点输出面的朝向。其余五个输入面共用 8,192 FE/t 的额度，可直接连接任意 FE 电源。"
         },
         {
           "type": "table",
           "headers": [
-            "参数项",
-            "数值 / 规则"
+            "项目",
+            "数值"
           ],
           "rows": [
             [
-              "电压等级与包上限",
-              "4 级（EV），输入和输出均为每包最多 2,048 EU"
+              "容量",
+              "160,000,000 FE"
             ],
             [
-              "最大蓄电量",
-              "40,000,000 EU（拆下时默认保留 80% 已存电量）"
+              "输入 / 输出",
+              "8,192 / 8,192 FE/t"
             ],
             [
-              "充放电槽位",
-              "支持 1 至 4 级电力物品"
+              "恒流充满",
+              "19,532 tick"
             ],
             [
-              "同档变压器",
-              "可接 §<link;mhera:ev_transformer#overview;超高压变压器> 的降压输出端"
+              "拆除时保留",
+              "默认 80%，向下取整"
             ]
           ]
         }
@@ -54,20 +53,20 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "合成配方与输电要求",
+      "title": "合成和红石控制",
       "blocks": [
         {
           "type": "recipe",
           "item": "mhera:mfsu",
-          "title": "超高压储电箱合成配方"
+          "title": "合成配方"
         },
         {
-          "type": "bullets",
-          "items": [
-            "带圆点的正面输出电量，其余五面接收输入。潜行空手右键或点击界面按钮可切换 7 档红石模式。",
-            "超高压储电箱正面每刻发出 2,048 EU/p 数据包，主干线建议使用低损耗的 §<link;mhera:glass_fibre_cable#overview;玻璃纤维导线> 或 §<link;mhera:iron_cable#overview;3x绝缘高压导线>。",
-            "向普通工业机器供电前，需依次通过 §<link;mhera:hv_transformer#overview;高压变压器>、§<link;mhera:mv_transformer#overview;中压变压器> 与 §<link;mhera:lv_transformer#overview;低压变压器> 降压，或在目标机器内配置足够数量的 §<link;mhera:transformer_upgrade#overview;高压升级>。"
-          ]
+          "type": "paragraph",
+          "text": "比较器按储电比例输出 0 至 15 级信号。红石模式按额定输出量判断余量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "七种模式与§<link;mhera:batbox#overview;低压储电箱>相同。本机一刻额定输出为 8,192 FE，二十刻为 163,840 FE。"
         }
       ]
     }

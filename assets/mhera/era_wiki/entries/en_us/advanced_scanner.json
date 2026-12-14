@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 170,
   "title": "OV Scanner",
-  "summary": "Tier 2 wide-range ore scanner holding 1,000,000 EU that surveys a 13x13x13 cube around the player for 250 EU per scan.",
+  "summary": "wide-range ore scanner holding 4,000,000 FE that surveys a 13x13x13 cube around the player for 1,000 FE per scan.",
   "icon": "mhera:advanced_scanner",
   "tags": [
     "ov scanner",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_scanner> upgrades the §<link;mhera:scanner#overview;OD Scanner> to Tier 2 capacity and doubles scan radius. Each right-click spends 250 EU to count ore blocks across a 6-block radius (13x13x13 cube)."
+          "text": "The §<item;mhera:advanced_scanner> upgrades the §<link;mhera:scanner#overview;OD Scanner> to capacity and doubles scan radius. Each right-click spends 1,000 FE to count ore blocks across a 6-block radius (13x13x13 cube)."
         },
         {
           "type": "table",
@@ -31,11 +31,11 @@
           "rows": [
             [
               "Energy capacity",
-              "1,000,000 EU"
+              "4,000,000 FE"
             ],
             [
-              "Charger tier / rate",
-              "Voltage tier 2 / 512 EU/t"
+              "Charging rate",
+              "2,048 FE/t"
             ],
             [
               "Handheld scan area",
@@ -43,11 +43,7 @@
             ],
             [
               "Cost per scan",
-              "250 EU"
-            ],
-            [
-              "Minimum charger",
-              "§<link;mhera:cesu#overview;MV Storage Unit> or higher"
+              "1,000 FE"
             ]
           ]
         },

@@ -1,8 +1,23 @@
 # 机电纪元（Machinera / `mhera`）附属模组与零 Mixin 扩展接入指南
 
-> 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera >= 3.0.0` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
+> 本文档面向 **纪元（Era）科技模组生态**（如环保纪元 `Ecolera` / `ecera`、冒险纪元 `Advera` / `avera` 等）及任意第三方附属模组开发者，说明如何在 **零 Mixin、零私有反射** 的前提下，通过 `Machinera 4.x` 公开 API 与 `ServiceLoader` SPI 接入全套机器、流体、反应堆、能源网、热能、动能、升级与 HUD 遥测体系。
 
 ---
+
+## 4.x 供电接口
+
+`main` 维护 4.x，3.9.9 的源码和联动接口保留在 `Legacy`。所有附属需重新编译。世界升级只能在同端副本上进行。
+
+| 旧入口 | 4.x 接入 | 返回值 |
+|---|---|---|
+| `EuBuffer.bufferedEu()` | `FeBuffer.feStored()` 与 `feCapacity()` | 整数 FE，类型 long |
+| `WorldPowerPort.offer()` 与 `packetsPerTick()` | `maxExtract()` 与 `maxReceive()` | 每 tick 的整机上限，FE/t |
+| `receive(double)` 与 `draw(double)` | `receiveFe(long, boolean)` 与 `extractFe(long, boolean)` | 实收、实付的 FE，第二参为 true 时仅试算 |
+| `PowerNode.fePort` | `MachinePorts.energy(BlockEntity, Direction)` | 该加载器的标准 FE 能力 |
+| `CropAccess.Plan.costEu()` | `CropAccess.Plan.costFe()` | 一次操作的整笔费用，long FE |
+| `EuItems.charge` | `FeTransfer.charge(BlockEntity, ItemStack, long)` | 实际充入并从同一机器输出预算扣除的 FE |
+
+环保、冒险和农厨的自有机型需注册各自的按面能力。壳体通过 `energyOwner()` 指向同一核心。旧 Java 名称保留作源码过渡时，4.x 的数值一律按 FE 传入，禁止再乘 4。经贸、物流、计算可直接使用平台 FE。百科配方显式传入单位和长整型功率。
 
 ## 作物与杂交
 
@@ -14,14 +29,14 @@
 
 ### 1.1 前置版本声明
 
-在附属模组的元数据文件中声明 `mhera` 最低版本 `[3.0.0,)`（示例）：
+在附属模组的元数据文件中声明 `mhera` 最低版本 `[4.0.0,5.0.0)`（示例）：
 
 - **Forge 1.19.2 / 1.20.1 (`META-INF/mods.toml`)**：
   ```toml
   [[dependencies.your_mod]]
   modId = "mhera"
   mandatory = true
-  versionRange = "[3.0.0,)"
+  versionRange = "[4.0.0,5.0.0)"
   ordering = "AFTER"
   side = "BOTH"
   ```
@@ -30,7 +45,7 @@
   [[dependencies.your_mod]]
   modId = "mhera"
   type = "required"
-  versionRange = "[3.0.0,)"
+  versionRange = "[4.0.0,5.0.0)"
   ordering = "AFTER"
   side = "BOTH"
   ```
@@ -43,11 +58,9 @@
 python3 tools/sync_mhera_libs.py --targets ../Ecolera/.mhera-libs
 ```
 
-### 1.3 跨版本兼容承诺
+### 1.3 版本边界
 
-`Machinera 3.0.0` 仅以纯新增接口、公开注册表与 `default` 方法方式演进，对同生态 `2.2.2` 模组（物流纪元 `Transitera`、经贸纪元 `Monetera`、计算纪元 `Computera`）保持 100% 二进制向后兼容。
-
----
+请使用相同 Minecraft 和加载器版本的 4.x 接口重新编译。3.9.9 的示例仅适用于 `Legacy`。
 
 ## 2. 启动自动发现 SPI（`MachineraExtensionProvider`）
 
@@ -180,16 +193,12 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
 
 ### 3.4 能源网、导线、电动物品与动力套装
 
-- **导线视觉连接**：
-  - 实现 `com.machinera.mhera.power.CableConnectable`（`boolean connectsCable(BlockState state, Direction side)`），或将方块加入方块标签 `#mhera:cable_connectable`（Forge 1.19.2 位于 `data/mhera/tags/blocks/cable_connectable.json`，NeoForge 位于 `data/mhera/tags/block/cable_connectable.json`）。
-  - 四端 `CableBlock` 亦会自动按具体接触面 `side.getOpposite()` 校验相邻 `WorldPowerPort.energyPorts()`。
-- **自定义导体与过压钩子（`com.machinera.mhera.power.WorldPowerPort`）**：
-  - 新增零值安全的 `default` 方法（原生兼容 `Computera 2.2.2` 等 JDK 动态代理）：`conducts()`（默认 `false`）、`lineLoss()`（默认 `0`）、`exposedConductor()`（默认 `false`）、`boolean onOverload(ServerLevel level, double arrivedVoltage)`（默认返回 `false`，交由能源网执行 `WorldEnergy.defaultOverload`；返回 `true` 表示自定义拦截过压）、`boolean passiveNetworkNode()`（默认 `false`，被动导体或无 tick 节点可覆写返回 `true` 以豁免 `ranThisTick` 校验）。
-- **电动物品（`com.machinera.mhera.power.EuItem` & `EuItems`）**：
-  - 强前置附属可直接让物品类实现 `EuItem`（核心方法 `getStoredEu`、`setStoredEu`、`getMaxEu`、`getTransferLimit`、`getEuTier`，及可选 `default` 方法 `canProvideEu`、`acceptsEuCharge`、`isEuDisposable`、`isEuPack`、`isEuHotbarCharger`、`euPowerSlotLimit`、`chargeEu`、`dischargeEu`、`spendEu`）。
-  - 可选软联动模组无需让 `Item` 直接 `implements EuItem`，可在隔离的兼容桥接类中调用 `EuItems.registerAdapter(Item, EuItem)` 注册外部适配器（测试清理可调用 `EuItems.unregisterAdapter(Item)`），运行时统一由 `EuItems.resolve(ItemStack)` 解析（直连实现优先，未实现时回退至注册表）。
-  - 两种方式均自动接入各档储电箱、充电座、机器充/放电槽、背包/热栏互充、手持互充及 `#c:tools/wrench`/`#forge:tools/wrench` 电动扳手扣电。
-  - 跨端代码统一调用 `com.machinera.mhera.power.EuItems` 门面（`registerAdapter`、`unregisterAdapter`、`resolve`、`isElectric`、`acceptsCharge`、`canDischarge`、`canSupplyCharge`、`chargeComplete`、`charge`、`discharge`、`stored`、`capacity`、`tier`、`spend`、`restoreEnergy`、`powerSlotLimit`、`transfer`）。
+五端电网按实际交付的 FE 结算。设备注册平台能量能力后，导线会按接触面判断能否连接。每段导线的双向流量共用额度。线损、过压损坏和旧电网的 `lineLoss`、`exposedConductor`、`onOverload` 回调已移除。不可跨过未加载区块寻路。
+
+`MachineAccess.permits(machine, side, channel, input)` 在设备固有方向上叠加玩家设置。物品、流体、能量分别使用 `Channel.ITEM`、`Channel.FLUID`、`Channel.ENERGY`。多方块壳体和核心共用一个 `energyOwner()`。外部查询必须重新校验位置和方向，空面只读。
+
+`FeItems.canCharge` 和 `FeItems.canDischarge` 分开检查电池方向。充电槽通过 `FeTransfer.charge(machine, stack, limit)` 及 `FeTransfer.discharge(machine, stack, limit)` 结算。两者已经更新机器余额和本刻额度，调用方不可再次扣费。多件空电池需有容器空间分出单件。
+
 - **跨模组动力套装（`com.machinera.mhera.equipment.ArmorEffects`）**：
   - 护甲物品实现 `ArmorEffects.SuitPiece`（`suitTier(ItemStack)` 返回 `SuitTier.HAZMAT` / `NANO` / `QUANTUM`，`suitSlot(ItemStack)` 返回对应 `EquipmentSlot`），即可与机电纪元及其它生态附属护甲任意混穿触发完整套装效果。
 
@@ -200,7 +209,7 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
   - 热能消费端调用 `com.machinera.mhera.power.WorldHeat.pull(level, pos, side, maxHu)` 或 `pullFromNeighbors(level, pos, maxHu)`，自动对接机电纪元内置热源与任意第三方附属热源。
 - **动能总线**：
   - 动能发生器方块实体实现 `com.machinera.mhera.power.WorldKineticSource`（`drawKinetic(ServerLevel, Direction, int)` + 可选 `isKineticSource()`、`currentKineticOutput()`、`maxKineticOutput()`）。
-  - 机电纪元的动能发电机原生从相邻 `WorldKineticSource` 抽能并按 `4 KU = 1 EU` 结算。
+  - 机电纪元的动能发电机原生从相邻 `WorldKineticSource` 抽能并按 `1 KU = 1 FE` 结算。
 - **共享转子与风速计**：
   - 通过 `com.machinera.mhera.power.RotorRegistry.register(RotorSpec)` 注册自定义风/水力转子（`RotorSpec` 支持任意 `ns:texture` 路径，自动分配网络同步 ID >= 6；四端 `WindRotorModel`/`WindRotorRenderer` 按需惰性烘焙并渲染）。
   - 方块实体实现 `com.machinera.mhera.power.WindMeterTarget`（`readWindMeter(ServerLevel)`）即可响应风速计右键测风。
@@ -209,9 +218,9 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
 
 - **升级常量与 SPI**：
   - `com.machinera.mhera.content.UpgradeIds` 提供经校验的全部 built-in 升级 ID 常量（含 `OVERCLOCKER`、`TRANSFORMER`、`ENERGY_STORAGE`、`EJECTOR`、`ADVANCED_EJECTOR`、`PULLING`、`ADVANCED_PULLING`、`FLUID_EJECTOR`、`FLUID_PULLING`、`REDSTONE_INVERTER`（`mhera:redstone_inverter_upgrade`）、`REMOTE_INTERFACE` 及 4 项化学池专用升级）。
-  - `com.machinera.mhera.content.UpgradeRegistry.register(UpgradeSpec)` 允许注册自定义机器升级（等效超频/变压/储能计数及自定义 `UpgradeModifier`），自动注入 `ProcessingUpgrades`。
+  - `com.machinera.mhera.content.UpgradeRegistry.register(UpgradeSpec)` 允许注册自定义机器升级（等效超频、I/O 和储能升级数量及自定义 `UpgradeModifier`），自动注入 `ProcessingUpgrades`。
 - **四端对称自动化（`com.machinera.mhera.world.MachineAutomation`）**：
-  - `tierVoltage(int)`、`pullItem(...)`、多槽 `transfer(..., int[] inputSlots, int[] outputSlots, ...)`、`fluidTransferRate(int)`、`FluidTransferTarget` + `transferFluids(...)`、`pushFluid(...)`、`pullFluid(...)`、`isRedstoneSuppressed(level, pos, installed)`、`hasUpgrade(...)`、`countUpgrade(...)`。
+  - `transferRate(int)`、`pullItem(...)`、多槽 `transfer(..., int[] inputSlots, int[] outputSlots, ...)`、`fluidTransferRate(int)`、`FluidTransferTarget` + `transferFluids(...)`、`pushFluid(...)`、`pullFluid(...)`、`isRedstoneSuppressed(level, pos, installed)`、`hasUpgrade(...)`、`countUpgrade(...)`。
   - 六面访问权限统一由 `MachineAccess.allowsUpgrade(machine, face, eject, fluid)` 判定（第 3 参数统一为 `eject`：`true` 表示推出/输出，`false` 表示拉入/输入）。
 - **零代码 HUD 遥测（Jade / WTHIT / The One Probe）**：
   - 四端探针插件统一注册在 `BlockEntity.class` / `Block.class` 上，按接口自动探测并渲染：`EuBuffer`、`FluidContentsProvider`（`com.machinera.mhera.logistics.FluidContentsProvider`）、`PowerOutputProvider`（`com.machinera.mhera.power.PowerOutputProvider`）、`WorldHeatSource`、`WorldKineticSource` 及 `WorldPowerPort#conducts`。
@@ -221,7 +230,7 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
   - `com.machinera.mhera.audio.IndustrialSounds.registerLoop(String blockId, String soundEventId)` 支持跨命名空间机器循环音效；`play(...)` 亦支持 `ns:sound`。
   - 方块或方块实体实现 `com.machinera.mhera.world.PaintableTarget` 即可响应机电纪元 16 色喷漆器。
 - **轻量机器组合助手（`com.machinera.mhera.power.EraMachineSupport`）**：
-  - 无需继承机电纪元内部类，通过组合字段封装 `connect`/`disconnect`、`markTicked`/`ranThisTick`、`bufferedEu`、`upgrades`/`stats`/`packetLimit`、`isRedstoneSuppressed`、`transferItems`、`transferFluids`。
+  - 无需继承机电纪元内部类，通过组合字段封装 `connect`/`disconnect`、`markTicked`/`ranThisTick`、`bufferedEu`、`upgrades`/`stats`/`inputLimit`、`isRedstoneSuppressed`、`transferItems`、`transferFluids`。
 
 ---
 
@@ -282,20 +291,12 @@ public class ExampleThermalMachineBE extends BlockEntity
 
 ## 5. 可选软联动模组零 Mixin 接入指南
 
-对于支持 **独立游玩**、仅将机电纪元（`mhera`）声明为可选依赖的模组（如经贸纪元 `Monetera` / `mnera`），如果直接让 `Item` 实现 `EuItem` 或让 `Block` 实现 `CableConnectable`，在未安装 `mhera` 的环境下加载类时会触发 `NoClassDefFoundError`。推荐使用以下三件套实现 **100% 零 Mixin、零强依赖** 的软联动：
+允许单独安装的附属应使用加载器原生 FE 能力。引用机电纪元接口的类须隔离加载，只在装有兼容版本时初始化。
 
-1. **方块标签 `#mhera:cable_connectable`（导线视觉连接）**
-   - Forge 1.19.2 置于 `data/mhera/tags/blocks/cable_connectable.json`，NeoForge 1.21.1 / 26.x 置于 `data/mhera/tags/block/cable_connectable.json`：
-     ```json
-     {
-       "replace": false,
-       "values": [
-         { "id": "your_mod:electric_terminal", "required": false }
-       ]
-     }
-     ```
+1. **按面接线**
+   - 在允许接线的实际方块面提供 FE 能力。方向或权限变化时使旧对象失效。机器与导线连接时只查询已加载的邻居。`#mhera:cable_connectable` 仅可用于旧资源兼容，不能为没有 FE 能力的方块建立连接。
 2. **外部电动物品适配器（`EuItems.registerAdapter`）**
-   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入各档储电箱、充电座、机器充放电槽、电池互充与电动扳手扣 EU。
+   - 仅在检测到 `ModList.get().isLoaded("mhera")` 时加载隔离在 `compat/` 包内的桥接类，在启动初始化阶段将普通 `Item` 注册为 `EuItem` 适配器，即可零 Mixin 接入各档储电箱、充电座、机器充放电槽、电池互充与本模组工具扣 FE。
 3. **动态条件工坊配方过滤与缓存刷新（`WorkshopRecipeRegistry.registerFilter` + `invalidateCache`）**
    - 注册基于配置布尔开关的动态过滤器，并在配置重载（`/reload` 或配置变更回调）时调用 `WorkshopRecipeRegistry.invalidateCache()`，立即同步更新机器执行与 JEI/EMI 显示。
 

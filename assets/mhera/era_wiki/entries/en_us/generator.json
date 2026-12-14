@@ -3,13 +3,12 @@
   "category": "eu_generators",
   "order": 10,
   "title": "Generator",
-  "summary": "Starter solid-fuel generator producing 10 EU/t from furnace fuels and Filled Fuel Cans. Voltage tier 1, max voltage 32 EU/p.",
+  "summary": "Starter solid-fuel generator producing 40 FE/t from furnace fuels and Filled Fuel Cans.",
   "icon": "mhera:generator",
   "tags": [
     "generator",
     "coal",
     "fuel",
-    "Voltage tier 1",
     "power"
   ],
   "item_bindings": [
@@ -22,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:generator> is the basic Tier 1 solid-fuel power source. It burns standard furnace fuels (with a burn time of at least 4 ticks) and §<item;mhera:filled_fuel_can> items for one quarter of their vanilla furnace burn duration, generating 10 EU/t under default settings."
+          "text": "The §<item;mhera:generator> is the basic solid-fuel power source. It burns standard furnace fuels (with a burn time of at least 4 ticks) and §<item;mhera:filled_fuel_can> items for one quarter of their vanilla furnace burn duration, generating 40 FE/t under default settings."
         },
         {
           "type": "table",
@@ -32,26 +31,30 @@
           ],
           "rows": [
             [
-              "Voltage",
-              "Voltage tier 1, max voltage 32 EU/p"
+              "Power",
+              "FE"
             ],
             [
               "Generation rate",
-              "10 EU/t default (1 Coal = 400 ticks = 4,000 EU)"
+              "40 FE/t default (1 Coal = 400 ticks = 16,000 FE)"
             ],
             [
               "Internal buffer",
-              "4,000 EU"
+              "16,000 FE"
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; 1 fuel slot and one tier 1 charge slot"
+              "Outputs on all 6 faces; 1 fuel slot and one charge slot"
             ],
             [
               "Excluded fuel",
               "Rejects Lava Buckets (use a Geothermal Generator instead)"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 16,000 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
         }
       ]
     },
@@ -67,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "The generator will not consume a new fuel item if fewer than 10 EU of space remain in its 4,000 EU buffer, though an item already burning continues until its timer expires.",
-            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so a full piece of coal can offload all 4,000 EU without capping the internal buffer.",
+            "The generator will not consume a new fuel item if fewer than 40 FE of space remain in its 16,000 FE buffer, though an item already burning continues until its timer expires.",
+            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so a full piece of coal can offload all 16,000 FE without capping the internal buffer.",
             "Hoppers and pipes can insert fuel or empty batteries, and extract spent §<item;mhera:empty_fuel_can> containers or fully charged batteries."
           ]
         }

@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:weighted_fluid_distributor> runs without EU and holds a 1,000 mB buffer. Fluid enters through the front face, while each of the remaining five faces can be cycled through priority levels 0 to 7 in the menu. Every tick it pushes fluid to priority-7 faces first and steps down toward 0 only after higher-priority targets fill up, which handles primary loop top-up and overflow routing."
+          "text": "The §<item;mhera:weighted_fluid_distributor> runs without FE and holds a 1,000 mB buffer. Fluid enters through the front face, while each of the remaining five faces can be cycled through priority levels 0 to 7 in the menu. Every tick it pushes fluid to priority-7 faces first and steps down toward 0 only after higher-priority targets fill up, which handles primary loop top-up and overflow routing."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Power draw and tank",
-              "0 EU/t, 1,000 mB internal tank"
+              "0 FE/t, 1,000 mB internal tank"
             ],
             [
               "Intake face",

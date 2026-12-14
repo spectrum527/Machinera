@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Cross-platform public facade for querying, charging, discharging, and transferring EU on any
+ * Cross-platform public facade for querying, charging, discharging, and transferring FE on any
  * Machinera or addon {@link EuItem} stack (NeoForge).
  */
 public final class EuItems {
@@ -71,7 +71,7 @@ public final class EuItems {
     }
 
     /**
-     * Returns whether {@code stack} can currently supply EU to a discharge slot of {@code tier}.
+     * Returns whether {@code stack} can currently supply FE to a discharge slot of {@code tier}.
      */
     public static boolean canSupplyCharge(ItemStack stack, int tier) {
         return PortableGear.canSupplyCharge(stack, tier);
@@ -82,43 +82,43 @@ public final class EuItems {
         return PortableGear.chargeComplete(stack, tier);
     }
 
-    /** Charges {@code stack} by up to {@code offer} EU at {@code tier}; returns EU accepted. */
+    /** Charges {@code stack} by up to {@code offer} FE at {@code tier}; returns FE accepted. */
     public static double charge(ItemStack stack, double offer, int tier) {
         return PortableGear.charge(stack, offer, tier);
     }
 
-    /** Discharges {@code stack} by up to {@code requested} EU at {@code tier}; returns EU drawn. */
+    /** Discharges {@code stack} by up to {@code requested} FE at {@code tier}; returns FE drawn. */
     public static double discharge(ItemStack stack, double requested, int tier) {
         return PortableGear.discharge(stack, requested, tier);
     }
 
-    /** Discharges {@code stack} bounded by machine {@code bufferCapacity}; returns EU drawn. */
+    /** Discharges {@code stack} bounded by machine {@code bufferCapacity}; returns FE drawn. */
     public static double discharge(
             ItemStack stack, double requested, double bufferCapacity, int tier) {
         return PortableGear.discharge(stack, requested, bufferCapacity, tier);
     }
 
-    /** Returns the currently stored EU in {@code stack}. */
+    /** Returns the currently stored FE in {@code stack}. */
     public static double stored(ItemStack stack) {
         return PortableGear.stored(stack);
     }
 
-    /** Returns the nameplate EU capacity of {@code stack}, or {@code 0} if non-electric. */
+    /** Returns the nameplate FE capacity of {@code stack}, or {@code 0} if non-electric. */
     public static double capacity(ItemStack stack) {
         return PortableGear.capacity(stack);
     }
 
-    /** Returns the Machinera EU voltage tier of {@code stack}, or {@code 0} if non-electric. */
+    /** Returns the legacy catalog group of {@code stack}, or {@code 0} if non-electric. */
     public static int tier(ItemStack stack) {
         return PortableGear.tier(stack);
     }
 
-    /** Deducts an exact EU usage cost from {@code stack}; returns {@code true} if paid. */
+    /** Deducts an exact FE usage cost from {@code stack}; returns {@code true} if paid. */
     public static boolean spend(ItemStack stack, double amount) {
         return PortableGear.spend(stack, amount);
     }
 
-    /** Sets/restores the stored EU level of {@code stack}, clamped to its capacity. */
+    /** Sets/restores the stored FE level of {@code stack}, clamped to its capacity. */
     public static void restoreEnergy(ItemStack stack, double amount) {
         PortableGear.restoreEnergy(stack, amount);
     }
@@ -128,7 +128,7 @@ public final class EuItems {
         return PortableGear.powerSlotLimit(stack);
     }
 
-    /** Transfers EU directly from any provider stack to any consumer stack; returns EU moved. */
+    /** Transfers FE directly from any provider stack to any consumer stack; returns FE moved. */
     public static double transfer(ItemStack provider, ItemStack consumer) {
         return PortableGear.transferEnergy(provider, consumer);
     }

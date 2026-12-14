@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 public abstract class DeviceAccessMenu extends AbstractContainerMenu {
     private static final int FIRST_BUTTON = 224;
     private static final int LIMIT_BUTTON = FIRST_BUTTON + 24;
+    private static final MachineAccess.Channel[] CHANNELS = MachineAccess.Channel.values();
+    private int channel;
     private final Player opener;
     private final BlockEntity device;
     private int synchronizedAccess = Direction.NORTH.get3DDataValue() << 12;
@@ -32,10 +34,22 @@ public abstract class DeviceAccessMenu extends AbstractContainerMenu {
                 new DataSlot() {
                     @Override
                     public int get() {
+                        return channel;
+                    }
+
+                    @Override
+                    public void set(int value) {
+                        if (value >= 0 && value < CHANNELS.length) channel = value;
+                    }
+                });
+        addDataSlot(
+                new DataSlot() {
+                    @Override
+                    public int get() {
                         if (device == null) return synchronizedAccess;
                         int facing = MachineAccess.front(device).get3DDataValue() << 12;
                         return (short)
-                                (MachineAccess.packed(device)
+                                (MachineAccess.packed(device, CHANNELS[channel])
                                         | facing
                                         | (canEdit(opener) ? 0x8000 : 0));
                     }
@@ -73,7 +87,17 @@ public abstract class DeviceAccessMenu extends AbstractContainerMenu {
         return FIRST_BUTTON + face * 4 + mode;
     }
 
-    /** Whether this device has item or fluid ports to configure. */
+    /** The active channel belongs to this viewer only. */
+    public final int accessChannel() {
+        return channel;
+    }
+
+    /** Channel selection uses the three IDs immediately after the per-face assignments. */
+    public static int channelButton(int index) {
+        return index >= 0 && index < CHANNELS.length ? LIMIT_BUTTON + index : -1;
+    }
+
+    /** Whether this device exposes configurable automation ports. */
     public boolean showsAccessPanel() {
         return true;
     }
@@ -91,13 +115,23 @@ public abstract class DeviceAccessMenu extends AbstractContainerMenu {
     @Override
     public final boolean clickMenuButton(Player player, int button) {
         // Forge 1.19.2 decodes the existing one-byte button ID as a signed value.
-        int unsigned = button >= -32 && button <= -9 ? button + 256 : button;
+        int unsigned = button >= -32 && button <= -6 ? button + 256 : button;
+        if (unsigned >= LIMIT_BUTTON && unsigned < LIMIT_BUTTON + CHANNELS.length) {
+            if (!showsAccessPanel()
+                    || player != opener
+                    || player.containerMenu != this
+                    || device == null
+                    || !stillValid(player)) return false;
+            channel = unsigned - LIMIT_BUTTON;
+            broadcastChanges();
+            return true;
+        }
         if (unsigned < FIRST_BUTTON || unsigned >= LIMIT_BUTTON) {
             return clickDeviceButton(player, button);
         }
         if (!showsAccessPanel() || !canEdit(player)) return false;
         int choice = unsigned - FIRST_BUTTON;
-        return MachineAccess.set(device, choice / 4, choice % 4);
+        return MachineAccess.set(device, CHANNELS[channel], choice / 4, choice % 4);
     }
 
     /** Processes controls belonging to the original native machine menu. */

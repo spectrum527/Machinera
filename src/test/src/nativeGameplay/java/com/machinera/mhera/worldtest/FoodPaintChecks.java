@@ -87,8 +87,7 @@ public final class FoodPaintChecks {
             click(level, player, PALETTE, paint);
             require(
                     "painter-" + PAINTS.get(index),
-                    paint.getDamageValue() == 1
-                            && color(level, PALETTE) == (index == 15 ? 0 : index + 1));
+                    paint.getDamageValue() == 1 && color(level, PALETTE) == index + 1);
         }
         var expired = stack("red_painter");
         expired.setDamageValue(expired.getMaxDamage() - 1);
@@ -97,6 +96,7 @@ public final class FoodPaintChecks {
         var same = stack("red_painter");
         click(level, player, PALETTE, same);
         require("same-dye-preserves-brush", same.getDamageValue() == 0);
+        click(level, player, PALETTE, stack("black_painter"));
         var bare = PALETTE.above(2);
         level.setBlockAndUpdate(bare, blocks.apply("copper_cable").defaultBlockState());
         click(level, player, bare, same);
@@ -127,24 +127,30 @@ public final class FoodPaintChecks {
                         && color(level, FOAMED.east()) == 12);
     }
 
-    /** Observes real harvest output after the EU routes have settled. */
+    /** Observes real harvest output after the FE routes have settled. */
     public boolean tick(ServerLevel level, ServerPlayer player, int ticks) {
         if (!rejoined && ticks > 90 && harvested(level, player, MATCHING)) {
-            require("same-color-wire-supplies-eu", true);
-            require("mixed-colors-isolate-eu", !harvested(level, player, ISOLATED));
+            require("same-color-wire-supplies-fe", true);
+            require("mixed-colors-isolate-fe", !harvested(level, player, ISOLATED));
             require("foam-keeps-mixed-colors-isolated", !harvested(level, player, FOAMED));
             click(level, player, ISOLATED.east(), stack("black_painter"));
+            require(
+                    "black-is-a-distinct-dye",
+                    color(level, ISOLATED.east()) == 16
+                            && !arm(level, ISOLATED, BlockStateProperties.EAST)
+                            && !arm(level, ISOLATED.east(), BlockStateProperties.WEST));
+            click(level, player, ISOLATED.east(), stack("painter"));
             click(level, player, FOAMED, stack("blue_painter"));
             require(
-                    "black-restores-both-arms",
+                    "empty-brush-restores-both-arms",
                     arm(level, ISOLATED, BlockStateProperties.EAST)
                             && arm(level, ISOLATED.east(), BlockStateProperties.WEST));
             rejoined = true;
         }
         if (!rejoined || !harvested(level, player, ISOLATED) || !harvested(level, player, FOAMED))
             return false;
-        require("black-carries-eu-to-painted-wire", true);
-        require("recolored-neighbor-carries-eu-through-foam", true);
+        require("undyed-wire-carries-fe-to-painted-wire", true);
+        require("recolored-neighbor-carries-fe-through-foam", true);
         return true;
     }
 
@@ -154,7 +160,8 @@ public final class FoodPaintChecks {
         level.getChunk(4, 5);
         require(
                 "dye-persists-through-restart",
-                color(level, MATCHING) == 15
+                color(level, PALETTE) == 16
+                        && color(level, MATCHING) == 15
                         && color(level, MATCHING.east()) == 15
                         && color(level, ISOLATED.east()) == 0
                         && color(level, FOAMED.east()) == 12);

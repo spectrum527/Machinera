@@ -9,8 +9,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 final class AccessHost {
     private AccessHost() {}
 
-    static int read(BlockEntity node) {
-        return node.getPersistentData().getInt(MachineAccess.SAVE_KEY);
+    static int read(BlockEntity node, String key) {
+        return node.getPersistentData().getInt(key);
     }
 
     static Level playerLevel(Player player) {
