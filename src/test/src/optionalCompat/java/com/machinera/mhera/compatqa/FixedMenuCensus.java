@@ -2,8 +2,10 @@ package com.machinera.mhera.compatqa;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.access.MachineAccessTarget;
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import com.machinera.mhera.industrial.BoxNode;
+import com.machinera.mhera.industrial.PowerNode;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -56,10 +58,26 @@ final class FixedMenuCensus {
                                 : placed instanceof MenuProvider provider
                                         ? provider.createMenu(42, player.getInventory(), player)
                                         : null;
-                if (!(menu instanceof DeviceAccessMenu))
+                if (!(menu instanceof DeviceAccessMenu access))
                     throw new AssertionError("Fixed machine lacks side menu: " + name);
                 player.containerMenu = menu;
-                if (!menu.clickMenuButton(player, DeviceAccessMenu.accessButton(4, 3))
+                int sideButton = DeviceAccessMenu.accessButton(4, 3);
+                if (PowerGrid.ENERGY_ADAPTERS.contains(name)) {
+                    // Adapters have fixed energy ports, no item or fluid side configuration.
+                    if (access.showsAccessPanel()
+                            || menu.clickMenuButton(player, sideButton)
+                            || MachineAccess.packed(placed) != 0)
+                        throw new AssertionError(
+                                "Adapter accepted item or fluid settings: " + name);
+                    if (!(placed instanceof PowerNode adapter)
+                            || adapter.source()
+                            || !menu.clickMenuButton(player, 1)
+                            || !adapter.source()
+                            || !menu.clickMenuButton(player, 0)
+                            || adapter.source())
+                        throw new AssertionError("Adapter failed to reverse energy flow: " + name);
+                } else if (!access.showsAccessPanel()
+                        || !menu.clickMenuButton(player, sideButton)
                         || MachineAccess.packed(placed) != (3 << 8))
                     throw new AssertionError(
                             "Fixed machine rejects authorized side settings: " + name);
@@ -71,22 +89,23 @@ final class FixedMenuCensus {
             player.containerMenu = previous;
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
-        if (!opened.containsAll(
-                List.of(
-                        "macerator",
-                        "ore_washing_plant",
-                        "mfsu",
-                        "metal_former",
-                        "tank",
-                        "personal_chest",
-                        "industrial_workbench",
-                        "coke_kiln"))) {
+        if (!opened.containsAll(PowerGrid.ENERGY_ADAPTERS)
+                || !opened.containsAll(
+                        List.of(
+                                "macerator",
+                                "ore_washing_plant",
+                                "mfsu",
+                                "metal_former",
+                                "tank",
+                                "personal_chest",
+                                "industrial_workbench",
+                                "coke_kiln"))) {
             throw new AssertionError("Registry census missing fixed devices: " + opened);
         }
         report.add(
                 "Fixed machine menus: "
                         + opened.size()
-                        + " registered devices accepted live native side settings: "
+                        + " registered devices verified for side settings or energy direction: "
                         + String.join(", ", opened));
     }
 }
