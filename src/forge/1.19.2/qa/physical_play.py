@@ -51,7 +51,7 @@ def spawn(directory, side, port, manifest, rejecting=None):
         classpath = os.pathsep.join(variant if entry == original else entry
                                      for entry in classpath.split(os.pathsep))
     if rejecting == "server":
-        jvm.append("-Dmhera.qa.acceptOlderServer=true")
+        jvm.append("-Dmhera.qa.acceptProductionServer=true")
     args = [launch["java"], *jvm, f"-Dmhera.qa.clientPort={port}", "-cp", classpath,
             launch["main"], *launch["args"]]
     with (directory / f"{side}.log").open("wb") as log:
@@ -255,7 +255,8 @@ def mismatch(client, manifest, rejecting):
     client.check("negotiation-refused", lambda state: not state["world"]
                  and state["screen"] in {"DisconnectedScreen", "ModMismatchDisconnectedScreen"})
     peer = "server" if rejecting == "client" else "client"
-    incoming = "1" if peer == "server" else "2"
+    protocols = manifest["protocols"]
+    incoming = protocols["production" if peer == "server" else "mismatch"]
     debug = {side: (session.directory / side / "logs/debug.log").read_text(errors="replace")
              for side in ("server", "client")}
     channels = ("mhera:echo_request", "mhera:echo_reply")
@@ -270,7 +271,8 @@ def mismatch(client, manifest, rejecting):
     if (re.search(r"logged in with entity id|joined the game", debug["server"])
             or any("Machinera echo completed" in content for content in debug.values())):
         raise AssertionError("Incompatible client entered play or delivered an echo")
-    return {"serverProtocol": "1", "clientProtocol": "2", "rejectingPeer": rejecting,
+    return {"serverProtocol": protocols["production"], "clientProtocol": protocols["mismatch"],
+            "rejectingPeer": rejecting,
             "rejectedRemoteVersion": incoming, "variant": variant, "serverJoins": 0,
             "echoes": 0, "rejection": rejection}
 

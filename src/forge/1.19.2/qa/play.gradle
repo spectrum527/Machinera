@@ -3,9 +3,19 @@ import groovy.json.JsonOutput
 // Produce a private client whose only source change is the protocol advertised to Forge.
 def output = layout.buildDirectory.dir('qa-play')
 def registrar = rootProject.file('src/forge/shared/src/main/java/com/machinera/mhera/forge/ForgeNetwork.java')
+def protocolSource = rootProject.file('src/common/src/main/java/com/machinera/mhera/network/EchoProtocol.java')
+def mismatchProtocol = '2'
+def productionProtocol = {
+    def version = protocolSource.getText('UTF-8') =~ /public static final String VERSION\s*=\s*"([^"]+)";/
+    if (!version.find() || version.group(1) == mismatchProtocol) {
+        throw new GradleException('Expected a production Forge protocol distinct from the test client')
+    }
+    version.group(1)
+}
 def generated = output.map { it.file('variant-source/ForgeNetwork.java') }
 def mismatch = tasks.register('generateQaProtocolMismatch') {
     inputs.file(registrar)
+    inputs.property('mismatchProtocol', mismatchProtocol)
     outputs.file(generated)
     doLast {
         def original = registrar.getText('UTF-8')
@@ -14,10 +24,10 @@ def mismatch = tasks.register('generateQaProtocolMismatch') {
         if (original.count(advertised) != 1 || original.count(acceptance) != 2) {
             throw new GradleException('Expected one Forge protocol declaration and two version predicates')
         }
-        // The first case refuses the v1 server, the second accepts v1 and presents v2 to that server.
-        def testRule = 'version -> "2".equals(version) || ' +
-                '(Boolean.getBoolean("mhera.qa.acceptOlderServer") && EchoProtocol.VERSION.equals(version))'
-        def source = original.replace(advertised, '() -> "2"').replace(acceptance, testRule)
+        // Let the server check the incompatible client in the second case only.
+        def testRule = 'version -> "' + mismatchProtocol + '".equals(version) || ' +
+                '(Boolean.getBoolean("mhera.qa.acceptProductionServer") && EchoProtocol.VERSION.equals(version))'
+        def source = original.replace(advertised, '() -> "' + mismatchProtocol + '"').replace(acceptance, testRule)
         def target = generated.get().asFile
         target.parentFile.mkdirs()
         target.setText(source, 'UTF-8')
@@ -50,6 +60,7 @@ ext.qaHostLaunch = { run, side ->
 
 tasks.register('prepareQaPlay') {
     group = 'verification'
+    inputs.file(protocolSource)
     description = 'Export real Forge launch arguments for the isolated two-JVM acceptance run.'
     dependsOn 'qaClasses', stageMismatch
     dependsOn {
@@ -67,6 +78,7 @@ tasks.register('prepareQaPlay') {
         manifest.productionClasses = sourceSets.main.output.classesDirs.singleFile.absolutePath
         manifest.mismatchClasses = stageMismatch.get().destinationDir.absolutePath
         manifest.registrarClass = 'com/machinera/mhera/forge/ForgeNetwork.class'
+        manifest.protocols = [production: productionProtocol(), mismatch: mismatchProtocol]
         def file = output.get().file('launch.json').asFile
         file.text = JsonOutput.prettyPrint(JsonOutput.toJson(manifest)) + '\n'
     }
