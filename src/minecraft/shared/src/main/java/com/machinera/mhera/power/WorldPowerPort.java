@@ -55,7 +55,14 @@ public interface WorldPowerPort extends FeBuffer {
 
     @Override
     default long receiveFe(long amount, boolean simulate) {
-        long n = Math.max(0, Math.min(amount, feCapacity() - feStored()));
+        long room = feCapacity() - feStored();
+        if (this instanceof EuBuffer bridge) {
+            // A fractional generation credit still occupies space. Truncating the two
+            // operands independently can make a 4,799.5 FE gap look like a whole cell.
+            var reading = bridge.bufferedEu();
+            room = Math.min(room, (long) Math.floor(reading.capacity() - reading.stored()));
+        }
+        long n = Math.max(0, Math.min(amount, room));
         return simulate || n == 0 ? n : (long) receive(n);
     }
 

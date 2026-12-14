@@ -13,6 +13,7 @@ import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportPlatform;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.FeTransfer;
 import com.machinera.mhera.power.WorldEnergy;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.ArrayList;
@@ -144,12 +145,7 @@ public final class WorldMachine extends WorldSaveBase
             WorldEnergy.connect(this);
         }
         var battery = inventory.getItem(kind.batterySlot());
-        if (kind.packet > 0
-                && !battery.isEmpty()
-                && receive(
-                                WorldNative.discharge(
-                                        battery, capacity() - energy, capacity(), itemTier()))
-                        > 0) {
+        if (kind.packet > 0 && FeTransfer.discharge(this, battery, maxReceive()) > 0) {
             inventory.setChanged();
         }
         if (kind == WorldMachineBlock.Kind.CROPMATRON) {
@@ -582,13 +578,14 @@ public final class WorldMachine extends WorldSaveBase
         return kind.packet <= 32 ? 40_000 : 240_000;
     }
 
-    int itemTier() {
-        return kind.packet <= 32 ? 1 : kind.packet <= 128 ? 2 : 3;
+    @Override
+    public long maxReceive() {
+        return kind.packet > 0 ? 4096L : 0;
     }
 
     @Override
     public Ports energyPorts() {
-        return INPUT;
+        return kind.packet > 0 ? INPUT : new Ports(Set.of(), Set.of(), false);
     }
 
     @Override

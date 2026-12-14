@@ -175,12 +175,16 @@ final class MachineSlotRoleChecks {
         var supply = stack("energy_crystal", 1);
         SlotRoleHost.charge(supply, 2000);
         var lapotron = stack("lapotron_crystal", 1);
-        SlotRoleHost.charge(lapotron, 2000);
+        SlotRoleHost.charge(lapotron, 32_368);
         require(
-                port.insert(8, lapotron, true) == 1
-                        && port.insert(8, supply, false) == 1
+                port.insert(8, supply, true) == 1
+                        && port.insert(8, lapotron, false) == 1
                         && port.take(8, 1, false).isEmpty(),
                 "advanced miner accepts compatible providers, never supplying them to automation");
+        tick(level, pos);
+        require(
+                SlotRoleHost.energy(menu.getSlot(8).getItem()) == 32_368 - 4096,
+                "the miner and its battery share the normal 4096 FE input allowance");
         menu.getSlot(4).set(new ItemStack(Items.RAW_IRON, 2));
         require(
                 port.take(4, 1, true).is(Items.RAW_IRON)

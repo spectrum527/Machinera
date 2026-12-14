@@ -3,6 +3,7 @@ package com.machinera.mhera.world;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.CropMatronLogic.HerbicideKind;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.power.FeItems;
 import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.world.SimpleContainer;
@@ -49,8 +50,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
                 || stack.isEmpty()
                 || !MachineAccess.allowsInput(owner, side)) return false;
         if (owner.kind.packet > 0 && slot == owner.kind.batterySlot())
-            return WorldNative.canDischarge(stack, owner.itemTier())
-                    && WorldNative.stored(stack) > 0;
+            return FeItems.canSupply(stack);
         return switch (owner.kind) {
             case BATCH_CRAFTER -> slot < 9 && getItem(slot + 18).is(stack.getItem());
             case ITEM_BUFFER -> slot < 26;
@@ -79,7 +79,7 @@ final class WorldInventory extends SimpleContainer implements WorldlyContainer {
     public boolean canPlaceItem(int slot, ItemStack stack) {
         String id = WorldNative.itemId(stack);
         if (owner.kind.packet > 0 && slot == owner.kind.batterySlot())
-            return WorldNative.canDischarge(stack, owner.itemTier());
+            return FeItems.canDischarge(stack);
         return switch (owner.kind) {
             case CROPMATRON ->
                     switch (slot) {

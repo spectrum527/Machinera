@@ -1,5 +1,7 @@
 package com.machinera.mhera.world;
 
+import com.machinera.mhera.power.FeItems;
+import com.machinera.mhera.power.PortableCharging;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -18,6 +20,7 @@ final class AnalyzerMenu extends AbstractContainerMenu {
     private final Player owner;
     private final InteractionHand hand;
     private final ItemStack analyzer;
+    private int lastChargeTick = Integer.MIN_VALUE;
     final SimpleContainerData data = new SimpleContainerData(2);
 
     static void open(Player player, InteractionHand hand) {
@@ -63,11 +66,7 @@ final class AnalyzerMenu extends AbstractContainerMenu {
                 new Slot(contents, 2, 152, 7) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
-                        String id = WorldNative.itemId(stack);
-                        return id.startsWith("mhera:")
-                                && (id.contains("battery")
-                                        || id.endsWith("energy_crystal")
-                                        || id.endsWith("lapotron_crystal"));
+                        return FeItems.canDischarge(stack);
                     }
                 });
         for (int row = 0; row < 3; row++)
@@ -96,12 +95,28 @@ final class AnalyzerMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         if (owner != null) {
             ItemStack battery = contents.getItem(2);
-            if (!battery.isEmpty()) {
-                double space = WorldNative.charge(analyzer.copy(), 4_000, 2);
-                if (space > 0) {
-                    double supply = WorldNative.discharge(battery, space, 2);
-                    if (supply > 0) {
-                        WorldNative.charge(analyzer, supply, 2);
+            if (!battery.isEmpty()
+                    && owner instanceof net.minecraft.server.level.ServerPlayer player
+                    && stillValid(owner)
+                    && lastChargeTick != player.tickCount) {
+                lastChargeTick = player.tickCount;
+                if (WorldNative.itemId(battery).equals("mhera:single_use_battery")) {
+                    if (PortableCharging.move(
+                                    player,
+                                    battery,
+                                    analyzer,
+                                    com.machinera.mhera.content.PortableEquipment.SINGLE_USE_BATTERY
+                                            .capacity,
+                                    true)
+                            > 0) contents.setChanged();
+                } else {
+                    // The analyzer is a single native item. Quote its actual remaining rate and
+                    // space before requesting an irreversible discharge from an external item.
+                    long space = FeItems.charge(analyzer.copy(), Long.MAX_VALUE);
+                    long supplied = FeItems.discharge(battery, space);
+                    if (supplied > 0) {
+                        if (FeItems.charge(analyzer, supplied) != supplied)
+                            throw new IllegalStateException("Analyzer reservation changed");
                         contents.setChanged();
                     }
                 }

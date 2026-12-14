@@ -6,11 +6,11 @@
 
 | Minecraft | 模组数 | 单装世界文件数 | 完整世界文件数 | 实例配置数 | 完整组合 SHA-256 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 1.19.2 | 7 | 32 | 26 | 7 | `ef28c22bca5d6519811adfe2ece99a85f87a556f715c9aa05ba1caca5b5cca00` |
-| 1.20.1 | 7 | 33 | 27 | 7 | `234d4d3193f50e79d18ecb1144a98244ec1b052b32b15c51c4febe8bb5bf6dda` |
-| 1.21.1 | 7 | 28 | 21 | 8 | `583d09aa3491aaebbe12dda49b8f019795d5a4a469330af6660111869b4eed12` |
-| 26.1.2 | 8 | 50 | 42 | 8 | `2bc9dfa20cc1f1d8bf7154ed141a3c7c12d60f93adefa8d1702f25717bdf95e3` |
-| 26.2 | 7 | 50 | 42 | 8 | `0f3ab91780d0b3c5139b00dbdeac623bb4adbec2059f37ca55d07a5c7154a6aa` |
+| 1.19.2 | 7 | 32 | 26 | 7 | `2b77a51fbe39a2d3440a20fb3b2febf0b7e88531aca6ecbb4b5af113856342ae` |
+| 1.20.1 | 7 | 33 | 27 | 7 | `3a4f14fbf5d0dc3a5c0acb0897b0792499d0df6b412d45a2204f26b5f9bf141b` |
+| 1.21.1 | 7 | 28 | 21 | 8 | `8c186cd555641cb0b99c3686a613a342bfbd84307aef3b65834e80dbd40dfbbf` |
+| 26.1.2 | 8 | 50 | 42 | 8 | `35624ffb8de046e85ca4cae7257120f3200bc830b780c007f2001946b4804557` |
+| 26.2 | 7 | 50 | 42 | 8 | `1a8d438be7a84adf4b2e4e318a586920e5b7af83d2f9e43f9f6a114f966aab27` |
 
 在审计目录运行下列命令可重算最后一列。每个 JAR 的文件名和 SHA-256 另见 `manifest.json` 的 `identity.target_jars`。本表只对应这批候选包，任何 JAR 变更后都应按 [使用说明](README.md) 重新试开。
 
