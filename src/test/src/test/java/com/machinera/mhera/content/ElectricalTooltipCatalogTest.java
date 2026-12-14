@@ -59,6 +59,15 @@ final class ElectricalTooltipCatalogTest {
     }
 
     @Test
+    void coversBothAdapterRates() {
+        assertEntry("lv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "32", "128");
+        assertEntry("mv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "128", "512");
+        assertEntry("hv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "512", "2048");
+        assertEntry("ev_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "2048", "8192");
+        assertEntry("iv_energy_adapter", ElectricalTooltipCatalog.KEY_ADAPTER, "8192", "32768");
+    }
+
+    @Test
     void excludesNonElectricBlocks() {
         assertNull(ElectricalTooltipCatalog.lookup("mhera:iron_furnace"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:blast_furnace"));
@@ -68,7 +77,7 @@ final class ElectricalTooltipCatalogTest {
         assertNull(ElectricalTooltipCatalog.lookup("mhera:wind_kinetic_generator"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfe"));
         assertNull(ElectricalTooltipCatalog.lookup("mhera:classic_mfsu"));
-        assertEquals(81, ElectricalTooltipCatalog.all().size());
+        assertEquals(86, ElectricalTooltipCatalog.all().size());
     }
 
     private static void assertEntry(String id, String expectedKey, String... expectedArgs) {

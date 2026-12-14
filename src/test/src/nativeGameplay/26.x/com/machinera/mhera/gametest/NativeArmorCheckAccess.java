@@ -56,6 +56,13 @@ final class NativeArmorCheckAccess {
         return player.getDestroySpeed(Blocks.STONE.defaultBlockState(), player.blockPosition());
     }
 
+    static boolean hasCraft(ServerLevel level, CraftingInput input) {
+        return level.getServer()
+                .getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, input, level)
+                .isPresent();
+    }
+
     static ItemStack craft(ServerLevel level, CraftingInput input) {
         return level.getServer()
                 .getRecipeManager()

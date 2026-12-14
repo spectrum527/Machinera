@@ -595,6 +595,71 @@
     "slots": {},
     "basis": "Machinera original dedicated GUI atlas"
   },
+  "lv_energy_adapter": {
+    "texture": "common",
+    "style": "assembled",
+    "width": 176,
+    "height": 203,
+    "inventory": [
+      8,
+      121,
+      179
+    ],
+    "slots": {},
+    "basis": "Machinera common frame with a dual-port meter and direction selector"
+  },
+  "mv_energy_adapter": {
+    "texture": "common",
+    "style": "assembled",
+    "width": 176,
+    "height": 203,
+    "inventory": [
+      8,
+      121,
+      179
+    ],
+    "slots": {},
+    "basis": "Machinera common frame with a dual-port meter and direction selector"
+  },
+  "hv_energy_adapter": {
+    "texture": "common",
+    "style": "assembled",
+    "width": 176,
+    "height": 203,
+    "inventory": [
+      8,
+      121,
+      179
+    ],
+    "slots": {},
+    "basis": "Machinera common frame with a dual-port meter and direction selector"
+  },
+  "ev_energy_adapter": {
+    "texture": "common",
+    "style": "assembled",
+    "width": 176,
+    "height": 203,
+    "inventory": [
+      8,
+      121,
+      179
+    ],
+    "slots": {},
+    "basis": "Machinera common frame with a dual-port meter and direction selector"
+  },
+  "iv_energy_adapter": {
+    "texture": "common",
+    "style": "assembled",
+    "width": 176,
+    "height": 203,
+    "inventory": [
+      8,
+      121,
+      179
+    ],
+    "slots": {},
+    "basis": "Machinera common frame with a dual-port meter and direction selector"
+  },
   "geo_generator": {
     "texture": "guifluidgenerator",
     "style": "painted",

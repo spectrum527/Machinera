@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -120,11 +121,19 @@ final class PowerMenu extends DeviceAccessMenu {
     }
 
     @Override
+    public boolean showsAccessPanel() {
+        return kind.adapterTier == 0;
+    }
+
+    @Override
     protected boolean clickDeviceButton(Player who, int action) {
         if (live == null || !stillValid(who)) return false;
         var device = live.device;
         if (!(device.getLevel() instanceof net.minecraft.server.level.ServerLevel)) return false;
-        if (kind.lowTier() > 0 && action == 0) device.cycleTransformerMode();
+        if (kind.adapterTier > 0) {
+            if ((action != 0 && action != 1) || !canEdit(who)) return false;
+            device.setAdapterDirection(action == 1);
+        } else if (kind.lowTier() > 0 && action == 0) device.cycleTransformerMode();
         else if (kind == PowerKind.CREATIVE_GENERATOR) {
             if (action >= CREATIVE_TIER_BASE && action < CREATIVE_TIER_BASE + CREATIVE_TIER_COUNT) {
                 device.mode = action - CREATIVE_TIER_BASE;
@@ -160,6 +169,13 @@ final class PowerMenu extends DeviceAccessMenu {
     private void measure() {
         if (live == null) return;
         var n = live.device;
+        if (n.adapter != null) {
+            // A whole FE is one quarter EU. The two-word fields also cover a full IV buffer.
+            value(2, n.adapter.storedFe());
+            value(12, n.powerMode());
+            value(14, n.adapter.capacity * PowerGrid.FE_PER_EU);
+            return;
+        }
         data.set(0, n.coreWidth());
         data.set(1, n.isFluidReactor() ? 1 : 0);
         value(2, (int) Math.round(n.storedEu()));

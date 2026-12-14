@@ -328,6 +328,25 @@ public final class ForgeVersion {
                 BlockState state, List<ItemStack> drops, BlockEntity entity, ItemStack tool);
     }
 
+    /** Base block adapting 1.19.2 {@link LootContext.Builder} drops. */
+    public abstract static class DropBlockBase extends Block {
+        protected DropBlockBase(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public List<ItemStack> getDrops(BlockState state, LootContext.Builder builder) {
+            var drops = super.getDrops(state, builder);
+            return augmentDrops(
+                    state, drops, builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY));
+        }
+
+        protected List<ItemStack> augmentDrops(
+                BlockState state, List<ItemStack> drops, BlockEntity entity) {
+            return drops;
+        }
+    }
+
     private record SuitMaterial(Piece piece) implements ArmorMaterial {
         private boolean alloy() {
             return piece.material().equals("alloy");

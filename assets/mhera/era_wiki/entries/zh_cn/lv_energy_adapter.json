@@ -1,0 +1,43 @@
+{
+  "id": "lv_energy_adapter",
+  "category": "energy_adapters",
+  "order": 10,
+  "title": "低压能源适配器",
+  "summary": "按 1 EU = 4 FE 双向转换，每刻最多转换 32 EU（128 FE）。",
+  "icon": "mhera:lv_energy_adapter",
+  "tags": [
+    "低压能源适配器",
+    "LV",
+    "EU",
+    "FE",
+    "能源转换"
+  ],
+  "item_bindings": [
+    "mhera:lv_energy_adapter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "接线与转换方向",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "带红色闪电的正面接 FE，另外五面接 EU。用§<item;mhera:wrench>调整正面朝向。右键打开界面，选择 EU → FE（默认）或 FE → EU。切换方向时，接线和缓存电量保持不变。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "电压等级 1，单包上限 32 EU。五个 EU 接口共用每刻 32 EU 的额度。",
+            "正面可主动收发 FE。缓存容量为 256 EU（1024 FE），存满后暂停接收。",
+            "转换本身无损，EU 线路仍有线损和过压风险。设备不支持升级组件。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lv_energy_adapter",
+          "title": "合成配方"
+        }
+      ]
+    }
+  ]
+}

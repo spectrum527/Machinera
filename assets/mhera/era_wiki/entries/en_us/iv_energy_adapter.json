@@ -1,0 +1,43 @@
+{
+  "id": "iv_energy_adapter",
+  "category": "energy_adapters",
+  "order": 50,
+  "title": "IV Energy Adapter",
+  "summary": "Converts up to 8192 EU (32768 FE) per tick in either direction at 1 EU = 4 FE.",
+  "icon": "mhera:iv_energy_adapter",
+  "tags": [
+    "IV Energy Adapter",
+    "IV",
+    "EU",
+    "FE",
+    "energy conversion"
+  ],
+  "item_bindings": [
+    "mhera:iv_energy_adapter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Wiring and direction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Connect FE to the red lightning bolt on the front and EU to any of the other five faces. Turn the front with a §<item;mhera:wrench>. Right-click to select EU → FE (default) or FE → EU. Both modes use the same connections and buffer."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Tier 5, up to 8192 EU per packet. The five EU faces share a limit of 8192 EU per tick.",
+            "The front can push or pull FE. Input stops when the 65536 EU (262144 FE) buffer fills.",
+            "Conversion is lossless. EU cable losses and voltage limits still apply. The adapter has no upgrade slots."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iv_energy_adapter",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

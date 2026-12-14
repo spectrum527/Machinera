@@ -1,5 +1,6 @@
 package com.machinera.mhera.logistics;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -14,12 +15,24 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Native 1.21.1 interaction and removal hooks for transport blocks. */
 abstract class TransportBlockBase extends Block {
     TransportBlockBase(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        var drops = super.getDrops(state, builder);
+        if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
+                instanceof TransportNode node) {
+            TransportPlatform.retainFluidOnDrops(node, drops);
+        }
+        return drops;
     }
 
     abstract boolean interact(

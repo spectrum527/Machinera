@@ -20,6 +20,7 @@ RECOVERABLE = (
     "electrolyzed_water_cell",
     "hydration_cell", "bio_cell", "hydrated_coal_cell", "biofuel_cell", "coalfuel_cell",
 )
+FLUID_TANKS = ("tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank")
 
 
 def cell_recipe(recipe, modern):
@@ -119,3 +120,10 @@ def generate_cell_recipes(repo, forge, modern, write):
     for path in ("empty_cell", "basic_water_cell", "basic_lava_cell", "fluid_cell", *RECOVERABLE):
         shell = "empty_cell" if path in ("empty_cell", "basic_water_cell", "basic_lava_cell") else "fluid_cell"
         craft("recover_" + path, ["mhera:" + path], stack(shell), "recover")
+    for path in FLUID_TANKS:
+        write(f"data/mhera/{recipe_dir}/tanks/empty_{path}", {
+            "type": "mhera:cell_shapeless",
+            "cell_use": "empty_tank",
+            "ingredients": [to_ingredient("mhera:" + path)],
+            "result": stack(path),
+        })

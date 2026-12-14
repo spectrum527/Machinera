@@ -22,6 +22,9 @@ public final class ElectricalTooltipCatalog {
     /** Translation key for step-down/step-up voltage transformers. */
     public static final String KEY_TRANSFORMER = "tooltip.mhera.electrical.transformer";
 
+    /** Translation key for adapter throughput on the EU and FE ports. */
+    public static final String KEY_ADAPTER = "tooltip.mhera.electrical.adapter";
+
     /** Translation key for EU conductors and insulated cables. */
     public static final String KEY_CABLE = "tooltip.mhera.electrical.cable";
 
@@ -150,6 +153,16 @@ public final class ElectricalTooltipCatalog {
         transformer(map, "mv_transformer", 3, 2);
         transformer(map, "hv_transformer", 4, 3);
         transformer(map, "ev_transformer", 5, 4);
+
+        for (int i = 0; i < PowerGrid.ENERGY_ADAPTERS.size(); i++) {
+            int eu = (int) PacketBudget.packetSize(i + 1);
+            map.put(
+                    PowerGrid.ENERGY_ADAPTERS.get(i),
+                    new Entry(
+                            KEY_ADAPTER,
+                            Integer.toString(eu),
+                            Integer.toString(eu * PowerGrid.FE_PER_EU)));
+        }
 
         // Conductors & insulated cables
         cable(map, "tin_cable");

@@ -36,7 +36,9 @@ final class PowerPanel {
             int headingWidth = width - (menu.core() ? 76 : 16);
             g.fittedText(title, width / 2, 6, headingWidth, INK);
         }
-        if (menu.core()) {
+        if (menu.kind.adapterTier > 0) {
+            AdapterPanel.draw(menu, g, mouseX, mouseY);
+        } else if (menu.core()) {
             for (int i = 0; i < 54; i++)
                 if (!menu.exposed(i)) {
                     var slot = menu.getSlot(i);
@@ -177,45 +179,38 @@ final class PowerPanel {
             boolean isHover = i == hovered;
             int eu = (int) PacketBudget.packetSize(i + 1);
 
-            g.fill(x0, y0, x1, y1, selected ? 0xff22d3ee : isHover ? 0xffdce4ec : 0xff181d24);
-            if (selected) {
-                g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, isHover ? 0xff223848 : 0xff1b2b38);
-                g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 3, 0xff22d3ee);
-                g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, 0xff12202a);
-                g.fittedText(
-                        Component.literal(CREATIVE_TIER_NAMES[i]),
-                        x0 + CREATIVE_BTN_W / 2,
-                        y0 + 5,
-                        CREATIVE_BTN_W - 4,
-                        LCD);
-                g.fittedText(
-                        Component.literal(Integer.toString(eu)),
-                        x0 + CREATIVE_BTN_W / 2,
-                        y0 + 15,
-                        CREATIVE_BTN_W - 4,
-                        LIGHT);
-            } else {
-                int faceCol = isHover ? 0xffbecad6 : 0xffa6b3c0;
-                int hi = isHover ? 0xffeef4fa : 0xffdce4ec;
-                int sh = isHover ? 0xff6b7a8c : 0xff5a6675;
-                g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, faceCol);
-                g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, hi);
-                g.fill(x0 + 1, y0 + 1, x0 + 2, y1 - 1, hi);
-                g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, sh);
-                g.fill(x1 - 2, y0 + 1, x1 - 1, y1 - 1, sh);
-                g.fittedText(
-                        Component.literal(CREATIVE_TIER_NAMES[i]),
-                        x0 + CREATIVE_BTN_W / 2,
-                        y0 + 5,
-                        CREATIVE_BTN_W - 4,
-                        INK);
-                g.fittedText(
-                        Component.literal(Integer.toString(eu)),
-                        x0 + CREATIVE_BTN_W / 2,
-                        y0 + 15,
-                        CREATIVE_BTN_W - 4,
-                        0xff3b4958);
-            }
+            selector(g, x0, y0, x1, y1, selected, isHover);
+            g.fittedText(
+                    Component.literal(CREATIVE_TIER_NAMES[i]),
+                    x0 + CREATIVE_BTN_W / 2,
+                    y0 + 5,
+                    CREATIVE_BTN_W - 4,
+                    selected ? LCD : INK);
+            g.fittedText(
+                    Component.literal(Integer.toString(eu)),
+                    x0 + CREATIVE_BTN_W / 2,
+                    y0 + 15,
+                    CREATIVE_BTN_W - 4,
+                    selected ? LIGHT : 0xff3b4958);
+        }
+    }
+
+    static void selector(
+            PanelCanvas g, int x0, int y0, int x1, int y1, boolean selected, boolean isHover) {
+        g.fill(x0, y0, x1, y1, selected ? 0xff22d3ee : isHover ? 0xffdce4ec : 0xff181d24);
+        if (selected) {
+            g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, isHover ? 0xff223848 : 0xff1b2b38);
+            g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 3, 0xff22d3ee);
+            g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, 0xff12202a);
+        } else {
+            int faceCol = isHover ? 0xffbecad6 : 0xffa6b3c0;
+            int hi = isHover ? 0xffeef4fa : 0xffdce4ec;
+            int sh = isHover ? 0xff6b7a8c : 0xff5a6675;
+            g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, faceCol);
+            g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, hi);
+            g.fill(x0 + 1, y0 + 1, x0 + 2, y1 - 1, hi);
+            g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, sh);
+            g.fill(x1 - 2, y0 + 1, x1 - 1, y1 - 1, sh);
         }
     }
 

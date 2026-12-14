@@ -1148,6 +1148,108 @@ public final class LogisticsGameTests {
                 });
     }
 
+    /**
+     * Verifies all five fluid storages retain internal fluid on dismantle/placement, clear cleanly
+     * via the GUI empty button, and empty when crafted alone in a crafting table.
+     */
+    @GameTest(template = "smoke", timeoutTicks = 40)
+    public static void tanksRetainFluidOnDismantleAndEmptyByGuiOrCrafting(GameTestHelper helper) {
+        var pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        var level = helper.getLevel();
+        var player = player(helper, pos);
+        for (String path :
+                new String[] {"tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank"}) {
+            var tankItem = stack(path).getItem();
+            var tankBlock = ((BlockItem) tankItem).getBlock();
+
+            // 1. Place, fill, and clear via GUI empty button (action 1).
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            int filled =
+                    fluid(helper, pos, Direction.UP)
+                            .fill(new FluidStack(Fluids.WATER, 3500), FluidAction.EXECUTE);
+            check(helper, filled == 3500, path + " accepted 3500 mB water");
+            var node = (TransportNode) machine(helper, pos);
+            var menu = node.createMenu(1, player.getInventory(), player);
+            player.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
+            check(
+                    helper,
+                    menu != null
+                            && menu.clickMenuButton(player, 1)
+                            && water(fluid(helper, pos, Direction.UP)) == 0
+                            && !menu.clickMenuButton(player, 1),
+                    path + " GUI empty button cleared fluid once and rejected empty click");
+
+            // 2. Empty tank drops clean item without mhera_fluid tag.
+            level.destroyBlock(pos, true, player);
+            var emptyDrop =
+                    level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5)).stream()
+                            .map(ItemEntity::getItem)
+                            .filter(s -> s.is(tankItem))
+                            .findFirst()
+                            .orElse(ItemStack.EMPTY);
+            check(
+                    helper,
+                    !emptyDrop.isEmpty()
+                            && !emptyDrop.hasTag()
+                            && !com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    emptyDrop),
+                    path + " empty drop carries no residual tag");
+            level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5))
+                    .forEach(ItemEntity::discard);
+
+            // 3. Filled tank retains fluid on dismantle and restores on placement.
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            fluid(helper, pos, Direction.UP)
+                    .fill(new FluidStack(Fluids.WATER, 4250), FluidAction.EXECUTE);
+            level.destroyBlock(pos, true, player);
+            var filledDrop =
+                    level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5)).stream()
+                            .map(ItemEntity::getItem)
+                            .filter(s -> s.is(tankItem))
+                            .findFirst()
+                            .orElse(ItemStack.EMPTY);
+            check(
+                    helper,
+                    !filledDrop.isEmpty()
+                            && com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    filledDrop),
+                    path + " retained fluid on dismantle drop");
+            level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.5))
+                    .forEach(ItemEntity::discard);
+
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            tankBlock.setPlacedBy(level, pos, level.getBlockState(pos), player, filledDrop.copy());
+            check(
+                    helper,
+                    water(fluid(helper, pos, Direction.UP)) == 4250,
+                    path + " restored exact 4250 mB on placement");
+            level.removeBlock(pos, false);
+
+            // 4. Standalone crafting table empties filled tank; empty tank does not match.
+            var crafting =
+                    new CraftingMenu(
+                            2, player.getInventory(), ContainerLevelAccess.create(level, pos));
+            crafting.getSlot(1).set(filledDrop.copy());
+            crafting.slotsChanged(crafting.getSlot(1).container);
+            var result = crafting.getSlot(0).getItem();
+            check(
+                    helper,
+                    result.is(tankItem)
+                            && result.getCount() == 1
+                            && !result.hasTag()
+                            && !com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    result),
+                    path + " standalone crafting produced clean empty tank");
+            crafting.getSlot(1).set(result.copy());
+            crafting.slotsChanged(crafting.getSlot(1).container);
+            check(
+                    helper,
+                    crafting.getSlot(0).getItem().isEmpty(),
+                    path + " empty tank does not match emptying recipe");
+        }
+        helper.succeed();
+    }
+
     private static void setPipe(
             net.minecraft.server.level.ServerLevel level,
             Block pipeBlock,

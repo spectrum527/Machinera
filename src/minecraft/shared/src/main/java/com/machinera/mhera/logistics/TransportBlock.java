@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -68,6 +69,17 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TransportNode(pos, state);
+    }
+
+    @Override
+    public void setPlacedBy(
+            Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (spec.kind() == Kind.TANK
+                && level instanceof ServerLevel
+                && level.getBlockEntity(pos) instanceof TransportNode node) {
+            TransportPlatform.restoreTankFluid(node, stack);
+        }
     }
 
     @Override

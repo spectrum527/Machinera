@@ -249,6 +249,56 @@ class BuildContractTest {
     }
 
     @Test
+    void adaptersHaveNativePortsAndCompleteBlockAndItemResources() throws IOException {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                String assets = "assets/mhera/";
+                String recipes = platform.isForge() ? "data/mhera/recipes/" : "data/mhera/recipe/";
+                String drops =
+                        platform.isForge()
+                                ? "data/mhera/loot_tables/blocks/"
+                                : "data/mhera/loot_table/blocks/";
+                assertNotNull(jar.getJarEntry("com/machinera/mhera/industrial/AdapterPort.class"));
+                for (String id : PowerGrid.ENERGY_ADAPTERS) {
+                    for (String path :
+                            List.of(
+                                    recipes,
+                                    drops,
+                                    assets + "blockstates/",
+                                    assets + "models/item/",
+                                    assets + "models/block/",
+                                    assets + "era_wiki/entries/en_us/",
+                                    assets + "era_wiki/entries/zh_cn/")) {
+                        assertNotNull(
+                                jar.getJarEntry(path + id + ".json"),
+                                platform.target() + " " + path + id);
+                    }
+                    assertNotNull(jar.getJarEntry(assets + "models/block/" + id + "_active.json"));
+                    if (platform.target().startsWith("26."))
+                        assertNotNull(jar.getJarEntry(assets + "items/" + id + ".json"));
+                    for (String suffix :
+                            List.of("front", "front_active", "side", "side_active", "top")) {
+                        String texture =
+                                assets
+                                        + "textures/blocks/wiring/adapter/"
+                                        + id
+                                        + "_"
+                                        + suffix
+                                        + ".png";
+                        var entry = jar.getJarEntry(texture);
+                        assertNotNull(entry, texture);
+                        try (var stream = jar.getInputStream(entry)) {
+                            var image = ImageIO.read(stream);
+                            assertEquals(16, image.getWidth());
+                            assertEquals(16, image.getHeight());
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     void sideAccessGearHasATransparentOutlineAndCenter() throws IOException {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {

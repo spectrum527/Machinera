@@ -18,7 +18,8 @@ final class CellCrafting {
         LAVA("minecraft:lava"),
         COOLANT("mhera:coolant"),
         BIND_WATER("minecraft:water"),
-        RECOVER("");
+        RECOVER(""),
+        EMPTY_TANK("");
 
         final String fluid;
 
@@ -52,6 +53,9 @@ final class CellCrafting {
             var source = singleInput(inputs);
             return TransportPlatform.cellContainsFluid(source)
                     || CAPSULES.contains(TransportPlatform.itemId(source));
+        }
+        if (use == Use.EMPTY_TANK) {
+            return TransportPlatform.tankContainsFluid(singleInput(inputs));
         }
         boolean found = false;
         for (var input : inputs) {
@@ -87,6 +91,9 @@ final class CellCrafting {
         if (use == Use.RECOVER) {
             return recover(singleInput(inputs));
         }
+        if (use == Use.EMPTY_TANK) {
+            return TransportPlatform.emptyTank(singleInput(inputs));
+        }
         if (use == Use.BIND_WATER) {
             for (var input : inputs) {
                 if (TransportPlatform.isCell(input))
@@ -105,7 +112,8 @@ final class CellCrafting {
 
     static NonNullList<ItemStack> remainders(
             Use use, List<ItemStack> inputs, NonNullList<ItemStack> vanilla) {
-        if (use == Use.RECOVER) return NonNullList.withSize(inputs.size(), ItemStack.EMPTY);
+        if (use == Use.RECOVER || use == Use.EMPTY_TANK)
+            return NonNullList.withSize(inputs.size(), ItemStack.EMPTY);
         if (use.fluid.isEmpty() || use == Use.BIND_WATER) return vanilla;
         for (int i = 0; i < inputs.size(); i++) {
             var input = inputs.get(i);

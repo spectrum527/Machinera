@@ -9,6 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -63,6 +65,21 @@ public final class TransportPlatform {
         return CELL_FLUID.get();
     }
 
+    static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>>
+            TANK_FLUID =
+                    COMPONENTS.register(
+                            "tank_fluid",
+                            () ->
+                                    DataComponentType.<SimpleFluidContent>builder()
+                                            .persistent(SimpleFluidContent.CODEC)
+                                            .networkSynchronized(SimpleFluidContent.STREAM_CODEC)
+                                            .build());
+
+    /** Component storing retained liquid in dismantled fluid storage tanks. */
+    public static DataComponentType<SimpleFluidContent> tankFluidComponent() {
+        return TANK_FLUID.get();
+    }
+
     private static final Map<String, DeferredHolder<Item, ? extends Item>> CELLS = new HashMap<>();
     private static final DeferredHolder<Item, Item> LV = ITEMS.registerSimpleItem("pump_cover_lv");
     private static final DeferredHolder<Item, Item> MV = ITEMS.registerSimpleItem("pump_cover_mv");
@@ -87,11 +104,86 @@ public final class TransportPlatform {
         }
         CellRecipes.install(bus);
         TankMenus.install(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class,
+                event -> appendTankTooltip(event.getItemStack(), event.getToolTip()));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TYPES.register(bus);
         COMPONENTS.register(bus);
         NeoTransport.registerCapabilities(bus);
+    }
+
+    /** Whether the stack represents one of Machinera's fluid storage blocks. */
+    public static boolean isTank(ItemStack stack) {
+        return !stack.isEmpty()
+                && stack.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock() instanceof TransportBlock transport
+                && transport.spec.kind() == Kind.TANK;
+    }
+
+    /** Whether a fluid storage item currently carries retained fluid. */
+    public static boolean tankContainsFluid(ItemStack stack) {
+        return !readTankFluid(stack).isEmpty();
+    }
+
+    /** Returns a single empty copy of the given fluid storage item with stored fluid stripped. */
+    public static ItemStack emptyTank(ItemStack stack) {
+        if (!isTank(stack)) return ItemStack.EMPTY;
+        var copy = stack.copyWithCount(1);
+        copy.remove(TANK_FLUID.get());
+        return copy;
+    }
+
+    static FluidStack readTankFluid(ItemStack stack) {
+        if (!isTank(stack)) return FluidStack.EMPTY;
+        var stored = stack.get(TANK_FLUID.get());
+        if (stored == null || stored.isEmpty()) return FluidStack.EMPTY;
+        var fluid = stored.copy();
+        int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
+        return fluid.getAmount() > capacity ? fluid.copyWithAmount(capacity) : fluid;
+    }
+
+    static void retainFluidOnDrops(TransportNode node, List<ItemStack> drops) {
+        if (node.spec.kind() != Kind.TANK || node.liquid == null || node.amount <= 0) {
+            return;
+        }
+        var tankItem = node.getBlockState().getBlock().asItem();
+        int stored = Math.min(node.spec.capacity(), node.amount);
+        if (stored <= 0) return;
+        var content = SimpleFluidContent.copyOf(node.liquid.stack(stored));
+        for (var drop : drops) {
+            if (drop.is(tankItem)) {
+                drop.set(TANK_FLUID.get(), content);
+            }
+        }
+    }
+
+    static void restoreTankFluid(TransportNode node, ItemStack stack) {
+        if (node.spec.kind() != Kind.TANK) return;
+        var fluid = readTankFluid(stack);
+        if (fluid.isEmpty()) return;
+        node.liquid = new FluidKey(fluid);
+        node.amount = Math.min(node.spec.capacity(), fluid.getAmount());
+        node.pendingFluidVisualSync = true;
+        node.setChanged();
+        node.flushCommittedVisualSync();
+    }
+
+    static void appendTankTooltip(ItemStack stack, List<Component> tooltip) {
+        var fluid = readTankFluid(stack);
+        if (fluid.isEmpty()) return;
+        int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
+        tooltip.add(
+                Component.translatable(
+                                "tooltip.mhera.tank.stored",
+                                fluid.getHoverName(),
+                                fluid.getAmount(),
+                                capacity)
+                        .withStyle(ChatFormatting.AQUA));
+        tooltip.add(
+                Component.translatable("tooltip.mhera.tank.empty_hint")
+                        .withStyle(ChatFormatting.GRAY));
     }
 
     /** Whether the stack belongs to a registered Machinera cell family (built-in or addon). */

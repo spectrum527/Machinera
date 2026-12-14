@@ -26,6 +26,7 @@ final class PowerInventory extends SimpleContainer
     }
 
     static int size(PowerKind kind) {
+        if (kind.adapterTier > 0) return 0;
         if (kind == PowerKind.NUCLEAR_REACTOR) return 58;
         return kind == PowerKind.RCI_LZH || kind == PowerKind.RCI_RSH ? 14 : 9;
     }

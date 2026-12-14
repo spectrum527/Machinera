@@ -59,6 +59,13 @@ final class PowerNative {
                 RegisterCapabilitiesEvent.class,
                 event ->
                         event.registerBlockEntity(
+                                Capabilities.Energy.BLOCK,
+                                PowerPlatform.type(),
+                                PowerNode::fePort));
+        bus.addListener(
+                RegisterCapabilitiesEvent.class,
+                event ->
+                        event.registerBlockEntity(
                                 Capabilities.Fluid.BLOCK,
                                 PowerPlatform.type(),
                                 (node, side) ->
@@ -76,7 +83,7 @@ final class PowerNative {
                                 Capabilities.Item.BLOCK,
                                 PowerPlatform.type(),
                                 (node, side) ->
-                                        MachineAccess.connects(node, side)
+                                        node.adapter == null && MachineAccess.connects(node, side)
                                                 ? MachinePorts.item(
                                                         node,
                                                         side,

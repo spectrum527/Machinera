@@ -303,6 +303,56 @@ final class UtilityChecks {
         boolean take =
                 tankMenu.clickMenuButton(player, 0) && tankMenu.getCarried().is(Items.WATER_BUCKET);
         check.accept("authored-fluid-well-bucket-roundtrip", put && take);
+        boolean refilled =
+                tankMenu.clickMenuButton(player, 0) && tankMenu.getCarried().is(Items.BUCKET);
+        boolean guiEmptied =
+                refilled
+                        && tankMenu.clickMenuButton(player, 1)
+                        && tank.fluidContents().map(c -> c.amount() == 0).orElse(false)
+                        && !tankMenu.clickMenuButton(player, 1);
+        check.accept("tank-gui-empty-button-clears-fluid", guiEmptied);
+        tankMenu.setCarried(new ItemStack(Items.WATER_BUCKET));
+        boolean restocked = tankMenu.clickMenuButton(player, 0);
+        level.destroyBlock(tankPos, true, player);
+        var droppedTank =
+                level.getEntitiesOfClass(ItemEntity.class, new AABB(tankPos).inflate(1.5)).stream()
+                        .map(ItemEntity::getItem)
+                        .filter(s -> s.is(NativeGameplayFixture.item("iridium_tank")))
+                        .findFirst()
+                        .orElse(ItemStack.EMPTY);
+        boolean retainedOnDrop =
+                restocked
+                        && !droppedTank.isEmpty()
+                        && com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                droppedTank);
+        block(level, tankPos, "iridium_tank");
+        NativeGameplayFixture.block("iridium_tank")
+                .setPlacedBy(
+                        level, tankPos, level.getBlockState(tankPos), player, droppedTank.copy());
+        var replacedTank =
+                (com.machinera.mhera.logistics.TransportNode) level.getBlockEntity(tankPos);
+        boolean restoredOnPlace =
+                retainedOnDrop
+                        && replacedTank != null
+                        && replacedTank.fluidContents().map(c -> c.amount() == 1000).orElse(false);
+        var filledInput =
+                net.minecraft.world.item.crafting.CraftingInput.of(
+                        1, 1, java.util.List.of(droppedTank.copy()));
+        boolean craftedEmpty = false;
+        if (restoredOnPlace && NativeArmorCheckAccess.hasCraft(level, filledInput)) {
+            var emptied = NativeArmorCheckAccess.craft(level, filledInput);
+            var emptyInput =
+                    net.minecraft.world.item.crafting.CraftingInput.of(
+                            1, 1, java.util.List.of(emptied));
+            craftedEmpty =
+                    emptied.is(NativeGameplayFixture.item("iridium_tank"))
+                            && !com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    emptied)
+                            && !NativeArmorCheckAccess.hasCraft(level, emptyInput);
+        }
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(tankPos).inflate(1.5))
+                .forEach(net.minecraft.world.entity.Entity::discard);
+        check.accept("tank-retains-fluid-on-dismantle-and-empties-by-craft", craftedEmpty);
         block(level, TANK, "tank");
         block(level, TANK.below(), "bronze_tank");
         var upgradable =

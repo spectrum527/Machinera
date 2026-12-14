@@ -1,0 +1,237 @@
+[
+  {
+    "id": "lv_energy_adapter",
+    "kind": "block",
+    "state": "[facing=west]{eu:123.75d}",
+    "screen": "PowerScreen",
+    "atlas": "common",
+    "size": [
+      176,
+      203
+    ],
+    "anchors": [
+      [
+        8,
+        121
+      ],
+      [
+        152,
+        179
+      ]
+    ],
+    "slots": 36,
+    "blockData": {
+      "mode": "0"
+    },
+    "clicks": [
+      {
+        "at": [
+          128,
+          91
+        ],
+        "snapshot": "lv_energy_adapter_to_eu",
+        "blockData": {
+          "mode": "1"
+        }
+      },
+      {
+        "at": [
+          48,
+          91
+        ],
+        "settle": 0.3,
+        "blockData": {
+          "mode": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mv_energy_adapter",
+    "kind": "block",
+    "state": "[facing=north]{eu:550d}",
+    "screen": "PowerScreen",
+    "atlas": "common",
+    "size": [
+      176,
+      203
+    ],
+    "anchors": [
+      [
+        8,
+        121
+      ],
+      [
+        152,
+        179
+      ]
+    ],
+    "slots": 36,
+    "blockData": {
+      "mode": "0"
+    },
+    "clicks": [
+      {
+        "at": [
+          128,
+          91
+        ],
+        "snapshot": "mv_energy_adapter_to_eu",
+        "blockData": {
+          "mode": "1"
+        }
+      },
+      {
+        "at": [
+          48,
+          91
+        ],
+        "settle": 0.3,
+        "blockData": {
+          "mode": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hv_energy_adapter",
+    "kind": "block",
+    "state": "[facing=up]{eu:3200d}",
+    "screen": "PowerScreen",
+    "atlas": "common",
+    "size": [
+      176,
+      203
+    ],
+    "anchors": [
+      [
+        8,
+        121
+      ],
+      [
+        152,
+        179
+      ]
+    ],
+    "slots": 36,
+    "blockData": {
+      "mode": "0"
+    },
+    "clicks": [
+      {
+        "at": [
+          128,
+          91
+        ],
+        "snapshot": "hv_energy_adapter_to_eu",
+        "blockData": {
+          "mode": "1"
+        }
+      },
+      {
+        "at": [
+          48,
+          91
+        ],
+        "settle": 0.3,
+        "blockData": {
+          "mode": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_energy_adapter",
+    "kind": "block",
+    "state": "[facing=south]{eu:13240.25d}",
+    "screen": "PowerScreen",
+    "atlas": "common",
+    "size": [
+      176,
+      203
+    ],
+    "anchors": [
+      [
+        8,
+        121
+      ],
+      [
+        152,
+        179
+      ]
+    ],
+    "slots": 36,
+    "blockData": {
+      "mode": "0"
+    },
+    "clicks": [
+      {
+        "at": [
+          128,
+          91
+        ],
+        "snapshot": "ev_energy_adapter_to_eu",
+        "blockData": {
+          "mode": "1"
+        }
+      },
+      {
+        "at": [
+          48,
+          91
+        ],
+        "settle": 0.3,
+        "blockData": {
+          "mode": "0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "iv_energy_adapter",
+    "kind": "block",
+    "state": "[facing=down]{eu:65536d}",
+    "screen": "PowerScreen",
+    "atlas": "common",
+    "size": [
+      176,
+      203
+    ],
+    "anchors": [
+      [
+        8,
+        121
+      ],
+      [
+        152,
+        179
+      ]
+    ],
+    "slots": 36,
+    "blockData": {
+      "mode": "0"
+    },
+    "clicks": [
+      {
+        "at": [
+          128,
+          91
+        ],
+        "snapshot": "iv_energy_adapter_to_eu",
+        "blockData": {
+          "mode": "1"
+        }
+      },
+      {
+        "at": [
+          48,
+          91
+        ],
+        "settle": 0.3,
+        "blockData": {
+          "mode": "0"
+        }
+      }
+    ]
+  }
+]

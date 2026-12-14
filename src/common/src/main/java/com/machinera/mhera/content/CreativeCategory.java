@@ -29,7 +29,9 @@ public enum CreativeCategory {
             "batbox",
             """
             generator solar_generator geo_generator wind_generator water_generator batbox cesu mfe mfsu
-            lv_transformer mv_transformer hv_transformer ev_transformer copper_cable
+            lv_transformer mv_transformer hv_transformer ev_transformer
+            lv_energy_adapter mv_energy_adapter hv_energy_adapter ev_energy_adapter iv_energy_adapter
+            copper_cable
             insulated_copper_cable tin_cable insulated_tin_cable gold_cable iron_cable glass_fibre_cable
             re_battery advanced_re_battery energy_crystal lapotron_crystal advanced_charging_re_battery
             batbox_chargepad bronze_rotor bronze_rotor_blade bronze_shaft carbon_rotor

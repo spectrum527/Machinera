@@ -3,7 +3,6 @@ package com.machinera.mhera.gameplay;
 import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.industrial.ChemicalPoolBlock;
-import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.CableConnectable;
@@ -176,7 +175,6 @@ public class CableBlock extends NativeGameplay.CableBlockBase
                         : block instanceof CableConnectable connectable
                                         && connectable.connectsCable(neighbor, side.getOpposite())
                                 || NativeGameplay.isCableConnectableTag(neighbor)
-                                || block instanceof PowerBlock power && power.acceptsPower()
                                 || block instanceof WorldMachineBlock world && world.acceptsPower()
                                 || block instanceof WorkshopBlock workshop
                                         && workshop.acceptsPower()

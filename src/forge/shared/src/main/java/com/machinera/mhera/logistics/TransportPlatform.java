@@ -1,13 +1,17 @@
 package com.machinera.mhera.logistics;
 
 import com.machinera.mhera.content.TransportSpec;
+import com.machinera.mhera.content.TransportSpec.Kind;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.ForgeContent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -89,6 +93,9 @@ public final class TransportPlatform {
         }
         CellRecipes.install(modBus);
         TankMenus.install(modBus);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+                (net.minecraftforge.event.entity.player.ItemTooltipEvent event) ->
+                        appendTankTooltip(event.getItemStack(), event.getToolTip()));
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist
                 == net.minecraftforge.api.distmarker.Dist.CLIENT) TankMenus.clients(modBus);
         BLOCKS.register(modBus);
@@ -207,6 +214,85 @@ public final class TransportPlatform {
         return result.isEmpty()
                 ? null
                 : new LiquidNetwork.Batch(new FluidKey(result), result.getAmount());
+    }
+
+    static final String TANK_FLUID_TAG = "mhera_fluid";
+
+    /** Whether the stack represents one of Machinera's fluid storage blocks. */
+    public static boolean isTank(ItemStack stack) {
+        return !stack.isEmpty()
+                && stack.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock() instanceof TransportBlock transport
+                && transport.spec.kind() == Kind.TANK;
+    }
+
+    /** Whether a fluid storage item currently carries retained fluid. */
+    public static boolean tankContainsFluid(ItemStack stack) {
+        return !readTankFluid(stack).isEmpty();
+    }
+
+    /** Returns a single empty copy of the given fluid storage item with stored fluid stripped. */
+    public static ItemStack emptyTank(ItemStack stack) {
+        if (!isTank(stack)) return ItemStack.EMPTY;
+        var copy = stack.copy();
+        copy.setCount(1);
+        copy.removeTagKey(TANK_FLUID_TAG);
+        if (copy.getTag() != null && copy.getTag().isEmpty()) {
+            copy.setTag(null);
+        }
+        return copy;
+    }
+
+    static FluidStack readTankFluid(ItemStack stack) {
+        if (!isTank(stack)) return FluidStack.EMPTY;
+        var tag = stack.getTagElement(TANK_FLUID_TAG);
+        if (tag == null) return FluidStack.EMPTY;
+        var fluid = FluidStack.loadFluidStackFromNBT(tag);
+        if (fluid.isEmpty()) return FluidStack.EMPTY;
+        int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
+        return fluid.getAmount() > capacity ? new FluidStack(fluid, capacity) : fluid;
+    }
+
+    static void retainFluidOnDrops(TransportNode node, List<ItemStack> drops) {
+        if (node.spec.kind() != Kind.TANK || node.liquid == null || node.amount <= 0) {
+            return;
+        }
+        var tankItem = node.getBlockState().getBlock().asItem();
+        int stored = Math.min(node.spec.capacity(), node.amount);
+        if (stored <= 0) return;
+        var saved = node.liquid.stack(stored).writeToNBT(new CompoundTag());
+        for (var drop : drops) {
+            if (drop.is(tankItem)) {
+                drop.addTagElement(TANK_FLUID_TAG, saved.copy());
+            }
+        }
+    }
+
+    static void restoreTankFluid(TransportNode node, ItemStack stack) {
+        if (node.spec.kind() != Kind.TANK) return;
+        var fluid = readTankFluid(stack);
+        if (fluid.isEmpty()) return;
+        node.liquid = new FluidKey(fluid);
+        node.amount = Math.min(node.spec.capacity(), fluid.getAmount());
+        node.pendingFluidVisualSync = true;
+        node.setChanged();
+        node.flushCommittedVisualSync();
+    }
+
+    static void appendTankTooltip(ItemStack stack, List<Component> tooltip) {
+        var fluid = readTankFluid(stack);
+        if (fluid.isEmpty()) return;
+        int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
+        tooltip.add(
+                Component.translatable(
+                                "tooltip.mhera.tank.stored",
+                                fluid.getDisplayName(),
+                                fluid.getAmount(),
+                                capacity)
+                        .withStyle(ChatFormatting.AQUA));
+        tooltip.add(
+                Component.translatable("tooltip.mhera.tank.empty_hint")
+                        .withStyle(ChatFormatting.GRAY));
     }
 
     /** Whether the stack belongs to a registered Machinera cell family (built-in or addon). */

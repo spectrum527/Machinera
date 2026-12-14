@@ -36,6 +36,7 @@ final class PowerChecks {
     void start(ServerLevel world, boolean read, BiConsumer<String, Boolean> check) {
         world.setChunkForced(0, 0, true);
         world.getChunk(0, 0);
+        AdapterChecks.start(world, read, check);
         if (read) {
             try {
                 var saved = Files.readAllLines(RECORD);
@@ -129,7 +130,10 @@ final class PowerChecks {
 
     boolean sample(ServerLevel world, int tick, boolean read, BiConsumer<String, Boolean> check) {
         var core = unit(world, CORE);
-        if (tick == 30) checkStoragePairs(world, false, check);
+        if (tick == 30) {
+            checkStoragePairs(world, false, check);
+            AdapterChecks.checkLine(world, check);
+        }
         if (read) {
             if (tick < 100 || core.componentUse(0) < frozenUse + 2) return false;
             check.accept(

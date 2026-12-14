@@ -183,6 +183,108 @@ final class TransportChecks {
                         == 0);
         setupWaterlogChecks(level, player, check);
         setupColdCornerSourceCheck(level);
+        verifyTankRetentionAndEmptying(level, player, check);
+    }
+
+    private static void verifyTankRetentionAndEmptying(
+            ServerLevel level,
+            net.minecraft.server.level.ServerPlayer player,
+            BiConsumer<String, Boolean> check) {
+        var pos = new BlockPos(5, 114, 5);
+        for (String path :
+                new String[] {"tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank"}) {
+            var tankBlock = NativeGameplayFixture.block(path);
+            var tankItem = NativeGameplayFixture.item(path);
+
+            // 1. Fill and empty via GUI button (action 1).
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            boolean filled =
+                    NativeTransferAccess.fill(level, pos, Direction.UP, water(3500), false) == 3500;
+            var node = (com.machinera.mhera.logistics.TransportNode) level.getBlockEntity(pos);
+            var menu = node.createMenu(21, player.getInventory(), player);
+            player.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
+            check.accept(
+                    "tank-gui-empty-" + path,
+                    filled
+                            && menu != null
+                            && menu.clickMenuButton(player, 1)
+                            && volume(level, pos) == 0
+                            && !menu.clickMenuButton(player, 1));
+
+            // 2. Empty tank dismantle produces a clean item without tank_fluid component.
+            level.destroyBlock(pos, true, player);
+            var emptyDrop =
+                    level
+                            .getEntitiesOfClass(
+                                    net.minecraft.world.entity.item.ItemEntity.class,
+                                    new net.minecraft.world.phys.AABB(pos).inflate(1.5))
+                            .stream()
+                            .map(net.minecraft.world.entity.item.ItemEntity::getItem)
+                            .filter(s -> s.is(tankItem))
+                            .findFirst()
+                            .orElse(ItemStack.EMPTY);
+            check.accept(
+                    "tank-empty-drop-clean-" + path,
+                    !emptyDrop.isEmpty()
+                            && !com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    emptyDrop)
+                            && ItemStack.isSameItemSameComponents(
+                                    emptyDrop, new ItemStack(tankItem)));
+            level.getEntitiesOfClass(
+                            net.minecraft.world.entity.item.ItemEntity.class,
+                            new net.minecraft.world.phys.AABB(pos).inflate(1.5))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
+
+            // 3. Filled tank retains fluid on dismantle and restores exact fluid on placement.
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            NativeTransferAccess.fill(level, pos, Direction.UP, water(4250), false);
+            level.destroyBlock(pos, true, player);
+            var filledDrop =
+                    level
+                            .getEntitiesOfClass(
+                                    net.minecraft.world.entity.item.ItemEntity.class,
+                                    new net.minecraft.world.phys.AABB(pos).inflate(1.5))
+                            .stream()
+                            .map(net.minecraft.world.entity.item.ItemEntity::getItem)
+                            .filter(s -> s.is(tankItem))
+                            .findFirst()
+                            .orElse(ItemStack.EMPTY);
+            check.accept(
+                    "tank-dismantle-retains-" + path,
+                    !filledDrop.isEmpty()
+                            && com.machinera.mhera.logistics.TransportPlatform.tankContainsFluid(
+                                    filledDrop));
+            level.getEntitiesOfClass(
+                            net.minecraft.world.entity.item.ItemEntity.class,
+                            new net.minecraft.world.phys.AABB(pos).inflate(1.5))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
+
+            level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
+            tankBlock.setPlacedBy(level, pos, level.getBlockState(pos), player, filledDrop.copy());
+            check.accept("tank-place-restores-" + path, volume(level, pos) == 4250);
+            level.removeBlock(pos, false);
+
+            // 4. Standalone crafting empties filled tank; empty tank does not match.
+            var filledInput =
+                    net.minecraft.world.item.crafting.CraftingInput.of(
+                            1, 1, java.util.List.of(filledDrop.copy()));
+            boolean crafted = false;
+            if (NativeArmorCheckAccess.hasCraft(level, filledInput)) {
+                var emptied = NativeArmorCheckAccess.craft(level, filledInput);
+                var emptyInput =
+                        net.minecraft.world.item.crafting.CraftingInput.of(
+                                1, 1, java.util.List.of(emptied));
+                crafted =
+                        emptied.is(tankItem)
+                                && emptied.getCount() == 1
+                                && !com.machinera.mhera.logistics.TransportPlatform
+                                        .tankContainsFluid(emptied)
+                                && ItemStack.isSameItemSameComponents(
+                                        emptied, new ItemStack(tankItem))
+                                && !NativeArmorCheckAccess.hasCraft(level, emptyInput);
+            }
+            check.accept("tank-craft-empties-" + path, crafted);
+        }
     }
 
     private static void setupColdCornerSourceCheck(ServerLevel level) {

@@ -47,11 +47,11 @@
             ],
             [
               "Container interaction",
-              "Right-click in world or click the GUI tank gauge with buckets or fluid cells"
+              "Right-click in world or click the GUI fluid well with buckets or fluid cells; use the GUI Empty button to clear stored fluid"
             ],
             [
-              "Relocation note",
-              "Breaking the block drops installed upgrades but clears stored fluid; drain before moving"
+              "Relocation and emptying",
+              "Breaking or dismantling drops installed upgrades separately while retaining stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
             ]
           ]
         },

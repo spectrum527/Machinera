@@ -9,6 +9,8 @@ import net.minecraft.world.item.ItemStack;
 
 /** Synchronizes the tank's native fluid, including amounts larger than a 16-bit menu field. */
 final class TankMenu extends DeviceAccessMenu {
+    static final int EXCHANGE_ACTION = 0;
+    static final int EMPTY_ACTION = 1;
     private final TransportNode node;
     private final SimpleContainerData data = new SimpleContainerData(5);
     final int upgradeCount;
@@ -85,8 +87,13 @@ final class TankMenu extends DeviceAccessMenu {
 
     @Override
     protected boolean clickDeviceButton(Player player, int button) {
-        if (button != 0 || node == null || !stillValid(player) || getCarried().isEmpty())
-            return false;
+        if (node == null || !stillValid(player)) return false;
+        if (button == EMPTY_ACTION) {
+            if (!node.clearFluid()) return false;
+            broadcastChanges();
+            return true;
+        }
+        if (button != EXCHANGE_ACTION || getCarried().isEmpty()) return false;
         var carried = getCarried();
         var changed = TransportPlatform.exchangeCursor(node, carried, player);
         if (changed == null) return false;

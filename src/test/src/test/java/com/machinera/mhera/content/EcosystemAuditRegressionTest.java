@@ -703,6 +703,15 @@ class EcosystemAuditRegressionTest {
                             recoverRecipe.contains("\"mhera:fluid_cell\""),
                             target + ": recover_" + cellPath);
                 }
+                for (String tankPath :
+                        List.of("tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank")) {
+                    String emptyRecipe =
+                            readEntry(jar, recipeDir + "tanks/empty_" + tankPath + ".json");
+                    assertTrue(
+                            emptyRecipe.contains("\"cell_use\": \"empty_tank\"")
+                                    && emptyRecipe.contains("\"mhera:" + tankPath + "\""),
+                            target + ": empty_" + tankPath);
+                }
                 assertNotNull(
                         jar.getJarEntry("assets/mhera/textures/items/cell/biogas_cell.png"),
                         target);
@@ -739,6 +748,15 @@ class EcosystemAuditRegressionTest {
                     assertTrue(
                             text.contains("\"gui.mhera.box.sort\": \"" + sortLabel + "\""),
                             target + " " + lang);
+                    String emptyTankLabel = lang.equals("zh_cn") ? "倒空" : "Empty";
+                    assertTrue(
+                            text.contains("\"gui.mhera.tank.empty\": \"" + emptyTankLabel + "\""),
+                            target + " " + lang);
+                    assertTrue(text.contains("\"gui.mhera.tank.empty.tooltip\""), target + lang);
+                    assertTrue(
+                            text.contains("\"gui.mhera.tank.empty.already_empty\""), target + lang);
+                    assertTrue(text.contains("\"tooltip.mhera.tank.stored\""), target + lang);
+                    assertTrue(text.contains("\"tooltip.mhera.tank.empty_hint\""), target + lang);
                     String storageUnitLabel =
                             lang.equals("zh_cn") ? "电解储能器" : "Electrolytic Storage Unit";
                     assertTrue(

@@ -73,7 +73,13 @@ public abstract class DeviceAccessMenu extends AbstractContainerMenu {
         return FIRST_BUTTON + face * 4 + mode;
     }
 
-    private boolean canEdit(Player player) {
+    /** Whether this device has item or fluid ports to configure. */
+    public boolean showsAccessPanel() {
+        return true;
+    }
+
+    /** Checks the active menu, its opener and the current device's build permissions. */
+    protected final boolean canEdit(Player player) {
         return player instanceof ServerPlayer
                 && player == opener
                 && player.containerMenu == this
@@ -89,7 +95,7 @@ public abstract class DeviceAccessMenu extends AbstractContainerMenu {
         if (unsigned < FIRST_BUTTON || unsigned >= LIMIT_BUTTON) {
             return clickDeviceButton(player, button);
         }
-        if (!canEdit(player)) return false;
+        if (!showsAccessPanel() || !canEdit(player)) return false;
         int choice = unsigned - FIRST_BUTTON;
         return MachineAccess.set(device, choice / 4, choice % 4);
     }

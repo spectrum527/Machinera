@@ -13,6 +13,26 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 final class NativeTransferAccess {
     private NativeTransferAccess() {}
 
+    static java.util.function.IntSupplier feProbe(ServerLevel level, BlockPos pos, Direction side) {
+        var handler = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+        return () -> handler.extractEnergy(4, true);
+    }
+
+    // -1 distinguishes a missing capability from a port that refused a transfer.
+    static int fe(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            boolean insert,
+            int amount,
+            boolean simulate) {
+        var handler = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, side);
+        if (handler == null) return -1;
+        return insert
+                ? handler.receiveEnergy(amount, simulate)
+                : handler.extractEnergy(amount, simulate);
+    }
+
     static ItemStack cargo(ServerLevel level, BlockPos pos, Direction side) {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side).getStackInSlot(0);
     }

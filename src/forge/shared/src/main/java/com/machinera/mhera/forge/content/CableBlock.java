@@ -4,7 +4,6 @@ import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.industrial.ChemicalPoolBlock;
-import com.machinera.mhera.industrial.PowerBlock;
 import com.machinera.mhera.industrial.WorkshopBlock;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.power.CableConnectable;
@@ -170,7 +169,6 @@ public class CableBlock extends Block implements EntityBlock, SimpleWaterloggedB
             return CableColors.compatible(state, neighbor);
         }
         return neighbor.is(CABLE_CONNECTABLE)
-                || block instanceof PowerBlock power && power.acceptsPower()
                 || block instanceof WorldMachineBlock world && world.acceptsPower()
                 || block instanceof WorkshopBlock workshop && workshop.acceptsPower()
                 || block instanceof ChemicalPoolBlock pool && pool.acceptsPower()

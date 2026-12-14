@@ -47,6 +47,8 @@ public final class PowerNode extends PowerSaveBase
     private static final int LAVA_PER_TICK = 2;
     final PowerKind kind;
     final PowerInventory inventory;
+    final AdapterBuffer adapter;
+    private AdapterPort fePort;
     final PlayerMachines.LiftContacts liftContacts;
     final ElectricReactor reactor = new ElectricReactor();
     int chambers;
@@ -105,6 +107,7 @@ public final class PowerNode extends PowerSaveBase
     public PowerNode(BlockPos pos, BlockState state) {
         super(PowerPlatform.type(), pos, state);
         kind = ((PowerBlock) state.getBlock()).kind;
+        adapter = kind.adapterTier == 0 ? null : new AdapterBuffer(kind.adapterTier);
         inventory = new PowerInventory(this);
         liftContacts = kind == PowerKind.MAGNETIZER ? new PlayerMachines.LiftContacts() : null;
     }
@@ -129,7 +132,17 @@ public final class PowerNode extends PowerSaveBase
             linked = true;
         }
         boolean active = false;
-        if (kind.lowTier() > 0) {
+        if (adapter != null) {
+            int amount = adapter.transferFe(adapter.toEu(), Integer.MAX_VALUE, now, true);
+            if (amount > 0) {
+                Direction face = MachineAccess.front(this);
+                BlockPos targetPos = worldPosition.relative(face);
+                if (level.hasChunkAt(targetPos)) {
+                    fePort(face).exchange(level, targetPos, amount);
+                }
+            }
+            active = adapter.active(now);
+        } else if (kind.lowTier() > 0) {
             boolean next = mode == 2 || mode == 0 && level.hasNeighborSignal(worldPosition);
             if (stepUp != next) {
                 stepUp = next;
@@ -460,7 +473,44 @@ public final class PowerNode extends PowerSaveBase
 
     /** Current stored EU, excluding temporary reactor offers. */
     public double storedEu() {
-        return energy;
+        return adapter == null ? energy : adapter.storedEu();
+    }
+
+    int powerMode() {
+        return adapter == null ? mode : adapter.toEu() ? 1 : 0;
+    }
+
+    void loadPower(double stored, int savedMode) {
+        if (adapter != null) {
+            adapter.load(stored, savedMode);
+        } else {
+            energy = stored;
+            mode = savedMode;
+        }
+    }
+
+    void setAdapterDirection(boolean toEu) {
+        if (adapter.toEu() == toEu) return;
+        adapter.setToEu(toEu);
+        WorldEnergy.connect(this);
+        MachineAccess.refresh(this);
+        setChanged();
+    }
+
+    // One port and one transaction journal for both sided and unsided capability lookups.
+    AdapterPort fePort(Direction side) {
+        if (adapter == null || isRemoved()) return null;
+        Direction front = MachineAccess.front(this);
+        if (side != null && side != front) return null;
+        if (fePort == null || fePort.face != front) fePort = new AdapterPort(this, front);
+        return fePort;
+    }
+
+    private double transferAdapterEu(boolean input, double requested) {
+        if (isRemoved() || !(getLevel() instanceof ServerLevel level)) return 0;
+        double moved = adapter.transferEu(input, requested, level.getGameTime());
+        if (moved > 0) setChanged();
+        return moved;
     }
 
     /** Active component grid width. */
@@ -490,6 +540,12 @@ public final class PowerNode extends PowerSaveBase
             return kind.poweredPlayerMachine()
                     ? new Ports(ALL, Set.of(), false)
                     : new Ports(Set.of(), Set.of(), false);
+        if (adapter != null) {
+            var euFaces = EnumSet.complementOf(EnumSet.of(front()));
+            return adapter.toEu()
+                    ? new Ports(Set.of(), euFaces, false)
+                    : new Ports(euFaces, Set.of(), false);
+        }
         if (kind.lowTier() == 0) return OUTPUT;
         var high = EnumSet.of(front());
         var others = EnumSet.complementOf(high);
@@ -592,6 +648,7 @@ public final class PowerNode extends PowerSaveBase
     }
 
     double capacity() {
+        if (adapter != null) return adapter.capacity;
         if (kind.lowTier() > 0) return 8 * PacketBudget.packetSize(kind.lowTier());
         return switch (kind) {
             case RCI_RSH, RCI_LZH -> 10_000 + 10_000 * upgradeCount("energy_storage_upgrade");
@@ -609,6 +666,7 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public double packetLimit() {
+        if (adapter != null) return adapter.rate;
         if (kind.lowTier() > 0) return PacketBudget.packetSize(kind.lowTier() + (stepUp ? 0 : 1));
         if (kind == PowerKind.MAGNETIZER || kind == PowerKind.RCI_RSH || kind == PowerKind.RCI_LZH)
             return PacketBudget.packetSize(upgradeTier());
@@ -631,7 +689,16 @@ public final class PowerNode extends PowerSaveBase
     }
 
     @Override
+    public boolean source() {
+        return adapter == null ? WorldPowerPort.super.source() : adapter.toEu();
+    }
+
+    @Override
     public double offer() {
+        if (adapter != null)
+            return !isRemoved() && getLevel() instanceof ServerLevel level
+                    ? adapter.offer(level.getGameTime())
+                    : 0;
         if (kind.playerMachine()) return 0;
         if (kind == PowerKind.CREATIVE_GENERATOR)
             return PacketBudget.packetSize(Math.max(1, Math.min(5, mode + 1)));
@@ -647,6 +714,7 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public double draw(double eu) {
+        if (adapter != null) return transferAdapterEu(false, eu);
         if (eu <= 0) return 0;
         if (kind == PowerKind.CREATIVE_GENERATOR) return eu;
         if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel level) {
@@ -666,6 +734,7 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public double receive(double eu) {
+        if (adapter != null) return transferAdapterEu(true, eu);
         if ((kind.lowTier() == 0 && !kind.poweredPlayerMachine())
                 || !Double.isFinite(eu)
                 || eu <= 0) return 0;

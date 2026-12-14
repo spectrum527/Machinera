@@ -2585,3 +2585,39 @@
 | `assets/mhera/textures/gui/guifluidspreader.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体散布机原创 176x184 拉丝钢 GUI 面板贴图 | 2026-12-09 |
 | `assets/mhera/era_wiki/entries/en_us/fluid_spreader.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体散布机英文百科词条 | 2026-12-09 |
 | `assets/mhera/era_wiki/entries/zh_cn/fluid_spreader.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体散布机中文百科词条 | 2026-12-09 |
+| `assets/mhera/era_wiki/categories/energy_adapters.json` | new | Machinera 项目 | LGPL-3.0-only | 能源适配器中英文百科分类 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/lv_energy_adapter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 低压能源适配器原创FE 正面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/lv_energy_adapter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 低压能源适配器原创FE 正面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/lv_energy_adapter_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 低压能源适配器原创EU 侧背面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/lv_energy_adapter_side_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 低压能源适配器原创EU 侧背面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/lv_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 低压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/zh_cn/lv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 低压能源适配器中文百科词条 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/en_us/lv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 低压能源适配器英文百科词条 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/mv_energy_adapter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 中压能源适配器原创FE 正面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/mv_energy_adapter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 中压能源适配器原创FE 正面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/mv_energy_adapter_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 中压能源适配器原创EU 侧背面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/mv_energy_adapter_side_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 中压能源适配器原创EU 侧背面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/mv_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 中压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/zh_cn/mv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 中压能源适配器中文百科词条 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/en_us/mv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 中压能源适配器英文百科词条 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/hv_energy_adapter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 高压能源适配器原创FE 正面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/hv_energy_adapter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 高压能源适配器原创FE 正面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/hv_energy_adapter_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 高压能源适配器原创EU 侧背面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/hv_energy_adapter_side_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 高压能源适配器原创EU 侧背面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/hv_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 高压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/zh_cn/hv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 高压能源适配器中文百科词条 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/en_us/hv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 高压能源适配器英文百科词条 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/ev_energy_adapter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超高压能源适配器原创FE 正面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/ev_energy_adapter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超高压能源适配器原创FE 正面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/ev_energy_adapter_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超高压能源适配器原创EU 侧背面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/ev_energy_adapter_side_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超高压能源适配器原创EU 侧背面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/ev_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超高压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/zh_cn/ev_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 超高压能源适配器中文百科词条 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/en_us/ev_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 超高压能源适配器英文百科词条 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创FE 正面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创FE 正面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_side.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创EU 侧背面像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_side_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创EU 侧背面工作态像素贴图 | 2026-12-14 |
+| `assets/mhera/textures/blocks/wiring/adapter/iv_energy_adapter_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 特高压能源适配器原创EU 顶底面像素贴图 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/zh_cn/iv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 特高压能源适配器中文百科词条 | 2026-12-14 |
+| `assets/mhera/era_wiki/entries/en_us/iv_energy_adapter.json` | new | Machinera 项目 | LGPL-3.0-only | 特高压能源适配器英文百科词条 | 2026-12-14 |

@@ -42,11 +42,11 @@
             ],
             [
               "Interaction",
-              "Supports bucket/cell exchange in world or GUI, plus the 6-face side access panel"
+              "Supports bucket/cell exchange in world or GUI, the 6-face side access panel, and a GUI Empty button"
             ],
             [
-              "Relocation note",
-              "Stored fluid is not retained when broken; drain the tank before moving it"
+              "Relocation and emptying",
+              "Breaking or dismantling retains stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
             ]
           ]
         },

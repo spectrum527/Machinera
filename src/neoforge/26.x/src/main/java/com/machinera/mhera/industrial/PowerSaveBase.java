@@ -27,11 +27,11 @@ abstract class PowerSaveBase extends BlockEntity {
                         .mapToObj(node.inventory::getItem)
                         .toList();
         tag.store("items", ItemStack.OPTIONAL_CODEC.listOf(), contents);
-        tag.putDouble("eu", node.energy);
+        tag.putDouble("eu", node.storedEu());
         tag.putDouble("water_fraction", node.waterFraction);
         tag.putInt("fuel", node.fuel);
         tag.putInt("millibuckets", node.liquid);
-        tag.putInt("mode", node.mode);
+        tag.putInt("mode", node.powerMode());
         tag.putLong("transfer_cooldown", node.cooldownUntil);
         tag.putInt("chambers", node.chambers);
         tag.putInt("coolant", node.coolant);
@@ -56,11 +56,10 @@ abstract class PowerSaveBase extends BlockEntity {
                 tag.read("items", ItemStack.OPTIONAL_CODEC.listOf()).orElseGet(java.util.List::of);
         for (int slot = 0; slot < node.inventory.getContainerSize(); slot++)
             node.inventory.setItem(slot, slot < stacks.size() ? stacks.get(slot) : ItemStack.EMPTY);
-        node.energy = nonNegative(tag.getDoubleOr("eu", 0));
+        node.loadPower(nonNegative(tag.getDoubleOr("eu", 0)), Math.max(0, tag.getIntOr("mode", 0)));
         node.waterFraction = nonNegative(tag.getDoubleOr("water_fraction", 0));
         node.fuel = Math.max(0, tag.getIntOr("fuel", 0));
         node.liquid = Math.max(0, tag.getIntOr("millibuckets", 0));
-        node.mode = Math.max(0, tag.getIntOr("mode", 0));
         node.chambers = Math.max(0, tag.getIntOr("chambers", 0));
         node.coolant =
                 Math.min(ReactorVessel.TANK_CAPACITY, Math.max(0, tag.getIntOr("coolant", 0)));

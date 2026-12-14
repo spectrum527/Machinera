@@ -947,6 +947,17 @@ public final class TransportNode extends TransportSaveBase
         setChanged();
     }
 
+    /** Empties all stored fluid in a tank and synchronizes the cleared state to nearby clients. */
+    boolean clearFluid() {
+        if (spec.kind() != Kind.TANK || (liquid == null && amount == 0)) return false;
+        liquid = null;
+        amount = 0;
+        pendingFluidVisualSync = true;
+        setChanged();
+        flushCommittedVisualSync();
+        return true;
+    }
+
     boolean cover(Direction face, int rate) {
         if (spec.kind() != Kind.FLUID_PIPE
                 || pump(face) != 0

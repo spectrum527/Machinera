@@ -16,6 +16,32 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 final class NativeTransferAccess {
     private NativeTransferAccess() {}
 
+    static java.util.function.IntSupplier feProbe(ServerLevel level, BlockPos pos, Direction side) {
+        var handler = level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+        return () -> {
+            try (var tx = Transaction.openRoot()) {
+                return handler.extract(4, tx);
+            }
+        };
+    }
+
+    // -1 distinguishes a missing capability from a port that refused a transfer.
+    static int fe(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            boolean insert,
+            int amount,
+            boolean simulate) {
+        var handler = level.getCapability(Capabilities.Energy.BLOCK, pos, side);
+        if (handler == null) return -1;
+        try (var tx = Transaction.openRoot()) {
+            int moved = insert ? handler.insert(amount, tx) : handler.extract(amount, tx);
+            if (!simulate) tx.commit();
+            return moved;
+        }
+    }
+
     static ItemStack cargo(ServerLevel level, BlockPos pos, Direction side) {
         var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
         return handler.getResource(0).toStack(handler.getAmountAsInt(0));

@@ -78,6 +78,18 @@ class CellAndRubberDataTest(unittest.TestCase):
                     self.assertEqual(recovered["cell_use"], "recover")
                     self.assertEqual(recovered["result"][field], "mhera:fluid_cell")
                     self.assertTrue((output / f"assets/mhera/models/item/{fluid}_cell.json").exists())
+                for tank in ("tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank"):
+                    emptied = read(recipes, "tanks/empty_" + tank)
+                    self.assertEqual(emptied["type"], "mhera:cell_shapeless")
+                    self.assertEqual(emptied["cell_use"], "empty_tank")
+                    self.assertEqual([item(i) for i in emptied["ingredients"]], ["mhera:" + tank])
+                    self.assertEqual(emptied["result"], {field: "mhera:" + tank, "count": 1})
+                pickaxe_tag = read(
+                    output / "data/minecraft",
+                    ("tags/blocks/" if forge else "tags/block/") + "mineable/pickaxe",
+                )["values"]
+                for tank in ("tank", "bronze_tank", "iron_tank", "steel_tank", "iridium_tank"):
+                    self.assertIn("mhera:" + tank, pickaxe_tag)
                 self.assertFalse((output / "assets/mhera/models/item/copper_ingot.json").exists())
                 self.assertFalse((recipes / "classic/copper_ingot.json").exists())
                 coolant_recipe = read(recipes, "industry/shaped/reactor_coolant_cell")

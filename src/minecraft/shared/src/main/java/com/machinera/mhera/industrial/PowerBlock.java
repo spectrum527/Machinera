@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.logistics.CellItem;
 import com.machinera.mhera.logistics.CellPlatform;
+import com.machinera.mhera.power.CableConnectable;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,8 +22,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-/** Native power device block with six-way orientation for transformers. */
-public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, WrenchTarget {
+/** Native power device block with six-way orientation for transformers and energy adapters. */
+public final class PowerBlock extends WorkshopBlockBase
+        implements EntityBlock, WrenchTarget, CableConnectable {
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     final PowerKind kind;
 
@@ -43,7 +45,7 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         var side =
-                kind.lowTier() > 0
+                kind.lowTier() > 0 || kind.adapterTier > 0
                         ? context.getNearestLookingDirection()
                         : context.getHorizontalDirection();
         return defaultBlockState().setValue(BlockStateProperties.FACING, side.getOpposite());
@@ -52,6 +54,12 @@ public final class PowerBlock extends WorkshopBlockBase implements EntityBlock, 
     /** Whether this power block participates in the electrical cable network. */
     public boolean acceptsPower() {
         return kind.connectsPower();
+    }
+
+    @Override
+    public boolean connectsCable(BlockState state, Direction side) {
+        return acceptsPower()
+                && (kind.adapterTier == 0 || side != state.getValue(BlockStateProperties.FACING));
     }
 
     @Override

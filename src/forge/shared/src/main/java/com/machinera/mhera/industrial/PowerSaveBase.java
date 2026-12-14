@@ -28,11 +28,11 @@ abstract class PowerSaveBase extends BlockEntity {
         for (int slot = 0; slot < stacks.size(); slot++)
             stacks.set(slot, node.inventory.getItem(slot));
         ContainerHelper.saveAllItems(tag, stacks);
-        tag.putDouble("eu", node.energy);
+        tag.putDouble("eu", node.storedEu());
         tag.putDouble("water_fraction", node.waterFraction);
         tag.putInt("fuel", node.fuel);
         tag.putInt("millibuckets", node.liquid);
-        tag.putInt("mode", node.mode);
+        tag.putInt("mode", node.powerMode());
         tag.putLong("transfer_cooldown", node.cooldownUntil);
         tag.putInt("chambers", node.chambers);
         tag.putInt("coolant", node.coolant);
@@ -57,11 +57,10 @@ abstract class PowerSaveBase extends BlockEntity {
         ContainerHelper.loadAllItems(tag, stacks);
         for (int slot = 0; slot < stacks.size(); slot++)
             node.inventory.setItem(slot, stacks.get(slot));
-        node.energy = nonNegative(tag.getDouble("eu"));
+        node.loadPower(nonNegative(tag.getDouble("eu")), Math.max(0, tag.getInt("mode")));
         node.waterFraction = nonNegative(tag.getDouble("water_fraction"));
         node.fuel = Math.max(0, tag.getInt("fuel"));
         node.liquid = Math.max(0, tag.getInt("millibuckets"));
-        node.mode = Math.max(0, tag.getInt("mode"));
         node.chambers = Math.max(0, tag.getInt("chambers"));
         node.coolant = Math.min(ReactorVessel.TANK_CAPACITY, Math.max(0, tag.getInt("coolant")));
         node.hotCoolant =
@@ -89,13 +88,20 @@ abstract class PowerSaveBase extends BlockEntity {
         }
     }
 
+    private LazyOptional<AdapterPort> energyPort;
     private final MachinePortCache automation = new MachinePortCache(this);
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
         if (!isRemoved()) {
             var node = (PowerNode) this;
-            if (cap == ForgeCapabilities.ITEM_HANDLER)
+            if (cap == ForgeCapabilities.ENERGY && node.adapter != null) {
+                var port = node.fePort(side);
+                if (port == null) return LazyOptional.empty();
+                if (energyPort == null) energyPort = LazyOptional.of(() -> port);
+                return energyPort.cast();
+            }
+            if (cap == ForgeCapabilities.ITEM_HANDLER && node.adapter == null)
                 return automation
                         .item(
                                 side,
@@ -109,9 +115,14 @@ abstract class PowerSaveBase extends BlockEntity {
         return super.getCapability(cap, side);
     }
 
-    /** Refreshes listeners for item and fluid automation on this device. */
+    /** Refreshes listeners for automation and energy on this device. */
     public void invalidateMachinePorts() {
         automation.invalidate();
+        if (energyPort != null) {
+            var previous = energyPort;
+            energyPort = null;
+            previous.invalidate();
+        }
     }
 
     @Override

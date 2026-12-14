@@ -4,6 +4,7 @@ import com.machinera.mhera.content.TransportSpec.Kind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 /** Transport persistence using the 1.21.1 native registry-aware NBT API. */
 abstract class TransportSaveBase extends BlockEntity {
@@ -129,5 +131,32 @@ abstract class TransportSaveBase extends BlockEntity {
                 tank.spec.kind() == Kind.ITEM_PIPE && tag.contains("external_intake")
                         ? decodeDirection(tag.getByte("external_intake"))
                         : null;
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder builder) {
+        super.collectImplicitComponents(builder);
+        var node = (TransportNode) this;
+        if (node.spec.kind() == Kind.TANK && node.liquid != null && node.amount > 0) {
+            int stored = Math.min(node.spec.capacity(), node.amount);
+            if (stored > 0) {
+                builder.set(
+                        TransportPlatform.TANK_FLUID.get(),
+                        SimpleFluidContent.copyOf(node.liquid.stack(stored)));
+            }
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(BlockEntity.DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        var node = (TransportNode) this;
+        if (node.spec.kind() != Kind.TANK) return;
+        var stored = input.get(TransportPlatform.TANK_FLUID.get());
+        if (stored != null && !stored.isEmpty()) {
+            var fluid = stored.copy();
+            node.liquid = new FluidKey(fluid);
+            node.amount = Math.min(node.spec.capacity(), fluid.getAmount());
+        }
     }
 }

@@ -1,10 +1,23 @@
 package com.machinera.mhera.content;
 
 import com.machinera.mhera.energy.graph.PacketBudget;
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 /** Per-packet accounting shared by the loaded-world electricity networks. */
 public final class PowerGrid {
+    /** Number of whole FE represented by one EU in an energy adapter. */
+    public static final int FE_PER_EU = 4;
+
+    /** Energy adapter registry paths in ascending order, starting at tier one. */
+    public static final List<String> ENERGY_ADAPTERS =
+            List.of(
+                    "lv_energy_adapter",
+                    "mv_energy_adapter",
+                    "hv_energy_adapter",
+                    "ev_energy_adapter",
+                    "iv_energy_adapter");
+
     private PowerGrid() {}
 
     /** Returns the rated storage block, or throws if the registry path is not storage. */

@@ -23,7 +23,7 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
     @Override
     protected void init() {
         super.init();
-        if (menu instanceof DeviceAccessMenu settings) {
+        if (menu instanceof DeviceAccessMenu settings && settings.showsAccessPanel()) {
             access =
                     new AccessPanel(
                             settings,

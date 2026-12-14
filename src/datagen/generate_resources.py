@@ -497,6 +497,17 @@ if args.logistics:
             ['mhera:bronze_casing', 'mhera:bronze_casing', 'mhera:bronze_fluid_pipe_tiny', 'minecraft:' + actuator], 1)
     shapeless['pump_cover_lv']=(['mhera:bronze_fluid_pipe_medium','minecraft:piston','mhera:insulated_copper_cable'],1)
     shapeless['pump_cover_mv']=(['mhera:steel_fluid_pipe_medium','minecraft:piston','mhera:insulated_gold_cable'],1)
+# Independent recipes keep replacements affordable without consuming lower tiers.
+adapter_parts = {
+    'lv_energy_adapter': ('insulated_tin_cable', 'circuit'),
+    'mv_energy_adapter': ('insulated_copper_cable', 'circuit'),
+    'hv_energy_adapter': ('double_insulated_gold_cable', 'circuit'),
+    'ev_energy_adapter': ('triple_insulated_iron_cable', 'advanced_circuit'),
+    'iv_energy_adapter': ('glass_fibre_cable', 'advanced_circuit'),
+}
+for name, (wire, board) in adapter_parts.items():
+    R[name] = ([' C ', 'WMW', ' R '],
+               {'C': mod(board), 'W': mod(wire), 'M': mod('machine'), 'R': 'minecraft:redstone'}, 1)
 recipe_dir = 'recipes/' if forge else 'recipe/'
 def ingredient(name):
     name = common_tag_for(name, forge)
@@ -601,7 +612,8 @@ if args.logistics:
     pickaxe += ['bronze_tank','iron_tank','steel_tank','iridium_tank']
     pickaxe += [f'{material}_{kind}_pipe_{size}' for material in ('bronze','steel')
                 for kind in ('item','fluid') for size in ('tiny','small','medium','large')]
-pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_spreader']
+pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_spreader','tank']
+pickaxe.extend(adapter_parts)
 minecraft_tag('mineable/pickaxe', pickaxe)
 minecraft_tag('needs_stone_tool', ('tin_ore','deepslate_tin_ore'))
 minecraft_tag('mineable/axe', ('rubber_log','wooden_storage_box'))

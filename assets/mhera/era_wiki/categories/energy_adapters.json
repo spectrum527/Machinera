@@ -1,0 +1,10 @@
+{
+  "id": "energy_adapters",
+  "parent": "power_grid",
+  "order": 25,
+  "icon": "mhera:lv_energy_adapter",
+  "title": {
+    "zh_cn": "能源适配器",
+    "en_us": "Energy Adapters"
+  }
+}
