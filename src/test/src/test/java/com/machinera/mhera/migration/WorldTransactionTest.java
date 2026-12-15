@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.file.*;
+import java.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -179,6 +180,81 @@ class WorldTransactionTest {
         assertEquals(1234, result.getInt(4096));
         assertEquals(5001, result.getInt(16384));
         assertArrayEquals(new byte[] {3}, Files.readAllBytes(world.resolve(external)));
+    }
+
+    @Test
+    void unusedFinalSectorIsPaddedWithoutResurrectingClearedEntries() throws Exception {
+        // An entities region can have timestamps and stale bytes but no live locations.
+        byte[] raw = new byte[25912];
+        ByteBuffer.wrap(raw).putInt(4096 + 992 * 4, 1234).putInt(24576, 1332);
+        raw[raw.length - 1] = 71;
+        Files.write(world.resolve(nested), raw);
+        var files = new WorldTransaction(world);
+        files.run(
+                tx -> {
+                    new AnvilMigration(tx, (data, codec, x, z) -> fail("unindexed chunk"))
+                            .region(nested);
+                    tx.stage(level, new byte[] {4});
+                });
+        assertArrayEquals(raw, Files.readAllBytes(files.source(nested)));
+        assertArrayEquals(Arrays.copyOf(raw, 7 * 4096), Files.readAllBytes(world.resolve(nested)));
+    }
+
+    @Test
+    void expandingAChunkDoesNotOverwriteAnUnpaddedFinalRecord() throws Exception {
+        var raw = ByteBuffer.allocate(3 * 4096 + 6);
+        raw.putInt(513).putInt(769);
+        raw.position(8192).putInt(2).put((byte) 2).put((byte) 7);
+        raw.position(12288).putInt(2).put((byte) 2).put((byte) 8);
+        Files.write(world.resolve(nested), raw.array());
+        new WorldTransaction(world)
+                .run(
+                        tx -> {
+                            new AnvilMigration(
+                                            tx,
+                                            (data, codec, x, z) -> {
+                                                assertArrayEquals(
+                                                        new byte[] {(byte) (7 + x)}, data);
+                                                return x == 0 ? new byte[5000] : null;
+                                            })
+                                    .region(nested);
+                            tx.stage(level, new byte[] {4});
+                        });
+        var result = ByteBuffer.wrap(Files.readAllBytes(world.resolve(nested)));
+        assertEquals(6 * 4096, result.capacity());
+        assertEquals(1026, result.getInt(0));
+        assertEquals(769, result.getInt(4));
+        assertEquals(8, result.get(12293));
+        assertEquals(5001, result.getInt(16384));
+    }
+
+    @Test
+    void paddingCannotSupplyMissingHeadersPayloadOrWholeSectors() throws Exception {
+        for (var raw :
+                new byte[][] {
+                    new byte[8191],
+                    ByteBuffer.allocate(8196).putInt(513).putInt(8192, 1).array(),
+                    ByteBuffer.allocate(8198).putInt(513).putInt(8192, 3).array(),
+                    ByteBuffer.allocate(8198).putInt(514).putInt(8192, 2).array()
+                }) {
+            Files.write(world.resolve(nested), raw);
+            var files = new WorldTransaction(world);
+            assertThrows(
+                    IOException.class,
+                    () ->
+                            files.run(
+                                    tx -> {
+                                        tx.stage(level, new byte[] {4});
+                                        new AnvilMigration(
+                                                        tx,
+                                                        (data, codec, x, z) ->
+                                                                fail("truncated chunk"))
+                                                .region(nested);
+                                    }));
+            assertEquals("old", Files.readString(world.resolve(level)));
+            assertArrayEquals(raw, Files.readAllBytes(world.resolve(nested)));
+            assertArrayEquals(raw, Files.readAllBytes(files.source(nested)));
+        }
     }
 
     @Test

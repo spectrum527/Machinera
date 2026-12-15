@@ -175,8 +175,11 @@ def edit_region(data, path, location, visit, external):
     match = REGION.fullmatch(path.name)
     if match and not data:
         return data  # vanilla may create a zero-byte region before the first chunk save
-    if not match or len(data) < 8192 or len(data) % SECTOR:
+    if not match or len(data) < 8192:
         raise ValueError(f"{location}: invalid Anvil region")
+    # RegionFile can leave its final sector unpadded. Count it for allocation
+    # only. Both the chunk header and the payload must fit in the original.
+    padding = -len(data) % SECTOR
     rx, rz = map(int, match.groups())
     used = {0, 1}
     output = bytearray(8192)
@@ -191,13 +194,17 @@ def edit_region(data, path, location, visit, external):
         x, z = rx * 32 + slot % 32, rz * 32 + slot // 32
         label = f"{location}/chunk({x},{z})"
         occupied = set(range(start, start + size))
-        if not size or (start + size) * SECTOR > len(data) or occupied & used:
+        if not size or (start + size) * SECTOR > len(data) + padding or occupied & used:
             raise ValueError(f"{label}: overlapping or invalid Anvil sectors")
         used.update(occupied)
         pos = start * SECTOR
+        if pos + 5 > len(data):
+            raise ValueError(f"{label}: truncated Anvil chunk header")
         count, method = struct.unpack_from(">IB", data, pos)
         if not 1 <= count <= size * SECTOR - 4:
             raise ValueError(f"{label}: invalid Anvil chunk length")
+        if pos + 4 + count > len(data):
+            raise ValueError(f"{label}: truncated Anvil chunk data")
         body = data[pos + 5:pos + 4 + count]
 
         def check_coordinates(root, where):
@@ -220,4 +227,4 @@ def edit_region(data, path, location, visit, external):
         struct.pack_into(">I", output, offset, ((len(output) // SECTOR) << 8) | sectors)
         output.extend(record)
         output.extend(bytes(sectors * SECTOR - len(record)))
-    return bytes(output) if changed else data
+    return bytes(output) if changed else data + bytes(padding)

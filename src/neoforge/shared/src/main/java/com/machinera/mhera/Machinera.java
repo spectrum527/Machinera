@@ -21,6 +21,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -38,6 +39,11 @@ public final class Machinera {
     /** Called by NeoForge when the mod is constructed. */
     public Machinera(IEventBus modBus, ModContainer container, Dist dist) {
         LegacyConfig.prepare(FMLPaths.CONFIGDIR.get());
+        modBus.addListener(
+                FMLCommonSetupEvent.class,
+                event ->
+                        event.enqueueWork(
+                                () -> LegacyConfig.rememberEcolera(FMLPaths.CONFIGDIR.get())));
         OptionalMods.install(modBus);
         var platform = new NeoForgePlatform(modBus, NeoForge.EVENT_BUS, container, dist);
         IndustrialContent.install(modBus, NeoForge.EVENT_BUS, platform.services().config(), dist);

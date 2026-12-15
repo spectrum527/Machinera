@@ -3,6 +3,7 @@ package com.machinera.mhera.migration;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.regex.Pattern;
 
@@ -44,8 +45,15 @@ final class AnvilMigration {
         Path staged = null;
         try (var input = new RandomAccessFile(source.toFile(), "r")) {
             long size = input.length();
-            if (size < 2 * SECTOR || size % SECTOR != 0)
-                throw new IOException("Invalid region length");
+            if (size < 2 * SECTOR) throw new IOException("Truncated region header");
+            // RegionFile pads the last sector on close. An unpadded file can still contain
+            // complete records. Always validate and read the original, never the padded copy.
+            int padding = (int) ((SECTOR - size % SECTOR) % SECTOR);
+            if (padding != 0) {
+                staged = files.output(key);
+                Files.copy(source, staged);
+                Files.write(staged, new byte[padding], StandardOpenOption.APPEND);
+            }
             for (int slot = 0; slot < 1024; slot++) {
                 input.seek(4L * slot);
                 int location = input.readInt();
@@ -55,15 +63,18 @@ final class AnvilMigration {
                 try {
                     int next = used.nextSetBit(offset);
                     if (sectors == 0
-                            || (long) (offset + sectors) * SECTOR > size
+                            || (long) (offset + sectors) * SECTOR > size + padding
                             || (next >= 0 && next < offset + sectors))
                         throw new IOException("Overlapping or out-of-bounds sectors");
                     used.set(offset, offset + sectors);
-                    input.seek((long) offset * SECTOR);
+                    long start = (long) offset * SECTOR;
+                    if (start + 5 > size) throw new IOException("Truncated chunk header");
+                    input.seek(start);
                     int length = input.readInt();
                     int codec = input.readUnsignedByte();
                     if (length < 1 || length > sectors * SECTOR - 4)
                         throw new IOException("Invalid chunk length");
+                    if (start + 4 + length > size) throw new IOException("Truncated chunk data");
                     if ((codec & 128) != 0) {
                         Path extra = key.resolveSibling("c." + x + "." + z + ".mcc");
                         if (length != 1 || !external.add(extra))

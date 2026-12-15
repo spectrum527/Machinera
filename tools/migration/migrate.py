@@ -342,11 +342,21 @@ def migrate(source, output, old_mods, target_mods, *, config=None, interrupt_aft
 
         converted_config = {}
         config_records = []
+
+        def original_config(key):
+            data = (config / key).read_bytes()
+            required(digest(data) == settings[key], key, "source config changed")
+            return data
+
+        snapshot = "ecera-common.toml.last-fe.bak"
+        backups = ([(True, original_config(snapshot))] if snapshot in settings else
+                   ((False, original_config(k)) for k in settings
+                    if re.fullmatch(r"ecera-common\.toml\.pre-4-[^/]+\.bak", k)))
         for key in sorted(settings):
-            original = (config / key).read_bytes()
-            required(digest(original) == settings[key], key, "source config changed")
+            original = original_config(key)
             reader.rows = []
-            converted = edit_data(original, "config/" + key, reader)
+            converted = edit_data(original, "config/" + key, reader,
+                                  ecolera_backups=backups if key == "ecera-common.toml" else ())
             config_records.extend(reader.rows)
             converted_config[key] = digest(converted)
             dest = output / "config" / key

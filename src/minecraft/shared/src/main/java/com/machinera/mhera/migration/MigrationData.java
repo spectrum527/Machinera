@@ -39,6 +39,12 @@ final class MigrationData {
     private static final Pattern ECERA =
             Pattern.compile(
                     "(?:(?:advanced|hybrid|ultimate|quantum)(?:SolarGenDay|SolarGenNight|SolarStorage|HelmetGenDay|HelmetGenNight)|(?:waterGas|naturalGas|biogas)(?:EnergyPerBucket|OutputEuPerTick)|waterGasSolarEuPerTick|quantumGeneratorDefaultProduction)");
+    private static final Pattern ECERA_EU =
+            Pattern.compile(
+                    "(?m)^\\h*(?:(?:waterGas|naturalGas|biogas)OutputEuPerTick|waterGasSolarEuPerTick|quantumGeneratorDefaultTier)\\h*=");
+    private static final Pattern ECERA_FE =
+            Pattern.compile(
+                    "(?m)^\\h*(?:(?:waterGas|naturalGas|biogas)OutputFePerTick|waterGasSolarFePerTick)\\h*=");
     private static final Set<String> RECIPE_DIRS =
             Set.of(
                     "chemical_reaction",
@@ -100,7 +106,8 @@ final class MigrationData {
         String name = key.getFileName().toString();
         if (name.equals("mhera-server.toml")
                 || name.equals("ecera-common.toml")
-                || name.startsWith("trera-") && name.endsWith(".toml")) return settings(name, data);
+                || name.startsWith("trera-") && name.endsWith(".toml"))
+            return settings(name, data, Set.of());
         if (!name.endsWith(".json")) {
             if (name.endsWith(".mcfunction") || name.endsWith(".snbt"))
                 LegacyRecords.checkText(decode(data));
@@ -156,13 +163,34 @@ final class MigrationData {
         return result.getBytes(StandardCharsets.UTF_8);
     }
 
-    private static byte[] settings(String name, byte[] data) throws IOException {
+    // The 3.x loader recreates deleted EU keys on downgrade, but retains the numbers
+    // for keys whose names did not change. Compare those keys independently of order,
+    // generated comments and unrelated settings. Explicit EuPerTick keys are always EU.
+    static Map<String, BigDecimal> sharedEcoleraValues(byte[] data, boolean fe) throws IOException {
+        String raw = decode(data);
+        if (ECERA_EU.matcher(raw).find() == fe || ECERA_FE.matcher(raw).find() != fe)
+            return Map.of();
+        Map<String, BigDecimal> values = new HashMap<>();
+        String section = "";
+        for (String line : raw.split("\\R")) {
+            if (line.strip().startsWith("[")) section = line.strip();
+            var match = SETTING.matcher(line);
+            if (!match.matches()) continue;
+            String key = match.group(2);
+            if (!ECERA.matcher(key).matches() || key.endsWith("EuPerTick")) continue;
+            var number = new BigDecimal(match.group(3).replace("_", ""));
+            require(
+                    values.put(section + "." + key, number) == null,
+                    "Duplicate config field " + key);
+        }
+        return values;
+    }
+
+    static byte[] settings(String name, byte[] data, Set<String> alreadyFe) throws IOException {
         boolean ecera = name.equals("ecera-common.toml"), mhera = name.equals("mhera-server.toml");
         String raw = decode(data);
-        if (ecera
-                && !Pattern.compile("(?m)^\\h*(?:\\w+EuPerTick|quantumGeneratorDefaultTier)\\h*=")
-                        .matcher(raw)
-                        .find()) return data;
+        if (ecera && !ECERA_EU.matcher(raw).find()) return data;
+        boolean hasFeKeys = ecera && ECERA_FE.matcher(raw).find();
         List<String> lines = new ArrayList<>();
         Set<String> keys = new HashSet<>();
         String section = "";
@@ -178,6 +206,9 @@ final class MigrationData {
                 boolean energy =
                         ecera
                                 ? ECERA.matcher(key).matches()
+                                        && (key.endsWith("EuPerTick")
+                                                || !hasFeKeys
+                                                        && !alreadyFe.contains(section + "." + key))
                                 : name.startsWith("trera-") && COSTS.containsKey(key);
                 if (obsolete || chunk || energy) {
                     while (!lines.isEmpty() && lines.get(lines.size() - 1).strip().startsWith("#"))

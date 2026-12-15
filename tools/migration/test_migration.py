@@ -95,6 +95,22 @@ class RecordTests(unittest.TestCase):
             self.assertEqual(field(replaced, "credit_fe"), 5)
             self.assertEqual(field(replaced, "offer_fe"), 800)
 
+    def test_final_sector_padding_does_not_mask_truncated_records(self):
+        def edit(blob):
+            return edit_region(blob, Path("r.0.0.mca"), "region", Records("forge", ERA).visit, None)
+
+        unindexed = bytearray(25912)
+        struct.pack_into(">I", unindexed, 4096 + 992 * 4, 1234)
+        unindexed[-1] = 71
+        self.assertEqual(edit(bytes(unindexed)), bytes(unindexed) + bytes(2760))
+        full = region(fixture())
+        size = 8196 + struct.unpack_from(">I", full, 8192)[0]
+        self.assertEqual(edit(full[:size]), edit(full))
+        for invalid in (full[:8191], full[:8196], full[:size-1],
+                        struct.pack(">I", 514) + full[4:size]):
+            with self.assertRaises(ValueError):
+                edit(invalid)
+
     def test_offline_player_nested_components_empty_mount_and_charged_stack(self):
         item = compound(id=string("mhera:nano_chestplate"), count=integer(1), components=compound(**{
             "mhera:eu": legacy(1.5), "mhera:mounted_jetpack": legacy(0),
@@ -326,6 +342,30 @@ class CopyTests(unittest.TestCase):
             inventory(self.source, held_lock=fp)
             self.assertEqual(subprocess.run(probe).returncode, 2)
         self.assertEqual(subprocess.run(probe).returncode, 0)
+
+    def test_ecolera_rollback_keeps_matching_fe_but_converts_explicit_eu(self):
+        config = self.source.parent / "config"
+        config.mkdir()
+        original = (b"[solar]\nadvancedSolarStorage = 32_000\nadvancedSolarGenDay = 8\n"
+                    b"quantumGeneratorDefaultTier = 3\n[gas]\nwaterGasOutputEuPerTick = 32\n")
+        rollback = original.replace(b"32_000", b"128000").replace(b"Day = 8", b"Day = 15")
+        (config / "ecera-common.toml").write_bytes(rollback)
+        (config / "ecera-common.toml.pre-4-512.bak").write_bytes(original)
+        self.run_copy()
+        converted = (self.target / "config/ecera-common.toml").read_bytes()
+        self.assertEqual(converted, b"[solar]\nadvancedSolarStorage = 128000\nadvancedSolarGenDay = 60\n"
+                                    b"[gas]\nwaterGasOutputFePerTick = 128\n")
+        self.assertEqual(edit_data(converted, "config/ecera-common.toml", Records("forge", ERA)), converted)
+        self.assertEqual((config / "ecera-common.toml").read_bytes(), rollback)
+
+    def test_ecolera_fe_snapshot_without_pre_upgrade_config(self):
+        config = self.source.parent / "config"
+        config.mkdir()
+        fe = b"[solar]\nadvancedSolarGenDay = 37\n[gas]\nwaterGasOutputFePerTick = 128\n"
+        (config / "ecera-common.toml.last-fe.bak").write_bytes(fe)
+        (config / "ecera-common.toml").write_bytes(fe.replace(b"FePerTick = 128", b"EuPerTick = 32"))
+        self.run_copy()
+        self.assertEqual((self.target / "config/ecera-common.toml").read_bytes(), fe)
 
     def test_standalone_config_and_receipts_are_checkpointed(self):
         config = self.source.parent / "config"

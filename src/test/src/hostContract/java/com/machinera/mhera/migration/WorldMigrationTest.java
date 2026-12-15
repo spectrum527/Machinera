@@ -294,6 +294,115 @@ class WorldMigrationTest {
     }
 
     @Test
+    void ecoleraKeepsConvertedValuesWhenThreeRestoresItsEuKeys() throws Exception {
+        var installed = Map.of("ecera", "4.0.0");
+        var file = directory.resolve("ecera-common.toml");
+        String eu =
+                """
+                [solar]
+                advancedSolarGenDay = 8
+                advancedSolarStorage = 32_000
+                hybridHelmetGenNight = 13
+                quantumGeneratorDefaultTier = 3
+                [gas]
+                naturalGasEnergyPerBucket = 10500
+                waterGasOutputEuPerTick = 32
+                """;
+        Files.writeString(file, eu);
+        LegacyConfig.prepare(directory, installed);
+        String first = Files.readString(file);
+        assertTrue(first.contains("advancedSolarStorage = 128000"));
+        assertTrue(first.contains("hybridHelmetGenNight = 52"));
+        assertTrue(first.contains("waterGasOutputFePerTick = 128"));
+        assertFalse(first.contains("quantumGeneratorDefaultTier"));
+        // Forge reorders fields, reintroduces the tier and drops FePerTick on downgrade.
+        String rollback =
+                """
+                [gas]
+                waterGasOutputEuPerTick = 32
+                naturalGasEnergyPerBucket = 42000
+                [solar]
+                quantumGeneratorDefaultTier = 3
+                #Range: 1 ~ 1000000000
+                advancedSolarStorage = 128000
+                advancedSolarGenDay = 32
+                hybridHelmetGenNight = 52
+                """;
+        Files.writeString(file, rollback);
+        LegacyConfig.prepare(directory, installed);
+        String retried = Files.readString(file);
+        assertEquals(
+                rollback.replace("waterGasOutputEuPerTick = 32", "waterGasOutputFePerTick = 128")
+                        .replace("quantumGeneratorDefaultTier = 3\n", ""),
+                retried);
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(retried, Files.readString(file));
+        try (var backups = Files.newDirectoryStream(directory, "*.bak")) {
+            var copies = new ArrayList<String>();
+            for (var backup : backups) copies.add(Files.readString(backup));
+            assertEquals(2, copies.size());
+            assertTrue(copies.containsAll(List.of(eu, rollback)));
+        }
+        Files.writeString(file, eu);
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(first, Files.readString(file));
+    }
+
+    @Test
+    void firstInstallAlsoRemembersTheLoadedFeValuesWithoutAnEuBackup() throws Exception {
+        var file = directory.resolve("ecera-common.toml");
+        var snapshot = directory.resolve("ecera-common.toml.last-fe.bak");
+        var installed = Map.of("ecera", "4.0.0");
+        String loaded =
+                "[solar]\nadvancedSolarStorage = 128000\nadvancedSolarGenDay = 37\n[gas]\nwaterGasSolarFePerTick = 8\n";
+        String rolled = loaded.replace("waterGasSolarFePerTick = 8", "waterGasSolarEuPerTick = 2");
+        Files.writeString(file, loaded);
+        LegacyConfig.prepare(directory, installed);
+        LegacyConfig.snapshot(directory);
+        assertEquals(loaded, Files.readString(snapshot));
+        Files.writeString(file, rolled);
+        LegacyConfig.snapshot(directory);
+        assertEquals(loaded, Files.readString(snapshot));
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(loaded, Files.readString(file));
+        // A newer, edited FE config supersedes older backups, even if the old EU amount * 4
+        // matches.
+        Files.writeString(file, loaded.replace("Day = 37", "Day = 44"));
+        LegacyConfig.snapshot(directory);
+        Files.writeString(file, rolled.replace("Day = 37", "Day = 148"));
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(loaded.replace("Day = 37", "Day = 592"), Files.readString(file));
+    }
+
+    @Test
+    void ecoleraChecksPriorConversionPerKeyAndDoesNotGuessFromDefaultValues() throws Exception {
+        var file = directory.resolve("ecera-common.toml");
+        var installed = Map.of("ecera", "4.0.0");
+        String old =
+                "[solar]\nquantumGeneratorDefaultTier = 3\nadvancedSolarStorage = 128000\nadvancedSolarGenDay = 8\n";
+        Files.writeString(file, old);
+        LegacyConfig.prepare(directory, installed);
+        assertTrue(Files.readString(file).contains("advancedSolarStorage = 512000"));
+
+        Files.writeString(file, old.replace("128000", "512000").replace("Day = 8", "Day = 21"));
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(
+                "[solar]\nadvancedSolarStorage = 512000\nadvancedSolarGenDay = 84\n",
+                Files.readString(file));
+
+        String mixed =
+                "[solar]\nadvancedSolarGenDay = 32\nquantumGeneratorDefaultTier = 3\n[gas]\nwaterGasOutputFePerTick = 128\n";
+        Files.writeString(file, mixed);
+        LegacyConfig.prepare(directory, installed);
+        assertEquals(
+                mixed.replace("quantumGeneratorDefaultTier = 3\n", ""), Files.readString(file));
+        Files.writeString(file, mixed + "waterGasOutputEuPerTick = 32\n");
+        assertThrows(
+                IllegalArgumentException.class, () -> LegacyConfig.prepare(directory, installed));
+        assertEquals(mixed + "waterGasOutputEuPerTick = 32\n", Files.readString(file));
+    }
+
+    @Test
     void settingsAndDataPacksDoNotScaleTwice() throws Exception {
         Path settings = Path.of("ecera-common.toml");
         byte[] config =

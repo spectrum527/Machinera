@@ -22,6 +22,7 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -36,6 +37,13 @@ public final class Machinera {
     /** Constructs one platform and wires the logical server lifecycle on either physical side. */
     public Machinera(FMLJavaModLoadingContext context) {
         LegacyConfig.prepare(FMLPaths.CONFIGDIR.get());
+        context.getModEventBus()
+                .addListener(
+                        (FMLCommonSetupEvent event) ->
+                                event.enqueueWork(
+                                        () ->
+                                                LegacyConfig.rememberEcolera(
+                                                        FMLPaths.CONFIGDIR.get())));
         OptionalMods.install(context.getModEventBus());
         var container = context.getContainer();
         var gameBus = MinecraftForge.EVENT_BUS;

@@ -20,6 +20,9 @@ ECERA.update({gas + "EnergyPerBucket": gas + "EnergyPerBucket" for gas in ("wate
 ECERA.update({gas + "OutputEuPerTick": gas + "OutputFePerTick" for gas in ("waterGas", "naturalGas", "biogas")})
 ECERA.update({"waterGasSolarEuPerTick": "waterGasSolarFePerTick",
               "quantumGeneratorDefaultProduction": "quantumGeneratorDefaultProduction"})
+ECERA_EU = {k for k, v in ECERA.items() if k != v} | {"quantumGeneratorDefaultTier"}
+ECERA_FE = {v for k, v in ECERA.items() if k != v}
+SETTING = re.compile(r"^(\s*)([\w.-]+)\s*=\s*(.*?)(\s*(?:#.*)?\r?\n?)$")
 TRERA = {}
 for name in ("chunkLoaderStandbyEuPerTick", "commBaseStandbyEuPerTick", "terminalDispatchCostEu",
              "defaultBoatOneWayEu", "droneBand1Eu", "droneBand2Eu", "droneBand3Eu",
@@ -46,17 +49,55 @@ def unique(entries):
     return result
 
 
-def edit_data(raw, location, report):
+def ecolera_settings(source):
+    section = ""
+    entries = {}
+    for line in source.splitlines():
+        if line.strip().startswith("["):
+            section = line.strip()
+        match = SETTING.match(line)
+        if match:
+            entries[section, match[2]] = match[3]
+    keys = {key for _, key in entries}
+    return bool(keys & ECERA_EU), bool(keys & ECERA_FE), entries
+
+
+def previous_ecolera_values(entries, backups):
+    # Only unchanged names can carry an FE value through a 3.x config rewrite.
+    kept = set()
+    for is_fe, data in backups:
+        eu, fe, prior = ecolera_settings(data.decode("utf-8"))
+        if eu == fe or fe != is_fe:
+            continue
+        for field, text in entries.items():
+            _, key = field
+            if field in prior and ECERA.get(key) == key:
+                value = json.loads(prior[field].replace("_", ""))
+                amount = value if is_fe else integer_fe(value, key)
+                if amount == json.loads(text.replace("_", "")):
+                    kept.add(field)
+    return kept
+
+
+def edit_data(raw, location, report, *, ecolera_backups=()):
     path = PurePosixPath(location.split("!")[-1])
     if path.suffix == ".toml" and path.name.split("-")[0] in ERA:
         output = []
         source = raw.decode("utf-8")
+        keep = set()
+        has_fe = False
+        if path.name == "ecera-common.toml":
+            has_eu, has_fe, entries = ecolera_settings(source)
+            if not has_eu:
+                return raw
+            if not has_fe:
+                keep = previous_ecolera_values(entries, ecolera_backups)
         section = ""
         keys = set()
         for line in source.splitlines(keepends=True):
             if line.strip().startswith("["):
                 section = line.strip()
-            m = re.match(r"^(\s*)([\w.-]+)\s*=\s*(.*?)(\s*(?:#.*)?\r?\n?)$", line)
+            m = SETTING.match(line)
             if m:
                 indent, key, text, tail = m.groups()
                 old = key
@@ -74,9 +115,9 @@ def edit_data(raw, location, report):
                 if path.name.startswith("ecera-") and key == "quantumGeneratorDefaultTier":
                     report.record(location, "obsolete_setting", key=key)
                     continue
-                if key in settings:
+                if key in settings and not (settings[key] == key and (has_fe or (section, key) in keep)):
                     key = settings[key]
-                    amount = integer_fe(json.loads(text), location + "/" + old)
+                    amount = integer_fe(json.loads(text.replace("_", "")), location + "/" + old)
                     line = f"{indent}{key} = {amount}{tail}"
                     report.record(location, "config", key=old, target=key, value=amount)
                 required((section, key) not in keys, location, "duplicate setting " + key)
