@@ -8,6 +8,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -109,13 +110,13 @@ public final class WindKineticChecks {
                         "open-unloaded-available-ku",
                         menu.motion() > 0 && node.visualRotorSpeed() == menu.motion());
                 check.accept("steel-visual-type", node.visualRotorType() == 4);
-                var tag = node.getUpdatePacket().getTag();
+                var expected = new CompoundTag();
+                expected.putInt("rotor", 4);
+                expected.putString("rotorItem", "mhera:steel_rotor");
+                expected.putInt("speed", node.visualRotorSpeed());
                 check.accept(
                         "minimal-wind-update-payload",
-                        tag != null
-                                && tag.size() == 2
-                                && tag.contains("rotor")
-                                && tag.contains("speed"));
+                        expected.equals(node.getUpdatePacket().getTag()));
                 place(level, converter, "kinetic_generator", -90);
                 place(level, battery, "mfe", 90);
                 check.accept(

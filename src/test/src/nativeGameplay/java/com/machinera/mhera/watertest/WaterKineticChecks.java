@@ -9,6 +9,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -223,13 +224,13 @@ public final class WaterKineticChecks {
                         menu(level, water).motion() == 4
                                 && source.visualRotorSpeed() == 4
                                 && source.visualRotorType() == 4);
-                var tag = source.getUpdatePacket().getTag();
+                var expected = new CompoundTag();
+                expected.putInt("rotor", 4);
+                expected.putString("rotorItem", "mhera:steel_rotor");
+                expected.putInt("speed", source.visualRotorSpeed());
                 check.accept(
-                        "visual-packet-only-rotor-and-speed",
-                        tag != null
-                                && tag.size() == 2
-                                && tag.contains("rotor")
-                                && tag.contains("speed"));
+                        "minimal-water-update-payload",
+                        expected.equals(source.getUpdatePacket().getTag()));
                 placeTop(level, converter, "kinetic_generator", -90);
                 placeTop(level, battery, "mfe", 90);
                 check.accept(
