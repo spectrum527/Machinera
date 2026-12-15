@@ -766,60 +766,40 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "common",
-    "size": [
-      176,
-      166
+    "size": [176, 166],
+    "slots": 38,
+    "anchors": [[11, 40], [149, 40], [8, 84], [8, 142]],
+    "setup": [
+      "data merge block {target} {fe:2500000L,Items:[{Slot:0b,id:'mhera:scrap',count:8},{Slot:9b,id:'mhera:uu_matter',count:3}]}"
     ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "atLeast": {"machineProgress": 2500000},
+    "items": [{"at": [149, 40], "item": "mhera:uu_matter", "count": 3}]
   },
   {
     "id": "classic_mass_fabricator",
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "common",
-    "size": [
-      176,
-      166
+    "size": [176, 166],
+    "slots": 38,
+    "anchors": [[11, 40], [149, 40], [8, 84], [8, 142]],
+    "setup": [
+      "data merge block {target} {fe:1000000L}"
     ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "atLeast": {"machineProgress": 1000000}
   },
   {
     "id": "matter_generator",
     "kind": "block",
     "screen": "WorkshopScreen",
-    "atlas": "guimatter",
-    "size": [
-      176,
-      166
+    "atlas": "common",
+    "size": [176, 166],
+    "slots": 37,
+    "anchors": [[11, 40], [8, 84], [8, 142]],
+    "setup": [
+      "data merge block {target} {fe:3456789L,mhera_output_fluid:{FluidName:'mhera:uu_matter',Amount:6000},Items:[{Slot:0b,id:'mhera:scrap_box',count:3}]}"
     ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "atLeast": {"machineProgress": 3456789}
   },
   {
     "id": "uu_scanner",

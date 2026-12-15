@@ -3,12 +3,12 @@
   "category": "ores_metals_items",
   "order": 230,
   "title": "废料与废料盒",
-  "summary": "回收机处理多余物品产出的再生废料，可为物质生成机提供 6 倍催化加速（耗电降至约 666,667 FE），也可合成为肥料或废料盒。",
+  "summary": "回收机产出的废料可用于合成肥料和废料盒，也能让三种UU物质生成机以相同的输入功率获得 6 倍进度。",
   "icon": "mhera:scrap",
   "tags": [
     "废料",
     "废料盒",
-    "物质生成机",
+    "UU物质生成机",
     "催化剂"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:scrap>由§<link;mhera:recycler#overview;回收机>处理非黑名单方块与多余物品概率产出。9 份废料可合成为 1 个§<item;mhera:scrap_box>，既能作为高密度催化剂投入物质生成机，也能手持右击或用发射器触发，随机开出原矿与矿粉，以及食物、橡胶或钻石等物品。"
+          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>。9 份废料可以合成 1 个§<item;mhera:scrap_box>。废料盒可放入UU物质生成机的左侧槽位，也可手持右击或用发射器打开，随机获得原矿、矿粉、食物、橡胶或钻石等物品。"
         },
         {
           "type": "table",
@@ -32,12 +32,12 @@
           ],
           "rows": [
             [
-              "§<link;mhera:matter_generator#overview;物质生成机>催化值",
-              "单份废料提供 600,000 点放大值；单个废料盒提供 5,400,000 点放大值"
+              "§<link;mhera:matter_generator#amplifier;UU物质生成机>增幅额度",
+              "1 份废料可增幅 600,000 FE 输入，1 个废料盒可增幅 5,400,000 FE 输入"
             ],
             [
               "UU物质节电效果",
-              "有催化值时每输入 1 FE 额外增加 5 FE 进度（每 mB 或每份 UU物质净耗电由 4,000,000 FE 降至约 666,667 FE）"
+              "全程增幅时，生成 1 mB 液态UU物质或 1 个固态UU物质的耗电量从 4,000,000 FE 降至约 666,667 FE"
             ],
             [
               "合成肥料",

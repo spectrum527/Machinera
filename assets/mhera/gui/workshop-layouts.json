@@ -374,34 +374,31 @@
       "atlas": "common",
       "panel": [176,166],
       "inventory": [8,84,142],
-      "inventoryTitle": true,
-      "source": "Machinera shared Common panel with large result slot and energy readout",
-      "slots": {"0": [115,62],"9": [115,23]},
-      "frames": [0],
-      "draw": [{"atlas": "common","rect": [110,18,26,26],"uv": [99,35]}],
-      "meters": [{"value": "energy","rect": [119,46,7,13],"direction": "up","sprite": ["common",116,65]}],
-      "labels": [{"text": "energy","rect": [10,22,97,10],"light": false},{"text": "recipe","rect": [10,34,97,10],"light": false}]
+      "inventoryTitle": false,
+      "source": "Machinera common frame, guimatter amplifier slot, UU-Matter progress display and large output slot",
+      "slots": {"0": [11,40],"9": [149,40]},
+      "draw": [{"atlas": "guimatter","rect": [10,39,18,18],"uv": [71,39]},{"atlas": "common","rect": [144,35,26,26],"uv": [99,35]}],
+      "meters": [{"value": "progress","rect": [34,24,108,48],"direction": "right"}]
     },
     "classic_mass_fabricator": {
       "atlas": "common",
       "panel": [176,166],
       "inventory": [8,84,142],
-      "inventoryTitle": true,
-      "source": "Machinera shared Common panel with large result slot and energy readout",
-      "slots": {"0": [115,62],"9": [115,23]},
-      "frames": [0],
-      "draw": [{"atlas": "common","rect": [110,18,26,26],"uv": [99,35]}],
-      "meters": [{"value": "energy","rect": [119,46,7,13],"direction": "up","sprite": ["common",116,65]}],
-      "labels": [{"text": "energy","rect": [10,22,97,10],"light": false},{"text": "recipe","rect": [10,34,97,10],"light": false}]
+      "inventoryTitle": false,
+      "source": "Machinera common frame, guimatter amplifier slot, UU-Matter progress display and large output slot",
+      "slots": {"0": [11,40],"9": [149,40]},
+      "draw": [{"atlas": "guimatter","rect": [10,39,18,18],"uv": [71,39]},{"atlas": "common","rect": [144,35,26,26],"uv": [99,35]}],
+      "meters": [{"value": "progress","rect": [34,24,108,48],"direction": "right"}]
     },
     "matter_generator": {
-      "atlas": "guimatter",
+      "atlas": "common",
       "panel": [176,166],
       "inventory": [8,84,142],
       "inventoryTitle": false,
-      "source": "Machinera original guimatter.png",
-      "slots": {"0": [72,40]},
-      "meters": [{"value": "outlet","rect": [98,24,15,50],"direction": "up","overlay": ["guimatter",7,4,185,65,7,41]}]
+      "source": "Machinera common frame, guimatter amplifier slot, UU-Matter progress display and graduated output tank",
+      "slots": {"0": [11,40]},
+      "draw": [{"atlas": "guimatter","rect": [10,39,18,18],"uv": [71,39]},{"atlas": "guimatter","rect": [147,21,20,55],"uv": [96,22]}],
+      "meters": [{"value": "progress","rect": [34,24,108,48],"direction": "right"},{"value": "outlet","rect": [149,23,15,50],"direction": "up","overlay": ["guimatter",7,4,185,65,7,41]}]
     },
     "uu_scanner": {
       "atlas": "guiscanner",

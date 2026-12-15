@@ -8,7 +8,7 @@
   "tags": [
     "uu-matter",
     "replicator",
-    "matter fabricator"
+    "UU-Matter Fabricator"
   ],
   "item_bindings": [
     "mhera:uu_matter",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "UU-Matter exists in both fluid and solid forms. The fluid §<link;mhera:matter_generator#overview;Matter Fabricator> produces 1 mB of liquid UU-Matter (stored in §<item;mhera:uu_matter_cell> or §<item;mhera:uu_matter_bucket>) per 4,000,000 FE for copying scanned items in the §<link;mhera:replicator#overview;Replicator>. Classic Mass Fabricators produce purple solid §<item;mhera:uu_matter> items instead, shaped into ores and rare materials in the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or a crafting table."
+          "text": "The §<link;mhera:matter_generator#overview;Liquid UU-Matter Fabricator> produces 1 mB per cycle. Store the liquid in a §<item;mhera:uu_matter_cell> or §<item;mhera:uu_matter_bucket>, or send it to a §<link;mhera:replicator#overview;Replicator> to copy scanned items. The §<item;mhera:mass_fabricator> and the §<item;mhera:classic_mass_fabricator> each produce one solid §<item;mhera:uu_matter> item per cycle for crafting ores and materials in the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or at a crafting table."
         },
         {
           "type": "table",

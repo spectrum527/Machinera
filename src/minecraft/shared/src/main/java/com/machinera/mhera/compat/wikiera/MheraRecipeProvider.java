@@ -495,7 +495,7 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
     private static WikiMachineRecipe toAmplifierRecipe(String itemId, int value) {
         return new WikiMachineRecipe(
                 "mhera:mass_fabricator",
-                "Mass Fabricator",
+                "", // Wikiera resolves the localized machine name from its item stack.
                 List.of(WikiItemStack.of(itemId, 1)),
                 List.of(WikiItemStack.of("mhera:uu_matter", 1)),
                 0,

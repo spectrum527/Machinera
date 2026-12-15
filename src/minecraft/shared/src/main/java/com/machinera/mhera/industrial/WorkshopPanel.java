@@ -199,7 +199,7 @@ final class WorkshopPanel {
         if (info(layout).contains(x, y)) {
             var lines = new ArrayList<Component>();
             lines.add(menu.job());
-            if (menu.duration() > 0) lines.add(readout(menu, Readout.PROGRESS));
+            if (menu.progressTarget() > 0) lines.add(readout(menu, Readout.PROGRESS));
             if (menu.capacity() > 0) lines.add(readout(menu, Readout.ENERGY));
             if (menu.stirlingPendingTenths() > 0) lines.add(stirlingPending(menu));
             if (menu.heatSource()) {
@@ -250,6 +250,12 @@ final class WorkshopPanel {
         for (var meter : layout.meters) {
             if (meter.area().contains(x, y)) {
                 if (meter.value() == Readout.PROGRESS) {
+                    if (menu.fabricatesMatter()) {
+                        return List.of(
+                                menu.job(),
+                                readout(menu, Readout.PROGRESS),
+                                readout(menu, Readout.ENERGY));
+                    }
                     return List.of(menu.job(), readout(menu, Readout.PROGRESS));
                 }
                 if (menu.device().equals("fluid_spreader") && meter.value() == Readout.INLET) {
@@ -298,8 +304,17 @@ final class WorkshopPanel {
     private static Component readout(WorkshopMenu menu, Readout readout) {
         return switch (readout) {
             case ACTIVE -> label(menu.active() ? "running" : "waiting");
-            case PROGRESS -> label("progress", menu.progress(), menu.duration());
-            case ENERGY -> label("energy", menu.energy(), menu.capacity());
+            case PROGRESS ->
+                    menu.fabricatesMatter()
+                            ? label("matter_progress", matterPercent(menu.progress()))
+                            : label("progress", menu.progress(), menu.duration());
+            case ENERGY ->
+                    menu.fabricatesMatter()
+                            ? label(
+                                    "energy",
+                                    matterFe(menu.progress()),
+                                    matterFe(menu.progressTarget()))
+                            : label("energy", menu.energy(), menu.capacity());
             case HEAT -> label("heat", menu.heat());
             case HEAT_OUTPUT -> label("heat_output", menu.heatOutput(), menu.maxHeatOutput());
             case HEATER_RESISTANCE ->
@@ -325,6 +340,10 @@ final class WorkshopPanel {
 
     private static void meter(WorkshopMenu menu, PanelCanvas canvas, Meter meter) {
         var area = meter.area();
+        if (meter.value() == Readout.PROGRESS && menu.fabricatesMatter()) {
+            matterDisplay(menu, canvas, area);
+            return;
+        }
         int maximum =
                 switch (meter.value()) {
                     case ENERGY -> menu.capacity();
@@ -393,6 +412,59 @@ final class WorkshopPanel {
                     overlay.width(),
                     overlay.height());
         }
+    }
+
+    private static String matterFe(int value) {
+        return String.format(Locale.ROOT, "%,d", value);
+    }
+
+    static String matterPercent(int progress) {
+        // Truncate so the last few FE never appear as a completed cycle.
+        int hundredths = (int) (progress * 10_000L / WorkshopMatter.UU_ENERGY);
+        if (progress > 0 && hundredths == 0) return "<0.01";
+        return String.format(Locale.ROOT, "%d.%02d", hundredths / 100, hundredths % 100);
+    }
+
+    private static void matterDisplay(WorkshopMenu menu, PanelCanvas canvas, Area area) {
+        int x = area.x();
+        int y = area.y();
+        int right = x + area.width();
+        int bottom = y + area.height();
+        int center = x + area.width() / 2;
+        int progress = menu.progress();
+        boolean ready = progress == menu.progressTarget();
+
+        // Recessed LCD with the same steel rim and scan lines as the Replicator.
+        canvas.fill(x, y, right, bottom, 0xffd6dee6);
+        canvas.fill(x, y, right - 1, bottom - 1, 0xff27303c);
+        canvas.fill(x + 1, y + 1, right - 2, bottom - 2, 0xff080d12);
+        canvas.fill(x + 2, y + 2, right - 2, bottom - 2, 0xff131e28);
+        for (int row = y + 2; row < bottom - 2; row += 2) {
+            canvas.fill(x + 2, row, right - 2, row + 1, 0xff0d151c);
+        }
+
+        int left = x + 4;
+        int width = area.width() - 8;
+        int top = y + area.height() / 2 - 4;
+        canvas.fill(left - 1, top - 1, left + width + 1, top + 9, 0xff080d12);
+        canvas.fill(left, top, left + width, top + 8, 0xff2e3d4d);
+        if (progress > 0) {
+            int end = left + Math.max(1, (int) (width * (long) progress / menu.progressTarget()));
+            canvas.fill(left, top, end, top + 8, 0xff8550b5);
+            canvas.fill(left, top, end, top + 6, 0xffb471e1);
+            canvas.fill(left, top, end, top + 2, 0xffe0afff);
+        }
+        for (int division = 1; division < 10; division++) {
+            int tick = left + width * division / 10;
+            canvas.fill(tick, top, tick + 1, top + 8, 0xff101821);
+        }
+        canvas.fittedText(readout(menu, Readout.PROGRESS), center, y + 6, width, LCD);
+        canvas.fittedText(
+                ready ? label("matter_ready") : label("matter_credit", matterFe(progress)),
+                center,
+                bottom - 14,
+                width,
+                ready ? 0xffffcc72 : 0xffbed2de);
     }
 
     private static int color(WorkshopMenu menu, Readout value) {

@@ -382,10 +382,23 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return get(Metric.STIRLING_PENDING);
     }
 
-    public int progress() {
-        return get(Metric.PROGRESS);
+    boolean fabricatesMatter() {
+        return WorkshopMatter.massFabricator(kind);
     }
 
+    /** Work toward the next output, in credited FE for UU-Matter or ticks for timed recipes. */
+    public int progress() {
+        // The server already credits the amplifier to the synchronized energy buffer.
+        return fabricatesMatter()
+                ? Math.min(energy(), WorkshopMatter.UU_ENERGY)
+                : get(Metric.PROGRESS);
+    }
+
+    int progressTarget() {
+        return fabricatesMatter() ? WorkshopMatter.UU_ENERGY : duration();
+    }
+
+    /** Recipe length in ticks, or zero for machines without a timed cycle. */
     public int duration() {
         return get(Metric.DURATION);
     }
@@ -445,6 +458,12 @@ public final class WorkshopMenu extends DeviceAccessMenu {
 
     /** Returns a translated live recipe product or idle state. */
     public Component job() {
+        if (fabricatesMatter()) {
+            return Component.translatable(
+                    kind == WorkshopKind.MATTER_GENERATOR
+                            ? "gui.mhera.workshop.matter_liquid"
+                            : "gui.mhera.workshop.matter_solid");
+        }
         if (kind == WorkshopKind.FLUID_SPREADER) {
             return Component.translatable(
                     "gui.mhera.workshop." + spreaderStatus().translationSuffix());

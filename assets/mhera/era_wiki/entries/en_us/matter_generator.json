@@ -2,14 +2,15 @@
   "id": "matter_generator",
   "category": "uu_machines",
   "order": 10,
-  "title": "Matter Fabricator",
-  "summary": "UU-Matter synthesis machines in liquid and solid variants, requiring 4,000,000 FE per unit or 666,667 FE when amplified with Scrap.",
+  "title": "UU-Matter Fabricators",
+  "summary": "The Liquid UU-Matter Fabricator produces 1 mB per cycle for the Replicator. The Solid UU-Matter Fabricator and the Classic Mass Fabricator each produce one item for the UU Assembly Bench or a crafting table.",
   "icon": "mhera:matter_generator",
   "tags": [
-    "matter fabricator",
-    "mass fabricator",
-    "uu-matter",
-    "scrap"
+    "Liquid UU-Matter Fabricator",
+    "Solid UU-Matter Fabricator",
+    "Classic Mass Fabricator",
+    "UU-Matter",
+    "Scrap"
   ],
   "item_bindings": [
     "mhera:matter_generator",
@@ -19,46 +20,50 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and three variants",
+      "title": "Models and outputs",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:matter_generator> and its solid-output variants (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) convert FE directly into §<item;mhera:uu_matter>. All three models have a 4,000,000 FE internal buffer and require 4,000,000 FE of unamplified power per unit of UU-Matter."
+          "text": "All three models accept up to 4,096 FE/t and produce one unit of §<link;mhera:uu_matter#overview;UU-Matter> per 4,000,000 FE of progress. Place §<link;mhera:scrap#overview;Scrap or Scrap Boxes> in the left slot to speed up production. None of the models have upgrade slots."
         },
         {
           "type": "table",
           "headers": [
-            "Machine variant",
-            "Output per 4,000,000 FE",
-            "Output and downstream use"
+            "Model",
+            "Output per cycle",
+            "Storage and use"
           ],
           "rows": [
             [
-              "Matter Fabricator (mhera:matter_generator)",
-              "1 mB liquid UU-Matter",
-              "16,000 mB output tank that auto-pushes up to 1,000 mB/t out the front face to the Replicator"
+              "Liquid UU-Matter Fabricator",
+              "1 mB of liquid UU-Matter",
+              "The 16,000 mB tank pushes up to 1,000 mB/t through the front face and can feed a §<link;mhera:replicator#overview;Replicator> directly."
             ],
             [
-              "Mass Fabricator (mhera:mass_fabricator)",
+              "Solid UU-Matter Fabricator",
               "1 solid UU-Matter item",
-              "1 item output slot for crafting or the UU Assembly Bench"
+              "The right slot holds items for the §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or a crafting table. To craft this model, place §<item;mhera:scrap> directly above a §<item;mhera:matter_generator>."
             ],
             [
-              "Classic Mass Fabricator (mhera:classic_mass_fabricator)",
+              "Classic Mass Fabricator",
               "1 solid UU-Matter item",
-              "Same stats as the Mass Fabricator, crafted via shapeless conversion from the Matter Fabricator"
+              "Same output and uses as the solid model. Place a §<item;mhera:matter_generator> alone in the crafting grid to convert it."
             ]
           ]
         },
         {
+          "type": "paragraph",
+          "text": "The center display tracks progress toward the next unit. The total includes any bonus from amplifiers. A power cut preserves progress. If the output slot or tank is full, the display stays at 100% and reads “Awaiting output” until the machine can deliver the unit and start its next cycle."
+        },
+        {
           "type": "recipe",
           "item": "mhera:matter_generator",
-          "title": "Matter Fabricator recipe"
+          "title": "Liquid UU-Matter Fabricator recipe"
         },
         {
           "type": "recipe",
           "item": "mhera:mass_fabricator",
-          "title": "Mass Fabricator recipe"
+          "title": "Solid UU-Matter Fabricator recipe"
         },
         {
           "type": "recipe",
@@ -73,7 +78,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each amplified FE adds 5 FE of extra progress, lowering the minimum cost per unit of UU-Matter to 666,667 FE under full amplification. Accumulated progress cannot be extracted back as FE."
+          "text": "While amplifier credit lasts, each FE supplied counts as 6 FE of progress. A fully amplified cycle takes about 666,667 FE of input. Energy credited toward production cannot be extracted."
         },
         {
           "type": "table",
@@ -91,12 +96,12 @@
               "5,400,000 FE"
             ],
             [
-              "Divine Crystal Dust",
-              "720,000 FE"
+              "Ambrosium Shard Dust (Advera)",
+              "180,000 FE"
             ],
             [
-              "Sunnarium",
-              "3,200,000 FE"
+              "Sunnarium (Ecolera)",
+              "800,000 FE"
             ]
           ]
         }

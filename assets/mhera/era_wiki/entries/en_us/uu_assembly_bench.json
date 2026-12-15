@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_assembly_bench> is a template fabricator that runs on solid §<item;mhera:uu_matter> from a Mass Fabricator without scanning items into a Pattern Storage. Place 1 reusable sample item in the template slot (never consumed) and feed solid UU-Matter into the input slot; the machine runs at 16 FE/t for 160 ticks (8.0 seconds, 2,560 FE per batch) to produce matching materials."
+          "text": "The §<item;mhera:uu_assembly_bench> uses solid §<item;mhera:uu_matter> from a §<link;mhera:matter_generator#overview;Solid UU-Matter Fabricator> or a §<item;mhera:classic_mass_fabricator>. Place one reusable sample in the template slot and feed solid UU-Matter into the input slot. No scanning or Pattern Storage is required. Each batch takes 160 ticks (8 seconds) at 16 FE/t, or 2,560 FE in total."
         },
         {
           "type": "table",

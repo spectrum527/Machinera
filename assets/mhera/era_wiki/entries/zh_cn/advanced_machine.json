@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:advanced_machine>以§<item;mhera:machine>为中心，在四周复合§<item;mhera:carbon_plate>与§<item;mhera:alloy>制成，用于组装感应炉与热能离心机，也用于制造传送机、地形转换机以及物质生成机和高级采矿机等中高阶设备。"
+          "text": "§<item;mhera:advanced_machine>以§<item;mhera:machine>为中心，在四周复合§<item;mhera:carbon_plate>与§<item;mhera:alloy>制成，用于组装感应炉与热能离心机，也用于制造传送机、地形转换机以及§<link;mhera:matter_generator#overview;液态UU物质生成机>和高级采矿机等中高阶设备。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "主要用途",
-              "感应炉、热能离心机、传送机、地形转换机、物质生成机与高级采矿机"
+              "感应炉、热能离心机、传送机、地形转换机、液态UU物质生成机与高级采矿机"
             ]
           ]
         },

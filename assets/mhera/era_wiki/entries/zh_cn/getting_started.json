@@ -98,7 +98,7 @@
             "起步时先采集铁矿、铜矿和锡矿，找到橡胶树收集树脂，做出锻造锤和板材切割剪刀，再合成§<item;mhera:re_battery>、§<link;mhera:iron_furnace#overview;铁炉>和第一台§<link;mhera:generator#overview;火力发电机>。",
             "用§<link;mhera:copper_cable#overview;绝缘铜质导线>把火力发电机接入§<link;mhera:batbox#overview;低压储电箱>缓冲电量，再接上§<link;mhera:macerator#overview;打粉机>（1 份粗矿粉碎为 2 份粉碎矿石）和§<link;mhera:extractor#overview;提取机>来提高橡胶产量。",
             "混合铜粉与锡粉烧制青铜锭并尽早制作扳手，接着补齐§<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:compressor#overview;压缩机>和§<link;mhera:metal_former#overview;金属成型机>，用机器替代手工敲板和剪线。",
-            "电力需求增大后，建造§<link;mhera:geo_generator#overview;地热发电机>或§<link;mhera:kinetic_generator#overview;动能发电机>扩大产能，借助§<link;mhera:bronze_item_pipes#overview;物品管道>和§<link;mhera:overclocker_upgrade#overview;超频升级>推进产线自动化，后期再逐步发展§<link;mhera:nuclear_reactor#overview;核反应堆>与§<link;mhera:matter_generator#overview;物质生成机>。"
+            "电力需求增大后，建造§<link;mhera:geo_generator#overview;地热发电机>或§<link;mhera:kinetic_generator#overview;动能发电机>扩大产能，借助§<link;mhera:bronze_item_pipes#overview;物品管道>和§<link;mhera:overclocker_upgrade#overview;超频升级>推进产线自动化，后期再逐步发展§<link;mhera:nuclear_reactor#overview;核反应堆>与§<link;mhera:matter_generator#overview;UU物质生成机>。"
           ]
         }
       ]

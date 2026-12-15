@@ -11,7 +11,7 @@ final class WorkshopMatter {
     static final int FIRST_PATTERN = 14;
     private static final int END_PATTERNS = FIRST_PATTERN + 12;
     private static final String UU = "mhera:uu_matter";
-    private static final int UU_ENERGY = 4_000_000;
+    static final int UU_ENERGY = 4_000_000;
 
     private WorkshopMatter() {}
 
@@ -78,7 +78,7 @@ final class WorkshopMatter {
         node.energy += helped;
     }
 
-    private static boolean massFabricator(WorkshopKind kind) {
+    static boolean massFabricator(WorkshopKind kind) {
         return kind == WorkshopKind.MASS_FABRICATOR
                 || kind == WorkshopKind.CLASSIC_MASS
                 || kind == WorkshopKind.MATTER_GENERATOR;

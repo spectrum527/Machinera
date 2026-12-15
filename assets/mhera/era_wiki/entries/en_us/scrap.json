@@ -3,12 +3,12 @@
   "category": "ores_metals_items",
   "order": 230,
   "title": "Scrap and Scrap Box",
-  "summary": "Recycled material that amplifies Matter Fabricators by 6x (cutting UU-Matter cost to ~666,667 FE), crafts Fertilizer, or packs into Scrap Boxes for random loot.",
+  "summary": "Scrap multiplies progress per FE by six in all three UU-Matter Fabricators. It also crafts into Fertilizer or Scrap Boxes.",
   "icon": "mhera:scrap",
   "tags": [
     "scrap",
     "scrap box",
-    "matter fabricator",
+    "UU-Matter Fabricator",
     "recycler"
   ],
   "item_bindings": [
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
+          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds UU-Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
         },
         {
           "type": "table",
@@ -32,8 +32,8 @@
           ],
           "rows": [
             [
-              "§<link;mhera:matter_generator#overview;Matter Fabricator> amplifier",
-              "Scrap = 600,000 amplifier; Scrap Box = 5,400,000 amplifier"
+              "§<link;mhera:matter_generator#amplifier;UU-Matter Fabricator> credit",
+              "One Scrap amplifies 600,000 FE of input. One Scrap Box amplifies 5,400,000 FE."
             ],
             [
               "Energy savings",

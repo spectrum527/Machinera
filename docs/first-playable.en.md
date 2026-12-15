@@ -328,12 +328,12 @@ In fluid mode, the reactor stops outputting EU directly and transfers its heat i
 
 ## UU-Matter and replication
 
-Late in a world, you can spend high-voltage EU to synthesize materials across four machines.
+Use liquid UU-Matter to replicate scanned items. For crafting at a crafting table or UU Assembly Bench, use a Solid UU-Matter Fabricator or a Classic Mass Fabricator. Each produces one solid UU-Matter item per cycle.
 
 1. Recycler: feed surplus cobblestone or junk blocks to produce Scrap (9 Scrap craft into 1 Scrap Box).
-2. Matter Fabricator: hook up high-voltage power and feed Scrap or Scrap Boxes as amplifier. Without amplifier, 1 mB of liquid UU-Matter takes 1,000,000 EU; Scrap boosts effective EU conversion 6x and cuts the energy bill sharply.
+2. Power the Liquid UU-Matter Fabricator to produce 1 mB of liquid UU-Matter per 4,000,000 FE of progress. Place Scrap or Scrap Boxes in the left slot to make each FE supplied count as 6 FE while amplifier credit lasts. The center display tracks progress on all three models.
 3. Scanner and Pattern Storage: place them directly next to each other. Scan a supported sample item in the Scanner (you can test the full scan, store, and replicate workflow with cobblestone), then save the pattern into the neighboring Pattern Storage. You can also copy a pattern onto a Crystal Memory by right-clicking the Scanner, then transfer it to another Pattern Storage.
-4. Replicator: place it next to the Pattern Storage, supply EU and liquid UU-Matter, pick a stored pattern, and run either Single Run or Repeat mode.
+4. Replicator: place it next to the Pattern Storage, supply FE and liquid UU-Matter, pick a stored pattern, and run either Single Run or Repeat mode.
 
 You can also find Iridium Shards and whole Iridium Ore in dungeon and structure loot chests (compress 9 shards into 1 Iridium Ore) for QuantumSuit armor and late-game recipes.
 
@@ -341,7 +341,7 @@ You can also find Iridium Shards and whole Iridium Ore in dungeon and structure 
 
 Several Classic-style machines coexist alongside the Experimental lineup: Classic Canner, Electrolytic Storage Unit, Classic Mass Fabricator, and Classic Nuke.
 
-Place an Electrolyzer alone in a crafting grid to make an Electrolytic Storage Unit. A Matter Fabricator converts to a Classic Mass Fabricator the same way. The other Classic devices use their own layouts from the Classic recipe profile. Both Classic fuel lines (Plantball and Hydrated Coal Dust) work through the Compressor, cell recipes, Extractor, and Classic Canner.
+Place an Electrolyzer alone in a crafting grid to make an Electrolytic Storage Unit. A Liquid UU-Matter Fabricator converts to a Classic Mass Fabricator the same way. The other Classic devices use their own layouts from the Classic recipe profile. Both Classic fuel lines (Plantball and Hydrated Coal Dust) work through the Compressor, cell recipes, Extractor, and Classic Canner.
 
 Machinera also provides several convenient survival crafting recipes.
 

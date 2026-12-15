@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uu_assembly_bench>是配合固态§<item;mhera:uu_matter>使用的模板合成设备，不依赖模式扫描与模式存储机。只需在模板槽放入 1 件目标样本作为重复使用的模板（不会消耗），再向输入槽提供固态UU物质，机器就会以 16 FE/t 运行 160 刻（8.0 秒，单批耗电 2,560 FE）成批产出对应物资。"
+          "text": "§<item;mhera:uu_assembly_bench>使用§<link;mhera:matter_generator#overview;固态UU物质生成机>或§<item;mhera:classic_mass_fabricator>产出的固态§<item;mhera:uu_matter>，无需扫描物品或存储图样。把 1 件样本放进模板槽，再向输入槽供应固态UU物质即可连续生产。样本不会消耗。每批耗时 160 刻（8 秒），功率为 16 FE/t，共耗电 2,560 FE。"
         },
         {
           "type": "table",

@@ -3,13 +3,13 @@
   "category": "fluids_cells",
   "order": 170,
   "title": "UU物质（固体与流体）",
-  "summary": "每耗电 4,000,000 FE（加入废料催化后约 666,667 FE）生成的通用合成物质，固态用于 UU组装台，液态用于复制机。",
+  "summary": "固态UU物质用于工作台和UU组装台，液态UU物质用于复制机。每份耗电 4,000,000 FE，全程增幅时约为 666,667 FE。",
   "icon": "mhera:uu_matter",
   "tags": [
     "UU物质",
     "复制机",
     "UU组装台",
-    "物质生成机"
+    "UU物质生成机"
   ],
   "item_bindings": [
     "mhera:uu_matter",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "UU物质在机电纪元中分为液态与固态两种形态。液态§<link;mhera:matter_generator#overview;物质生成机>每消耗 4,000,000 FE 产出 1 mB 液态 UU物质（可装入§<item;mhera:uu_matter_cell>或§<item;mhera:uu_matter_bucket>），送入§<link;mhera:replicator#overview;复制机>按固定用量复制已扫描的物品；经典固态物质生成机则直接产出紫色固态§<item;mhera:uu_matter>，可在§<link;mhera:uu_assembly_bench#overview;UU组装台>或工作台中按图案合成矿石与稀有材料。"
+          "text": "§<link;mhera:matter_generator#overview;液态UU物质生成机>每次产出 1 mB 液态UU物质，可装入§<item;mhera:uu_matter_cell>或§<item;mhera:uu_matter_bucket>，也可直接送入§<link;mhera:replicator#overview;复制机>复制已扫描的物品。§<item;mhera:mass_fabricator>和§<item;mhera:classic_mass_fabricator>每次产出 1 个固态§<item;mhera:uu_matter>，可在§<link;mhera:uu_assembly_bench#overview;UU组装台>或工作台中合成矿石与材料。"
         },
         {
           "type": "table",
