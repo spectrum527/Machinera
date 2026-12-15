@@ -191,6 +191,10 @@ def transform(path, data, reader, extra):
     where = path.as_posix()
     if path.suffix == ".mca":
         return edit_region(data, path, where, visit, extra)
+    if where == "EnderStorage/lock.dat":
+        # Empty before initialization, then a byte selecting data1.dat or data2.dat.
+        required(data in (b"", b"\x00", b"\x01"), where, "invalid EnderStorage save selector")
+        return data
     if path.suffix in {".dat", ".dat_old", ".nbt"}:
         codec = 1 if data.startswith(b"\x1f\x8b") else 3
         return edit_nbt(data, codec, where, visit)

@@ -32,6 +32,55 @@ class WorldMigrationTest {
     }
 
     @Test
+    void enderStorageRetainsItsSelectorAndMigratesBothInventories() throws Exception {
+        for (int active = 0; active <= 1; active++) {
+            var world = seed(active == 0 ? "3.2.5" : "3.9.9", "{}");
+            var storage = Files.createDirectory(world.resolve("EnderStorage"));
+            var selector = new byte[] {(byte) active};
+            Files.write(storage.resolve("lock.dat"), selector);
+            for (int n = 1; n <= 2; n++) {
+                var tag =
+                        MigrationHost.parse(
+                                """
+                    {channel:{Items:[{id:"mhera:re_battery",count:1,components:{"mhera:eu":%dd}}]}}
+                    """
+                                        .formatted(n * 450));
+                Files.write(storage.resolve("data" + n + ".dat"), write(tag, 1));
+            }
+            WorldMigration.open(world, () -> CURRENT);
+            WorldMigration.open(world, () -> fail("attempted repeat migration"));
+            assertArrayEquals(selector, Files.readAllBytes(storage.resolve("lock.dat")));
+            for (int n = 1; n <= 2; n++) {
+                var tag = read(Files.readAllBytes(storage.resolve("data" + n + ".dat")), 1);
+                var battery = compound(list(child(tag, "channel"), "Items").get(0));
+                assertEquals(
+                        LongTag.valueOf(n * 1800L), child(battery, "components").get("mhera:fe"));
+            }
+        }
+    }
+
+    @Test
+    void enderStorageExceptionDoesNotHideCorruptionOrOtherLockFiles() throws Exception {
+        var world = seed("3.2.5", "{}");
+        var original = Files.readAllBytes(world.resolve("level.dat"));
+        var storage = Files.createDirectory(world.resolve("EnderStorage"));
+        for (Path path :
+                List.of(
+                        storage.resolve("lock.dat"),
+                        world.resolve("lock.dat"),
+                        storage.resolve("data1.dat"))) {
+            Files.write(
+                    path, new byte[] {(byte) (path.equals(storage.resolve("lock.dat")) ? 2 : 1)});
+            var error =
+                    assertThrows(
+                            IOException.class, () -> WorldMigration.open(world, () -> CURRENT));
+            assertTrue(error.getMessage().contains(world.relativize(path).toString()));
+            assertArrayEquals(original, Files.readAllBytes(world.resolve("level.dat")));
+            Files.delete(path);
+        }
+    }
+
+    @Test
     void bothSourcesUpgradeOnlyOnceIncludingEmbeddedPlayerAndOldLevel() throws Exception {
         for (String version : List.of("3.2.5", "3.9.9")) {
             Path world =

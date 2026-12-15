@@ -25,6 +25,7 @@ public final class WorldMigration {
             Map.of("1.19.2", 3120, "1.20.1", 3465, "1.21.1", 3955, "26.1.2", 4790, "26.2", 4903);
     private static final Path LEVEL = Path.of("level.dat");
     private static final Path OLD = Path.of("level.dat_old");
+    private static final Path ENDER_STORAGE_LOCK = Path.of("EnderStorage", "lock.dat");
     private final Map<String, String> installed;
     private final LegacyRecords records;
     private final String version;
@@ -178,6 +179,13 @@ public final class WorldMigration {
                         || name.endsWith(".dat_old")
                         || name.endsWith(".nbt")) {
                     byte[] data = AnvilMigration.readBounded(files.source(key));
+                    // EnderStorage selects data1.dat or data2.dat with a single byte.
+                    // Keep the selector in the backup and migrate both NBT files normally.
+                    if (key.equals(ENDER_STORAGE_LOCK)) {
+                        if (data.length > 1 || (data.length == 1 && data[0] != 0 && data[0] != 1))
+                            throw new IOException("Invalid EnderStorage save selector");
+                        continue;
+                    }
                     int codec = data.length > 1 && data[0] == 31 && data[1] == (byte) 139 ? 1 : 3;
                     var tag = read(data, codec);
                     boolean level = key.equals(LEVEL) || key.equals(OLD);

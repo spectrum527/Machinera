@@ -11,7 +11,7 @@ import unittest
 import zipfile
 
 from data_files import edit_data, edit_pack
-from migrate import TARGETS, inventory, migrate, read_jars, read_lock
+from migrate import TARGETS, inventory, migrate, read_jars, read_lock, transform
 from nbt_io import (BYTE, INT, LONG, DOUBLE, STRING, COMPOUND, LIST, LONGS, Tag, decode,
                     edit_region, encode, field, pack, unpack)
 from records import ERA, ADAPTERS, Records
@@ -293,6 +293,34 @@ class CopyTests(unittest.TestCase):
 
     def run_copy(self, **kwargs):
         return migrate(self.source, self.target, self.old, self.new, **kwargs)
+
+    def test_ender_storage_selector_and_both_inventories(self):
+        storage = self.source / "EnderStorage"
+        storage.mkdir()
+        (storage / "lock.dat").write_bytes(b"\x01")
+        for n in (1, 2):
+            battery = compound(id=string("mhera:re_battery"), Count=Tag(BYTE, 1),
+                               tag=compound(mhera_energy=legacy(n * 450)))
+            data = compound(channel=compound(Items=seq(battery)))
+            (storage / f"data{n}.dat").write_bytes(pack(encode("", data), 1))
+        before = inventory(self.source)
+        self.run_copy()
+        self.assertEqual(inventory(self.source), before)
+        upgraded = self.target / "world/EnderStorage"
+        self.assertEqual((upgraded / "lock.dat").read_bytes(), b"\x01")
+        for n in (1, 2):
+            channel = root((upgraded / f"data{n}.dat").read_bytes())["channel"].value
+            self.assertEqual(channel["Items"].compounds()[0]["tag"].value["mhera_fe"], Tag(LONG, n * 1800))
+
+    def test_ender_storage_selector_is_path_and_format_specific(self):
+        reader = Records("forge", ERA)
+        path = Path("EnderStorage/lock.dat")
+        for selector in (b"", b"\x00", b"\x01"):
+            self.assertEqual(transform(path, selector, reader, None), selector)
+        for file, bad in ((path, b"\x02"), (path, b"\x00\x01"),
+                          (Path("other/lock.dat"), b"\x00"), (Path("EnderStorage/data2.dat"), b"\x01")):
+            with self.assertRaises(ValueError):
+                transform(file, bad, reader, None)
 
     def test_resume_and_idempotence(self):
         before = inventory(self.source)
