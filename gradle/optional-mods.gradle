@@ -1,19 +1,15 @@
-// Pin the publishers' Modrinth version IDs. Both APIs are compile-only; no third-party
-// JAR goes into the production runtime classpath or the Machinera distribution.
-def versions = [
-        '1.19.2': [top: 'KCnKC3d7', curios: 'uUAY30IE', jade: 'kp0HjPre', wthit: 'FuMynGus', jei: 'yr59GtS6', emiSlug: 'emi', emi: 'lvh62wOB'],
-        '1.20.1': [top: 'jmZqfVS9', curios: 'IPQlZkz1', jade: 'xJQHCmWJ', wthit: '1wSs1E4W', jei: '8v3RFqan', emiSlug: 'emi', emi: 'Axuu9I9R'],
-        '1.21.1': [top: 'kxB9y8zd', curios: 'KJsZIQrT', jade: 'eYz2YBGT', wthit: 'xmRpwbgr', jei: 'lDv3cHMp', emiSlug: 'emi', emi: '5sIPA1To'],
-        '26.1.2': [top: 'xD8Yvxod', curios: 'dRnRThvD', jade: 'Pr1h4azo', wthit: '86roxNra', jei: 'dptdI3yM', emiSlug: 'TfSvU3a3', emi: 'N2tHzL14'],
-        '26.2':   [top: 'igbuHaA1', curios: 'BI7D0sbK', jade: 'GBES6etT', wthit: '6TB1L4QG', jei: 'lU7Sz0zI', emiSlug: 'TfSvU3a3', emi: 'jlaivqox']
-][project.ext.has('minecraftVersion') ? minecraftVersion : minecraft_version]
+// CI stages these exact Modrinth versions in a verified, job-local Maven repository.
+def targetVersion = project.ext.has('minecraftVersion') ? minecraftVersion : minecraft_version
+def pins = rootProject.file('gradle/modrinth.tsv').readLines('UTF-8').drop(1)
+        .collect { it.split('\t') }.findAll { it[0] == targetVersion }
+if (pins.empty) throw new GradleException("No optional API pins for $targetVersion")
 
 repositories {
     exclusiveContent {
         forRepository {
             maven {
                 name = 'ModrinthOptionalMods'
-                url = 'https://api.modrinth.com/maven'
+                url = providers.environmentVariable('ERA_MODRINTH_MAVEN').getOrElse('https://api.modrinth.com/maven')
                 metadataSources { artifact() }
             }
         }
@@ -29,12 +25,11 @@ configurations {
     compileOnly.extendsFrom(compatTestMods)
 }
 dependencies {
-    compatTestMods "maven.modrinth:the-one-probe:${versions.top}"
-    compatTestMods "maven.modrinth:curios:${versions.curios}"
-    compileOnly("maven.modrinth:jade:${versions.jade}") { transitive = false }
-    compileOnly("maven.modrinth:wthit:${versions.wthit}") { transitive = false }
-    compileOnly("maven.modrinth:jei:${versions.jei}") { transitive = false }
-    compileOnly("maven.modrinth:${versions.emiSlug}:${versions.emi}") { transitive = false }
+    pins.each { pin ->
+        def module = pin[1]
+        def scope = module in ['the-one-probe', 'curios'] ? 'compatTestMods' : 'compileOnly'
+        add(scope, "maven.modrinth:${module}:${pin[2]}") { transitive = false }
+    }
 }
 
 // Optional Wikiera SPI compileOnly dependency (com.wikiera.core.api.* & com.wikiera.core.model.*).
