@@ -1326,6 +1326,7 @@
 | `assets/mhera/textures/gui/overlay/pump_arrow.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/overlay/solar_sun.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/scrapboxrecipes.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/side_access.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 六面权限面板、方向指示与通道图标 | 2026-12-15 |
 | `assets/mhera/textures/items/36.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/armor/advanced_batpack.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/armor/alloy_chestplate.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |

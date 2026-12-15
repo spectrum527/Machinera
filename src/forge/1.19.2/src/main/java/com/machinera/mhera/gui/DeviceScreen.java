@@ -23,15 +23,16 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
     protected void init() {
         super.init();
         if (menu instanceof DeviceAccessMenu settings && settings.showsAccessPanel()) {
-            access =
-                    new AccessPanel(
-                            settings,
-                            button -> {
-                                if (minecraft != null && minecraft.gameMode != null) {
-                                    minecraft.gameMode.handleInventoryButtonClick(
-                                            menu.containerId, button);
-                                }
-                            });
+            if (access == null)
+                access =
+                        new AccessPanel(
+                                settings,
+                                button -> {
+                                    if (minecraft != null && minecraft.gameMode != null) {
+                                        minecraft.gameMode.handleInventoryButtonClick(
+                                                menu.containerId, button);
+                                    }
+                                });
             int room = width - leftPos - imageWidth;
             if (room < AccessPanel.ENTRY_GUTTER) {
                 leftPos = Math.max(2, width - imageWidth - AccessPanel.ENTRY_GUTTER);
@@ -59,17 +60,22 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
 
     @Override
     public final void render(PoseStack graphics, int x, int y, float tick) {
-        boolean modal = access != null && access.isOpen();
-        renderPanel(graphics, modal ? -10000 : x, modal ? -10000 : y, tick);
+        // A container submits slot stacks, the carried stack and deferred tooltips in
+        // separate passes. Keep its menu alive, but submit none of those passes here.
+        if (access != null && access.isOpen()) {
+            hoveredSlot = null;
+            moveAccess();
+            access.draw(PanelGraphics.at(graphics, font, 0, 0), x, y);
+            return;
+        }
+        renderPanel(graphics, x, y, tick);
         if (access == null) return;
         moveAccess();
         var entry = access.entry();
-        boolean entryHovered = !modal && entry.isMouseOver(x, y);
-        boolean entryFocused = !modal && getFocused() == entry && keyboardNavigation;
-        access.draw(PanelGraphics.at(graphics, font, 0, 0), entryHovered, entryFocused);
-        for (var button : access.buttons()) {
-            button.render(graphics, x, y, tick);
-        }
+        boolean entryHovered = entry.isMouseOver(x, y);
+        boolean entryFocused = getFocused() == entry && keyboardNavigation;
+        access.drawGear(PanelGraphics.at(graphics, font, 0, 0), entryHovered, entryFocused);
+        entry.render(graphics, x, y, tick);
         if (entryHovered || entryFocused) {
             int tooltipX = entryHovered ? x : entry.x + entry.getWidth() / 2;
             int tooltipY = entryHovered ? y : entry.y + entry.getHeight();
@@ -173,27 +179,8 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
         return super.keyPressed(key, scan, modifiers);
     }
 
-    static Button accessWidget(
-            int x, int y, int width, int height, Component text, Runnable action) {
-        return new AccessButton(x, y, width, height, text, action);
-    }
-
     static void moveAccessWidget(Button button, int x, int y) {
         button.x = x;
         button.y = y;
-    }
-
-    static void focusAccessWidget(Button button, boolean focused) {
-        ((AccessButton) button).setAccessFocused(focused);
-    }
-
-    private static final class AccessButton extends Button {
-        private AccessButton(int x, int y, int width, int height, Component text, Runnable action) {
-            super(x, y, width, height, text, button -> action.run());
-        }
-
-        private void setAccessFocused(boolean focused) {
-            setFocused(focused);
-        }
     }
 }

@@ -1,43 +1,51 @@
 package com.machinera.mhera.gui;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.gui.AccessLayout.Rect;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
-/** Client layout for a modal, authoritative editor for the six faces of a fixed device. */
+/** One modal editor in the existing device menu. Only server state lights the selectors. */
 final class AccessPanel {
     static final int ENTRY_WIDTH = 26;
     static final int ENTRY_GUTTER = ENTRY_WIDTH + 8;
     private static final int ENTRY_HEIGHT = 20;
     private static final int GEAR_SIZE = 16;
-    private static final int ROW_HEIGHT = 22;
-    private static final int FIRST_ROW = 61;
-    private static final int TEXT = 0xff263340;
     private static final String KEY = "gui.mhera.access.";
     private static final String[] FACES = {"up", "down", "left", "right", "front", "back"};
-    private static final String[] MODES = {"full", "blocked", "output", "input"};
+    private static final MachineAccess.Mode[] MODES = {
+        MachineAccess.Mode.FULL,
+        MachineAccess.Mode.INPUT,
+        MachineAccess.Mode.OUTPUT,
+        MachineAccess.Mode.BLOCKED
+    };
+    private static final int CHANNELS = 3;
 
     private final DeviceAccessMenu menu;
     private final IntConsumer publish;
     private final Button entry;
     private final List<Button> choices = new ArrayList<>();
+    private final Component[] relative = new Component[FACES.length];
+    private final Component[] world = new Component[FACES.length];
+    private final Component[] captions = new Component[MODES.length];
+    private AccessLayout layout;
+    private Component facing;
     private boolean open;
     private int page;
     private int focus = -1;
-    private int rows;
+    private boolean keyboard;
+    private int pointerX;
+    private int pointerY;
     private int screenWidth;
     private int screenHeight;
     private int entryLeft;
     private int entryTop;
-    private int left;
-    private int top;
-    private int width;
-    private int height;
     private int lastState = -1;
     private int lastChannel = -1;
 
@@ -47,18 +55,17 @@ final class AccessPanel {
         entry =
                 new PanelButton(
                         0, 0, ENTRY_WIDTH, ENTRY_HEIGHT, message("button"), button -> open());
+        for (int i = 0; i < FACES.length; i++) relative[i] = message("relative." + FACES[i]);
+        for (int i = 0; i < MODES.length; i++)
+            captions[i] = message("mode." + MODES[i].name().toLowerCase(Locale.ROOT));
     }
 
-    private static Component message(String path) {
-        return Component.translatable(KEY + path);
+    private static Component message(String path, Object... args) {
+        return Component.translatable(KEY + path, args);
     }
 
     Button entry() {
         return entry;
-    }
-
-    static Component title() {
-        return message("title");
     }
 
     boolean isOpen() {
@@ -77,172 +84,164 @@ final class AccessPanel {
         if (this.screenWidth != screenWidth || this.screenHeight != screenHeight) {
             this.screenWidth = screenWidth;
             this.screenHeight = screenHeight;
+            layout = AccessLayout.fit(screenWidth, screenHeight);
+            focus = -1;
             lastState = -1;
         }
-        int state = menu.accessData();
-        if (open && (lastState != state || lastChannel != menu.accessChannel())) rebuild(state);
+        if (open && (lastState != menu.accessData() || lastChannel != menu.accessChannel()))
+            rebuild();
     }
 
     private void open() {
         open = true;
         page = 0;
         focus = -1;
-        lastState = -1;
+        keyboard = false;
+        rebuild();
     }
 
-    void close() {
+    private void close() {
         open = false;
         choices.clear();
     }
 
+    private int pages() {
+        return FACES.length / layout.rows();
+    }
+
     private void page(int direction) {
-        int next = Math.max(0, Math.min((FACES.length - 1) / rows, page + direction));
+        int next = Math.max(0, Math.min(pages() - 1, page + direction));
         if (next == page) return;
         page = next;
         focus = -1;
-        lastState = -1;
+        rebuild();
     }
 
-    private void rebuild(int state) {
+    private void rebuild() {
         choices.clear();
-        lastState = state;
+        lastState = menu.accessData();
         lastChannel = menu.accessChannel();
-        width = Math.min(246, screenWidth - 8);
-        int maxRows = Math.max(1, (screenHeight - FIRST_ROW - 38) / ROW_HEIGHT);
-        rows = Math.min(screenWidth < 360 || screenHeight < 260 ? 3 : 6, maxRows);
-        height = FIRST_ROW + rows * ROW_HEIGHT + 30;
-        left = (screenWidth - width) / 2;
-        top = (screenHeight - height) / 2;
-        page = Math.min(page, (FACES.length - 1) / rows);
-        boolean editable = DeviceAccessMenu.accessEditable(state);
-        int channelWidth = (width - 18) / 3;
-        for (int index = 0; index < 3; index++) {
-            int choice = index;
-            var label = message("channel." + choice);
+        page = Math.min(page, pages() - 1);
+        var front = DeviceAccessMenu.accessFront(lastState);
+        facing = message("facing", message("world." + front.getName()));
+        for (int i = 0; i < CHANNELS; i++) {
+            int choice = i;
             button(
-                    left + 8 + choice * channelWidth,
-                    top + 36,
-                    channelWidth - 2,
-                    choice == lastChannel
-                            ? Component.literal("[")
-                                    .append(label)
-                                    .append("]")
-                                    .withStyle(ChatFormatting.YELLOW)
-                            : label,
+                    layout.channel(i),
+                    message("channel." + i),
                     () -> publish.accept(DeviceAccessMenu.channelButton(choice)),
                     true);
         }
-        int optionWidth = Math.max(19, Math.min(38, (width - 66) / MODES.length));
-        int optionStart = left + width - 8 - MODES.length * (optionWidth + 2);
-        for (int row = 0; row < rows && row + page * rows < FACES.length; row++) {
-            int face = row + page * rows;
-            int y = top + FIRST_ROW + row * ROW_HEIGHT;
+        for (int row = 0; row < layout.rows(); row++) {
+            int face = row + page * layout.rows();
+            var direction = MachineAccess.worldSide(front, face);
+            world[face] = message("world." + direction.getName());
             for (int column = 0; column < MODES.length; column++) {
-                int mode = (-column) & 3;
-                Component caption = message("mode." + MODES[mode]);
-                if (DeviceAccessMenu.accessMode(state, face) == mode) {
-                    caption =
-                            Component.literal("[")
-                                    .append(caption)
-                                    .append("]")
-                                    .withStyle(ChatFormatting.YELLOW);
-                }
-                int assignment = DeviceAccessMenu.accessButton(face, mode);
+                int assignment = DeviceAccessMenu.accessButton(face, MODES[column].ordinal());
+                var caption = message("selection", relative[face], world[face], captions[column]);
                 button(
-                        optionStart + column * (optionWidth + 2),
-                        y,
-                        optionWidth,
+                        layout.mode(row, column),
                         caption,
                         () -> publish.accept(assignment),
-                        editable);
+                        DeviceAccessMenu.accessEditable(lastState));
             }
         }
-        int bottom = top + height - 26;
-        if (rows < FACES.length) {
-            button(left + 8, bottom, 22, message("previous"), () -> page(-1), page > 0);
-            button(
-                    left + 67,
-                    bottom,
-                    22,
-                    message("next"),
-                    () -> page(1),
-                    (page + 1) * rows < FACES.length);
+        if (pages() > 1) {
+            button(layout.pageButton(false), message("previous"), () -> page(-1), page > 0);
+            button(layout.pageButton(true), message("next"), () -> page(1), page + 1 < pages());
         }
-        button(left + width - 58, bottom, 50, message("done"), this::close, true);
-        if (focus >= choices.size()) focus = -1;
-        if (focus >= 0 && choices.get(focus).active)
-            DeviceScreen.focusAccessWidget(choices.get(focus), true);
+        button(layout.done(), message("done"), this::close, true);
+        if (focus >= 0 && (focus >= choices.size() || !choices.get(focus).active)) focus = -1;
     }
 
-    private void button(
-            int x, int y, int width, Component label, Runnable action, boolean enabled) {
-        var button = DeviceScreen.accessWidget(x, y, width, 20, label, action);
+    private void button(Rect rect, Component label, Runnable action, boolean enabled) {
+        var button =
+                new PanelButton(rect.x(), rect.y(), rect.w(), rect.h(), label, b -> action.run());
         button.active = enabled;
         choices.add(button);
     }
 
-    List<Button> buttons() {
-        return open ? choices : List.of(entry);
+    private int hovered(double x, double y) {
+        for (int i = 0; i < choices.size(); i++) {
+            var button = choices.get(i);
+            if (button.active && button.isMouseOver(x, y)) return i;
+        }
+        return -1;
     }
 
     Button at(double x, double y) {
-        var buttons = buttons();
-        for (int i = 0; i < buttons.size(); i++) {
-            var button = buttons.get(i);
-            if (button.isMouseOver(x, y)) {
-                if (open) focus(i);
-                return button;
+        if (!open) return entry.isMouseOver(x, y) ? entry : null;
+        keyboard = false;
+        focus = hovered(x, y);
+        return focus < 0 ? null : choices.get(focus);
+    }
+
+    void draw(PanelCanvas canvas, int x, int y) {
+        if (pointerX != x || pointerY != y) keyboard = false;
+        pointerX = x;
+        pointerY = y;
+        int hot = keyboard ? focus : hovered(x, y);
+        canvas.fill(0, 0, screenWidth, screenHeight, 0xb00a111b);
+        canvas.frame(layout.left(), layout.top(), layout.width(), layout.height());
+        AccessArtwork.header(
+                canvas, layout, message("title"), DeviceAccessMenu.accessFront(lastState), facing);
+        for (int i = 0; i < CHANNELS; i++) {
+            AccessArtwork.channel(
+                    canvas,
+                    layout.channel(i),
+                    i,
+                    choices.get(i).getMessage(),
+                    i == lastChannel,
+                    hot == i);
+        }
+        AccessArtwork.headings(canvas, layout, message("side"), message("world"), captions);
+        boolean editable = DeviceAccessMenu.accessEditable(lastState);
+        for (int row = 0; row < layout.rows(); row++) {
+            int face = row + page * layout.rows();
+            int start = CHANNELS + row * MODES.length;
+            boolean active = hot >= start && hot < start + MODES.length;
+            AccessArtwork.face(canvas, layout, row, face, relative[face], world[face], active);
+            int current = DeviceAccessMenu.accessMode(lastState, face);
+            for (int column = 0; column < MODES.length; column++) {
+                AccessArtwork.mode(
+                        canvas,
+                        layout.mode(row, column),
+                        column,
+                        current == MODES[column].ordinal(),
+                        hot == start + column,
+                        editable);
             }
         }
-        return null;
-    }
-
-    void draw(PanelCanvas canvas, boolean entryHovered, boolean entryFocused) {
-        if (!open) {
-            drawGear(canvas, entryHovered, entryFocused);
-            return;
-        }
-        canvas.fill(0, 0, screenWidth, screenHeight, 0x800a111b);
-        canvas.frame(left, top, width, height);
-        canvas.fittedText(title(), left + width / 2, top + 8, width - 18, TEXT);
-        canvas.fittedText(
-                message(DeviceAccessMenu.accessEditable(lastState) ? "automation" : "readonly"),
-                left + width / 2,
-                top + 23,
-                width - 16,
-                TEXT);
-        int labelWidth =
-                width
-                        - 18
-                        - MODES.length
-                                * (Math.max(19, Math.min(38, (width - 66) / MODES.length)) + 2);
-        for (int row = 0; row < rows && row + page * rows < FACES.length; row++) {
-            int face = row + page * rows;
-            var world = MachineAccess.worldSide(DeviceAccessMenu.accessFront(lastState), face);
-            var caption =
-                    Component.translatable(
-                            KEY + "face",
-                            message("relative." + FACES[face]),
-                            message("world." + world.getName()));
-            canvas.fittedText(
-                    caption,
-                    left + 8 + labelWidth / 2,
-                    top + FIRST_ROW + row * ROW_HEIGHT + 6,
-                    labelWidth,
-                    TEXT);
-        }
-        if (rows < FACES.length) {
+        if (pages() > 1) {
+            AccessArtwork.control(
+                    canvas,
+                    layout.pageButton(false),
+                    message("previous"),
+                    hot == choices.size() - 3,
+                    page > 0,
+                    false);
+            AccessArtwork.control(
+                    canvas,
+                    layout.pageButton(true),
+                    message("next"),
+                    hot == choices.size() - 2,
+                    page + 1 < pages(),
+                    false);
             canvas.text(
-                    Component.translatable(
-                            KEY + "page", page + 1, (FACES.length + rows - 1) / rows),
-                    left + 48,
-                    top + height - 20,
-                    TEXT,
+                    message("page", page + 1, pages()),
+                    layout.start() + 39,
+                    layout.done().y() + 6,
+                    AccessArtwork.TEXT,
                     true);
         }
+        var hint = isMode(hot) ? choices.get(hot).getMessage() : message("automation");
+        AccessArtwork.hint(
+                canvas, layout, editable ? hint : message("readonly"), editable, pages() > 1);
+        AccessArtwork.control(
+                canvas, layout.done(), message("done"), hot == choices.size() - 1, true, true);
     }
 
-    private void drawGear(PanelCanvas canvas, boolean hovered, boolean focused) {
+    void drawGear(PanelCanvas canvas, boolean hovered, boolean focused) {
         int right = entryLeft + ENTRY_WIDTH;
         int bottom = entryTop + ENTRY_HEIGHT;
         int border = focused ? 0xfff3d888 : hovered ? 0xffeef4f4 : 0xff9ca9ad;
@@ -261,13 +260,15 @@ final class AccessPanel {
                 GEAR_SIZE);
     }
 
-    boolean key(int key, boolean reverse, java.util.function.Consumer<Button> activate) {
-        if (!open) return false;
+    void key(int key, boolean reverse, Consumer<Button> activate) {
+        keyboard = true;
         switch (key) {
             case GLFW.GLFW_KEY_ESCAPE -> close();
             case GLFW.GLFW_KEY_TAB -> seek(reverse ? -1 : 1);
-            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_UP -> seek(-1);
-            case GLFW.GLFW_KEY_RIGHT, GLFW.GLFW_KEY_DOWN -> seek(1);
+            case GLFW.GLFW_KEY_LEFT -> seek(-1);
+            case GLFW.GLFW_KEY_RIGHT -> seek(1);
+            case GLFW.GLFW_KEY_UP -> vertical(-1);
+            case GLFW.GLFW_KEY_DOWN -> vertical(1);
             case GLFW.GLFW_KEY_PAGE_UP -> page(-1);
             case GLFW.GLFW_KEY_PAGE_DOWN -> page(1);
             case GLFW.GLFW_KEY_ENTER, GLFW.GLFW_KEY_KP_ENTER, GLFW.GLFW_KEY_SPACE -> {
@@ -275,24 +276,35 @@ final class AccessPanel {
             }
             default -> {}
         }
-        return true;
+    }
+
+    private boolean isMode(int index) {
+        return index >= CHANNELS && index < CHANNELS + layout.rows() * MODES.length;
+    }
+
+    private void vertical(int direction) {
+        if (!isMode(focus)) {
+            seek(direction);
+            return;
+        }
+        int target = focus + direction * MODES.length;
+        if (isMode(target)) {
+            focus = target;
+        } else if (direction > 0) {
+            focus = choices.size() - 1;
+        } else {
+            focus = lastChannel;
+        }
     }
 
     private void seek(int direction) {
-        if (choices.isEmpty()) return;
         int start = focus < 0 && direction < 0 ? 0 : focus;
         for (int step = 1; step <= choices.size(); step++) {
             int index = Math.floorMod(start + direction * step, choices.size());
             if (choices.get(index).active) {
-                focus(index);
+                focus = index;
                 return;
             }
         }
-    }
-
-    private void focus(int index) {
-        if (focus >= 0) DeviceScreen.focusAccessWidget(choices.get(focus), false);
-        focus = index;
-        DeviceScreen.focusAccessWidget(choices.get(focus), true);
     }
 }

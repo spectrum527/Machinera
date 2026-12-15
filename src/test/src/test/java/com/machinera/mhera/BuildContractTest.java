@@ -3,6 +3,7 @@ package com.machinera.mhera;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -292,6 +293,26 @@ class BuildContractTest {
                             assertEquals(16, image.getWidth());
                             assertEquals(16, image.getHeight());
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void sideAccessControlsArePackagedForEveryLoader() throws IOException {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                var entry = jar.getJarEntry("assets/mhera/textures/gui/side_access.png");
+                assertNotNull(entry, platform.target());
+                try (var stream = jar.getInputStream(entry)) {
+                    var atlas = ImageIO.read(stream);
+                    assertEquals(256, atlas.getWidth());
+                    assertEquals(128, atlas.getHeight());
+                    for (int col = 0; col < 4; col++) {
+                        int x = col * 44 + 4;
+                        assertNotEquals(
+                                atlas.getRGB(x, 10), atlas.getRGB(x, 50), "Lit mode " + col);
                     }
                 }
             }
