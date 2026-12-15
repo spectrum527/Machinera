@@ -96,6 +96,8 @@ jobs:
           sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
           ./gradlew :common:jar
           echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
+      - name: Stage verified Modrinth dependencies
+        run: python3 tools/qa/stage_modrinth.py --github ${{ matrix.target }}
       - name: Build target and verify JAR contract
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :neoforge:${{ matrix.target }}:build :test:test -Pmhera.testTarget=${{ matrix.target }} --console=plain
       - name: Run 1.21.1 GameTests
@@ -151,7 +153,9 @@ jobs:
           done
       - name: Resource overlay regression
         if: matrix.target == '1.21.1'
-        run: python3 src/test/resource_overlay.py
+        run: |
+          python3 tools/qa/stage_modrinth.py --github
+          python3 src/test/resource_overlay.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -220,6 +224,8 @@ jobs:
           sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
           ./gradlew :common:jar
           echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
+      - name: Stage verified Modrinth dependencies
+        run: python3 tools/qa/stage_modrinth.py --github 1.19.2
       - name: Build Forge 1.19.2 production JAR and verify contracts
         run: python3 tools/qa/retry_gradle.py -- ./gradlew :forge:1.19.2:build :forge:1.19.2:test :test:test -Pmhera.testTarget=1.19.2 --console=plain
       - name: Prepare Forge 1.19.2 QA server launch and fixture JAR
@@ -320,6 +326,8 @@ jobs:
           sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
           ./gradlew :common:jar
           echo "MHERA_WIKIERA_COMMON_JAR=$PWD/src/common/build/libs/common-4.0.0.jar" >> "$GITHUB_ENV"
+      - name: Stage verified Modrinth dependencies
+        run: python3 tools/qa/stage_modrinth.py --github 1.20.1
       - name: Build Forge 1.20.1 production JAR, run unit tests, and verify contracts
         run: >-
           python3 tools/qa/retry_gradle.py --
