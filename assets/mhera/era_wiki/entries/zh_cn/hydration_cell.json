@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 200,
   "title": "水化单元",
-  "summary": "专供作物架与作物监管机使用的灌溉单元，单次将作物架水分补满至 200 并将下方耕地湿润度设为 7 级。",
+  "summary": "供作物架与作物监管机使用的灌溉单元，单次可将作物架水分补满至 200、将下方耕地湿润度设为 7，并返还空单元。",
   "icon": "mhera:hydration_cell",
   "tags": [
     "水化单元",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:hydration_cell>由水单元调配制成。手持对湿润度不足 200 的作物架右击，或放入§<link;mhera:cropmatron#overview;作物监管机>供水栏位，可将目标地块水分补满至 200、将下方耕地湿润度直接提升至满值 7，并返还空的§<item;mhera:fluid_cell>。"
+          "text": "§<item;mhera:hydration_cell>由通用水单元调配制成。手持它对水分不足 200 的作物架右击，或放入§<link;mhera:cropmatron#overview;作物监管机>的供水栏位，就能把目标作物架的水分补满至 200、将下方耕地湿润度直接提升至满值 7，并返还空的§<item;mhera:fluid_cell>。"
         },
         {
           "type": "recipe",

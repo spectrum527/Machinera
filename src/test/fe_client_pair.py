@@ -12,18 +12,19 @@ from platform_ui_matrix import check_layout
 def pane(client, label, state, channel, column):
     p = state['panel']
     width, height = p['viewportWidth'], p['viewportHeight']
-    w = min(246, width - 8)
-    rows = min(3 if width < 360 or height < 260 else 6, max(1, (height - 99) // 22))
-    x, y = (width - w) // 2, (height - 61 - rows * 22 - 30) // 2
+    w = min(284, width - 8)
+    rows = 6 if height >= 232 else max(1, min(3, (height - 112) // 20))
+    x, y = (width - w) // 2, (height - 104 - rows * 20) // 2
+    cell = min(44, (w - 16) // 6)
     scale = p.get('panelScale', 1)
     def click(px, py):
         client.act(f"click-ui:{(px - p['x'])/scale},{(py - p['y'])/scale}")
     click(p['x'] + p['width'] + 17, p['y'] + 36)
     time.sleep(.25)
-    click(x + 8 + (channel + .5) * ((w - 18) // 3), y + 46)
+    click(x + 8 + (channel + .5) * (w - 14) / 3, y + 41)
     client.check(label + '-tab', lambda v: v.get('accessChannel') == channel, 5)
     # One viewer sets top input, the other sets the independent FE channel to blocked.
-    click(x + w - 8 - 160 + 40 * column + 18, y + 71)
+    click(x + w - 8 - (3.5 - column) * cell, y + 82)
     client.check(label + '-mode', lambda v: v.get('accessBits') == (-column) % 4, 6)
     capture(client, label)
 

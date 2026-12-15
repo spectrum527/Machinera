@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +61,7 @@ abstract class WorkshopSaveBase extends BlockEntity {
         if (!node.kind.hasWorldRotor()) return super.getUpdateTag(registries);
         var tag = new CompoundTag();
         tag.putInt("rotor", node.visualRotorType());
+        tag.putString("rotorItem", node.visualRotorItemId());
         tag.putInt("speed", node.visualRotorSpeed());
         return tag;
     }
@@ -68,7 +70,10 @@ abstract class WorkshopSaveBase extends BlockEntity {
     public void handleUpdateTag(ValueInput input) {
         var node = (WorkshopNode) this;
         if (node.kind.hasWorldRotor())
-            node.acceptRotorVisual(input.getIntOr("rotor", 0), input.getIntOr("speed", 0));
+            node.acceptRotorVisual(
+                    input.getStringOr("rotorItem", ""),
+                    input.getIntOr("rotor", 0),
+                    input.getIntOr("speed", 0));
         else super.handleUpdateTag(input);
     }
 
@@ -76,7 +81,10 @@ abstract class WorkshopSaveBase extends BlockEntity {
     public void onDataPacket(net.minecraft.network.Connection connection, ValueInput input) {
         var node = (WorkshopNode) this;
         if (node.kind.hasWorldRotor())
-            node.acceptRotorVisual(input.getIntOr("rotor", 0), input.getIntOr("speed", 0));
+            node.acceptRotorVisual(
+                    input.getStringOr("rotorItem", ""),
+                    input.getIntOr("rotor", 0),
+                    input.getIntOr("speed", 0));
         else super.onDataPacket(connection, input);
     }
 
@@ -91,6 +99,8 @@ abstract class WorkshopSaveBase extends BlockEntity {
         output.store("items", ItemStack.OPTIONAL_CODEC.listOf(), inventory);
         output.putLong("fe", (long) node.energy);
         output.putInt("heater_credit", node.heaterCredit);
+        if (node.kind == WorkshopKind.STIRLING && node.stirlingPendingTenths > 0)
+            output.putInt("stirling_pending_tenths", node.stirlingPendingTenths);
         output.putInt("mhera_heat", node.heat);
         output.putInt("mhera_heat_fuel", node.heatFuelTicks);
         if (node.inventory.isFuelProduct(node.inventory.getItem(0)))
@@ -131,6 +141,11 @@ abstract class WorkshopSaveBase extends BlockEntity {
         node.heaterCredit = Math.max(0, Math.min(2519, input.getIntOr("heater_credit", 0)));
         double stored = input.getLongOr("fe", 0);
         node.energy = Double.isFinite(stored) ? Math.max(0, stored) : 0;
+        node.stirlingPendingTenths =
+                node.kind == WorkshopKind.STIRLING
+                        ? StirlingPhysics.restorePending(
+                                input.getIntOr("stirling_pending_tenths", 0))
+                        : 0;
         node.heat = Math.max(0, input.getIntOr("mhera_heat", 0));
         node.heatFuelTicks = Math.max(0, input.getIntOr("mhera_heat_fuel", 0));
         node.completedFuel =

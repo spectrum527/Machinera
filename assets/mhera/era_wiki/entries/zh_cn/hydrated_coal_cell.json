@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 210,
   "title": "湿润煤炭单元",
-  "summary": "将压缩煤装入通用流体单元制成的中间体，送入提取机可提炼为煤油单元。",
+  "summary": "由压缩湿润煤与通用流体单元合成的中间燃料单元，可在提取机中提炼为煤油单元。",
   "icon": "mhera:hydrated_coal_cell",
   "tags": [
     "湿润煤炭单元",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:hydrated_coal_cell>由§<item;mhera:compressed_hydrated_coal>与空§<item;mhera:fluid_cell>无序合成，是提取制备§<link;mhera:coalfuel_cell#overview;煤油单元>的直接前驱物。"
+          "text": "§<item;mhera:hydrated_coal_cell>在工作台中由§<item;mhera:compressed_hydrated_coal>与空的§<item;mhera:fluid_cell>无序合成，再经§<link;mhera:extractor#overview;提取机>处理即可制得§<link;mhera:coalfuel_cell#overview;煤油单元>。"
         },
         {
           "type": "recipe",

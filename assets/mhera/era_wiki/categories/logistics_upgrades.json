@@ -4,7 +4,7 @@
   "order": 60,
   "icon": "mhera:pipe_extraction_nozzle",
   "title": {
-    "zh_cn": "管道物流与机器升级",
+    "zh_cn": "管道物流、储存与升级",
     "en_us": "Logistics, storage, and upgrades"
   }
 }

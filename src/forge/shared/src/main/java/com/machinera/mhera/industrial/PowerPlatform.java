@@ -125,13 +125,7 @@ public final class PowerPlatform {
                     () -> new BlockItem(block.get(), ForgeContent.itemProperties(kind.path)));
         }
         for (String path : PowerKind.PARTS)
-            ITEMS.register(
-                    path,
-                    () ->
-                            new Item(
-                                    path.equals("rtg_pellet")
-                                            ? ForgeContent.itemProperties(path).stacksTo(1)
-                                            : ForgeContent.itemProperties(path)));
+            ITEMS.register(path, () -> PowerKind.partItem(path, ForgeContent.itemProperties(path)));
         ITEMS.register(
                 "debug_item", () -> new DebugItem(ForgeContent.itemProperties("debug_item")));
         PowerMenus.install(bus);

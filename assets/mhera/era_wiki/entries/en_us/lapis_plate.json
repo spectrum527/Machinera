@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 100,
   "title": "Lapis lazuli dusts and plates",
-  "summary": "Processed lapis items used to brew reactor Coolant and assemble Lapotron Crystals and LZH-Condensators.",
+  "summary": "Processed lapis dusts and plates used to brew reactor Coolant and craft Lapotron Crystals and LZH-Condensators.",
   "icon": "mhera:lapis_plate",
   "tags": [
     "lapis lazuli dust",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lapis_dust> comes from macerating Lapis Lazuli and enriches water or Distilled Water into §<link;mhera:coolant#overview;Coolant>. §<item;mhera:lapis_plate> is compressed or cut from a Lapis Block (hardness 5) to craft §<item;mhera:lapotron_crystal> units, and nine plates compress into §<item;mhera:dense_lapis_plate>."
+          "text": "§<item;mhera:lapis_dust> is macerated from Lapis Lazuli and enriches Water or Distilled Water into §<link;mhera:coolant#overview;Coolant>. §<item;mhera:lapis_plate> is compressed or cut from a Lapis Block in a Block Cutting Machine (hardness 5) to craft §<item;mhera:lapotron_crystal> units and LZH-Condensators, while nine plates compress into §<item;mhera:dense_lapis_plate>."
         },
         {
           "type": "table",
@@ -34,11 +34,11 @@
           "rows": [
             [
               "§<item;mhera:lapis_dust>",
-              "Macerated Lapis Lazuli; enriches water or Distilled Water into Coolant"
+              "Macerated Lapis Lazuli; enriches Distilled Water (1 per 1,000 mB) or ordinary Water into Coolant"
             ],
             [
               "§<item;mhera:lapis_plate>",
-              "Cut from Lapis Block (hardness 5) or compressed; crafts Lapotron Crystal"
+              "Cut from Lapis Block (hardness 5) or compressed; crafts §<item;mhera:lapotron_crystal> and LZH-Condensators"
             ],
             [
               "§<item;mhera:dense_lapis_plate>",

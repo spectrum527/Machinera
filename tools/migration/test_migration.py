@@ -354,12 +354,54 @@ class CopyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing checkpoint file"):
             self.run_copy()
 
-    def test_fractional_credit_is_reported_without_silently_releasing_a_world(self):
+    def test_fractional_balance_is_rounded_and_audited_without_blocking(self):
         (self.source / "region/r.0.0.mca").write_bytes(region(fixture(1.125)))
         report = self.run_copy()
-        self.assertEqual(report["status"], "needs_review")
-        self.assertIn("1/2 FE", report["issues"][0])
-        self.assertFalse((self.target / "world").exists())
+        self.assertEqual(report["status"], "offline_verified")
+        self.assertEqual(report["issues"], [])
+        row = next(row for ledger in (self.target / "records").glob("*.json")
+                   for row in json.loads(ledger.read_bytes())["rows"]
+                   if row.get("target") == "fe" and row.get("old_value") == 1.125)
+        self.assertEqual((row["value"], row["remainder_fe"]), (5, "-1/2"))
+        self.assertTrue((self.target / "world").is_dir())
+        self.assertEqual(self.run_copy(), report)
+
+    def test_old_floor_checkpoint_cannot_mix_with_half_up(self):
+        with self.assertRaises(InterruptedError):
+            self.run_copy(interrupt_after=1)
+        checkpoint = self.target / "manifest.json"
+        state = json.loads(checkpoint.read_bytes())
+        del state["identity"]["integer_fe_rounding"]
+        checkpoint.write_text(json.dumps(state))
+        with self.assertRaisesRegex(ValueError, "old rounding policy"):
+            self.run_copy()
+
+    def test_rounding_boundaries_and_refund(self):
+        for eu, fe in [(0.1, 0), (0.125, 1), (0.2, 1), (0.625, 3), (1000000000.125, 4000000001)]:
+            record = Records("forge", ERA)
+            obj = compound(id=string("mhera:power_device"), eu=legacy(eu), water_fraction=legacy(0.0625))
+            record.visit(obj.value, "power")
+            self.assertEqual(field(obj.value, "fe"), fe)
+            self.assertEqual(field(obj.value, "water_fraction"), 0.25)
+        adapter = {"eu": legacy(40960.125)}
+        record.adapter(adapter, "mhera:iv_energy_adapter", "adapter")
+        self.assertEqual((field(adapter, "fe"), field(adapter, "refund_fe")), (163840, 1))
+        config = edit_data(b'{"terminalDispatchCostEu":0.625}', "config/trera/general.json", record)
+        self.assertEqual(json.loads(config)["terminalDispatchCostFe"], 3)
+        wiki = b'{"type":"machine_recipe","energy_unit":"EU","energy_per_tick":0.2,"duration_ticks":5,"total_energy":1}'
+        self.assertEqual(json.loads(edit_data(wiki, "wiki.json", record))["total_energy"], 5)
+
+    def test_rounding_a_valid_transformer_batch_preserves_its_limit(self):
+        record = Records("neoforge", ERA)
+        for amount in (0.375, 0.5):
+            data = compound(id=string("ecera:molecular_transformer"), total_eu=legacy(1),
+                            energy_used=legacy(0.625), energy_in=legacy(amount)).value
+            if amount == 0.5:
+                with self.assertRaises(ValueError):
+                    record.visit(data, "invalid")
+            else:
+                record.visit(data, "valid")
+                self.assertEqual((field(data, "energy_used_fe"), field(data, "energy_in_fe")), (3, 1))
 
     def test_external_chunk(self):
         (self.source / "region/r.0.0.mca").write_bytes(region(fixture(), external=True))

@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:static_boots> harvest static electricity from footsteps underground or outdoors without wearing out. Every 10 horizontal blocks traveled on foot while grounded (ignoring teleports and mounts) charges worn chest or back equipment by 8 FE."
+          "text": "§<item;mhera:static_boots> collect static electricity from footsteps both underground and outdoors without wearing out. Every 10 horizontal blocks walked or sprinted on the ground while unmounted (ignoring teleports and mounts) adds 8 FE to worn chest or back electrical gear."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Stride filter",
-              "Counts horizontal steps <= 3 blocks per tick while unmounted"
+              "Counts horizontal movement up to 3 blocks per tick while unmounted (ignores teleports and mounts)"
             ],
             [
               "Durability",

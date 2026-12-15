@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 80,
   "title": "冷凝机",
-  "summary": "消耗 8 FE 将 1,000 mB 乏汽冷凝回收为 1 mB 蒸馏水的冷凝设备。",
+  "summary": "消耗 8 FE 将 1,000 mB 蒸汽冷凝回收为 1 mB 蒸馏水的用电设备。",
   "icon": "mhera:condenser",
   "tags": [
     "condenser",
@@ -22,22 +22,22 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:condenser> 是用于吸收涡轮尾汽并回收 §<link;mhera:distilled_water#overview;蒸馏水> 的用电设备，无需放入散热片即可高速冷凝蒸汽或过热蒸汽，并将蒸馏水从正面自动推出。"
+          "text": "§<item;mhera:condenser>是用于吸收涡轮尾汽并回收§<link;mhera:distilled_water#overview;蒸馏水>的用电设备。它无需安装散热片即可将§<link;mhera:steam#overview;蒸汽>或§<link;mhera:superheated_steam#overview;过热蒸汽>冷凝为蒸馏水，并从正面自动推出。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
               "供电与缓存",
-              "FE，内置缓存 128,000 FE（含放电槽）"
+              "接入 FE 电力，内置 128,000 FE 缓存（附带 1 个电池放电槽）"
             ],
             [
-              "单刻冷凝速率与功耗",
-              "每刻可将 1,000 mB 蒸汽或过热蒸汽冷凝为 1 mB 蒸馏水，消耗 8 FE"
+              "冷凝速率与功耗",
+              "每刻消耗 8 FE，将 1,000 mB 蒸汽或过热蒸汽冷凝为 1 mB 蒸馏水"
             ],
             [
               "内置储罐",
@@ -59,7 +59,7 @@
         {
           "type": "bullets",
           "items": [
-            "可直接贴合在 §<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机> 的背面排汽口接收尾汽，消除涡轮背压并回收纯净蒸馏水。"
+            "可将冷凝机直接贴合在§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>的背面排汽口后方，用于排出尾汽、避免涡轮背压阻塞并回收蒸馏水。"
           ]
         }
       ]

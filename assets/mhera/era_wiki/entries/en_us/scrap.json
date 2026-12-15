@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 230,
   "title": "Scrap and Scrap Box",
-  "summary": "Recycled material that amplifies Matter Fabricators by 6x (cutting UU cost to ~666,667 FE), crafts Fertilizer, or opens for random loot.",
+  "summary": "Recycled material that amplifies Matter Fabricators by 6x (cutting UU-Matter cost to ~666,667 FE), crafts Fertilizer, or packs into Scrap Boxes for random loot.",
   "icon": "mhera:scrap",
   "tags": [
     "scrap",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:scrap> is produced by feeding surplus blocks and items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds Matter Fabricators in compact form or opens by right-clicking (or firing from a Dispenser) to roll random ores, dusts, food, rubber, or diamonds."
+          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
         },
         {
           "type": "table",
@@ -32,20 +32,20 @@
           ],
           "rows": [
             [
-              "Matter Fabricator amplifier",
+              "§<link;mhera:matter_generator#overview;Matter Fabricator> amplifier",
               "Scrap = 600,000 amplifier; Scrap Box = 5,400,000 amplifier"
             ],
             [
               "Energy savings",
-              "Multiplies incoming FE by 6x while amplified, reducing 1 mB / 1 UU-Matter from 4,000,000 FE to ~666,667 FE"
+              "Adds 5 extra FE of progress per 1 FE supplied (6x rate), cutting 1 mB or 1 solid UU-Matter from 4,000,000 FE to ~666,667 FE"
             ],
             [
               "Fertilizer crafting",
-              "Combines with Bone Meal or Ashes to craft §<item;mhera:fertilizer>"
+              "Combines shapelessly with Bone Meal or Ashes to craft §<item;mhera:fertilizer>"
             ],
             [
               "Loot opening",
-              "Right-click in hand or dispense from a Dispenser for weighted loot drops"
+              "Right-click in hand or dispense from a Dispenser for a weighted random drop"
             ]
           ]
         },

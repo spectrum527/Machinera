@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 70,
   "title": "蒸汽再加压机",
-  "summary": "消耗 64 FE/t 将过热蒸汽按 1:2 膨胀转换为两倍体积普通蒸汽的冷凝设备。",
+  "summary": "消耗 64 FE/t 将过热蒸汽按 1:2 比例转换为两倍体积普通蒸汽的蒸汽调压设备。",
   "icon": "mhera:steam_repressurizer",
   "tags": [
     "steam_repressurizer",
@@ -21,26 +21,26 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steam_repressurizer> 是蒸汽调压设备，可将高温高压的过热蒸汽按 1:2 比例还原为 2 倍体积的普通蒸汽，并从正面自动推出（每刻最多 1,000 mB）。"
+          "text": "§<item;mhera:steam_repressurizer>是蒸汽调压设备，可将§<link;mhera:superheated_steam#overview;过热蒸汽>按 1:2 比例膨胀转化为两倍体积的普通§<link;mhera:steam#overview;蒸汽>，并从正面每刻自动推出最多 1,000 mB。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
               "供电与缓存",
-              "FE，内置缓存 40,000 FE"
+              "接入 FE 电力，内置 40,000 FE 缓存"
             ],
             [
-              "单批功耗与通量",
-              "每刻最多处理 100 mB 输入蒸汽，固定消耗 64 FE"
+              "处理通量与功耗",
+              "每刻最多处理 100 mB 输入蒸汽，工作时固定消耗 64 FE/t"
             ],
             [
               "转换比例",
-              "过热蒸汽按 1:2 产出普通蒸汽（100 mB 转为 200 mB）；普通蒸汽 1:1 原样转送"
+              "过热蒸汽按 1:2 转为普通蒸汽（100 mB 转为 200 mB）；普通蒸汽按 1:1 原样转送"
             ],
             [
               "内置储罐",

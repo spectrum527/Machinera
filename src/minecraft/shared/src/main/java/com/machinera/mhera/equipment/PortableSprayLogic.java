@@ -8,6 +8,7 @@ import com.machinera.mhera.content.PortableSprayRegistry.FlammableSprayFuel;
 import com.machinera.mhera.content.PortableSprayRegistry.SprayEffectMode;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,6 +24,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -257,6 +260,25 @@ public final class PortableSprayLogic {
                         level, cloudCenter, agent, null, duration, radius);
             }
         }
+    }
+
+    /**
+     * Samples the loader's fluid contact once per living entity and pulse. This includes stationary
+     * entities and accounts for the height of shallow flows without counting adjacent blocks twice.
+     */
+    public static void tickCausticContact(
+            Level level, LivingEntity target, Supplier<? extends Fluid> solution) {
+        if (target.tickCount % CHEMICAL_DAMAGE_INTERVAL != 0
+                || !(level instanceof ServerLevel server)
+                || !target.isInFluidType(solution.get().getFluidType())
+                || shouldSkipTarget(target, null)) {
+            return;
+        }
+        String id = "mhera:sodium_hydroxide";
+        var agent =
+                PortableSprayRegistry.findChemicalAgent(
+                        id, tag -> SprayPlatform.fluidTagged(id, tag));
+        applyChemicalHit(server, target, null, agent);
     }
 
     /**

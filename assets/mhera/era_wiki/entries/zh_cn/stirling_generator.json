@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 70,
   "title": "斯特林发电机",
-  "summary": "将正面导热口贴合热源。每 1 HU 生成 2 FE，每刻最多取热 100 HU，满载产出 200 FE/t。",
+  "summary": "每消耗 10 HU 可产出 17 FE，每刻最多吸收 100 HU，满载功率 170 FE/t。",
   "icon": "mhera:stirling_generator",
   "tags": [
     "stirling_generator",
@@ -23,11 +23,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "将正面导热口贴合热源。每 1 HU 生成 2 FE，每刻最多取热 100 HU，满载产出 200 FE/t。"
+          "text": "斯特林发电机直接将热能转化为电能。每消耗 10 HU 可产出 17 FE，每刻最多从热源吸收 100 HU，满载输出 170 FE/t。"
         },
         {
           "type": "paragraph",
-          "text": "缓存 4,000 FE。充电槽与电网共用 200 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "使用时需将正面导热口贴合热源。设备对电网的输出上限为 170 FE/t，内置 4,000 FE 主缓存，存满后暂停吸热。"
+        },
+        {
+          "type": "paragraph",
+          "text": "超出缓存剩余容量的电能以及不足 1 FE 的余量都会暂存在机内，待缓存腾出空位后再以整 FE 存入。例如流体加热机燃烧 1 mB 沼气提供 40 HU 时，总共产生 68 FE；若缓存仅剩 2 FE 空位，机器会先存入 2 FE，余下 66 FE 留待后续转入。"
         }
       ]
     },

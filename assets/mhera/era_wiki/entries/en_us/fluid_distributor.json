@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 120,
   "title": "Fluid distributor",
-  "summary": "Unpowered 1,000 mB fluid manifold switchable between 1-to-5 Distribute mode and 5-to-1 Concentrate mode.",
+  "summary": "Unpowered fluid router with a 1,000 mB tank that switches between 1-to-5 Distribute mode and 5-to-1 Concentrate mode.",
   "icon": "mhera:fluid_distributor",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_distributor> requires 0 FE, orients toward any of the six block faces, and buffers up to 1,000 mB of fluid. Its interface toggles between Distribute and Concentrate modes to split a single supply line across five branches or merge five return lines into one trunk."
+          "text": "The §<item;mhera:fluid_distributor> needs no FE, holds a single 1,000 mB buffer tank, and can face any of the six directions or be rotated with a Wrench. Its menu switches between Distribute and Concentrate modes, letting you split a coolant or steam line across up to five branches or merge five return lines into one trunk."
         },
         {
           "type": "table",
@@ -37,11 +37,11 @@
               "0 FE/t, 1,000 mB internal buffer"
             ],
             [
-              "Mode 0: Distribute",
-              "Intakes fluid on the front face and pushes to the other 5 faces in rotating order"
+              "Distribute mode",
+              "Intakes fluid on the front face and pushes it to the other 5 faces in rotating order each tick"
             ],
             [
-              "Mode 1: Concentrate",
+              "Concentrate mode",
               "Accepts fluid from the other 5 faces and pushes up to 1,000 mB/t out of the front face"
             ]
           ]

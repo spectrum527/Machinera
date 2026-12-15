@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 90,
   "title": "创造模式发电器",
-  "summary": "创造模式测试电源，六面共用所选输出上限。",
+  "summary": "供创造模式使用的测试电源，六个面共用所选输出上限。",
   "icon": "mhera:creative_generator",
   "tags": [
     "creative_generator",
@@ -22,13 +22,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "创造模式测试电源，六面共用所选输出上限。"
+          "text": "创造模式发电器是供创造模式使用的测试电源，可在 6 个预设档位之间切换，六个面共用所选档位的整机输出上限。"
         },
         {
           "type": "table",
           "headers": [
-            "预设",
-            "整机上限"
+            "预设档位",
+            "整机输出上限"
           ],
           "rows": [
             [

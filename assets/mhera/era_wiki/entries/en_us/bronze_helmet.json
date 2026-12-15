@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_helmet> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+          "text": "The §<item;mhera:bronze_helmet> matches vanilla iron armor protection (15 total armor points for the full set) with an enchantability of 9, and repairs with §<item;mhera:bronze_ingot>. It is practical early on when copper and tin are plentiful but iron is scarce; the matching chestplate can also mount an Electric Jetpack using a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
         },
         {
           "type": "table",

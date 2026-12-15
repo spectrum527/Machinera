@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 140,
   "title": "Heavy Water",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "Deuterium-enriched industrial water concentrated from Distilled Water and Hydrogen in the Chemical Reaction Pool.",
   "icon": "mhera:heavy_water_cell",
   "tags": [
     "heavy water",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Deuterium-enriched water synthesized in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 1,000 mB Distilled Water and 200 mB Hydrogen (64 FE/t for 200 ticks yields 100 mB Heavy Water and 500 mB Hot Water)."
+          "text": "Heavy Water is deuterium-enriched water made in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Reacting 1,000 mB of Distilled Water with 200 mB of Hydrogen at 64 FE/t for 200 ticks yields 100 mB of Heavy Water and 500 mB of Hot Water."
         },
         {
           "type": "paragraph",
-          "text": "Stored in Universal Fluid Cells, buckets, or tanks for advanced chemical and isotope workflows."
+          "text": "It can be stored in Universal Fluid Cells, buckets, or tanks as a deuterium reserve for advanced chemical, isotope, and nuclear workflows."
         },
         {
           "type": "table",

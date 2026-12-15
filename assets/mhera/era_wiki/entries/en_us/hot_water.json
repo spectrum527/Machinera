@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 50,
   "title": "Hot Water",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "350 K warm water discharged by the Stirling Kinetic Generator and co-produced by Heavy Water enrichment and catalytic Biogas cracking.",
   "icon": "mhera:hot_water_cell",
   "tags": [
     "hot water",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Warm 350 K water discharged at 1 mB/t by the Stirling Kinetic Generator (converting 6 HU and 1 mB Water into 13 KU and 1 mB Hot Water) and produced alongside Heavy Water enrichment and catalytic Biogas cracking."
+          "text": "Hot Water is 350 K warm water discharged at 1 mB/t by the Stirling Kinetic Generator (converting 6 HU and 1 mB of Water into 12 KU and 1 mB of Hot Water). It is also co-produced during Heavy Water enrichment and catalytic Biogas cracking."
         },
         {
           "type": "paragraph",
-          "text": "Exported from the bottom port of the Stirling Kinetic Generator into tanks or fluid pipes."
+          "text": "The Stirling Kinetic Generator exports Hot Water from its bottom port into tanks or fluid pipes for storage and circulation."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 100,
   "title": "Iridium tank",
-  "summary": "High-density passive fluid tank storing 1,024,000 mB (1,024 buckets) in a single block.",
+  "summary": "High-density passive fluid tank storing 1,024,000 mB (1,024 buckets) in one block, suited for bulk fluids and liquid UU-Matter.",
   "icon": "mhera:iridium_tank",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four §<item;mhera:iridium> plates and four §<item;mhera:empty_cell> items, the §<item;mhera:iridium_tank> holds 1,024,000 mB (eight times a Steel Tank), suited for bulk liquid §<link;mhera:uu_matter#overview;UU-Matter>, Heavy Water, or nuclear coolant reserves."
+          "text": "Raising single-block storage to 1,024,000 mB (eight times a Steel Tank), the §<item;mhera:iridium_tank> requires four §<item;mhera:iridium> and four §<item;mhera:empty_cell> items. It is suited for bulk reserves of liquid §<link;mhera:uu_matter#overview;UU-Matter>, Heavy Water, or nuclear coolant."
         },
         {
           "type": "table",
@@ -42,11 +42,11 @@
             ],
             [
               "Interaction",
-              "Supports bucket/cell exchange in world or GUI, the 6-face side access panel, and a GUI Empty button"
+              "Right-click the block directly or use the GUI with buckets or Universal Fluid Cells; includes a 6-face side access panel and a GUI Empty button"
             ],
             [
               "Relocation and emptying",
-              "Breaking or dismantling retains stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
+              "Breaking or dismantling keeps stored fluid on the tank item for placement; besides the GUI button, crafting a filled tank by itself empties it back into an empty tank"
             ]
           ]
         },

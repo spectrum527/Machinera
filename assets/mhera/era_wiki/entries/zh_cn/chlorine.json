@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 166,
   "title": "氯气",
-  "summary": "氯碱法电解矿物盐水产出的黄绿色剧毒气体，装填入化学喷射器可制造滞留毒气云，造成法术伤害并施加中毒或虚弱效果。",
+  "summary": "氯碱法电解矿物盐水产出的黄绿色剧毒气体，装入化学喷射器或流体散布机后可生成滞留毒气云，造成法术伤害并施加中毒或虚弱。",
   "icon": "mhera:chlorine_cell",
   "tags": [
     "氯气",
@@ -24,11 +24,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "氯气是§<link;mhera:electrolyzer#overview;电解机>电解§<link;mhera:brine#overview;矿物盐水>的 2 号产物（每 200 mB 盐水产出 100 mB，默认由顶面自动推出）。"
+          "text": "氯气是§<link;mhera:electrolyzer#overview;电解机>电解§<link;mhera:brine#overview;矿物盐水>的 2 号产物，每消耗 200 mB 盐水产出 100 mB，默认从顶面自动输出。"
         },
         {
           "type": "paragraph",
-          "text": "将其灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>或通入气体模式的§<link;mhera:fluid_spreader#overview;流体散布机>（2 mB/t）后，可在空气中形成滞留黄绿毒云：对范围内无防护目标造成 7.5 点法术伤害并施加中毒 II；面对免疫中毒的亡灵或特殊生物时自动转为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
+          "text": "将氯气灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>或通入气体模式的§<link;mhera:fluid_spreader#overview;流体散布机>（2 mB/t），会在空气中生成滞留的黄绿色毒云。毒云会对范围内无防护的目标造成 7.5 点法术伤害并施加中毒 II；对免疫中毒的亡灵或首领类生物，则会改为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
         },
         {
           "type": "table",

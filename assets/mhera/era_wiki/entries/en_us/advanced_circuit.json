@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 40,
   "title": "Advanced Circuit",
-  "summary": "High-tier circuit board built around an Electronic Circuit with Redstone Dust, Glowstone Dust, and Lapis Lazuli.",
+  "summary": "High-tier control board built around an Electronic Circuit with Redstone Dust, Glowstone Dust, and Lapis Lazuli for advanced machines and crystal storage.",
   "icon": "mhera:advanced_circuit",
   "tags": [
     "advanced circuit",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_circuit> upgrades an §<item;mhera:circuit> with four Redstone Dust, two Glowstone Dust, and two Lapis Lazuli in either symmetrical layout. It controls storage, scanners, lasers, centrifuges, and UU-Matter machines."
+          "text": "The §<item;mhera:advanced_circuit> upgrades an §<item;mhera:circuit> with four Redstone Dust, two Glowstone Dust, and two Lapis Lazuli in either a horizontal or vertical symmetrical layout. It is used to craft Lapotron Crystals, scanners, Mining Lasers, Thermal Centrifuges, and UU-Matter machines."
         },
         {
           "type": "table",

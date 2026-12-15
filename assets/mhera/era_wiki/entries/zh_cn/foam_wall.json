@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 170,
   "title": "建筑泡沫与彩色泡沫墙",
-  "summary": "由湿态建筑泡沫自然干燥或拍沙固化而成的 16 色石质工业墙体（硬度 2、抗爆 12），支持油漆刷改色与拟态板伪装。",
+  "summary": "由湿态建筑泡沫自然干燥或用沙子右击固化而成的 16 色石质墙体（硬度 2.0、抗爆 12.0），可用刷子改色或用拟态板伪装。",
   "icon": "mhera:white_wall",
   "tags": [
     "建筑泡沫墙",
@@ -38,7 +38,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "使用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>在空气或普通脚手架上喷出湿态§<item;mhera:foam>（无碰撞箱，可穿过）后，泡沫会在随机刻中自然硬化为§<item;mhera:white_wall>，或手持任意沙子右击立即消耗 1 份沙子瞬间固化。"
+          "text": "使用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>向空气或普通脚手架喷涂，即可放置无碰撞箱、可直接穿过的湿态§<item;mhera:foam>。湿泡沫在每个随机刻有 1/3 概率自然硬化为§<item;mhera:white_wall>，也可以手持任意沙子右击，消耗 1 份沙子立即固化。"
         },
         {
           "type": "table",
@@ -49,7 +49,7 @@
           "rows": [
             [
               "湿泡沫方块",
-              "§<item;mhera:foam>（随机刻 1/3 概率硬化，或用沙子右击立即硬化）"
+              "§<item;mhera:foam>（无碰撞箱；每随机刻 1/3 概率硬化，或用沙子右击立即固化）"
             ],
             [
               "成品墙硬度 / 抗爆",
@@ -57,7 +57,7 @@
             ],
             [
               "改色与伪装",
-              "用 16 色§<link;mhera:painter#overview;刷子>涂刷为对应彩色泡沫墙，或用§<link;mhera:obscurator#overview;拟态板>伪装为 24 种环境材质"
+              "用 16 色§<link;mhera:painter#overview;刷子>涂刷为对应彩色泡沫墙，或用§<link;mhera:obscurator#overview;拟态板>伪装为 24 种建筑方块外观"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 136,
   "title": "Chemical Sprayer",
-  "summary": "4,000 mB corrosion-resistant aerosol sprayer deploying lingering Chlorine gas or Sodium Hydroxide caustic mist clouds, counterable by full Hazmat or powered Nano/Quantum suits.",
+  "summary": "Corrosion-resistant aerosol sprayer with a 4,000 mB tank that deploys lingering Chlorine or Sodium Hydroxide clouds, countered by full Hazmat or powered NanoSuit and QuantumSuit armor.",
   "icon": "mhera:chemical_sprayer",
   "tags": [
     "chemical sprayer",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_sprayer> sprays chlor-alkali fluids through an electric atomizing nozzle from a lead-lined corrosion-resistant tank. Load §<link;mhera:chlorine#overview;Chlorine> or §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> in a §<link;mhera:canner#overview;Canning Machine>, then hold Right-Click to spray 3-second lingering chemical clouds ahead."
+          "text": "The §<item;mhera:chemical_sprayer> sprays chlor-alkali fluids through an electric atomizing nozzle from a lead-lined tank. Load §<link;mhera:chlorine#overview;Chlorine> or §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> in a §<link;mhera:canner#overview;Canning Machine>, then hold Right-Click to blanket the target area with 3-second lingering chemical clouds."
         },
         {
           "type": "table",
@@ -41,11 +41,11 @@
             ],
             [
               "Safety",
-              "Skips caster, creative/spectator players, and caster's tamed pets; never breaks blocks"
+              "Does not harm the user, creative or spectator players, or the user's tamed pets; never breaks blocks"
             ],
             [
               "Extensibility",
-              "Public PortableSprayRegistry API supports addon chemical spray agents"
+              "Addon mods can register custom chemical spray agents through the PortableSprayRegistry API"
             ]
           ]
         },
@@ -95,7 +95,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Qualifying protective suits are a complete §<link;mhera:hazmat_chestplate#overview;Hazmat Suit> (including Rubber Boots), a fully powered §<link;mhera:nano_chestplate#overview;NanoSuit>, a fully powered §<link;mhera:quantum_chestplate#overview;QuantumSuit>, or equivalent complete addon armor sets. For continuous low-consumption stationary dispersion, use the §<link;mhera:fluid_spreader#overview;Fluid Spreader>."
+          "text": "Qualifying protective sets include a full four-piece §<link;mhera:hazmat_chestplate#overview;Hazmat Suit> (with Rubber Boots), a fully powered §<link;mhera:nano_chestplate#overview;NanoSuit>, a fully powered §<link;mhera:quantum_chestplate#overview;QuantumSuit>, or equivalent complete addon sets. For continuous stationary dispersion at lower fluid consumption, use the §<link;mhera:fluid_spreader#overview;Fluid Spreader>."
         }
       ]
     }

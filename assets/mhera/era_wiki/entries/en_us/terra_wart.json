@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 30,
   "title": "Terra Wart",
-  "summary": "Tier 4 crop harvest and seed that can be eaten at any hunger level to clear all harmful status effects while keeping beneficial buffs.",
+  "summary": "Harvest and seed of the Tier 4 Terra Wart crop; edible at any hunger level to clear all harmful effects while keeping beneficial buffs.",
   "icon": "mhera:terra_wart",
   "tags": [
     "terra wart",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:terra_wart> is harvested from Tier 4 Terra Wart crops (max age 2) and plants directly onto empty Crop Sticks. Unlike a Milk Bucket, eating Terra Wart removes only harmful status effects while leaving beneficial potions intact."
+          "text": "§<item;mhera:terra_wart> is harvested from Tier 4 Terra Wart crops (max age 2) and can be planted directly onto empty Crop Sticks. Unlike a Milk Bucket, eating Terra Wart clears only harmful status effects while keeping beneficial buffs such as Speed, Haste, Strength, and Fire Resistance."
         },
         {
           "type": "table",
@@ -35,11 +35,11 @@
             ],
             [
               "Consumption effect",
-              "Always edible; clears all harmful mob effects"
+              "Always edible even at full hunger; clears all harmful status effects"
             ],
             [
               "Composter chance",
-              "65%"
+              "65% (vanilla Composter)"
             ]
           ]
         }

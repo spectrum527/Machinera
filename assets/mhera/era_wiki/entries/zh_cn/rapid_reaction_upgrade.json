@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rapid_reaction_upgrade> 由 1 块高级电路板与 2 台电动马达，搭配 2 块导热体和 4 张铜板合成，安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 专属升级栏（上限 1 枚）。装入后界面中央会开放第 2 个可独立点击选配方的反应进度箭头，两条通道共享池内已解锁的流体槽与物品托盘。"
+          "text": "§<item;mhera:rapid_reaction_upgrade>专用于§<link;mhera:chemical_reaction_pool#overview;化学反应池>的专属升级栏（最多 1 枚），由 1 块高级电路板与 2 台电动马达，配合 2 块导热体和 4 张铜板合成。装入后界面中央会开放第 2 个可独立点击选配方的反应进度箭头，两条通道共享池内已解锁的流体槽与物品托盘。"
         },
         {
           "type": "table",

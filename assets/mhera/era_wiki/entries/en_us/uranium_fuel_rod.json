@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 10,
   "title": "Uranium fuel rods",
-  "summary": "Standard 20,000-cycle fission fuel rods in single, dual, and quad configurations, plus depleted rod recycling.",
+  "summary": "Standard 20,000-cycle fission fuel rods in single, dual, and quad variants, with Thermal Centrifuge recovery for spent rods.",
   "icon": "mhera:uranium_fuel_rod",
   "tags": [
     "nuclear",
@@ -30,11 +30,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uranium_fuel_rod>, §<item;mhera:dual_uranium_fuel_rod>, and §<item;mhera:quad_uranium_fuel_rod> are the standard fission fuel rods for the Nuclear Reactor. Every rod lasts 20,000 reactor cycles (20,000 seconds, or 5 hours 33 minutes 20 seconds of active runtime). Carrying unshielded fresh or depleted rods inflicts Radiation (200 ticks, amplifier 100) without full hazmat protection."
+          "text": "§<item;mhera:uranium_fuel_rod>, §<item;mhera:dual_uranium_fuel_rod>, and §<item;mhera:quad_uranium_fuel_rod> are the standard fission fuel rods for the Nuclear Reactor. Each rod runs for 20,000 reactor cycles (20,000 seconds, or 5 hours 33 minutes 20 seconds of active runtime). Carrying fresh or depleted rods without full hazmat protection inflicts Radiation (200 ticks, strength 100)."
         },
         {
           "type": "paragraph",
-          "text": "Let C be the internal cell count (1, 2, or 4) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor containing another fuel rod or a neutron reflector adds +1 pulse to both heat and FE; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat generation only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 5 * C * P FE/t."
+          "text": "Let C be the internal cell count (1 for single, 2 for dual, 4 for quad) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor holding an active fuel rod or a neutron reflector adds +1 pulse to both power and heat; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 20 * C * P FE/t."
         },
         {
           "type": "table",
@@ -116,7 +116,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A single §<item;mhera:uranium_fuel_rod> can also be crafted shapelessly from §<item;mhera:re_enriched_uranium> and Coal Dust. Spent rods turn into depleted uranium rods, which process in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (192 FE/t, 500 ticks, minimum heat 4,000) to yield Plutonium for MOX and RTG production."
+          "text": "A single §<item;mhera:uranium_fuel_rod> can also be crafted shapelessly from one §<item;mhera:re_enriched_uranium> and one Coal Dust. Spent rods turn into their depleted uranium equivalents, which process in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (192 FE/t, 500 ticks, minimum heat 4,000) to recover Uranium 238 and Plutonium for MOX and RTG fuel production."
         },
         {
           "type": "table",

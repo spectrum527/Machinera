@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 80,
   "title": "Radioisotope Thermoelectric Generator",
-  "summary": "One to six pellets produce 4, 8, 16, 32, 64 and 128 FE/t respectively.",
+  "summary": "Generator powered by 1 to 6 pellets, outputting 4 to 128 FE/t.",
   "icon": "mhera:rt_generator",
   "tags": [
     "rt_generator",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "One to six pellets produce 4, 8, 16, 32, 64 and 128 FE/t respectively."
+          "text": "The Radioisotope Thermoelectric Generator holds one to six pellets, producing 4, 8, 16, 32, 64, or 128 FE/t depending on how many are installed."
         },
         {
           "type": "paragraph",
-          "text": "The 80,000 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 80,000 FE internal buffer supplies both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },

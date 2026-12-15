@@ -1,5 +1,6 @@
 package com.machinera.mhera.compat;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -35,7 +36,12 @@ public final class MheraRecipeViewerApi {
         String item = itemId.trim();
         var list = CATALYSTS.computeIfAbsent(cat, ignored -> new CopyOnWriteArrayList<>());
         if (!list.contains(item)) {
-            list.add(item);
+            if (list.isEmpty())
+                ExtensionRegistration.onFailure(
+                        () -> {
+                            if (list.isEmpty()) CATALYSTS.remove(cat, list);
+                        });
+            ExtensionRegistration.append(list, item);
         }
     }
 

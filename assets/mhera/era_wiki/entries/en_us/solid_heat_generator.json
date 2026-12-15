@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solid_heat_generator> burns solid furnace fuels to supply Heat Units (HU) through its orange front heat port to an adjacent §<link;mhera:blast_furnace#overview;Blast Furnace>, §<link;mhera:fermenter#overview;Fermenter>, §<link;mhera:steam_generator#overview;Steam Boiler>, or §<link;mhera:stirling_generator#overview;Stirling Generator>."
+          "text": "The §<item;mhera:solid_heat_generator> burns solid furnace fuels to supply Heat Units (HU) through its orange square front heat port. Place that face flush against an adjacent heat consumer such as a §<link;mhera:blast_furnace#overview;Blast Furnace>, §<link;mhera:fermenter#overview;Fermenter>, §<link;mhera:steam_generator#overview;Steam Boiler>, or §<link;mhera:stirling_generator#overview;Stirling Generator>."
         },
         {
           "type": "table",
@@ -33,19 +33,19 @@
           "rows": [
             [
               "Heat output",
-              "Generates 20 HU/t while burning; delivers up to 20 HU/t out front port"
+              "Generates 20 HU/t while burning; delivers up to 20 HU/t out the front port"
             ],
             [
               "Burn duration",
-              "Furnace burn time divided by 4 (1 Coal = 400 ticks = 8,000 HU)"
+              "One quarter of vanilla furnace burn time (1 Coal burns for 400 ticks, yielding 8,000 HU)"
             ],
             [
               "Heat buffer and trigger",
-              "8,000 HU buffer; consumes a new fuel item only when buffer drops below 200 HU"
+              "8,000 HU buffer; starts a new fuel item only when the buffer drops below 200 HU"
             ],
             [
               "Byproduct",
-              "Burning vanilla Coal produces 1 §<item;mhera:ashes> in the output slot"
+              "Finishing vanilla Coal (minecraft:coal) produces 1 §<item;mhera:ashes> in the output slot"
             ]
           ]
         }
@@ -63,7 +63,7 @@
         {
           "type": "bullets",
           "items": [
-            "Rotatable across all 6 faces with a Wrench. Hoppers and item pipes can feed solid fuel and extract §<item;mhera:ashes> or empty fuel containers."
+            "A Wrench can rotate the heat port to any of the six faces. Hoppers and item pipes can insert solid fuel from the top and extract §<item;mhera:ashes> or empty fuel containers from other faces."
           ]
         }
       ]

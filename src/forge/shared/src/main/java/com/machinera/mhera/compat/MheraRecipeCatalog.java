@@ -627,13 +627,21 @@ final class MheraRecipeCatalog {
         return value + " amp";
     }
 
+    // Expand tags against this registry snapshot and ask the same resolver as the machine.
+    private static List<String> registeredFuelCandidates() {
+        return ForgeRegistries.FLUIDS.getKeys().stream().map(Object::toString).sorted().toList();
+    }
+
     private static List<MachineRecipe> semifluidGeneratorRecipes() {
         var result = new ArrayList<MachineRecipe>();
         int idx = 0;
-        for (var fuel : FluidFuelRegistry.allSemifluidFuels()) {
-            if (fuel.isTag()) continue;
+        for (var id : registeredFuelCandidates()) {
+            var fuel =
+                    FluidFuelRegistry.findSemifluid(
+                            id, tag -> WorkshopPlatform.fluidTagged(id, tag));
+            if (fuel == null) continue;
             var fluids = new ArrayList<FluidAmount>();
-            addFluidIfRegistered(fluids, fuel.idOrTag(), 1000);
+            addFluidIfRegistered(fluids, id, 1000);
             if (fluids.isEmpty()) continue;
             result.add(
                     new MachineRecipe(
@@ -650,10 +658,13 @@ final class MheraRecipeCatalog {
     private static List<MachineRecipe> fluidHeatGeneratorRecipes() {
         var result = new ArrayList<MachineRecipe>();
         int idx = 0;
-        for (var fuel : FluidFuelRegistry.allFluidHeatFuels()) {
-            if (fuel.isTag()) continue;
+        for (var id : registeredFuelCandidates()) {
+            var fuel =
+                    FluidFuelRegistry.findFluidHeat(
+                            id, tag -> WorkshopPlatform.fluidTagged(id, tag));
+            if (fuel == null) continue;
             var fluids = new ArrayList<FluidAmount>();
-            addFluidIfRegistered(fluids, fuel.idOrTag(), 1000);
+            addFluidIfRegistered(fluids, id, 1000);
             if (fluids.isEmpty()) continue;
             result.add(
                     new MachineRecipe(

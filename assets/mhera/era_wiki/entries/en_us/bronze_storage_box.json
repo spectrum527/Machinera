@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 30,
   "title": "Bronze storage box",
-  "summary": "Portable 45-slot bronze storage box with the same 5x9 single-page layout as the Iron Storage Box.",
+  "summary": "Portable 45-slot bronze storage box with the same 5x9 layout as the Iron Storage Box, suited for crafting from copper and tin when iron is scarce.",
   "icon": "mhera:bronze_storage_box",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Built from four Bronze Plates and four Bronze Casings, the §<item;mhera:bronze_storage_box> provides the same 45-slot portable inventory and one-click Sort button using copper-tin alloy instead of iron."
+          "text": "Matching the Iron Storage Box at 45 single-page slots, the §<item;mhera:bronze_storage_box> keeps portable pickup and the top-right Sort button while switching the recipe to four Bronze Plates and four Bronze Casings, making it an alternative using copper-tin alloy when iron is scarce."
         },
         {
           "type": "table",
@@ -39,15 +39,15 @@
             ],
             [
               "Portability",
-              "Pickaxe or Wrench (retains stored items)"
+              "Breaking with a pickaxe or removing with a Wrench keeps all stored items"
             ],
             [
               "Inventory sorting",
-              "Top-right Sort button merges partial stacks and sorts the entire box"
+              "Top-right Sort button merges partial stacks and sorts items by category"
             ],
             [
               "Side access panel",
-              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+              "Right-side gear panel sets each face to Full, Blocked, Input, or Output"
             ]
           ]
         },

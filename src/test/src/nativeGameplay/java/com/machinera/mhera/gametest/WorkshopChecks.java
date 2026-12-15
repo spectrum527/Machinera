@@ -3,6 +3,7 @@ package com.machinera.mhera.gametest;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.WorkshopMenu;
 import com.machinera.mhera.industrial.WorkshopNode;
+import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,12 +38,17 @@ final class WorkshopChecks {
     private static final BlockPos SCRAP = new BlockPos(28, 121, 27);
     private static final BlockPos SCRAP_HAND = new BlockPos(20, 121, 28);
     private static final BlockPos BIO_HEATER = FERMENTER.west();
+    private static final BlockPos EXTRACTOR = new BlockPos(17, 156, 17);
+    private static final BlockPos CENTRIFUGE = EXTRACTOR.east(2);
     private final FluidCellChecks fluidCells = new FluidCellChecks();
     private final CellMachineChecks cellMachines = new CellMachineChecks();
+    private final PumpSourceChecks pumpSources = new PumpSourceChecks();
     private WorkshopNode electricHeater;
     private WorkshopNode solidHeater;
     private WorkshopMenu electricHeaterMenu;
     private WorkshopMenu solidHeaterMenu;
+    private IndustrialMachine sulfurExtractor;
+    private WorkshopMenu sulfurCentrifuge;
     private int elapsed;
     private int heaterActiveTicks;
     private boolean heaterTelemetryVerified;
@@ -61,6 +67,30 @@ final class WorkshopChecks {
         var player = FakePlayerFactory.getMinecraft(world);
         fluidCells.setup(world, check);
         cellMachines.setup(world, check);
+        var sulfur = WorkshopPlatform.itemStack("minecraft:sulfur", 3);
+        if (!sulfur.isEmpty()) {
+            var potent = WorkshopPlatform.itemStack("minecraft:potent_sulfur", 1);
+            NativeGameplayFixture.place(world, player, "extractor", EXTRACTOR);
+            NativeGameplayFixture.place(world, player, "centrifuge", CENTRIFUGE);
+            sulfurExtractor = (IndustrialMachine) world.getBlockEntity(EXTRACTOR);
+            var centrifuge = (WorkshopNode) world.getBlockEntity(CENTRIFUGE);
+            sulfurCentrifuge =
+                    (WorkshopMenu) centrifuge.createMenu(3, player.getInventory(), player);
+            sulfurExtractor.receive(2400);
+            centrifuge.receive(120_000);
+            check.accept(
+                    "native-sulfur-tags-exclude-other-blocks",
+                    !sulfurExtractor.canPlaceItem(0, new ItemStack(Items.STONE))
+                            && !sulfurExtractor.canPlaceItem(0, potent)
+                            && !WorkshopPlatform.tagged(sulfur, "mhera:potent_sulfur_blocks"));
+            check.accept(
+                    "native-sulfur-inputs",
+                    NativeTransferAccess.insert(world, EXTRACTOR, Direction.UP, sulfur, false) == 3
+                            && NativeTransferAccess.insert(
+                                            world, CENTRIFUGE, Direction.UP, potent, false)
+                                    == 1);
+        }
+        pumpSources.setup(world);
         var scrapBox = NativeGameplayFixture.item("scrap_box");
         world.setBlockAndUpdate(SCRAP_HAND.below(), Blocks.STONE.defaultBlockState());
         world.setBlockAndUpdate(
@@ -301,6 +331,23 @@ final class WorkshopChecks {
         ++elapsed;
         var cellsReady = fluidCells.tick(world, check);
         var machinesReady = cellMachines.tick(world, check);
+        if (sulfurExtractor != null && elapsed == 400) {
+            check.accept(
+                    "native-three-sulfur-wait-without-spending-fe",
+                    sulfurExtractor.getItem(0).getCount() == 3
+                            && sulfurExtractor.getItem(1).isEmpty()
+                            && sulfurExtractor.energy() == 2400);
+            check.accept(
+                    "native-add-fourth-sulfur",
+                    NativeTransferAccess.insert(
+                                    world,
+                                    EXTRACTOR,
+                                    Direction.UP,
+                                    WorkshopPlatform.itemStack("minecraft:sulfur", 1),
+                                    false)
+                            == 1);
+        }
+        var pumpsReady = pumpSources.tick(world, check);
         if (elapsed == 3) {
             check.accept(
                     "native-ore-washer-dry-break",
@@ -442,6 +489,7 @@ final class WorkshopChecks {
                 || !fermentationVerified
                 || !cellsReady
                 || !machinesReady
+                || !pumpsReady
                 || steel.isEmpty()) {
             return false;
         }
@@ -451,6 +499,25 @@ final class WorkshopChecks {
                         && steel.getCount() == 1
                         && NativeTransferAccess.volume(world, FURNACE, Direction.NORTH) == 0);
         check.accept("native-steel-no-shortcut-before-4000-ticks", elapsed >= 4000);
+        if (sulfurExtractor != null) {
+            var dust = NativeGameplayFixture.item("sulfur_dust");
+            var extracted = sulfurExtractor.getItem(1);
+            check.accept(
+                    "native-four-sulfur-give-one-dust",
+                    sulfurExtractor.getItem(0).isEmpty()
+                            && extracted.is(dust)
+                            && extracted.getCount() == 1);
+            var separated = sulfurCentrifuge.getSlot(9).getItem();
+            var powder = sulfurCentrifuge.getSlot(10).getItem();
+            check.accept(
+                    "native-potent-sulfur-gives-dust-and-gunpowder",
+                    sulfurCentrifuge.getSlot(0).getItem().isEmpty()
+                            && separated.is(dust)
+                            && separated.getCount() == 1
+                            && powder.is(Items.GUNPOWDER)
+                            && powder.getCount() == 1
+                            && sulfurCentrifuge.getSlot(11).getItem().isEmpty());
+        }
         complete = true;
         return true;
     }

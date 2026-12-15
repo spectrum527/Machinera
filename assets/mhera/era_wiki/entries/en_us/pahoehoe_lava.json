@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 130,
   "title": "Pahoehoe Lava and Basalt",
-  "summary": "1,200 K volcanic fluid and underground Basalt stone; Pahoehoe Lava fuels fireboxes and cracks with Distilled Water into Superheated Steam, Obsidian, and Sulfur.",
+  "summary": "1,200 K volcanic fluid and underground Basalt stone; Pahoehoe Lava fuels Liquid Fuel Fireboxes and cracks with Distilled Water into Superheated Steam, Obsidian, and Sulfur Dust.",
   "icon": "mhera:pahoehoe_lava_cell",
   "tags": [
     "pahoehoe lava",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:pahoehoe_lava_cell> and §<item;mhera:pahoehoe_lava_bucket> carry high-viscosity 1,200 K Pahoehoe Lava (light level 10), while §<item;mhera:basalt> also generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, size 24)."
+          "text": "§<item;mhera:pahoehoe_lava_cell> and §<item;mhera:pahoehoe_lava_bucket> carry high-viscosity 1,200 K Pahoehoe Lava (light level 10). Volcanic §<item;mhera:basalt> generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, vein size 24) and works as both a building block and an Obscurator texture sample."
         },
         {
           "type": "table",
@@ -34,11 +34,11 @@
           "rows": [
             [
               "Liquid Fuel Firebox",
-              "Accepted as fuel in the §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox> for 20 HU/t"
+              "Burns in the §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox> for 20 HU/t"
             ],
             [
               "Pahoehoe cracking",
-              "200 mB Pahoehoe Lava + 200 mB Distilled Water in Chemical Reaction Pool (64 FE/t, 160 ticks) yields 400 mB Superheated Steam, 1x Obsidian, and 1x Sulfur Dust"
+              "200 mB Pahoehoe Lava and 200 mB Distilled Water in a Chemical Reaction Pool (64 FE/t, 160 ticks) yield 400 mB Superheated Steam, 1 Obsidian, and 1 Sulfur Dust"
             ],
             [
               "§<item;mhera:basalt>",

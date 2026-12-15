@@ -5,6 +5,7 @@ import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
+import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.energy.graph.EnergyGraph.Ports;
 import com.machinera.mhera.equipment.WindMeter;
 import com.machinera.mhera.logistics.FluidContents;
@@ -52,6 +53,8 @@ public final class WorkshopNode extends WorkshopSaveBase
                 MenuProvider {
     private static final int BLAST_FURNACE_WORK_HEAT = 50_000;
     private static final int BLAST_FURNACE_HEAT_CAPACITY = 100_000;
+    // Work requires heat strictly above minHeat. The hottest built-in recipes need 5,000 HU.
+    private static final int CENTRIFUGE_STANDBY_HEAT = 5_001;
     private static final Set<Face> SIDES = Set.copyOf(EnumSet.allOf(Face.class));
     final WorkshopKind kind;
     final WorkshopInventory inventory = new WorkshopInventory(this);
@@ -62,6 +65,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     final ElectrolyzerFaceRouting faceRouting = new ElectrolyzerFaceRouting();
     double energy;
     int heaterCredit;
+    int stirlingPendingTenths;
     int heat;
     int heatFuelTicks;
     boolean solidProducesAsh;
@@ -77,6 +81,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     int visualRotorMaterial;
     int visualRotorRate;
     WaterConnectivity waterConnectivity;
+    PumpSource pumpSource;
     long rotorSampleTick = Long.MIN_VALUE;
     int rotorSample;
     int rotorWearTicks;
@@ -84,6 +89,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     long kineticAt = Long.MIN_VALUE;
     String lastRecipe = "";
     private long lastServerTick = Long.MIN_VALUE;
+    private long flowDisplayUntil = Long.MIN_VALUE;
     private long generatedHeatAt = Long.MIN_VALUE;
     private int deliveredHeat;
 
@@ -350,19 +356,26 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     private boolean warmElectric(ServerLevel level, WorkshopPlans.Job job) {
-        int target = kind == WorkshopKind.INDUCTION ? 10_000 : job == null ? 0 : job.heat() + 1;
-        boolean warm = job != null || WorkshopAutomation.effectiveSignal(this, level);
-        int old = heat;
-        if (warm && heat < target && energy >= 4) {
-            energy -= 4;
+        if (energy < 4 || (job == null && !WorkshopAutomation.effectiveSignal(this, level))) {
+            if (heat > 0) {
+                heat--;
+                setChanged();
+            }
+            return false;
+        }
+        int target = 10_000;
+        if (kind == WorkshopKind.CENTRIFUGE) {
+            target = job == null ? CENTRIFUGE_STANDBY_HEAT : job.heat() + 1;
+        }
+        if (heat < target) {
             heat++;
-        } else if ((!warm || energy < 4) && heat > 0) {
-            heat--;
+        } else if (kind != WorkshopKind.CENTRIFUGE || job != null) {
+            // Only standby pays here at full heat. Running batches pay upkeep in tick().
+            return false;
         }
-        if (heat != old) {
-            setChanged();
-        }
-        return heat > old;
+        energy -= 4;
+        setChanged();
+        return true;
     }
 
     private void resetProgress() {
@@ -1035,6 +1048,13 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     void setActive(ServerLevel level, boolean active) {
+        // A valve may transfer a whole bucket on just one tick out of twenty.
+        if (kind == WorkshopKind.FLUID_REGULATOR
+                || kind == WorkshopKind.FLUID_DISTRIBUTOR
+                || kind == WorkshopKind.WEIGHTED_DISTRIBUTOR) {
+            if (active) flowDisplayUntil = level.getGameTime() + 8;
+            active = level.getGameTime() < flowDisplayUntil;
+        }
         var state = getBlockState();
         if (state.getValue(WorkshopBlock.ACTIVE) != active) {
             level.setBlockAndUpdate(getBlockPos(), state.setValue(WorkshopBlock.ACTIVE, active));
@@ -1057,6 +1077,15 @@ public final class WorkshopNode extends WorkshopSaveBase
     /** Server-sampled available rotor KU/t; zero means that the rotor is stopped. */
     public int visualRotorSpeed() {
         return kind.hasWorldRotor() ? visualRotorRate : 0;
+    }
+
+    String visualRotorItemId() {
+        var spec = RotorRegistry.byNetworkId(visualRotorType());
+        return spec == null ? "" : spec.itemId();
+    }
+
+    void acceptRotorVisual(String item, int legacyId, int speed) {
+        acceptRotorVisual(RotorRegistry.resolveVisual(item, legacyId), speed);
     }
 
     void acceptRotorVisual(int rotor, int speed) {
@@ -1144,7 +1173,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         return WorkshopAutomation.basic(this)
                 .throughput(
                         switch (kind) {
-                            case STIRLING -> 200;
+                            case STIRLING -> StirlingPhysics.MAX_FE;
                             case KINETIC -> 2048;
                             case CLASSIC_ELECTROLYZER -> 4096;
                             default -> 128;

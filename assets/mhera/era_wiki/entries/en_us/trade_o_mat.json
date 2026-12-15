@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 140,
   "title": "Trade-O-Mat",
-  "summary": "Unpowered owner-locked barter vending machine that atomically swaps customer payments into an adjacent stock container for offered goods.",
+  "summary": "Unpowered owner-locked barter vending machine that exchanges customer payments for goods stored in an adjacent container.",
   "icon": "mhera:trade_o_mat",
   "tags": [
     "trade-o-mat",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:trade_o_mat> is an unpowered automated barter terminal. The first player to open it becomes the owner and configures the Price (slot 0) and Offer (slot 1) templates; all other players see a guest interface where Price and Offer are read-only and only the Pay (slot 2) and Take (slot 3) slots can be used."
+          "text": "The §<item;mhera:trade_o_mat> is an unpowered automated barter terminal. The first player to open it becomes the owner and sets the Price and Offer template slots; other players see a customer interface where Price and Offer are locked as read-only and only the Pay and Take slots can be used."
         },
         {
           "type": "table",
@@ -35,16 +35,16 @@
               "0 FE/t (unpowered)"
             ],
             [
-              "Owner vs guest access",
-              "Owner edits Price (0) and Offer (1); customers access Pay (2) and Take (3)"
+              "Owner and customer access",
+              "Owner edits the Price and Offer template slots; customers use the Pay and Take slots"
             ],
             [
               "Stock container",
-              "Any adjacent automatable chest or Storage Box on the 6 faces"
+              "Any adjacent chest or Storage Box on the 6 faces that allows input and output"
             ],
             [
               "Status readout",
-              "Tracks total completed trades in the GUI"
+              "Displays total completed trades in the GUI"
             ]
           ]
         },
@@ -57,13 +57,13 @@
     },
     {
       "id": "operation",
-      "title": "Stock setup and atomic transactions",
+      "title": "Stock setup and safe exchange",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Place a chest or §<link;mhera:iron_storage_box#overview;Iron Storage Box> touching any face of the Trade-O-Mat (ensure Automation Access allows input and output on that side) and wall off the stock container.",
-            "Each sale is planned atomically: the Trade-O-Mat verifies that the adjacent stock holds the full Offer stack and has room for the full Price stack before moving items, so customers never lose payment when stock runs out or the cash box fills."
+            "Place a chest or §<link;mhera:iron_storage_box#overview;Iron Storage Box> against any face of the Trade-O-Mat (such as behind or beneath it) with goods for sale and free space for incoming payments, make sure side access allows input and output on that face, and wall off the stock container.",
+            "When a customer puts full payment in the Pay slot, the machine first checks that the adjacent container holds enough Offer items and has room for the full Price stack. Only when both checks pass does it transfer payment and deliver goods to the Take slot, so customers never lose payment if stock runs out or the container fills up."
           ]
         }
       ]

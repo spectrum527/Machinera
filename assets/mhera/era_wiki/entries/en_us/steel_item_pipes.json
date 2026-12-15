@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 40,
   "title": "Steel item pipes",
-  "summary": "Steel-trimmed item transport pipes in 1, 4, 16, and 64-item batch sizes with 3-tick per-block transit.",
+  "summary": "Dark grey steel item pipes in four batch sizes (1, 4, 16, and 64 items) with 3-tick per-block transit and waterlogging support.",
   "icon": "mhera:steel_item_pipe_medium",
   "tags": [
     "logistics",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Steel item pipes combine a matching Steel Fluid Pipe with a vanilla Hopper. They carry 1, 4, 16, or 64 items per batch at 3 ticks per block and use dark grey steel framing to stay visually distinct from bronze lines."
+          "text": "Each steel item pipe is crafted shapelessly from the matching Steel Fluid Pipe and a vanilla Hopper. Depending on bore size, it carries 1, 4, 16, or 64 items per batch at 3 ticks per block, with dark grey steel framing that matches steel machinery and stays easy to tell apart from bronze lines."
         },
         {
           "type": "table",
@@ -66,8 +66,8 @@
         {
           "type": "bullets",
           "items": [
-            "Interconnects directly with bronze item pipes on the same routed network and accepts both §<item;mhera:pipe_extraction_nozzle> and §<item;mhera:pipe_injection_nozzle> attachments.",
-            "Supports waterlogging and Wrench rotation; breaking a pipe drops any in-transit items and attached nozzles."
+            "Connects directly with bronze item pipes on the same shortest-path network and accepts both §<item;mhera:pipe_extraction_nozzle> and §<item;mhera:pipe_injection_nozzle> attachments.",
+            "Can be waterlogged and rotated with a Wrench; breaking a pipe drops any in-transit items along with attached nozzles."
           ]
         },
         {

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 240,
   "title": "Block Cutting Blade (Steel)",
-  "summary": "Hardness 6 rotary blade for the Block Cutting Machine that unlocks recipes up to hardness 6 without wearing out.",
+  "summary": "Mid-tier hardness 6 blade for the Block Cutting Machine that never wears out, adding Iron Block and Lapis Block plate recipes.",
   "icon": "mhera:steel_cutting_blade",
   "tags": [
     "block cutting blade (steel)",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:steel_cutting_blade> fits the blade slot of the §<link;mhera:block_cutter#overview;Block Cutting Machine> and unlocks cutting recipes requiring up to hardness 6 without losing durability."
+          "text": "Fitted into the center blade slot of a §<link;mhera:block_cutter#overview;Block Cutting Machine>, the §<item;mhera:steel_cutting_blade> covers every recipe up to hardness 6, extending the iron blade's range to Iron Blocks and Lapis Blocks without wearing out."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Unlocked cuts",
-              "All iron blade recipes plus Iron Block to 9 Iron Plates and Lapis Block to 9 Lapis Plates (hardness 5)"
+              "All iron blade recipes, plus Iron Block to 9 Iron Plates and Lapis Block to 9 Lapis Plates (hardness 5)"
             ]
           ]
         },

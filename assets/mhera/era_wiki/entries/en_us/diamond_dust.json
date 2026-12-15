@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 130,
   "title": "Gem and ender dusts",
-  "summary": "Macerated Diamond, Emerald, and Ender Pearl dusts used for Energium Dust synthesis and crop-based emerald extraction.",
+  "summary": "Macerated Diamond, Emerald, and Ender Pearl dusts used for Energium Dust crafting and crop-based emerald extraction.",
   "icon": "mhera:diamond_dust",
   "tags": [
     "diamond dust",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Diamonds, Emeralds, and Ender Pearls grind into dusts inside a §<link;mhera:macerator#overview;Macerator>. §<item;mhera:diamond_dust> is required for §<item;mhera:energium_dust>, while §<item;mhera:small_emerald_dust> can also be extracted from harvested §<item;mhera:bobs_yer_uncle_ranks_berry> crops."
+          "text": "Diamonds, Emeralds, and Ender Pearls grind into dusts in a §<link;mhera:macerator#overview;Macerator>. §<item;mhera:diamond_dust> is needed to craft §<item;mhera:energium_dust>, while §<item;mhera:small_emerald_dust> can also be extracted from harvested §<item;mhera:bobs_yer_uncle_ranks_berry> crops."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "§<item;mhera:diamond_dust> / tiny pile",
-              "Macerate Diamond or Industrial Diamond; crafts Energium Dust"
+              "Macerate Diamond or Industrial Diamond; crafts Energium Dust with Redstone Dust"
             ],
             [
               "§<item;mhera:emerald_dust> / tiny pile",
@@ -43,7 +43,7 @@
             ],
             [
               "§<item;mhera:ender_pearl_dust>",
-              "Macerate Ender Pearl"
+              "Macerate Ender Pearl; used in teleportation and advanced electronic crafting"
             ]
           ]
         },

@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -15,8 +16,10 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -81,6 +84,52 @@ final class UtilityChecks {
         return stack;
     }
 
+    private static boolean reactorTooltip(ItemStack stack, String key, int value, int max) {
+        return stack.getTooltipLines(Item.TooltipContext.EMPTY, null, TooltipFlag.NORMAL).stream()
+                .anyMatch(
+                        line ->
+                                line.getContents() instanceof TranslatableContents text
+                                        && text.getKey().equals("tooltip.mhera.reactor." + key)
+                                        && java.util.Arrays.equals(
+                                                text.getArgs(), new Object[] {value, max}));
+    }
+
+    private static void checkReactorItems(BiConsumer<String, Boolean> check) {
+        var fresh = stack("uranium_fuel_rod");
+        var rod = worn("uranium_fuel_rod", 5_000);
+        var lastCycle = worn("quad_mox_fuel_rod", 9_999);
+        check.accept(
+                "reactor-fuel-durability",
+                !fresh.isBarVisible()
+                        && reactorTooltip(fresh, "fuel", 20_000, 20_000)
+                        && rod.isBarVisible()
+                        && rod.getBarWidth() == 10
+                        && reactorTooltip(rod, "fuel", 15_000, 20_000)
+                        && lastCycle.getBarWidth() == 1
+                        && reactorTooltip(lastCycle, "fuel", 1, 10_000));
+        var vent = worn("heat_vent", 750);
+        var fullCell = worn("reactor_coolant_cell", 10_000);
+        check.accept(
+                "reactor-cooling-capacity",
+                vent.isBarVisible()
+                        && vent.getBarWidth() == 3
+                        && vent.getBarColor() != rod.getBarColor()
+                        && reactorTooltip(vent, "heat", 250, 1_000)
+                        && reactorTooltip(worn("heat_exchanger", 400), "heat", 2_100, 2_500)
+                        && fullCell.isBarVisible()
+                        && fullCell.getBarWidth() == 0
+                        && reactorTooltip(fullCell, "heat", 0, 10_000)
+                        && reactorTooltip(
+                                worn("lzh_condensator", 80_000), "heat", 20_000, 100_000));
+        check.accept(
+                "reactor-component-roles",
+                !worn("component_heat_vent", 1).isBarVisible()
+                        && !worn("iridium_neutron_reflector", 1).isBarVisible()
+                        && !stack("depleted_uranium_fuel_rod").isBarVisible()
+                        && reactorTooltip(worn("neutron_reflector", 1), "reflector", 29_999, 30_000)
+                        && reactorTooltip(worn("lithium_fuel_rod", 1), "breeder", 1, 9_999));
+    }
+
     private static void interact(
             ServerLevel world, FakePlayer player, BlockPos pos, ItemStack held) {
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + 1.5);
@@ -99,6 +148,7 @@ final class UtilityChecks {
     }
 
     void start(ServerLevel level, BiConsumer<String, Boolean> check) {
+        checkReactorItems(check);
         for (int x = -2; x <= 2; x++)
             for (int y = -2; y <= 2; y++)
                 for (int z = -2; z <= 2; z++)

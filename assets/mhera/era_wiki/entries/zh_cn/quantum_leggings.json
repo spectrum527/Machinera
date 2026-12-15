@@ -3,12 +3,12 @@
   "category": "armor_vehicles",
   "order": 160,
   "title": "量子护腿",
-  "summary": "储电 40,000,000 FE 的 4 级护腿，陆地疾跑时每刻消耗 400 FE 提供高速奔跑推进。",
+  "summary": "储电 40,000,000 FE 的量子护腿，在陆地疾跑时每刻消耗 400 FE 提供高速奔跑推进。",
   "icon": "mhera:quantum_leggings",
   "tags": [
     "量子护腿",
     "疾跑加速",
-    "4级防具"
+    "电动护甲"
   ],
   "item_bindings": [
     "mhera:quantum_leggings"
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:quantum_leggings>内置电动助跑机构，储电上限 40,000,000 FE。玩家在陆地非骑乘、非水下状态下疾跑时，护腿每刻消耗 400 FE 提高疾跑移速。"
+          "text": "§<item;mhera:quantum_leggings>内置电动助跑机构，储电上限 40,000,000 FE。玩家在陆地未骑乘且不在水下疾跑时，护腿每刻消耗 400 FE 提升奔跑速度。"
         },
         {
           "type": "table",
@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "停止疾跑、进入水下或乘坐载具时自动关闭加速推进并停止扣电。",
-            "搭配§<link;mhera:quantum_boots#overview;量子靴子>的蓄力高跳可快速跨越复杂山地。"
+            "停止疾跑、进入水下或乘坐载具时会自动关闭加速并停止耗电。",
+            "搭配§<link;mhera:quantum_boots#overview;量子靴子>的强化高跳可快速跨越复杂山地。"
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 90,
   "title": "钻石钻头",
-  "summary": "具备钻石级挖掘能力与 16.0 采掘速度的 电动钻头，容量 120,000 FE，单次耗电 320 FE。",
+  "summary": "具备钻石级挖掘权限与 16.0 采掘速度的电动钻头，容量 120,000 FE，单次耗电 320 FE。",
   "icon": "mhera:diamond_drill",
   "tags": [
     "钻石钻头",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:diamond_drill>在§<link;mhera:drill#overview;采矿钻头>基础上加装钻石钻尖，将挖掘等级提升至钻石级并将挖掘速度翻倍至 16.0，仍保持 充电兼容性。"
+          "text": "§<item;mhera:diamond_drill>在§<link;mhera:drill#overview;采矿钻头>上加装钻石钻尖，把挖掘等级提升至钻石级并将速度翻倍至 16.0，同时仍可在各类储电设备中充电。"
         },
         {
           "type": "table",
@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "满电可挖掘 375 个方块，建议搭配§<link;mhera:batpack#overview;电池背包>或§<link;mhera:advanced_batpack#overview;高级电池背包>下矿以延长续航。",
-            "可挖掘黑曜石与深层矿脉，并用于进一步合成§<link;mhera:iridium_drill#overview;铱钻头>。"
+            "内部 120,000 FE 满电可挖掘 375 个方块，下矿时搭配§<link;mhera:batpack#overview;电池背包>或§<link;mhera:advanced_batpack#overview;高级电池背包>可明显延长续航。",
+            "能够挖掘黑曜石与深层矿脉，并可继续升级合成为§<link;mhera:iridium_drill#overview;铱钻头>。"
           ]
         }
       ]

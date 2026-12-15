@@ -31,10 +31,6 @@
           ],
           "rows": [
             [
-              "Power",
-              "FE"
-            ],
-            [
               "Biogas output",
               "64 FE/t at 1 mB/t (1,000 mB = 64,000 FE)"
             ],
@@ -48,13 +44,13 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; container input/return slots and one charge slot"
+              "Outputs on all six faces; container input and return slots, plus 1 charge slot"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The 64,000 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 64,000 FE internal buffer feeds both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },
@@ -70,8 +66,8 @@
         {
           "type": "bullets",
           "items": [
-            "Fuel consumption pauses automatically whenever the 64,000 FE buffer cannot hold the next tick's output.",
-            "Accepts Biogas and Creosote through fluid pipes, hand-held buckets or cells, or the internal container input slot."
+            "Fuel consumption pauses automatically whenever the 64,000 FE buffer cannot hold the next tick's output, preventing wasted Biogas or Creosote.",
+            "Biogas and Creosote can be supplied through fluid pipes, right-clicked with buckets or cells, or emptied via the internal container input slot with empty containers returned automatically."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 180,
   "title": "Kinetic Gearbox Rotor (Bronze)",
-  "summary": "Kinetic rotor rated at 100% efficiency with 86,400 s (~24.0 h) base lifespan and a 75 MCW safe wind limit.",
+  "summary": "Bronze kinetic rotor rated at 100% efficiency, 75 MCW max safe wind, and 86,400 s (~24.0 h) base lifespan for wind and water turbines.",
   "icon": "mhera:bronze_rotor",
   "tags": [
     "kinetic gearbox rotor (bronze)",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_rotor> is assembled from four §<item;mhera:bronze_rotor_blade> pieces around a central shaft. Mounted inside a kinetic generator, it converts wind or water flow into KU/t, losing 1 durability per second under normal conditions or 4 durability per second when wind exceeds 75 MCW."
+          "text": "The §<item;mhera:bronze_rotor> mounts four §<item;mhera:bronze_rotor_blade> pieces around a §<item;mhera:bronze_shaft> and works in both Wind and Water Kinetic Generators. It operates at 100% efficiency with a 7-block wind sweep or 4-block water sweep, losing 1 durability per second up to 75 MCW and 4 durability per second above that limit."
         },
         {
           "type": "table",
@@ -80,7 +80,7 @@
         {
           "type": "recipe",
           "item": "mhera:bronze_rotor_blade",
-          "title": "Rotor blade recipe"
+          "title": "Bronze Rotor Blade recipe"
         },
         {
           "type": "recipe",

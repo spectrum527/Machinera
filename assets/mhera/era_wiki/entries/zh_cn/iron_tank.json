@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 80,
   "title": "铁质流体储存器",
-  "summary": "容量 32,000 mB 的标准被动储液罐，可进一步改装为带升级槽的流体储存器或合成流体罐扩展升级。",
+  "summary": "容量 32,000 mB 的标准被动储液罐，同时可进一步改装为带升级槽的流体储存器，或用于合成流体罐扩展升级。",
   "icon": "mhera:iron_tank",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iron_tank> 由 4 张铁板与 4 个 §<item;mhera:empty_cell> 合成，容量为 32,000 mB；同时是制作带主动升级槽的 §<link;mhera:tank#overview;流体储存器> 与化学反应池 §<link;mhera:fluid_tank_expansion_upgrade#overview;流体罐扩展升级> 的前置部件。"
+          "text": "作为标准金属储罐，§<item;mhera:iron_tank>拥有 32,000 mB 容量，由 4 张铁板与 4 个§<item;mhera:empty_cell>制成。除了直接储液，它还可用于改装带主动升级槽的§<link;mhera:tank#overview;流体储存器>，或合成化学反应池所需的§<link;mhera:fluid_tank_expansion_upgrade#overview;流体罐扩展升级>。"
         },
         {
           "type": "table",
@@ -42,11 +42,11 @@
             ],
             [
               "容器与界面交互",
-              "支持世界内右击或打开界面用流体桶、通用流体单元存取，含六面权限面板与界面倒空按钮"
+              "手持流体桶或通用流体单元直接右击方块，或在界面内操作存取；界面带有六面权限面板与倒空按钮"
             ],
             [
               "拆卸与倒空",
-              "拆卸或破坏后会保留内部流体到储罐物品上，重新放置即可还原；除界面倒空按钮外，将含液储罐单独放入工作台合成也可倒空并获得对应空储罐"
+              "拆卸或破坏时内部流体会保留在储罐物品上，重新放置即可还原；除界面倒空按钮外，将含液储罐单独放入工作台合成也能倒空并回收空储罐"
             ]
           ]
         },

@@ -31,7 +31,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -90,7 +90,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Sawing logs yields 6 planks instead of 4, and slicing storage blocks produces 9 plates in a single cycle, which suits bulk §<item;mhera:steel_plate> and §<item;mhera:obsidian_plate> production with the Diamond blade."
+          "text": "Sawing logs yields 6 planks instead of 4 (50% more), and slicing metal blocks or obsidian yields 9 plates in one cycle instead of pressing 9 individual ingots. Paired with Overclocker upgrades and the Diamond blade, this suits bulk §<item;mhera:steel_plate> and §<item;mhera:obsidian_plate> production."
         }
       ]
     }

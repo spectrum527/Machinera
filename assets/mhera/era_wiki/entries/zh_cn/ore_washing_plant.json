@@ -100,9 +100,9 @@
         {
           "type": "bullets",
           "items": [
-            "铜、铁、金、锡、银粉碎矿石洗选后各产出 1 份对应纯净粉碎矿石、2 份本金属小撮粉与 1 份§<item;mhera:stone_dust>（9 份小撮粉可在压缩机压成 1 份完整粉，使单份粗矿总产率提升至约 2.44 锭）。",
-            "§<item;mhera:crushed_lead>洗选副产 3 份§<item;mhera:small_sulfur_dust>；§<item;mhera:crushed_uranium>洗选产出§<item;mhera:purified_uranium>与 2 份§<item;mhera:small_lead_dust>，送入热能离心机后比未洗选矿石多出 2 份§<item;mhera:uranium_238>。",
-            "可通过流体管道直接注水，也可在紧邻§<link;mhera:pump#overview;泵>或储罐时安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>自动补水；洗选沙砾同样消耗 100 mB 水并产出 1 份§<item;mhera:stone_dust>。"
+            "铜、铁和金以及锡、银的粉碎矿石洗选后，各产出 1 份对应纯净粉碎矿石、2 份同种金属小撮粉与 1 份§<item;mhera:stone_dust>（9 份小撮粉可在压缩机压成 1 份完整粉，使单份粗矿总产率提高到约 2.44 枚金属锭）。",
+            "§<item;mhera:crushed_lead>洗选产出§<item;mhera:purified_lead>与 3 份§<item;mhera:small_sulfur_dust>；§<item;mhera:crushed_uranium>洗选产出§<item;mhera:purified_uranium>与 2 份§<item;mhera:small_lead_dust>，送入热能离心机后比未洗选矿石多出 2 份§<item;mhera:uranium_238>。",
+            "可通过流体管道直接注水，也可在紧邻§<link;mhera:pump#overview;泵>或储罐时安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>自动补水，或在盛水容器槽放入水桶与水单元补水；洗选沙砾同样消耗 100 mB 水并产出 1 份§<item;mhera:stone_dust>。"
           ]
         }
       ]

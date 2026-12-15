@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 134,
   "title": "High-Pressure Flamethrower",
-  "summary": "4,000 mB pressurized handheld flame weapon fueled via a Canning Machine with Hydrogen, Biogas, Creosote, or Ecolera Natural Gas / Water Gas; never ignites blocks.",
+  "summary": "Pressurized handheld flame weapon with a 4,000 mB tank fueled via a Canning Machine with Hydrogen, Biogas, Creosote, or Ecolera Natural Gas and Water Gas; never ignites blocks.",
   "icon": "mhera:high_pressure_flamethrower",
   "tags": [
     "high-pressure flamethrower",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:high_pressure_flamethrower> is a pressurized flame weapon unlocked during chemical processing. Fill its 4,000 mB tank in a §<link;mhera:canner#overview;Canning Machine> with any registered flammable fluid, then hold Right-Click to project a continuous flame cone that burns and ignites targets ahead without igniting blocks or harming the user or tamed pets."
+          "text": "The §<item;mhera:high_pressure_flamethrower> is a pressurized flame weapon unlocked during chemical processing. Fill its 4,000 mB tank in a §<link;mhera:canner#overview;Canning Machine> with a compatible flammable fluid, then hold Right-Click to project a continuous flame cone that burns and ignites unobstructed targets ahead without igniting blocks or harming the user or tamed pets."
         },
         {
           "type": "table",
@@ -38,15 +38,15 @@
             ],
             [
               "Damage cadence",
-              "Applies cone-area fire damage and ignition every 4 ticks with line-of-sight checks"
+              "Deals cone-area fire damage and ignition every 4 ticks with line-of-sight checks"
             ],
             [
               "Safety",
-              "Never sets blocks on fire or breaks terrain; skips caster and tamed pets"
+              "Never ignites or breaks blocks, and does not harm the user or tamed pets"
             ],
             [
               "Extensibility",
-              "Public PortableSprayRegistry API supports addon flammable fuels"
+              "Addon mods can register additional flammable fuels through the PortableSprayRegistry API"
             ]
           ]
         },

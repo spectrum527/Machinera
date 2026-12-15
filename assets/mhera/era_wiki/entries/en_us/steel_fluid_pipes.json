@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 20,
   "title": "Steel fluid pipes",
-  "summary": "High-capacity fluid pipe series with double the buffer and flow rate of bronze pipes, up to 480 mB/t.",
+  "summary": "High-flow industrial fluid pipes with double the buffer capacity and per-tick transfer rate of matching bronze pipes, up to 480 mB/t.",
   "icon": "mhera:steel_fluid_pipe_medium",
   "tags": [
     "logistics",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Steel fluid pipes double both the internal capacity and per-tick throughput of matching bronze bores, fitting fluid-reactor coolant loops, steam turbine headers, and condenser return lines."
+          "text": "Crafted from Steel Casings or Steel Plates, steel fluid pipes double both the buffer capacity and per-tick throughput of matching bronze sizes. They are suited for fluid-reactor coolant loops, superheated steam and turbine headers, and shared condenser return lines."
         },
         {
           "type": "table",
@@ -87,7 +87,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the host pipe's native transfer budget, fitting an extraction nozzle onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, outperforming the fixed 128 mB/t limit of a 128 mB/t Pump Attachment. Steel fluid pipes can connect to bronze fluid pipes, toggle side valves with a Wrench, and be waterlogged."
+          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the pipe's own transfer rate, fitting one onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, which exceeds the 128 mB/t limit of the Pump Attachment (128 mB/t). Steel fluid pipes also connect directly to bronze fluid pipes, toggle side valves with a Wrench, and can be waterlogged."
         }
       ]
     }

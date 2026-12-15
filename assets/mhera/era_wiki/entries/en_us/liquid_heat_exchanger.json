@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:liquid_heat_exchanger> extracts thermal energy from fluid-mode §<link;mhera:nuclear_reactor#overview;Nuclear Reactor> §<link;mhera:hot_coolant#overview;Hot Coolant>, returning cold §<link;mhera:coolant#overview;Coolant> and delivering up to 100 HU/t out its front heat port with no internal conductor items needed."
+          "text": "The §<item;mhera:liquid_heat_exchanger> extracts thermal energy from fluid-mode §<link;mhera:nuclear_reactor#overview;Nuclear Reactor> §<link;mhera:hot_coolant#overview;Hot Coolant>, returning cold §<link;mhera:coolant#overview;Coolant> and supplying up to 100 HU/t through its front heat port to an adjacent Steam Boiler or Stirling Generator with no internal conductor items needed."
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ],
             [
               "Peak throughput",
-              "Up to 10 mB/t Hot Coolant for 100 HU/t"
+              "Up to 10 mB/t Hot Coolant for up to 100 HU/t"
             ],
             [
               "Internal tanks",
@@ -46,7 +46,7 @@
             ],
             [
               "Auto-eject face",
-              "Rear face (opposite front heat port) pushes up to 1,000 mB/t of cold Coolant"
+              "Rear face (opposite the front heat port) pushes up to 1,000 mB/t of cold Coolant"
             ]
           ]
         }
@@ -64,7 +64,7 @@
         {
           "type": "bullets",
           "items": [
-            "Hot Coolant is converted only while the adjacent front machine draws HU and the 2,000 mB cold Coolant outlet has room. Pipe cold Coolant from the rear face back to a §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> so the reactor never starves for coolant."
+            "Hot Coolant is converted only while the adjacent front machine draws HU and the 2,000 mB cold Coolant outlet tank has room. Keep the cold Coolant line from the rear face back to a §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> clear so the outlet never backs up and starves the reactor."
           ]
         }
       ]

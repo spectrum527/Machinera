@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a Lever and four Tin Plates (or four Dense Tin Plates for 9 upgrades), a single §<item;mhera:redstone_inverter_upgrade> flips how supported machines interpret neighbor redstone power."
+          "text": "A single §<item;mhera:redstone_inverter_upgrade>, crafted from a Lever and four Tin Plates (or four Dense Tin Plates for 9 upgrades), flips how supported machines respond to external redstone power."
         },
         {
           "type": "table",
@@ -41,9 +41,9 @@
               "Maintains pre-heat automatically with no signal; pauses pre-heat on redstone"
             ],
             [
-              "Advanced Miner (slot 9)",
-              "Mines when unpowered; pauses on redstone",
-              "Mines only while receiving a redstone signal"
+              "Advanced Miner (dedicated upgrade slot)",
+              "Mines when unpowered; pauses on a redstone signal",
+              "Mines only while receiving a redstone signal; pauses when unpowered"
             ]
           ]
         },

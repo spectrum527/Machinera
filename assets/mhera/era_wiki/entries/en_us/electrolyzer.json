@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electrolyzer> is a industrial fluid electrolysis machine, separate from the reversible §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>. It splits Water at an exact 2:1 ratio into §<link;mhera:hydrogen#overview;Hydrogen> and §<link;mhera:oxygen#overview;Oxygen>, and performs chlor-alkali electrolysis of §<link;mhera:brine#overview;Brine> into §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
+          "text": "The §<item;mhera:electrolyzer> is an industrial fluid electrolysis machine, separate from the reversible §<link;mhera:classic_electrolyzer#overview;Electrolytic Storage Unit>. It splits Water at an exact 2:1 ratio into §<link;mhera:hydrogen#overview;Hydrogen> and §<link;mhera:oxygen#overview;Oxygen>, and performs chlor-alkali electrolysis of §<link;mhera:brine#overview;Brine> into §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, §<link;mhera:chlorine#overview;Chlorine>, and §<link;mhera:hydrogen#overview;Hydrogen>."
         },
         {
           "type": "table",
@@ -55,7 +55,7 @@
             ],
             [
               "Default 6-face routing",
-              "Down=Product 1, Up=Product 2, Back=Product 3 (auto-push ON); Left/Right/Front=Input"
+              "Bottom: Product 1, Top: Product 2, Back: Product 3 (auto-push enabled); Left, Right, and Front: Input"
             ]
           ]
         },
@@ -73,9 +73,9 @@
         {
           "type": "bullets",
           "items": [
-            "The central lower routing deck exposes all six relative block faces (U/D/L/R/F/B) plus a Reset button. Left- or right-click any face to cycle its role (Input, Product 1, Product 2, Product 3, Any Output, or Disabled); Shift-click an output face to toggle automatic pushing (cyan LED dot indicates active auto-push).",
+            "The lower-center routing panel exposes all six relative block faces (Up, Down, Left, Right, Front, and Back) plus a Reset button. Left- or right-click any face to cycle its role (Input, Product 1, Product 2, Product 3, Any Output, or Disabled); Shift-click an output face to toggle automatic pushing (a cyan indicator dot shows active auto-push).",
             "Each of the four tanks sits directly above its own container slot pair: insert full cells or buckets under the Input tank to drain into the machine (empties return below), and insert empty cells or buckets under Product 1 to 3 to bottle products automatically.",
-            "You can also left-click any tank directly in the GUI with a held cell/bucket to fill or drain it, or Shift-right-click a tank to void its contents.",
+            "You can also left-click any tank directly in the interface with a held cell or bucket to fill or drain it, or Shift-right-click a tank to void its contents.",
             "The four right-hand upgrade slots accept standard Machinera upgrades, so you can speed up electrolysis with Overclocker Upgrades and raise input throughput with I/O and Energy Storage Upgrades."
           ]
         }
@@ -97,19 +97,19 @@
             [
               "Water electrolysis (2:1)",
               "40 mB Water",
-              "P1: 40 mB §<item;mhera:hydrogen> + P2: 20 mB §<item;mhera:oxygen>",
+              "Product 1: 40 mB §<item;mhera:hydrogen> + Product 2: 20 mB §<item;mhera:oxygen>",
               "200 ticks, 128 FE/t"
             ],
             [
               "Chlor-alkali brine electrolysis (2:1:1)",
               "200 mB §<item;mhera:brine>",
-              "P1: 200 mB §<item;mhera:sodium_hydroxide> + P2: 100 mB §<item;mhera:chlorine> + P3: 100 mB §<item;mhera:hydrogen>",
+              "Product 1: 200 mB §<item;mhera:sodium_hydroxide> + Product 2: 100 mB §<item;mhera:chlorine> + Product 3: 100 mB §<item;mhera:hydrogen>",
               "200 ticks, 128 FE/t"
             ],
             [
               "Organic mana electrolysis (active with Advera)",
               "200 mB Organic Mana",
-              "P1: 80 mB Inorganic Mana + P2: 100 mB §<item;mhera:hydrogen> + P3: 50 mB §<item;mhera:oxygen>",
+              "Product 1: 80 mB Inorganic Mana + Product 2: 100 mB §<item;mhera:hydrogen> + Product 3: 50 mB §<item;mhera:oxygen>",
               "200 ticks, 128 FE/t"
             ]
           ]

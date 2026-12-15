@@ -3,7 +3,7 @@
   "category": "overview",
   "order": 10,
   "title": "Power grid basics and starter progression",
-  "summary": "Harvest rubber, build a generator and wire your first workshop to the FE grid.",
+  "summary": "Harvest rubber, build a generator, and wire your first workshop to the FE grid.",
   "icon": "mhera:wrench",
   "tags": [
     "getting_started",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "FE measures energy and FE/t measures the amount transferred per tick. Machines can connect directly to generators. Cable length does not reduce delivery."
+          "text": "FE measures stored energy, and FE/t measures how much energy moves per tick. Generators can connect directly to machines, and cable length does not cause energy loss."
         },
         {
           "type": "table",
@@ -59,11 +59,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Two independent copper lines can carry 1,024 FE/t combined. One shared copper segment limits the total to 512 FE/t. Insulate exposed live wires with rubber or construction foam to prevent shocks."
+          "text": "Separate cable runs track their limits independently, so two parallel copper lines can carry 1,024 FE/t combined, while a single shared copper segment caps the total at 512 FE/t. Bare cables can shock nearby entities whenever current flows, so insulate them with rubber or coat them with construction foam."
         },
         {
           "type": "paragraph",
-          "text": "One §<link;mhera:generator#overview;Generator> produces 40 FE/t. A macerator, extractor, compressor and electric furnace together use 36 FE/t. Check delivery with an §<link;mhera:meter#overview;Energy Meter>."
+          "text": "One §<link;mhera:generator#overview;Generator> produces 40 FE/t, enough to run a macerator, extractor, compressor, and electric furnace at the same time (36 FE/t combined). Check live flow on any line with an §<link;mhera:meter#overview;Energy Meter>."
         }
       ]
     },
@@ -73,14 +73,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Rubber Trees grow in forests and jungles, recognizable by their narrow leaf spire and orange resin spots along the trunk. Right-click an active resin spot with a §<link;mhera:treetap#overview;Treetap> to collect §<item;mhera:resin>. Smelting Sticky Resin in a furnace gives §<item;mhera:rubber> at a 1:1 ratio, while processing it in an §<link;mhera:extractor#overview;Extractor> yields 3 Rubber per resin."
+          "text": "Rubber Trees grow in forests and jungles. You can spot them by their narrow leaf spire and orange resin spots on the trunk. Right-click an active resin spot with a §<link;mhera:treetap#overview;Treetap> to collect §<item;mhera:resin>. Smelting Sticky Resin in a furnace produces §<item;mhera:rubber> at a 1:1 ratio, while an §<link;mhera:extractor#overview;Extractor> yields 3 Rubber per resin."
         },
         {
           "type": "bullets",
           "items": [
-            "§<link;mhera:forge_hammer#overview;Forge Hammer>: flattens 1 metal ingot into 1 plate or 1 plate into 2 item casings in a crafting grid at 1 durability per craft.",
-            "§<link;mhera:cutter#overview;Cutter>: snips 1 Tin Plate into 3 Tin Cables or 1 Copper Plate into 2 Copper Cables. Combine bare cables shapelessly with Rubber to insulate them against electric shock.",
-            "§<link;mhera:wrench#overview;Wrench>: holding a Wrench highlights interactive zones on machines. Right-click the red center square to dismantle the machine intact, or right-click a blue edge strip to rotate its facing. Mining a machine with a pickaxe drops only a §<item;mhera:machine>."
+            "Use a §<link;mhera:forge_hammer#overview;Forge Hammer> in a crafting grid to flatten 1 metal ingot into 1 plate or 1 plate into 2 item casings, spending 1 durability per craft.",
+            "Use a §<link;mhera:cutter#overview;Cutter> to cut 1 Tin Plate into 3 Tin Cables or 1 Copper Plate into 2 Copper Cables, then combine bare cables shapelessly with Rubber to insulate them against electric shock.",
+            "Aiming at a machine with a §<link;mhera:wrench#overview;Wrench> shows its interactive zones. Right-click the red center square to dismantle the machine intact, or right-click a blue edge strip to rotate it; mining a machine with a pickaxe drops only a §<item;mhera:machine>."
           ]
         }
       ]
@@ -93,9 +93,9 @@
           "type": "bullets",
           "items": [
             "Mine iron, copper, and tin, tap Rubber Trees, craft a Forge Hammer and Cutter, then build an §<item;mhera:re_battery>, an §<link;mhera:iron_furnace#overview;Iron Furnace>, and your first §<link;mhera:generator#overview;Generator>.",
-            "Wire the Generator through §<link;mhera:copper_cable#overview;Insulated Copper Cable> into an §<link;mhera:batbox#overview;LV Storage Unit>, then power a §<link;mhera:macerator#overview;Macerator> for double ore crushing and an §<link;mhera:extractor#overview;Extractor> for triple rubber yield.",
-            "Mix crushed copper and tin into Bronze Dust, craft a Wrench, and add an §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:compressor#overview;Compressor>, and §<link;mhera:metal_former#overview;Metal Former> to replace manual plate and cable crafting.",
-            "Scale power with a §<link;mhera:geo_generator#overview;Geothermal Generator> or §<link;mhera:kinetic_generator#overview;Kinetic Generator>, automate routing with §<link;mhera:bronze_item_pipes#overview;item pipes> and §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrades>, and advance toward §<link;mhera:nuclear_reactor#overview;nuclear reactors> and §<link;mhera:matter_generator#overview;UU-Matter production>."
+            "Connect the Generator with §<link;mhera:copper_cable#overview;Insulated Copper Cable> to an §<link;mhera:batbox#overview;LV Storage Unit> to buffer power, then wire a §<link;mhera:macerator#overview;Macerator> (2 crushed ore per raw ore) and an §<link;mhera:extractor#overview;Extractor> for triple rubber yield.",
+            "Mix copper and tin dust to smelt Bronze Ingots, craft a Wrench early, and add an §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:compressor#overview;Compressor>, and §<link;mhera:metal_former#overview;Metal Former> to replace hand-crafting plates and cables.",
+            "Expand power with a §<link;mhera:geo_generator#overview;Geothermal Generator> or §<link;mhera:kinetic_generator#overview;Kinetic Generator>, automate production with §<link;mhera:bronze_item_pipes#overview;item pipes> and §<link;mhera:overclocker_upgrade#overview;Overclocker Upgrades>, and later work toward §<link;mhera:nuclear_reactor#overview;nuclear reactors> and §<link;mhera:matter_generator#overview;UU-Matter production>."
           ]
         }
       ]

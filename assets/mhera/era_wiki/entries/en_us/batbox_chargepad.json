@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 50,
   "title": "LV Charge Pad",
-  "summary": "Stores 160,000 FE. Input and output are each capped at 128 FE/t across the device.",
+  "summary": "Charge pad storing 160,000 FE with 128 FE/t input and output caps; stand on top to recharge equipment directly.",
   "icon": "mhera:batbox_chargepad",
   "tags": [
     "batbox_chargepad",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:wrench#overview;Wrench> to orient the dotted output face. The five inputs share 128 FE/t and can connect to any FE source."
+          "text": "The dotted face is the energy output and can be turned with a §<link;mhera:wrench#overview;Wrench>. The other five faces act as inputs sharing a combined 128 FE/t limit and accept power directly from any FE source."
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
             ],
             [
               "Time to fill",
-              "1,250 tick"
+              "1,250 ticks"
             ],
             [
               "Retained on removal",
@@ -51,7 +51,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Stand on the pad to charge equipment. Players, equipment and grid output share one transfer allowance."
+          "text": "Stand on top of the charge pad to recharge carried equipment directly. Multiple players, multiple items, and grid output all draw from the same 128 FE/t output allowance."
         }
       ]
     },
@@ -66,11 +66,11 @@
         },
         {
           "type": "paragraph",
-          "text": "A comparator reports the fill level from 0 to 15. Redstone thresholds use the rated output."
+          "text": "A redstone comparator reads the stored energy ratio as a signal from 0 to 15, while the built-in redstone modes determine their empty and full margins from the unit's rated output."
         },
         {
           "type": "paragraph",
-          "text": "The seven modes follow the §<link;mhera:batbox#overview;LV Storage Unit>. The thresholds use one tick of rated output (128 FE) or twenty ticks (2,560 FE)."
+          "text": "The seven redstone modes follow the §<link;mhera:batbox#overview;LV Storage Unit>, with thresholds scaled to one tick (128 FE) and twenty ticks (2,560 FE) of this unit's rated output."
         }
       ]
     }

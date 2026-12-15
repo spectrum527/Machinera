@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:water_generator> is an early generator with two operating modes: consuming filled water containers at 4 FE/t, or passively harvesting energy from water blocks in its immediate 3x3x3 neighborhood."
+          "text": "The §<item;mhera:water_generator> is an early generator with two operating modes: consuming filled water containers at 4 FE/t, or passively generating power from water blocks in its immediate 3x3x3 area."
         },
         {
           "type": "table",
@@ -31,26 +31,26 @@
           ],
           "rows": [
             [
-              "Power and storage",
-              "FE, 16 FE internal buffer"
+              "Internal buffer",
+              "16 FE"
             ],
             [
               "Container mode",
-              "1 Water Bucket or Water Cell runs for 500 ticks at 4 FE/t (2,000 FE) and returns the empty container"
+              "Each 1,000 mB Water Bucket or Water Cell runs for 500 ticks at 4 FE/t (2,000 FE total) and returns the empty container"
             ],
             [
               "Passive water mode",
-              "Scans 3x3x3 area every 64 ticks; adds 0.04 FE/t per water block (up to 1 FE/t with 25 water blocks and 1 cable)"
+              "Scans a 3x3x3 area every 64 ticks; adds 0.04 FE/t per water block (up to 1.04 FE/t for 26 water blocks, or 1 FE/t with 25 water blocks and 1 cable)"
             ],
             [
               "Inventory slots",
-              "1 water container input, 1 empty container output, one charge slot"
+              "1 water container input slot, 1 empty container return slot, and 1 charge slot"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The 16 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 16 FE internal buffer supplies both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },
@@ -66,8 +66,8 @@
         {
           "type": "bullets",
           "items": [
-            "Passive mode accumulates fractional FE each tick and emits whole FE integers as they cross 1.0.",
-            "For large-scale hydro power in natural rivers or oceans, build a rotor-equipped §<link;mhera:water_kinetic_generator#overview;Water Turbine> coupled to a §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
+            "Passive mode accumulates fractional FE each tick and deposits whole FE into the buffer once it reaches 1.0.",
+            "Near natural rivers or oceans, switching to a rotor-equipped §<link;mhera:water_kinetic_generator#overview;Water Turbine> coupled to a §<link;mhera:kinetic_generator#overview;Kinetic Generator> yields dozens of times more power."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 110,
   "title": "沼气",
-  "summary": "由生物质发酵或催化裂解产出的洁净燃气，可用于半流质发电机与流体加热机，也可供燃气喷气背包和高压火焰喷射器使用。",
+  "summary": "由生物质发酵或催化裂解制得的洁净燃气，可用于半流质发电机与流体加热机，也能供给喷气背包和高压火焰喷射器。",
   "icon": "mhera:biogas_cell",
   "tags": [
     "沼气",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "由生物质在发酵机热解（1:20 膨胀）或在化学反应池经蒸汽与氧气催化裂解产出的洁净可燃气体。"
+          "text": "沼气是一种洁净可燃气体，可由生物质在§<link;mhera:fermenter#overview;发酵机>中热解（按 1:20 体积膨胀），或在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中经蒸汽与氧气催化裂解制得。"
         },
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中每 mB 发电 64 FE（1,000 mB 共 64,000 FE），在§<link;mhera:fluid_heat_generator#overview;流体加热机>中提供最高 40 HU/t 出力，同时是燃气§<link;mhera:jetpack#overview;喷气背包>的唯一指定飞行燃料；也可灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（12 mB/t，7.0 格射程，5.0 火焰伤害）。"
+          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中，每 mB 沼气可发电 64 FE（每桶 1,000 mB 共 64,000 FE）；在§<link;mhera:fluid_heat_generator#overview;流体加热机>中最高提供 40 HU/t 热量。它也是燃气§<link;mhera:jetpack#overview;喷气背包>唯一支持的飞行燃料，并可灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>喷射火焰（12 mB/t，7.0 格射程，5.0 火焰伤害）。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:biogas_cell>、§<item;mhera:biogas_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "300 K / 3,000"
             ],
             [

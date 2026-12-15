@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 90,
   "title": "Charging Lapotron Crystal",
-  "summary": "Auto-feeding power cell holding 160,000,000 FE (131,072 FE/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-charging crystal holding 160,000,000 FE (131,072 FE/t) that tops up hotbar and offhand tools without taking the chest slot.",
   "icon": "mhera:charging_lapotron_crystal",
   "tags": [
     "charging lapotron crystal",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:charging_lapotron_crystal> combines four §<item;mhera:lapotron_crystal> units into a 160,000,000 FE portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 131,072 FE/t each tick to compatible powered tools on the hotbar and offhand."
+          "text": "The §<item;mhera:charging_lapotron_crystal> merges four §<item;mhera:lapotron_crystal> units into a 160,000,000 FE charger capable of 131,072 FE/t. When held on the hotbar or in the offhand, it recharges compatible tools in those slots every tick while leaving the chest slot open."
         },
         {
           "type": "table",
@@ -57,8 +57,8 @@
         {
           "type": "bullets",
           "items": [
-            "Active only when sitting in hotbar slots 0 to 8 or the offhand; storing it in the upper inventory pauses automatic transfer.",
-            "Charges non-provider FE tools while leaving your chest armor slot free for protective armor or a jetpack."
+            "Active only while on the hotbar or in the offhand; moving it into the main inventory pauses automatic transfer.",
+            "Charges powered tools (such as drills, chainsaws, scanners, the Mining Laser, and the Nano Saber) while skipping other batteries and packs, leaving the chest armor slot free for armor or a jetpack."
           ]
         }
       ]

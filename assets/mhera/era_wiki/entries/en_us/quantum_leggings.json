@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 160,
   "title": "QuantumSuit Leggings",
-  "summary": "electric leggings storing 40,000,000 FE that spend 400 FE/t while sprinting on land for high-speed travel.",
+  "summary": "Electric leggings storing 40,000,000 FE that spend 400 FE/t while sprinting on land for high-speed travel.",
   "icon": "mhera:quantum_leggings",
   "tags": [
     "quantumsuit leggings",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:quantum_leggings> store 40,000,000 FE at and accelerate ground sprinting. While the wearer sprints on land (not mounted and not underwater), the leggings spend 400 FE/t to boost movement speed."
+          "text": "§<item;mhera:quantum_leggings> store 40,000,000 FE and power ground sprinting. While the wearer sprints on land (not mounted and not underwater), the leggings spend 400 FE/t to boost running speed."
         },
         {
           "type": "table",
@@ -64,8 +64,8 @@
         {
           "type": "bullets",
           "items": [
-            "Boost disengages automatically when walking normally, swimming underwater, or riding a vehicle.",
-            "Pairs naturally with §<link;mhera:quantum_boots#overview;QuantumSuit Boots> jump boost across rough terrain."
+            "Sprint boost turns off automatically when walking normally, swimming underwater, or riding a vehicle.",
+            "Pairs well with §<link;mhera:quantum_boots#overview;QuantumSuit Boots> boosted jumps across rough terrain."
           ]
         }
       ]

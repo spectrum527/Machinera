@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 230,
   "title": "青铜镐",
-  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "summary": "用青铜锭锻造的铁级采矿镐，耐久 350 点（比原版铁镐高 40%），挖掘速度 6.0。",
   "icon": "mhera:bronze_pickaxe",
   "tags": [
     "青铜镐",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:bronze_pickaxe>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于挖掘锡矿、铅矿与铀矿等原石矿脉。"
+          "text": "§<item;mhera:bronze_pickaxe>由§<item;mhera:bronze_ingot>与木棍制成，挖掘等级与速度（6.0）均与原版铁镐一致，耐久提升至 350 点，适合开采锡矿与铅矿，以及铁矿和铀矿。"
         },
         {
           "type": "table",
@@ -43,7 +43,7 @@
             ],
             [
               "主手攻击伤害",
-              "4 点（+1 修正 + 2 材质加成 + 1 基础）"
+              "4 点（攻速 1.2 次每秒）"
             ],
             [
               "铁砧修复材料",

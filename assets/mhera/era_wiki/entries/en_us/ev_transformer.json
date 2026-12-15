@@ -3,7 +3,7 @@
   "category": "transformers",
   "order": 40,
   "title": "Power Splitter and Merger IV",
-  "summary": "The main face carries 40,960 FE/t. All five branches can each carry 8,192 FE/t at once.",
+  "summary": "Carries up to 40,960 FE/t on its main face and 8,192 FE/t on each of the five branch faces, all able to run at full load together.",
   "icon": "mhera:ev_transformer",
   "tags": [
     "ev_transformer",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The five-dot face is the main face. Turn it with a §<link;mhera:wrench#overview;Wrench>. Splitting sends FE from that face to the branches. Merging reverses the flow."
+          "text": "The face marked with five dots is the main face, which can be rotated with a §<link;mhera:wrench#overview;Wrench>. Splitting sends FE from the main face out to the five branches, while merging gathers power from the branches back into the main face."
         },
         {
           "type": "table",
@@ -32,22 +32,22 @@
           ],
           "rows": [
             [
-              "Main face",
+              "Main face limit",
               "40,960 FE/t"
             ],
             [
-              "Each branch",
+              "Each branch limit",
               "8,192 FE/t"
             ],
             [
-              "Buffer",
+              "Internal buffer",
               "163,840 FE"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "A single active branch still receives at most 8,192 FE/t. Active branches share available FE evenly, taking turns for any remainder."
+          "text": "Even if only one branch draws power in split mode, it still caps at 8,192 FE/t. Multiple active branches split available FE evenly, taking turns for any indivisible remainder."
         }
       ]
     },
@@ -63,9 +63,9 @@
         {
           "type": "bullets",
           "items": [
-            "Mode 0 splits without redstone and merges with redstone.",
-            "Mode 1 always splits. Mode 2 always merges.",
-            "Changing modes preserves stored FE. Item and fluid settings do not change the direction of energy flow."
+            "Mode 0 follows redstone: it splits without a signal and merges when powered by redstone.",
+            "Mode 1 stays in split mode, and Mode 2 stays in merge mode.",
+            "Switching modes keeps all stored FE in the buffer, and item or fluid side settings do not change the direction of energy flow."
           ]
         }
       ]

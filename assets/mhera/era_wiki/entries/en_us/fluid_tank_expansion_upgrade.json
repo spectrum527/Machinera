@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and removal safety lock",
+      "title": "Overview and removal lock",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an §<item;mhera:iron_tank>, five Tin Plates, two Empty Cells, and an Electronic Circuit, the §<item;mhera:fluid_tank_expansion_upgrade> installs into the dedicated upgrade bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). It unlocks the third 8,000 mB input tank and third 8,000 mB output tank required for three-fluid reactions such as catalytic biogas cracking."
+          "text": "The §<item;mhera:fluid_tank_expansion_upgrade> is crafted from an §<item;mhera:iron_tank>, five Tin Plates, two empty Basic Fluid Cells, and an Electronic Circuit, and fits into the dedicated upgrade slot of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (maximum 1). Installing it unlocks the third 8,000 mB input tank and third 8,000 mB output tank required for three-fluid recipes such as catalytic biogas cracking."
         },
         {
           "type": "table",
@@ -42,8 +42,8 @@
               "Expands fluid input and output bays from 2 tanks each to 3 tanks each (8,000 mB/tank)"
             ],
             [
-              "Removal interlock",
-              "Both the 3rd input tank and 3rd output tank must be empty before removing the upgrade"
+              "Removal lock",
+              "Both the 3rd input tank and 3rd output tank must be emptied first (Shift+right-click a tank in the menu to clear it) before removing the upgrade"
             ]
           ]
         },

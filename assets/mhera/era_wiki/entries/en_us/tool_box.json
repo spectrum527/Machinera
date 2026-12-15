@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 220,
   "title": "Tool Box",
-  "summary": "Handheld 9-slot organizer that stores unstackable tools, meters, blades, and blueprints.",
+  "summary": "Handheld 9-slot organizer for unstackable tools, meters, blades, and blueprints.",
   "icon": "mhera:tool_box",
   "tags": [
     "tool box",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:tool_box> is a portable 9-slot container for carrying industrial hand tools. Right-clicking with it in hand opens a single-row inventory that accepts items whose maximum stack size is 1."
+          "text": "The §<item;mhera:tool_box> is a portable 9-slot container for carrying industrial hand tools. Right-clicking with it in hand opens a single-row inventory that accepts items with a maximum stack size of 1, such as wrenches, cutters, hammers, meters, scanners, cutting blades, and TFBP blueprints."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Accepted items",
-              "Items with max stack size 1 (excluding other Tool Boxes and Containment Boxes)"
+              "Items with a max stack size of 1 (cannot hold another Tool Box or a Containment Box)"
             ],
             [
               "Radiation shielding",
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "Holds wrenches, cutters, hammers, meters, scanners, cutting blades, and TFBP blueprints.",
-            "Contents persist directly on the Tool Box item stack."
+            "Empty batteries that stack to 16 or 64 cannot be stored; charged batteries and powered tools whose max stack size is 1 fit normally.",
+            "Stored items are saved directly on the Tool Box item when you close it."
           ]
         }
       ]

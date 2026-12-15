@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 190,
   "title": "高压合成与工业钻石",
-  "summary": "通过 64 份煤粉经两级压缩为人造钻石的合成路线，产出的工业钻石与天然钻石等价用于钻头与钻石粉加工。",
+  "summary": "通过四步高压压缩将 64 份煤粉、8 枚燧石与 1 块核心方块制成工业钻石，可替代天然钻石用于钻头、锯片与钻石粉加工。",
   "icon": "mhera:industrial_diamond",
   "tags": [
     "工业钻石",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "基地煤炭充裕而天然钻石短缺时，可通过高压碳结晶产线人工制造§<item;mhera:industrial_diamond>。每枚工业钻石累计消耗 64 份§<item;mhera:coal_dust>、8 枚燧石与 1 块黑曜石（或铁块、砖块）。"
+          "text": "基地煤炭充裕而天然钻石不足时，可通过四步压缩工艺人工制造§<item;mhera:industrial_diamond>。每枚工业钻石累计消耗 64 份§<item;mhera:coal_dust>和 8 枚燧石，外加 1 块黑曜石（或铁块与砖块），成品在钻头、切割锯片与§<item;mhera:diamond_dust>加工中与天然钻石等价。"
         },
         {
           "type": "table",
@@ -46,7 +46,7 @@
             ],
             [
               "第 3 步（工作台）",
-              "8 枚压缩煤球围绕 1 块黑曜石/砖块/铁块",
+              "8 枚压缩煤球围绕 1 块黑曜石、砖块或铁块",
               "§<item;mhera:coal_chunk> ×1"
             ],
             [

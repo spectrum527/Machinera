@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 120,
   "title": "Creosote",
-  "summary": "Coal-tar liquid from Coke Kilns used for Semifluid power, fluid heat, rubber vulcanization, and the High-Pressure Flamethrower.",
+  "summary": "Coal-tar byproduct from Coke Kilns used for Semifluid power, fluid heating, rubber vulcanization, and the High-Pressure Flamethrower.",
   "icon": "mhera:creosote_cell",
   "tags": [
     "creosote",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Heavy coal-tar liquid collected from the Coke Kiln (500 mB per Coal, 250 mB per log) and catalytic Biogas cracking."
+          "text": "Creosote is a dense coal-tar liquid collected as a byproduct from the multiblock §<link;mhera:coke_kiln#overview;Coke Kiln> (500 mB per Coal, 250 mB per log) and from catalytic Biogas cracking in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
         },
         {
           "type": "paragraph",
-          "text": "Generates 32 FE/mB in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, supplies 20 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and vulcanizes Sticky Resin with Sulfur Dust into 4x Rubber. It also fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (15 mB/t, 6.5-block range, 5.5 fire damage, 8 s ignite)."
+          "text": "It generates 32 FE/mB (32,000 FE per 1,000 mB bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> and outputs 20 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>. In the Chemical Reaction Pool, it vulcanizes Sticky Resin with Sulfur Dust into Rubber at a 1:4 yield. It also fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (15 mB/t, 6.5-block range, 5.5 fire damage, 8 s ignite)."
         },
         {
           "type": "table",

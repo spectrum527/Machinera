@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 70,
   "title": "Crowbar",
-  "summary": "Unbreakable service tool that pries extraction nozzles, injection nozzles, and pump attachments off pipes without breaking the pipe.",
+  "summary": "Unbreakable service tool that removes extraction nozzles, injection nozzles, and pump attachments without breaking the pipe.",
   "icon": "mhera:crowbar",
   "tags": [
     "crowbar",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:crowbar> removes side attachments from item and fluid pipes. Right-clicking an equipped pipe face detaches its §<item;mhera:pipe_extraction_nozzle>, §<item;mhera:pipe_injection_nozzle>, or pump attachment and drops the attachment item while leaving the pipe in place."
+          "text": "The §<item;mhera:crowbar> detaches side attachments from item and fluid pipes. Right-clicking an equipped pipe face removes its §<item;mhera:pipe_extraction_nozzle>, §<item;mhera:pipe_injection_nozzle>, or pump attachment and drops the item while leaving the pipe intact."
         },
         {
           "type": "table",
@@ -44,7 +44,7 @@
             ],
             [
               "Supported attachments",
-              "Pipe Extraction Nozzle, Pipe Injection Nozzle, Pump Attachments (32 and 128 mB/t)"
+              "Pipe Extraction Nozzle, Pipe Injection Nozzle, Pump Attachment (LV, 32 mB/t), and Pump Attachment (MV, 128 mB/t)"
             ]
           ]
         },
@@ -62,8 +62,8 @@
         {
           "type": "bullets",
           "items": [
-            "Removes a nozzle first if present on the clicked side, or detaches the 32 or 128 mB/t pump attachment otherwise.",
-            "Refreshes pipe routing immediately without draining fluid already inside the pipe."
+            "If a pipe face holds both a nozzle and a pump attachment, the crowbar removes the nozzle first and the pump attachment on the next right-click.",
+            "Pipe routing and flow limits refresh immediately without draining fluid already inside the pipe."
           ]
         }
       ]

@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:single_use_battery> is a non-rechargeable cell crafted in batches or found in §<item;mhera:scrap_box> drops. Placing it in a machine discharge slot or right-clicking with a powered tool in the other hand transfers 4,800 FE and consumes one battery."
+          "text": "The §<item;mhera:single_use_battery> is a non-rechargeable power cell crafted in batches or found in §<item;mhera:scrap_box> drops. Placing it in a machine discharge slot, or right-clicking while holding a powered tool in the other hand, transfers 4,800 FE and consumes one battery."
         },
         {
           "type": "table",
@@ -52,8 +52,8 @@
         {
           "type": "bullets",
           "items": [
-            "In machines with a buffer of at least 4,800 FE, a battery is consumed only when at least 4,800 FE of free room is available.",
-            "In machines with a buffer smaller than 4,800 FE, one battery tops up the buffer whenever room is > 0; full machines leave the stack untouched."
+            "In machines with a capacity of at least 4,800 FE, a battery is consumed only when at least 4,800 FE of free room is available, avoiding waste.",
+            "In machines with a capacity smaller than 4,800 FE, one battery tops up the device whenever any room is free, discarding any excess; full devices leave the stack untouched."
           ]
         }
       ]

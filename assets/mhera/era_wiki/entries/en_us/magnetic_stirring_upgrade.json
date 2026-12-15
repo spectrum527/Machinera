@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four Iron Fences (mhera:iron_fence), two Coils, two Redstone Dust, and an Electronic Circuit, the §<item;mhera:magnetic_stirring_upgrade> installs into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). When a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly beneath the pool, the pool runs its reactions without direct FE cabling."
+          "text": "The §<item;mhera:magnetic_stirring_upgrade> is crafted from four Iron Fences, two Coils, two Redstone Dust, and an Electronic Circuit, and fits in the dedicated upgrade slot of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (maximum 1). When a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly beneath the pool, the pool runs reactions without direct FE cabling or a battery."
         },
         {
           "type": "table",
@@ -39,11 +39,11 @@
             ],
             [
               "Detection range",
-              "1 to 5 blocks straight down (Y - 1 through Y - 5)"
+              "1 to 5 blocks straight down (uses the nearest powered Magnetizer)"
             ],
             [
               "Magnetizer power draw",
-              "Flat 8 FE/t drawn from the Magnetizer while stirring"
+              "Flat 8 FE/t drawn from the Magnetizer while reactions run (unaffected by the pool's overclocker power multiplier)"
             ]
           ]
         },

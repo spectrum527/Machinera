@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_chestplate> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+          "text": "The §<item;mhera:bronze_chestplate> has the same 6 armor points as a vanilla iron chestplate (15 points for the full set), with an enchantability of 9 and §<item;mhera:bronze_ingot> repairs. It works well early on when iron is tight, and accepts an Electric Jetpack via a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
         },
         {
           "type": "table",

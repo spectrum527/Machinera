@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 220,
   "title": "Iridium Ore, Shard, and Reinforced Plate",
-  "summary": "Endgame metal found in structure loot chests and multiplied with UU-Matter to craft QuantumSuit armor, Iridium Drills, and iridium storage.",
+  "summary": "Endgame rare metal found in structure loot chests and multiplied with UU-Matter to craft QuantumSuit armor, Iridium Drills, Iridium Neutron Reflectors, and iridium storage.",
   "icon": "mhera:iridium",
   "tags": [
     "iridium reinforced plate",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Iridium does not generate as underground ore veins. Initial §<item;mhera:iridium_shard> and §<item;mhera:iridium_ore> samples come from dungeon, fortress, mineshaft, stronghold, ancient city, and end city loot chests (9 shards compress into 1 Iridium Ore). Once you obtain one sample, multiply it in a §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or §<link;mhera:replicator#overview;Replicator>."
+          "text": "Iridium does not generate in underground ore veins. Initial §<item;mhera:iridium_shard> and §<item;mhera:iridium_ore> samples come from dungeon, mineshaft, stronghold, Nether fortress, ancient city, and end city loot chests (9 shards compress into 1 Iridium Ore). Once you find one sample, you can mass-produce more using a §<link;mhera:uu_assembly_bench#overview;UU Assembly Bench> or §<link;mhera:replicator#overview;Replicator>."
         },
         {
           "type": "table",
@@ -45,7 +45,7 @@
             ],
             [
               "§<item;mhera:iridium>",
-              "4x Iridium Ore + 4x Advanced Alloy + 1x Diamond"
+              "4x Iridium Ore + 4x Advanced Alloy around 1x Diamond"
             ]
           ]
         },

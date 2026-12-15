@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:steam_kinetic_generator> expands steam into Kinetic Units (KU) out its front shaft port toward an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>. It requires one §<link;mhera:steam_turbine#overview;Steam Turbine> rotor item installed in its slot, which suffers zero durability wear."
+          "text": "The §<item;mhera:steam_kinetic_generator> expands Steam or Superheated Steam into Kinetic Units (KU) out its front shaft toward an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>. It requires 1 §<link;mhera:steam_turbine#overview;Steam Turbine> rotor installed in its internal slot, which takes no durability wear during operation."
         },
         {
           "type": "table",
@@ -34,16 +34,16 @@
           ],
           "rows": [
             [
-              "Steam",
+              "Steam (mhera:steam)",
               "200 KU/t",
               "200 FE/t",
-              "1 mB Distilled Water every 10 ticks (auto-pushed down)"
+              "1 mB Distilled Water every 10 ticks, auto-pushed downward"
             ],
             [
-              "Superheated Steam",
+              "Superheated Steam (mhera:superheated_steam)",
               "400 KU/t",
               "400 FE/t",
-              "90 mB/t Steam out rear face + 1 mB Distilled Water/10 ticks down"
+              "90 mB/t regular Steam out the rear face, plus 1 mB Distilled Water every 10 ticks downward"
             ]
           ]
         }
@@ -61,9 +61,9 @@
         {
           "type": "bullets",
           "items": [
-            "Contains three 10,000 mB internal tanks: steam intake, bottom Distilled Water outlet (pushes up to 100 mB/t downward), and rear low-pressure Steam exhaust (pushes up to 1,000 mB/t out the face opposite the KU shaft).",
-            "In Superheated Steam mode, the rear face opposite the KU shaft must touch a valid external fluid receiver such as a fluid pipe, tank, §<link;mhera:condenser#overview;Condenser>, or second Steam Turbine, or the unit halts.",
-            "Route exhaust steam into a Condenser and return bottom Distilled Water to your §<link;mhera:steam_generator#overview;Steam Boiler> to prevent boiler calcification."
+            "The machine holds three 10,000 mB internal tanks: a steam intake tank, a bottom Distilled Water tank (auto-pushes up to 100 mB/t downward), and a rear low-pressure Steam exhaust tank (auto-pushes up to 1,000 mB/t out the face opposite the KU shaft).",
+            "In Superheated Steam mode, the rear face opposite the KU shaft must touch a fluid receiver such as a fluid pipe, tank, §<link;mhera:condenser#overview;Condenser>, or second Steam Turbine, or backpressure stops the turbine.",
+            "In a two-stage cascade, feed 100 mB/t of Superheated Steam into the first turbine for 400 KU/t (400 FE/t), route the 90 mB/t of exhaust Steam (along with supplemental steam if needed) into a second turbine and Condenser, and return the bottom Distilled Water to your §<link;mhera:steam_generator#overview;Steam Boiler> to recover heat and prevent boiler calcification."
           ]
         }
       ]

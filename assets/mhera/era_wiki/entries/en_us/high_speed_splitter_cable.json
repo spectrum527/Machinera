@@ -3,7 +3,7 @@
   "category": "cables",
   "order": 100,
   "title": "High-Speed Splitter Cable",
-  "summary": "Each segment carries up to 131,072 FE/t. A redstone signal closes the circuit. The cable disconnects when the signal disappears.",
+  "summary": "High-speed redstone-controlled cable carrying up to 131,072 FE/t per segment that closes when powered and opens without a signal.",
   "icon": "mhera:high_speed_splitter_cable",
   "tags": [
     "high_speed_splitter_cable",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A redstone signal closes the circuit. The cable disconnects when the signal disappears."
+          "text": "High-Speed Splitter Cable is fully insulated and carries up to 131,072 FE/t per segment, matching Ultra High Voltage Cable trunks. Applying a redstone signal closes the circuit, and removing the signal disconnects it so you can switch high-capacity branches on demand."
         },
         {
           "type": "table",
@@ -32,11 +32,11 @@
           ],
           "rows": [
             [
-              "Combined flow",
+              "Combined flow limit",
               "131,072 FE/t"
             ],
             [
-              "Dye",
+              "Dyeing",
               "Unavailable"
             ],
             [
@@ -51,7 +51,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+          "text": "Traffic in both directions counts toward the same segment limit, and any excess FE stays at the source. Idle lines, simulated queries, and rejected transfers do not count as flow."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combine one §<link;mhera:splitter_cable#overview;Splitter Cable> and one §<link;mhera:uhv_cable#overview;Ultra High Voltage Cable> in any arrangement."
+          "text": "Combine 1 §<link;mhera:splitter_cable#overview;Splitter Cable> and 1 §<link;mhera:uhv_cable#overview;Ultra High Voltage Cable> shapelessly in a crafting grid."
         },
         {
           "type": "recipe",
@@ -70,7 +70,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
+          "text": "Click a cable face with a Configurator in energy mode to disconnect or reconnect that side individually. Placing a standard Detector Cable or Splitter Cable in a high-speed trunk caps that route at 32,768 FE/t."
         }
       ]
     }

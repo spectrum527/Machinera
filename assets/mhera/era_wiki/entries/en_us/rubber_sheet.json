@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 130,
   "title": "Rubber, Resin, and Wool Sheets",
-  "summary": "Thin 1/16-block floor mats, including sticky Resin Sheets with a 0.65x movement speed factor.",
+  "summary": "Thin 1/16-block (1-pixel) floor mats, including sticky Resin Sheets with a 0.65x horizontal movement speed factor.",
   "icon": "mhera:rubber_sheet",
   "tags": [
     "rubber sheet",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rubber_sheet>, §<item;mhera:resin_sheet>, and §<item;mhera:wool_sheet> are 1/16-block floor coverings. §<item;mhera:resin_sheet> multiplies horizontal movement speed by 0.65x for entities walking across it, which slows mobs along corridors and walkways."
+          "text": "§<item;mhera:rubber_sheet>, §<item;mhera:resin_sheet>, and §<item;mhera:wool_sheet> are thin floor coverings (1/16 block, or 1 pixel, tall) placed on top of blocks. §<item;mhera:resin_sheet> has a sticky surface that multiplies horizontal movement speed by 0.65x for entities walking across it, slowing mobs along corridors and walkways."
         },
         {
           "type": "table",

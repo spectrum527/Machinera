@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:induction_furnace> is a electric furnace with two parallel smelting lanes. Instead of using overclocker upgrades, its speed scales with internal induction heat from 0 to 10,000 HU. Each working tick advances progress by max(1, heat / 500) out of 200 ticks, so a fully heated furnace finishes two items every 10 ticks (0.5 seconds) at 64 FE/t (320 FE per item when both lanes are full)."
+          "text": "The §<item;mhera:induction_furnace> is an electric furnace with two parallel smelting lanes. Instead of using overclocker upgrades, its speed scales with internal induction heat from 0 to 10,000 HU. Each working tick advances progress by 1 point per 500 HU (minimum 1, out of 200), so a fully heated furnace finishes two items every 10 ticks (0.5 seconds) at 64 FE/t (320 FE per item when both lanes are full)."
         },
         {
           "type": "table",
@@ -30,7 +30,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -78,7 +78,7 @@
           "type": "callout",
           "style": "info",
           "title": "Supported upgrades",
-          "text": "Because speed is controlled by induction heat, the Induction Furnace does not accept §<item;mhera:overclocker_upgrade>. Its upgrade bay accepts §<item;mhera:redstone_inverter_upgrade> (keeps heat active without external redstone wiring), §<item;mhera:transformer_upgrade>, §<item;mhera:energy_storage_upgrade>, and item pulling or ejector upgrades."
+          "text": "Because speed is controlled by induction heat, the Induction Furnace does not accept §<item;mhera:overclocker_upgrade>. Its upgrade bay accepts §<item;mhera:redstone_inverter_upgrade> (keeps heat active without external redstone wiring), §<item;mhera:transformer_upgrade>, §<item;mhera:energy_storage_upgrade>, and item pulling or ejector upgrades. Use a Wrench on the center of the block to recover it intact; mining it with a pickaxe drops a machine casing."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "uu_machines",
   "order": 20,
   "title": "Scanner",
-  "summary": "Pattern analyzer that consumes one item sample over 3,300 ticks at 1,024 FE/t (3,379,200 FE) to record a replication pattern.",
+  "summary": "Pattern analyzer that consumes one item sample over 3,300 ticks at 1,024 FE/t (3,379,200 FE) to create a replication pattern for Pattern Storage or Crystal Memory.",
   "icon": "mhera:uu_scanner",
   "tags": [
     "scanner",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_scanner> is a analysis machine in the liquid UU-Matter replication line. It consumes 1 undamaged, unmodified item with a registered UU valuation and runs at 1,024 FE/t for 3,300 ticks (165 seconds, 3,379,200 FE total) to produce a reusable replication pattern."
+          "text": "The §<item;mhera:uu_scanner> is an analysis machine for the liquid UU-Matter replication line. Each scan consumes 1 undamaged, unenchanted item with a registered UU cost and runs at 1,024 FE/t for 3,300 ticks (165 seconds, 3,379,200 FE total) to produce a reusable replication pattern."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "FE connection",
-              "FE"
+              "Power input",
+              "Accepts standard FE power"
             ],
             [
               "Working consumption",
@@ -48,11 +48,11 @@
             ],
             [
               "Eligible samples",
-              "Clean items with a defined microliter UU cost (plus common-tag equivalents)"
+              "Full-durability, unmodified items with a defined microliter UU cost (including matching common-tag items)"
             ],
             [
               "Inventory slots",
-              "1 sample input, 1 held pattern buffer, 1 discharge"
+              "1 sample input slot, 1 held pattern buffer, and 1 battery discharge slot"
             ]
           ]
         },
@@ -69,7 +69,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "When a scan finishes, the recorded pattern waits in the Scanner's buffer until exported. Click Store pattern to push it into an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage> (any of the six faces), or use a blank §<item;mhera:crystal_memory> on the Scanner to copy the pattern onto portable media."
+          "text": "When a scan finishes, the recorded pattern stays in the Scanner's preview buffer, and the machine will not start another scan until it is exported. Click Store pattern to send it to an adjacent §<link;mhera:pattern_storage#overview;Pattern Storage> on any of the six faces, or right-click the Scanner with a blank §<item;mhera:crystal_memory> to copy the pattern onto portable media."
         },
         {
           "type": "table",
@@ -100,12 +100,12 @@
               "1.5 / 2.0 / 2.5 mB"
             ],
             [
-              "Lead / Silver / Gold (ingot or ore)",
+              "Lead / Silver / Gold (ore or ingot)",
               "3,000 / 6,000 / 8,000 uL",
               "3.0 / 6.0 / 8.0 mB"
             ],
             [
-              "Uranium / Iridium Shard / Emerald",
+              "Uranium (ore or ingot) / Iridium Shard / Emerald",
               "15,000 / 15,000 / 25,000 uL",
               "15 / 15 / 25 mB"
             ],

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 150,
   "title": "Hydrogen",
-  "summary": "High-energy gas produced by 2:1 water electrolysis and chlor-alkali Brine electrolysis; fuels Blast Furnace ore steelmaking, Chemical Reaction Pool recipes, and the High-Pressure Flamethrower.",
+  "summary": "High-energy gas from 2:1 water electrolysis and chlor-alkali Brine electrolysis; fuels Blast Furnace ore steelmaking, Chemical Reaction Pool recipes, and the High-Pressure Flamethrower.",
   "icon": "mhera:hydrogen_cell",
   "tags": [
     "hydrogen",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Produced by the industrial §<link;mhera:electrolyzer#overview;Electrolyzer>: splitting 40 mB Water yields 40 mB Hydrogen and 20 mB Oxygen (exact 2:1 ratio), while chlor-alkali electrolysis of 200 mB §<link;mhera:brine#overview;Brine> also co-produces 100 mB Hydrogen as Product 3."
+          "text": "Hydrogen is produced by the industrial §<link;mhera:electrolyzer#overview;Electrolyzer>. Splitting 40 mB of Water yields 40 mB of Hydrogen and 20 mB of Oxygen (exact 2:1 ratio), while chlor-alkali electrolysis of 200 mB of §<link;mhera:brine#overview;Brine> also co-produces 100 mB of Hydrogen as its third output."
         },
         {
           "type": "paragraph",

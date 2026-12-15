@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:rci_rsh> services §<link;mhera:rsh_condensator#overview;RSH-Condensator> components inside a running reactor without removing them from the grid. When placed with its back face touching a §<item;mhera:nuclear_reactor> or attached §<item;mhera:reactor_chamber>, it scans all 54 slots and resets one RSH-Condensator whose stored heat exceeds 17,000 (85% of its 20,000 limit) back to 0."
+          "text": "The §<item;mhera:rci_rsh> cools §<link;mhera:rsh_condensator#overview;RSH-Condensator> components inside a running reactor without removing them from the grid. Place its back face against a §<item;mhera:nuclear_reactor> or an attached §<item;mhera:reactor_chamber>; it scans all 54 slots and consumes 1 Block of Redstone and 4,000 FE to reset an RSH-Condensator to 0 heat once its stored heat exceeds 17,000 (85% of its 20,000 limit)."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "FE connection",
-              "Accepts FE. I/O Upgrades raise the input limit."
+              "Accepts FE; I/O Upgrades raise the input limit"
             ],
             [
               "Internal FE buffer",
@@ -43,15 +43,15 @@
             ],
             [
               "Target and threshold",
-              "RSH-Condensator with stored heat > 17,000"
+              "RSH-Condensator with stored heat above 17,000"
             ],
             [
               "Cost per injection",
-              "1 Block of Redstone (#c:storage_blocks/redstone) + 4,000 FE"
+              "1 Block of Redstone (#c:storage_blocks/redstone) and 4,000 FE"
             ],
             [
               "Inventory layout",
-              "9 Redstone Block slots, 1 discharge slot, 4 upgrade slots"
+              "9 Redstone Block input slots, 1 discharge slot, and 4 upgrade slots"
             ],
             [
               "Accepted upgrades",
@@ -73,9 +73,9 @@
         {
           "type": "bullets",
           "items": [
-            "The injection port is on the face opposite the front panel, so the back of the machine must touch the reactor core or one of its reactor chambers.",
-            "Each server tick resets at most one condensator above 17,000 heat; high-output cores using multiple condensators need steady FE delivery and an ample stock of Redstone Blocks.",
-            "Installed Pulling Upgrades cycle across the 9 input slots once every 8 ticks to restock Redstone Blocks from adjacent storage."
+            "The injection port sits on the face opposite the front panel, so orient the back of the machine against the reactor core or one of its reactor chambers.",
+            "Each game tick resets at most one RSH-Condensator above 17,000 heat. High-output cores running multiple condensators need steady FE delivery and enough Redstone Blocks in reserve.",
+            "With a §<item;mhera:pulling_upgrade> installed, the machine cycles through its 9 input slots every 8 ticks to pull Redstone Blocks from adjacent storage."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 40,
   "title": "Depleted isotope cell",
-  "summary": "Uranium breeder rod that absorbs 10,000 weighted neutron pulses from adjacent fuel rods to become Re-Enriched Uranium.",
+  "summary": "Uranium breeder rod that absorbs 10,000 weighted neutron pulses from adjacent fuel rods to turn in place into Re-Enriched Uranium.",
   "icon": "mhera:depleted_isotope_fuel_rod",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:depleted_isotope_fuel_rod> is crafted shapelessly from §<item;mhera:near_depleted_uranium> and Coal Dust. Unlike Lithium rods, it breeds at 0 hull heat and accelerates further at each 3,000-heat step until reaching 10,000 progress, where it transforms in place into §<item;mhera:re_enriched_uranium>."
+          "text": "The §<item;mhera:depleted_isotope_fuel_rod> breeds fresh uranium by absorbing neutron pulses from adjacent fuel rods, and is crafted shapelessly from §<item;mhera:near_depleted_uranium> and Coal Dust. Unlike Lithium rods, it breeds even at 0 hull heat and adds +1 progress per radiation point at each 3,000-heat threshold until it reaches 10,000 progress and converts in place into §<item;mhera:re_enriched_uranium>."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Progress per cycle",
-              "R * (1 + floor(hullHeat / 3,000))"
+              "R × (1 + hull heat / 3,000, rounded down)"
             ],
             [
               "Completion threshold",
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "Each radiation point grants 1 progress at 0 to 2,999 heat, 2 at 3,000 to 5,999, 3 at 6,000 to 8,999, and 4 at 9,000 or above.",
-            "Finished §<item;mhera:re_enriched_uranium> can be extracted automatically and combined shapelessly with Coal Dust to craft a fresh §<item;mhera:uranium_fuel_rod>."
+            "Each radiation point grants 1 progress at 0 to 2,999 hull heat, 2 at 3,000 to 5,999, 3 at 6,000 to 8,999, and 4 at 9,000 or above.",
+            "Finished §<item;mhera:re_enriched_uranium> can be extracted automatically by pipes and crafted shapelessly with one Coal Dust to produce a fresh §<item;mhera:uranium_fuel_rod>."
           ]
         }
       ]

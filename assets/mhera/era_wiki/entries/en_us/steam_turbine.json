@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 220,
   "title": "Steam Turbine",
-  "summary": "Rotor assembly installed in a Steam Kinetic Generator to produce 200 KU/t from Steam or 400 KU/t from Superheated Steam.",
+  "summary": "Rotor assembly installed in a Steam Turbine block to produce 200 KU/t from Steam or 400 KU/t from Superheated Steam.",
   "icon": "mhera:steam_turbine",
   "tags": [
     "steam turbine",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft §<item;mhera:steam_turbine_blade> pieces from Steel Plates and mount them around an §<item;mhera:iron_shaft> to build a §<item;mhera:steam_turbine>. Installed inside a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> block, it consumes 100 mB/t of Steam for 200 KU/t, or 100 mB/t of Superheated Steam for 400 KU/t plus 90 mB/t of exhaust Steam."
+          "text": "Craft §<item;mhera:steam_turbine_blade> pieces from Steel Plates and assemble them around a §<item;mhera:iron_shaft> to make a §<item;mhera:steam_turbine>. Installed in a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> block, it consumes 100 mB/t of Steam for 200 KU/t (200 FE/t through a Kinetic Generator), or 100 mB/t of Superheated Steam for 400 KU/t (400 FE/t) while exhausting 90 mB/t of regular Steam out the rear for staged recovery."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Bound items",
-              "mhera:steam_turbine, mhera:steam_turbine_blade"
+              "§<item;mhera:steam_turbine>, §<item;mhera:steam_turbine_blade>"
             ],
             [
               "Standard Steam cycle",

@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 170,
   "title": "Rubber tree and wood blocks",
-  "summary": "Resin-bearing tree that generates in forests, jungles, and plains and yields renewable Sticky Resin and rubberwood building blocks.",
+  "summary": "Resin-bearing tree generating in forests, jungles, and plains biomes, supplying renewable Sticky Resin and a full set of rubberwood building blocks.",
   "icon": "mhera:rubber_sapling",
   "tags": [
     "rubber tree sapling",
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Rubber Trees generate across forest, jungle, plains, sunflower plains, snowy plains, and ice spikes biomes. Breaking §<item;mhera:rubber_leaves> drops §<item;mhera:rubber_sapling> for planting orchards whose §<item;mhera:rubber_log> trunks form regenerating resin holes."
+          "text": "Rubber Trees generate across forest, jungle, plains, sunflower plains, snowy plains, and ice spikes biomes. Breaking §<item;mhera:rubber_leaves> drops §<item;mhera:rubber_sapling> for planting orchards whose §<item;mhera:rubber_log> trunks grow regenerating resin holes that can be tapped repeatedly with a §<link;mhera:treetap#overview;Treetap>."
         },
         {
           "type": "table",
@@ -54,11 +54,11 @@
             ],
             [
               "Machine processing",
-              "Extractor yields 1x Rubber from logs or saplings; Block Cutter saws 1 log into 6x §<item;mhera:rubber_planks>"
+              "Extractor yields 1x Rubber from logs or saplings; Block Cutting Machine saws 1 log into 6x §<item;mhera:rubber_planks>"
             ],
             [
               "Woodwork blocks",
-              "Includes stripped logs/wood, planks, slabs, stairs, fences, gates, doors, trapdoors, buttons, pressure plates, and signs"
+              "Includes stripped logs and wood, planks, slabs, stairs, fences, fence gates, doors, trapdoors, buttons, pressure plates, and signs"
             ]
           ]
         },

@@ -33,17 +33,17 @@
           ],
           "rows": [
             [
-              "Low (LOW)",
+              "Low",
               "+64 FE/t",
               "Gentle warming, mild dissolution, and catalytic syntheses"
             ],
             [
-              "Medium (MEDIUM)",
+              "Medium",
               "+160 FE/t",
               "Hot-alkali chlorine disproportionation into §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> and §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> (5:1)"
             ],
             [
-              "High (HIGH)",
+              "High",
               "+352 FE/t",
               "High-temperature cracking, refining, and intensive synthesis"
             ]
@@ -96,103 +96,103 @@
           "rows": [
             [
               "Thermal vulcanized rubber",
-              "Low (LOW)",
+              "Low",
               "200 mB Creosote + 2 Sticky Resin + 1 Sulfur Dust",
               "8 Rubber (120 ticks, 96 FE/t)"
             ],
             [
               "Alkali lithium leaching",
-              "Low (LOW)",
+              "Low",
               "400 mB §<item;mhera:sodium_hydroxide> + 2 Clay Dust + 2 Stone Dust",
               "200 mB Hot Water + 3 Tiny Piles of Lithium Dust + 2 Silicon Dioxide Dust (140 ticks, 96 FE/t)"
             ],
             [
               "Alkali biomass extraction",
-              "Low (LOW)",
+              "Low",
               "1,000 mB Water + 200 mB §<item;mhera:sodium_hydroxide> + 1 Plantball",
               "1,250 mB Biomass + 400 mB §<item;mhera:fertilizer_slurry> (100 ticks, 96 FE/t)"
             ],
             [
               "Hydrothermal quartz growth",
-              "Low (LOW)",
+              "Low",
               "500 mB §<item;mhera:sodium_hydroxide> + 4 Silicon Dioxide Dust + 2 Sand",
               "250 mB Water + 4 Nether Quartz (160 ticks, 96 FE/t)"
             ],
             [
               "Alkali-softened direct coolant",
-              "Low (LOW)",
+              "Low",
               "2,000 mB Water + 100 mB §<item;mhera:sodium_hydroxide> + 2 Lapis Dust",
               "2,000 mB Coolant (100 ticks, 96 FE/t)"
             ],
             [
               "Hot-alkali chlorate synthesis",
-              "Medium (MEDIUM)",
+              "Medium",
               "300 mB §<item;mhera:chlorine> + 600 mB §<item;mhera:sodium_hydroxide>",
               "500 mB §<item;mhera:sodium_chloride_solution> + 100 mB §<item;mhera:sodium_chlorate_solution> (5:1, 160 ticks, 192 FE/t)"
             ],
             [
               "Heavy water enrichment",
-              "Medium (MEDIUM)",
+              "Medium",
               "1,000 mB Distilled Water + 200 mB Hydrogen",
               "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 224 FE/t)"
             ],
             [
               "Pressure slag leaching (6 item slots)",
-              "Medium (MEDIUM)",
+              "Medium",
               "500 mB Distilled Water + 100 mB Oxygen + 2 Slag + 2 Stone Dust + 1 Coal Dust + 1 Sulfur Dust + 1 Sand",
               "Iron, Copper, Tin, Lead, Tiny Gold, and Silicon Dioxide Dusts (200 ticks, 224 FE/t)"
             ],
             [
               "Chloride precious metal refining",
-              "Medium (MEDIUM)",
+              "Medium",
               "200 mB §<item;mhera:chlorine> + 200 mB §<item;mhera:sodium_chloride_solution> + 2 Crushed Gold Ore",
               "200 mB Hot Water + 3 Purified Crushed Gold Ore + 2 Tiny Piles of Silver Dust (160 ticks, 192 FE/t)"
             ],
             [
               "Creosote-coal catalytic gasification",
-              "Medium (MEDIUM)",
+              "Medium",
               "1,000 mB Creosote + 1,000 mB Steam + 2 Coal Dust",
               "2,200 mB Biogas + 200 mB Hot Water + 1 Ashes (120 ticks, 192 FE/t)"
             ],
             [
               "Hydrodesulfurization coking",
-              "Medium (MEDIUM)",
+              "Medium",
               "400 mB Creosote + 100 mB Hydrogen + 2 Coal Dust",
               "100 mB Hot Water + 4 §<item;mhera:coke> + 1 Sulfur Dust (100 ticks, 192 FE/t)"
             ],
             [
               "Chlorinated carbon fibre polymerization",
-              "Medium (MEDIUM)",
+              "Medium",
               "200 mB Creosote + 100 mB §<item;mhera:chlorine> + 4 Coal Dust",
               "100 mB Hot Water + 2 Raw Carbon Fibre (140 ticks, 192 FE/t)"
             ],
             [
               "Catalytic biogas cracking (3 tanks)",
-              "High (HIGH)",
+              "High",
               "100 mB Biomass + 400 mB Steam + 2 Coal Dust",
               "3,800 mB Biogas + 200 mB Hot Water + 400 mB Creosote + 2 Fertilizer (120 ticks, 416 FE/t)"
             ],
             [
               "Chlorate industrial TNT synthesis",
-              "High (HIGH)",
+              "High",
               "200 mB §<item;mhera:sodium_chlorate_solution> + 2 Coal Dust + 2 Sulfur Dust + 4 Sand + 2 Flint",
               "200 mB §<item;mhera:sodium_chloride_solution> + 4 Industrial TNT (120 ticks, 384 FE/t)"
             ],
             [
               "Biogas steam reforming for hydrogen",
-              "High (HIGH)",
+              "High",
               "500 mB Steam + 250 mB Biogas",
               "1,000 mB Hydrogen + 200 mB Hot Water (100 ticks, 384 FE/t)"
             ],
             [
               "Deep cascade heavy water enrichment (3 tanks)",
-              "High (HIGH)",
+              "High",
               "1,000 mB Distilled Water + 400 mB Hydrogen + 200 mB Steam",
               "250 mB Heavy Water + 600 mB Hot Water (200 ticks, 416 FE/t)"
             ],
             [
               "Molten-salt iridium extraction (3 tanks + 6 slots)",
-              "High (HIGH)",
+              "High",
               "300 mB Chlorine + 300 mB Heavy Water + 200 mB Pahoehoe Lava + 4 Slag + 2 Crushed Uranium Ore + 1 Diamond Dust + 2 Sulfur Dust + 2 Obsidian Dust",
               "400 mB Superheated Steam + 1 Iridium Shard + 2 Lead Dust + 2 Iron Dust (300 ticks, 416 FE/t)"
             ]

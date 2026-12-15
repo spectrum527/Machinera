@@ -568,6 +568,42 @@ class EcosystemAuditRegressionTest {
     }
 
     @Test
+    void sulfurBlockRecipesUseSeparateItemTagsOnlyOn262() throws IOException {
+        String sulfur = "data/mhera/tags/item/sulfur_blocks.json";
+        String potent = "data/mhera/tags/item/potent_sulfur_blocks.json";
+        String extract = "data/mhera/mhera_recipes/extractor/sulfur_to_sulfur_dust.json";
+        String spin = "data/mhera/mhera_recipes/centrifuge/potent_sulfur_to_sulfur_dust.json";
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                if (!target.equals("26.2")) {
+                    for (String path : List.of(sulfur, potent, extract, spin)) {
+                        assertNull(jar.getJarEntry(path), target + " " + path);
+                    }
+                    continue;
+                }
+                assertTrue(readEntry(jar, sulfur).contains("\"minecraft:sulfur\""));
+                assertTrue(readEntry(jar, potent).contains("\"minecraft:potent_sulfur\""));
+                var extraction =
+                        MheraDataRecipes.parseProcessing(
+                                "extractor", extract, readEntry(jar, extract));
+                var separation =
+                        MheraDataRecipes.parseProcessing("centrifuge", spin, readEntry(jar, spin));
+                var dust = new CompatMaterialVisibility.Stack("mhera:sulfur_dust", 1);
+                assertEquals(
+                        new CompatMaterialVisibility.Stack("#mhera:sulfur_blocks", 4),
+                        extraction.input());
+                assertEquals(List.of(dust), extraction.outputs());
+                assertEquals(
+                        new CompatMaterialVisibility.Stack("#mhera:potent_sulfur_blocks", 1),
+                        separation.input());
+                assertEquals(
+                        List.of(dust, new CompatMaterialVisibility.Stack("minecraft:gunpowder", 1)),
+                        separation.outputs());
+            }
+        }
+    }
+
+    @Test
     void rawRubberLogHasOneSmeltingRouteAndKeepsItsLogTags() throws IOException {
         for (String target : requiredProperty("mhera.targets").split(",")) {
             boolean forge = target.equals("1.19.2") || target.equals("1.20.1");

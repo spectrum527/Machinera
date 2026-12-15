@@ -48,10 +48,27 @@ final class PlatformWorldConfig {
                             "Incorrect generated default for " + entry.key().name());
                 }
             }
-            if (!names.isEmpty() || ActiveConfig.entries().size() != 47) {
+            if (!names.isEmpty() || ActiveConfig.entries().size() != 48) {
                 throw new AssertionError("Unexpected generated keys " + names);
             }
-            trace.add("47 generated defaults and snapshot values");
+            trace.add("48 generated defaults and snapshot values");
+            var pump = ActiveConfig.PUMP_SOURCE_THRESHOLD;
+            Files.writeString(file, set(original, "pumpSourceThreshold", "0"));
+            expectCommand(server, 2, true);
+            if (config.current().orElseThrow().get(pump.key()) != 0) {
+                throw new AssertionError("Pump source preservation was not disabled");
+            }
+            Files.writeString(file, set(original, "pumpSourceThreshold", "4097"));
+            expectCommand(server, 2, false);
+            if (config.current().orElseThrow().get(pump.key()) != 0) {
+                throw new AssertionError("Invalid pump threshold replaced the previous value");
+            }
+            Files.writeString(
+                    file, original.replaceFirst("(?m)^\\h*\"?pumpSourceThreshold\"?\\h*=.*$", ""));
+            expectCommand(server, 2, true);
+            if (!pump.defaultValue().equals(config.current().orElseThrow().get(pump.key()))) {
+                throw new AssertionError("Older world did not use the default pump threshold");
+            }
             var candidate = set(set(original, RATIO, "0.25"), HEAT, "5000");
             Files.writeString(file, candidate);
             expectCommand(server, 0, false);

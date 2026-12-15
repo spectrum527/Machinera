@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 180,
   "title": "青金石冷凝模块",
-  "summary": "储热上限 100,000 点的高容量隔离吸热模块，配合反应堆冷却液注入器(LZH)在线清零热量。",
+  "summary": "储热上限 100,000 点的高容量热隔离吸热元件，搭配反应堆冷却液注入器(LZH)在堆内直接清零热量。",
   "icon": "mhera:lzh_condensator",
   "tags": [
     "nuclear",
@@ -19,11 +19,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "概述与高密度吸热参数",
+      "title": "概述与吸热参数",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lzh_condensator> 由 2 块 §<item;mhera:rsh_condensator> 与 1 个青金石块，搭配 §<item;mhera:reactor_heat_vent>、§<item;mhera:reactor_heat_exchanger> 及 4 份红石粉合成，单格储热上限提升至 100,000 点。适合紧贴四联铀棒或高倍率 MOX 燃料棒阵列直接吞吐高密度裂变热。"
+          "text": "§<item;mhera:lzh_condensator>将单槽储热上限提升至 100,000 点，适合直接紧贴四联铀棒或高倍率 MOX 燃料棒，集中吸收裂变热量，且不向相邻的热交换器、元件散热片或加热元件传热。合成时以 2 块§<item;mhera:rsh_condensator>和 1 个青金石块为基础，再配入§<item;mhera:reactor_heat_vent>、§<item;mhera:reactor_heat_exchanger>与 4 份红石粉。"
         },
         {
           "type": "table",
@@ -33,23 +33,23 @@
           ],
           "rows": [
             [
-              "储热容量",
+              "储热上限",
               "100,000 点热量"
             ],
             [
               "热传导隔离",
-              "仅吸收相邻燃料棒直排热量，不与热交换器或元件散热片交互"
+              "仅吸收相邻燃料棒直接传导的热量，不与热交换器、元件散热片或加热元件交互"
             ],
             [
-              "在线清零设备",
-              "反应堆冷却液注入器(LZH)（热量 > 85,000 时触发）"
+              "原位清零设备",
+              "反应堆冷却液注入器(LZH)（热量超过 85,000 时触发）"
             ],
             [
-              "单次清零耗材",
+              "单次清零消耗",
               "1 个青金石块 + 4,000 FE"
             ],
             [
-              "过载后果",
+              "过热后果",
               "未及时清零且热量超过 100,000 时直接损毁"
             ]
           ]

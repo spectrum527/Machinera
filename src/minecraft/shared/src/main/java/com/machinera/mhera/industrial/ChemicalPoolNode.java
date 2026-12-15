@@ -142,8 +142,16 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
     }
 
     int energyTier() {
-        return Math.min(
-                5, ChemicalPoolLogic.baseTier(isHeated()) + generalUpgrades().transformers());
+        var upgrades = generalUpgrades();
+        int base = ChemicalPoolLogic.baseTier(isHeated());
+        int tier = base + upgrades.transformers();
+        if (!upgrades.modifierCounts().isEmpty()) {
+            tier = 1;
+            for (int i = 0; i < activeChannelCount(); i++) {
+                tier = Math.max(tier, laneStats(channels[i], upgrades, true).tier());
+            }
+        }
+        return Math.min(5, tier);
     }
 
     @Override
@@ -153,26 +161,44 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         return generalUpgrades().inputLimit(power);
     }
 
+    private ChemicalReactionRecipe plannedRecipe(Channel lane) {
+        return ChemicalReactionRecipes.byId(
+                lane.activeRecipeId.isEmpty() ? lane.selectedRecipeId : lane.activeRecipeId);
+    }
+
     private int plannedBase(Channel lane) {
-        var recipe =
-                ChemicalReactionRecipes.byId(
-                        lane.activeRecipeId.isEmpty()
-                                ? lane.selectedRecipeId
-                                : lane.activeRecipeId);
+        var recipe = plannedRecipe(lane);
         return recipe == null ? (isHeated() ? 416 : 64) : recipe.effectiveEnergyPerTick();
+    }
+
+    private ProcessingUpgrades.Stats laneStats(
+            Channel lane, ProcessingUpgrades upgrades, boolean modified) {
+        var recipe = plannedRecipe(lane);
+        int duration = recipe == null ? 100 : recipe.duration();
+        int power = recipe == null ? (isHeated() ? 416 : 64) : recipe.effectiveEnergyPerTick();
+        int reserve = ChemicalPoolLogic.baseCapacity(isHeated());
+        int tier = ChemicalPoolLogic.baseTier(isHeated());
+        return modified
+                ? upgrades.installedStats(duration, power, reserve, tier)
+                : upgrades.stats(duration, power, reserve, tier);
     }
 
     double energyCapacity() {
         var upgrades = generalUpgrades();
-        long cap = ChemicalPoolLogic.baseCapacity(isHeated()) + 40_000L * upgrades.storage();
+        long base = ChemicalPoolLogic.baseCapacity(isHeated()) + 40_000L * upgrades.storage();
+        long cap = 0;
         for (int i = 0; i < activeChannelCount(); i++) {
-            int power = plannedBase(channels[i]);
-            var stats = upgrades.stats(100, power, 0, 1);
+            var stats = laneStats(channels[i], upgrades, true);
             if (!stats.operable()) continue;
-            long debit = stats.energyPerTick();
-            cap = Math.max(cap, debit);
+            // Pools have a fixed buffer. Only apply the modifier's change to that buffer.
+            long delta =
+                    upgrades.modifierCounts().isEmpty()
+                            ? 0L
+                            : (long) stats.capacity()
+                                    - laneStats(channels[i], upgrades, false).capacity();
+            cap = Math.max(cap, Math.max(base + delta, stats.energyPerTick()));
         }
-        return Math.max(cap, energy);
+        return Math.max(cap == 0 ? base : cap, energy);
     }
 
     int relativeFace(Direction worldSide) {
@@ -290,7 +316,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                 setChanged();
             }
             var stats =
-                    upgrades.stats(
+                    upgrades.installedStats(
                             recipe.duration(), recipe.effectiveEnergyPerTick(), baseCap, baseTier);
             if (!stats.operable()) continue;
             if (ch.duration != stats.duration()) {
@@ -304,13 +330,15 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
             plannedRecipes[lane] = recipe;
             plannedStats[lane] = stats;
             plannedHeatOnlyCost[lane] =
-                    heated
-                            ? upgrades.stats(
-                                            recipe.duration(),
-                                            recipe.heatTier().heatingEnergyPerTick(),
-                                            baseCap,
-                                            baseTier)
-                                    .energyPerTick()
+                    heated && recipe.heatTier().isHeated()
+                            ? Math.min(
+                                    stats.energyPerTick(),
+                                    upgrades.installedStats(
+                                                    recipe.duration(),
+                                                    recipe.heatTier().heatingEnergyPerTick(),
+                                                    baseCap,
+                                                    baseTier)
+                                            .energyPerTick())
                             : 0;
             ready[lane] = true;
         }
@@ -506,11 +534,21 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
                 (slotIdx, tag) ->
                         matchesInputTag(
                                 inventory.getItem(ChemicalPoolInventory.INPUT_START + slotIdx),
-                                tag));
+                                tag),
+                this::outputLimit);
     }
 
-    private static ItemView itemView(ItemStack stack) {
-        if (stack.isEmpty()) return new ItemView("", 0, 64);
+    private int outputLimit(int index, String id) {
+        var product = WorkshopPlatform.stack(id, 1);
+        if (product.isEmpty()) return 0;
+        int slot = ChemicalPoolInventory.OUTPUT_START + index;
+        var existing = inventory.getItem(slot);
+        if (!existing.isEmpty() && !WorkshopPlatform.sameItem(existing, product)) return 0;
+        return Math.min(inventory.getMaxStackSize(), inventory.automationLimit(slot, product));
+    }
+
+    private ItemView itemView(ItemStack stack) {
+        if (stack.isEmpty()) return new ItemView("", 0, inventory.getMaxStackSize());
         return new ItemView(
                 WorkshopPlatform.itemId(stack), stack.getCount(), stack.getMaxStackSize());
     }

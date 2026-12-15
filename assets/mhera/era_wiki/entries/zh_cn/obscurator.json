@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 210,
   "title": "拟态板",
-  "summary": "可将建筑泡沫墙伪装成 24 种常见建筑方块外观的 电动涂装工具，容量 400,000 FE，单次耗电 4,000 FE。",
+  "summary": "储电 400,000 FE 的建筑伪装工具，可将建筑泡沫墙伪装成 24 种常见方块外观，单次耗电 4,000 FE。",
   "icon": "mhera:obscurator",
   "tags": [
     "拟态板",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:obscurator>用于将已固化的§<link;mhera:foam_wall#overview;建筑泡沫墙>伪装成周围环境材质。按住潜行键右击支持的样本方块可记录其纹理（不耗电），站立右击泡沫墙或已伪装墙面即可消耗 4,000 FE 应用该外观。"
+          "text": "§<item;mhera:obscurator>用来把已固化的§<link;mhera:foam_wall#overview;建筑泡沫墙>伪装成周围的建筑材质。潜行右击支持的样本方块可记录它的外观且不耗电，站立右击泡沫墙或已伪装墙面则消耗 4,000 FE 应用该材质。"
         },
         {
           "type": "table",
@@ -62,7 +62,7 @@
           "type": "bullets",
           "items": [
             "支持采样石头、圆石与深板岩；石砖、红砖块与磨制安山岩；末地石、砂岩与 6 种主世界木板；铜铁金块与石英块，下界岩、下界砖块与黑曜石，以及机电纪元的§<item;mhera:basalt>、§<item;mhera:rubber_planks>与§<item;mhera:reinforced_stone>。",
-            "水和熔岩外观可通过手持水片或熔岩片直接点击泡沫墙应用；伪装墙挖掘后掉落白色建筑泡沫墙。"
+            "水和熔岩外观也可手持§<link;mhera:empty_cell#overview;水片或熔岩片>直接右击泡沫墙应用；挖掉伪装墙后会掉落白色建筑泡沫墙。"
           ]
         }
       ]

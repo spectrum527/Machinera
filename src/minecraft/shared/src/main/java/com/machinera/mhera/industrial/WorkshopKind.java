@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectricHeaterPhysics;
+import com.machinera.mhera.content.FluidFuelRegistry;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 
 enum WorkshopKind {
@@ -36,7 +37,7 @@ enum WorkshopKind {
     FLUID_HEAT("fluid_heat_generator", 0, 0, 0, 0),
     RADIOISOTOPE_HEAT("rt_heat_generator", 0, 0, 0, 0),
     FERMENTER("fermenter", 0, 0, 0, 0),
-    SEMIFLUID("semifluid_generator", 0, 0, 64000, 1),
+    SEMIFLUID("semifluid_generator", 0, 0, FluidFuelRegistry.SEMIFLUID_CAPACITY_FE, 1),
     STEAM_BOILER("steam_generator", 0, 0, 0, 0),
     STEAM_REPRESSURIZER("steam_repressurizer", 0, 64, 40000, 2),
     CONDENSER("condenser", 0, 8, 128000, 2),
@@ -300,9 +301,8 @@ enum WorkshopKind {
             case FLUID_REGULATOR, FLUID_DISTRIBUTOR, WEIGHTED_DISTRIBUTOR -> 1000;
             case FERMENTER, HEAT_EXCHANGER -> 2000;
             case REPLICATOR -> 16000;
-            case SEMIFLUID,
-                    FLUID_HEAT,
-                    STEAM_BOILER,
+            case SEMIFLUID, FLUID_HEAT -> FluidFuelRegistry.FUEL_TANK_MB;
+            case STEAM_BOILER,
                     STEAM_REPRESSURIZER,
                     STEAM_TURBINE,
                     CONDENSER,

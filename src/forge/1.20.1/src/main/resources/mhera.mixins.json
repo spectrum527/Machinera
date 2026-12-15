@@ -1,8 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.machinera.mhera.equipment.client",
+  "package": "com.machinera.mhera.mixin",
   "compatibilityLevel": "JAVA_17",
-  "client": ["QuantumLightmapMixin"],
+  "server": ["ServerWorldAccessMixin"],
+  "client": ["QuantumLightmapMixin", "ClientWorldAccessMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:reactor_fluid_port> sits in the 5x5x5 pressure vessel wall and exposes the reactor core's 10,000 mB cold §<link;mhera:coolant#overview;Coolant> tank and 10,000 mB §<link;mhera:hot_coolant#overview;Hot Coolant> tank. A single vessel can include multiple fluid ports dedicated to separate intake and exhaust lines."
+          "text": "The §<item;mhera:reactor_fluid_port> sits in the 5x5x5 pressure vessel wall and connects directly to the reactor's 10,000 mB cold §<link;mhera:coolant#overview;Coolant> tank and 10,000 mB §<link;mhera:hot_coolant#overview;Hot Coolant> tank. A single vessel can hold multiple fluid ports to separate cold intake and hot exhaust lines."
         },
         {
           "type": "table",
@@ -34,16 +34,16 @@
           ],
           "rows": [
             [
-              "Connected core tanks",
-              "10,000 mB Coolant intake + 10,000 mB Hot Coolant output"
+              "Connected reactor tanks",
+              "10,000 mB cold Coolant intake tank and 10,000 mB Hot Coolant output tank"
             ],
             [
               "Upgrade slots",
-              "1 slot accepting Fluid Pulling Upgrade or Fluid Ejector Upgrade"
+              "1 slot (accepts Fluid Pulling Upgrade or Fluid Ejector Upgrade)"
             ],
             [
               "Upgrade cycle interval",
-              "Every 8 game ticks"
+              "Pulls or pushes once every 8 game ticks"
             ],
             [
               "Upgrade batch cap",
@@ -51,7 +51,7 @@
             ],
             [
               "Hand interaction",
-              "Right-click with buckets or fluid cells to fill cold coolant or drain hot coolant"
+              "Right-click with buckets or fluid cells to insert cold coolant or drain hot coolant"
             ]
           ]
         },
@@ -68,7 +68,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Hot Coolant drained from this port feeds a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, which transfers HU to a §<link;mhera:steam_generator#overview;Steam Generator> and returns cold Coolant back to the vessel. Installing a §<item;mhera:fluid_ejector_upgrade> inside the port pushes Hot Coolant directly into an adjacent heat exchanger or tank."
+          "text": "Send Hot Coolant from this port into a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger> to transfer HU to a §<link;mhera:steam_generator#overview;Steam Generator> for power, then return the cooled Coolant to another fluid port on the vessel. Installing a §<item;mhera:fluid_ejector_upgrade> pushes Hot Coolant directly into an adjacent heat exchanger or tank without extra extraction pipes."
         }
       ]
     }

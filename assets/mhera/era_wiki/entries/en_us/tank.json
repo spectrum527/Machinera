@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 60,
   "title": "Tank",
-  "summary": "24,000 mB utility fluid tank equipped with 4 fluid upgrade slots for active fluid pulling and ejection.",
+  "summary": "Utility fluid tank holding 24,000 mB with 4 fluid upgrade slots for active pulling and ejection.",
   "icon": "mhera:tank",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:tank> is crafted shapelessly from an §<item;mhera:iron_tank>, a Tin Casing, and a Glass Pane. Trading down from 32,000 mB to 24,000 mB capacity, it is the only tank in Machinera with a 4-slot upgrade bay for active fluid transfers and is also an ingredient for the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
+          "text": "The §<item;mhera:tank> is crafted shapelessly from an §<item;mhera:iron_tank>, a Tin Casing, and a Glass Pane. Although its capacity drops from 32,000 mB to 24,000 mB, it is the only tank in Machinera with a 4-slot upgrade bay for active fluid transfers, and it is also used to craft the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
         },
         {
           "type": "table",
@@ -39,19 +39,19 @@
             ],
             [
               "Upgrade slots",
-              "4 slots accepting Fluid Ejector Upgrade and Fluid Pulling Upgrade"
+              "4 slots accepting Fluid Ejector Upgrades and Fluid Pulling Upgrades"
             ],
             [
               "Active transfer rate",
-              "Runs every 8 ticks; each slot moves 100, 400, or 1,000 mB (at 1, 2, or 3+ upgrades)"
+              "Runs every 8 ticks; each slot moves 100, 400, or 1,000 mB with 1, 2, or 3+ upgrades installed"
             ],
             [
               "Container interaction",
-              "Right-click in world or click the GUI fluid well with buckets or fluid cells; use the GUI Empty button to clear stored fluid"
+              "Right-click the tank block directly or click the GUI fluid gauge with buckets or fluid cells; click the GUI Empty button to clear stored fluid"
             ],
             [
               "Relocation and emptying",
-              "Breaking or dismantling drops installed upgrades separately while retaining stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
+              "Breaking or dismantling drops installed upgrades separately while keeping stored fluid on the tank item for placement; besides the GUI button, crafting a filled tank by itself empties it back into an empty tank"
             ]
           ]
         },

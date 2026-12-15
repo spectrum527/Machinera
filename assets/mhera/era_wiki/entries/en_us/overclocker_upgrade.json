@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 10,
   "title": "Overclocker upgrade",
-  "summary": "Shortens processing time and increases power demand. Check the source, cables and machine input together.",
+  "summary": "Shortens machine processing time and raises power draw; check the power source, cables, and machine input limit together.",
   "icon": "mhera:overclocker_upgrade",
   "tags": [
     "upgrade",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "On a standard processor each upgrade multiplies time by 0.7 and power by 1.6, rounding after the FE calculation. The machine can pause and accumulate charge. The figures below assume a fully supplied Macerator."
+          "text": "In a standard processor, each Overclocker Upgrade multiplies base processing time by 0.7 and power draw by 1.6, rounding after the FE calculation. When power falls short, the machine pauses to accumulate charge and resumes once enough energy is stored. The table below shows a fully supplied Macerator."
         },
         {
           "type": "table",
@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "At 16 overclockers, one §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises the input limit from 4,096 to 16,384 FE/t."
+          "text": "With 16 Overclocker Upgrades installed, at least one §<link;mhera:transformer_upgrade#overview;I/O Upgrade> is recommended to raise the machine's input limit from 4,096 to 16,384 FE/t."
         }
       ]
     },
@@ -102,9 +102,9 @@
         {
           "type": "bullets",
           "items": [
-            "Three §<item;mhera:reactor_coolant_cell> units craft 2 upgrades, three §<item;mhera:triple_reactor_coolant_cell> units craft 6, and three §<item;mhera:sextuple_reactor_coolant_cell> units craft 12.",
-            "At high overclock counts, check the source, shared cable segments and machine input before adding I/O and Energy Storage Upgrades.",
-            "Accepted in Macerator, Extractor, Compressor, Electric Furnace, Metal Former, Ore Washing Plant, Thermal Centrifuge, Recycler, Block Cutter, Canner, Solid Canner, Fluid Bottler, Pump, UU Assembly Bench, and Chemical Reaction Pool (not accepted in Induction Furnace or Electrolyzer)."
+            "Higher-tier coolant cells multiply crafting yield: three §<item;mhera:reactor_coolant_cell> units craft 2 upgrades, three §<item;mhera:triple_reactor_coolant_cell> units craft 6, and three §<item;mhera:sextuple_reactor_coolant_cell> units craft 12.",
+            "At high overclock counts, check the power source, each cable segment, and the machine's input limit before adding I/O Upgrades and Energy Storage Upgrades.",
+            "Accepted in standard processors (Macerator, Extractor, Compressor, Electric Furnace, Metal Former, Ore Washing Plant, Thermal Centrifuge, Recycler, and Block Cutting Machine), fluid and canning machines (Fluid/Solid Canning Machine, Solid Canning Machine, Bottling Plant, Pump, and Electrolyzer), the UU Assembly Bench, and the Chemical Reaction Pool; not accepted in the Induction Furnace."
           ]
         }
       ]

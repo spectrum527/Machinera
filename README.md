@@ -4,7 +4,7 @@
 
 ![机电纪元 (Machinera) 项目封面](assets/brand/cover.jpg)
 
-> `main` 仅维护 4.x。[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 保留 3.9.9。旧世界须停服后用[离线工具](tools/migration/README.md)转换副本。请保留原世界和旧版运行环境，转换后的副本无法降级。
+> `main` 维护 4.x，[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 保留 3.9.9。升级 3.2.5 或 3.9.9 世界时，先退出游戏或停服，复制世界并保留原档。仅在相同 Minecraft 和加载器版本的副本上，把已安装的纪元模组一起换成 4.0.0。首次打开世界时，机电纪元会[自动备份并迁移](tools/migration/README.md)，失败时阻止加载。请保留原版模组和配置，4.x 世界无法降级。
 > [4.0.0 变更与升级说明](docs/4.0.0.md)
 
 **机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心工业模组，受 IC2 启发而制作，融合了大量自创机制与体系化科技玩法，涵盖 FE 电网、加工机器、管道物流与核工业体系。

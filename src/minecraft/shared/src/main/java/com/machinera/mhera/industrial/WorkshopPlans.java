@@ -185,12 +185,17 @@ final class WorkshopPlans {
         return false;
     }
 
+    private static boolean excludedFromFoodCanning(ItemStack item) {
+        return WorkshopPlatform.tagged(item, "mhera:exclude_from_food_canning");
+    }
+
     static int cannedServings(ItemStack item) {
         if (item.isEmpty()) return 0;
         String id = WorkshopPlatform.itemId(item);
         if (id.equals("mhera:tin_can")
                 || id.equals("mhera:filled_tin_can")
-                || id.equals("mhera:terra_wart")) {
+                || id.equals("mhera:terra_wart")
+                || excludedFromFoodCanning(item)) {
             return 0;
         }
         int nutrition = WorkshopPlatform.foodNutrition(item);
@@ -463,7 +468,12 @@ final class WorkshopPlans {
     // Classic manual slots are intentionally unordered (including the coal-fuel path).
     static boolean acceptsClassicPair(ItemStack item, ItemStack other) {
         if (other.isEmpty()) return true;
-        boolean guarded = false;
+        // Either slot can hold the tin. A matching explicit recipe still takes precedence.
+        boolean guarded =
+                (WorkshopPlatform.itemId(other).equals("mhera:tin_can")
+                                && excludedFromFoodCanning(item))
+                        || (WorkshopPlatform.itemId(item).equals("mhera:tin_can")
+                                && excludedFromFoodCanning(other));
         for (var recipe : WorkshopRecipes.forType(WorkshopRecipeRegistry.CANNER_BOTTLE)) {
             if (recipe.inputs().size() != 2) continue;
             for (int index = 0; index < 2; index++) {

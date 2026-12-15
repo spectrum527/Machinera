@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_boat> is Machinera's fastest personal watercraft. It has no internal battery slot and draws 16 FE/t from a §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack> worn in the rider's chest or Curios back slot to deliver +0.042 thrust."
+          "text": "The §<item;mhera:electric_boat> is Machinera's fastest personal watercraft. It has no internal battery slot and draws 16 FE/t from a §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack> worn in the rider's chest or Curios back slot to deliver +0.042 forward thrust."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Power source",
-              "Rider's worn BatPack, Advanced BatPack, or Energy Pack"
+              "Rider's worn §<item;mhera:batpack>, §<item;mhera:advanced_batpack>, or §<item;mhera:energy_pack>"
             ],
             [
               "Power draw / bonus thrust",
@@ -43,7 +43,7 @@
             ],
             [
               "Unpowered fallback",
-              "Zero bonus thrust; drops intact §<item;mhera:electric_boat> when broken"
+              "Zero bonus thrust (basic floating and normal paddling only); drops intact §<item;mhera:electric_boat> when broken"
             ]
           ]
         },
@@ -60,7 +60,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Electric Boat carries players across water; for automated cross-ocean item shipping, see Transitera's Smart Port and Electric Cargo Boat."
+          "text": "The Electric Boat is meant for fast personal travel across water. For automated cross-ocean item shipping, see Transitera's Smart Port and Electric Cargo Boat."
         }
       ]
     }

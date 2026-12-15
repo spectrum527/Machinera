@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 160,
   "title": "OD Scanner",
-  "summary": "ore detector holding 400,000 FE that counts ore blocks within a 7x7x7 cube for 200 FE per scan and guides the Miner.",
+  "summary": "Ore detector holding 400,000 FE that counts ore blocks in a 7x7x7 cube for 200 FE per scan and guides the Miner.",
   "icon": "mhera:scanner",
   "tags": [
     "od scanner",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:scanner> surveys nearby ore veins and guides the §<link;mhera:miner#overview;Miner>. Right-clicking spends 200 FE to tally every ore block within a 3-block radius (7x7x7 volume) around the player and opens a breakdown screen."
+          "text": "The §<item;mhera:scanner> surveys nearby ore veins and guides the §<link;mhera:miner#overview;Miner>. Right-clicking spends 200 FE to tally every ore block within a 3-block radius (7x7x7 cube) around you and opens a breakdown screen."
         },
         {
           "type": "table",
@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "Supports 2,000 handheld scans per full charge for checking tunnel walls.",
-            "Placing it inside a Miner expands mining reach horizontally around the pipe column."
+            "Supports 2,000 handheld scans on a full charge for checking behind tunnel walls.",
+            "Placing it in a Miner's scanner slot lets the Miner reach horizontally for ores around the pipe column instead of drilling straight down only."
           ]
         }
       ]

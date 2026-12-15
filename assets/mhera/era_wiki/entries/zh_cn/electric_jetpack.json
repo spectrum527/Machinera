@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 220,
   "title": "电动喷气背包",
-  "summary": "储电 120,000 FE 的 电动飞行背包，常规上升耗电 32 FE/t，悬停模式耗电 28 FE/t，支持挂载至胸甲。",
+  "summary": "储电 120,000 FE 的电动飞行背包，常规上升耗电 32 FE/t，悬停模式耗电 28 FE/t，支持挂载到胸甲上。",
   "icon": "mhera:electric_jetpack",
   "tags": [
     "电动喷气背包",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_jetpack>以电力提供垂直推进与空中悬停，储电上限 120,000 FE。既可直接穿在胸甲槽（或背部饰品槽）使用，也可借助§<link;mhera:jetpack_attachment_plate#overview;喷气背包连接板>安装到任意胸甲上。"
+          "text": "§<item;mhera:electric_jetpack>以电力驱动垂直上升和空中悬停，储电上限 120,000 FE。它既可以直接穿在胸甲槽（或 Curios 背部饰品槽），也可以通过§<link;mhera:jetpack_attachment_plate#overview;喷气背包连接板>安装到任意未改装胸甲上。"
         },
         {
           "type": "table",

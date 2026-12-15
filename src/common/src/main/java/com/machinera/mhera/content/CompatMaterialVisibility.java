@@ -18,9 +18,9 @@ public final class CompatMaterialVisibility {
     /** Optional metals. An external ingot is required for each chain. */
     public static final List<String> METALS = List.of("osmium", "nickel", "zinc");
 
-    /** Machines which accept data-driven ore recipes. */
+    /** Machines which accept data-driven single-input processing recipes. */
     public static final List<String> MACHINES =
-            List.of("macerator", "compressor", "ore_washer", "centrifuge");
+            List.of("macerator", "compressor", "ore_washer", "centrifuge", "extractor");
 
     private static final List<String> DEFAULT_ORDER =
             List.of("mhera", "mekanism", "thermal", "create");

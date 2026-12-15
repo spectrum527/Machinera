@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 40,
   "title": "蒸馏水",
-  "summary": "无水垢纯净工业用水，由太阳能蒸馏机、冷凝机或化学反应池氢氧合成制备。",
+  "summary": "不会结垢的纯净工业用水，由太阳能蒸馏机、冷凝机或化学反应池氢氧合成制得。",
   "icon": "mhera:distilled_water_cell",
   "tags": [
     "蒸馏水",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "由太阳能蒸馏机日晒蒸馏、蒸汽冷凝机回收或化学反应池氢氧化合（200 mB 氢气与 100 mB 氧气化合产出 200 mB 蒸馏水）制得的纯净水，注入锅炉不会结垢。"
+          "text": "蒸馏水是一种不产生水垢的纯净工业用水，可通过太阳能蒸馏机日晒蒸馏、蒸汽冷凝机回收，或在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中将 200 mB 氢气与 100 mB 氧气化合（产出 200 mB 蒸馏水）制得。"
         },
         {
           "type": "paragraph",
-          "text": "用于注入§<link;mhera:steam_generator#overview;蒸汽机>避免水垢累积（普通水运行满 10,000 周期会结垢停机），同时以 1:1 节省比例加 1 份青金石粉富集 1,000 mB 冷却液，并参与重水浓缩与灼热熔岩裂解。"
+          "text": "将蒸馏水通入§<link;mhera:steam_generator#overview;蒸汽机>可避免结垢（普通水累计运行 10,000 周期会结垢停机）。在装罐机中配制 1,000 mB §<link;mhera:coolant#overview;冷却液>时，使用蒸馏水只需 1 份青金石粉（普通水需要 8 份）。蒸馏水也用于重水浓缩和灼热熔岩裂解。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:distilled_water_cell>、§<item;mhera:distilled_water_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "300 K / 1,000"
             ],
             [

@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 20,
   "title": "Uranium 235",
-  "summary": "Fissile uranium isotope separated in the Thermal Centrifuge and combined with Uranium 238 to craft Enriched Uranium Nuclear Fuel.",
+  "summary": "Fissile uranium isotope separated in the Thermal Centrifuge from crushed or purified uranium ore to craft Enriched Uranium Nuclear Fuel.",
   "icon": "mhera:uranium_235",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:small_uranium_235> and §<item;mhera:uranium_235> supply the fissile fraction needed for §<item;mhera:uranium>. Separating Crushed or Purified Uranium Ore in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (minimum heat 3,000) produces 1 Tiny Pile of Uranium 235 per operation; nine tiny piles craft or compress into one Uranium 235 and unpack shapelessly back into nine."
+          "text": "§<item;mhera:small_uranium_235> and §<item;mhera:uranium_235> supply the fissile isotope needed for §<item;mhera:uranium>. Separating Crushed or Purified Crushed Uranium Ore in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> (minimum heat 3,000) yields 1 Tiny Pile of Uranium 235 per operation. Nine tiny piles craft or compress into one Uranium 235 and unpack shapelessly back into nine."
         },
         {
           "type": "table",
@@ -35,19 +35,19 @@
           "rows": [
             [
               "Inventory radiation",
-              "3,000 ticks (150 seconds), amplifier 100 (requires full hazmat or Containment Box)"
+              "3,000 game ticks (150 seconds), strength 100 (requires full hazmat armor or a Containment Box)"
             ],
             [
               "Centrifuge requirement",
-              "Minimum heat 3,000, 192 FE/t, 500 ticks"
+              "Thermal Centrifuge at minimum heat 3,000, 192 FE/t, 500 game ticks"
             ],
             [
               "Unit conversion",
-              "1x Uranium 235 converts to and from 9x Tiny Pile of Uranium 235"
+              "1 Uranium 235 converts to and from 9 Tiny Piles of Uranium 235"
             ],
             [
               "Fuel formulation",
-              "3x Tiny Pile of Uranium 235 + 6x Uranium 238 (or Refined Uranium) crafts 1x Enriched Uranium"
+              "3 Tiny Piles of Uranium 235 and 6 Uranium 238 (or Refined Uranium) craft 1 Enriched Uranium Nuclear Fuel"
             ]
           ]
         },

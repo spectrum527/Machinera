@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 80,
   "title": "Condenser",
-  "summary": "Steam condenser converting 1,000 mB of exhaust steam into 1 mB of Distilled Water for 8 FE.",
+  "summary": "Electric steam condenser turning 1,000 mB of exhaust steam into 1 mB of Distilled Water for 8 FE.",
   "icon": "mhera:condenser",
   "tags": [
     "condenser",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:condenser> is a electric machine that condenses exhaust §<link;mhera:steam#overview;Steam> or §<link;mhera:superheated_steam#overview;Superheated Steam> into §<link;mhera:distilled_water#overview;Distilled Water> without requiring heat vents, pushing Distilled Water out its front face."
+          "text": "The §<item;mhera:condenser> is an electric machine that condenses exhaust §<link;mhera:steam#overview;Steam> or §<link;mhera:superheated_steam#overview;Superheated Steam> into §<link;mhera:distilled_water#overview;Distilled Water> without needing heat vents, pushing Distilled Water out its front face automatically."
         },
         {
           "type": "table",
@@ -31,15 +31,15 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 128,000 FE buffer (1 battery discharge slot)"
+              "Uses FE, 128,000 FE internal buffer (includes 1 battery discharge slot)"
             ],
             [
               "Condensation rate and cost",
-              "1,000 mB Steam to 1 mB Distilled Water per tick at 8 FE/t"
+              "Converts 1,000 mB of Steam or Superheated Steam into 1 mB of Distilled Water per tick at 8 FE/t"
             ],
             [
               "Fluid tanks",
-              "10,000 mB steam inlet tank, 10,000 mB Distilled Water outlet tank (1,000 mB/t out front)"
+              "10,000 mB steam inlet tank, 10,000 mB Distilled Water outlet tank (pushes up to 1,000 mB/t out the front)"
             ]
           ]
         }
@@ -57,7 +57,7 @@
         {
           "type": "bullets",
           "items": [
-            "Can be placed directly behind the rear exhaust port of a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> to clear exhaust steam and recover Distilled Water."
+            "Place the Condenser directly behind the rear exhaust port of a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> to clear exhaust steam, prevent turbine backpressure, and recover Distilled Water."
           ]
         }
       ]

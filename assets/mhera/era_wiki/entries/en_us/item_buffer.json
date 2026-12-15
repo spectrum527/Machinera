@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 100,
   "title": "Item buffer",
-  "summary": "Unpowered 26-slot relay inventory that pushes up to 16 items every 8 ticks from its front face when fitted with an Ejector Upgrade.",
+  "summary": "Unpowered 26-slot relay container that pushes up to 16 items every 8 ticks from its front face when fitted with an Ejector Upgrade.",
   "icon": "mhera:item_buffer",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:item_buffer> requires no FE and holds 26 storage slots (slots 0 to 25) plus one dedicated §<item;mhera:ejector_upgrade> slot (slot 26). Automation can insert items through any permitted face, while external extraction is restricted to the front face."
+          "text": "The §<item;mhera:item_buffer> runs without FE and has 26 general storage slots plus 1 dedicated §<item;mhera:ejector_upgrade> slot. Pipes or machines can insert items through any permitted face, while external extraction only works from the front face."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Power draw",
-              "0 FE/t"
+              "0 FE/t (no power grid required)"
             ],
             [
               "Inventory layout",
-              "26 item buffer slots + 1 Ejector Upgrade slot"
+              "26 item buffer slots and 1 Ejector Upgrade slot"
             ],
             [
-              "Passive extraction face",
-              "Front face only"
+              "External extraction face",
+              "Front face only (for hoppers or extraction pipes)"
             ],
             [
               "Active push rate",
-              "Up to 16 items every 8 ticks out of the front face when an Ejector Upgrade is installed"
+              "Up to 16 items every 8 ticks out of the front face when an Ejector Upgrade is installed in the upgrade slot"
             ]
           ]
         },

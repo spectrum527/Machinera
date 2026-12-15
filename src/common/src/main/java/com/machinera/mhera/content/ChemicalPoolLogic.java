@@ -1,8 +1,10 @@
 package com.machinera.mhera.content;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiPredicate;
+import java.util.function.ToIntBiFunction;
 
 /**
  * Pure Java 17 rule engine and atomic recipe matcher for the Chemical Reaction Pool ({@code
@@ -185,6 +187,35 @@ public final class ChemicalPoolLogic {
             List<ItemView> outputItems,
             BiPredicate<String, String> fluidMatches,
             BiPredicate<Integer, String> inputSlotMatchesTag) {
+        return match(
+                recipe,
+                activeFluidSlots,
+                activeItemSlots,
+                inputTanks,
+                outputTanks,
+                inputItems,
+                outputItems,
+                fluidMatches,
+                inputSlotMatchesTag,
+                (slot, id) -> outputItems.get(slot).maxStackSize());
+    }
+
+    /**
+     * Matches using the actual stack limit of each proposed product at a slot. Return zero for
+     * missing products or incompatible stack components. The legacy overload only knows the limits
+     * supplied in the slot views.
+     */
+    public static MatchResult match(
+            ChemicalReactionRecipe recipe,
+            int activeFluidSlots,
+            int activeItemSlots,
+            List<TankView> inputTanks,
+            List<TankView> outputTanks,
+            List<ItemView> inputItems,
+            List<ItemView> outputItems,
+            BiPredicate<String, String> fluidMatches,
+            BiPredicate<Integer, String> inputSlotMatchesTag,
+            ToIntBiFunction<Integer, String> outputSlotLimit) {
         if (recipe == null) {
             return new MatchResult(false, false, List.of(), List.of(), List.of(), List.of());
         }
@@ -219,30 +250,10 @@ public final class ChemicalPoolLogic {
             }
         }
 
-        // 2. Plan item input debits
-        int[] remItemIn = new int[itemLimit];
-        for (int i = 0; i < itemLimit; i++) remItemIn[i] = inputItems.get(i).count();
-        var itemDebits = new ArrayList<ItemDebit>();
-        for (var req : recipe.itemInputs()) {
-            int need = req.count();
-            for (int s = 0; s < itemLimit && need > 0; s++) {
-                var view = inputItems.get(s);
-                if (view.isEmpty() || remItemIn[s] <= 0) continue;
-                boolean matches =
-                        req.isTag()
-                                ? inputSlotMatchesTag != null
-                                        && inputSlotMatchesTag.test(s, req.tagName())
-                                : req.idOrTag().equals(view.itemId());
-                if (matches) {
-                    int take = Math.min(need, remItemIn[s]);
-                    remItemIn[s] -= take;
-                    need -= take;
-                    itemDebits.add(new ItemDebit(s, take));
-                }
-            }
-            if (need > 0) {
-                return new MatchResult(false, false, List.of(), List.of(), List.of(), List.of());
-            }
+        var itemDebits =
+                planIngredients(recipe.itemInputs(), inputItems, itemLimit, inputSlotMatchesTag);
+        if (itemDebits == null) {
+            return new MatchResult(false, false, List.of(), List.of(), List.of(), List.of());
         }
 
         // 3. Plan fluid output credits
@@ -298,7 +309,7 @@ public final class ChemicalPoolLogic {
             var iv = outputItems.get(i);
             simOutItemId[i] = iv.isEmpty() ? "" : iv.itemId();
             simOutItemCnt[i] = iv.isEmpty() ? 0 : iv.count();
-            simOutItemMax[i] = iv.maxStackSize() > 0 ? iv.maxStackSize() : 64;
+            simOutItemMax[i] = Math.max(0, iv.maxStackSize());
         }
         var itemCredits = new ArrayList<ItemCredit>();
         for (var out : recipe.itemOutputs()) {
@@ -306,7 +317,10 @@ public final class ChemicalPoolLogic {
             // Stack into matching non-empty slots first
             for (int s = 0; s < outItemLimit && rem > 0; s++) {
                 if (!simOutItemId[s].isEmpty() && simOutItemId[s].equals(out.itemId())) {
-                    int space = simOutItemMax[s] - simOutItemCnt[s];
+                    int limit =
+                            Math.min(simOutItemMax[s], outputSlotLimit.applyAsInt(s, out.itemId()));
+                    if (limit <= simOutItemCnt[s]) continue;
+                    int space = limit - simOutItemCnt[s];
                     if (space > 0) {
                         int add = Math.min(rem, space);
                         simOutItemCnt[s] += add;
@@ -318,10 +332,13 @@ public final class ChemicalPoolLogic {
             // Then place into empty slots
             for (int s = 0; s < outItemLimit && rem > 0; s++) {
                 if (simOutItemId[s].isEmpty()) {
-                    int add = Math.min(rem, 64);
+                    int limit =
+                            Math.min(simOutItemMax[s], outputSlotLimit.applyAsInt(s, out.itemId()));
+                    if (limit <= 0) continue;
+                    int add = Math.min(rem, limit);
                     simOutItemId[s] = out.itemId();
                     simOutItemCnt[s] = add;
-                    simOutItemMax[s] = 64;
+                    simOutItemMax[s] = limit;
                     rem -= add;
                     itemCredits.add(new ItemCredit(s, out.itemId(), add));
                 }
@@ -344,6 +361,68 @@ public final class ChemicalPoolLogic {
                 List.copyOf(itemDebits),
                 List.copyOf(fluidCredits),
                 List.copyOf(itemCredits));
+    }
+
+    // At most six ingredients and six slots. Residual edges allow a later requirement to
+    // reassign an earlier one, including when several overlapping tags each need multiple items.
+    private static List<ItemDebit> planIngredients(
+            List<ChemicalReactionRecipe.ItemIngredient> ingredients,
+            List<ItemView> slots,
+            int limit,
+            BiPredicate<Integer, String> matchesTag) {
+        if (ingredients.isEmpty()) return List.of();
+        int start = ingredients.size();
+        int sink = start + limit;
+        int[][] capacity = new int[sink + 1][sink + 1];
+        for (int slot = 0; slot < limit; slot++) {
+            var view = slots.get(slot);
+            if (view.isEmpty()) continue;
+            capacity[start + slot][sink] = view.count();
+            for (int i = 0; i < start; i++) {
+                var req = ingredients.get(i);
+                boolean matches =
+                        req.isTag()
+                                ? matchesTag != null && matchesTag.test(slot, req.tagName())
+                                : req.idOrTag().equals(view.itemId());
+                if (matches) capacity[i][start + slot] = view.count();
+            }
+        }
+        int[] parent = new int[sink + 1];
+        int[] queue = new int[sink + 1];
+        for (int i = 0; i < start; i++) {
+            int remaining = ingredients.get(i).count();
+            while (remaining > 0) {
+                Arrays.fill(parent, -1);
+                parent[i] = i;
+                queue[0] = i;
+                int size = 1;
+                for (int j = 0; j < size && parent[sink] < 0; j++) {
+                    int from = queue[j];
+                    for (int to = 0; to <= sink; to++) {
+                        if (parent[to] < 0 && capacity[from][to] > 0) {
+                            parent[to] = from;
+                            queue[size++] = to;
+                        }
+                    }
+                }
+                if (parent[sink] < 0) return null;
+                int amount = remaining;
+                for (int v = sink; v != i; v = parent[v]) {
+                    amount = Math.min(amount, capacity[parent[v]][v]);
+                }
+                for (int v = sink; v != i; v = parent[v]) {
+                    capacity[parent[v]][v] -= amount;
+                    capacity[v][parent[v]] += amount;
+                }
+                remaining -= amount;
+            }
+        }
+        var debits = new ArrayList<ItemDebit>();
+        for (int slot = 0; slot < limit; slot++) {
+            int used = capacity[sink][start + slot];
+            if (used > 0) debits.add(new ItemDebit(slot, used));
+        }
+        return debits;
     }
 
     /** Returns every recipe from {@code catalog} whose inputs are currently satisfied. */

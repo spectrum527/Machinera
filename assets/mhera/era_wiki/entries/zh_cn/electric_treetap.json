@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 20,
   "title": "电动树脂提取器",
-  "summary": "以电力替代耐久消耗的 树脂采集工具，满电容量 40,000 FE，单次耗电 200 FE。",
+  "summary": "以电力代替耐久消耗的树脂采集工具，容量 40,000 FE，单次耗电 200 FE。",
   "icon": "mhera:electric_treetap",
   "tags": [
     "电动树脂提取器",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_treetap>是§<link;mhera:treetap#overview;木龙头>的电动版本。每次从湿润树脂孔提取 1 至 3 个§<item;mhera:resin>消耗 200 FE，满电状态下可连续采集 200 次且不会因磨损报废。"
+          "text": "§<item;mhera:electric_treetap>是§<link;mhera:treetap#overview;木龙头>的电动版。每次从湿润树脂孔提取 1 至 3 个§<item;mhera:resin>消耗 200 FE，满电可连续采集 200 次，不会因磨损报废。"
         },
         {
           "type": "table",
@@ -57,9 +57,9 @@
         {
           "type": "bullets",
           "items": [
-            "可在§<link;mhera:batbox#overview;低压储电箱>等储电设备或充电座中补充电量。",
-            "穿戴§<link;mhera:batpack#overview;电池背包>或携带自动充电电池时，可在主副手实时补电。",
-            "剩余电量低于 200 FE 时无法提取树脂，但工具本身不会损坏。"
+            "可在§<link;mhera:batbox#overview;低压储电箱>、其他储电设备或充电座中充电。",
+            "穿戴§<link;mhera:batpack#overview;电池背包>或在快捷栏携带自动充电电池时，手持即可自动补电。",
+            "剩余电量不足 200 FE 时无法继续采集，但工具不会损坏。"
           ]
         }
       ]

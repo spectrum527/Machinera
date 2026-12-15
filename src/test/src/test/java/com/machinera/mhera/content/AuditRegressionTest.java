@@ -122,14 +122,15 @@ class AuditRegressionTest {
 
     @Test
     void steamBoilerAndTurbineLoopCannotGenerateNetFreeEnergy() {
-        // Electric Heat Generator (Q = I^2 * R * t, max 10 coils -> 95.2% efficiency, 0.525 EU/HU):
-        // Even at the 100% theoretical ceiling (0.5 EU/HU), neither Stirling nor Steam loops gain
-        // net energy; with real 1-ohm internal resistance every loop is strictly net-negative.
-        double stirlingReturnPerHu = 2;
         for (int coils = 1; coils <= ElectricHeaterPhysics.MAX_COILS; coils++) {
             assertTrue(
-                    stirlingReturnPerHu < ElectricHeaterPhysics.euCost(coils, 1),
-                    "Stirling loop must be strictly net-loss for " + coils + " coils");
+                    StirlingPhysics.MAX_FE
+                            < ElectricHeaterPhysics.euCost(coils, StirlingPhysics.MAX_HU),
+                    "Ordinary Stirling loop must lose energy with " + coils + " coils");
+            assertTrue(
+                    StirlingPhysics.KINETIC_KU
+                            < ElectricHeaterPhysics.euCost(coils, StirlingPhysics.KINETIC_HU),
+                    "The water-cooled loop must lose energy even before pumping");
         }
 
         // Normal steam: boiler costs 110 HU -> turbine yields 200 KU (200 FE).

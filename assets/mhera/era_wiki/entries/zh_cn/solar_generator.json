@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 40,
   "title": "太阳能发电机",
-  "summary": "白天露天放置时持续产出 4 FE/t 的基础光伏发电设备。",
+  "summary": "晴朗白昼露天放置时持续产出 4 FE/t 的基础光伏发电设备。",
   "icon": "mhera:solar_generator",
   "tags": [
     "solar_generator",
@@ -22,32 +22,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:solar_generator> 是无需燃料耗材的可再生电源。在具备天空光照的维度中，只要正上方无方块遮挡且处于晴朗白昼（天空暗度小于 4 且未降雨），即可持续产出 4 FE/t。"
+          "text": "§<item;mhera:solar_generator>无需燃料即可发电。在具备天空光照的维度中，只要正上方无方块遮挡且处于晴朗白昼（天空暗度小于 4 且未降雨），即可持续产出 4 FE/t。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
               "发电速率",
-              "4 FE/t（晴天白昼露天）"
+              "4 FE/t（晴朗白昼露天）"
             ],
             [
               "内置缓存",
               "8 FE"
             ],
             [
-              "输电与充电",
-              "除顶面受光外其余面便于接线（六个面均可输电），含 1 个 充电槽"
+              "输电与槽位",
+              "六个面均可输电（顶面需保持露天，通常从侧面或底面布线），内置 1 个充电槽"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "缓存 8 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 8 FE 电力缓存同时向充电槽和电网供电，两者共用 128 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },
@@ -63,8 +63,8 @@
         {
           "type": "bullets",
           "items": [
-            "将日间余电存入储电箱，供夜间和雨天使用。18 台发电机晴天合计 72 FE/t。",
-            "若同时安装了环保纪元，可将其进一步升级为 §<link;ecera:advanced_solar_panel#overview;高级太阳能发电机> 等高级光伏阵列。"
+            "建议将白天的富余电力存入储电箱，以供夜间和雨天使用；18 台太阳能发电机在晴天可合计输出 72 FE/t。",
+            "安装环保纪元后，可将其升级为§<link;ecera:advanced_solar_panel#overview;高级太阳能发电机>等更高阶的光伏设备。"
           ]
         }
       ]

@@ -22,6 +22,7 @@ final class ElectricalTooltipCatalogTest {
         assertEntry("mhera:mfe_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "2048");
         assertEntry("mhera:mfsu_chargepad", ElectricalTooltipCatalog.KEY_MACHINE, "8192");
         assertEntry("mhera:centrifuge", ElectricalTooltipCatalog.KEY_MACHINE, "12288");
+        assertEntry("mhera:stirling_generator", ElectricalTooltipCatalog.KEY_MACHINE, "170");
         assertEntry("mhera:kinetic_generator", ElectricalTooltipCatalog.KEY_MACHINE, "2048");
         assertEntry("mhera:mass_fabricator", ElectricalTooltipCatalog.KEY_MACHINE, "4096");
         assertEntry("mhera:chemical_reaction_pool", ElectricalTooltipCatalog.KEY_MACHINE, "4096");

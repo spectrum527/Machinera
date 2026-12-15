@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 160,
   "title": "Crystal Memory",
-  "summary": "Smelted data crystal that transfers scanned UU-Matter item patterns between a Scanner and Pattern Storage.",
+  "summary": "Smelted storage crystal holding one scanned UU-Matter item pattern for transferring blueprints between a Scanner and Pattern Storage.",
   "icon": "mhera:crystal_memory",
   "tags": [
     "crystal memory",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft §<item;mhera:raw_crystal_memory> first, then smelt it into a finished §<item;mhera:crystal_memory> (stack size 1). A blank Crystal Memory copies a scanned item blueprint out of a §<link;mhera:uu_scanner#overview;Scanner> or §<link;mhera:pattern_storage#overview;Pattern Storage> and writes it into another Pattern Storage unit."
+          "text": "Craft §<item;mhera:raw_crystal_memory> from silicon and clay materials first, then smelt it in a furnace or Electric Furnace to obtain §<item;mhera:crystal_memory> (max stack 1). A blank Crystal Memory copies one scanned item pattern out of a §<link;mhera:uu_scanner#overview;Scanner> or §<link;mhera:pattern_storage#overview;Pattern Storage> and writes it into another Pattern Storage block."
         },
         {
           "type": "table",
@@ -33,15 +33,15 @@
           "rows": [
             [
               "Bound items",
-              "mhera:raw_crystal_memory, mhera:crystal_memory"
+              "§<item;mhera:raw_crystal_memory>, §<item;mhera:crystal_memory>"
             ],
             [
               "Processing",
-              "Smelt Crystal Memory (raw) in a furnace to obtain Crystal Memory"
+              "Smelt Crystal Memory (raw) in a furnace or Electric Furnace to obtain Crystal Memory"
             ],
             [
               "Capacity",
-              "Stores 1 scannable item pattern"
+              "Stores 1 scanned item pattern"
             ]
           ]
         },

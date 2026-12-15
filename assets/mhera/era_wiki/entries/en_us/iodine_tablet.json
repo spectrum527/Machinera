@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 100,
   "title": "Iodine and iodine tablet",
-  "summary": "Anti-radiation consumable made from extracted Iodine and a Tin Plate; each tablet trims 20 ticks (1 second) off active Radiation.",
+  "summary": "Anti-radiation consumable made from extracted Iodine and a Tin Plate; each tablet shortens active Radiation by 20 game ticks (1 second).",
   "icon": "mhera:iodine_tablet",
   "tags": [
     "nuclear",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to make an §<item;mhera:iodine_tablet>. Machinera Radiation cannot be cleared by drinking a Milk Bucket. Right-clicking while afflicted with Radiation consumes one tablet to subtract 20 ticks (1 second) from the remaining effect duration, clearing the effect completely once remaining ticks reach 0. Unexposed players cannot consume tablets by accident."
+          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to craft an §<item;mhera:iodine_tablet>. Drinking a Milk Bucket does not cure Machinera Radiation. While afflicted, right-clicking with an Iodine Tablet consumes one tablet to reduce the remaining duration by 20 game ticks (1 second), clearing Radiation immediately once the timer reaches 0. Right-clicking while unaffected does not consume tablets."
         },
         {
           "type": "machine_recipe",

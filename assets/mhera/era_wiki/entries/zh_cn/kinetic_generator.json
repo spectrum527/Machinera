@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 10,
   "title": "动能发电机",
-  "summary": "正面接收动能，每 1 KU 生成 1 FE。例如输入 400 KU/t 时生成 400 FE/t。",
+  "summary": "从正面接收机械动能并按 1 KU 对应 1 FE 的比例发电。",
   "icon": "mhera:kinetic_generator",
   "tags": [
     "kinetic_generator",
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "正面接收动能，每 1 KU 生成 1 FE。例如输入 400 KU/t 时生成 400 FE/t。"
+          "text": "动能发电机从正面接收相邻动能发生机传来的机械动能，每 1 KU 生成 1 FE。例如正面输入 400 KU/t 时，机器每刻生成 400 FE。"
         },
         {
           "type": "paragraph",
-          "text": "缓存 40,000 FE。充电槽与电网共用 2,048 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 40,000 FE 电力缓存同时向充电槽和电网供电，两者共用 2,048 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },

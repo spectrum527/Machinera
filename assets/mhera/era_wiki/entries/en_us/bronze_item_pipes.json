@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 30,
   "title": "Bronze item pipes",
-  "summary": "Shortest-path item transport pipes in four batch sizes (1, 4, 16, and 64 items) with 3-tick per-block transit.",
+  "summary": "Directional item transport pipes with shortest-path routing in four batch sizes (1, 4, 16, and 64 items), taking 3 ticks per block.",
   "icon": "mhera:bronze_item_pipe_medium",
   "tags": [
     "logistics",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each bronze item pipe is crafted shapelessly from the matching Bronze Fluid Pipe and a vanilla Hopper. Every segment has a directional outlet collar (rotated with a §<link;mhera:wrench#overview;Wrench>) and moves cargo across one block every 3 server ticks."
+          "text": "Each bronze item pipe is crafted shapelessly from the matching Bronze Fluid Pipe and a vanilla Hopper. Every segment has an amber directional outlet collar that rotates with a §<link;mhera:wrench#overview;Wrench>, and each batch takes 3 server ticks to cross one block."
         },
         {
           "type": "table",
@@ -78,8 +78,8 @@
         {
           "type": "bullets",
           "items": [
-            "With no nozzles attached, a pipe pulls items from the container opposite its outlet collar and pushes them out through the collar.",
-            "Connected item pipe networks (up to 4,096 loaded nodes) route stacks along the shortest path to a ready explicit outlet (an outlet collar facing a container or an attached §<item;mhera:pipe_injection_nozzle>), holding backpressure in place when all configured destinations are full."
+            "With no nozzles attached, a pipe pulls items from the container opposite its outlet collar at its own batch size and pushes them through the collar into the target container or downstream pipes.",
+            "A connected item pipe network (up to 4,096 loaded segments) routes stacks along the shortest path to the nearest ready designated outlet, meaning an outlet collar facing a container or a side fitted with a §<item;mhera:pipe_injection_nozzle>. When all configured destinations are full, items wait in place inside the pipe instead of spilling into unrelated side containers."
           ]
         }
       ]

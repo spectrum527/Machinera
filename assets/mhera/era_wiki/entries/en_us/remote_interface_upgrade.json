@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 110,
   "title": "Remote interface upgrade",
-  "summary": "Reserved upgrade item available in the Creative inventory for modpack customization, with no built-in survival recipe or active machine effect.",
+  "summary": "Reserved upgrade item available in the Creative inventory for modpacks or future extensions, with no survival recipe or active machine effect.",
   "icon": "mhera:remote_interface_upgrade",
   "tags": [
     "upgrade",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:remote_interface_upgrade> is a registered Creative-tab item (mhera:remote_interface_upgrade) retained for registry completeness and custom datapack recipes. In standard survival play, it has no crafting recipe and is not accepted by machine upgrade slots."
+          "text": "The §<item;mhera:remote_interface_upgrade> is a reserved upgrade item found in the Creative inventory for custom modpack datapacks or future extensions. In standard survival play, it has no crafting recipe and cannot be placed in standard machine upgrade slots."
         },
         {
           "type": "table",

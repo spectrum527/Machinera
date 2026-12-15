@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "FE 表示电量，FE/t 表示每刻输送的电量。发电机和机器可以直连。远距离输电不消耗电量。"
+          "text": "FE 是机电纪元使用的电量单位，FE/t 表示每刻输送的电量。发电机可以直接贴着机器供电，长距离拉线输电也不会产生线路损耗。"
         },
         {
           "type": "table",
@@ -62,11 +62,11 @@
         },
         {
           "type": "paragraph",
-          "text": "两条独立铜线可合计通过 1,024 FE/t。若共用一段铜线，该段合计最多通过 512 FE/t。裸线只要有电流就可能触电。可用橡胶绝缘或用建筑泡沫包覆。"
+          "text": "多条独立线路的输电上限分别计算，例如两条互不相连的铜质导线合计可通过 1,024 FE/t；但如果共用同一段铜质导线，这一段合计最多只能通过 512 FE/t。裸线只要有电流通过就可能电伤周围生物，可以用橡胶包覆绝缘层，或用建筑泡沫封包保护。"
         },
         {
           "type": "paragraph",
-          "text": "一台§<link;mhera:generator#overview;火力发电机>可供 40 FE/t，足够同时带动打粉机、提取机、压缩机和电炉，合计 36 FE/t。通过§<link;mhera:meter#overview;电表>查看各处实测流量。"
+          "text": "一台§<link;mhera:generator#overview;火力发电机>可输出 40 FE/t，足以同时带动打粉机、提取机、压缩机与电炉，四台合计消耗 36 FE/t。手持§<link;mhera:meter#overview;电表>可以随时查看各段线路的实测流量。"
         }
       ]
     },
@@ -76,14 +76,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "橡胶树常见于森林与丛林群系，树冠顶端带有细长叶尖，树干侧面会生成橙色树脂点。手持 §<link;mhera:treetap#overview;木龙头> 右键树脂点可采集 §<item;mhera:resin>，将其放入熔炉可按 1:1 烧制成 §<item;mhera:rubber>，造出 §<link;mhera:extractor#overview;提取机> 后每份黏性树脂可提取 3 个橡胶。"
+          "text": "橡胶树生长在森林和丛林群系中，树冠顶部带有细长的叶尖，树干侧面会生成橙色树脂点。手持§<link;mhera:treetap#overview;木龙头>右键树脂点即可采集§<item;mhera:resin>。将其放入熔炉可按 1:1 烧制成§<item;mhera:rubber>，造出§<link;mhera:extractor#overview;提取机>后，每份黏性树脂可以提取 3 个橡胶。"
         },
         {
           "type": "bullets",
           "items": [
-            "§<link;mhera:forge_hammer#overview;锻造锤>：在工作台将 1 个金属锭敲成 1 张金属板，或将 1 张金属板敲成 2 个金属外壳，每次合成消耗 1 点耐久。",
-            "§<link;mhera:cutter#overview;板材切割剪刀>：将 1 张锡板剪为 3 根锡质导线，或将 1 张铜板剪为 2 根铜质导线；裸导线与橡胶无序合成即可包覆绝缘层，防止带电触伤生物。",
-            "§<link;mhera:wrench#overview;扳手>：准星对准机器表面会显示交互分区，右键中心红色区域可无损拆下机器，右键边缘蓝色区域可旋转朝向。直接用镐挖掘机器只会掉落 §<item;mhera:machine>。"
+            "用§<link;mhera:forge_hammer#overview;锻造锤>可以在工作台里把 1 个金属锭敲成 1 张金属板，或把 1 张金属板敲成 2 个金属外壳，每次合成消耗 1 点耐久。",
+            "用§<link;mhera:cutter#overview;板材切割剪刀>可以把 1 张锡板剪成 3 根锡质导线，或把 1 张铜板剪成 2 根铜质导线。裸导线与橡胶无序合成后就能包上绝缘层，避免带电伤人。",
+            "手持§<link;mhera:wrench#overview;扳手>对准机器表面时会显示交互分区，右键中心红色区域可无损拆下机器，右键边缘蓝色区域可旋转朝向。如果直接用镐挖掉机器，只会掉落§<item;mhera:machine>。"
           ]
         }
       ]
@@ -95,10 +95,10 @@
         {
           "type": "bullets",
           "items": [
-            "第一阶段：收集铁与铜锡矿石，采集橡胶并制作锻造锤和剪刀，合成 §<item;mhera:re_battery>、§<link;mhera:iron_furnace#overview;铁炉> 与第一台 §<link;mhera:generator#overview;火力发电机>。",
-            "第二阶段：用 §<link;mhera:copper_cable#overview;绝缘铜质导线> 将发电机连入 §<link;mhera:batbox#overview;低压储电箱> 缓冲电量，再接通 §<link;mhera:macerator#overview;打粉机> 将 1 份粗矿粉碎为 2 份粉碎矿石，配合 §<link;mhera:extractor#overview;提取机> 提高橡胶产量。",
-            "第三阶段：混配铜粉与锡粉烧制青铜锭，尽早备好扳手，随后补齐 §<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:compressor#overview;压缩机> 与 §<link;mhera:metal_former#overview;金属成型机>，全面替代手工敲板和剪线。",
-            "第四阶段：建立 §<link;mhera:geo_generator#overview;地热发电机> 或 §<link;mhera:kinetic_generator#overview;动能发电机> 扩充供电，铺设 §<link;mhera:bronze_item_pipes#overview;物品管道> 与 §<link;mhera:overclocker_upgrade#overview;超频升级> 推进自动化，逐步迈向 §<link;mhera:nuclear_reactor#overview;核反应堆> 与 §<link;mhera:matter_generator#overview;物质生成机>。"
+            "起步时先采集铁矿、铜矿和锡矿，找到橡胶树收集树脂，做出锻造锤和板材切割剪刀，再合成§<item;mhera:re_battery>、§<link;mhera:iron_furnace#overview;铁炉>和第一台§<link;mhera:generator#overview;火力发电机>。",
+            "用§<link;mhera:copper_cable#overview;绝缘铜质导线>把火力发电机接入§<link;mhera:batbox#overview;低压储电箱>缓冲电量，再接上§<link;mhera:macerator#overview;打粉机>（1 份粗矿粉碎为 2 份粉碎矿石）和§<link;mhera:extractor#overview;提取机>来提高橡胶产量。",
+            "混合铜粉与锡粉烧制青铜锭并尽早制作扳手，接着补齐§<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:compressor#overview;压缩机>和§<link;mhera:metal_former#overview;金属成型机>，用机器替代手工敲板和剪线。",
+            "电力需求增大后，建造§<link;mhera:geo_generator#overview;地热发电机>或§<link;mhera:kinetic_generator#overview;动能发电机>扩大产能，借助§<link;mhera:bronze_item_pipes#overview;物品管道>和§<link;mhera:overclocker_upgrade#overview;超频升级>推进产线自动化，后期再逐步发展§<link;mhera:nuclear_reactor#overview;核反应堆>与§<link;mhera:matter_generator#overview;物质生成机>。"
           ]
         }
       ]

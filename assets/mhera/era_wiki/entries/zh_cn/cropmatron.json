@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 90,
   "title": "作物监管机",
-  "summary": "三储罐自动农田养护机，巡检 9×3×9 范围内的作物架，支持固体肥料+水或肥浆双路施肥、自动补水及氯酸钠溶液／有机除草剂双药剂防草除草。",
+  "summary": "三储罐自动农田养护机，巡检 9×3×9 范围内的作物架，支持固体肥料配水或肥浆两种施肥方式、自动补水，以及氯酸钠溶液或有机除草剂防草除草。",
   "icon": "mhera:cropmatron",
   "tags": [
     "作物监管机",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cropmatron>是面向§<link;mhera:crop_stick#overview;作物架>杂交农场的自动植保设备，内置 40,000 FE 缓存与三组独立 4,000 mB 流体储罐（水、§<link;mhera:fertilizer_slurry#overview;肥浆>、除草剂）。它每隔 4 刻轮巡周围 9×3×9 区域（水平 ±4 格，垂直 -1 至 +1 格，共 243 格）中的 12 个位置，自动维持作物的养分、水分与防杂草度。"
+          "text": "§<item;mhera:cropmatron>用于自动养护§<link;mhera:crop_stick#overview;作物架>杂交农田，内置 40,000 FE 缓存与三组独立的 4,000 mB 流体储罐，分别盛装水、§<link;mhera:fertilizer_slurry#overview;肥浆>与除草剂。它每 4 刻检查周围 9×3×9 区域（水平 ±4 格，垂直 -1 至 +1 格，共 243 格）中的 12 个位置，按需维持作物的养分、水分与防杂草度，每次养护消耗 40 FE。"
         },
         {
           "type": "table",
@@ -34,31 +34,31 @@
           "rows": [
             [
               "供电与缓存",
-              "FE，缓存 40,000 FE"
+              "使用 FE 供电，内置 40,000 FE 缓存"
             ],
             [
               "巡检范围与功耗",
-              "9×3×9 区域（每 4 刻巡检 12 格），单项养护动作耗电 40 FE"
+              "9×3×9 区域（每 4 刻检查 12 格），每次养护耗电 40 FE"
             ],
             [
               "三组内置储罐（各 4,000 mB）",
-              "水储罐、§<item;mhera:fertilizer_slurry>储罐、除草剂储罐（可盛装§<item;mhera:sodium_chlorate_solution>或§<item;mhera:organic_herbicide>）"
+              "水储罐、§<item;mhera:fertilizer_slurry>储罐，以及可装§<item;mhera:sodium_chlorate_solution>或§<item;mhera:organic_herbicide>的除草剂储罐"
             ],
             [
               "肥料供给方式",
-              "肥浆每次 200 mB；或 1 份固体§<item;mhera:fertilizer> ＋ 200 mB 水"
+              "每次消耗 200 mB 肥浆，或 1 份固体§<item;mhera:fertilizer>加 200 mB 水"
             ],
             [
               "除草剂单次消耗",
-              "§<item;mhera:sodium_chlorate_solution> 100 mB/次；§<item;mhera:organic_herbicide> 200 mB/次"
+              "§<item;mhera:sodium_chlorate_solution>每次 100 mB，§<item;mhera:organic_herbicide>每次 200 mB"
             ],
             [
               "升级槽与补液方式",
-              "4 个升级槽支持§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>；同时支持手持或槽位放入桶／单元补液，空容器归还至底部返回槽"
+              "4 个升级槽支持§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>；也可通过管道输入流体，或手持容器右键、在槽位放入桶与流体单元补液，空容器会退回底部返回槽"
             ],
             [
               "扩展养护材料",
-              "数据包可以指定额外的养护物品和流体，以及每次用量、耗电和效果。"
+              "数据包可额外定义养护物品和流体，并设定每次用量、耗电与效果"
             ]
           ]
         },
@@ -71,14 +71,14 @@
     },
     {
       "id": "care",
-      "title": "三项自动植保规则",
+      "title": "三项自动养护规则",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "双路自动施肥：已种植非杂草作物的养分（nutrients）低于 20 时，优先消耗 200 mB §<link;mhera:fertilizer_slurry#overview;肥浆>与 40 FE 补充 +100 养分（上限 200）；若肥浆不足，则消耗 1 份固体§<item;mhera:fertilizer>与 200 mB 水及 40 FE 完成施肥。",
-            "自动补水：已种植非杂草作物的水分（hydration）低于 50 时，消耗 200 mB 水与 40 FE，将水分补满至 200。空作物架与杂草不会浪费肥料或水。",
-            "双药剂除草与空架防护：巡检到空作物架（含杂交交叉架）、防护度（protection）低于 20 的植株或已长出的杂草时，消耗 100 mB §<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>或 200 mB §<link;mhera:organic_herbicide#overview;有机除草剂>与 40 FE，立即清除杂草并将作物架防护度置为 100。"
+            "已种植的非杂草作物养分低于 20 时，机器优先消耗 200 mB 的§<link;mhera:fertilizer_slurry#overview;肥浆>与 40 FE，为其增加 100 点养分（上限 200）；肥浆不足时，改为消耗 1 份固体§<item;mhera:fertilizer>、200 mB 水与 40 FE 完成施肥。",
+            "已种植的非杂草作物水分低于 50 时，机器消耗 200 mB 水与 40 FE，将水分补满至 200。空作物架和杂草不会消耗肥料或水。",
+            "巡检到空作物架（含杂交交叉架）、防护度低于 20 的植株或已长出的杂草时，机器消耗 100 mB 的§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>或 200 mB 的§<link;mhera:organic_herbicide#overview;有机除草剂>与 40 FE，立即清除杂草并将防护度补至 100。"
           ]
         }
       ]

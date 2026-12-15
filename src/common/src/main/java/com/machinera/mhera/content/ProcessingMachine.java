@@ -66,21 +66,22 @@ public final class ProcessingMachine {
         this.stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
     }
 
-    /** Recalculates speed, throughput and EU capacity while retaining the paid progress ratio. */
+    /** Recalculates speed, throughput and FE capacity while retaining the paid progress ratio. */
     public boolean setUpgrades(ProcessingUpgrades installed) {
-        if (upgrades.equals(installed)) {
+        if (upgrades.equals(installed) && installed.modifierCounts().isEmpty()) {
             blocked = false;
             return false;
         }
-        var next = installed.stats(baseDuration, baseEnergy, reserve, baseTier);
+        var next = installed.installedStats(baseDuration, baseEnergy, reserve, baseTier);
         if (!next.operable()) {
             blocked = true;
             return false;
         }
         blocked = false;
+        if (upgrades.equals(installed) && stats.equals(next)) return false;
         int oldDuration = stats.duration();
-        upgrades = Objects.requireNonNull(installed);
-        stats = upgrades.stats(baseDuration, baseEnergy, reserve, baseTier);
+        upgrades = installed;
+        stats = next;
         progress = ProcessingUpgrades.progress(progress, oldDuration, stats.duration());
         return true;
     }

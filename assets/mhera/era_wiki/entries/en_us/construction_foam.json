@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 180,
   "title": "Construction Foam, CF Powder, and Pellet",
-  "summary": "Cementitious foam mixed from Stone Dust, Clay Dust, Sand, and Water to fill sprayers and CF Backpacks.",
+  "summary": "Quick-setting building foam mixed from Stone Dust, Clay Dust, Sand, and Water to fill CF Sprayers and CF Backpacks for Foam Walls and Reinforced Stone.",
   "icon": "mhera:cf_powder",
   "tags": [
     "cf powder",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cf_powder> is crafted from Stone Dust, Clay Dust, Sand, and Coal Dust (and crafts into §<item;mhera:pellet>). Enriching 1,000 mB Water with 1 CF Powder in a Canning Machine, or reacting 2 Stone Dust, 2 Clay Dust, 2 Sand, and 1,000 mB Water in the Chemical Reaction Pool, produces 1,000 mB of liquid Construction Foam (§<item;mhera:construction_foam_cell> and §<item;mhera:construction_foam_bucket>)."
+          "text": "§<item;mhera:cf_powder> is crafted from Stone Dust, Clay Dust, Sand, and Coal Dust, and can be shaped into solid §<item;mhera:pellet>. Mixing 1 CF Powder with 1,000 mB of Water in a Canning Machine's enrich mode, or reacting 2 Stone Dust, 2 Clay Dust, 2 Sand, and 1,000 mB of Water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, yields 1,000 mB of liquid Construction Foam (§<item;mhera:construction_foam_cell> and §<item;mhera:construction_foam_bucket>)."
         },
         {
           "type": "recipe",

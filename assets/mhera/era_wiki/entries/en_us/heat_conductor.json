@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 90,
   "title": "Heat Conductor",
-  "summary": "Rubber-insulated copper thermal bus used in heaters, heat exchangers, Stirling machines, and Blast Furnaces.",
+  "summary": "Rubber-insulated copper thermal conductor used to craft heaters, heat exchangers, Stirling machines, and Blast Furnaces.",
   "icon": "mhera:heat_conductor",
   "tags": [
     "heat conductor",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heat_conductor> sandwiches three §<item;mhera:copper_plate> items between six §<item;mhera:rubber> strips. It routes thermal energy (HU) inside fireboxes, heaters, §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchangers>, Blast Furnaces, and reactor heat exchangers."
+          "text": "The §<item;mhera:heat_conductor> sandwiches three §<item;mhera:copper_plate> items between six §<item;mhera:rubber> strips so the rubber insulates while the copper conducts thermal energy (HU). It is used in heaters, fireboxes, §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchangers>, Stirling machines, Blast Furnaces, and reactor heat exchangers."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Primary uses",
-              "Heaters, Liquid Heat Exchanger, Blast Furnace, and reactor heat exchangers"
+              "Heaters, Liquid Heat Exchanger, Stirling machines, Blast Furnace, and reactor heat exchangers"
             ]
           ]
         },

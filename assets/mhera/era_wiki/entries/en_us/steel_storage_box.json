@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 40,
   "title": "Steel storage box",
-  "summary": "Portable 63-slot two-page steel storage box exceeding a vanilla double chest within a single block space.",
+  "summary": "Portable 63-slot two-page steel storage box that holds more than a 54-slot vanilla double chest in a single block space.",
   "icon": "mhera:steel_storage_box",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four Steel Plates and four Steel Casings, the §<item;mhera:steel_storage_box> packs 63 slots across two pages (45 + 18) in a 1x1x1 footprint. Clicking the top-right Sort button consolidates and orders stacks across all 63 slots at once."
+          "text": "Packing 63 slots into a 1x1x1 space, the §<item;mhera:steel_storage_box> is crafted from four Steel Plates and four Steel Casings and exceeds a vanilla double chest's 54 slots. Its storage spans two pages (45 + 18) navigated with the menu page buttons, and the top-right Sort button consolidates and sorts stacks across all 63 slots at once."
         },
         {
           "type": "table",
@@ -39,15 +39,15 @@
             ],
             [
               "Portability",
-              "Pickaxe or Wrench (retains stored items)"
+              "Breaking with a pickaxe or removing with a Wrench keeps all stored items"
             ],
             [
               "Inventory sorting",
-              "Top-right Sort button merges partial stacks and sorts the entire box"
+              "Top-right Sort button merges partial stacks and sorts items by category"
             ],
             [
               "Side access panel",
-              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+              "Right-side gear panel sets each face to Full, Blocked, Input, or Output"
             ]
           ]
         },

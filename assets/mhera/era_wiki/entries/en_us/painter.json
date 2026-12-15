@@ -37,7 +37,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combining a blank §<item;mhera:painter> with any of the 16 vanilla dyes produces a colored painter. Right-clicking insulated cables assigns a color channel that prevents adjacent differently colored lines from merging, and right-clicking §<link;mhera:foam_wall#overview;Construction Foam Walls> repaints them."
+          "text": "Combining a blank §<item;mhera:painter> with any of the 16 vanilla dyes creates a colored painter. Right-clicking insulated cables assigns a color channel so adjacent differently colored lines stay separate, and right-clicking §<link;mhera:foam_wall#overview;Construction Foam Walls> or obscured walls repaints them."
         },
         {
           "type": "table",
@@ -132,9 +132,9 @@
         {
           "type": "bullets",
           "items": [
-            "Cables painted in different colors stay electrically isolated side by side, simplifying compact multi-tier bus layouts.",
-            "Clicking a wall or cable that already matches the painter's color spends no durability.",
-            "Refill the returned handle with any dye in a crafting grid."
+            "Cables painted in different colors stay electrically isolated side by side, making compact parallel cable runs easier to wire.",
+            "Clicking a cable, foam wall, or unsupported block that already matches the painter's color spends no durability.",
+            "Refill the returned blank handle with any dye in a crafting grid."
           ]
         }
       ]

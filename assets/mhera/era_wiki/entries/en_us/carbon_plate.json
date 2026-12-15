@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 200,
   "title": "Carbon fibre, mesh, and plate",
-  "summary": "Composite plate compressed from two Raw Carbon Fibres (eight Coal Dust total) for Advanced Machine Casings, NanoSuit armor, and Carbon Rotors.",
+  "summary": "Composite plate compressed from two Raw Carbon Fibres (8 Coal Dust total) for Advanced Machine Casings, NanoSuit armor, Nano Sabers, Carbon Rotors, and Carbon Fiber Canoes.",
   "icon": "mhera:carbon_plate",
   "tags": [
     "carbon plate",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Four §<item;mhera:coal_dust> in a 2x2 grid craft one §<item;mhera:carbon_fibre>, two fibres combine into one §<item;mhera:carbon_mesh>, and a §<link;mhera:compressor#overview;Compressor> presses the mesh into a §<item;mhera:carbon_plate> (8 Coal Dust per plate). Carbon Plates build §<item;mhera:advanced_machine> frames, NanoSuit armor, Nano Sabers, Carbon Rotors, and Carbon Fiber Canoes."
+          "text": "Placing four §<item;mhera:coal_dust> in a 2x2 grid crafts one §<item;mhera:carbon_fibre>. Combining two fibres produces one §<item;mhera:carbon_mesh>, which a §<link;mhera:compressor#overview;Compressor> presses into a §<item;mhera:carbon_plate> (8 Coal Dust total per plate). Carbon Plates are used to craft §<item;mhera:advanced_machine> casings, NanoSuit armor, Nano Sabers, Carbon Rotors, and Carbon Fiber Canoes."
         },
         {
           "type": "recipe",

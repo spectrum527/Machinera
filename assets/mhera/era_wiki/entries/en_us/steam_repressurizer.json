@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:steam_repressurizer> is a processor that converts §<link;mhera:superheated_steam#overview;Superheated Steam> into twice the volume of standard §<link;mhera:steam#overview;Steam>, pushing up to 1,000 mB/t out its front face."
+          "text": "The §<item;mhera:steam_repressurizer> converts §<link;mhera:superheated_steam#overview;Superheated Steam> into twice the volume of regular §<link;mhera:steam#overview;Steam>, pushing up to 1,000 mB/t out its front face."
         },
         {
           "type": "table",
@@ -31,15 +31,15 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE internal buffer"
+              "Uses FE, 40,000 FE internal buffer"
             ],
             [
               "Batch rate and power",
-              "Processes up to 100 mB/t of input gas at 64 FE per active tick"
+              "Processes up to 100 mB/t of input steam at 64 FE per active tick"
             ],
             [
               "Conversion ratio",
-              "Superheated Steam 1:2 into Steam (100 mB to 200 mB); regular Steam passes 1:1"
+              "Superheated Steam converts 1:2 into regular Steam (100 mB to 200 mB); regular Steam passes through 1:1"
             ],
             [
               "Fluid tanks",

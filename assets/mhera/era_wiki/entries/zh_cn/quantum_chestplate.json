@@ -3,12 +3,12 @@
   "category": "armor_vehicles",
   "order": 150,
   "title": "量子护甲",
-  "summary": "储电 40,000,000 FE 的 4 级胸甲，提供能量吸收护盾与着火自动扑灭功能。",
+  "summary": "储电 40,000,000 FE 的量子胸甲，提供能量吸收护盾与着火自动扑灭功能。",
   "icon": "mhera:quantum_chestplate",
   "tags": [
     "量子护甲",
     "自动灭火",
-    "4级防具"
+    "电动护甲"
   ],
   "item_bindings": [
     "mhera:quantum_chestplate"
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:quantum_chestplate>是量子套装的核心躯干护甲，储电上限 40,000,000 FE，断电时仍保留 4 点基础护甲值。穿戴者身体着火时会自动消耗 800 FE 扑灭火焰，并可通过§<item;mhera:jetpack_attachment_plate>挂载电动喷气模块。"
+          "text": "§<item;mhera:quantum_chestplate>是量子套装的胸部护甲，储电上限 40,000,000 FE，断电时仍保留 4 点基础护甲值。穿戴者身体着火时会自动消耗 800 FE 扑灭火焰，也可通过§<item;mhera:jetpack_attachment_plate>挂载§<item;mhera:electric_jetpack>。"
         },
         {
           "type": "table",
@@ -65,9 +65,9 @@
         {
           "type": "bullets",
           "items": [
-            "与量子头盔、量子护腿和量子靴子同穿且四件带电时，提供全额能量减伤、暗处视野增强与 1.4 倍挖掘速度加成。",
+            "与量子头盔、量子护腿和量子靴子同时穿戴且四件带电时，可获得全额能量减伤、暗处视野增强与 1.4 倍挖掘速度加成。",
             "四件均带电时还对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
-            "可通过合成台结合连接板安装§<item;mhera:electric_jetpack>，附加的 120,000 FE 飞行电量独立记录与充电。"
+            "可在合成台用连接板加装§<item;mhera:electric_jetpack>，附加的 120,000 FE 飞行电量与胸甲本体电量分开记录和充电。"
           ]
         }
       ]

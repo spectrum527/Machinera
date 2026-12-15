@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 210,
   "title": "H. Coal Cell",
-  "summary": "Intermediate cell crafted from H. Coal and an empty Universal Fluid Cell, refined in an Extractor into a Coalfuel Cell.",
+  "summary": "Intermediate fuel cell crafted from H. Coal and an empty Universal Fluid Cell, refined in an Extractor into a Coalfuel Cell.",
   "icon": "mhera:hydrated_coal_cell",
   "tags": [
     "h. coal cell",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:hydrated_coal_cell> combines §<item;mhera:compressed_hydrated_coal> with an empty §<item;mhera:fluid_cell> and processes in an §<link;mhera:extractor#overview;Extractor> into a §<link;mhera:coalfuel_cell#overview;Coalfuel Cell>."
+          "text": "Craft §<item;mhera:hydrated_coal_cell> shapelessly from §<item;mhera:compressed_hydrated_coal> and an empty §<item;mhera:fluid_cell>. Processing it in an §<link;mhera:extractor#overview;Extractor> yields a §<link;mhera:coalfuel_cell#overview;Coalfuel Cell>."
         },
         {
           "type": "recipe",

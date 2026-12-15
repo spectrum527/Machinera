@@ -201,6 +201,7 @@ final class WorkshopPanel {
             lines.add(menu.job());
             if (menu.duration() > 0) lines.add(readout(menu, Readout.PROGRESS));
             if (menu.capacity() > 0) lines.add(readout(menu, Readout.ENERGY));
+            if (menu.stirlingPendingTenths() > 0) lines.add(stirlingPending(menu));
             if (menu.heatSource()) {
                 lines.addAll(heatSourceTooltip(menu));
             } else if (menu.heatMeter()) {
@@ -253,6 +254,9 @@ final class WorkshopPanel {
                 }
                 if (menu.device().equals("fluid_spreader") && meter.value() == Readout.INLET) {
                     return List.of(readout(menu, meter.value()), label("spreader_tank_hint"));
+                }
+                if (meter.value() == Readout.ENERGY && menu.stirlingPendingTenths() > 0) {
+                    return List.of(readout(menu, Readout.ENERGY), stirlingPending(menu));
                 }
                 return List.of(readout(menu, meter.value()));
             }
@@ -489,6 +493,10 @@ final class WorkshopPanel {
                             formatEu(ElectricHeaterPhysics.ratedEuPerTick(coils, menu.mode()))));
         }
         return lines;
+    }
+
+    private static Component stirlingPending(WorkshopMenu menu) {
+        return label("stirling_pending", formatEu(menu.stirlingPendingTenths() / 10.0));
     }
 
     private static String formatTenths(double value) {

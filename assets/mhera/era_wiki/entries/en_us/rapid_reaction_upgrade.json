@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an Advanced Circuit, two Electric Motors, two Heat Conductors, and four Copper Plates, the §<item;mhera:rapid_reaction_upgrade> installs into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). It adds a second clickable reaction arrow in the GUI so two reaction channels can share the active fluid tanks and item trays at the same time."
+          "text": "Used only in the dedicated upgrade slot of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (maximum 1), the §<item;mhera:rapid_reaction_upgrade> is crafted from an Advanced Circuit, two Electric Motors, two Heat Conductors, and four Copper Plates. Installing it adds a second independently clickable reaction arrow in the menu so two channels can share the unlocked fluid tanks and item trays."
         },
         {
           "type": "table",

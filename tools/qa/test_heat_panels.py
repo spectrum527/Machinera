@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 import unittest
@@ -56,6 +57,19 @@ class HeatPanelTest(unittest.TestCase):
                 l["text"] for l in panel.get("labels", [])
             ]
             self.assertIn("heat", values, device)
+
+    def test_centrifuge_meter_spans_the_highest_working_temperature(self):
+        recipes = ASSETS.parents[1] / "spec/registry/workshop-recipes.tsv"
+        with recipes.open(encoding="utf-8", newline="") as rows:
+            hottest = max(
+                json.loads(row["requirements"])["minHeat"]
+                for row in csv.DictReader(rows, delimiter="\t")
+                if row["machine"] == "centrifuge"
+            )
+        layouts = json.loads((ASSETS / "gui/workshop-layouts.json").read_text(encoding="utf-8"))
+        meters = layouts["machines"]["centrifuge"]["meters"]
+        heat = next(meter for meter in meters if meter["value"] == "heat")
+        self.assertEqual(heat["maximum"], hottest + 1)
 
     def test_bilingual_lang_and_wiki_symmetry(self):
         required_keys = (

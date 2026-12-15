@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 100,
   "title": "铱钻头",
-  "summary": "下界合金挖掘等级的 电动钻头，储电量 1,200,000 FE，挖掘速度 24.0，单次耗电 3,200 FE。",
+  "summary": "拥有下界合金级挖掘权限的电动钻头，储电 1,200,000 FE，挖掘速度 24.0，单次耗电 3,200 FE。",
   "icon": "mhera:iridium_drill",
   "tags": [
     "铱钻头",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iridium_drill>由§<link;mhera:diamond_drill#overview;钻石钻头>、§<item;mhera:iridium>与§<item;mhera:energy_crystal>制成，具备下界合金级挖掘权限与 24.0 的采掘速度，可高速开采镐类与铲类全部可挖掘方块。"
+          "text": "§<item;mhera:iridium_drill>由§<link;mhera:diamond_drill#overview;钻石钻头>、§<item;mhera:iridium>与§<item;mhera:energy_crystal>合成，拥有下界合金级挖掘权限与 24.0 的采掘速度，可以高速开采所有镐类和铲类方块。"
         },
         {
           "type": "table",
@@ -60,13 +60,13 @@
     },
     {
       "id": "charging",
-      "title": "高压补电说明",
+      "title": "充电与补电说明",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "充电等级为 3 级，需放入§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或穿戴§<link;mhera:energy_pack#overview;能量水晶储电背包>供电。",
-            "低压储电箱、中压储电箱和低等级电池背包无法为铱钻头充电。"
+            "最高支持 4,000 FE/t 充电速率，推荐使用§<link;mhera:mfe#overview;高压储电箱>或§<link;mhera:mfsu#overview;超高压储电箱>，也可搭配§<link;mhera:energy_pack#overview;能量水晶储电背包>或§<item;mhera:charging_energy_crystal>快速补电。",
+            "输出速率较低的储电设备或电池背包同样可以为铱钻头充电，但充满 1,200,000 FE 耗时较长。"
           ]
         }
       ]

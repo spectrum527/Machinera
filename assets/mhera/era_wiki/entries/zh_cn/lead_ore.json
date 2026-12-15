@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 20,
   "title": "铅矿与铅冶金体系",
-  "summary": "生成于主世界 Y=-48 至 48 的重金属矿产，洗矿副产小撮硫粉，广泛用于高级充电电池、核反应仓及反应堆压力容器。",
+  "summary": "生成于主世界 Y=-48 至 48 的重金属矿产，洗矿副产小撮硫粉，用于制造高级充电电池与防辐射容纳盒，也用于核反应仓和反应堆压力容器。",
   "icon": "mhera:lead_ore",
   "tags": [
     "铅矿石",
@@ -33,7 +33,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lead_ore>与§<item;mhera:deepslate_lead_ore>分布于主世界 Y=-48 至 48（每区块 8 簇、簇规模 7）。铅材主要用于制造§<item;mhera:advanced_re_battery>与防辐射容纳盒，也是核反应仓和核反应堆压力容器的防护金属。"
+          "text": "§<item;mhera:lead_ore>与§<item;mhera:deepslate_lead_ore>分布在主世界 Y=-48 至 Y=48 之间（每区块 8 处矿脉，每处规模 7）。铅主要用于制作§<item;mhera:advanced_re_battery>和§<item;mhera:containment_box>，也用于制造核反应仓与核反应堆压力容器等防护部件。"
         },
         {
           "type": "table",
@@ -46,11 +46,11 @@
             [
               "初级粉碎",
               "打粉机处理粗铅或铅矿石",
-              "产出 2 份§<item;mhera:crushed_lead>"
+              "§<item;mhera:crushed_lead> ×2"
             ],
             [
               "水洗去杂",
-              "洗矿机（100 mB 水）处理粉碎铅矿",
+              "洗矿机（消耗 100 mB 水）处理粉碎铅矿",
               "§<item;mhera:purified_lead> ×1 + §<item;mhera:small_sulfur_dust> ×3 + 石粉 ×1"
             ],
             [

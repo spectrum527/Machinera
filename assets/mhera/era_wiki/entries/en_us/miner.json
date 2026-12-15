@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 10,
   "title": "Miner",
-  "summary": "Vertical shaft-drilling machine that deploys Mining Pipes, preserves drill enchantments, and mines up to a 7x7 horizontal ore radius.",
+  "summary": "Vertical shaft-drilling machine that deploys Mining Pipes, preserves drill enchantments, and mines ores up to a 7x7 horizontal area with a scanner.",
   "icon": "mhera:miner",
   "tags": [
     "miner",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:miner> is a shaft-drilling quarry with a 40,000 FE buffer. Once every 20 ticks (1.0 second), it extends §<item;mhera:mining_pipe> straight down toward world minimum Y while harvesting ores in the surrounding horizontal layer according to its installed scanner."
+          "text": "The §<item;mhera:miner> is a vertical drilling machine with a 40,000 FE buffer. Every 20 ticks (1.0 second), it takes one step to extend §<item;mhera:mining_pipe> straight down toward the bottom of the world, or to retract pipes back up, while mining nearby ores in the same horizontal layer according to its installed scanner."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Operating interval",
@@ -40,7 +40,7 @@
             ],
             [
               "Drilling cost",
-              "160 FE + 1 Mining Pipe per vertical step; +160 FE per side ore mined"
+              "160 FE and 1 Mining Pipe per vertical step; 160 FE extra per side ore mined"
             ],
             [
               "Pipe withdrawal cost",
@@ -48,7 +48,7 @@
             ],
             [
               "Inventory slots",
-              "Drill (0), Scanner (1), Pipes (2), 5 Outputs (3 to 7), Battery (8)"
+              "1 drill slot, 1 scanner slot, 1 pipe slot, 5 output slots, and 1 battery slot"
             ]
           ]
         },
@@ -71,16 +71,16 @@
           ],
           "rows": [
             [
-              "Mining Drill (mhera:drill)",
+              "Mining Drill",
               "Iron pickaxe harvest tier (copies Fortune or Silk Touch from the drill)"
             ],
             [
-              "Diamond Drill (mhera:diamond_drill)",
+              "Diamond Drill",
               "Diamond pickaxe harvest tier (copies drill enchantments)"
             ],
             [
-              "Iridium Drill (mhera:iridium_drill)",
-              "Netherite pickaxe harvest tier (copies drill enchantments)"
+              "Iridium Drill",
+              "Netherite pickaxe harvest tier (copies drill enchantments; can mine Ancient Debris)"
             ],
             [
               "No scanner / OD Scanner / OV Scanner",
@@ -91,9 +91,9 @@
         {
           "type": "bullets",
           "items": [
-            "Mining Pipes descend through air, stone, soil, sand, gravel, ores, water, and lava, stopping at bedrock, obsidian, or block entities.",
-            "Applying a redstone signal or Shift-right-clicking the Miner switches it to Retracting mining pipes mode, pulling pipes back into the output slots at 80 FE per block.",
-            "Hoppers and item pipes can feed §<item;mhera:mining_pipe> into slot 2 and extract ores and recovered pipes from slots 3 through 7."
+            "Mining Pipes descend through air, soil, stone, sand, gravel, ores, water, and lava, stopping at bedrock, obsidian, or block entities.",
+            "Applying a redstone signal or Shift-right-clicking the Miner switches it to pipe withdrawal mode, pulling pipes back from the bottom up into the output slots every 20 ticks at 80 FE per pipe.",
+            "Hoppers and item pipes can feed §<item;mhera:mining_pipe> into the pipe slot and pull mined ores and recovered pipes from the 5 output slots."
           ]
         }
       ]

@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import com.machinera.mhera.config.ActiveConfig;
 import com.machinera.mhera.platform.ConfigFacade;
 import java.util.List;
@@ -46,7 +47,7 @@ public final class RecyclerRules {
         }
         String trimmed = entry.trim();
         if (!ADDON_BLACKLIST.contains(trimmed)) {
-            ADDON_BLACKLIST.add(trimmed);
+            ExtensionRegistration.append(ADDON_BLACKLIST, trimmed);
         }
     }
 

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 250,
   "title": "切割锯片(钻石)",
-  "summary": "安装于方块切割机锯片槽的 硬度 9 刀具，不消耗耐久，决定可切割方块的最高硬度等级。",
+  "summary": "硬度等级 9 的方块切割机锯片，运转时不损耗耐久，可处理全部方块切割配方。",
   "icon": "mhera:diamond_cutting_blade",
   "tags": [
     "切割锯片(钻石)",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:diamond_cutting_blade>装入§<link;mhera:block_cutter#overview;方块切割机>中央锯片槽后即可启用对应硬度的切割配方。锯片在工作期间不会损耗耐久。"
+          "text": "将§<item;mhera:diamond_cutting_blade>放入§<link;mhera:block_cutter#overview;方块切割机>中央锯片槽后，即可启用全部硬度不高于 9 的切割配方，包括钢块和黑曜石制板。锯片在切割过程中不消耗耐久。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "可切割材料范围",
-              "涵盖全部锯片配方，并解锁钢块切 9 块钢板（硬度 8）与黑曜石切 9 块黑曜石板（硬度 8）"
+              "包含铁、钢锯片的全部配方，并解锁钢块切 9 块钢板与黑曜石切 9 块黑曜石板（硬度 8）"
             ]
           ]
         },

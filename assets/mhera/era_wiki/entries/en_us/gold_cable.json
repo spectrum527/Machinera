@@ -3,7 +3,7 @@
   "category": "cables",
   "order": 30,
   "title": "Gold Cable",
-  "summary": "Each segment carries up to 2,048 FE/t. Bare cable can shock nearby entities when FE flows. Insulation increases the safe current.",
+  "summary": "Carries up to 2,048 FE/t per segment; requires 2 layers of rubber insulation to run shock-free at full load.",
   "icon": "mhera:double_insulated_gold_cable",
   "tags": [
     "gold_cable",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bare cable can shock nearby entities when FE flows. Insulation increases the safe current."
+          "text": "Gold Cable carries up to 2,048 FE/t per segment. Bare wire shocks nearby entities whenever current flows, and 1 layer of insulation only protects up to 512 FE/t, so wrap it with 2 layers to carry the full 2,048 FE/t safely."
         },
         {
           "type": "table",
@@ -36,11 +36,11 @@
           ],
           "rows": [
             [
-              "Combined flow",
+              "Combined flow limit",
               "2,048 FE/t"
             ],
             [
-              "Dye",
+              "Dyeing",
               "Insulated variants only"
             ],
             [
@@ -52,7 +52,7 @@
               "0 FE/t"
             ],
             [
-              "Safe with 1 insulation layers",
+              "Safe with 1 insulation layer",
               "512 FE/t"
             ],
             [
@@ -63,15 +63,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+          "text": "Traffic in both directions counts toward the same segment limit, and any excess FE stays at the source. Idle lines, simulated queries, and rejected transfers do not count as flow."
         },
         {
           "type": "paragraph",
-          "text": "Each 256 FE above the safe limit causes 1 damage, rounded up to a maximum of 10. Range is one block for up to 128 excess FE and two blocks above that. Only the strongest hit applies each tick."
+          "text": "When flow exceeds the safe limit, every 256 FE over the threshold deals 1 shock damage (rounded up, capped at 10). The shock radius is 1 block for up to 128 excess FE and 2 blocks above that; if multiple segments hit on the same tick, only the strongest hit applies."
         },
         {
           "type": "paragraph",
-          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
+          "text": "Cables of different colors do not connect directly, while uncolored cable connects to any color. Black counts as its own color, and an uncolored Painter clears the dye from a cable."
         }
       ]
     },
@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
+          "text": "Click a cable face with a Configurator in energy mode to disconnect or reconnect that side individually. Placing a standard Detector Cable or Splitter Cable in a high-speed trunk caps that route at 32,768 FE/t."
         }
       ]
     }

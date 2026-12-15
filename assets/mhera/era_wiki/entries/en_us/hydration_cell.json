@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:hydration_cell> is crafted from a universal water cell for crop care. Applying it by hand or inside a §<link;mhera:cropmatron#overview;Crop-Matron> raises a plot's hydration to 200, saturates farmland below to moisture level 7, and returns an empty §<item;mhera:fluid_cell>."
+          "text": "The §<item;mhera:hydration_cell> is crafted from a universal water cell for crop care. Right-clicking it on a Crop Stick plot below 200 hydration, or placing it in a §<link;mhera:cropmatron#overview;Crop-Matron>, restores hydration to 200, saturates farmland below to moisture level 7, and returns an empty §<item;mhera:fluid_cell>."
         },
         {
           "type": "recipe",

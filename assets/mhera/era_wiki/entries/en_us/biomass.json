@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 100,
   "title": "Biomass",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "Fermentation slurry enriched from Water and Bio Chaff in a Canning Machine, expanding 20:1 into Biogas inside a Fermenter.",
   "icon": "mhera:biomass_cell",
   "tags": [
     "biomass",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Organic slurry mixed from 1,000 mB Water and 1 §<item;mhera:bio_chaff> inside a Fluid/Solid Canning Machine in enrich mode."
+          "text": "Biomass is an organic fermentation slurry made by mixing 1,000 mB of Water with 1 §<item;mhera:bio_chaff> in a Fluid/Solid Canning Machine set to enrich mode."
         },
         {
           "type": "paragraph",
-          "text": "Ferments inside a heated §<link;mhera:fermenter#overview;Fermenter> (20 mB Biomass + 800 HU yields 400 mB Biogas, plus 1 Fertilizer every 25 cycles) and reacts in the Chemical Reaction Pool."
+          "text": "Inside a heated §<link;mhera:fermenter#overview;Fermenter>, every 20 mB of Biomass and 800 HU produces 400 mB of Biogas (20:1 expansion), plus 1 Fertilizer every 25 cycles. Biomass can also be cracked into Biogas or blended into fertilizer in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
         },
         {
           "type": "table",

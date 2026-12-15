@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import com.machinera.mhera.content.ChemicalReactionRecipe.FluidAmount;
 import com.machinera.mhera.content.ChemicalReactionRecipe.ItemIngredient;
 import com.machinera.mhera.content.ChemicalReactionRecipe.ItemOutput;
@@ -110,7 +111,7 @@ public final class ChemicalReactionRecipes {
         if (recipes == null || recipes.isEmpty()) return;
         for (var recipe : recipes) {
             if (recipe != null) {
-                ADDONS.put(recipe.id(), recipe);
+                putAddon(recipe);
             }
         }
         rebuildActive();
@@ -119,8 +120,18 @@ public final class ChemicalReactionRecipes {
     /** Registers a single default addon recipe (see {@link #registerAddon(List)}). */
     public static synchronized void registerAddon(ChemicalReactionRecipe recipe) {
         if (recipe == null) return;
-        ADDONS.put(recipe.id(), recipe);
+        putAddon(recipe);
         rebuildActive();
+    }
+
+    private static void putAddon(ChemicalReactionRecipe recipe) {
+        ExtensionRegistration.beforeChange(
+                ChemicalReactionRecipes.class,
+                ADDONS,
+                recipe.id(),
+                value -> value,
+                ChemicalReactionRecipes::rebuildActive);
+        ADDONS.put(recipe.id(), recipe);
     }
 
     /** Removes all addon-registered recipes (intended for isolated unit tests). */

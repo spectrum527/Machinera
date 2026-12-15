@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 120,
   "title": "Batch Crafter",
-  "summary": "Template-locked electric auto-crafter that completes one 3x3 crafting operation every 16 ticks for 128 FE.",
+  "summary": "Template-locked electric auto-crafter that completes one 3x3 craft every 16 ticks for 128 FE and accepts piped ingredients matched to each template slot.",
   "icon": "mhera:batch_crafter",
   "tags": [
     "batch crafter",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batch_crafter> is a automated crafting machine with a 40,000 FE buffer. After you lay out a recipe in its 3x3 template grid (slots 18 to 26), it crafts one operation every 16 ticks (0.8 seconds) at 128 FE per craft (8 FE/t average) whenever matching ingredients fill slots 0 to 8."
+          "text": "The §<item;mhera:batch_crafter> is an electric auto-crafting machine with a 40,000 FE buffer. Arrange a recipe in the right-hand 3x3 template grid and supply matching ingredients to the left-hand 3x3 input grid; the machine completes one craft every 16 ticks (0.8 seconds) at 128 FE per craft (8 FE/t average)."
         },
         {
           "type": "table",
@@ -31,7 +31,7 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Craft interval and cost",
@@ -43,7 +43,7 @@
             ],
             [
               "Inventory slots",
-              "9 Input (0 to 8), 8 Output (9 to 16), Battery (17), 9 Template (18 to 26)"
+              "9 input slots, 8 output slots, 1 battery slot, and 9 template slots"
             ]
           ]
         },
@@ -56,13 +56,13 @@
     },
     {
       "id": "operation",
-      "title": "Slot-matched automation and crafting remainders",
+      "title": "Slot-matched feeding and crafting remainders",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Automated pipes and hoppers can insert into input slot i (0 to 8) only when the incoming item matches template slot i + 18, so one ingredient cannot flood every slot.",
-            "Single-item durable remainders of the same item type (such as a §<item;mhera:forge_hammer> or §<item;mhera:cutter> at stack size 1) stay in their input slot for subsequent crafts, while buckets and other container remainders go to the 8 output slots."
+            "Hoppers and pipes can insert an item into a position in the left-hand 3x3 input grid only if it matches the item placed in the same position of the right-hand template grid, preventing one ingredient from filling all input slots.",
+            "When an input slot holds a single durable crafting tool (such as a §<item;mhera:forge_hammer> or §<item;mhera:cutter> at stack size 1), the damaged tool stays in that input slot for the next craft; buckets and other container remainders that convert into a different item move to the 8 output slots."
           ]
         }
       ]

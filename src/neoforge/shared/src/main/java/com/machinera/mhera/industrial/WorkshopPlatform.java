@@ -129,6 +129,7 @@ public final class WorkshopPlatform {
                 net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class,
                 event -> {
                     WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip());
+                    ReactorComponentItem.appendTooltip(event.getItemStack(), event.getToolTip());
                     ElectricalTooltips.appendTooltip(event.getItemStack(), event.getToolTip());
                 });
         WorkshopNative.unstackable(ITEMS, "steam_turbine");

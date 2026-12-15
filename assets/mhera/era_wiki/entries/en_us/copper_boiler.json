@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 100,
   "title": "Copper Boiler",
-  "summary": "Copper pressure vessel component used to build the Steam Boiler, Fermenter, and Solar Distiller.",
+  "summary": "Copper pressure vessel component used to craft the Steam Boiler, Fermenter, and Solar Distiller.",
   "icon": "mhera:copper_boiler",
   "tags": [
     "copper boiler",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:copper_boiler> is a copper vessel subassembly required to craft the §<link;mhera:steam_generator#overview;Steam Boiler>, §<link;mhera:fermenter#overview;Fermenter>, and §<link;mhera:solar_distiller#overview;Solar Distiller>."
+          "text": "The §<item;mhera:copper_boiler> is a riveted copper heating vessel required to build the §<link;mhera:steam_generator#overview;Steam Boiler>, §<link;mhera:fermenter#overview;Fermenter>, and §<link;mhera:solar_distiller#overview;Solar Distiller>."
         },
         {
           "type": "table",

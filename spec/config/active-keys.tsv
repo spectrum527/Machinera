@@ -9,6 +9,7 @@ balance/uuEnergyFactor	Float32	1.0	SERVER	finite32	UU 生产能耗倍率
 balance/recyclerBlacklist	List<String>	["minecraft:glass_pane","minecraft:stick","minecraft:snowball","minecraft:snow","minecraft:snow_block","mhera:wooden_scaffold"]	SERVER	recipe_inputs	回收排除项，白名单为空时使用
 balance/recyclerWhitelist	List<String>	[]	SERVER	recipe_inputs	回收允许项，非空时只接受匹配项
 balance/watermillAutomation	Bool	false	SERVER	bool	水力发电机水槽可由自动化操作
+balance/pumpSourceThreshold	Int32	256	SERVER	0..4096	泵保留水源或熔岩源所需的同类连通源方块数（按六面相邻计数，0 关闭，最大 4096）
 balance/chunkLoaderFePerTick	Int32	32	SERVER	int32	区块加载器每台工作时的 FE/t
 balance/energy/generator/generator	Float32	1.0	SERVER	finite32	基础火力发电产出倍率
 balance/energy/generator/geothermal	Float32	1.0	SERVER	finite32	地热发电产出倍率

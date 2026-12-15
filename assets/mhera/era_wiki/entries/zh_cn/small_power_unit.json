@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 80,
   "title": "小型驱动把手",
-  "summary": "单电池紧凑型动力握把，用于组装电动扳手、电动树脂提取器与风力计。",
+  "summary": "单电池紧凑型动力握把，用于合成电动扳手、电动树脂提取器与风力计。",
   "icon": "mhera:small_power_unit",
   "tags": [
     "小型驱动把手",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:small_power_unit>采用单枚§<item;mhera:re_battery>搭配电路板、电动马达与铜质外壳制成，专用于轻型手持电动工具与测量仪器的总装。"
+          "text": "§<item;mhera:small_power_unit>由 1 枚§<item;mhera:re_battery>搭配铜质外壳、§<item;mhera:circuit>与§<item;mhera:electric_motor>合成，用于组装轻型手持电动工具与测量仪器。"
         },
         {
           "type": "table",
@@ -34,8 +34,8 @@
               "mhera:small_power_unit"
             ],
             [
-              "下游工具",
-              "§<item;mhera:electric_wrench>、§<item;mhera:electric_treetap>与§<item;mhera:wind_meter>"
+              "可用于合成",
+              "§<item;mhera:electric_wrench>、§<item;mhera:electric_treetap>、§<item;mhera:wind_meter>"
             ]
           ]
         },

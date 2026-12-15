@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 120,
   "title": "能量水晶储电背包",
-  "summary": "穿戴于胸甲槽或饰品背部槽位的 储电背包，容量 8,000,000 FE，每刻为主副手工具及电动艇供电。",
+  "summary": "容量 8,000,000 FE、速率 4,000 FE/t 的能量水晶背负电源，穿戴在胸甲槽或背部饰品槽，每刻为主副手工具和电动艇供电。",
   "icon": "mhera:energy_pack",
   "tags": [
     "能量水晶储电背包",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:energy_pack>是高压背负电源，支持在手持作业时实时为§<link;mhera:iridium_drill#overview;铱钻头>、§<link;mhera:mining_laser#overview;采矿镭射枪>和§<link;mhera:nano_saber#overview;纳米剑>补电。胸甲栏为空时手持非潜行右击可直接穿戴上身。"
+          "text": "§<item;mhera:energy_pack>是 8,000,000 FE 容量的背负电源，可在手持作业时持续为§<link;mhera:iridium_drill#overview;铱钻头>、§<link;mhera:mining_laser#overview;采矿镭射枪>和§<link;mhera:nano_saber#overview;纳米剑>等高耗电装备补电。胸甲栏为空时，未潜行手持右击即可直接穿戴（安装 Curios 后也可放入背部饰品槽）。"
         },
         {
           "type": "table",
@@ -57,8 +57,8 @@
         {
           "type": "bullets",
           "items": [
-            "穿戴期间每刻自动向玩家主手与副手持有的兼容工具（等级不高于背包等级）传输电量。",
-            "驾驶§<link;mhera:electric_boat#overview;电动艇>全速航行时，每刻从所穿储电背包扣除 16 FE。",
+            "穿戴期间，每刻自动向主手与副手持有的兼容电动工具传输电量。",
+            "驾驶§<link;mhera:electric_boat#overview;电动艇>全速航行时，每刻从穿戴的储电背包扣除 16 FE。",
             "头戴§<link;mhera:solar_helmet#overview;太阳能头盔>或脚穿§<link;mhera:static_boots#overview;静电靴>时，产生的微电流可直接充入背包。"
           ]
         }

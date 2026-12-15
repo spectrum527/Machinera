@@ -31,7 +31,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -70,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "Slot 0 accepts empty containers (§<item;mhera:fluid_cell>, §<item;mhera:empty_cell>, or buckets) and fills them from the 8,000 mB tank.",
-            "Slot 1 accepts filled containers and drains their contents into the 8,000 mB tank, sending the emptied container to the output slot. If both slots hold items, slot 0 runs first.",
+            "The fill input slot accepts empty containers (§<item;mhera:fluid_cell>, §<item;mhera:empty_cell>, or buckets), fills them from the 8,000 mB tank, and moves them to the output slot.",
+            "The drain input slot accepts filled containers, drains their contents into the 8,000 mB tank, and sends the emptied container to the output slot. If both slots hold items, filling runs first.",
             "Accepts §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrade>, §<link;mhera:fluid_ejector_upgrade#overview;Fluid Ejector Upgrade>, and standard processing upgrades."
           ]
         }

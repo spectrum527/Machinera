@@ -30,6 +30,10 @@ public final class ActiveConfig {
             Pattern.compile("(?:Tag:|Fluid:)?[a-z0-9_.-]+:[a-z0-9/._-]+");
     private static final Map<String, Entry<?>> ENTRIES = load();
 
+    /** Server setting shared by pump intake checks and pre-existing world configurations. */
+    public static final Entry<Integer> PUMP_SOURCE_THRESHOLD =
+            scalarEntry("balance/pumpSourceThreshold", Integer.class);
+
     private ActiveConfig() {}
 
     /** {@return every declared server configuration entry in the specification's order} */
@@ -38,13 +42,17 @@ public final class ActiveConfig {
     }
 
     /** {@return the stable declaration for a scalar setting of the requested class} */
-    @SuppressWarnings("unchecked") // Each scalar declaration has the class of its default.
     public static <T> Key<T> scalarKey(String path, Class<T> type) {
+        return scalarEntry(path, type).key();
+    }
+
+    @SuppressWarnings("unchecked") // Each scalar declaration has the class of its default.
+    private static <T> Entry<T> scalarEntry(String path, Class<T> type) {
         var entry = entry(path);
         if (entry.key().type() == STRINGS || entry.defaultValue().getClass() != type) {
             throw new IllegalArgumentException("Incompatible scalar type for " + path);
         }
-        return (Key<T>) entry.key();
+        return (Entry<T>) entry;
     }
 
     /** {@return the stable declaration for a list of recipe input strings} */
@@ -87,8 +95,8 @@ public final class ActiveConfig {
         } catch (IOException failure) {
             throw new UncheckedIOException(failure);
         }
-        if (entries.size() != 47) {
-            throw new IllegalStateException("Expected 47 active server configuration entries");
+        if (entries.size() != 48) {
+            throw new IllegalStateException("Expected 48 active server configuration entries");
         }
         return Collections.unmodifiableMap(entries);
     }
@@ -131,6 +139,16 @@ public final class ActiveConfig {
                             Integer.valueOf(literal),
                             comment,
                             ActiveConfig::integer);
+            case "Int32/0..4096" ->
+                    new Entry<>(
+                            name,
+                            INTEGER,
+                            Integer.valueOf(literal),
+                            comment,
+                            raw -> {
+                                var value = integer(raw);
+                                return value != null && value >= 0 && value <= 4096 ? value : null;
+                            });
             case "Float32/finite32" ->
                     new Entry<>(
                             name,

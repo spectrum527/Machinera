@@ -65,14 +65,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "铁炉兼容所有原版熔炉烧炼配方，早期常用于将§<item;mhera:resin>烧制成§<item;mhera:rubber>，或将粗矿与金属粉烧炼为锭。除常规木炭和煤炭外，燃料槽还支持§<item;mhera:coke>与§<item;mhera:filled_fuel_can>，耗尽后返还的空桶或§<item;mhera:empty_fuel_can>会留在燃料槽供下方漏斗与管道抽出。"
+          "text": "铁炉兼容所有原版熔炉烧炼配方，早期常用于将§<item;mhera:resin>烧制成§<item;mhera:rubber>，或将粗矿与金属粉烧炼为锭。除常规木炭和煤炭外，燃料槽还支持§<item;mhera:coke>、熔岩桶与§<item;mhera:filled_fuel_can>，耗尽后返还的空桶或§<item;mhera:empty_fuel_can>会留在燃料槽，方便下方漏斗或管道抽出。"
         },
         {
           "type": "bullets",
           "items": [
             "顶部面优先向原料输入槽送料，侧面与底部面可输入燃料并抽出成品与已排空的燃料容器。",
             "界面右上角的六面权限面板可按相对朝向单独开关各面的自动化输入或输出。",
-            "铁炉同时也是合成§<link;mhera:electric_furnace#overview;电炉>与§<link;mhera:generator#overview;火力发电机>及§<link;mhera:solid_heat_generator#overview;固体加热机>的前置部件。"
+            "铁炉也是合成§<link;mhera:electric_furnace#overview;电炉>、§<link;mhera:generator#overview;火力发电机>与§<link;mhera:solid_heat_generator#overview;固体加热机>的前置部件。"
           ]
         }
       ]

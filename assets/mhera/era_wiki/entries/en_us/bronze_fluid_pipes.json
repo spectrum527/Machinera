@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 10,
   "title": "Bronze fluid pipes",
-  "summary": "Four-size baseline fluid pipe series rated from 20 mB/t (400 mB buffer) to 240 mB/t (4,800 mB buffer).",
+  "summary": "Baseline fluid pipe series in four sizes, holding 400 to 4,800 mB per block with transfer rates from 20 to 240 mB/t.",
   "icon": "mhera:bronze_fluid_pipe_medium",
   "tags": [
     "logistics",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bronze fluid pipes come in tiny, small, medium, and large bores crafted from Bronze Casings or Bronze Plates. Each pipe block holds one fluid type at a time and routes it along shortest paths toward open downstream tanks and machines; when every outlet is full, connected segments equalize their fill percentages."
+          "text": "Bronze fluid pipes are crafted from Bronze Casings or Bronze Plates in four sizes from tiny to large. Each pipe block holds one fluid type at a time and routes it along the shortest path to open downstream tanks or machines. When every outlet is full, connected loaded segments equalize their fill percentages."
         },
         {
           "type": "table",
@@ -88,9 +88,9 @@
         {
           "type": "bullets",
           "items": [
-            "Unmodified faces accept pushed fluids and deliver into adjacent fluid inputs. To pull from passive tanks or machine outputs, attach a §<link;mhera:pipe_extraction_nozzle#overview;Pipe Extraction Nozzle> (pulls at the pipe's own rate), §<link;mhera:pump_cover_lv#overview;Pump Attachment (32 mB/t)>, or §<link;mhera:pump_cover_mv#overview;Pump Attachment (128 mB/t)>.",
-            "Using a §<link;mhera:wrench#overview;Wrench> on any face toggles that side closed or open so parallel runs carrying different fluids stay separated.",
-            "All four sizes can be waterlogged."
+            "Unmodified faces accept pushed fluids and deliver into adjacent fluid inputs. To pull from passive tanks or machine outputs, attach a §<link;mhera:pipe_extraction_nozzle#overview;Pipe Extraction Nozzle> (pulls at the pipe's own rate), a §<link;mhera:pump_cover_lv#overview;Pump Attachment (32 mB/t)>, or a §<link;mhera:pump_cover_mv#overview;Pump Attachment (128 mB/t)>.",
+            "Right-clicking any side of a fluid pipe with a §<link;mhera:wrench#overview;Wrench> toggles that side's valve open or closed so parallel runs carrying different fluids stay separated.",
+            "All four sizes can be waterlogged and will not wash away underwater."
           ]
         }
       ]

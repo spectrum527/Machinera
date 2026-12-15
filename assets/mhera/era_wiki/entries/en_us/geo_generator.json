@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 20,
   "title": "Geothermal Generator",
-  "summary": "On-demand lava generator producing 80 FE/t with zero idle fuel waste.",
+  "summary": "On-demand lava generator producing 80 FE/t with no idle fuel waste.",
   "icon": "mhera:geo_generator",
   "tags": [
     "geo_generator",
@@ -31,10 +31,6 @@
           ],
           "rows": [
             [
-              "Power",
-              "FE"
-            ],
-            [
               "Generation and fuel rate",
               "80 FE/t at 2 mB/t of Lava (1,000 mB = 40,000 FE)"
             ],
@@ -44,13 +40,13 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; fluid input slot, empty container slot, one charge slot"
+              "Outputs on all six faces; fluid container input slot, empty container return slot, and 1 charge slot"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The 9,600 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 9,600 FE internal buffer feeds both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },
@@ -66,8 +62,8 @@
         {
           "type": "bullets",
           "items": [
-            "Lava consumption stops whenever fewer than 80 FE of space remain in the 9,600 FE buffer, so unspent lava sits safely in the tank during idle periods.",
-            "Refill the 8,000 mB tank via fluid pipes from a §<link;mhera:pump#overview;Pump>, by right-clicking the block with a Lava Bucket or §<link;mhera:empty_cell#overview;Lava Cell>, or by placing filled containers into the top-left slot."
+            "Lava consumption stops whenever fewer than 80 FE of space remain in the 9,600 FE buffer, leaving unused lava in the tank while idle.",
+            "Refill the 8,000 mB tank by piping lava from a §<link;mhera:pump#overview;Pump>, right-clicking the block with a Lava Bucket or §<link;mhera:empty_cell#overview;Lava Cell>, or placing filled containers into the top-left slot to empty them and return empty buckets or cells."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 90,
   "title": "Electrolytic Storage Unit",
-  "summary": "Spends 80,000 FE to charge a water cell and recovers 72,000 FE on discharge.",
+  "summary": "Stores 80,000 FE in a water cell as an electrolyzed water cell and recovers 72,000 FE on discharge.",
   "icon": "mhera:classic_electrolyzer",
   "tags": [
     "electrolytic storage unit",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Spends 80,000 FE to charge a water cell and recovers 72,000 FE on discharge."
+          "text": "The Electrolytic Storage Unit stores power in water cells by turning them into electrolyzed water cells. Charging each cell costs 80,000 FE, and discharging it returns 72,000 FE."
         },
         {
           "type": "table",
@@ -31,16 +31,16 @@
           ],
           "rows": [
             [
-              "Charge",
+              "Charge cost",
               "80,000 FE"
             ],
             [
-              "Recovery",
+              "Discharge recovery",
               "72,000 FE"
             ],
             [
               "Cycle time",
-              "200 tick"
+              "200 ticks"
             ],
             [
               "Base input and output",
@@ -61,7 +61,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A single full BatBox needs 625 ticks to fill the empty buffer. Reserve space before discharging a cell. A round trip consumes 8,000 FE."
+          "text": "When supplied by a single full LV Storage Unit (BatBox), an empty buffer needs 625 ticks to precharge. Leave enough room to receive the recovered energy before discharging a cell; each round trip has a net cost of 8,000 FE."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 150,
   "title": "采矿管道",
-  "summary": "供采矿机向地下延伸钻探井筒的细长金属套管方块，亦支持含水放置与手动搭设。",
+  "summary": "供采矿机向地下延伸钻井的细长金属套管方块，支持含水放置，也可手动搭设。",
   "icon": "mhera:mining_pipe",
   "tags": [
     "采矿管道",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mining_pipe>是§<link;mhera:miner#overview;采矿机>向下推进钻头所必需的耗材管道。采矿机工作时逐格消耗内部槽位中的采矿管道向地底铺设管柱，作业完毕或收到撤管指令时再将管道逐节收回。"
+          "text": "§<item;mhera:mining_pipe>是标准§<link;mhera:miner#overview;采矿机>向下钻探时使用的套管。采矿机向基岩方向推进时，会逐格消耗库存中的采矿管道铺设井筒；作业结束或执行撤管指令后，再把管道逐节收回库存。"
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "方块碰撞箱",
-              "中心柱体（5,0,5 至 11,16,11），支持含水（Waterlogged）"
+              "6×16×6 中心柱体，支持含水放置"
             ],
             [
               "配套机器",

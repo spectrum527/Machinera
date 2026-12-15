@@ -232,6 +232,8 @@ Three habits prevent most pipe headaches.
 
 Bronze, Iron, Steel, Iridium, and general Tanks store liquids. In a tank's GUI, click the center fluid slot with a bucket or cell to fill or drain it; the general Tank also has four upgrade slots on the right for directional Fluid Pulling and Ejector upgrades. Place a powered Pump over a water source to fill adjacent tanks or empty buckets inside its GUI.
 
+To draw from an ocean or lava sea, aim the pump's intake at a water or lava source. By default the pump leaves the source in place when at least **256** sources of the same fluid are connected face to face. Only sources in loaded chunks count. Flowing fluids and waterlogged blocks do not count. Server owners can set `pumpSourceThreshold = 256` under `[balance]` in the world's `serverconfig/mhera-server.toml`. Use 1 to 4096 for the threshold or 0 to disable it. Run `/mhera config reload` to apply the setting to the next bucket.
+
 A Batch Crafter saves a recipe template for automated crafting. An Electric Sorting Machine routes items to chosen output sides by filter, while Weighted Item Distributors and Weighted Fluid Distributors send items or fluids by side priority (sneak-right-click a side with an empty hand to adjust its priority).
 
 Wooden, Iron, Bronze and Steel Storage Boxes have distinct lids, sides and bases. All five Storage Boxes, including Iridium, keep all their contents when broken and carried. The Iridium Storage Box displays all 126 slots on an 18-by-7 grid. Page buttons on sorters, distributors, and storage boxes switch views inside the same container without losing items.

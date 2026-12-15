@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 140,
   "title": "Fluid regulator",
-  "summary": "Metered fluid feeder providing 1,000 mB once-per-second bursts or 50 mB/t continuous delivery out of its front face.",
+  "summary": "Powered metered fluid feeder with two modes: up to 1,000 mB pulses once per second, or up to 50 mB/t continuous delivery out of its front face.",
   "icon": "mhera:fluid_regulator",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_regulator> meters fluid delivery out of its front face using a 1,000 mB internal tank and a 40,000 FE buffer. Each successful push spends 40 FE, drawing no power when the downstream tank cannot accept fluid."
+          "text": "The §<item;mhera:fluid_regulator> controls how fast fluid enters downstream equipment, using a 1,000 mB internal tank and a 40,000 FE buffer. Each successful push out of its front face spends 40 FE, drawing no power when the target container is full. It is commonly paired with a Steam Boiler (especially in superheated steam mode) or a Chemical Reaction Pool for metered feeding."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer and one battery discharge slot"
+              "Powered by FE, with a 40,000 FE internal buffer and 1 battery discharge slot"
             ],
             [
               "Tank and output face",
-              "1,000 mB tank pushing out through the front face"
+              "1,000 mB tank pushing fluid out through the front face"
             ],
             [
-              "Mode 0: Timed delivery",
-              "Up to 1,000 mB every 20 ticks (1 second) for 40 FE per pulse"
+              "Timed delivery mode",
+              "Up to 1,000 mB every 20 ticks (1 second), spending 40 FE per pulse"
             ],
             [
-              "Mode 1: Continuous delivery",
-              "Up to 50 mB every tick (1,000 mB/s max) for 40 FE/t"
+              "Continuous delivery mode",
+              "Up to 50 mB every tick (1,000 mB/s max), spending 40 FE/t"
             ]
           ]
         },

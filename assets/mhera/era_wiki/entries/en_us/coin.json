@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 270,
   "title": "Industrial Credit",
-  "summary": "Stamped iron token cut from one Iron Item Casing in a Metal Former for Trade-O-Mat and Energy-O-Mat commerce.",
+  "summary": "Iron trade token cut from one Iron Item Casing in a Metal Former for Trade-O-Mat and Energy-O-Mat shops, equal to 1 UC when Monetera is installed.",
   "icon": "mhera:coin",
   "tags": [
     "industrial credit",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:coin> is stamped from one §<item;mhera:iron_casing> in a §<link;mhera:metal_former#overview;Metal Former> set to cutting mode. It is used as a currency item in §<link;mhera:trade_o_mat#overview;Trade-O-Mat> and §<link;mhera:energy_o_mat#overview;Energy-O-Mat> shops, and exchanges at 1 UC parity when Monetera is installed."
+          "text": "The §<item;mhera:coin> is cut from one §<item;mhera:iron_casing> in a §<link;mhera:metal_former#overview;Metal Former> set to cutting mode. It works as currency in §<link;mhera:trade_o_mat#overview;Trade-O-Mat> and §<link;mhera:energy_o_mat#overview;Energy-O-Mat> machines, and exchanges at 1 UC parity when Monetera is installed."
         },
         {
           "type": "table",
@@ -36,7 +36,7 @@
             ],
             [
               "Production",
-              "Metal Former (Cutting): 1x Iron Item Casing to 1x Industrial Credit"
+              "Metal Former (Cutting): 1x Iron Item Casing yields 1x Industrial Credit"
             ],
             [
               "Stack size",

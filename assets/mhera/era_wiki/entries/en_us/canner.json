@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:canner> is a canning and fluid-mixing processor that runs at 4 FE/t for 100 ticks (5.0 seconds, 400 FE per cycle). This entry also covers the tankless §<item;mhera:classic_canner>, which handles solid canning and packs Coalfuel Cells into Filled Fuel Cans."
+          "text": "The §<item;mhera:canner> handles solid canning, filling and emptying fluid containers, and enriching fluids with solids at 4 FE/t for 100 ticks (5.0 seconds, 400 FE per cycle). The tankless §<item;mhera:classic_canner> handles solid canning and packs Coalfuel Cells into Filled Fuel Cans."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE",
               "FE"
             ],
@@ -123,7 +123,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In Enrich fluid mode, placing an empty cell or bucket in slot 0 fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of Coolant from 8 down to 1. Use the center tank-swap button to move fluid between the intake and output tanks directly inside the GUI without external piping. Fill mode accepts empty and partially filled containers to top up 4,000 mB tools such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, and Empty mode also supports batch partial draining for large unstackable containers exceeding 8,000 mB."
+          "text": "In Enrich fluid mode, placing an empty cell or bucket in the left container slot fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of §<item;mhera:coolant> from 8 down to 1 (saving 87.5%). The center tank-swap button moves fluid between the inlet and outlet tanks directly inside the interface without external piping. Fill mode accepts empty and partially filled containers to top up 4,000 mB tools such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, while Empty mode also drains large unstackable containers exceeding 8,000 mB (such as a 30,000 mB Fuel Jetpack) in batches based on available tank space."
         }
       ]
     }

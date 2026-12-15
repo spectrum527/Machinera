@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 40,
   "title": "Bronze Boots",
-  "summary": "Bronze feet armor providing 2 armor points and 195 durability.",
+  "summary": "Bronze foot armor providing 2 armor points and 195 durability.",
   "icon": "mhera:bronze_boots",
   "tags": [
     "bronze boots",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_boots> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+          "text": "The §<item;mhera:bronze_boots> match vanilla iron boots in protection (15 total armor points for all four pieces) with an enchantability of 9, and repair with §<item;mhera:bronze_ingot>. They help save iron early on, and the matching chestplate can mount an Electric Jetpack using a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
         },
         {
           "type": "table",

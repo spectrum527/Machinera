@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 20,
   "title": "Lead ore and metallurgy",
-  "summary": "Heavy metal generating from Y=-48 to 48, yielding Sulfur byproducts during washing and shielding nuclear reactors and batteries.",
+  "summary": "Heavy metal ore generating from Y=-48 to 48, yielding Sulfur byproducts during washing and used in Advanced RE-Batteries, Containment Boxes, and nuclear shielding.",
   "icon": "mhera:lead_ore",
   "tags": [
     "lead ore",
@@ -33,7 +33,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:lead_ore> and §<item;mhera:deepslate_lead_ore> generate between Y=-48 and Y=48 (8 veins per chunk, size 7). Lead is used in §<item;mhera:advanced_re_battery> cells, §<item;mhera:containment_box> storage, Reactor Chambers, and Reactor Pressure Vessels."
+          "text": "§<item;mhera:lead_ore> and §<item;mhera:deepslate_lead_ore> generate in the Overworld between Y=-48 and Y=48 (8 veins per chunk, size 7). Lead is used to craft §<item;mhera:advanced_re_battery> units, §<item;mhera:containment_box> storage, Reactor Chambers, and Reactor Pressure Vessels."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 240,
   "title": "Bronze Axe",
-  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "summary": "Bronze axe with 6.0 chopping speed, 9 attack damage, and 350 durability (40% more uses than vanilla iron).",
   "icon": "mhera:bronze_axe",
   "tags": [
     "bronze axe",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_axe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for chopping timber and high-damage early melee."
+          "text": "The §<item;mhera:bronze_axe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches an iron axe's 6.0 chopping speed and 9 attack damage while boosting durability to 350 uses for felling Rubber Wood, standard timber, and early melee combat."
         },
         {
           "type": "table",

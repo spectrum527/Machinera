@@ -3,7 +3,7 @@
   "category": "energy_adapters",
   "order": 50,
   "title": "Migrating the IV Energy Adapter",
-  "summary": "In a migrated copy of a 3.9.9 world this device becomes a Power Splitter and Merger IV.",
+  "summary": "When migrating a 3.9.9 world copy, the old IV Energy Adapter becomes a Power Splitter and Merger IV, with any overflow saved for claiming.",
   "icon": "mhera:ev_transformer",
   "tags": [
     "iv_energy_adapter",
@@ -15,19 +15,19 @@
   "sections": [
     {
       "id": "overview",
-      "title": "World copy migration",
+      "title": "Migrating a world copy",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Both blocks and items become a §<link;mhera:ev_transformer#overview;Power Splitter and Merger IV>. The original main face keeps its orientation. A former FE input selects fixed split mode and an FE output selects fixed merge mode."
+          "text": "Both placed blocks and items in inventories are replaced by a §<link;mhera:ev_transformer#overview;Power Splitter and Merger IV>, keeping the original facing of the main face. A face that previously accepted FE locks to split mode, while one that previously output FE locks to merge mode."
         },
         {
           "type": "paragraph",
-          "text": "Only the actual balance is converted. The main buffer holds up to 163,840 FE. The new device connects directly to FE networks."
+          "text": "Only the energy actually stored in the adapter is converted. The replacement's main buffer holds up to 163,840 FE and connects directly to FE grids."
         },
         {
           "type": "paragraph",
-          "text": "A full balance of 262,144 FE leaves 163,840 FE in the buffer and 98,304 FE for refund. Claim it with a rechargeable battery on an authorized device. Each branch is limited to 8,192 FE/t."
+          "text": "If the adapter was full at 262,144 FE before migration, 163,840 FE goes into the main buffer and the remaining 98,304 FE is set aside to be claimed later. Hold a rechargeable battery and claim that remainder in batches from an authorized device. After conversion, each branch is capped at 8,192 FE/t."
         }
       ]
     }

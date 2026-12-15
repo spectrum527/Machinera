@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Wooden and Iron Scaffolds are climbable construction frames and foam formwork. Right-clicking a placed scaffold with an §<item;mhera:iron_fence> (or combining them in a crafting grid) upgrades it into a reinforced scaffold, extending horizontal overhang from 4 blocks to 6 blocks and causing sprayed Construction Foam to cure directly into §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
+          "text": "Wooden and Iron Scaffolds are climbable construction frames that also act as formwork for Construction Foam. Right-clicking a placed scaffold with an §<item;mhera:iron_fence>, or combining them shapelessly in a crafting grid, upgrades it into a reinforced scaffold. Reinforcing extends horizontal overhang from 4 to 6 blocks, and spraying foam onto it with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> cures the foam directly into §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
         },
         {
           "type": "table",
@@ -44,7 +44,7 @@
             ],
             [
               "§<item;mhera:iron_fence>",
-              "6x Iron Plate crafts 12x Iron Fence (or extruded from Iron Item Casing); reinforces scaffolds and pairs with the Magnetizer"
+              "6 Iron Plates craft 12 Iron Fences (or extruded from Iron Item Casings); reinforces scaffolds and pairs with the Magnetizer for rapid climbing"
             ]
           ]
         },

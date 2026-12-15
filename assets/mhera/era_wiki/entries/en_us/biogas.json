@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 110,
   "title": "Biogas",
-  "summary": "Clean fuel gas for Semifluid Generators, Liquid Fuel Fireboxes, the Jetpack, and the High-Pressure Flamethrower.",
+  "summary": "Clean fuel gas from Biomass fermentation or catalytic cracking, used in Semifluid Generators, Liquid Fuel Fireboxes, the Jetpack, and the High-Pressure Flamethrower.",
   "icon": "mhera:biogas_cell",
   "tags": [
     "biogas",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Clean fuel gas fermented at 20:1 volume expansion from Biomass or cracked catalytically in the Chemical Reaction Pool."
+          "text": "Biogas is a clean fuel gas produced by fermenting Biomass in a §<link;mhera:fermenter#overview;Fermenter> (20:1 volume expansion) or catalytically cracking Biomass with Steam and Oxygen in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
         },
         {
           "type": "paragraph",
-          "text": "Generates 64 FE/mB (64,000 FE per bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator>, outputs up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, and fuels the §<link;mhera:jetpack#overview;Jetpack>. It also fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (12 mB/t, 7.0-block range, 5.0 fire damage)."
+          "text": "It generates 64 FE/mB (64,000 FE per 1,000 mB bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> and supplies up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>. Biogas is also the sole fuel for the §<link;mhera:jetpack#overview;Jetpack> and fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (12 mB/t, 7.0-block range, 5.0 fire damage)."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 30,
   "title": "Uranium 238",
-  "summary": "Abundant carrier isotope obtained from centrifuging uranium ores and spent rods, used in both Enriched Uranium and MOX fuels.",
+  "summary": "Carrier isotope obtained by centrifuging uranium ores and spent uranium rods, used in both Enriched Uranium and MOX fuels.",
   "icon": "mhera:uranium_238",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uranium_238> forms the six-item outer matrix of both §<item;mhera:uranium> and §<item;mhera:mox> recipes, and unpacks shapelessly into nine §<item;mhera:small_uranium_238>. Both loose forms are radioactive in the player inventory, whereas compacting nine Uranium 238 into a §<item;mhera:uranium_block> stores them without radiation."
+          "text": "§<item;mhera:uranium_238> is the base material for both §<item;mhera:uranium> and §<item;mhera:mox>, with each recipe taking six units. One Uranium 238 unpacks shapelessly into nine §<item;mhera:small_uranium_238>. Carrying either loose form in the inventory causes radiation, whereas crafting nine Uranium 238 into a §<item;mhera:uranium_block> stores them safely without radiation."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Inventory radiation",
-              "200 ticks (10 seconds), amplifier 90"
+              "200 game ticks (10 seconds), strength 90"
             ],
             [
               "Centrifuge yields",
-              "4 from Crushed Uranium, 6 from Purified Uranium, 4/8/16 from Depleted Uranium rods"
+              "4 from Crushed Uranium Ore, 6 from Purified Crushed Uranium Ore, and 4, 8, or 16 from single, dual, or quad Depleted Uranium rods"
             ],
             [
-              "Safe bulk storage",
-              "9x Uranium 238 converts to and from 1x Uranium Block (non-radioactive while compacted)"
+              "Radiation-free storage",
+              "9 Uranium 238 craft into 1 non-radioactive Uranium Block and unpack back into 9 Uranium 238"
             ],
             [
               "Fuel consumption",
-              "6x Uranium 238 per Enriched Uranium or MOX Nuclear Fuel"
+              "6 Uranium 238 per Enriched Uranium Nuclear Fuel or MOX Nuclear Fuel"
             ]
           ]
         },

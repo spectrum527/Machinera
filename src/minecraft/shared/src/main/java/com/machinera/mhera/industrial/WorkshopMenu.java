@@ -349,6 +349,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             case HEAT_OUTPUT -> machine.currentHeatOutput();
                             case HEAT_MAX -> machine.maxHeatOutput();
                             case HEATER_COILS -> machine.installedHeaterCoils();
+                            case STIRLING_PENDING -> machine.stirlingPendingTenths;
                         };
                 return index % 2 == 0 ? value & 0xffff : value >>> 16;
             }
@@ -368,13 +369,17 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return data.get(index + 1) << 16 | data.get(index) & 0xffff;
     }
 
-    /** Returns the latest EU and its usable capacity after installed upgrades. */
+    /** Returns the whole FE currently stored in the main buffer. */
     public int energy() {
         return get(Metric.ENERGY);
     }
 
     public int capacity() {
         return get(Metric.CAPACITY);
+    }
+
+    int stirlingPendingTenths() {
+        return get(Metric.STIRLING_PENDING);
     }
 
     public int progress() {
@@ -732,7 +737,8 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         TIER,
         HEAT_OUTPUT,
         HEAT_MAX,
-        HEATER_COILS
+        HEATER_COILS,
+        STIRLING_PENDING
     }
 
     private enum Role {

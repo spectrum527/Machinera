@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in its sister machine, the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution, while its public registry also hosts ambient reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> is a multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution. It also runs ambient reactions added by Ecolera and Advera."
         },
         {
           "type": "table",
@@ -82,8 +82,8 @@
         {
           "type": "bullets",
           "items": [
-            "§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>: unlocks the third input and output fluid tanks for three-fluid reactions. Both third tanks must be emptied (Shift+right-click tank in GUI) before removing this upgrade.",
-            "§<link;mhera:item_tray_upgrade#overview;Item Tray Upgrade>: unlocks item slots 5 and 6 on both the input and output sides.",
+            "§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>: unlocks the third input and output fluid tanks for three-fluid reactions. Both third tanks must be emptied (Shift+right-click the tank in the interface) before removing this upgrade.",
+            "§<link;mhera:item_tray_upgrade#overview;Item Tray Upgrade>: expands both the input and output item trays from 4 slots to 6.",
             "§<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction Upgrade>: activates a second independent reaction arrow. Left-click an arrow to lock a recipe or leave it on automatic matching; right-click to pause or resume that lane.",
             "§<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>: when a powered §<link;mhera:magnetizer#overview;Magnetizer> sits 1 to 5 blocks directly below the pool, the Magnetizer pays a flat 8 FE/t maintenance cost and the pool runs all ready lanes without spending its own FE.",
             "The Routing panel configures relative faces (Top, Bottom, Left, Right, Front, Back) independently with Auto-Out (250 mB/t base fluid push and 4 items every 4 ticks, increased by ejector upgrades) plus up to 6 whitelisted fluids and 6 whitelisted items per face."
@@ -144,11 +144,11 @@
     },
     {
       "id": "ecosystem_synergies",
-      "title": "Data-driven ecosystem reactions",
+      "title": "Ecosystem mod reactions",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Chemical Reaction Pool evaluates required_mods and registry presence once at load or reload time. The following optional cross-mod reactions activate automatically when the matching ecosystem mods are installed and are pruned cleanly otherwise."
+          "text": "The following cross-mod reactions activate automatically when the matching ecosystem mods are installed and remain hidden otherwise. Datapacks can also define conditional reactions using required_mods."
         },
         {
           "type": "table",

@@ -1,5 +1,6 @@
 package com.machinera.mhera.reactor;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -37,10 +38,12 @@ public final class ReactorComponentRegistry {
         if (key.isEmpty()) {
             throw new IllegalArgumentException("Reactor component itemId must not be blank");
         }
-        ADDONS.put(key, component);
+        ExtensionRegistration.put(ADDONS, key, component);
         String result = component.depletedResultId();
         if (result != null && !result.isEmpty()) {
-            DEPLETED_OUTPUTS.add(normalizeKey(result));
+            String output = normalizeKey(result);
+            if (DEPLETED_OUTPUTS.add(output))
+                ExtensionRegistration.onFailure(() -> DEPLETED_OUTPUTS.remove(output));
         }
     }
 

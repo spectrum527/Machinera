@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 270,
   "title": "Bronze Sword",
-  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "summary": "Bronze sword dealing 6 attack damage with 350 durability (40% more uses than a vanilla iron sword).",
   "icon": "mhera:bronze_sword",
   "tags": [
     "bronze sword",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_sword> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for early-game melee defense."
+          "text": "The §<item;mhera:bronze_sword> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches an iron sword's 6 attack damage and 1.6 attack speed while raising durability to 350 uses for early-game melee defense."
         },
         {
           "type": "table",

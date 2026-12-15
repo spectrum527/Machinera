@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 70,
   "title": "Stirling Generator",
-  "summary": "Place the front heat port against a heat source. Each HU produces 2 FE. Up to 100 HU per tick yields 200 FE/t.",
+  "summary": "Converts every 10 HU into 17 FE, drawing up to 100 HU per tick for a peak output of 170 FE/t.",
   "icon": "mhera:stirling_generator",
   "tags": [
     "stirling_generator",
@@ -22,11 +22,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place the front heat port against a heat source. Each HU produces 2 FE. Up to 100 HU per tick yields 200 FE/t."
+          "text": "The Stirling Generator turns heat directly into electricity. Every 10 HU produces 17 FE, and the machine draws up to 100 HU per tick for a maximum rate of 170 FE/t."
         },
         {
           "type": "paragraph",
-          "text": "The 4,000 FE buffer supplies charging slots and the grid through a shared 200 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Place the front heat port flush against a heat source. Output to the grid is capped at 170 FE/t, and heat intake pauses once the 4,000 FE main buffer is full."
+        },
+        {
+          "type": "paragraph",
+          "text": "Generated power that exceeds remaining buffer space, along with fractional remainders below 1 FE, stays inside the machine and transfers into the buffer in whole FE as space opens up. For example, 1 mB of Biogas in a Liquid Fuel Firebox supplies 40 HU, yielding 68 FE; with only 2 FE of room left, the generator stores 2 FE and holds the remaining 66 FE for later."
         }
       ]
     },

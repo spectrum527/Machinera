@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 60,
   "title": "Steam",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "420 K pressurized working gas that drives Steam Turbines, condenses back into Distilled Water, and feeds catalytic Biogas cracking.",
   "icon": "mhera:steam_cell",
   "tags": [
     "steam",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Pressurized 420 K working gas generated in a Steam Boiler above 20,000 heat (1 mB water yields 100 mB Steam), a Steam Re-Pressurizer, or the Chemical Reaction Pool."
+          "text": "Steam is a pressurized 420 K working gas generated in a §<link;mhera:steam_generator#overview;Steam Boiler> above 20,000 heat (1 mB of water and 110 heat yield 100 mB of Steam). It can also be produced by a Steam Re-Pressurizer or in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> via hydrogen-oxygen synthesis or lava quenching."
         },
         {
           "type": "paragraph",
-          "text": "Drives a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> at 100 mB/t for 200 KU/t, condenses back into Distilled Water inside a Condenser, and feeds catalytic Biogas cracking."
+          "text": "Fed into a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> fitted with a rotor assembly, it consumes 100 mB/t to produce 200 KU/t while condensing 1 mB of Distilled Water every 10 cycles. A Condenser also recovers 1 mB of Distilled Water per 1,000 mB of Steam, and Steam is used for catalytic Biogas cracking."
         },
         {
           "type": "table",

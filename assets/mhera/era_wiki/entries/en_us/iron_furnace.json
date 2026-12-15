@@ -71,7 +71,7 @@
           "type": "bullets",
           "items": [
             "Hoppers and item pipes insert smelting inputs from the top face and extract finished products or empty fuel containers from the sides and bottom.",
-            "The Automation Access button in the GUI configures input and output permissions independently on all six machine-relative sides.",
+            "The Automation Access button in the interface configures input and output permissions independently on all six machine-relative sides.",
             "Used as a crafting ingredient for the §<link;mhera:electric_furnace#overview;Electric Furnace>, §<link;mhera:generator#overview;Generator>, and §<link;mhera:solid_heat_generator#overview;Solid Fuel Firebox>."
           ]
         }

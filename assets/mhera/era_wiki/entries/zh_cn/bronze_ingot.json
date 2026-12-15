@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 40,
   "title": "青铜冶金与型材",
-  "summary": "按 3 份铜粉配 1 份锡粉调配的铜锡合金，广泛用于制造扳手与青铜管道，以及储罐、合金锭和中压机器。",
+  "summary": "按 3 份铜粉配 1 份锡粉混合制得的铜锡合金，用于制作扳手与管道，也用于储罐、外壳和合金锭。",
   "icon": "mhera:bronze_ingot",
   "tags": [
     "青铜锭",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "将 3 份§<item;mhera:copper_dust>与 1 份§<item;mhera:tin_dust>在工作台无序混合即可产出 4 份§<item;mhera:bronze_dust>，烧炼后得到§<item;mhera:bronze_ingot>。青铜是制作扳手、低压与中压流体物流管网以及§<item;mhera:mixed_metal_ingot>的支柱合金。"
+          "text": "在工作台将 3 份§<item;mhera:copper_dust>与 1 份§<item;mhera:tin_dust>无序混合，可产出 4 份§<item;mhera:bronze_dust>，烧炼后即可得到§<item;mhera:bronze_ingot>。青铜常用于制作扳手与青铜储罐，也用于物品和流体管道以及§<item;mhera:mixed_metal_ingot>的中间金属层。"
         },
         {
           "type": "table",
@@ -44,8 +44,8 @@
             ],
             [
               "§<item;mhera:bronze_plate>",
-              "金属成型机碾压青铜锭，或方块切割机切青铜块",
-              "储罐与管道，以及中压机身和合金锭中层"
+              "金属成型机碾压青铜锭，或方块切割机（硬度 2）切青铜块",
+              "管道、储罐、机器外壳与合金锭中层"
             ],
             [
               "§<item;mhera:bronze_casing>",
@@ -55,7 +55,7 @@
             [
               "§<item;mhera:dense_bronze_plate>",
               "压缩机压制 9 块青铜板",
-              "高压抗爆部件与反应堆组件"
+              "重型结构件与反应堆组件"
             ]
           ]
         },

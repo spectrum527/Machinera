@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 100,
   "title": "发酵机",
-  "summary": "正面吸取热量将生物质按 1:20 发酵膨胀为沼气，并定期副产肥料的热反应设备。",
+  "summary": "从正面吸收热量将生物质按 1:20 比例转化为沼气，并定期副产肥料的热反应设备。",
   "icon": "mhera:fermenter",
   "tags": [
     "fermenter",
@@ -25,30 +25,30 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fermenter> 是生物质能源产线的核心热反应设备，无需接入 FE 电网。其正面导热口从相邻热源吸取热量（最高 100 HU/t），将 §<link;mhera:biomass#overview;生物质> 高倍转化为 §<link;mhera:biogas#overview;沼气> 并从背面自动排出。"
+          "text": "§<item;mhera:fermenter>是生物质能源产线的热反应设备，运行不需要接入 FE 电网。它通过正面导热口从相邻热源吸收热量（最高 100 HU/t），将§<link;mhera:biomass#overview;生物质>转化为§<link;mhera:biogas#overview;沼气>，再从背面自动排出。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
-              "单次发酵配比",
-              "累积 800 HU，将 20 mB 生物质转化为 400 mB 沼气（体积膨胀 20 倍）"
+              "单批发酵配比",
+              "累计吸收 800 HU，将 20 mB 生物质转化为 400 mB 沼气（体积膨胀 20 倍）"
             ],
             [
               "吸热上限",
-              "正面导热口最高接收 100 HU/t（满热下每 8 刻完成一批，产 50 mB/t 沼气）"
+              "正面导热口每刻最高接收 100 HU（满载供热时每 8 刻完成一批，相当于每刻产出 50 mB 沼气）"
             ],
             [
               "副产肥料",
-              "每完成 25 批发酵（累计消耗 500 mB 生物质）额外产出 1 份肥料"
+              "每完成 25 批发酵（累计消耗 500 mB 生物质）在输出槽产出 1 份§<item;mhera:fertilizer>"
             ],
             [
               "内置储罐与槽位",
-              "2,000 mB 生物质输入罐，10,000 mB 沼气输出罐（背面每刻最高排 400 mB），1 个肥料输出槽"
+              "2,000 mB 生物质输入罐，10,000 mB 沼气输出罐（背面每刻最高推出 400 mB），1 个肥料输出槽"
             ]
           ]
         }
@@ -66,9 +66,9 @@
         {
           "type": "bullets",
           "items": [
-            "每 20 mB 生物质仅耗 800 HU 即可产出 400 mB 沼气，送入 §<link;mhera:semifluid_generator#overview;半流质发电机> 可发 25,600 FE，或送入 §<link;mhera:fluid_heat_generator#overview;流体加热机> 释放 16,000 HU（足以自持加热并富余大量净能源）。",
-            "请及时取走输出槽内的 §<item;mhera:fertilizer>，若第 25 批结算时肥料槽已满，发酵机将暂停工作。",
-            "安装冒险纪元后，发酵机还支持发酵有机魔力流体：每 1,000 HU 将 100 mB 有机魔力流体转化为 400 mB 沼气，每 4 批副产 1 份§<item;mhera:fertilizer>。"
+            "每批消耗 20 mB 生物质和 800 HU 即可产出 400 mB 沼气，送入§<link;mhera:semifluid_generator#overview;半流质发电机>可发出 25,600 FE，送入§<link;mhera:fluid_heat_generator#overview;流体加热机>则可释放 16,000 HU，远超发酵本身耗费的热量。",
+            "需要通过漏斗或管道及时取走输出槽中的§<item;mhera:fertilizer>；第 25 批结算时若肥料槽已满，发酵机会暂停工作。",
+            "安装冒险纪元后，发酵机还可以处理有机魔力流体：每 1,000 HU 将 100 mB 有机魔力流体转化为 400 mB 沼气，每 4 批副产 1 份§<item;mhera:fertilizer>。"
           ]
         }
       ]

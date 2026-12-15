@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 50,
   "title": "Coil",
-  "summary": "Electromagnetic winding made from eight uninsulated Copper Cables wrapped around an Iron Ingot.",
+  "summary": "Copper winding crafted from eight uninsulated Copper Cables wrapped around an Iron Ingot, used in motors, splitters, Metal Formers, and Electric Heaters.",
   "icon": "mhera:coil",
   "tags": [
     "coil",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:coil> wraps eight uninsulated §<item;mhera:copper_cable> items around one Iron Ingot. It is used across splitters, heaters, formers, centrifuges, and §<item;mhera:electric_motor> assemblies."
+          "text": "The §<item;mhera:coil> is made by wrapping eight uninsulated §<item;mhera:copper_cable> items around one Iron Ingot. It is used to craft §<item;mhera:electric_motor> components, splitters, Metal Formers, and centrifuges, and also goes inside Electric Heaters as a resistive heating element."
         },
         {
           "type": "table",

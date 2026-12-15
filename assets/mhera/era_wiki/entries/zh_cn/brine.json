@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 162,
   "title": "矿物盐水",
-  "summary": "在化学反应池中溶解矿物盐或矿物盐块制得的饱和盐水溶液，作为工业电解机氯碱法制取氢氧化钠、氯气与氢气的核心原料。",
+  "summary": "在化学反应池中溶解矿物盐或矿物盐块制得的饱和盐水溶液，是电解机氯碱法制取氢氧化钠、氯气与氢气的原料。",
   "icon": "mhera:brine_cell",
   "tags": [
     "矿物盐水",
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:brine_cell>所盛装的矿物盐水由§<link;mhera:mineral_salt#overview;矿物盐>或矿物盐块在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中溶于普通水制得（250 mB 水 ＋ 1 矿物盐 → 250 mB 矿物盐水；1,000 mB 水 ＋ 1 矿物盐块 → 1,000 mB 矿物盐水）。"
+          "text": "§<item;mhera:brine_cell>盛装的矿物盐水在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中溶解§<link;mhera:mineral_salt#overview;矿物盐>或矿物盐块制得。250 mB 水加 1 份矿物盐可产出 250 mB 矿物盐水，1,000 mB 水加 1 块矿物盐块可产出 1,000 mB 矿物盐水。"
         },
         {
           "type": "paragraph",
-          "text": "将矿物盐水通入§<link;mhera:electrolyzer#overview;电解机>进行氯碱法电解，每消耗 200 mB 矿物盐水（200 刻，128 FE/t）可同时生成 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、100 mB §<link;mhera:chlorine#overview;氯气>与 100 mB §<link;mhera:hydrogen#overview;氢气>。"
+          "text": "将矿物盐水通入§<link;mhera:electrolyzer#overview;电解机>进行 2:1:1 氯碱法电解时，每消耗 200 mB 矿物盐水（耗时 200 刻，耗电 128 FE/t），可同时产出 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、100 mB §<link;mhera:chlorine#overview;氯气>和 100 mB §<link;mhera:hydrogen#overview;氢气>。"
         },
         {
           "type": "table",

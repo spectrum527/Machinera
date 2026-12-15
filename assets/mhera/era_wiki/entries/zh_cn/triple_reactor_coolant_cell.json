@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 150,
   "title": "30k冷却单元",
-  "summary": "储热容量 30,000 点的中型被动吸热元件，可进一步合成 60k冷却单元或批量制作超频升级。",
+  "summary": "中型被动储热元件，单个槽位可储存 30,000 点热量，适用于间歇脉冲反应堆，也能继续合成 60k冷却单元或批量制作超频升级。",
   "icon": "mhera:triple_reactor_coolant_cell",
   "tags": [
     "nuclear",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:triple_reactor_coolant_cell> 由 3 个 §<item;mhera:reactor_coolant_cell> 与 6 张锡板合成，单格吸热容量达 30,000 点。常用于间歇脉冲式反应堆缓冲短时高热，或在散热反应堆内移走换班冷却。"
+          "text": "单个槽位能容纳 30,000 点热量，让§<item;mhera:triple_reactor_coolant_cell>适合在间歇脉冲反应堆中缓冲短时高热，也可以在吸热升温后换出，移入专门的冷却反应堆轮流降温。制作它需要 3 个§<item;mhera:reactor_coolant_cell>和 6 张锡板。"
         },
         {
           "type": "table",
@@ -32,20 +32,20 @@
           ],
           "rows": [
             [
-              "单格储热上限",
+              "单槽储热上限",
               "30,000 点热量"
             ],
             [
-              "自冷速率",
+              "自身散热速率",
               "0（可由相邻元件散热片或热交换器导出热量）"
             ],
             [
-              "过载后果",
+              "过热后果",
               "储存热量超过上限时直接损毁消失"
             ],
             [
               "衍生合成用途",
-              "3 个 30k冷却单元可合成 6 个超频升级，2 个可合成 1 个 60k冷却单元"
+              "3 个 30k冷却单元可合成 6 个超频升级；2 个可合成 1 个 60k冷却单元"
             ]
           ]
         },

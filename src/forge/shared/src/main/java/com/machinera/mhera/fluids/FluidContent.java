@@ -1,6 +1,7 @@
 package com.machinera.mhera.fluids;
 
 import com.machinera.mhera.content.IndustrialFluid;
+import com.machinera.mhera.equipment.PortableSprayLogic;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.ForgeContent;
 import java.util.function.Consumer;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
@@ -19,7 +22,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Registers the native 1.19.2 fluid families with their world blocks, buckets and artwork. */
+/** Registers the native Forge fluid families with their world blocks, buckets and artwork. */
 public final class FluidContent {
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, "mhera");
@@ -32,7 +35,7 @@ public final class FluidContent {
 
     private FluidContent() {}
 
-    /** Attaches all seventeen source/flow/block/bucket registrations to the mod bus. */
+    /** Attaches the source/flow/block/bucket registrations to the mod bus. */
     public static void register(IEventBus bus) {
         IndustrialFluid.ALL.forEach(Family::new);
         TYPES.register(bus);
@@ -103,22 +106,35 @@ public final class FluidContent {
                                                     .noLootTable()
                                                     .strength(100)
                                                     .lightLevel(s -> spec.light())));
+            if (path.equals("sodium_hydroxide")) {
+                MinecraftForge.EVENT_BUS.addListener(
+                        (LivingTickEvent event) ->
+                                PortableSprayLogic.tickCausticContact(
+                                        ForgeVersion.level(event.getEntity()),
+                                        event.getEntity(),
+                                        source));
+            }
             bucket =
                     ITEMS.register(
                             path + "_bucket",
-                            () ->
-                                    new BucketItem(
-                                            source,
-                                            ForgeContent.itemProperties(path + "_bucket")
-                                                    .stacksTo(1)
-                                                    .craftRemainder(Items.BUCKET)));
+                            () -> {
+                                var properties =
+                                        ForgeContent.itemProperties(path + "_bucket")
+                                                .stacksTo(1)
+                                                .craftRemainder(Items.BUCKET);
+                                return spec.isGas()
+                                        ? new GasBucketItem(source, properties)
+                                        : new BucketItem(source, properties);
+                            });
         }
 
         private ForgeFlowingFluid.Properties properties() {
-            return new ForgeFlowingFluid.Properties(type, source, flow)
-                    .block(block)
-                    .bucket(bucket)
-                    .tickRate(spec.tickDelay());
+            var properties =
+                    new ForgeFlowingFluid.Properties(type, source, flow)
+                            .bucket(bucket)
+                            .tickRate(spec.tickDelay());
+            // Keep old block IDs readable, but give fluid placement utilities no gas block.
+            return spec.isGas() ? properties : properties.block(block);
         }
     }
 }

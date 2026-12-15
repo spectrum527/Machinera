@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 170,
   "title": "OV扫描器",
-  "summary": "扫描周围 13×13×13 立方区域内矿石数量的 2 级广域探矿仪，容量 4,000,000 FE，单次耗电 1,000 FE。",
+  "summary": "储电 4,000,000 FE 的广域探矿仪，单次耗电 1,000 FE 扫描周围 13×13×13 立方区域内的矿石分布。",
   "icon": "mhera:advanced_scanner",
   "tags": [
     "OV扫描器",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:advanced_scanner>是§<link;mhera:scanner#overview;OD扫描器>的进阶型号。手持右击消耗 1,000 FE，一次性检索以玩家为中心半径 6 格（13×13×13 立方区域）内的全部矿石分布。"
+          "text": "§<item;mhera:advanced_scanner>是§<link;mhera:scanner#overview;OD扫描器>的进阶版本，将储电上限扩大到 4,000,000 FE 并将扫描半径翻倍。手持右击消耗 1,000 FE，一次即可统计以玩家为中心、半径 6 格（13×13×13 立方区域）内的全部矿石。"
         },
         {
           "type": "table",
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "满电可执行 4,000 次广域扫描，适合深板岩层寻找铀矿与铅矿。",
-            "放入§<link;mhera:miner#overview;采矿机>时可提供比 OD扫描器更宽的单井横向采掘半径。"
+            "满电可执行 4,000 次广域扫描，适合在深板岩层搜寻铀矿与铅矿。",
+            "放进§<link;mhera:miner#overview;采矿机>时，可带来比 OD扫描器更宽的单井横向采掘半径。"
           ]
         }
       ]

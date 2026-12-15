@@ -5,6 +5,7 @@ import com.machinera.mhera.content.ElectrolyzerFaceRouting;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
+import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.equipment.PortableSprayLogic;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
@@ -242,7 +243,9 @@ final class WorkshopDevices {
         }
         if (node.progress + 1 >= stats.duration()) {
             Liquid extracted;
-            if (fromWorld && level.setBlockAndUpdate(input, Blocks.AIR.defaultBlockState())) {
+            if (fromWorld
+                    && (PumpSource.preserve(node, level, input, state)
+                            || level.setBlockAndUpdate(input, Blocks.AIR.defaultBlockState()))) {
                 extracted = new Liquid(worldFluid, WorkshopCells.VOLUME);
             } else {
                 extracted =
@@ -378,14 +381,18 @@ final class WorkshopDevices {
     }
 
     private static boolean stirling(WorkshopNode node, ServerLevel level, Direction facing) {
-        int demand = Math.min(100, (int) ((node.kind.capacity - node.energy) / 2));
-        int obtained = neighboringHeat(node, level, facing, demand);
-        if (obtained > 0) {
-            node.energy += obtained * 2;
-            node.setChanged();
-            return true;
-        }
-        return false;
+        int room = (int) (node.energyCapacity() - node.energy);
+        if (room <= 0) return false;
+        var generated =
+                StirlingPhysics.generate(
+                        room,
+                        node.stirlingPendingTenths,
+                        demand -> neighboringHeat(node, level, facing, demand));
+        if (generated.storedFe() == 0) return false;
+        node.energy += generated.storedFe();
+        node.stirlingPendingTenths = generated.pendingTenths();
+        node.setChanged();
+        return true;
     }
 
     static int neighboringHeat(WorkshopNode node, ServerLevel level, Direction facing, int demand) {

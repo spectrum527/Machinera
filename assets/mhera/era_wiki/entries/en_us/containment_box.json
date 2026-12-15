@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 90,
   "title": "Containment box",
-  "summary": "Handheld 12-slot lead-lined storage case that shields players from inventory radiation while carrying nuclear materials.",
+  "summary": "Handheld 12-slot lead-lined case that blocks inventory radiation from nuclear materials stored inside.",
   "icon": "mhera:containment_box",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:containment_box> is crafted from a Chest surrounded by eight Lead Casings. Right-clicking with it in hand opens a 12-slot inventory that accepts radioactive isotopes, nuclear fuels, fresh or depleted fuel rods, and RTG pellets without irradiating the carrier."
+          "text": "The §<item;mhera:containment_box> is crafted from a Chest surrounded by eight Lead Casings. Right-clicking with it in hand opens a 12-slot inventory for radioactive isotopes, nuclear fuels, fresh or depleted fuel rods, and RTG pellets without irradiating the carrier."
         },
         {
           "type": "table",
@@ -35,15 +35,15 @@
           "rows": [
             [
               "Internal capacity",
-              "12 slots (restricted to the 25 registered radioactive nuclear items)"
+              "12 slots (restricted to the 25 radioactive nuclear items and fuel rods)"
             ],
             [
               "Radiation shielding",
               "Blocks all inventory radiation from items stored inside, even without hazmat armor"
             ],
             [
-              "Nesting rule",
-              "Cannot store another Containment Box or Tool Box"
+              "Nesting limit",
+              "Cannot hold another Containment Box or a Tool Box"
             ]
           ]
         },

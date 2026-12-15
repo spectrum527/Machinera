@@ -15,6 +15,7 @@ import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UpgradeIds;
 import com.machinera.mhera.content.UpgradeRegistry;
 import com.machinera.mhera.content.UuValues;
+import com.machinera.mhera.industrial.ContainerFillingProvider;
 import com.machinera.mhera.logistics.CellFamily;
 import com.machinera.mhera.power.RotorRegistry;
 import com.machinera.mhera.power.RotorSpec;
@@ -382,6 +383,162 @@ class MachineraExtensibilityTest {
                         200, 4, 1_000, 1, id -> "ecera:quantum_overclocker".equals(id) ? 1 : 0);
         assertEquals(Math.max(1, baseStats.duration() / 2), modifiedStats.duration());
         assertEquals(baseStats.capacity() + 50_000, modifiedStats.capacity());
+    }
+
+    @Test
+    void installedModifiersCanBeSwappedAndRemovedWithoutLosingProgress() {
+        var machine = new ProcessingMachine("macerator");
+        machine.restore(432, 150, "test:job");
+        String fast = "test:fast";
+        String slow = "test:slow";
+        UpgradeRegistry.register(
+                fast,
+                true,
+                (s, n, d, e, r, l) ->
+                        new ProcessingUpgrades.Stats(
+                                20 / n, s.energyPerTick(), s.capacity(), s.operations(), s.tier()));
+        UpgradeRegistry.register(
+                slow,
+                true,
+                (s, n, d, e, r, l) ->
+                        new ProcessingUpgrades.Stats(
+                                120, s.energyPerTick(), s.capacity(), s.operations(), s.tier()));
+        var installed = ProcessingUpgrades.count(id -> id.equals(fast) ? 2 : 0);
+        assertTrue(machine.setUpgrades(installed));
+        assertEquals(10, machine.duration());
+        assertEquals(5, machine.progress());
+        assertFalse(machine.setUpgrades(installed));
+        assertTrue(machine.setUpgrades(ProcessingUpgrades.count(id -> id.equals(slow) ? 1 : 0)));
+        assertEquals(60, machine.progress());
+        assertTrue(machine.setUpgrades(ProcessingUpgrades.NONE));
+        assertEquals(150, machine.progress());
+        assertEquals(432, machine.energy());
+    }
+
+    @Test
+    void runtimeAndCatalogShareFuelOverridesAndRejectUnusableBurns() {
+        FluidFuelRegistry.registerSemifluidFuel("test:oil", 11);
+        FluidFuelRegistry.registerSemifluidFuel("test:oil", 19);
+        var oil = FluidFuelRegistry.findSemifluid("test:oil", null);
+        assertEquals(19, oil.euPerMb());
+        assertEquals(
+                List.of(oil),
+                FluidFuelRegistry.allSemifluidFuels().stream()
+                        .filter(f -> f.idOrTag().equals("test:oil"))
+                        .toList());
+        FluidFuelRegistry.registerFluidHeatFuel("#c:sample", 13);
+        FluidFuelRegistry.registerFluidHeatFuel("#c:sample", 21);
+        assertEquals(
+                21,
+                FluidFuelRegistry.findFluidHeat("test:other", "forge:sample"::equals).huPerTick());
+        assertEquals(64000, new FluidFuelRegistry.SemifluidFuel("test:max", 64, 1000).euPerTick());
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> FluidFuelRegistry.registerSemifluidFuel("test:oil", 64001));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> FluidFuelRegistry.registerSemifluidFuel("test:oil", 3000000, 1000));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> FluidFuelRegistry.registerSemifluidFuel("test:oil", 1, 10001));
+        assertEquals(oil, FluidFuelRegistry.findSemifluid("test:oil", null));
+    }
+
+    @Test
+    void cellRegistrationIsIdempotentAndCannotRetargetAnExistingStack() {
+        var family = CellFamily.UNIVERSAL;
+        CellFamily.registerNamedCell(family, "test:cell", "test:a");
+        CellFamily.registerNamedCell(family, "test:cell", "test:a");
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> CellFamily.registerNamedCell(family, "test:cell", "test:b"));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> CellFamily.registerNamedCell(CellFamily.BASIC, "test:cell", "test:a"));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> CellFamily.registerNamedCell(family, "water_cell", "test:a"));
+        assertEquals("test:a", CellFamily.fluidForNamedCell(family.resultingPath("test:a", 1000)));
+        assertNull(CellFamily.namedCellIdForFluid(family, "test:b"));
+    }
+
+    @Test
+    void rotorUpdatesResolveByItemEvenIfTheClientRegisteredInReverseOrder() {
+        var a = new RotorSpec("test:a", 105, 7, 5, 12, 1000, 55, true, "test:textures/a.png");
+        var b = new RotorSpec("test:b", 105, 7, 5, 12, 1000, 55, true, "test:textures/b.png");
+        int serverId = RotorRegistry.register(a);
+        RotorRegistry.register(b);
+        RotorRegistry.clearAddonsForTest();
+        RotorRegistry.register(b);
+        int clientId = RotorRegistry.register(a);
+        assertNotEquals(clientId, serverId);
+        assertEquals(clientId, RotorRegistry.resolveVisual(a.itemId(), serverId));
+        assertEquals(0, RotorRegistry.resolveVisual("test:missing", serverId));
+        assertEquals(0, RotorRegistry.resolveVisual("", serverId));
+        assertEquals(5, RotorRegistry.resolveVisual("", 5));
+    }
+
+    public static final class BrokenExtension implements MachineraExtensionProvider {
+        @Override
+        public String id() {
+            return "test:broken";
+        }
+
+        @Override
+        public void register() {
+            FluidFuelRegistry.registerSemifluidFuel("test:existing", 19);
+            FluidFuelRegistry.registerSemifluidFuel("test:new", 20);
+            ContainerFillingProvider.replace(
+                    "test:provider",
+                    List.of(
+                            new ContainerFillingProvider.Mapping(
+                                    "test:empty", "test:result", "test:liquid", 250, true)));
+            RotorRegistry.register(
+                    new RotorSpec(
+                            "test:missing", 105, 7, 5, 12, 1000, 55, true, "test:textures/a.png"));
+            CellFamily.registerNamedCell(CellFamily.BASIC, "test:cell", "test:liquid");
+            MheraRecipeViewerApi.registerCatalyst("test:cat", "test:icon");
+            RadiationRules.registerExposure("test:glow", 90, 2);
+            ProcessingMachine.registerAddon(
+                    "macerator", new ProcessingMachine.Recipe("test:gem", 1, "test:dust", 1));
+        }
+
+        @Override
+        public void registerCrops(com.machinera.mhera.api.crop.CropRegistrar crops) {
+            throw new IllegalStateException("Failed after registering defaults");
+        }
+    }
+
+    @Test
+    void failedProviderRestoresOverridesAndLeavesSiblingRegistrationsAlone(@TempDir Path root)
+            throws IOException {
+        FluidFuelRegistry.registerSemifluidFuel("test:existing", 7);
+        var services =
+                root.resolve("META-INF/services/" + MachineraExtensionProvider.class.getName());
+        Files.createDirectories(services.getParent());
+        Files.write(
+                services,
+                List.of(BrokenExtension.class.getName(), SampleExtensionProvider.class.getName()));
+        try (var loader =
+                new URLClassLoader(
+                        new URL[] {root.toUri().toURL()},
+                        MachineraExtensionProvider.class.getClassLoader())) {
+            List<String> errors = new ArrayList<>();
+            assertEquals(
+                    List.of("sample_addon"),
+                    MachineraExtensions.loadFrom(loader, (id, error) -> errors.add(id)));
+            assertEquals(List.of("test:broken"), errors);
+            assertEquals(7, FluidFuelRegistry.findSemifluid("test:existing", null).euPerMb());
+            assertNull(FluidFuelRegistry.findSemifluid("test:new", null));
+            assertFalse(ContainerFillingProvider.canFill("test:empty"));
+            assertFalse(RotorRegistry.isRegistered("test:missing"));
+            assertNull(CellFamily.of("test:cell"));
+            assertNull(CellFamily.namedCellIdForFluid(CellFamily.BASIC, "test:liquid"));
+            assertFalse(MheraRecipeViewerApi.registeredCategories().contains("test:cat"));
+            assertNull(ProcessingMachine.recipe("macerator", "test:gem"));
+            assertNull(RadiationRules.exposure("test:glow"));
+            assertNotNull(RadiationRules.exposure("sample:glow_rod"));
+        }
     }
 
     public static final class SampleExtensionProvider implements MachineraExtensionProvider {

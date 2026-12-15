@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 166,
   "title": "Chlorine",
-  "summary": "Toxic yellow-green gas produced by chlor-alkali Brine electrolysis; fuels the Chemical Sprayer to deploy lingering poison/weakness clouds.",
+  "summary": "Toxic yellow-green gas from chlor-alkali Brine electrolysis; fuels the Chemical Sprayer and Fluid Spreader to deploy lingering poison or weakness clouds.",
   "icon": "mhera:chlorine_cell",
   "tags": [
     "chlorine",
@@ -24,11 +24,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Chlorine is Product 2 of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer> (100 mB per 200 mB Brine batch, auto-pushed from the top face by default)."
+          "text": "Chlorine is the second output of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer>, yielding 100 mB per 200 mB of Brine and pushing out the top face by default."
         },
         {
           "type": "paragraph",
-          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Gas Mode (2 mB/t), Chlorine creates lingering yellow-green gas clouds that deal 7.5 magic damage and apply Poison II (falling back to Weakness II on poison-immune undead or bosses). Full Hazmat or powered Nano/Quantum suits block Chlorine damage and effects."
+          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Gas Mode (2 mB/t), Chlorine releases lingering yellow-green clouds. They deal 7.5 magic damage and apply Poison II to unprotected targets, switching to Weakness II on poison-immune undead or bosses. Full Hazmat armor or powered Nano or Quantum suits block both damage and status effects."
         },
         {
           "type": "table",
@@ -42,7 +42,7 @@
               "§<item;mhera:chlorine_cell>, §<item;mhera:chlorine_bucket>"
             ],
             [
-              "Density / viscosity / temp",
+              "Density / viscosity / temperature",
               "0 / 500 / 300 K"
             ],
             [

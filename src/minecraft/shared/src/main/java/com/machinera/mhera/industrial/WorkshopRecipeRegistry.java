@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import com.machinera.mhera.content.CompatMaterialVisibility;
 import com.machinera.mhera.content.RecyclerRules;
 import java.util.ArrayList;
@@ -59,6 +60,8 @@ public final class WorkshopRecipeRegistry {
         }
         String key = machineType.trim();
         synchronized (LOCK) {
+            ExtensionRegistration.beforeChange(
+                    LOCK, STATIC_ADDONS, key, ArrayList::new, WorkshopRecipeRegistry::bumpRevision);
             STATIC_ADDONS.computeIfAbsent(key, ignored -> new ArrayList<>()).add(recipe);
             bumpRevision();
         }
@@ -73,6 +76,8 @@ public final class WorkshopRecipeRegistry {
         }
         String key = machineType.trim();
         synchronized (LOCK) {
+            ExtensionRegistration.beforeChange(
+                    LOCK, STATIC_ADDONS, key, ArrayList::new, WorkshopRecipeRegistry::bumpRevision);
             var list = STATIC_ADDONS.computeIfAbsent(key, ignored -> new ArrayList<>());
             for (var recipe : recipes) {
                 if (recipe != null) list.add(recipe);
@@ -101,6 +106,12 @@ public final class WorkshopRecipeRegistry {
             }
         }
         synchronized (LOCK) {
+            ExtensionRegistration.beforeChange(
+                    LOCK,
+                    DYNAMIC_ADDONS,
+                    owner,
+                    LinkedHashMap::new,
+                    WorkshopRecipeRegistry::bumpRevision);
             if (clean.isEmpty()) {
                 var ownerMap = DYNAMIC_ADDONS.get(owner);
                 if (ownerMap != null) ownerMap.remove(machine);
@@ -117,6 +128,12 @@ public final class WorkshopRecipeRegistry {
     public static void clearDynamicRecipes(String ownerId) {
         if (ownerId == null || ownerId.isBlank()) return;
         synchronized (LOCK) {
+            ExtensionRegistration.beforeChange(
+                    LOCK,
+                    DYNAMIC_ADDONS,
+                    ownerId.trim(),
+                    LinkedHashMap::new,
+                    WorkshopRecipeRegistry::bumpRevision);
             if (DYNAMIC_ADDONS.remove(ownerId.trim()) != null) {
                 bumpRevision();
             }
@@ -129,7 +146,8 @@ public final class WorkshopRecipeRegistry {
      * to suppress it.
      */
     public static void registerFilter(BiPredicate<String, WorkshopRecipe> filter) {
-        FILTERS.add(Objects.requireNonNull(filter, "filter"));
+        ExtensionRegistration.onFailure(WorkshopRecipeRegistry::bumpRevision);
+        ExtensionRegistration.append(FILTERS, Objects.requireNonNull(filter, "filter"));
         bumpRevision();
     }
 
@@ -181,7 +199,7 @@ public final class WorkshopRecipeRegistry {
             throw new IllegalArgumentException(
                     "Invalid blade hardness: itemId=" + itemId + ", hardness=" + hardness);
         }
-        ADDON_BLADES.put(itemId.trim(), hardness);
+        ExtensionRegistration.put(ADDON_BLADES, itemId.trim(), hardness);
     }
 
     /**

@@ -108,7 +108,7 @@ simulation-distance=2
             }
             def config = new File(dir, "config-${phase}.txt")
             def expectedConfig = phase == 'write' ?
-                    ['47 generated defaults and snapshot values','reloaded 0.25/5000',
+                    ['48 generated defaults and snapshot values','reloaded 0.25/5000',
                      'rejected-candidate 0.25/5000','recovered 0.5/6000'] : ['reopened 0.5/6000']
             if (!config.isFile() || !config.readLines().containsAll(expectedConfig)) {
                 throw new GradleException("No completed configuration check for ${phase}")

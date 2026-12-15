@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 30,
   "title": "Pump",
-  "summary": "Six-directional fluid extractor that pulls world fluid sources or tank contents from its front face and auto-outputs to the other five sides.",
+  "summary": "Six-directional fluid extractor that pulls world fluid sources or container fluids from its front face into an 8,000 mB tank and auto-outputs to the other five sides.",
   "icon": "mhera:pump",
   "tags": [
     "pump",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pump> is a six-directional fluid extraction machine. At base speed it draws 8 FE/t over 20 ticks (1.0 second, 160 FE per bucket) to pull 1,000 mB from a fluid source block or fluid handler in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
+          "text": "The §<item;mhera:pump> is a six-directional fluid extraction machine. At base speed it draws 8 FE/t over 20 ticks (1.0 second, 160 FE per 1,000 mB) to pull up to 1,000 mB from a fluid source block or fluid container in front of its intake face into an 8,000 mB internal tank, while automatically pushing up to 1,000 mB/t out its other five faces."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "FE connection",
-              "FE"
+              "Power input",
+              "Accepts standard FE power"
             ],
             [
               "Base consumption and time",
@@ -44,11 +44,11 @@
             ],
             [
               "Internal tank",
-              "8,000 mB (intake on front face; auto-output on the other 5 faces)"
+              "8,000 mB (intake on front face; auto-outputs up to 1,000 mB/t on the other 5 faces)"
             ],
             [
               "Inventory slots",
-              "1 empty-container input, 1 filled output, 1 discharge, 4 upgrade"
+              "1 empty container input slot, 1 filled container output slot, 1 battery discharge slot, and 4 upgrade slots"
             ]
           ]
         },
@@ -66,9 +66,11 @@
         {
           "type": "bullets",
           "items": [
-            "Use a §<item;mhera:wrench> to aim the front intake face downward over a 2x2 infinite water source or lava pool.",
-            "Placing empty buckets, §<item;mhera:fluid_cell>, or §<item;mhera:empty_cell> in slot 0 fills them from the internal tank and moves them to the output slot.",
-            "Placing an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> or an empty-input §<link;mhera:compressor#overview;Compressor> against any non-intake face supplies water directly for ore washing or snowball production."
+            "The front intake face points toward you when placed; use a §<item;mhera:wrench> to rotate it downward over a 2x2 infinite water source or lava pool for continuous pumping.",
+            "By default the pump leaves water and lava sources in place when its intake connects to at least 256 sources of the same fluid. Only face-connected sources in loaded chunks count. Flowing fluids and waterlogged blocks do not count. Server owners can adjust the threshold.",
+            "Below the threshold, the pump removes the source at its intake. Drawing from a tank always reduces its contents by the amount pumped.",
+            "Placing empty buckets, §<item;mhera:fluid_cell>, or §<item;mhera:empty_cell> into the empty container slot fills them from the internal tank and moves them to the output slot, useful for filling lava cells beside a Nether lava lake.",
+            "When holding at least 1,000 mB of water, placing an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> or an empty-input §<link;mhera:compressor#overview;Compressor> against any non-intake face supplies water directly for ore washing or snowball production."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 160,
   "title": "60k冷却单元",
-  "summary": "储热容量 60,000 点的大型被动吸热元件，适用于高功率脉冲堆芯与批量合成超频升级。",
+  "summary": "大型被动储热元件，单个槽位可储存 60,000 点热量，用于高功率脉冲反应堆和批量合成超频升级。",
   "icon": "mhera:sextuple_reactor_coolant_cell",
   "tags": [
     "nuclear",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:sextuple_reactor_coolant_cell> 由 2 个 §<item;mhera:triple_reactor_coolant_cell>、6 张锡板与 1 张铁板合成，储热容量为 60,000 点。注意任何冷却单元一旦累积热量超过自身上限便会直接烧毁消失，脉冲堆需通过红石定时在吸满前停堆。"
+          "text": "§<item;mhera:sextuple_reactor_coolant_cell>是储热容量最大的冷却单元，单个槽位可容纳 60,000 点热量，由 2 个§<item;mhera:triple_reactor_coolant_cell>、6 张锡板和 1 张铁板合成。所有冷却单元在累积热量超过上限后都会直接损毁消失，因此高功率脉冲反应堆需要配合红石定时电路，在单元蓄满前及时停堆。"
         },
         {
           "type": "table",
@@ -32,15 +32,15 @@
           ],
           "rows": [
             [
-              "单格储热上限",
+              "单槽储热上限",
               "60,000 点热量"
             ],
             [
-              "自冷速率",
+              "自身散热速率",
               "0（可由相邻元件散热片或热交换器导出热量）"
             ],
             [
-              "过载后果",
+              "过热后果",
               "储存热量超过上限时直接损毁消失"
             ],
             [

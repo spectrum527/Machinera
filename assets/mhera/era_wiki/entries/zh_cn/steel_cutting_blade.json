@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 240,
   "title": "切割锯片(钢)",
-  "summary": "安装于方块切割机锯片槽的 硬度 6 刀具，不消耗耐久，决定可切割方块的最高硬度等级。",
+  "summary": "硬度等级 6 的中阶方块切割机锯片，运转时不损耗耐久，在铁锯片基础上解锁铁块与青金石块制板。",
   "icon": "mhera:steel_cutting_blade",
   "tags": [
     "切割锯片(钢)",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steel_cutting_blade>装入§<link;mhera:block_cutter#overview;方块切割机>中央锯片槽后即可启用对应硬度的切割配方。锯片在工作期间不会损耗耐久。"
+          "text": "§<item;mhera:steel_cutting_blade>装入§<link;mhera:block_cutter#overview;方块切割机>中央锯片槽后，可处理所有硬度不高于 6 的配方，在涵盖铁锯片范围的同时新增铁块与青金石块制板。锯片工作期间不消耗耐久。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "可切割材料范围",
-              "涵盖铁锯片全部配方，并解锁铁块切 9 块铁板（硬度 5）与青金石块切 9 块青金石板（硬度 5）"
+              "包含铁锯片的全部配方，并解锁铁块切 9 块铁板与青金石块切 9 块青金石板（硬度 5）"
             ]
           ]
         },

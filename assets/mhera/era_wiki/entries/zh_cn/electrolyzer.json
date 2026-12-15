@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 150,
   "title": "电解机",
-  "summary": "工业四槽流体电解设备，配备六面自由输出路由、全套流体单元灌排槽与标准升级兼容，支持严格 2:1 电解水与 2:1:1 氯碱法电解矿物盐水。",
+  "summary": "工业四槽流体电解设备，配有六面自由输出路由、内置容器灌装与排空槽及标准升级槽，支持严格 2:1 电解水与 2:1:1 氯碱法电解矿物盐水。",
   "icon": "mhera:electrolyzer",
   "tags": [
     "电解机",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electrolyzer>是机电纪元的工业流体电解设备（FE），采用独立冷钢双电极槽体设计（与可逆储能设备§<link;mhera:classic_electrolyzer#overview;电解储能器>完全区分）。它既能将普通水严格按 2:1 比例分解为§<link;mhera:hydrogen#overview;氢气>与§<link;mhera:oxygen#overview;氧气>，也能以工业氯碱法将§<link;mhera:brine#overview;矿物盐水>分解为§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
+          "text": "§<item;mhera:electrolyzer>是机电纪元的工业流体电解设备，采用独立双电极槽体结构，与可逆储能用的§<link;mhera:classic_electrolyzer#overview;电解储能器>不同。它既能把普通水严格按 2:1 比例分解为§<link;mhera:hydrogen#overview;氢气>与§<link;mhera:oxygen#overview;氧气>，也能用工业氯碱法将§<link;mhera:brine#overview;矿物盐水>分解为§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>、§<link;mhera:chlorine#overview;氯气>与§<link;mhera:hydrogen#overview;氢气>。"
         },
         {
           "type": "table",
@@ -43,19 +43,19 @@
             ],
             [
               "内置流体储罐",
-              "1 原料进液槽 + 3 产物输出槽（每槽 8,000 mB）"
+              "1 个原料输入槽 + 3 个产物输出槽（每槽 8,000 mB）"
             ],
             [
               "内置容器槽位",
-              "4 组共 8 格流体单元/桶灌排槽（1 进液排空组 + 3 产物灌装组）"
+              "4 组共 8 格流体单元或桶的存取槽（1 组原料排空槽 + 3 组产物灌装槽）"
             ],
             [
               "升级兼容性",
-              "4 格升级槽，可装超频与I/O升级、储能升级，以及流体和物品的抽入/弹出升级"
+              "4 格升级槽，可安装超频升级、I/O升级和储能升级，以及流体和物品的抽入与弹出升级"
             ],
             [
               "默认六面路由",
-              "底面=产物 1、顶面=产物 2、背面=产物 3（均自动推出）；左/右/正面=原料进液"
+              "底面输出产物 1，顶面输出产物 2，背面输出产物 3（默认均自动推出）；左、右与正面接收原料"
             ]
           ]
         },
@@ -73,10 +73,10 @@
         {
           "type": "bullets",
           "items": [
-            "界面中央下方内置六面展开式路由控制板（上/下/左/右/前/后 + 重置按钮）：左键或右键点击任意面可循环切换端口角色（原料进液、产物槽 1、产物槽 2、产物槽 3、任意产物输出、关闭）；Shift+点击产物面可独立开关自动推出（右下角亮青点表示开启）。",
-            "四个储罐下方均配备专属容器灌排槽：左列上方放入装有可电解流体的单元或桶自动排入原料槽，空容器返还至下方槽位；右侧三列上方放入空通用流体单元或空桶自动灌装对应产物，成品输出至下方槽位。",
-            "也可直接手持满/空流体容器在界面中左键点击任意储罐即时灌排，或 Shift+右键快速清空指定储罐。",
-            "右侧 4 格升级槽支持机电纪元标准升级：安装超频升级可缩短单批耗时，可用 I/O升级提升输入上限，用储能升级增加缓存。"
+            "界面中下方设有六面展开式路由控制板（涵盖上下左右前后六个方向，并附重置按钮）：左键或右键点击任意面可循环切换端口模式（原料输入、产物槽 1 至 3、任意产物输出或关闭）；按住 Shift 点击产物面可单独开关自动推出（右下角亮青色圆点表示已开启）。",
+            "四个储罐下方都配有专属的容器存取槽：左列上方放入装有可电解流体的单元或桶会自动排入原料槽，空容器退至下方槽位；右侧三列上方放入空通用流体单元或空桶会自动灌装对应产物，成品输出至下方槽位。",
+            "也可以手持装满或空的流体容器，在界面中左键点击任意储罐直接灌装或排空，或按住 Shift 右键点击储罐清空内容。",
+            "右侧 4 格升级槽支持机电纪元标准升级：安装超频升级可缩短单批耗时，安装I/O升级可提高输入上限，安装储能升级可增加缓存。"
           ]
         }
       ]
@@ -97,19 +97,19 @@
             [
               "水电解（2:1）",
               "40 mB 水",
-              "产物 1：40 mB §<item;mhera:hydrogen> ＋ 产物 2：20 mB §<item;mhera:oxygen>",
+              "产物 1：40 mB §<item;mhera:hydrogen> + 产物 2：20 mB §<item;mhera:oxygen>",
               "200 刻，128 FE/t"
             ],
             [
               "氯碱法电解盐水（2:1:1）",
               "200 mB §<item;mhera:brine>",
-              "产物 1：200 mB §<item;mhera:sodium_hydroxide> ＋ 产物 2：100 mB §<item;mhera:chlorine> ＋ 产物 3：100 mB §<item;mhera:hydrogen>",
+              "产物 1：200 mB §<item;mhera:sodium_hydroxide> + 产物 2：100 mB §<item;mhera:chlorine> + 产物 3：100 mB §<item;mhera:hydrogen>",
               "200 刻，128 FE/t"
             ],
             [
               "有机魔力裂解电解（安装冒险纪元时启用）",
               "200 mB 有机魔力流体",
-              "产物 1：80 mB 无机魔力流体 ＋ 产物 2：100 mB §<item;mhera:hydrogen> ＋ 产物 3：50 mB §<item;mhera:oxygen>",
+              "产物 1：80 mB 无机魔力流体 + 产物 2：100 mB §<item;mhera:hydrogen> + 产物 3：50 mB §<item;mhera:oxygen>",
               "200 刻，128 FE/t"
             ]
           ]

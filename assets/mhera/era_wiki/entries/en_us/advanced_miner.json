@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 20,
   "title": "Advanced Miner",
-  "summary": "Pipe-free selective ore miner that harvests ores across a 17x17 column at 512 FE per block with whitelist and blacklist filters.",
+  "summary": "Pipe-free selective ore miner that scans a 17x17 area and mines matching ores at 512 FE per block without disturbing surrounding terrain, with whitelist and blacklist filtering.",
   "icon": "mhera:advanced_miner",
   "tags": [
     "advanced miner",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_miner> is a selective mining machine with a 240,000 FE buffer. Operating without §<item;mhera:mining_pipe> or drills, it scans a 17x17 horizontal column (radius 8) downward to world minimum Y and removes only matching ore blocks while leaving surrounding terrain untouched."
+          "text": "The §<item;mhera:advanced_miner> is a selective mining machine with a 240,000 FE buffer that runs without §<item;mhera:mining_pipe> or drills. It scans a 17x17 horizontal area (radius 8) downward from below itself to the bottom of the world, mining only matching ore blocks while leaving surrounding rock and terrain intact."
         },
         {
           "type": "table",
@@ -32,23 +32,23 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 240,000 FE buffer"
+              "Uses FE, with a 240,000 FE buffer"
             ],
             [
-              "Scan cadence",
-              "Checks up to 48 positions every 8 ticks (0.4 s)"
+              "Scan and mining cadence",
+              "Checks up to 48 positions and mines 1 matching ore block every 8 ticks (0.4 s)"
             ],
             [
               "Cost per ore block",
-              "512 FE (harvested at Netherite pickaxe tier)"
+              "512 FE (Netherite pickaxe harvest tier)"
             ],
             [
               "Coverage area",
-              "17x17 horizontal column (-8 to +8 on X and Z) down to minY"
+              "17x17 horizontal column (-8 to +8 on X and Z), scanning downward from below the machine to the world minimum Y"
             ],
             [
               "Inventory slots",
-              "Scanner (0), 3 Filters (1 to 3), 4 Outputs (4 to 7), Battery (8), Redstone Inverter (9)"
+              "1 scanner slot, 3 filter slots, 4 output slots, 1 battery slot, and 1 redstone inverter upgrade slot"
             ]
           ]
         },
@@ -61,15 +61,15 @@
     },
     {
       "id": "operation",
-      "title": "Filtering, redstone control, and auto-ejection",
+      "title": "Filtering, redstone control, and auto-output",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Requires an §<item;mhera:scanner> or §<item;mhera:advanced_scanner> in slot 0 to run.",
-            "Slots 1 to 3 hold optional filter items (leaving all three empty in Whitelist mode harvests all ores). Shift-right-click the block to toggle between Whitelist and Blacklist modes, which also resets scan depth back to 1.",
-            "Slots 4 to 7 automatically push harvested drops into any adjacent chest, storage box, or pipe whose side access permits output.",
-            "Pauses on a redstone signal by default; placing a §<link;mhera:redstone_inverter_upgrade#overview;Redstone Signal Inverter Upgrade> in slot 9 reverses this behavior."
+            "Place an §<item;mhera:scanner> or §<item;mhera:advanced_scanner> in the scanner slot to start scanning.",
+            "The 3 filter slots hold up to 3 sample items; leaving all three empty in whitelist mode mines all vanilla and modded ores. Shift-right-click the block to switch between whitelist and blacklist modes, which resets scan depth to the first layer below the machine.",
+            "The 4 output slots automatically push mined ores into any adjacent chest, storage box, or pipe whose side access allows output.",
+            "The machine pauses on a redstone signal by default. Placing a §<link;mhera:redstone_inverter_upgrade#overview;Redstone Signal Inverter Upgrade> in its upgrade slot reverses this so it runs only while powered by redstone."
           ]
         }
       ]

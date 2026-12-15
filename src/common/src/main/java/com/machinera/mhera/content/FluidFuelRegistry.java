@@ -1,14 +1,16 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Thread-safe registry for Semifluid Generator fuels (EU/mB) and Liquid Fuel Firebox / Fluid Heat
+ * Thread-safe registry for Semifluid Generator fuels (FE/mB) and Liquid Fuel Firebox / Fluid Heat
  * Generator fuels (HU/t).
  *
  * <p>Entries support both exact fluid IDs ({@code ns:path}) and fluid tags ({@code #ns:path}), with
@@ -16,11 +18,22 @@ import java.util.function.Predicate;
  * ProcessingMachine#matchesTagAlias(String, Predicate)}.
  */
 public final class FluidFuelRegistry {
+    /** Largest single generation step that the semifluid generator can store. */
+    public static final int SEMIFLUID_CAPACITY_FE = 64_000;
+
+    /** Common input tank size of the semifluid generator and liquid firebox. */
+    public static final int FUEL_TANK_MB = 10_000;
+
     /** Fuel entry for the Semifluid Generator. */
     public record SemifluidFuel(String idOrTag, int euPerMb, int mbPerTick) {
         /** Validates a positive burn rate and energy output per millibucket. */
         public SemifluidFuel {
-            if (idOrTag == null || idOrTag.isBlank() || euPerMb <= 0 || mbPerTick <= 0) {
+            if (idOrTag == null
+                    || idOrTag.isBlank()
+                    || euPerMb <= 0
+                    || mbPerTick <= 0
+                    || mbPerTick > FUEL_TANK_MB
+                    || (long) euPerMb * mbPerTick > SEMIFLUID_CAPACITY_FE) {
                 throw new IllegalArgumentException(
                         "Invalid semifluid fuel: "
                                 + idOrTag
@@ -42,9 +55,9 @@ public final class FluidFuelRegistry {
             return idOrTag.startsWith("#");
         }
 
-        /** Returns EU generated per tick when burning {@link #mbPerTick()} mB. */
+        /** Returns FE generated per tick when burning {@link #mbPerTick()} mB. */
         public int euPerTick() {
-            return euPerMb * mbPerTick;
+            return Math.multiplyExact(euPerMb, mbPerTick);
         }
     }
 
@@ -52,7 +65,11 @@ public final class FluidFuelRegistry {
     public record FluidHeatFuel(String idOrTag, int huPerTick, int mbPerTick) {
         /** Validates a positive burn rate and heat output per tick. */
         public FluidHeatFuel {
-            if (idOrTag == null || idOrTag.isBlank() || huPerTick <= 0 || mbPerTick <= 0) {
+            if (idOrTag == null
+                    || idOrTag.isBlank()
+                    || huPerTick <= 0
+                    || mbPerTick <= 0
+                    || mbPerTick > FUEL_TANK_MB) {
                 throw new IllegalArgumentException(
                         "Invalid fluid heat fuel: "
                                 + idOrTag
@@ -99,14 +116,40 @@ public final class FluidFuelRegistry {
 
     private FluidFuelRegistry() {}
 
+    // One entry per exact ID or tag. Keep precedence among distinct overlapping tags.
+    private static synchronized <T> void register(
+            List<T> entries, T value, Function<T, String> key) {
+        String id = key.apply(value);
+        for (int index = 0; index < entries.size(); index++) {
+            if (!key.apply(entries.get(index)).equals(id)) continue;
+            T old = entries.set(index, value);
+            ExtensionRegistration.onFailure(
+                    () -> {
+                        synchronized (FluidFuelRegistry.class) {
+                            for (int i = 0; i < entries.size(); i++) {
+                                if (entries.get(i) == value) {
+                                    entries.set(i, old);
+                                    break;
+                                }
+                            }
+                        }
+                    });
+            return;
+        }
+        ExtensionRegistration.append(entries, value);
+    }
+
     /** Registers a Semifluid Generator fuel burning 1 mB/t. */
     public static void registerSemifluidFuel(String fluidIdOrTag, int euPerMb) {
         registerSemifluidFuel(fluidIdOrTag, euPerMb, 1);
     }
 
-    /** Registers a Semifluid Generator fuel with explicit millibuckets per tick. */
+    /** Replaces the burn rate for this exact ID or tag, preserving its position. */
     public static void registerSemifluidFuel(String fluidIdOrTag, int euPerMb, int mbPerTick) {
-        ADDON_SEMIFLUID.add(new SemifluidFuel(fluidIdOrTag, euPerMb, mbPerTick));
+        register(
+                ADDON_SEMIFLUID,
+                new SemifluidFuel(fluidIdOrTag, euPerMb, mbPerTick),
+                SemifluidFuel::idOrTag);
     }
 
     /** Registers a Fluid Heat Generator fuel burning 1 mB/t. */
@@ -114,9 +157,12 @@ public final class FluidFuelRegistry {
         registerFluidHeatFuel(fluidIdOrTag, huPerTick, 1);
     }
 
-    /** Registers a Fluid Heat Generator fuel with explicit millibuckets per tick. */
+    /** Replaces the burn rate for this exact ID or tag, preserving its position. */
     public static void registerFluidHeatFuel(String fluidIdOrTag, int huPerTick, int mbPerTick) {
-        ADDON_FLUID_HEAT.add(new FluidHeatFuel(fluidIdOrTag, huPerTick, mbPerTick));
+        register(
+                ADDON_FLUID_HEAT,
+                new FluidHeatFuel(fluidIdOrTag, huPerTick, mbPerTick),
+                FluidHeatFuel::idOrTag);
     }
 
     /** Resolves a Semifluid Generator fuel for {@code fluidId}, checking exact IDs before tags. */

@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "概述与拆装安全锁",
+      "title": "概述与取下条件",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fluid_tank_expansion_upgrade> 由 1 台 §<item;mhera:iron_tank> 与 5 张锡板，配合 2 个空单元和 1 块电路板合成，仅限安装在 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 的专属升级栏（上限 1 枚）。安装后立即解锁第 3 输入流体槽与第 3 输出流体槽（单槽容量均为 8,000 mB），是运行催化沼气裂解等需要三种输入流体配方的必需条件。"
+          "text": "§<item;mhera:fluid_tank_expansion_upgrade>由 1 台§<item;mhera:iron_tank>和 5 张锡板，加上 2 个空的基本液体单元与 1 块电路板合成，只能装入§<link;mhera:chemical_reaction_pool#overview;化学反应池>的专属升级栏（最多 1 枚）。安装后立即解锁第 3 个输入流体槽和第 3 个输出流体槽（每槽容量均为 8,000 mB），用于执行催化沼气裂解等需要三种输入流体的配方。"
         },
         {
           "type": "table",
@@ -42,8 +42,8 @@
               "输入流体槽由 2 个扩至 3 个，输出流体槽由 2 个扩至 3 个（每槽 8,000 mB）"
             ],
             [
-              "拔出安全互锁",
-              "必须先将第 3 输入槽与第 3 输出槽完全排空（可 Shift+右击清空）才允许取下升级"
+              "取下条件",
+              "必须先将第 3 输入槽与第 3 输出槽完全排空（可在界面中按 Shift+右击清空）才允许取下升级"
             ]
           ]
         },

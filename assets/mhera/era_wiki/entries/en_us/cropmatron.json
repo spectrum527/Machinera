@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 90,
   "title": "Crop-Matron",
-  "summary": "Three-tank automated crop-tending machine covering 9x3x9 plots with dual-mode fertilizing (solid fertilizer + water or Fertilizer Slurry), hydration, and dual-fluid weed control.",
+  "summary": "Three-tank automated crop-tending machine covering a 9x3x9 area with dual-mode fertilizing (solid fertilizer plus water or Fertilizer Slurry), hydration, and dual-fluid weed control.",
   "icon": "mhera:cropmatron",
   "tags": [
     "crop-matron",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropmatron> is a agricultural tending machine with a 40,000 FE buffer and three 4,000 mB tanks (Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and Herbicide). Every 4 ticks it inspects 12 positions across a 9x3x9 box (±4 blocks horizontally, -1 to +1 vertically) and tends §<link;mhera:crop_stick#overview;Crop Stick> plots at 40 FE per care action."
+          "text": "The §<item;mhera:cropmatron> tends §<link;mhera:crop_stick#overview;Crop Stick> farms automatically using a 40,000 FE buffer and three 4,000 mB tanks for Water, §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry>, and herbicide. Every 4 ticks it checks 12 positions across a 9x3x9 volume (±4 blocks horizontally, -1 to +1 vertically, 243 positions total) and maintains crop nutrients, hydration, and weed protection at 40 FE per care action."
         },
         {
           "type": "table",
@@ -34,31 +34,31 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Coverage and action cost",
-              "9x3x9 volume (12 plots every 4 ticks); 40 FE per care action"
+              "9x3x9 volume (12 positions every 4 ticks); 40 FE per care action"
             ],
             [
               "Internal tanks (4,000 mB each)",
-              "Water, §<item;mhera:fertilizer_slurry>, and Herbicide (§<item;mhera:sodium_chlorate_solution> or §<item;mhera:organic_herbicide>)"
+              "Water, §<item;mhera:fertilizer_slurry>, and herbicide (§<item;mhera:sodium_chlorate_solution> or §<item;mhera:organic_herbicide>)"
             ],
             [
               "Fertilizing supply",
-              "200 mB Fertilizer Slurry per dose, or 1 solid §<item;mhera:fertilizer> + 200 mB Water"
+              "200 mB of Fertilizer Slurry per dose, or 1 solid §<item;mhera:fertilizer> plus 200 mB of Water"
             ],
             [
               "Herbicide consumption",
-              "§<item;mhera:sodium_chlorate_solution>: 100 mB/op; §<item;mhera:organic_herbicide>: 200 mB/op"
+              "100 mB per action for §<item;mhera:sodium_chlorate_solution>; 200 mB per action for §<item;mhera:organic_herbicide>"
             ],
             [
               "Upgrades and refilling",
-              "4 slots for §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrades>; also accepts piped fluids, buckets, and fluid cells with empty container return slots"
+              "4 slots for §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrades>; also accepts piped fluids, right-clicking with containers, or inserting buckets and fluid cells into slots, returning empty containers to the bottom return slots"
             ],
             [
               "Additional supplies",
-              "Data packs can add care items and fluids and define the dose, energy cost and effects of each treatment."
+              "Data packs can add care items and fluids and define the dose, energy cost, and effects of each treatment"
             ]
           ]
         },
@@ -76,9 +76,9 @@
         {
           "type": "bullets",
           "items": [
-            "Dual-mode fertilizing: when a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> + 40 FE (+100 nutrients, capped at 200), or falls back to 1 solid §<item;mhera:fertilizer> + 200 mB Water + 40 FE.",
-            "Irrigation: when a planted non-weed crop drops below 50 hydration, it spends 200 mB Water + 40 FE to restore hydration to 200. Empty sticks and weeds never waste fertilizer or water.",
-            "Dual-fluid weed control: protects empty and crossed breeding sticks as well as planted crops whenever protection drops below 20, and immediately clears active weeds while restoring protection to 100. Consumes 100 mB §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 40 FE per operation."
+            "When a planted non-weed crop drops below 20 nutrients, the machine prefers 200 mB of §<link;mhera:fertilizer_slurry#overview;Fertilizer Slurry> and 40 FE to add 100 nutrients (capped at 200). If slurry is unavailable, it uses 1 solid §<item;mhera:fertilizer>, 200 mB of Water, and 40 FE instead.",
+            "When a planted non-weed crop drops below 50 hydration, the machine spends 200 mB of Water and 40 FE to restore hydration to 200. Empty sticks and weeds do not consume fertilizer or water.",
+            "When the scan finds an empty or crossed breeding stick, a crop with protection below 20, or an active weed, the machine spends 100 mB of §<link;mhera:sodium_chlorate_solution#overview;Sodium Chlorate Solution> or 200 mB of §<link;mhera:organic_herbicide#overview;Organic Herbicide> plus 40 FE to clear any weed immediately and set protection to 100."
           ]
         }
       ]

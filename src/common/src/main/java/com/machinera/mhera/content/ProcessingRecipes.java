@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import com.machinera.mhera.content.ProcessingMachine.Recipe;
 import com.machinera.mhera.content.ProcessingMachine.WeightedCount;
 import java.util.ArrayList;
@@ -174,6 +175,12 @@ final class ProcessingRecipes {
         }
         var ingredient = toIngredient(recipe);
         synchronized (addonLock) {
+            ExtensionRegistration.beforeChange(
+                    addonLock,
+                    ingredient.id().startsWith("#") ? staticAddonTagged : staticAddonDirect,
+                    machine,
+                    ArrayList::new,
+                    null);
             if (ingredient.id().startsWith("#")) {
                 var list = staticAddonTagged.computeIfAbsent(machine, ignored -> new ArrayList<>());
                 list.add(ingredient);
@@ -207,6 +214,10 @@ final class ProcessingRecipes {
         }
         taggedList.sort(Comparator.comparingInt(ProcessingRecipes::tagPriority));
         synchronized (addonLock) {
+            ExtensionRegistration.beforeChange(
+                    addonLock, dynamicAddonDirect, ownerId, LinkedHashMap::new, null);
+            ExtensionRegistration.beforeChange(
+                    addonLock, dynamicAddonTagged, ownerId, LinkedHashMap::new, null);
             if (directList.isEmpty()) {
                 var ownerMap = dynamicAddonDirect.get(ownerId);
                 if (ownerMap != null) ownerMap.remove(machine);
@@ -229,13 +240,17 @@ final class ProcessingRecipes {
     void clearDynamic(String ownerId) {
         if (ownerId == null || ownerId.isBlank()) return;
         synchronized (addonLock) {
+            ExtensionRegistration.beforeChange(
+                    addonLock, dynamicAddonDirect, ownerId, LinkedHashMap::new, null);
+            ExtensionRegistration.beforeChange(
+                    addonLock, dynamicAddonTagged, ownerId, LinkedHashMap::new, null);
             dynamicAddonDirect.remove(ownerId);
             dynamicAddonTagged.remove(ownerId);
         }
     }
 
     void registerFilter(BiPredicate<String, Recipe> filter) {
-        filters.add(Objects.requireNonNull(filter, "filter"));
+        ExtensionRegistration.append(filters, Objects.requireNonNull(filter, "filter"));
     }
 
     void clearAddonsForTest() {

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 260,
   "title": "Bronze Hoe",
-  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "summary": "Bronze hoe with 350 durability (40% more uses than vanilla iron) for tilling farmland and clearing foliage.",
   "icon": "mhera:bronze_hoe",
   "tags": [
     "bronze hoe",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_hoe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for tilling farmland before placing §<link;mhera:crop_stick#overview;Crop Sticks>."
+          "text": "The §<item;mhera:bronze_hoe> is crafted from §<item;mhera:bronze_ingot> and sticks. With 6.0 tool speed and 350 durability, it is well suited for tilling large plots of farmland before placing §<link;mhera:crop_stick#overview;Crop Sticks>."
         },
         {
           "type": "table",

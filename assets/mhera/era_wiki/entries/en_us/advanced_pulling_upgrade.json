@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from a §<item;mhera:pulling_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_pulling_upgrade> opens a 9-slot filter menu on right-click so a machine sharing a chest pulls only selected items or tags."
+          "text": "Crafted shapelessly from a §<item;mhera:pulling_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_pulling_upgrade> opens a 9-slot filter menu when right-clicked in the air so machines sharing a chest pull only selected items or tags."
         },
         {
           "type": "table",
@@ -35,19 +35,19 @@
           "rows": [
             [
               "Filter modes",
-              "9-slot Allow (whitelist) or Deny (blacklist), including #namespace:tag cards"
+              "9-slot Allow (whitelist) or Deny (blacklist), including Anvil-renamed #namespace:tag filter cards"
             ],
             [
               "Exact match toggles",
-              "Independent Damage and stored Energy comparison toggles"
+              "Independent Damage and stored FE Energy comparison toggles"
             ],
             [
               "Side and batch scaling",
-              "All faces (*) or single face; 1/2/3/4+ stacked upgrades pull 1/4/16/64 items"
+              "All six faces (*) or a single face; 1/2/3/4+ stacked upgrades pull 1/4/16/64 items per transfer"
             ],
             [
               "Supported machines",
-              "Basic/workshop processors, Chemical Reaction Pool, and RSH/LZH Injectors"
+              "Basic and workshop processors, Chemical Reaction Pool, and RSH/LZH Reactor Coolant Injectors"
             ]
           ]
         },

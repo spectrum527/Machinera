@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Built from four Steel Plates and four §<item;mhera:empty_cell> items, the §<item;mhera:steel_tank> stores 128,000 mB in one block, suited for distilled water, reactor coolant, hydrogen, and oxygen reserves."
+          "text": "Packing 128,000 mB into a single block, the §<item;mhera:steel_tank> is crafted from four Steel Plates and four §<item;mhera:empty_cell> items. It fits high-flow distilled water and reactor coolant loops, as well as hot coolant, hydrogen, and oxygen buffer lines."
         },
         {
           "type": "table",
@@ -42,11 +42,11 @@
             ],
             [
               "Interaction",
-              "Supports bucket/cell exchange in world or GUI, the 6-face side access panel, and a GUI Empty button"
+              "Right-click the block directly or use the GUI with buckets or Universal Fluid Cells; includes a 6-face side access panel and a GUI Empty button"
             ],
             [
               "Relocation and emptying",
-              "Breaking or dismantling retains stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
+              "Breaking or dismantling keeps stored fluid on the tank item for placement; besides the GUI button, crafting a filled tank by itself empties it back into an empty tank"
             ]
           ]
         },

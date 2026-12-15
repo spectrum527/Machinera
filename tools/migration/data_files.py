@@ -1,5 +1,6 @@
 """Unit-aware data pack and server configuration edits, restricted to Era schemas."""
 
+from fractions import Fraction
 import io
 import json
 from pathlib import PurePosixPath
@@ -7,7 +8,7 @@ import re
 import zipfile
 
 from nbt_io import LIMIT
-from records import ADAPTERS, ERA, required, scaled
+from records import ADAPTERS, ERA, required, rounded_fe, scaled
 
 OBSOLETE = {"useLinearTransferModel", "roundEnetLoss", "enableEnetExplosions",
             "enableEnetCableMeltdown", "minerDischargeTier", "massFabricatorTier",
@@ -33,9 +34,7 @@ COSTS = {"eu_per_tick": "fe_per_tick", "energy_per_tick": "fe_per_tick",
 
 
 def integer_fe(value, where):
-    result = scaled(value, where)
-    required(result.denominator == 1, where, "non-integral FE config")
-    return int(result)
+    return rounded_fe(scaled(value, where))
 
 
 def unique(entries):
@@ -121,9 +120,16 @@ def edit_data(raw, location, report):
             if "energy_unit" not in value:
                 required("total_energy" not in value, where, "ambiguous legacy wiki total")
             if value.get("energy_unit") == "EU":
+                rate = value.get("energy_per_tick", 0)
+                ticks = value.get("duration_ticks", 0)
+                total = value.get("total_energy", 0)
                 for key in ("energy_per_tick", "total_energy"):
                     if key in value:
                         value[key] = integer_fe(value[key], where + "/" + key)
+                if value.get("energy_per_tick") and ticks and total:
+                    required(type(ticks) is int and Fraction(str(rate)) * ticks == Fraction(str(total)),
+                             where, "inconsistent wiki energy")
+                    value["total_energy"] = value["energy_per_tick"] * ticks
                 value["energy_unit"] = "FE"
                 report.record(where, "wiki_recipe", unit="FE")
                 changed = True

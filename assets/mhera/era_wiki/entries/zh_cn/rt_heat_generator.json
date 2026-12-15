@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 40,
   "title": "放射性同位素温差加热机",
-  "summary": "装入 1 至 6 枚放射性同位素燃料靶丸后不消耗靶丸、持续输出 2 至 40 HU/t 的恒温热源。",
+  "summary": "装入 1 至 6 枚放射性同位素燃料靶丸，不消耗靶丸并持续输出 2 至 40 HU/t 的恒温热源。",
   "icon": "mhera:rt_heat_generator",
   "tags": [
     "rt_heat_generator",
@@ -23,13 +23,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rt_heat_generator> 利用最多 6 枚 §<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸> 的衰变热，从正面导热口永久无损地提供恒定热量。"
+          "text": "§<item;mhera:rt_heat_generator>利用最多 6 枚§<link;mhera:rtg_pellet#overview;放射性同位素燃料靶丸>的衰变热，从正面导热口持续输出稳定的热量，运行期间不消耗靶丸。"
         },
         {
           "type": "table",
           "headers": [
             "装入靶丸数",
-            "最高供热速率 (HU/t)"
+            "最高供热速率（HU/t）"
           ],
           "rows": [
             [
@@ -72,7 +72,7 @@
         {
           "type": "bullets",
           "items": [
-            "适合为 §<link;mhera:blast_furnace#overview;高炉> 或 §<link;mhera:steam_generator#overview;蒸汽机> 长期维持预热温度，或在无电网环境下驱动 §<link;mhera:fermenter#overview;发酵机> 与 §<link;mhera:stirling_kinetic_generator#overview;斯特林动能发生机>。"
+            "适合为§<link;mhera:blast_furnace#overview;高炉>或§<link;mhera:steam_generator#overview;蒸汽机>长期维持预热温度，也可在无电网环境下驱动§<link;mhera:fermenter#overview;发酵机>与§<link;mhera:stirling_kinetic_generator#overview;斯特林动能发生机>。"
           ]
         }
       ]

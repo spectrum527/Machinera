@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 230,
   "title": "Block Cutting Blade (Iron)",
-  "summary": "Hardness 3 rotary blade for the Block Cutting Machine that unlocks recipes up to hardness 3 without wearing out.",
+  "summary": "Entry-level hardness 3 blade for the Block Cutting Machine that never wears out, handling wood and soft metal blocks.",
   "icon": "mhera:iron_cutting_blade",
   "tags": [
     "block cutting blade (iron)",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:iron_cutting_blade> fits the blade slot of the §<link;mhera:block_cutter#overview;Block Cutting Machine> and unlocks cutting recipes requiring up to hardness 3 without losing durability."
+          "text": "The §<item;mhera:iron_cutting_blade> is the entry-level saw blade for the §<link;mhera:block_cutter#overview;Block Cutting Machine>. Placed in the center blade slot, it unlocks all cutting recipes up to hardness 3, including lumber cuts and soft metal plates, without losing durability."
         },
         {
           "type": "table",

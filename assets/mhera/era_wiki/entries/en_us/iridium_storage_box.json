@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 50,
   "title": "Iridium storage box",
-  "summary": "Top-tier portable storage box holding 126 slots across three pages with full pipe automation and global sorting.",
+  "summary": "Portable 126-slot storage box across three pages, holding about 4.6 times a vanilla chest in one block with full pipe automation and global sorting.",
   "icon": "mhera:iridium_storage_box",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four §<item;mhera:iridium> plates and four Steel Plates, the §<item;mhera:iridium_storage_box> is the largest single-block inventory in Machinera with 126 slots across three pages. Pipes, hoppers, and Trade-O-Mats can access all 126 slots."
+          "text": "The §<item;mhera:iridium_storage_box> is the largest single-block inventory in Machinera, crafted from four §<item;mhera:iridium> and four Steel Plates to hold 126 slots across three pages. Pipes, hoppers, and Trade-O-Mats can access all 126 slots directly."
         },
         {
           "type": "table",
@@ -39,15 +39,15 @@
             ],
             [
               "Portability",
-              "Pickaxe or Wrench (retains stored items)"
+              "Breaking with a pickaxe or removing with a Wrench keeps all stored items"
             ],
             [
               "Inventory sorting",
-              "Top-right Sort button merges partial stacks and sorts the entire box"
+              "Top-right Sort button merges partial stacks and sorts items by category"
             ],
             [
               "Side access panel",
-              "Right-side gear menu sets each face to Full, Blocked, Input, or Output"
+              "Right-side gear panel sets each face to Full, Blocked, Input, or Output"
             ]
           ]
         },

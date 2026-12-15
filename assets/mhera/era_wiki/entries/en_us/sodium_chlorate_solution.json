@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 166,
   "title": "Sodium Chlorate Solution",
-  "summary": "High-efficiency inorganic herbicide synthesized from Chlorine and Sodium Hydroxide Solution in the Heated Chemical Reaction Pool; consumes only 100 mB per Crop-Matron dose.",
+  "summary": "High-efficiency inorganic herbicide synthesized from Chlorine and Sodium Hydroxide Solution in the Heated Chemical Reaction Pool; consumes 100 mB per Crop-Matron dose, half that of Organic Herbicide.",
   "icon": "mhera:sodium_chlorate_solution_cell",
   "tags": [
     "sodium chlorate solution",
@@ -23,21 +23,21 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:sodium_chlorate_solution_cell> holds Machinera's high-efficiency inorganic herbicide. It is synthesized in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat (300 mB §<link;mhera:chlorine#overview;Chlorine> + 600 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> -> 500 mB §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> + 100 mB Sodium Chlorate Solution, 160 ticks, 192 FE/t)."
+          "text": "§<item;mhera:sodium_chlorate_solution_cell> holds Machinera's high-efficiency inorganic herbicide. In a §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> at Medium Heat, reacting 300 mB of §<link;mhera:chlorine#overview;Chlorine> and 600 mB of §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> for 160 ticks at 192 FE/t yields 500 mB of §<link;mhera:sodium_chloride_solution#overview;Sodium Chloride Solution> and 100 mB of Sodium Chlorate Solution (5:1 ratio)."
         },
         {
           "type": "paragraph",
-          "text": "Inside a §<link;mhera:cropmatron#overview;Crop-Matron>, Sodium Chlorate Solution spends only 100 mB per weed-clearing or protection cycle—half the 200 mB required by §<link;mhera:organic_herbicide#overview;Organic Herbicide>. Cells and buckets can also be right-clicked directly onto crop sticks to clear weeds and restore protection to 100."
+          "text": "Inside a §<link;mhera:cropmatron#overview;Crop-Matron>, Sodium Chlorate Solution uses only 100 mB and 40 FE per weed-clearing or protection cycle, half the 200 mB needed by §<link;mhera:organic_herbicide#overview;Organic Herbicide>. Right-clicking crop sticks with a cell or bucket clears weeds immediately and sets protection to 100."
         },
         {
           "type": "table",
           "headers": [
-            "Parameter",
+            "Property",
             "Value"
           ],
           "rows": [
             [
-              "Containers",
+              "Bound containers",
               "§<item;mhera:sodium_chlorate_solution_cell>, §<item;mhera:sodium_chlorate_solution_bucket>"
             ],
             [
@@ -49,7 +49,7 @@
               "#c:sodium_chlorate_solution (#forge:sodium_chlorate_solution on 1.19.2)"
             ],
             [
-              "Container volume",
+              "Volume per cell or bucket",
               "1,000 mB"
             ]
           ]

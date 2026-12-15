@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 110,
   "title": "纳米胸甲",
-  "summary": "由碳板与能量水晶构建的 电动胸部护甲，单件储电 4,000,000 FE，依靠电能按份额抵消伤害。",
+  "summary": "用碳板与能量水晶制成的电动胸部护甲，单件储电 4,000,000 FE，通过消耗电能按份额抵消伤害。",
   "icon": "mhera:nano_chestplate",
   "tags": [
     "纳米胸甲",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:nano_chestplate>属于 动力护甲，以§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。护甲通过消耗内部 FE 吸收受击伤害而不损耗物理耐久；穿齐四件纳米护甲且电量充足时，可共同分摊并抵消常规受击伤害。"
+          "text": "§<item;mhera:nano_chestplate>是动力护甲部件，由§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>合成。它消耗内部储存的 FE 吸收受击伤害，不会损耗物理耐久；穿齐四件纳米护甲且电量充足时，四件护甲会共同分摊并抵消常规受击伤害。"
         },
         {
           "type": "table",
@@ -52,7 +52,7 @@
             ],
             [
               "进阶用途",
-              "用于与强化铱板、兰波顿水晶等合成对应部位量子护甲"
+              "可与强化铱板、兰波顿水晶等合成对应部位的量子护甲"
             ]
           ]
         },
@@ -70,9 +70,9 @@
         {
           "type": "bullets",
           "items": [
-            "每件在位纳米甲承担总伤害的 1/4 份额；若某件电量不足以全额支付当次费用，则按实际支付比例部分减伤。",
-            "穿齐四件且每件均有电量时，对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
-            "需在§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或对应等级充电座上充电。"
+            "每件穿戴中的纳米护甲承担总伤害的 1/4 份额；若某件电量不足以全额支付当次耗电，则按实际支付比例部分减伤。",
+            "穿齐四件且每件都有电量时，对§<link;mhera:chemical_sprayer#overview;化学喷射器>与§<link;mhera:fluid_spreader#overview;流体散布机>的氯气完全免疫，并将氢氧化钠溶液伤害降至 25% 且免疫失明。",
+            "可在§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>以及高压或超高压充电座中充电。"
           ]
         }
       ]

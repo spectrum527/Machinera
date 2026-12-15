@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:batpack> is a wearable battery pack with a 240,000 FE buffer. Right-clicking with it in hand equips it into an empty chest slot (or a Curios back slot when Curios is installed)."
+          "text": "The §<item;mhera:batpack> is built from six RE-Batteries into a 240,000 FE wearable pack suited for mining drills, the Diamond Drill, the Chainsaw, and the Electric Wrench. Right-clicking with it in hand (without sneaking) equips it into an empty chest slot, or it can go in a Curios back slot when Curios is installed."
         },
         {
           "type": "table",
@@ -57,8 +57,8 @@
         {
           "type": "bullets",
           "items": [
-            "Automatically recharges compatible tools held in the main hand and offhand every tick.",
-            "Supplies the 16 FE/t draw required to propel an §<link;mhera:electric_boat#overview;Electric Boat>.",
+            "Automatically recharges compatible powered tools held in the main hand and offhand every tick.",
+            "Supplies the 16 FE/t draw used when propelling an §<link;mhera:electric_boat#overview;Electric Boat> at full speed.",
             "Accepts trickle charging from a worn §<link;mhera:solar_helmet#overview;Solar Helmet> or §<link;mhera:static_boots#overview;Static Boots>."
           ]
         }

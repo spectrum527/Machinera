@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 90,
   "title": "Component heat vent",
-  "summary": "Zero-capacity support vent that removes up to 4 heat per cycle from each orthogonally adjacent heat-storing component.",
+  "summary": "Zero-capacity support vent that clears up to 4 heat per cycle from each orthogonally adjacent heat-storing component.",
   "icon": "mhera:component_heat_vent",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a §<item;mhera:heat_vent>, four Tin Plates, and four Iron Bars, the §<item;mhera:component_heat_vent> has 0 internal heat capacity. Fuel rods never dump heat into it and it cannot melt from self-heating; instead, each cycle it removes up to 4 stored heat directly from each of its four orthogonal neighbors."
+          "text": "With 0 internal heat capacity, the §<item;mhera:component_heat_vent> never accepts direct heat from fuel rods and cannot overheat. Each cycle it removes up to 4 stored heat directly from each of its four orthogonal neighbors, clearing up to 16 heat per cycle in total. It is crafted from one §<item;mhera:heat_vent>, four Tin Plates, and four Iron Bars."
         },
         {
           "type": "table",
@@ -56,7 +56,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cools adjacent vents, heat exchangers, and 10k/30k/60k coolant cells (counting toward fluid-mode hot coolant production), while ignoring §<item;mhera:rsh_condensator> and §<item;mhera:lzh_condensator>."
+          "text": "It cools adjacent vents, heat exchangers, and 10k/30k/60k coolant cells, and every point of heat it removes counts toward Hot Coolant output in fluid mode. It does not cool §<item;mhera:rsh_condensator> or §<item;mhera:lzh_condensator> units."
         },
         {
           "type": "recipe",

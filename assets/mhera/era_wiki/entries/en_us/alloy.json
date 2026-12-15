@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 210,
   "title": "Mixed Metal Ingot and Advanced Alloy",
-  "summary": "Tri-layer Iron, Bronze, and Tin plate laminate compressed into Advanced Alloy for casings, Reinforced Stone, Composite Vests, and reactor plating.",
+  "summary": "Tri-layer Iron, Bronze, and Tin plate laminate compressed into Advanced Alloy for Advanced Machine Casings, Reinforced Stone, Composite Vests, and reactor plating.",
   "icon": "mhera:alloy",
   "tags": [
     "advanced alloy",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Layering three §<item;mhera:iron_plate> (or Refined Iron), three §<item;mhera:bronze_plate>, and three §<item;mhera:tin_plate> horizontally crafts two §<item;mhera:mixed_metal_ingot> items, each of which compresses into one §<item;mhera:alloy> in a §<link;mhera:compressor#overview;Compressor>."
+          "text": "Arranging horizontal rows of three §<item;mhera:iron_plate> (or Refined Iron), three §<item;mhera:bronze_plate>, and three §<item;mhera:tin_plate> crafts two §<item;mhera:mixed_metal_ingot> items. Pressing each ingot in a §<link;mhera:compressor#overview;Compressor> yields one §<item;mhera:alloy>, used in Advanced Machine Casings, Reinforced Stone, Composite Vests, and reactor plating."
         },
         {
           "type": "recipe",

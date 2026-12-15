@@ -56,6 +56,7 @@ def junit = tasks.named('test', Test) {
     finalizedBy 'requireJUnitExecution'
     dependsOn targetVerifyDeps
     systemProperty 'mhera.testClassesDirs', testClassesDirs.asPath
+    systemProperty 'mhera.machineSurfaces', rootProject.file('src/datagen/machine-surfaces.tsv').absolutePath
     systemProperty 'mhera.activeKeysTable', rootProject.file('spec/config/active-keys.tsv').absolutePath
     systemProperty 'mhera.modVersion', rootProject.version.toString()
     systemProperty 'mhera.notice', rootProject.file('NOTICE.md').absolutePath

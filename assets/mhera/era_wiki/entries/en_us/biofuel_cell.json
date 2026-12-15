@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 240,
   "title": "Biofuel Cell",
-  "summary": "Refined plant-fuel cell extracted from a Bio Cell and recoverable back into an empty Universal Fluid Cell.",
+  "summary": "Renewable plant-fuel cell extracted from a Bio Cell; emptying it returns a Universal Fluid Cell.",
   "icon": "mhera:biofuel_cell",
   "tags": [
     "biofuel cell",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:biofuel_cell> is produced by running a §<item;mhera:bio_cell> through an §<link;mhera:extractor#overview;Extractor>, and can be emptied back into a reusable §<item;mhera:fluid_cell>."
+          "text": "The §<item;mhera:biofuel_cell> is the final product of the plant-ball fuel chain, refined from a §<item;mhera:bio_cell> in an §<link;mhera:extractor#overview;Extractor>. Emptying it in a crafting grid or an Extractor returns one empty §<item;mhera:fluid_cell>."
         },
         {
           "type": "machine_recipe",

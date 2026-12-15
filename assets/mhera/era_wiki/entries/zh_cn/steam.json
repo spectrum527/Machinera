@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 60,
   "title": "蒸汽",
-  "summary": "420 K 动力工质气体，驱动蒸汽动能发生机做功并可冷凝回收为蒸馏水。",
+  "summary": "420 K 动力工质气体，可驱动蒸汽动能发生机做功，也可冷凝回收为蒸馏水或参与催化裂解。",
   "icon": "mhera:steam_cell",
   "tags": [
     "蒸汽",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "由蒸汽机加热至 20,000 温标以上（每消耗 1 mB 水与 110 热量产出 100 mB 蒸汽）、蒸汽再加压机复压，或化学反应池氢氧合成及水淬熔岩产出的动力工质。"
+          "text": "蒸汽是一种 420 K 的动力工质气体，可由§<link;mhera:steam_generator#overview;蒸汽机>在热量超过 20,000 时烧水制得（每消耗 1 mB 水与 110 热量产出 100 mB 蒸汽），也可来自蒸汽再加压机复压，或由§<link;mhera:chemical_reaction_pool#overview;化学反应池>通过氢氧合成和水淬熔岩产出。"
         },
         {
           "type": "paragraph",
-          "text": "通入装有蒸汽涡轮的§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>，每刻消耗 100 mB 产出 200 KU/t（每 10 周期副产 1 mB 蒸馏水）；也可在冷凝机每 1,000 mB 回收为 1 mB 蒸馏水。"
+          "text": "通入装有蒸汽涡轮的§<link;mhera:steam_kinetic_generator#overview;蒸汽动能发生机>后，每刻消耗 100 mB 蒸汽可输出 200 KU/t 动能（每 10 周期副产 1 mB 蒸馏水）。它也可在冷凝机中按每 1,000 mB 回收 1 mB 蒸馏水，或在化学反应池中用于催化裂解沼气。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:steam_cell>、§<item;mhera:steam_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "420 K / 300（密度 -800）"
             ],
             [

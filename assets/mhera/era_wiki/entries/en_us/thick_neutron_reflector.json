@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 200,
   "title": "Thick neutron reflector",
-  "summary": "Reinforced reflector rated for 120,000 neutron pulses, lasting four times as long as a standard reflector.",
+  "summary": "Reinforced reflector rated for 120,000 radiation pulses, four times the standard durability and enough to outlast a single Quad Uranium Fuel Rod.",
   "icon": "mhera:thick_neutron_reflector",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Built from four §<item;mhera:neutron_reflector> units and five Copper Plates, the §<item;mhera:thick_neutron_reflector> provides the same +1 pulse reflection with a 120,000-pulse lifespan, outlasting a full 20,000-cycle run next to a Quad Uranium Fuel Rod (80,000 pulses). It is also used to craft §<item;mhera:iridium_neutron_reflector> and §<item;mhera:nuke>."
+          "text": "Providing the same +1 power pulse and +1 heat pulse bonus as the standard version, the §<item;mhera:thick_neutron_reflector> expands durability to 120,000 pulses. That is enough to survive an entire 20,000-cycle run beside one Quad Uranium Fuel Rod, which inflicts 80,000 pulses of wear. Four §<item;mhera:neutron_reflector> units and five Copper Plates craft one plate, which is also an ingredient for the §<item;mhera:iridium_neutron_reflector> and §<item;mhera:nuke>."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Effect on adjacent rods",
-              "+4 FE pulse and +1 heat pulse per orthogonal rod"
+              "+1 power pulse and +1 heat pulse per orthogonal rod"
             ],
             [
               "Durability",
@@ -46,7 +46,7 @@
             ],
             [
               "Heat capacity",
-              "0 (does not absorb heat)"
+              "0 (does not absorb fission heat)"
             ]
           ]
         },

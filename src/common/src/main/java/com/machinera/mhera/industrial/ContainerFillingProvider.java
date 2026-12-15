@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -72,6 +73,10 @@ public final class ContainerFillingProvider {
                     || drains.putIfAbsent(mapping.filled(), mapping) != null) {
                 throw new IllegalArgumentException("Ambiguous packaging for " + mapping);
             }
+        }
+        if (ExtensionRegistration.active()) {
+            var previous = OWNERS.getOrDefault(owner, List.of());
+            ExtensionRegistration.onFailure(() -> replace(owner, previous));
         }
         OWNERS.clear();
         OWNERS.putAll(next);

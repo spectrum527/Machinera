@@ -18,8 +18,8 @@ class ActiveConfigContractTest {
     @Test
     void allDeclaredPathsAndTypedDefaultsMatchTheApprovedTable() throws Exception {
         var rows = Files.readAllLines(Path.of(System.getProperty("mhera.activeKeysTable")));
-        assertEquals(48, rows.size());
-        assertEquals(47, ENTRIES.size());
+        assertEquals(49, rows.size());
+        assertEquals(48, ENTRIES.size());
         for (String row : rows.subList(1, rows.size())) {
             var fields = row.split("\t");
             var name = fields[0];
@@ -51,6 +51,18 @@ class ActiveConfigContractTest {
                 assertEquals(literal, value, name);
             }
             assertEquals(value, entry.resolve(value), name);
+        }
+    }
+
+    @Test
+    void pumpThresholdAllowsDisablingAndBoundsTheSourceSearch() {
+        var pump = ActiveConfig.PUMP_SOURCE_THRESHOLD;
+        assertEquals(256, pump.defaultValue());
+        assertEquals(0, pump.resolve(0));
+        assertEquals(1, pump.resolve(1));
+        assertEquals(4096, pump.resolve(4096L));
+        for (Object bad : List.of(-1, 4097, Long.MAX_VALUE, 2.5, "256", true)) {
+            assertThrows(IllegalArgumentException.class, () -> pump.resolve(bad));
         }
     }
 

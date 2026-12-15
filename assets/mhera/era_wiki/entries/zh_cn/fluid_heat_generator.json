@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fluid_heat_generator> 是以流体或气体燃料供热的按需热源。仅在正面紧贴的受热机器于当前刻实际索取热量时，才会消耗 1 mB 燃料并输出对应热量，待机时不消耗燃料。"
+          "text": "§<item;mhera:fluid_heat_generator>内置 10,000 mB 燃料储罐，燃烧液体或气体燃料后经正面导热口向外供热。只有在当前刻正面紧贴的受热机器实际提取热量时，设备才会消耗 1 mB 燃料并输出热量，待机时不消耗燃料。"
         },
         {
           "type": "table",
@@ -32,29 +32,29 @@
             "可接受流体燃料",
             "每刻耗量",
             "最高供热速率",
-            "单桶 (1,000 mB) 总热量"
+            "每 1,000 mB 总热量"
           ],
           "rows": [
             [
-              "沼气 (mhera:biogas)",
+              "沼气（mhera:biogas）",
               "1 mB/t",
               "40 HU/t",
               "40,000 HU"
             ],
             [
-              "杂酚油 (mhera:creosote)",
+              "杂酚油（mhera:creosote）",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
             ],
             [
-              "熔岩 (minecraft:lava)",
+              "熔岩（minecraft:lava）",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
             ],
             [
-              "绳状熔岩 (mhera:pahoehoe_lava)",
+              "灼热熔岩（mhera:pahoehoe_lava）",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
@@ -75,8 +75,8 @@
         {
           "type": "bullets",
           "items": [
-            "内置 10,000 mB 燃料储罐，支持流体管道注液、手持桶或单元右键注液，以及槽位自动排空容器。",
-            "当刻一旦有受热设备提取哪怕 1 HU 也会触发该刻 1 mB 燃料消耗，因此搭配能吃满 20 或 40 HU/t 的高炉、发酵机或蒸汽机时燃料利用率最高。"
+            "内置 10,000 mB 燃料储罐可通过流体管道供液、手持桶或单元右键填入，或把流体容器放入内部输入槽自动排空并退回空容器。",
+            "某一刻内只要受热设备提取了任意正值热量（哪怕仅 1 HU），都会触发该刻消耗 1 mB 燃料，因此搭配能够用满 20 或 40 HU/t 的§<link;mhera:fermenter#overview;发酵机>、§<link;mhera:blast_furnace#overview;高炉>或§<link;mhera:steam_generator#overview;蒸汽机>时燃料利用率最高。"
           ]
         }
       ]

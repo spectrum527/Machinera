@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 110,
   "title": "Obsidian dusts and plates",
-  "summary": "Blast-resistant plates and dusts produced by macerating, quenching, or diamond-cutting Obsidian.",
+  "summary": "Blast-resistant plates and dusts produced by macerating, lava quenching, or diamond-cutting Obsidian, used for Reinforced Glass and heavy structures.",
   "icon": "mhera:obsidian_plate",
   "tags": [
     "obsidian dust",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Obsidian macerates into §<item;mhera:obsidian_dust> (also produced when quenching lava into Steam in the Chemical Reaction Pool) and compresses into §<item;mhera:obsidian_plate>. A Block Cutting Machine with a Diamond Blade (hardness 8) slices one Obsidian block into nine plates, and nine plates compress into §<item;mhera:dense_obsidian_plate>."
+          "text": "Obsidian macerates into §<item;mhera:obsidian_dust> (also obtained as a byproduct when quenching lava into Steam in the Chemical Reaction Pool) and compresses into §<item;mhera:obsidian_plate>. A Block Cutting Machine fitted with a Diamond Cutting Blade (hardness 8) slices one Obsidian block directly into nine plates, and nine plates compress into §<item;mhera:dense_obsidian_plate>."
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ],
             [
               "§<item;mhera:obsidian_plate>",
-              "Compressor on Obsidian Dust, or Block Cutter (hardness 8) yielding 9 plates per Obsidian"
+              "Compressor on Obsidian Dust, or Block Cutting Machine (hardness 8) yielding 9 plates per Obsidian"
             ],
             [
               "§<item;mhera:dense_obsidian_plate>",

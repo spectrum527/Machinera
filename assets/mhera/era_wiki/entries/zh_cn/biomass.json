@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 100,
   "title": "生物质",
-  "summary": "由水与有机糠在装罐机富集制得的发酵原液，可在发酵机中按 1:20 体积膨胀制取沼气。",
+  "summary": "在流体/固体装罐机富集模式中由水与有机糠制得的发酵原液，可在发酵机中按 1:20 体积膨胀产出沼气。",
   "icon": "mhera:biomass_cell",
   "tags": [
     "生物质",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在流体/固体装罐机富集模式中将 1,000 mB 水与 1 份§<item;mhera:bio_chaff>混合制得的有机发酵原液。"
+          "text": "生物质是一种有机发酵原液，在流体/固体装罐机的富集模式中将 1,000 mB 水与 1 份§<item;mhera:bio_chaff>混合即可制得。"
         },
         {
           "type": "paragraph",
-          "text": "送入受热的§<link;mhera:fermenter#overview;发酵机>后，每消耗 20 mB 生物质与 800 HU 热量可转化产出 400 mB 沼气（体积膨胀 20 倍），并在化学反应池中支持催化裂解制沼气与调配肥料。"
+          "text": "将生物质送入受热的§<link;mhera:fermenter#overview;发酵机>后，每消耗 20 mB 生物质与 800 HU 热量会产出 400 mB 沼气（体积膨胀 20 倍），且每完成 25 次发酵额外产出 1 份肥料。它也可在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中用于催化裂解制沼气或调配肥料。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:biomass_cell>、§<item;mhera:biomass_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "300 K / 3,000"
             ],
             [

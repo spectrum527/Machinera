@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 40,
   "title": "Milk Wart",
-  "summary": "Bulb harvested from crossbred Tier 4 Milk Wart crops with a 65% Composter fill chance.",
+  "summary": "Bulb harvested from crossbred Tier 4 Milk Wart crops, with a 65% Composter fill chance.",
   "icon": "mhera:milk_wart",
   "tags": [
     "milk wart",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:milk_wart> is harvested from crossbred Tier 4 Milk Wart plants (max age 2) on Crop Sticks and composts in vanilla Composters at a 65% chance."
+          "text": "§<item;mhera:milk_wart> is harvested from crossbred Tier 4 Milk Wart plants (max age 2) grown on Crop Sticks and composts in vanilla Composters at a 65% fill chance."
         },
         {
           "type": "table",

@@ -1,7 +1,9 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.reactor.ReactorComponentRegistry;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.world.item.Item;
 
 /** The electrical generating and transforming devices and their game registry paths. */
 enum PowerKind {
@@ -87,6 +89,12 @@ enum PowerKind {
                     "fluid_pulling_upgrade",
                     "redstone_inverter_upgrade",
                     "remote_interface_upgrade");
+
+    static Item partItem(String path, Item.Properties properties) {
+        if (ReactorComponentRegistry.isRegistered(path))
+            return new ReactorComponentItem(properties, path);
+        return new Item(path.equals("rtg_pellet") ? properties.stacksTo(1) : properties);
+    }
 
     int chargeSlot() {
         return switch (this) {

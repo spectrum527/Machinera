@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 60,
   "title": "Electric Motor",
-  "summary": "Electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor bays.",
+  "summary": "Electric-to-kinetic drive delivering up to 1,000 KU/t across 10 motor slots.",
   "icon": "mhera:electric_kinetic_generator",
   "tags": [
     "electric_kinetic_generator",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_kinetic_generator> block converts FE into Kinetic Units (KU) on demand out its front shaft face. It houses 10 component bays for §<link;mhera:electric_motor#overview;Electric Motor> items and draws zero FE while idle."
+          "text": "The §<item;mhera:electric_kinetic_generator> block converts FE into Kinetic Units (KU) on demand out its front shaft face. It holds up to 10 §<link;mhera:electric_motor#overview;Electric Motor> components and draws no FE while no adjacent machine requests kinetic energy."
         },
         {
           "type": "table",
@@ -30,8 +30,8 @@
           ],
           "rows": [
             [
-              "FE connection",
-              "FE, input on all six faces"
+              "Power input",
+              "Accepts FE on all six faces"
             ],
             [
               "Internal buffer",
@@ -39,7 +39,7 @@
             ],
             [
               "Conversion and scaling",
-              "1 FE = 1 KU; 100 KU/t per installed Electric Motor item (up to 1,000 KU/t at 1,000 FE/t with 10 motors)"
+              "1 FE = 1 KU; each installed Electric Motor adds 100 KU/t to the cap (up to 1,000 KU/t at 1,000 FE/t with 10 motors)"
             ]
           ]
         }
@@ -57,7 +57,7 @@
         {
           "type": "bullets",
           "items": [
-            "Outputs 0 KU/t until at least one Electric Motor component is placed inside its GUI bays."
+            "The machine outputs 0 KU/t when empty; install between 1 and 10 Electric Motor components to match the kinetic rate needed downstream."
           ]
         }
       ]
