@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 50,
   "title": "Hot Water",
-  "summary": "350 K warm water discharged by the Stirling Kinetic Generator and co-produced by Heavy Water enrichment and catalytic Biogas cracking.",
+  "summary": "A bucket of Hot Water at 350 K releases 250 HU in a Liquid Heat Exchanger and returns one bucket of Water.",
   "icon": "mhera:hot_water_cell",
   "tags": [
     "hot water",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Hot Water is 350 K warm water discharged at 1 mB/t by the Stirling Kinetic Generator (converting 6 HU and 1 mB of Water into 12 KU and 1 mB of Hot Water). It is also co-produced during Heavy Water enrichment and catalytic Biogas cracking."
+          "text": "The §<link;mhera:stirling_kinetic_generator#overview;Stirling Kinetic Generator> consumes 6 HU and 1 mB of Water per cycle to produce 12 KU and 1 mB of Hot Water. Heavy Water enrichment and catalytic Biogas cracking also produce Hot Water."
         },
         {
           "type": "paragraph",
-          "text": "The Stirling Kinetic Generator exports Hot Water from its bottom port into tanks or fluid pipes for storage and circulation."
+          "text": "Route Hot Water from the generator’s bottom port to a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>. Every 4 mB of Hot Water releases 1 HU and yields 4 mB of ordinary Water, which can flow back to the generator."
         },
         {
           "type": "table",

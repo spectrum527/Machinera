@@ -3,10 +3,12 @@
   "category": "heat_steam",
   "order": 50,
   "title": "流体热交换机",
-  "summary": "将流体核反应堆产出的热冷却液还原为冷却液，并向正面释放最高 100 HU/t 热量。",
+  "summary": "冷却热水或热冷却液，通过正面导热口向相邻机器供应热量，最高输出 100 HU/t。",
   "icon": "mhera:liquid_heat_exchanger",
   "tags": [
     "liquid_heat_exchanger",
+    "hot_water",
+    "热水",
     "hot_coolant",
     "coolant",
     "heat",
@@ -24,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:liquid_heat_exchanger>是流体模式§<link;mhera:nuclear_reactor#overview;核反应堆>的配套换热设备。它按需将§<link;mhera:hot_coolant#overview;热冷却液>冷却还原为§<link;mhera:coolant#overview;冷却液>，同时经正面导热口向紧贴的蒸汽机或斯特林发电机供应最高 100 HU/t 热量，无需在机内安装任何额外导热元件。"
+          "text": "§<item;mhera:liquid_heat_exchanger>可回收§<link;mhera:hot_water#overview;热水>和流体模式§<link;mhera:nuclear_reactor#overview;核反应堆>排出的§<link;mhera:hot_coolant#overview;热冷却液>中的热量。将正面导热口贴在蒸汽机或斯特林发电机的受热面上即可供热，无需安装导热元件。"
         },
         {
           "type": "table",
@@ -34,20 +36,24 @@
           ],
           "rows": [
             [
-              "换热比例",
-              "1 mB 热冷却液 = 1 mB 冷却液 + 10 HU"
+              "热水",
+              "每 4 mB 放出 1 HU，得到 4 mB 水，最多处理 400 mB/t"
             ],
             [
-              "单台峰值通量",
-              "最高处理 10 mB/t 热冷却液，正面最高输出 100 HU/t"
+              "热冷却液",
+              "每 1 mB 放出 10 HU，得到 1 mB §<link;mhera:coolant#overview;冷却液>，最多处理 10 mB/t"
+            ],
+            [
+              "正面供热上限",
+              "100 HU/t"
             ],
             [
               "内置储罐",
-              "2,000 mB 热冷却液输入罐，2,000 mB 冷却液输出罐"
+              "输入罐和输出罐各 2,000 mB"
             ],
             [
-              "自动排出面",
-              "背面（导热口对侧）每刻自动向外推送最多 1,000 mB 冷却液"
+              "背面自动排出",
+              "每刻最多排出 1,000 mB 水或冷却液"
             ]
           ]
         }
@@ -55,7 +61,7 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与流体核电回路",
+      "title": "合成与管路连接",
       "blocks": [
         {
           "type": "recipe",
@@ -65,7 +71,9 @@
         {
           "type": "bullets",
           "items": [
-            "只有在正面受热机器实际提取 HU 且 2,000 mB 冷却液输出罐仍有空余容量时，设备才会冷却热冷却液。请保持背面冷却液回流至§<link;mhera:reactor_fluid_port#overview;反应堆流体接口>的管路畅通，防止输出罐积满导致反应堆断冷。"
+            "正面机器取热时，换热机才消耗热流体。切换流体前需排空两侧储罐，以免水和冷却液混入同一储罐。",
+            "将换热机放在§<link;mhera:stirling_kinetic_generator#overview;斯特林动能发生机>下方即可接收热水。输入罐不足 4 mB 热水或输出罐剩余空间不足 4 mB 时，换热机会等待。",
+            "用于流体核反应堆时，将背面排出的冷却液送回§<link;mhera:reactor_fluid_port#overview;反应堆流体接口>。输出罐满后，换热机会停止冷却热冷却液。"
           ]
         }
       ]

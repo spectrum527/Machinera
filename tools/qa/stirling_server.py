@@ -62,15 +62,18 @@ def phase(mc, home, launch, restart):
             part = re.search(r'mhera_' + name + r'_fluid: \{([^{}]+)\}', nbt)
             return field(part[1], 'Amount') if part else 0
 
-        def sample(stage):
-            positions = ('4 178 2', '5 178 2', '5 178 5', '4 178 8', '5 178 8', '6 178 8')
+        def read_blocks(stage, *positions):
             blocks = []
             for pos in positions:
                 send('data get block ' + pos)
                 marker = pos.replace(' ', ', ') + ' has the following block data: '
                 blocks.append(wait(marker).split(marker, 1)[1].strip())
             (home / (stage + '.json')).write_text(json.dumps(dict(zip(positions, blocks)), indent=2))
-            gas, generator, fraction, fuel, engine, dynamo = blocks
+            return blocks
+
+        def sample(stage):
+            gas, generator, fraction, fuel, engine, dynamo = read_blocks(
+                stage, '4 178 2', '5 178 2', '5 178 5', '4 178 8', '5 178 8', '6 178 8')
             return (fluid(gas, 'input'), field(generator, 'fe'),
                     field(generator, 'stirling_pending_tenths'), field(fraction, 'fe'),
                     field(fraction, 'stirling_pending_tenths'), fluid(fuel, 'input'),
@@ -82,6 +85,25 @@ def phase(mc, home, launch, restart):
             if expected != actual:
                 raise AssertionError((mc, stage, expected, actual))
             return actual
+
+        def verify_heat_recovery():
+            # The kinetic generator above must push the final 2 mB through the native port.
+            set_block('5 177 8', 'liquid_heat_exchanger', 'south', tank('mhera:hot_water', 998))
+            time.sleep(1)
+            engine, exchanger = read_blocks('idle', '5 178 8', '5 177 8')
+            if (fluid(engine, 'output') or fluid(exchanger, 'input') != 1000
+                    or fluid(exchanger, 'output') or 'mhera:hot_water' not in exchanger):
+                raise AssertionError((mc, 'hot water intake without demand', engine, exchanger))
+
+            set_block('5 177 9', 'stirling_generator', 'north', 'fe:0L')
+            time.sleep(1)
+            exchanger, generator = read_blocks('recovery', '5 177 8', '5 177 9')
+            result = (fluid(exchanger, 'input'), fluid(exchanger, 'output'),
+                      field(exchanger, 'mhera_heat'), field(generator, 'fe'),
+                      field(generator, 'stirling_pending_tenths'))
+            if result != (0, 1000, 0, 425, 0) or 'minecraft:water' not in exchanger:
+                raise AssertionError((mc, 'hot water heat recovery', exchanger, generator))
+            return result
 
         thread = threading.Thread(target=reader, daemon=True)
         thread.start()
@@ -107,6 +129,7 @@ def phase(mc, home, launch, restart):
                 send('data merge block 5 178 2 {fe:3999L}')
                 send('data merge block 6 178 8 {fe:39988L}')
                 readings['next'] = verify('next', (1, 4000, 670, 17, 0, 0, 0, 2, 40000))
+                readings['recovery'] = verify_heat_recovery()
             send('save-all flush')
             wait('Saved the game', 60)
         finally:

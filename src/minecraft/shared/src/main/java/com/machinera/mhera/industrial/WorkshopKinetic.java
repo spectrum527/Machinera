@@ -233,10 +233,9 @@ final class WorkshopKinetic {
     }
 
     private static int stirling(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
-        String hotWater = "mhera:hot_water";
         if (maximum < StirlingPhysics.KINETIC_KU
                 || node.inlet.amount <= 0
-                || node.outlet.fill(hotWater, 1, true) != 1) {
+                || node.outlet.fill(WorkshopThermal.HOT_WATER, 1, true) != 1) {
             return 0;
         }
         node.heat +=
@@ -247,7 +246,7 @@ final class WorkshopKinetic {
             return 0;
         }
         node.inlet.drain(1, false);
-        node.outlet.fill(hotWater, 1, false);
+        node.outlet.fill(WorkshopThermal.HOT_WATER, 1, false);
         node.heat -= StirlingPhysics.KINETIC_HU;
         return StirlingPhysics.KINETIC_KU;
     }

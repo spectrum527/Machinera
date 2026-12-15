@@ -210,6 +210,19 @@ def check(args):
             if net != -760:
                 raise AssertionError(f'Unexpected Stirling net {net} FE')
             print(f'Stirling: 12000 - 12600 - 160 = {net} FE; 1000 mB hot water', flush=True)
+            # Recover the entire bucket through the kinetic generator's bottom port.
+            exchanger, recovery = '4 231 5', '4 231 6'
+            place(exchanger, 'liquid_heat_exchanger[facing=south]')
+            place(recovery, 'stirling_generator[facing=north]')
+            sprint(30)
+            engine, cooled, recovered = sample([stirling, exchanger, recovery])
+            (home / 'heat-recovery.json').write_text(json.dumps([engine, cooled, recovered], indent=2))
+            net += amount(recovered)
+            if (amount(engine, 'mhera_output_amount') or amount(cooled, 'mhera_input_amount')
+                    or amount(cooled, 'mhera_output_amount') != 1000 or 'minecraft:water' not in cooled
+                    or amount(recovered) != 425 or net != -335):
+                raise AssertionError('unexpected hot water recovery balance')
+            print(f'Hot water recovery: 425 FE, net {net} FE, 1000 mB water', flush=True)
             # A second bank is charged from real fuel, separately from the washing line.
             # Each row has fifteen MFSUs. Both routes converge before the last segment
             # on the first bank, and enter separate faces on the second bank.

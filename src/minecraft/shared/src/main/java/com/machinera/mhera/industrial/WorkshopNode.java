@@ -810,7 +810,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                     com.machinera.mhera.content.ThermalProcessRegistry.findFermenter(
                                     id, tag -> WorkshopPlatform.fluidTagged(id, tag))
                             != null;
-            case HEAT_EXCHANGER -> WorkshopThermal.isHotCoolant(id);
+            case HEAT_EXCHANGER -> WorkshopThermal.canExchange(id);
             case REPLICATOR -> WorkshopThermal.isUuMatter(id);
             case FLUID_SPREADER ->
                     PortableSprayRegistry.isChemicalAgent(
@@ -925,7 +925,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         };
     }
 
-    /** Maximum heat output in HU/t currently available from installed parts, fuel, or coolant. */
+    /** Maximum heat output in HU/t currently available from installed parts, fuel, or hot fluid. */
     @Override
     public int maxHeatOutput() {
         return switch (kind) {

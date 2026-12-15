@@ -42,6 +42,10 @@
         {
           "type": "paragraph",
           "text": "When heated by an Electric Heater fitted with ten coils, 1,000 cycles generate 12,000 FE through a Kinetic Generator. Heating costs 12,600 FE and pumping a full bucket of water costs 160 FE, for a net cost of 760 FE to produce one bucket of hot water."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cooling that bucket in a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger> releases 250 HU. A §<link;mhera:stirling_generator#overview;Stirling Generator> can convert that heat into another 425 FE, bringing the net cost down to 335 FE. The cooled water can be reused."
         }
       ]
     }

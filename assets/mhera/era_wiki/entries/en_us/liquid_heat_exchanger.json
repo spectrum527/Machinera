@@ -3,10 +3,11 @@
   "category": "heat_steam",
   "order": 50,
   "title": "Liquid Heat Exchanger",
-  "summary": "Cools reactor Hot Coolant back into Coolant while supplying up to 100 HU/t out its front heat port.",
+  "summary": "Cools Hot Water or Hot Coolant and supplies up to 100 HU/t to the machine at its front heat port.",
   "icon": "mhera:liquid_heat_exchanger",
   "tags": [
     "liquid_heat_exchanger",
+    "hot_water",
     "hot_coolant",
     "coolant",
     "heat",
@@ -23,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:liquid_heat_exchanger> extracts thermal energy from fluid-mode §<link;mhera:nuclear_reactor#overview;Nuclear Reactor> §<link;mhera:hot_coolant#overview;Hot Coolant>, returning cold §<link;mhera:coolant#overview;Coolant> and supplying up to 100 HU/t through its front heat port to an adjacent Steam Boiler or Stirling Generator with no internal conductor items needed."
+          "text": "The §<item;mhera:liquid_heat_exchanger> recovers heat from §<link;mhera:hot_water#overview;Hot Water> or from §<link;mhera:hot_coolant#overview;Hot Coolant> discharged by a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor> in fluid mode. Place its front heat port against the heat input of a Steam Boiler or Stirling Generator. No internal heat conductors are required."
         },
         {
           "type": "table",
@@ -33,20 +34,24 @@
           ],
           "rows": [
             [
-              "Exchange ratio",
-              "1 mB Hot Coolant = 1 mB Coolant + 10 HU"
+              "Hot Water",
+              "4 mB yields 4 mB of Water and 1 HU, up to 400 mB/t"
             ],
             [
-              "Peak throughput",
-              "Up to 10 mB/t Hot Coolant for up to 100 HU/t"
+              "Hot Coolant",
+              "1 mB yields 1 mB of §<link;mhera:coolant#overview;Coolant> and 10 HU, up to 10 mB/t"
+            ],
+            [
+              "Maximum front heat output",
+              "100 HU/t"
             ],
             [
               "Internal tanks",
-              "2,000 mB Hot Coolant inlet tank, 2,000 mB Coolant outlet tank"
+              "2,000 mB each for input and output"
             ],
             [
-              "Auto-eject face",
-              "Rear face (opposite the front heat port) pushes up to 1,000 mB/t of cold Coolant"
+              "Automatic rear output",
+              "Up to 1,000 mB/t of Water or Coolant"
             ]
           ]
         }
@@ -54,7 +59,7 @@
     },
     {
       "id": "crafting_and_use",
-      "title": "Crafting and coolant loop",
+      "title": "Crafting and fluid connections",
       "blocks": [
         {
           "type": "recipe",
@@ -64,7 +69,9 @@
         {
           "type": "bullets",
           "items": [
-            "Hot Coolant is converted only while the adjacent front machine draws HU and the 2,000 mB cold Coolant outlet tank has room. Keep the cold Coolant line from the rear face back to a §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port> clear so the outlet never backs up and starves the reactor."
+            "The exchanger consumes fluid only when the machine in front draws heat. Empty both tanks before switching fluids. Water and Coolant cannot mix in the output tank.",
+            "Place the exchanger directly below a §<link;mhera:stirling_kinetic_generator#overview;Stirling Kinetic Generator> to collect Hot Water. The exchanger waits until it has at least 4 mB of Hot Water and 4 mB of free space in the output tank.",
+            "For a fluid reactor, route Coolant from the rear face back to a §<link;mhera:reactor_fluid_port#overview;Reactor Fluid Port>. Cooling stops when the output tank fills."
           ]
         }
       ]

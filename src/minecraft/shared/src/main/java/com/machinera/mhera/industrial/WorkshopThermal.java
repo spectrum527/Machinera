@@ -12,10 +12,17 @@ import net.minecraft.server.level.ServerLevel;
 /** Thermal fluid processors and canonical fluid-tag equivalence checks shared across loaders. */
 public final class WorkshopThermal {
     static final String WATER = "minecraft:water";
+    static final String HOT_WATER = "mhera:hot_water";
     static final String DISTILLED = "mhera:distilled_water";
     static final String STEAM = "mhera:steam";
     static final String SUPERHEATED = "mhera:superheated_steam";
     private static final String BIOGAS = "mhera:biogas";
+    private static final String HOT_COOLANT = "mhera:hot_coolant";
+    private static final int EXCHANGER_MAX_HU = 100;
+    private static final HeatExchange COOLANT_EXCHANGE = new HeatExchange("mhera:coolant", 1, 10);
+    private static final HeatExchange WATER_EXCHANGE = new HeatExchange(WATER, 4, 1);
+
+    private record HeatExchange(String output, int mbPerBatch, int huPerBatch) {}
 
     private record BlastGasCache(long revision, Set<String> exactIds, List<String> tags) {}
 
@@ -59,6 +66,10 @@ public final class WorkshopThermal {
         return WorkshopPlatform.fluidMatches(fluid, WATER, "minecraft:water", "c:water");
     }
 
+    private static boolean isHotWater(String fluid) {
+        return WorkshopPlatform.fluidMatches(fluid, HOT_WATER, "c:hot_water");
+    }
+
     static boolean isDistilledWater(String fluid) {
         return WorkshopPlatform.fluidMatches(fluid, DISTILLED, "c:distilled_water");
     }
@@ -96,7 +107,7 @@ public final class WorkshopThermal {
     }
 
     static boolean isHotCoolant(String fluid) {
-        return WorkshopPlatform.fluidMatches(fluid, "mhera:hot_coolant", "c:hot_coolant");
+        return WorkshopPlatform.fluidMatches(fluid, HOT_COOLANT, "c:hot_coolant");
     }
 
     static boolean isAir(String fluid) {
@@ -216,6 +227,7 @@ public final class WorkshopThermal {
         }
         return switch (required) {
             case WATER -> isWater(fluid);
+            case HOT_WATER -> isHotWater(fluid);
             case DISTILLED -> isDistilledWater(fluid);
             case STEAM -> isSteam(fluid);
             case SUPERHEATED -> isSuperheatedSteam(fluid);
@@ -225,7 +237,7 @@ public final class WorkshopThermal {
             case "mhera:pahoehoe_lava" -> isPahoehoeLava(fluid);
             case "mhera:biomass" -> isBiomass(fluid);
             case "mhera:coolant" -> isCoolant(fluid);
-            case "mhera:hot_coolant" -> isHotCoolant(fluid);
+            case HOT_COOLANT -> isHotCoolant(fluid);
             case "mhera:air" -> isAir(fluid);
             case "mhera:uu_matter" -> isUuMatter(fluid);
             case "mhera:construction_foam" ->
@@ -312,13 +324,9 @@ public final class WorkshopThermal {
                 yield fuel == null || node.inlet.amount < fuel.mbPerTick() ? 0 : fuel.huPerTick();
             }
             case HEAT_EXCHANGER -> {
-                int convertible =
-                        isHotCoolant(node.inlet.id)
-                                ? Math.min(
-                                        node.inlet.amount,
-                                        node.outlet.fill("mhera:coolant", 10, true))
-                                : 0;
-                yield Math.min(100, Math.max(0, node.heat) + convertible * 10);
+                int stored = Math.min(EXCHANGER_MAX_HU, Math.max(0, node.heat));
+                int available = coolFluid(node.inlet, node.outlet, EXCHANGER_MAX_HU - stored, true);
+                yield Math.min(EXCHANGER_MAX_HU, stored + available);
             }
             default -> 0;
         };
@@ -420,20 +428,43 @@ public final class WorkshopThermal {
         return delivered > 0 || producing;
     }
 
+    private static HeatExchange exchangeFor(String fluid) {
+        // A tag supplied by a pack must not override either built-in fluid's heat yield.
+        if (HOT_WATER.equals(fluid)) return WATER_EXCHANGE;
+        if (HOT_COOLANT.equals(fluid)) return COOLANT_EXCHANGE;
+        if (isHotCoolant(fluid)) return COOLANT_EXCHANGE;
+        return isHotWater(fluid) ? WATER_EXCHANGE : null;
+    }
+
+    static boolean canExchange(String fluid) {
+        return exchangeFor(fluid) != null;
+    }
+
+    // Preview and extraction use the same whole batches. Excess coolant heat stays in the buffer.
+    static int coolFluid(
+            WorkshopNode.Tank inlet, WorkshopNode.Tank outlet, int demand, boolean simulate) {
+        if (demand <= 0 || inlet.amount == 0) return 0;
+        var exchange = exchangeFor(inlet.id);
+        if (exchange == null) return 0;
+        int needed = (demand + exchange.huPerBatch - 1) / exchange.huPerBatch;
+        int volume = Math.min(inlet.amount, needed * exchange.mbPerBatch);
+        int batches = outlet.fill(exchange.output, volume, true) / exchange.mbPerBatch;
+        if (!simulate && batches > 0) {
+            int converted = batches * exchange.mbPerBatch;
+            inlet.drain(converted, false);
+            outlet.fill(exchange.output, converted, false);
+        }
+        return batches * exchange.huPerBatch;
+    }
+
     static int exchangeHeat(WorkshopNode node, ServerLevel level, int maximum) {
         long tick = level.getGameTime();
         if (node.handledAt != tick) {
             node.handledAt = tick;
             node.auxiliaryUnits = 0;
         }
-        int able = Math.min(maximum, 100 - node.auxiliaryUnits);
-        int required = Math.max(0, (able - node.heat + 9) / 10);
-        int water = Math.min(node.inlet.amount, node.outlet.fill("mhera:coolant", required, true));
-        if (water > 0) {
-            node.inlet.drain(water, false);
-            node.outlet.fill("mhera:coolant", water, false);
-            node.heat += water * 10;
-        }
+        int able = Math.min(maximum, EXCHANGER_MAX_HU - node.auxiliaryUnits);
+        node.heat += coolFluid(node.inlet, node.outlet, able - node.heat, false);
         int heat = Math.min(able, node.heat);
         if (heat > 0) {
             node.heat -= heat;
