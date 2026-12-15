@@ -52,6 +52,9 @@ final class WorkshopPanel {
         } else {
             canvas.background(layout.atlas, layout.width, layout.height);
         }
+        if (menu.device().equals("uu_scanner")) {
+            drawScannerRing(canvas, layout.slot(0));
+        }
         for (int index : layout.frames) {
             var at = layout.slot(index);
             canvas.slot(at.x(), at.y());
@@ -92,6 +95,33 @@ final class WorkshopPanel {
         }
         var info = info(layout);
         canvas.blit("infobutton", info.x(), info.y(), 0, 0, 10, 10);
+    }
+
+    private static void drawScannerRing(PanelCanvas canvas, WorkshopLayout.Point slot) {
+        // Replace the off-center ring with matching brushed steel from the same atlas.
+        for (int x = 32; x < 80; x += 16) {
+            canvas.blit("guiscanner", x, 21, 80, 21, 16, 39);
+        }
+        // Input and recorded pattern share this well. Center the eight sensors on it.
+        int cx = slot.x() + 8;
+        int cy = slot.y() + 8;
+        int wire = 0xff6b7786;
+        for (int side = -1; side <= 1; side += 2) {
+            int x = cx + side * 22;
+            int y = cy + side * 17;
+            canvas.fill(cx - 9, y, cx + 10, y + 1, wire);
+            canvas.fill(x, cy - 4, x + 1, cy + 5, wire);
+            for (int corner = -1; corner <= 1; corner += 2) {
+                for (int step = 3; step <= 7; step++) {
+                    int px = x - side * step;
+                    int py = cy + corner * (7 + step);
+                    canvas.fill(px, py, px + 1, py + 1, wire);
+                }
+                canvas.blit("guiscanner", x - 2, cy + corner * 7 - 2, 45, 21, 5, 5);
+                canvas.blit("guiscanner", cx + corner * 12 - 2, y - 2, 45, 21, 5, 5);
+            }
+        }
+        canvas.blit("common", slot.x() - 5, slot.y() - 5, 99, 35, 26, 26);
     }
 
     static boolean mouseClicked(
@@ -148,9 +178,10 @@ final class WorkshopPanel {
             }
             int ink = label.light() ? LCD : DARK;
             var fitted = fit.apply(text, area.width() - 2);
-            if (fitted != text
-                    && label.value() != Readout.RECIPE
-                    && label.value() != Readout.PATTERN) {
+            if (menu.device().equals("uu_scanner")
+                    || (fitted != text
+                            && label.value() != Readout.RECIPE
+                            && label.value() != Readout.PATTERN)) {
                 canvas.fittedText(
                         text, area.x() + area.width() / 2, area.y(), area.width() - 2, ink);
             } else if (label.value() == Readout.HEAT_OUTPUT

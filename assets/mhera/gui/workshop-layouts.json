@@ -407,9 +407,9 @@
       "inventoryTitle": false,
       "source": "Machinera original guiscanner.png",
       "slots": {"0": [55,35],"14": [55,35],"26": [8,43]},
-      "meters": [{"value": "energy","rect": [12,28,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [10,77,136,2],"direction": "right"}],
-      "controls": [{"action": 0,"label": "record","rect": [151,62,19,16]}],
-      "labels": [{"text": "recipe","rect": [101,26,65,10]},{"text": "progress","rect": [9,68,138,9]}]
+      "meters": [{"value": "energy","rect": [12,25,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [10,77,136,2],"direction": "right"}],
+      "controls": [{"action": 0,"label": "record","rect": [151,64,18,18]}],
+      "labels": [{"text": "recipe","rect": [103,38,63,9]},{"text": "progress","rect": [9,68,138,9]}]
     },
     "pattern_storage": {
       "atlas": "guipatternstorage",
