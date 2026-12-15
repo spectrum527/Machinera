@@ -1,5 +1,6 @@
 package com.machinera.mhera.gametest;
 
+import com.machinera.mhera.fluidtest.FluidWorldChecks;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.shocktest.CableShockChecks;
 import com.machinera.mhera.worldtest.WorldChecks;
@@ -57,6 +58,8 @@ public final class NativeGameplayFixture {
     private final EnergyTierChecks energyTiers = new EnergyTierChecks();
     private CableShockChecks cableShock;
     private int cableShockAt;
+    private FluidWorldChecks fluidWorld;
+    private int fluidWorldAt;
     private final MeterChecks meter = new MeterChecks();
     private GearChecks gear;
     private final PowerChecks power = new PowerChecks();
@@ -137,6 +140,9 @@ public final class NativeGameplayFixture {
                                 this::check,
                                 new BlockPos(72, 200, 72));
                 wind.start(level, FakePlayerFactory.getMinecraft(level), phase.equals("windRead"));
+            } else if (phase.equals("fluidContact")) {
+                level.setChunkForced(1, 1, true);
+                level.getChunk(1, 1);
             } else if (phase.equals("heldFluidCell")) {
                 level.setChunkForced(1, 1, true);
                 level.getChunk(1, 1);
@@ -471,6 +477,39 @@ public final class NativeGameplayFixture {
                                         server.overworld(),
                                         FakePlayerFactory.getMinecraft(server.overworld()),
                                         ticks);
+                        case "fluidContact" -> {
+                            var level = server.overworld();
+                            var origin = new BlockPos(18, 104, 18);
+                            if (!level.isPositionEntityTicking(origin)) yield false;
+                            if (fluidWorld == null) {
+                                fluidWorld =
+                                        new FluidWorldChecks(
+                                                level,
+                                                origin,
+                                                this::check,
+                                                () -> NativeCableShockActors.ironGolem(level));
+                                fluidWorld.start(
+                                        FakePlayerFactory.getMinecraft(level),
+                                        id ->
+                                                BuiltInRegistries.FLUID.stream()
+                                                        .filter(
+                                                                f ->
+                                                                        BuiltInRegistries.FLUID
+                                                                                .getKey(f)
+                                                                                .toString()
+                                                                                .equals(id))
+                                                        .findFirst()
+                                                        .orElseThrow(),
+                                        NativeGameplayFixture::item,
+                                        NativeTransferAccess::itemFluidVolume,
+                                        ModList.get().isLoaded("ecera"));
+                                fluidWorldAt = ticks;
+                            }
+                            if (ticks == fluidWorldAt + 5) fluidWorld.firstPulse();
+                            if (ticks < fluidWorldAt + 17) yield false;
+                            fluidWorld.verify();
+                            yield true;
+                        }
                         case "heldFluidCell" -> {
                             var level = server.overworld();
                             if (!level.isPositionEntityTicking(HELD_CELL_ORIGIN)) yield false;

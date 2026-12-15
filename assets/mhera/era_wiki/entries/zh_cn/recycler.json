@@ -70,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "默认黑名单物品会被正常吞入销毁，但产出§<item;mhera:scrap>的概率为 0%。默认排除项包括玻璃板、木棍、雪球、顶层雪、雪块与§<item;mhera:wooden_scaffold>（可通过服务端配置修改黑白名单）。",
-            "产出的§<item;mhera:scrap>既是§<link;mhera:matter_generator#overview;物质生成机>的催化放大剂（每份提供 150,000 放大点数），也可 9 合 1 制成§<item;mhera:scrap_box>（提供 1,350,000 放大点数或右键抽取随机物资），还能作为固体燃料使用。"
+            "默认黑名单物品会被正常吞入销毁，但产出§<item;mhera:scrap>的概率为 0%。默认排除项包括玻璃板、木棍与§<item;mhera:wooden_scaffold>，以及雪球、顶层雪和雪块（可通过服务端配置 balance/recyclerBlacklist 与 balance/recyclerWhitelist 修改黑白名单）。",
+            "产出的§<item;mhera:scrap>既是§<link;mhera:matter_generator#overview;物质生成机>的催化放大剂（每份可增幅 600,000 FE 输入电量），也可 9 合 1 制成§<item;mhera:scrap_box>（可增幅 5,400,000 FE 输入电量，或右键抽取随机物资），还能作为固体燃料使用。"
           ]
         }
       ]

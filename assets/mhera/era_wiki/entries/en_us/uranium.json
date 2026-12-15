@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 50,
   "title": "Enriched uranium nuclear fuel",
-  "summary": "Finished uranium fuel charge crafted from Uranium 238 and Tiny Piles of Uranium 235 for canning into Uranium Fuel Rods.",
+  "summary": "Uranium fuel charge crafted from Uranium 238 (or Refined Uranium) and Tiny Piles of Uranium 235 for Uranium Fuel Rods or Nuke cores.",
   "icon": "mhera:uranium",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uranium> is crafted from six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) and three §<item;mhera:small_uranium_235>, and converts 1:1 shapelessly to and from §<item;mhera:uranium_pellet>. Loading one unit into an empty §<item;mhera:fuel_rod> inside a §<link;mhera:solid_canner#overview;Solid Canner> or §<link;mhera:canner#overview;Canner> produces a §<item;mhera:uranium_fuel_rod>."
+          "text": "§<item;mhera:uranium> is crafted from six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) arranged in the top and bottom rows with three §<item;mhera:small_uranium_235> across the middle, and converts 1:1 shapelessly with §<item;mhera:uranium_pellet>. Loading one unit into a §<item;mhera:fuel_rod> inside a §<link;mhera:solid_canner#overview;Solid Canner> or §<link;mhera:canner#overview;Canner> produces a §<item;mhera:uranium_fuel_rod>."
         },
         {
           "type": "table",
@@ -34,23 +34,23 @@
           "rows": [
             [
               "Inventory radiation",
-              "1,200 ticks (60 seconds), amplifier 100"
+              "1,200 game ticks (60 seconds), strength 100"
             ],
             [
               "Crafting ratio",
-              "6x Uranium 238 (or Refined Uranium) + 3x Tiny Pile of Uranium 235"
+              "6 Uranium 238 (or Refined Uranium) and 3 Tiny Piles of Uranium 235 craft 1 Enriched Uranium Nuclear Fuel"
             ],
             [
               "Pellet conversion",
-              "1x Enriched Uranium Nuclear Fuel converts 1:1 with Pellets of Enriched Uranium"
+              "1 Enriched Uranium Nuclear Fuel converts 1:1 shapelessly with 1 Pellets of Enriched Uranium Nuclear Fuel"
             ],
             [
               "Centrifuge separation",
-              "20x Enriched Uranium at 4,000 heat yields 112x Uranium 238 + 7x Uranium 235"
+              "20 Enriched Uranium Nuclear Fuel in a Thermal Centrifuge at 4,000 heat separates into 112 Uranium 238 and 7 Uranium 235"
             ],
             [
               "Downstream uses",
-              "Canned into Fuel Rod (Uranium) or loaded into Nuke inner slot (+2.0 power/item)"
+              "Canned into Fuel Rod (Uranium) or loaded into a Nuke center slot (+2.0 explosion power each)"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 10,
   "title": "Kinetic Generator",
-  "summary": "Receives motion at the front and generates 1 FE per KU. An input of 400 KU/t produces 400 FE/t.",
+  "summary": "Receives mechanical kinetic energy at its front face and converts each KU into 1 FE.",
   "icon": "mhera:kinetic_generator",
   "tags": [
     "kinetic_generator",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Receives motion at the front and generates 1 FE per KU. An input of 400 KU/t produces 400 FE/t."
+          "text": "The Kinetic Generator receives mechanical kinetic energy through its front face and converts 1 KU into 1 FE. For example, an input of 400 KU/t produces 400 FE/t."
         },
         {
           "type": "paragraph",
-          "text": "The 40,000 FE buffer supplies charging slots and the grid through a shared 2,048 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 40,000 FE internal buffer supplies both the charging slot and the grid under a shared 2,048 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },

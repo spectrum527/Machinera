@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 200,
   "title": "Construction Foam Sprayer",
-  "summary": "Fluid applicator holding 8,000 mB of Construction Foam that places up to 10 foam blocks, cable casings, or scaffold fills at 100 mB per block.",
+  "summary": "Unpowered fluid applicator holding 8,000 mB of Construction Foam that places up to 10 foam blocks, cable casings, or scaffold fills at 100 mB per block.",
   "icon": "mhera:foam_sprayer",
   "tags": [
     "construction foam sprayer",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:foam_sprayer> dispenses liquid §<link;mhera:construction_foam#overview;Construction Foam> without requiring FE. Right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places 1 block at 100 mB per block."
+          "text": "The §<item;mhera:foam_sprayer> sprays liquid §<link;mhera:construction_foam#overview;Construction Foam> without needing FE. Normal right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places a single block at 100 mB each."
         },
         {
           "type": "table",
@@ -65,9 +65,9 @@
         {
           "type": "bullets",
           "items": [
-            "Refill by holding a §<item;mhera:construction_foam_bucket> in the other hand and right-clicking, by sneak-clicking a foam tank, or inside a canning machine.",
-            "Wet foam sprayed into air or plain scaffolds hardens into §<link;mhera:foam_wall#overview;Construction Foam Wall (White)>; foam sprayed onto reinforced scaffolds hardens into §<link;mhera:reinforced_stone#overview;Reinforced Stone>.",
-            "Spraying cables encases them in foam, and right-clicking wet foam with sand hardens it on the spot."
+            "Hold a §<item;mhera:construction_foam_bucket> in the other hand and right-click to add 1,000 mB and return an empty bucket, sneak-right-click a foam tank, or refill inside a canning machine.",
+            "Wet foam sprayed into open air or plain scaffolds hardens into §<link;mhera:foam_wall#overview;Construction Foam Wall (White)>; foam sprayed onto reinforced wooden or iron scaffolds hardens into §<link;mhera:reinforced_stone#overview;Reinforced Stone>.",
+            "Spraying bare or insulated cables encases them in foam, and right-clicking wet foam with sand hardens it on the spot."
           ]
         }
       ]

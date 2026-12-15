@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 164,
   "title": "Sodium Hydroxide Solution",
-  "summary": "Primary caustic alkali product from chlor-alkali Brine electrolysis, usable in the Chemical Sprayer to deploy blinding, mixed-damage caustic mist.",
+  "summary": "Primary caustic alkali product from chlor-alkali Brine electrolysis; fuels the Chemical Sprayer and Fluid Spreader to deploy blinding, mixed-damage caustic mist.",
   "icon": "mhera:sodium_hydroxide_cell",
   "tags": [
     "sodium hydroxide",
@@ -23,11 +23,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Sodium Hydroxide Solution is Product 1 of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer> (200 mB per 200 mB Brine batch, auto-pushed from the bottom face by default)."
+          "text": "Sodium Hydroxide Solution (caustic soda) is the primary output of chlor-alkali §<link;mhera:brine#overview;Brine> electrolysis in the §<link;mhera:electrolyzer#overview;Electrolyzer>, producing 200 mB per 200 mB of Brine and pushing out the bottom face by default."
         },
         {
           "type": "paragraph",
-          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Atomization mode (3 mB/t), it creates lingering caustic white mist that deals 4.5 physical and 4.5 magic mixed damage and applies brief Blindness. It also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Wearing full Hazmat or powered Nano/Quantum armor reduces caustic damage to 25% and prevents Blindness."
+          "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Atomization mode (3 mB/t), it creates lingering caustic white mist that deals 4.5 physical and 4.5 magic damage while applying brief Blindness. The alkali also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur gear from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Full Hazmat armor or powered Nano or Quantum suits reduce caustic damage to 25% and block Blindness."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both source blocks and flowing solution are corrosive. Contact triggers the same damage, Blindness and armor corrosion checks as caustic mist every 5 ticks. The same protective gear works against both."
         },
         {
           "type": "table",
@@ -41,7 +45,7 @@
               "§<item;mhera:sodium_hydroxide_cell>, §<item;mhera:sodium_hydroxide_bucket>"
             ],
             [
-              "Density / viscosity / temp",
+              "Density / viscosity / temperature",
               "1,200 / 1,600 / 300 K"
             ],
             [

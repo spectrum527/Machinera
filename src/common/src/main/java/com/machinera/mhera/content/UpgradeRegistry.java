@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -74,7 +75,7 @@ public final class UpgradeRegistry {
             throw new IllegalArgumentException(
                     "Cannot override built-in upgrade: " + spec.itemId());
         }
-        ADDONS.put(spec.itemId(), spec);
+        ExtensionRegistration.put(ADDONS, spec.itemId(), spec);
     }
 
     /** Convenience overload registering a custom upgrade with a stat modifier. */

@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 240,
   "title": "橡皮艇",
-  "summary": "由橡胶制成的轻便充气水上载具，撞击受损时掉落损坏的橡皮艇并可回收加工为橡胶。",
+  "summary": "用橡胶制成的轻便充气水上载具，撞击损毁时掉落损坏的橡皮艇，可重新提取橡胶。",
   "icon": "mhera:rubber_boat",
   "tags": [
     "橡皮艇",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rubber_boat>是由§<item;mhera:rubber>合成的基础水上交通工具。与原版木船相比，橡皮艇在意外撞击损毁时掉落§<item;mhera:broken_rubber_boat>，不会散落木板与木棍，损坏的艇体可重新提取回收橡胶。"
+          "text": "§<item;mhera:rubber_boat>由§<item;mhera:rubber>合成，是基础的水上交通工具。橡皮艇意外撞毁时会掉落§<item;mhera:broken_rubber_boat>（不会像原版木船那样散落木板与木棍），损坏的艇体可以重新提取回收橡胶。"
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 30,
   "title": "压缩空气（单元与桶）",
-  "summary": "压缩机把空气压入通用流体单元后制得的气体（300 K），供高炉配合铁锭或铁粉炼钢。",
+  "summary": "在压缩机中将空气压入通用流体单元制得的 300 K 气体，供高炉配合铁锭或铁粉炼钢。",
   "icon": "mhera:air_cell",
   "tags": [
     "压缩空气单元",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>可制得§<item;mhera:air_cell>（流体桶形态为§<item;mhera:air_bucket>）。通入§<link;mhera:blast_furnace#overview;高炉>后可配合铁锭或铁粉炼出§<item;mhera:steel_ingot>，每炉耗时 4,000 刻并消耗 4,000 mB 空气；铁矿类原料不能使用空气。"
+          "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>，即可制得§<item;mhera:air_cell>（流体桶形态为§<item;mhera:air_bucket>）。把它通入§<link;mhera:blast_furnace#overview;高炉>后，可配合铁锭或铁粉炼制§<item;mhera:steel_ingot>，每锭消耗 4,000 mB 空气、耗时 4,000 刻，并在用完后返还空的通用流体单元；铁矿石类原料不能使用压缩空气。"
         },
         {
           "type": "table",
@@ -32,16 +32,16 @@
           ],
           "rows": [
             [
-              "绑定物品",
-              "mhera:air_cell、mhera:air_bucket"
+              "绑定容器",
+              "§<item;mhera:air_cell>、§<item;mhera:air_bucket>"
             ],
             [
-              "流体温标 / 黏度",
+              "温度与黏度",
               "300 K / 500（气体密度 0）"
             ],
             [
               "用途",
-              "供入高炉配合铁锭或铁粉炼钢（每锭耗 4,000 mB，4,000 刻），用完返还空通用流体单元"
+              "供高炉配合铁锭或铁粉炼钢（每锭耗 4,000 mB，耗时 4,000 刻），用完返还空通用流体单元"
             ]
           ]
         },

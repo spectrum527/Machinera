@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 50,
   "title": "Heat vent",
-  "summary": "Basic reactor cooling vent with 1,000 heat capacity that dissipates 6 heat per cycle from itself.",
+  "summary": "Basic active reactor vent with 1,000 heat capacity that dissipates up to 6 heat per cycle from itself without drawing from the hull.",
   "icon": "mhera:heat_vent",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heat_vent> is the baseline self-cooling component. Placed next to an isolated §<item;mhera:uranium_fuel_rod>, it absorbs all 4 heat per cycle directly and vents up to 6 heat per cycle from its own buffer, or dissipates heat delivered by adjacent heat exchangers. It does not pull heat from the reactor hull."
+          "text": "The §<item;mhera:heat_vent> is the entry-level active cooling component for a nuclear reactor. Placed next to an isolated §<item;mhera:uranium_fuel_rod>, it absorbs all 4 fission heat per cycle and clears it from its own buffer, venting up to 6 heat per cycle. It can also clear heat delivered by adjacent heat exchangers while leaving reactor hull heat untouched."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Heat capacity",
-              "1,000"
+              "1,000 heat"
             ],
             [
               "Self-venting rate",
-              "6 heat/cycle"
+              "Up to 6 heat/cycle"
             ],
             [
               "Hull heat draw",
-              "0"
+              "0 (does not draw from the hull)"
             ],
             [
               "Neighbor cooling",
-              "0"
+              "0 (cools itself only)"
             ],
             [
               "Fluid mode conversion",
@@ -56,7 +56,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Used as a crafting ingredient for §<item;mhera:advanced_heat_vent>, §<item;mhera:reactor_heat_vent>, §<item;mhera:component_heat_vent>, and §<item;mhera:rsh_condensator>."
+          "text": "This vent is also a base crafting ingredient for the §<item;mhera:advanced_heat_vent>, §<item;mhera:reactor_heat_vent>, §<item;mhera:component_heat_vent>, and §<item;mhera:rsh_condensator>."
         },
         {
           "type": "recipe",

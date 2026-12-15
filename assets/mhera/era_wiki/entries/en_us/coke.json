@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 180,
   "title": "Coal coke and coal dust fuels",
-  "summary": "Pyrolyzed Coal Coke from the Coke Kiln alongside macerated Coal Dust and hydrated coal fuels.",
+  "summary": "Pyrolyzed Coal Coke from the Coke Kiln alongside macerated Coal Dust and hydrated coal fuels for carbon crafting, chemical reactions, and high-heat burning.",
   "icon": "mhera:coke",
   "tags": [
     "coal coke",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Coal branches into pyrolysis and powder synthesis. Heating one Coal in a §<link;mhera:coke_kiln#overview;Coke Kiln> for 1,200 ticks produces one §<item;mhera:coke> and 500 mB of Creosote, while macerating Coal produces §<item;mhera:coal_dust> for carbon composites, coal balls, gunpowder, and hydrated fuels."
+          "text": "Coal splits into pyrolysis and powder processing paths. Heating one Coal in a §<link;mhera:coke_kiln#overview;Coke Kiln> for 1,200 ticks yields one §<item;mhera:coke> and 500 mB of Creosote, while macerating Coal produces §<item;mhera:coal_dust> for carbon composites, coal balls, wet gunpowder, and hydrated fuels."
         },
         {
           "type": "table",
@@ -35,11 +35,11 @@
           "rows": [
             [
               "§<item;mhera:coke>",
-              "Pyrolyzed from Coal in a Coke Kiln or hydrodesulfurized in a Heated Chemical Reaction Pool (#c:coal_coke); burns for 3,200 ticks (smelts 16 items, generates 32,000 FE in a Generator or 16,000 HU in a Solid Heat Generator)"
+              "Pyrolyzed from Coal in a Coke Kiln or hydrodesulfurized in a Heated Chemical Reaction Pool (#c:coal_coke); burns for 3,200 ticks (smelts 16 items, generates 32,000 FE in a Generator, or supplies 16,000 HU in a Solid Heat Generator)"
             ],
             [
               "§<item;mhera:coal_dust>",
-              "Macerated from Coal or centrifuged from Slag; crafts Raw Carbon Fibre, Coal Balls, and wet gunpowder"
+              "Macerated from Coal (1:1) or Coal Blocks (1:9), and co-produced at 5x from Slag centrifuging; crafts Raw Carbon Fibre, Coal Balls, and wet gunpowder"
             ],
             [
               "§<item;mhera:coal_fuel_dust>",

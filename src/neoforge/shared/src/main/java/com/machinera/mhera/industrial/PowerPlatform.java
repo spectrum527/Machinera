@@ -11,7 +11,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -88,7 +87,7 @@ public final class PowerPlatform {
             ITEMS.registerSimpleBlockItem(block);
         }
         for (String path : PowerKind.PARTS)
-            ITEMS.registerItem(path, p -> new Item(path.equals("rtg_pellet") ? p.stacksTo(1) : p));
+            ITEMS.registerItem(path, p -> PowerKind.partItem(path, p));
         ITEMS.registerItem("debug_item", DebugItem::new);
         PowerMenus.install(bus);
         ChargeTypes.install(bus);

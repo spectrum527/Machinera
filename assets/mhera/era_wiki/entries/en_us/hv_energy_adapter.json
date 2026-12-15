@@ -3,7 +3,7 @@
   "category": "energy_adapters",
   "order": 30,
   "title": "Migrating the HV Energy Adapter",
-  "summary": "In a migrated copy of a 3.9.9 world this device becomes a Power Splitter and Merger III.",
+  "summary": "When migrating a 3.9.9 world copy, the old HV Energy Adapter becomes a Power Splitter and Merger III.",
   "icon": "mhera:hv_transformer",
   "tags": [
     "hv_energy_adapter",
@@ -15,15 +15,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "World copy migration",
+      "title": "Migrating a world copy",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Both blocks and items become a §<link;mhera:hv_transformer#overview;Power Splitter and Merger III>. The original main face keeps its orientation. A former FE input selects fixed split mode and an FE output selects fixed merge mode."
+          "text": "Both placed blocks and items in inventories are replaced by a §<link;mhera:hv_transformer#overview;Power Splitter and Merger III>, preserving the original orientation of the main face. A face that previously accepted FE locks to split mode, while one that previously output FE locks to merge mode."
         },
         {
           "type": "paragraph",
-          "text": "Only the actual balance is converted. The main buffer holds up to 40,960 FE. The new device connects directly to FE networks."
+          "text": "Only the energy actually stored in the adapter is carried over, up to the new 40,960 FE main buffer. Once converted, the block connects directly to FE grids."
         }
       ]
     }

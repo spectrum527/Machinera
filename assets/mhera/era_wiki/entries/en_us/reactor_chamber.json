@@ -3,7 +3,7 @@
   "category": "reactor_blocks",
   "order": 20,
   "title": "Reactor chamber",
-  "summary": "Expansion block placed on the six faces of a nuclear reactor to add 6 component slots per chamber.",
+  "summary": "Expansion block placed on the six faces of a nuclear reactor to add 6 component slots per chamber and relay FE and redstone.",
   "icon": "mhera:reactor_chamber",
   "tags": [
     "nuclear",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:reactor_chamber> attaches directly to any of the six orthogonal faces of a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. Each attached chamber unlocks one extra column of 6 slots in the reactor grid, scaling the core from 3x6 (18 slots) up to 9x6 (54 slots) with all six chambers installed."
+          "text": "The §<item;mhera:reactor_chamber> attaches directly to any of the six faces of a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. Each chamber unlocks one extra column of 6 component slots on the right side of the reactor grid, expanding the layout from 3x6 (18 slots) up to 9x6 (54 slots) when all six chambers are attached."
         },
         {
           "type": "table",
@@ -33,23 +33,23 @@
           "rows": [
             [
               "Grid expansion",
-              "+1 column (+6 slots) per attached chamber"
+              "+1 column (+6 component slots) per attached chamber"
             ],
             [
-              "Maximum per core",
-              "6 chambers (one on each face, 54 total slots)"
+              "Maximum per reactor",
+              "6 chambers (one on each face, 9x6 = 54 slots total)"
             ],
             [
               "Power and redstone",
-              "Outputs reactor FE to cables and relays neighbor redstone signals to the core"
+              "Outputs FE to cables in electric mode and passes redstone signals to the reactor"
             ],
             [
-              "Multi-core conflict",
-              "Refuses to bind if touching two nuclear reactors at the same time"
+              "Multi-reactor conflict",
+              "Does not connect to either reactor if placed adjacent to two nuclear reactors at once"
             ],
             [
-              "Fluid reactor requirement",
-              "All 6 chambers must be present before a 5x5x5 pressure vessel activates"
+              "Fluid mode requirement",
+              "All 6 chambers must be attached before a 5x5x5 pressure vessel enables fluid mode"
             ]
           ]
         },
@@ -67,9 +67,9 @@
         {
           "type": "bullets",
           "items": [
-            "Right-clicking an attached chamber opens the parent reactor interface.",
-            "In electric mode, cables connected to any chamber draw directly from the core output; in fluid mode, electrical output from both the core and its chambers is disabled.",
-            "Breaking a chamber causes the reactor to pop any components stored in the newly hidden rightmost columns into the world on its next cycle check."
+            "Right-clicking an attached chamber opens the connected nuclear reactor interface.",
+            "In electric mode, cables connected to any chamber draw FE directly from the reactor. Once 5x5x5 fluid mode activates, both the reactor and its chambers stop outputting FE.",
+            "Breaking a chamber causes the reactor to drop any components in the newly hidden rightmost columns into the world on its next 20-tick check, so turn off the reactor and clear those columns before removing chambers."
           ]
         }
       ]

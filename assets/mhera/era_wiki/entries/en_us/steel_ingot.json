@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 50,
   "title": "Steel and refined iron",
-  "summary": "Metal smelted in a heated Blast Furnace with Air, Oxygen, or Hydrogen, used for turbines, steel pipes, and machine parts.",
+  "summary": "Industrial steel smelted in a heated Blast Furnace with Compressed Air, Oxygen, or Hydrogen for Steam Turbines, steel pipes, Steel Rotors, and advanced machines.",
   "icon": "mhera:steel_ingot",
   "tags": [
     "steel ingot",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steel_ingot> is smelted in a §<link;mhera:blast_furnace#overview;Blast Furnace> at 50,000 HU or above, yielding 1 Steel Ingot and 1 §<item;mhera:slag> per batch. Iron Ingots and Iron Dust use Compressed Air (4,000 ticks, 4,000 mB) or Oxygen (800 ticks, 800 mB). Iron Ore, Raw Iron, and Crushed Iron Ore use Hydrogen (200 ticks, 200 mB), and Purified Crushed Iron Ore uses 150 ticks (150 mB) of Hydrogen. §<item;mhera:refined_iron_ingot> shares this entry for classic progression compatibility."
+          "text": "§<item;mhera:steel_ingot> is smelted in a §<link;mhera:blast_furnace#overview;Blast Furnace> at 50,000 HU or above, yielding 1 Steel Ingot and 1 §<item;mhera:slag> per batch. Iron Ingots and Iron Dust take Compressed Air (4,000 ticks, 4,000 mB) or Oxygen (800 ticks, 800 mB). Iron Ore, Raw Iron, and Crushed Iron Ore take Hydrogen (200 ticks, 200 mB), while Purified Crushed Iron Ore needs only 150 ticks and 150 mB of Hydrogen. §<item;mhera:refined_iron_ingot> is retained alongside steel for classic progression compatibility."
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
             ],
             [
               "§<item;mhera:steel_plate>",
-              "Rolled in a Metal Former or cut from Steel Block with a Diamond Cutting Blade (hardness 8)"
+              "Rolled in a Metal Former or cut from a Steel Block with a Diamond Cutting Blade (hardness 8)"
             ],
             [
               "§<item;mhera:steel_casing>",
@@ -49,7 +49,7 @@
             ],
             [
               "§<item;mhera:dense_steel_plate>",
-              "9x Steel Plate compressed in a Compressor"
+              "9x Steel Plate compressed in a Compressor for heavy containers and shielding"
             ]
           ]
         },

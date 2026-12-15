@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 20,
   "title": "地热发电机",
-  "summary": "消耗熔岩按需发电的电源，输出 80 FE/t，缓存满时自动停烧节流。",
+  "summary": "消耗熔岩按需发电的电源，输出 80 FE/t，缓存满时自动暂停燃烧。",
   "icon": "mhera:geo_generator",
   "tags": [
     "geo_generator",
@@ -23,32 +23,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:geo_generator> 是以熔岩为燃料的流体发电机。它每刻消耗 2 mB 熔岩并产出 80 FE，折算每 1,000 mB 熔岩可发电 40,000 FE。"
+          "text": "§<item;mhera:geo_generator>以熔岩为燃料发电。工作时每刻消耗 2 mB 熔岩并产出 80 FE，每 1,000 mB 熔岩共可发电 40,000 FE。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
               "发电速率与耗量",
-              "80 FE/t，消耗 2 mB/t 熔岩（1 桶 = 40,000 FE）"
+              "80 FE/t，消耗 2 mB/t 熔岩（1 桶或 1 单元 = 40,000 FE）"
             ],
             [
-              "内置储罐与电缓存",
-              "8,000 mB 熔岩储罐，9,600 FE 电缓存"
+              "内置储罐与缓存",
+              "8,000 mB 熔岩储罐，9,600 FE 电力缓存"
             ],
             [
-              "输电与物品槽",
-              "全部六个面均可输电；含容器输入槽、空容器输出槽与 充电槽"
+              "输电与槽位",
+              "六个面均可输电；内置流体容器输入槽、空容器返还槽和 1 个充电槽"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "缓存 9,600 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 9,600 FE 电力缓存同时向充电槽和电网供电，两者共用 128 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },
@@ -64,8 +64,8 @@
         {
           "type": "bullets",
           "items": [
-            "内置电缓存剩余空间不足 80 FE 时会立即暂停消耗熔岩，待机状态下不会浪费任何燃料。",
-            "支持手持熔岩桶或 §<link;mhera:empty_cell#overview;熔岩单元> 直接右键机器注液，也可放入左侧槽位自动排空并退回空桶或空单元，或由 §<link;mhera:pump#overview;泵> 配合流体管道持续供液。"
+            "内置缓存剩余空间不足 80 FE 时会立即暂停消耗熔岩，待机期间不会浪费储罐中的燃料。",
+            "可用熔岩桶或§<link;mhera:empty_cell#overview;熔岩单元>直接右键机器填入熔岩，也可将装满的容器放入左上槽位自动排空并退回空桶或空单元，或通过§<link;mhera:pump#overview;泵>配合流体管道持续供液。"
           ]
         }
       ]

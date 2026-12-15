@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 230,
   "title": "Bronze Pickaxe",
-  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "summary": "Bronze pickaxe with iron-tier harvest level, 6.0 mining speed, and 350 durability (40% more uses than vanilla iron).",
   "icon": "mhera:bronze_pickaxe",
   "tags": [
     "bronze pickaxe",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_pickaxe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for mining tin, lead, iron, and uranium ores."
+          "text": "The §<item;mhera:bronze_pickaxe> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches an iron pickaxe in harvest level and mining speed (6.0) while raising durability to 350 uses for mining tin, lead, iron, and uranium ores."
         },
         {
           "type": "table",

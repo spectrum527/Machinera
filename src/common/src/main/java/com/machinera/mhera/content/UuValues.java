@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -101,7 +102,7 @@ public final class UuValues {
             throw new IllegalArgumentException(
                     "Invalid UU scan cost: itemId=" + itemId + ", microliters=" + microliters);
         }
-        ADDON_EXACT_SCAN_COSTS.put(itemId.trim(), microliters);
+        ExtensionRegistration.put(ADDON_EXACT_SCAN_COSTS, itemId.trim(), microliters);
     }
 
     /** Registers a fallback UU-Matter scan/replication cost in microliters for an item tag. */
@@ -111,7 +112,7 @@ public final class UuValues {
             throw new IllegalArgumentException(
                     "Invalid UU tag scan cost: tag=" + tag + ", microliters=" + microliters);
         }
-        ADDON_TAG_SCAN_COSTS.add(new TagCost(normalized, microliters));
+        ExtensionRegistration.append(ADDON_TAG_SCAN_COSTS, new TagCost(normalized, microliters));
     }
 
     /** Registers a UU Assembly Bench recipe mapping a template item and UU cost to an output. */
@@ -132,9 +133,9 @@ public final class UuValues {
             throw new IllegalArgumentException("Invalid UU assembly recipe: " + recipe);
         }
         if (!ADDON_EXACT_ASSEMBLY.containsKey(recipe.templateId())) {
-            ADDON_ASSEMBLY_ORDER.add(recipe.templateId());
+            ExtensionRegistration.append(ADDON_ASSEMBLY_ORDER, recipe.templateId());
         }
-        ADDON_EXACT_ASSEMBLY.put(recipe.templateId(), recipe);
+        ExtensionRegistration.put(ADDON_EXACT_ASSEMBLY, recipe.templateId(), recipe);
     }
 
     /**
@@ -151,7 +152,8 @@ public final class UuValues {
                             + ", outputCount="
                             + outputCount);
         }
-        ADDON_TAG_ASSEMBLY.add(new TagAssembly(normalized, uuCost, outputCount));
+        ExtensionRegistration.append(
+                ADDON_TAG_ASSEMBLY, new TagAssembly(normalized, uuCost, outputCount));
     }
 
     private static String normalizeTag(String tag) {

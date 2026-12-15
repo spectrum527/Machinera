@@ -31,12 +31,8 @@
           ],
           "rows": [
             [
-              "Power",
-              "FE"
-            ],
-            [
               "Generation rate",
-              "40 FE/t default (1 Coal = 400 ticks = 16,000 FE)"
+              "40 FE/t default (1 Coal burns for 400 ticks, yielding 16,000 FE)"
             ],
             [
               "Internal buffer",
@@ -44,7 +40,7 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; 1 fuel slot and one charge slot"
+              "Outputs on all six faces; 1 fuel slot and 1 charge slot"
             ],
             [
               "Excluded fuel",
@@ -54,7 +50,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The 16,000 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 16,000 FE internal buffer supplies both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },
@@ -70,9 +66,9 @@
         {
           "type": "bullets",
           "items": [
-            "The generator will not consume a new fuel item if fewer than 40 FE of space remain in its 16,000 FE buffer, though an item already burning continues until its timer expires.",
-            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so a full piece of coal can offload all 16,000 FE without capping the internal buffer.",
-            "Hoppers and pipes can insert fuel or empty batteries, and extract spent §<item;mhera:empty_fuel_can> containers or fully charged batteries."
+            "The generator does not start a new fuel item when fewer than 40 FE of space remain in its 16,000 FE buffer, though an item already burning continues until its burn timer ends.",
+            "Connect an §<link;mhera:batbox#overview;LV Storage Unit> downstream so one piece of coal can deliver all 16,000 FE to the grid without filling the internal buffer early and wasting active fuel.",
+            "Hoppers and item pipes insert fuel or empty batteries from the top, and extract spent §<item;mhera:empty_fuel_can> items or fully charged batteries from the sides and bottom."
           ]
         }
       ]

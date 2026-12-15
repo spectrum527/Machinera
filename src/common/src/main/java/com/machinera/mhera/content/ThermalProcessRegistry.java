@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -310,7 +311,7 @@ public final class ThermalProcessRegistry {
 
     /** Registers an addon Fermenter recipe. */
     public static void registerFermenter(FermenterRecipe recipe) {
-        ADDON_FERMENTER.add(Objects.requireNonNull(recipe, "recipe"));
+        ExtensionRegistration.append(ADDON_FERMENTER, Objects.requireNonNull(recipe, "recipe"));
     }
 
     /**
@@ -351,7 +352,7 @@ public final class ThermalProcessRegistry {
 
     /** Registers an addon Coke Kiln carbonization recipe. */
     public static void registerCokeKiln(CokeKilnRecipe recipe) {
-        ADDON_COKE_KILN.add(Objects.requireNonNull(recipe, "recipe"));
+        ExtensionRegistration.append(ADDON_COKE_KILN, Objects.requireNonNull(recipe, "recipe"));
     }
 
     /** Finds a matching Coke Kiln recipe for {@code itemId} (exact match before tags). */
@@ -392,7 +393,7 @@ public final class ThermalProcessRegistry {
 
     /** Registers an addon fluid Electrolyzer recipe. */
     public static void registerElectrolyzer(ElectrolyzerRecipe recipe) {
-        ADDON_ELECTROLYZER.add(Objects.requireNonNull(recipe, "recipe"));
+        ExtensionRegistration.append(ADDON_ELECTROLYZER, Objects.requireNonNull(recipe, "recipe"));
     }
 
     /**
@@ -434,7 +435,8 @@ public final class ThermalProcessRegistry {
 
     /** Registers an addon Classic Electrolyzer recipe. */
     public static void registerClassicElectrolyzer(ClassicElectrolyzerRecipe recipe) {
-        ADDON_CLASSIC_ELECTROLYZER.add(Objects.requireNonNull(recipe, "recipe"));
+        ExtensionRegistration.append(
+                ADDON_CLASSIC_ELECTROLYZER, Objects.requireNonNull(recipe, "recipe"));
     }
 
     /** Finds a matching Classic Electrolyzer recipe for the given mode and input item ID. */
@@ -473,9 +475,9 @@ public final class ThermalProcessRegistry {
         }
         String trimmed = itemId.trim();
         if (!ADDON_AMPLIFIERS.containsKey(trimmed)) {
-            ADDON_AMPLIFIER_ORDER.add(trimmed);
+            ExtensionRegistration.append(ADDON_AMPLIFIER_ORDER, trimmed);
         }
-        ADDON_AMPLIFIERS.put(trimmed, value);
+        ExtensionRegistration.put(ADDON_AMPLIFIERS, trimmed, value);
     }
 
     /**

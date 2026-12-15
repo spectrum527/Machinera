@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 90,
   "title": "Diamond Drill",
-  "summary": "electric pickaxe and shovel with diamond harvest level, 16.0 mining speed, 120,000 FE capacity, and 320 FE per operation.",
+  "summary": "Electric pickaxe and shovel with diamond harvest level, 16.0 mining speed, 120,000 FE capacity, and 320 FE per operation.",
   "icon": "mhera:diamond_drill",
   "tags": [
     "diamond drill",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:diamond_drill> upgrades the §<link;mhera:drill#overview;Mining Drill> with diamond tips, raising harvest level to diamond and doubling mining speed to 16.0 while remaining chargeable in storage blocks."
+          "text": "The §<item;mhera:diamond_drill> upgrades the §<link;mhera:drill#overview;Mining Drill> with diamond tips, raising its harvest level to diamond and doubling mining speed to 16.0 while remaining chargeable in standard storage blocks."
         },
         {
           "type": "table",
@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "Breaks 375 blocks on its internal 120,000 FE buffer; pair with a §<link;mhera:batpack#overview;BatPack> or §<link;mhera:advanced_batpack#overview;Advanced BatPack> for longer trips.",
-            "Harvests obsidian and upgrades into the §<link;mhera:iridium_drill#overview;Iridium Drill>."
+            "Breaks 375 blocks on its internal 120,000 FE charge; wear a §<link;mhera:batpack#overview;BatPack> or §<link;mhera:advanced_batpack#overview;Advanced BatPack> on longer mining trips.",
+            "Harvests obsidian and deep ore veins, and upgrades into the §<link;mhera:iridium_drill#overview;Iridium Drill>."
           ]
         }
       ]

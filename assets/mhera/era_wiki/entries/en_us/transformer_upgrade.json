@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 20,
   "title": "I/O Upgrade",
-  "summary": "Each upgrade multiplies supported input, output or charging rates by four. Up to four take effect.",
+  "summary": "Multiplies supported input, output, or charging transfer rates by 4 per upgrade; up to 4 upgrades take effect.",
   "icon": "mhera:transformer_upgrade",
   "tags": [
     "FE",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each upgrade multiplies supported input, output or charging rates by four. Up to four take effect."
+          "text": "In supported machines and generators, each I/O Upgrade multiplies the FE transfer limit of supported input, output, or charging and discharging slots by 4. Up to 4 upgrades take effect (up to ×256). The table below shows the Macerator input limit as an example."
         },
         {
           "type": "table",
@@ -59,7 +59,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The upgrade leaves generation, storage, cable limits and processing speed unchanged. Charging slots and grid output share the generator’s allowance."
+          "text": "I/O Upgrades do not increase power generation, internal energy storage, cable limits, or processing speed. A generator's charging slot and grid output share the same output allowance."
         },
         {
           "type": "recipe",

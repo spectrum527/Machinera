@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 130,
   "title": "Personal Safe",
-  "summary": "Owner-locked 54-slot portable security chest that blocks unauthorized players, mining, wrenches, and all pipe or hopper extraction.",
+  "summary": "Owner-locked 54-slot portable safe that blocks unauthorized players from opening, mining, wrenching, or extracting items with pipes or hoppers, and keeps its contents when picked up.",
   "icon": "mhera:personal_chest",
   "tags": [
     "personal safe",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:personal_chest> is a 54-slot (6x9) owner-locked storage block for multiplayer servers. Placing it binds the safe to your player UUID: other players cannot open its menu, mine it (destroy progress stays at 0), or remove it with a wrench."
+          "text": "The §<item;mhera:personal_chest> is a 54-slot (6x9) owner-locked storage chest for keeping valuables and nuclear materials safe on multiplayer servers. Placing it locks the safe to the player who placed it; other players cannot open its menu, mine it (destroy progress stays at 0), or remove it with a wrench."
         },
         {
           "type": "table",
@@ -36,15 +36,15 @@
             ],
             [
               "Access control",
-              "Locked to the placing player's UUID"
+              "Locked to the player who placed it; only the owner can open, mine, or wrench it"
             ],
             [
               "Automation isolation",
-              "Blocks all hoppers, pipes, and item handlers"
+              "Blocks all hoppers, item pipes, and other external item automation to prevent theft"
             ],
             [
               "Portability",
-              "Retains both stored items and owner binding when picked up by its owner"
+              "Keeps both stored items and owner binding when picked up by its owner"
             ]
           ]
         },
@@ -57,13 +57,13 @@
     },
     {
       "id": "usage",
-      "title": "Shop stock note",
+      "title": "Usage note",
       "blocks": [
         {
           "type": "callout",
           "style": "info",
           "title": "Vending machine stock containers",
-          "text": "Because the Personal Safe blocks all automated item access to prevent theft, a §<link;mhera:trade_o_mat#overview;Trade-O-Mat> or §<link;mhera:energy_o_mat#overview;Energy-O-Mat> cannot pull goods from it. Back vending machines with a standard Storage Box or chest enclosed inside §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
+          "text": "Because the Personal Safe blocks all external item automation to prevent theft, a §<link;mhera:trade_o_mat#overview;Trade-O-Mat> or §<link;mhera:energy_o_mat#overview;Energy-O-Mat> cannot draw stock from it. Back vending machines with a standard Storage Box or chest enclosed inside §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
         }
       ]
     }

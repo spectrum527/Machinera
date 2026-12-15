@@ -30,7 +30,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -100,7 +100,7 @@
         {
           "type": "bullets",
           "items": [
-            "Crushed copper, iron, gold, tin, and silver each yield 1 purified crushed ore, 2 tiny piles of the matching dust, and 1 §<item;mhera:stone_dust>.",
+            "Crushed copper, iron, gold, tin, and silver each yield 1 purified crushed ore, 2 tiny piles of the matching dust, and 1 §<item;mhera:stone_dust> (9 tiny dusts compress into 1 full dust, raising yield to about 2.44 ingots per raw ore).",
             "§<item;mhera:crushed_lead> yields 3 §<item;mhera:small_sulfur_dust> alongside §<item;mhera:purified_lead>, while §<item;mhera:crushed_uranium> yields §<item;mhera:purified_uranium> and 2 §<item;mhera:small_lead_dust> (giving 2 extra §<item;mhera:uranium_238> when centrifuged).",
             "Supply water through fluid pipes, with a §<link;mhera:fluid_pulling_upgrade#overview;Fluid Pulling Upgrade> from an adjacent §<link;mhera:pump#overview;Pump> or tank, or via water buckets and cells in the container slot. Gravel can also be washed into §<item;mhera:stone_dust>."
           ]

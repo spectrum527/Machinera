@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 200,
   "title": "转子(钢)",
-  "summary": "效率系数 120% 的动能转子，安全风速上限 90 MCW，常规寿命 172,800 秒（约 48.0 小时）。",
+  "summary": "效率系数 120%、安全风速上限 90 MCW 的钢质动能转子，常规寿命 172,800 秒（约 48.0 小时），适用于风力与水力机组。",
   "icon": "mhera:steel_rotor",
   "tags": [
     "转子(钢)",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:steel_rotor>由 4 片§<item;mhera:steel_rotor_blade>围绕中心轴组装而成，安装于动能发生机转子槽内将自然风力或水流转化为机械动能（KU）。环境风速不超过安全上限（90 MCW）时每秒损耗 1 点耐久；环境风速超限时每秒损耗 4 点耐久。"
+          "text": "§<item;mhera:steel_rotor>由 4 片§<item;mhera:steel_rotor_blade>与 1 根§<item;mhera:steel_shaft>组装而成，风力扫掠直径扩大至 9 格、水力扫掠直径为 6 格，效率系数提升至 120%，且风力与水力动能发生机通用。环境风速在 90 MCW 以下时每秒消耗 1 点耐久，超限时每秒消耗 4 点。"
         },
         {
           "type": "table",
@@ -46,11 +46,11 @@
             ],
             [
               "安全风速上限",
-              "90 MCW（超限触发 4 倍磨损）"
+              "90 MCW（超限 4 倍磨损）"
             ],
             [
               "适用机组",
-              "风力与水力动能发生机通用"
+              "风力与水力动能发生机"
             ]
           ]
         },
@@ -80,7 +80,7 @@
         {
           "type": "recipe",
           "item": "mhera:steel_rotor_blade",
-          "title": "扇叶合成配方"
+          "title": "钢扇叶合成配方"
         },
         {
           "type": "recipe",

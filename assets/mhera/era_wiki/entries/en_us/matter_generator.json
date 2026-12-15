@@ -3,7 +3,7 @@
   "category": "uu_machines",
   "order": 10,
   "title": "Matter Fabricator",
-  "summary": "UU-Matter synthesis machines (fluid and solid variants) requiring 4,000,000 FE per unit, or 666,667 FE when amplified with Scrap.",
+  "summary": "UU-Matter synthesis machines in liquid and solid variants, requiring 4,000,000 FE per unit or 666,667 FE when amplified with Scrap.",
   "icon": "mhera:matter_generator",
   "tags": [
     "matter fabricator",
@@ -23,20 +23,20 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:matter_generator> and its solid-output counterparts (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) are synthesis machines with a 4,000,000 FE internal buffer. Each unit converts 4,000,000 FE of unamplified energy into §<item;mhera:uu_matter>."
+          "text": "The §<item;mhera:matter_generator> and its solid-output variants (§<item;mhera:mass_fabricator> and §<item;mhera:classic_mass_fabricator>) convert FE directly into §<item;mhera:uu_matter>. All three models have a 4,000,000 FE internal buffer and require 4,000,000 FE of unamplified power per unit of UU-Matter."
         },
         {
           "type": "table",
           "headers": [
             "Machine variant",
             "Output per 4,000,000 FE",
-            "Storage and downstream use"
+            "Output and downstream use"
           ],
           "rows": [
             [
               "Matter Fabricator (mhera:matter_generator)",
               "1 mB liquid UU-Matter",
-              "16,000 mB outlet tank (auto-pushes up to 1,000 mB/t out front face) for the Replicator"
+              "16,000 mB output tank that auto-pushes up to 1,000 mB/t out the front face to the Replicator"
             ],
             [
               "Mass Fabricator (mhera:mass_fabricator)",
@@ -46,7 +46,7 @@
             [
               "Classic Mass Fabricator (mhera:classic_mass_fabricator)",
               "1 solid UU-Matter item",
-              "Shapeless conversion of Matter Fabricator with identical stats"
+              "Same stats as the Mass Fabricator, crafted via shapeless conversion from the Matter Fabricator"
             ]
           ]
         },
@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each amplified FE contributes five additional FE of progress. Full amplification requires at least 666,667 FE per unit of UU-Matter. Progress cannot be extracted as power."
+          "text": "Each amplified FE adds 5 FE of extra progress, lowering the minimum cost per unit of UU-Matter to 666,667 FE under full amplification. Accumulated progress cannot be extracted back as FE."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 90,
   "title": "热冷却液",
-  "summary": "流体模式核反应堆排出的 1,200 K 载热流体，在流体热交换机每 mB 释放 10 HU 并还原为冷态冷却液。",
+  "summary": "流体模式核反应堆排出的 1,200 K 载热流体，在流体热交换机中每 mB 释放 10 HU 并还原为冷态冷却液。",
   "icon": "mhera:hot_coolant_cell",
   "tags": [
     "热冷却液",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "冷却液在流体模式核反应堆压力容器内吸收核裂变热量后排出的 1,200 K 高温载热流体。"
+          "text": "热冷却液是 1,200 K 的高温载热流体，由冷态冷却液在流体模式核反应堆压力容器内吸收核裂变热量后排出。"
         },
         {
           "type": "paragraph",
-          "text": "导入§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>后，每 1 mB 热冷却液可释放 10 HU 热量并重新还原为 1 mB 冷态§<link;mhera:coolant#overview;冷却液>回流堆芯，释放的热量驱动蒸汽锅炉或斯特林机组发电。"
+          "text": "将其导入§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>后，每 1 mB 热冷却液可释放 10 HU 热量并重新冷却为 1 mB §<link;mhera:coolant#overview;冷却液>回流堆芯，释放出的热量可驱动蒸汽机或斯特林机组发电。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:hot_coolant_cell>、§<item;mhera:hot_coolant_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "1,200 K / 3,000"
             ],
             [

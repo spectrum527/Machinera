@@ -1,5 +1,6 @@
 package com.machinera.mhera.power;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -108,16 +109,21 @@ public final class RotorRegistry {
      * Registers an addon kinetic rotor specification and returns its assigned positive network ID.
      * Re-registering the same item ID updates its specification while preserving its network ID.
      */
-    public static int register(RotorSpec spec) {
+    public static synchronized int register(RotorSpec spec) {
         Objects.requireNonNull(spec, "spec");
         String id = spec.itemId();
         Integer builtinId = BUILTIN_NET_IDS.get(id);
         if (builtinId != null) {
             throw new IllegalArgumentException("Cannot override built-in rotor: " + id);
         }
-        int netId = ADDON_NET_IDS.computeIfAbsent(id, ignored -> NEXT_NET_ID.getAndIncrement());
-        ADDON_BY_ITEM.put(id, spec);
-        ADDON_BY_NET_ID.put(netId, spec);
+        Integer existing = ADDON_NET_IDS.get(id);
+        int netId = existing != null ? existing : NEXT_NET_ID.getAndIncrement();
+        if (existing == null) {
+            ExtensionRegistration.onFailure(() -> NEXT_NET_ID.compareAndSet(netId + 1, netId));
+            ExtensionRegistration.put(ADDON_NET_IDS, id, netId);
+        }
+        ExtensionRegistration.put(ADDON_BY_ITEM, id, spec);
+        ExtensionRegistration.put(ADDON_BY_NET_ID, netId, spec);
         return netId;
     }
 
@@ -151,6 +157,14 @@ public final class RotorRegistry {
             return builtin;
         }
         return ADDON_NET_IDS.getOrDefault(key, 0);
+    }
+
+    /**
+     * Resolves an update on this side. Only built-in numeric IDs are stable across installations.
+     */
+    public static int resolveVisual(String itemId, int legacyId) {
+        if (itemId != null && !itemId.isEmpty()) return networkId(itemId);
+        return BUILTIN_BY_NET_ID.containsKey(legacyId) ? legacyId : 0;
     }
 
     /** Whether the given item ID is a registered wind/water rotor. */

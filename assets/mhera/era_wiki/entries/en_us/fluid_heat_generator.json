@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_heat_generator> burns liquid or gaseous fuels in a 10,000 mB tank to supply Heat Units (HU) out its front heat port. Fuel is drained at 1 mB/t only on ticks when an adjacent machine actually draws HU, so idle periods spend zero fuel."
+          "text": "The §<item;mhera:fluid_heat_generator> burns liquid or gaseous fuels from a 10,000 mB tank to supply Heat Units (HU) out its front heat port. Fuel is consumed at 1 mB/t only on ticks when an adjacent machine draws HU, spending no fuel while idle."
         },
         {
           "type": "table",
@@ -36,25 +36,25 @@
           ],
           "rows": [
             [
-              "Biogas",
+              "Biogas (mhera:biogas)",
               "1 mB/t",
               "40 HU/t",
               "40,000 HU"
             ],
             [
-              "Creosote",
+              "Creosote (mhera:creosote)",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
             ],
             [
-              "Lava",
+              "Lava (minecraft:lava)",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
             ],
             [
-              "Pahoehoe Lava",
+              "Pahoehoe Lava (mhera:pahoehoe_lava)",
               "1 mB/t",
               "20 HU/t",
               "20,000 HU"
@@ -75,8 +75,8 @@
         {
           "type": "bullets",
           "items": [
-            "Accepts fuel via pipes, right-clicked buckets or cells, or its internal container input and return slots.",
-            "Drawing any positive HU during a tick consumes that tick's 1 mB of fuel, so pair it with consumers like a §<link;mhera:fermenter#overview;Fermenter>, §<link;mhera:blast_furnace#overview;Blast Furnace>, or §<link;mhera:steam_generator#overview;Steam Boiler> that accept the full 20 or 40 HU/t."
+            "Fill the 10,000 mB tank through fluid pipes, by right-clicking with buckets or cells, or through the internal container input and return slots.",
+            "Drawing any positive HU during a tick (even 1 HU) consumes that tick's 1 mB of fuel, so fuel efficiency is highest when paired with consumers such as a §<link;mhera:fermenter#overview;Fermenter>, §<link;mhera:blast_furnace#overview;Blast Furnace>, or §<link;mhera:steam_generator#overview;Steam Boiler> that use the full 20 or 40 HU/t."
           ]
         }
       ]

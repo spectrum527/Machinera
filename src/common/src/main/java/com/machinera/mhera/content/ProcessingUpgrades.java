@@ -1,14 +1,23 @@
 package com.machinera.mhera.content;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.ToIntFunction;
 
 /** Processing speed, capacity and FE throughput after fitting the four upgrade slots. */
-public record ProcessingUpgrades(int overclockers, int transformers, int storage) {
+public record ProcessingUpgrades(
+        int overclockers, int transformers, int storage, Map<String, Integer> modifierCounts) {
+    /** Creates an installation containing only built-in Machinera equivalents. */
+    public ProcessingUpgrades(int overclockers, int transformers, int storage) {
+        this(overclockers, transformers, storage, Map.of());
+    }
+
     /** An empty upgrade inventory. */
     public static final ProcessingUpgrades NONE = new ProcessingUpgrades(0, 0, 0);
 
     /** Bounds upgrade counts to the capacity of four full item stacks. */
     public ProcessingUpgrades {
+        modifierCounts = Map.copyOf(modifierCounts);
         overclockers = clamp(overclockers, 256);
         transformers = clamp(transformers, Math.min(4, 256 - overclockers));
         storage = clamp(storage, 256 - overclockers - transformers);
@@ -19,20 +28,27 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
         int overclockers = total.applyAsInt(UpgradeIds.OVERCLOCKER);
         int transformers = total.applyAsInt(UpgradeIds.TRANSFORMER);
         int storage = total.applyAsInt(UpgradeIds.ENERGY_STORAGE);
+        Map<String, Integer> modifiers = null;
         for (var spec : UpgradeRegistry.all()) {
-            if (spec.overclockerEquivalent() == 0
+            if (spec.modifier() == null
+                    && spec.overclockerEquivalent() == 0
                     && spec.transformerEquivalent() == 0
                     && spec.storageEquivalent() == 0) {
                 continue;
             }
             int installed = Math.max(0, total.applyAsInt(spec.itemId()));
             if (installed > 0) {
+                if (spec.modifier() != null) {
+                    if (modifiers == null) modifiers = new LinkedHashMap<>();
+                    modifiers.put(spec.itemId(), installed);
+                }
                 overclockers = saturatedAdd(overclockers, installed, spec.overclockerEquivalent());
                 transformers = saturatedAdd(transformers, installed, spec.transformerEquivalent());
                 storage = saturatedAdd(storage, installed, spec.storageEquivalent());
             }
         }
-        return new ProcessingUpgrades(overclockers, transformers, storage);
+        return new ProcessingUpgrades(
+                overclockers, transformers, storage, modifiers == null ? Map.of() : modifiers);
     }
 
     private static int saturatedAdd(int current, int count, int weight) {
@@ -107,6 +123,16 @@ public record ProcessingUpgrades(int overclockers, int transformers, int storage
         Stats base = stats(baseDuration, baseEnergy, reserve, tier);
         if (!base.operable()) return base;
         return UpgradeRegistry.applyModifiers(base, total, baseDuration, baseEnergy, reserve, tier);
+    }
+
+    /**
+     * Applies the modifier counts captured by {@link #count}, without keeping the host inventory
+     * alive.
+     */
+    public Stats installedStats(int baseDuration, int baseEnergy, int reserve, int tier) {
+        if (modifierCounts.isEmpty()) return stats(baseDuration, baseEnergy, reserve, tier);
+        return stats(
+                baseDuration, baseEnergy, reserve, tier, id -> modifierCounts.getOrDefault(id, 0));
     }
 
     /** Convert paid progress from an old operating length to a new operating length. */

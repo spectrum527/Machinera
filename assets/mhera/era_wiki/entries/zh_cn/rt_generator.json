@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 80,
   "title": "放射性同位素温差发电机",
-  "summary": "装入 1 至 6 枚同位素靶丸，分别产生 4、8、16、32、64、128 FE/t。",
+  "summary": "装入 1 至 6 枚同位素靶丸的发电设备，可输出 4 至 128 FE/t。",
   "icon": "mhera:rt_generator",
   "tags": [
     "rt_generator",
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "装入 1 至 6 枚同位素靶丸，分别产生 4、8、16、32、64、128 FE/t。"
+          "text": "放射性同位素温差发电机可装入 1 至 6 枚同位素靶丸，按数量依次输出 4、8、16、32、64 和 128 FE/t。"
         },
         {
           "type": "paragraph",
-          "text": "缓存 80,000 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 80,000 FE 电力缓存同时向充电槽和电网供电，两者共用 128 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },

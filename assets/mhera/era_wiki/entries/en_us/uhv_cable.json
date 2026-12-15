@@ -3,7 +3,7 @@
   "category": "cables",
   "order": 80,
   "title": "Ultra High Voltage Cable",
-  "summary": "Each segment carries up to 131,072 FE/t. Three fully loaded tier IV splitters use 122,880 FE/t, leaving 8,192 FE/t for other loads.",
+  "summary": "Fully insulated trunk cable carrying up to 131,072 FE/t per segment; three fully loaded tier IV splitters use 122,880 FE/t, leaving 8,192 FE/t.",
   "icon": "mhera:uhv_cable",
   "tags": [
     "uhv_cable",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Three fully loaded tier IV splitters use 122,880 FE/t, leaving 8,192 FE/t for other loads."
+          "text": "Ultra High Voltage Cable is fully insulated and carries up to 131,072 FE/t per segment. Three fully loaded tier IV splitters draw 122,880 FE/t, still leaving 8,192 FE/t of headroom for other loads."
         },
         {
           "type": "table",
@@ -32,11 +32,11 @@
           ],
           "rows": [
             [
-              "Combined flow",
+              "Combined flow limit",
               "131,072 FE/t"
             ],
             [
-              "Dye",
+              "Dyeing",
               "All 16 colors"
             ],
             [
@@ -51,11 +51,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Traffic in both directions shares one limit. Excess FE stays at the source. Rejected and simulated transfers add no flow."
+          "text": "Traffic in both directions counts toward the same segment limit, and any excess FE stays at the source. Idle lines, simulated queries, and rejected transfers do not count as flow."
         },
         {
           "type": "paragraph",
-          "text": "Different colors cannot connect directly. Uncolored cable connects to all colors. Black is a separate color. Use a blank painter to clear the dye."
+          "text": "Cables of different colors do not connect directly, while uncolored cable connects to any color. Black counts as its own color, and an uncolored Painter clears the dye from a cable."
         }
       ]
     },
@@ -65,7 +65,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill the top and bottom rows with Glass Fibre Cable. Put an Iridium Shard between two Carbon Plates in the middle row to craft six cables."
+          "text": "Place 3 Glass Fibre Cables across both the top and bottom rows of a crafting grid, and put an Iridium Shard between two Carbon Plates in the middle row to craft 6 cables."
         },
         {
           "type": "recipe",
@@ -74,7 +74,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Click an end in energy mode with a Configurator to disconnect or reconnect it. An ordinary Detector Cable or Splitter Cable limits that route to 32,768 FE/t."
+          "text": "Click a cable face with a Configurator in energy mode to disconnect or reconnect that side individually. Placing a standard Detector Cable or Splitter Cable in a high-speed trunk caps that route at 32,768 FE/t."
         }
       ]
     }

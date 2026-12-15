@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 90,
   "title": "Hot Coolant",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "1,200 K thermal carrier fluid discharged from fluid-mode Nuclear Reactors, releasing 10 HU per mB in a Liquid Heat Exchanger before returning to Coolant.",
   "icon": "mhera:hot_coolant_cell",
   "tags": [
     "hot coolant",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "1,200 K thermal carrier fluid discharged when Coolant absorbs fission heat inside a fluid-mode Nuclear Reactor."
+          "text": "Hot Coolant is a 1,200 K thermal carrier fluid produced when Coolant absorbs fission heat inside a fluid-mode Nuclear Reactor pressure vessel."
         },
         {
           "type": "paragraph",
-          "text": "Routed into a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, where each 1 mB releases 10 HU and cools back into 1 mB of §<link;mhera:coolant#overview;Coolant> for closed-loop recirculation."
+          "text": "Piping it into a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger> releases 10 HU per 1 mB and cools it back into 1 mB of §<link;mhera:coolant#overview;Coolant> for closed-loop recirculation. The released heat can drive Steam Boilers or Stirling generators."
         },
         {
           "type": "table",

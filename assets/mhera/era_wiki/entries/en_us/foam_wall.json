@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 170,
   "title": "Construction Foam and colored walls",
-  "summary": "Fast-curing structural walls (hardness 2.0, blast resistance 12.0) sprayed as wet Construction Foam, hardened with sand or time, and painted in 16 colors.",
+  "summary": "16-color structural walls (hardness 2.0, blast resistance 12.0) formed when wet Construction Foam cures naturally or with sand; supports repainting and camouflage.",
   "icon": "mhera:white_wall",
   "tags": [
     "construction foam wall",
@@ -37,7 +37,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Spraying liquid foam into air or plain scaffolds with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> places walk-through wet §<item;mhera:foam>. Wet foam cures over random ticks (1/3 chance per random tick) or hardens on click when right-clicked with sand, forming §<item;mhera:white_wall>."
+          "text": "Spraying liquid foam into air or plain scaffolds with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> places walk-through wet §<item;mhera:foam> with no collision box. Wet foam hardens into §<item;mhera:white_wall> on random ticks (1/3 chance per random tick), or cures immediately when right-clicked with sand, consuming 1 sand."
         },
         {
           "type": "table",
@@ -48,7 +48,7 @@
           "rows": [
             [
               "Wet block",
-              "§<item;mhera:foam> (no collision; hardens randomly or when clicked with sand)"
+              "§<item;mhera:foam> (no collision; 1/3 chance per random tick to harden, or instant when right-clicked with sand)"
             ],
             [
               "Cured wall stats",
@@ -56,7 +56,7 @@
             ],
             [
               "Customization",
-              "Repaint into 16 colors with a §<link;mhera:painter#overview;Painter> or disguise with an §<link;mhera:obscurator#overview;Obscurator>"
+              "Repaint into 16 colors with a §<link;mhera:painter#overview;Painter> or disguise into 24 block appearances with an §<link;mhera:obscurator#overview;Obscurator>"
             ]
           ]
         },

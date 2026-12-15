@@ -3,7 +3,7 @@
   "category": "reactor_blocks",
   "order": 60,
   "title": "Reactor redstone port",
-  "summary": "Pressure vessel block that relays external redstone activation signals to a fluid-mode nuclear reactor.",
+  "summary": "Pressure vessel block that passes external redstone signals into a fluid-mode nuclear reactor.",
   "icon": "mhera:reactor_redstone_port",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:reactor_redstone_port> replaces any §<item;mhera:reactor_vessel> block in a 5x5x5 fluid reactor shell. Because the reactor core sits two blocks inside the outer containment wall, powering any redstone port on the shell activates the core without routing redstone dust into the interior cavity."
+          "text": "The §<item;mhera:reactor_redstone_port> replaces any §<item;mhera:reactor_vessel> block in a 5x5x5 fluid reactor shell. Because the reactor sits two blocks inside the outer wall, placing a redstone port on the shell lets you control fission from outside without routing redstone into the interior cavity."
         },
         {
           "type": "table",
@@ -34,15 +34,15 @@
           "rows": [
             [
               "Placement",
-              "Any boundary block of the 5x5x5 pressure vessel"
+              "Any block position on the 5x5x5 pressure vessel shell"
             ],
             [
-              "Activation logic",
-              "OR-summed across all redstone ports on the shell and direct core neighbors"
+              "Activation rule",
+              "Starts the reactor whenever any redstone port on the shell, the core itself, or an attached chamber receives a redstone signal"
             ],
             [
               "Shutoff timing",
-              "Removing redstone power halts fission on the next 20-tick reactor cycle"
+              "Removing all redstone signals halts fission on the next 20-tick reactor cycle"
             ]
           ]
         },

@@ -38,7 +38,7 @@ public final class OreWikiProvider implements EraWikiProvider {
                 String summary =
                         zh
                                 ? "粉碎矿、纯净粉碎矿和金属粉均可烧炼为§<item;" + ingot + ">。"
-                                : "Smelt crushed ore, purified crushed ore or dust into §<item;"
+                                : "Crushed ore, purified crushed ore, or dust smelts into §<item;"
                                         + ingot
                                         + ">.";
                 String path =
@@ -46,11 +46,11 @@ public final class OreWikiProvider implements EraWikiProvider {
                                 ? "每份原矿或粗矿可在§<link;mhera:macerator#overview;打粉机>中得到 2 份粉碎矿。"
                                         + "每份粉碎矿在§<link;mhera:ore_washing_plant#overview;洗矿机>中消耗 100 mB 水，产出 1 份纯净粉碎矿、2 小撮金属粉和 1 份石粉。"
                                         + "用§<link;mhera:centrifuge#overview;热能离心机>处理纯净粉碎矿，每 9 小撮金属粉再用§<link;mhera:compressor#overview;压缩机>压成 1 份金属粉。"
-                                        + "按默认配方，9 份原料可得 22 份主金属粉，耗水 1,800 mB、耗电 2,335,200 FE，另计预热和保温。"
-                                : "The §<link;mhera:macerator#overview;Macerator> yields two crushed ores per ore block or raw metal. "
-                                        + "The §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> consumes 100 mB of water per crushed ore and yields one purified ore, two tiny piles and one stone dust. "
-                                        + "Process the purified ore in the §<link;mhera:centrifuge#overview;Thermal Centrifuge>. Combine nine tiny piles in the §<link;mhera:compressor#overview;Compressor>. "
-                                        + "The default chain turns nine raw metals into 22 dusts using 1,800 mB of water and 2,335,200 FE before heating costs.";
+                                        + "按默认配方，9 份原料可产出 22 份主金属粉，共耗水 1,800 mB、耗电 2,335,200 FE（不含预热与保温耗能）。"
+                                : "A §<link;mhera:macerator#overview;Macerator> turns each ore block or raw metal into two crushed ores. "
+                                        + "Washing each crushed ore in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> takes 100 mB of water and produces one purified ore, two tiny piles, and one stone dust. "
+                                        + "Purified ore then goes into a §<link;mhera:centrifuge#overview;Thermal Centrifuge>, and nine tiny piles compress into one full dust in a §<link;mhera:compressor#overview;Compressor>. "
+                                        + "Under the default chain, nine raw metals yield 22 dusts for 1,800 mB of water and 2,335,200 FE before heating costs.";
                 builder.addEntry(
                         new WikiEntry(
                                 "mhera",

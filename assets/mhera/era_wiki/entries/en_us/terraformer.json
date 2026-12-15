@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:terraformer> is a terrain-modification device with a 240,000 FE buffer. With a programmed Terraformer Blueprint (TFBP) in slot 0, it checks surface columns every 4 ticks across a 25x25 horizontal area (radius 12) within 8 blocks vertically of the machine, spending 320 FE per modified block."
+          "text": "The §<item;mhera:terraformer> is a terrain-modification machine with a 240,000 FE buffer. With a programmed Terraformer Blueprint (TFBP) in its blueprint slot, it checks surface columns every 4 ticks across a 25x25 horizontal area (radius 12) within 8 blocks vertically of the machine, spending 320 FE per modified block."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 240,000 FE buffer"
+              "Uses FE, with a 240,000 FE buffer"
             ],
             [
               "Operating cadence and cost",
@@ -44,7 +44,7 @@
             ],
             [
               "Inventory slots",
-              "Blueprint slot (0) and rightmost battery slot (8)"
+              "1 blueprint slot and 1 battery discharge slot"
             ]
           ]
         },
@@ -68,7 +68,7 @@
           "rows": [
             [
               "TFBP - Flatification",
-              "Levels soil, sand, gravel, stone, and cobblestone toward Y = machineY - 1 by clearing higher blocks and filling lower columns with dirt"
+              "Levels soil, sand, gravel, stone, and cobblestone to one block below the machine by clearing higher blocks and filling lower spots with dirt"
             ],
             [
               "TFBP - Chilling",

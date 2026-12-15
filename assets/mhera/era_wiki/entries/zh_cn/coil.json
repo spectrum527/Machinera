@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 50,
   "title": "线圈",
-  "summary": "以 8 根铜质导线缠绕铁锭制成的电磁绕组，用于组装电动马达与分流合流器，也用于金属成型机和热能离心机。",
+  "summary": "用 8 根未绝缘铜质导线缠绕 1 枚铁锭制成的铜线圈，用于制造电动马达、分流合流器与金属成型机，也可装入电力加热机发热。",
   "icon": "mhera:coil",
   "tags": [
     "线圈",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:coil>将 8 根未绝缘的§<item;mhera:copper_cable>围绕 1 枚铁锭绕制而成，是机电转换、电磁加热与分流合流器的基础绕组。"
+          "text": "§<item;mhera:coil>由 8 根未绝缘的§<item;mhera:copper_cable>围绕 1 枚铁锭合成，用于组装电动马达与分流合流器，也用于制造金属成型机和热能离心机，并可直接装入电力加热机作为发热电阻元件。"
         },
         {
           "type": "table",
@@ -34,12 +34,12 @@
               "mhera:coil"
             ],
             [
-              "核心原料",
-              "铜质导线 ×8 与铁锭 ×1"
+              "合成原料",
+              "铜质导线 ×8、铁锭 ×1"
             ],
             [
               "主要用途",
-              "§<item;mhera:electric_motor>与§<link;mhera:lv_transformer#overview;一级分流合流器>；§<link;mhera:metal_former#overview;金属成型机>与§<link;mhera:electric_heat_generator#overview;电力加热机>（每个提供 2 Ω 串联发热电阻）"
+              "合成§<item;mhera:electric_motor>、§<link;mhera:lv_transformer#overview;一级分流合流器>与§<link;mhera:metal_former#overview;金属成型机>；装入§<link;mhera:electric_heat_generator#overview;电力加热机>时每个提供 2 Ω 串联发热电阻"
             ]
           ]
         },

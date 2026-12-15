@@ -100,6 +100,7 @@ public final class PowerNode extends PowerSaveBase
     private int windObstructions;
     private boolean linked;
     private long lastTick = Long.MIN_VALUE;
+    private long displayUntil = Long.MIN_VALUE;
     private double remaining;
 
     /** Creates the machine state for this physical block. */
@@ -223,6 +224,11 @@ public final class PowerNode extends PowerSaveBase
             if (kind == PowerKind.MAGNETIZER && magneticStirTick >= now - 1) {
                 active = true;
             }
+            // Keep a single sale, teleport or injection visible for one short animation cycle.
+            if (active && kind != PowerKind.MAGNETIZER) displayUntil = now + 8;
+            active |= now < displayUntil;
+        } else if (kind == PowerKind.CREATIVE_GENERATOR) {
+            active = now < displayUntil;
         } else if (kind != PowerKind.REACTOR_CHAMBER) {
             double generated = generate(level, now, first);
             if (generated > 0 && kind != PowerKind.WATER_GENERATOR && energy < capacity()) {
@@ -680,7 +686,11 @@ public final class PowerNode extends PowerSaveBase
     @Override
     public double draw(double eu) {
         if (eu <= 0) return 0;
-        if (kind == PowerKind.CREATIVE_GENERATOR) return eu;
+        if (kind == PowerKind.CREATIVE_GENERATOR) {
+            // Simulated extractions only query offer(). Only a committed draw lights the panel.
+            if (getLevel() instanceof ServerLevel level) displayUntil = level.getGameTime() + 9;
+            return eu;
+        }
         if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel level) {
             var core = controller(level);
             return core == null ? 0 : core.draw(eu);

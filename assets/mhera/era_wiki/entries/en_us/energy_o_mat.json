@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 150,
   "title": "Energy-O-Mat",
-  "summary": "Automated FE vending terminal that accepts item payments into an adjacent chest and charges customer gear in 4,000, 20,000, or 40,000 FE increments.",
+  "summary": "Automated FE vending terminal that sends item payments into an adjacent chest and charges customer gear in 4,000, 20,000, or 40,000 FE increments.",
   "icon": "mhera:energy_o_mat",
   "tags": [
     "energy-o-mat",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:energy_o_mat> is an owner-locked commercial charging station rated up to Tier 4, capable of charging through batteries, tools, and armor (including Lapotron Crystals and QuantumSuit pieces). It draws FE from the grid or its internal discharge slot only up to the paid credit owed to a customer."
+          "text": "The §<item;mhera:energy_o_mat> is an owner-locked commercial charging station that connects to an FE grid and charges batteries, electric tools, and armor (including Lapotron Crystals and QuantumSuit pieces). It draws FE from the grid or its backup battery slot only to cover paid customer credit, avoiding idle draw."
         },
         {
           "type": "table",
@@ -31,16 +31,20 @@
           ],
           "rows": [
             [
-              "Internal buffer",
-              "40,000 FE (accepts grid FE only while paid credit is active)"
+              "Charging interface",
+              "Connects to FE grids; charges batteries, tools, and armor"
             ],
             [
-              "Selectable sale amounts",
-              "4,000 FE, 20,000 FE, or 40,000 FE per trade"
+              "Internal buffer",
+              "40,000 FE (draws grid FE only while paid credit is active)"
+            ],
+            [
+              "Sale amounts",
+              "Owner can switch among 4,000 FE, 20,000 FE, and 40,000 FE per trade"
             ],
             [
               "Inventory slots",
-              "Price template (0), Customer Pay (2), Customer Charge item (3), Owner Discharge battery (4)"
+              "1 price template slot, 1 customer payment slot, 1 charging slot, and 1 owner backup discharge slot"
             ]
           ]
         },
@@ -51,7 +55,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Paid credit is separate from stored power. Credit falls only by the FE delivered to the customer’s item."
+          "text": "Paid credit is tracked separately from stored power, and credit decreases only by the FE actually delivered to the customer's item."
         }
       ]
     },
@@ -62,8 +66,8 @@
         {
           "type": "bullets",
           "items": [
-            "Owner setup: connect an FE cable (or place a backup battery in slot 4), place an adjacent chest or Storage Box to receive payments, set the item price in slot 0, and cycle the sale amount among 1,000, 5,000, and 40,000 FE.",
-            "Customer flow: place a chargeable item in slot 3 and insert payment in slot 2. Once payment transfers into the adjacent container, the purchased FE credit charges the item in slot 3 before another payment is consumed."
+            "To set up a shop, connect an FE cable (or put a backup battery in the discharge slot), place an adjacent chest or Storage Box for payments, put the price item (such as Industrial Credits or ores) in the price template slot, and set the sale amount to 4,000, 20,000, or 40,000 FE.",
+            "Customers place a chargeable battery, tool, or armor piece in the charging slot and insert payment in the payment slot. Once payment moves into the adjacent container, the purchased FE credit charges the item before another payment is taken."
           ]
         }
       ]

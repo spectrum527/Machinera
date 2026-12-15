@@ -15,6 +15,89 @@ import org.junit.jupiter.api.Test;
 
 /** Unit and packaged-JAR contract tests for the Chemical Reaction Pool and its 4 upgrades. */
 class ChemicalReactionPoolTest {
+    private ChemicalPoolLogic.MatchResult matchItems(
+            List<ChemicalReactionRecipe.ItemIngredient> ingredients,
+            List<ItemView> input,
+            int yield,
+            List<ItemView> output,
+            int maxStack) {
+        var recipe =
+                new ChemicalReactionRecipe(
+                        "test:batch",
+                        List.of(),
+                        ingredients,
+                        List.of(),
+                        List.of(
+                                new ChemicalReactionRecipe.ItemOutput(
+                                        "minecraft:ender_pearl", yield)),
+                        10,
+                        4);
+        return ChemicalPoolLogic.match(
+                recipe,
+                2,
+                4,
+                List.of(),
+                List.of(),
+                input,
+                output,
+                String::equals,
+                (slot, tag) -> tag.equals("test:fruit") || (tag.equals("test:red") && slot == 0),
+                (slot, id) -> maxStack);
+    }
+
+    @Test
+    void overlappingTagsDoNotConsumeAnExactIngredientsOnlySlot() {
+        var apple = new ChemicalReactionRecipe.ItemIngredient("minecraft:apple", 1);
+        var red = new ChemicalReactionRecipe.ItemIngredient("#test:red", 1);
+        var fruit = new ChemicalReactionRecipe.ItemIngredient("#test:fruit", 3);
+        var inputs =
+                List.of(
+                        new ItemView("minecraft:apple", 2, 64),
+                        new ItemView("minecraft:melon_slice", 2, 64));
+        var out = List.of(new ItemView("", 0, 64));
+        for (var needs :
+                List.of(
+                        List.of(fruit, apple),
+                        List.of(apple, fruit),
+                        List.of(fruit, red),
+                        List.of(red, fruit))) {
+            var match = matchItems(needs, inputs, 1, out, 16);
+            assertTrue(match.ready());
+            assertEquals(
+                    List.of(
+                            new ChemicalPoolLogic.ItemDebit(0, 2),
+                            new ChemicalPoolLogic.ItemDebit(1, 2)),
+                    match.itemDebits());
+        }
+        assertFalse(matchItems(List.of(fruit, fruit), inputs, 1, out, 16).inputsSatisfied());
+    }
+
+    @Test
+    void outputPlanHonorsNewStackLimitsAndRejectsIncompatibleStacks() {
+        var inputs = List.of(new ItemView("minecraft:apple", 1, 64));
+        var needs = List.of(new ChemicalReactionRecipe.ItemIngredient("minecraft:apple", 1));
+        var empty = new ItemView("", 0, 64);
+        var blocked = matchItems(needs, inputs, 32, List.of(empty), 16);
+        assertTrue(blocked.inputsSatisfied());
+        assertFalse(blocked.ready());
+        assertTrue(blocked.itemCredits().isEmpty());
+        var split = matchItems(needs, inputs, 32, List.of(empty, empty), 16);
+        assertTrue(split.ready());
+        assertEquals(
+                List.of(16, 16),
+                split.itemCredits().stream().map(ChemicalPoolLogic.ItemCredit::count).toList());
+        assertFalse(matchItems(needs, inputs, 2, List.of(empty), 1).ready());
+        assertFalse(
+                matchItems(
+                                needs,
+                                inputs,
+                                1,
+                                List.of(new ItemView("minecraft:ender_pearl", 1, 16)),
+                                0)
+                        .ready());
+        assertFalse(matchItems(needs, inputs, 9, List.of(new ItemView("", 0, 8)), 16).ready());
+    }
+
     @Test
     void builtinCatalogContainsAllThirtyFiveRecipesWithExactRatiosAndHeatTiers() {
         var all = ChemicalReactionRecipes.builtin();
@@ -483,11 +566,13 @@ class ChemicalReactionPoolTest {
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_front.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_front_active.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_top.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_top_active.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_bottom.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/chemical_reaction_pool_side.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_front_active.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_top.png",
+                        "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_top_active.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_bottom.png",
                         "assets/mhera/textures/blocks/machine/processing/basic/heated_chemical_reaction_pool_side.png",
                         "assets/mhera/textures/items/crop/organic_toxic_powder.png",
@@ -576,7 +661,9 @@ class ChemicalReactionPoolTest {
                         var img = ImageIO.read(stream);
                         assertNotNull(img, target + ": unreadable " + tex);
                         assertEquals(16, img.getWidth(), target + ": " + tex);
-                        assertEquals(16, img.getHeight(), target + ": " + tex);
+                        boolean animated = tex.endsWith("_active.png");
+                        assertEquals(animated ? 8 * 16 : 16, img.getHeight(), target + ": " + tex);
+                        assertEquals(animated, jar.getJarEntry(tex + ".mcmeta") != null, tex);
                     }
                 }
                 for (String guiTex : List.of("guichemicalpool.png", "guiheatedchemicalpool.png")) {

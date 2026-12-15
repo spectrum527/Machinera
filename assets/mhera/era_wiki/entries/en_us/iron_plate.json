@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 70,
   "title": "Iron processing, plates, and casings",
-  "summary": "Iron ore multiplication chain (yielding Tiny Pile of Gold Dust in the Thermal Centrifuge) along with plates, dense plates, and item casings.",
+  "summary": "Iron ore processing chain yielding extra Tiny Piles of Iron and Gold Dust, plus Blast Furnace steelmaking and iron plates, dense plates, and casings.",
   "icon": "mhera:iron_plate",
   "tags": [
     "iron plate",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Macerating vanilla Iron Ore or Raw Iron yields two Crushed Iron Ore, which can be washed and centrifuged for extra metal yield plus Tiny Pile of Gold Dust before rolling into plates, dense plates, and casings for Basic Machine Casings, empty Fuel Rods, Iron Fences, Industrial Credits, and Blast Furnace steelmaking."
+          "text": "Vanilla Iron Ore and Raw Iron macerate into two §<item;mhera:crushed_iron>. Washing and centrifuging the ore raises iron recovery and adds a Tiny Pile of Gold Dust byproduct. Ingots form into plates, dense plates, and casings for Basic Machine Casings, empty Fuel Rods, Iron Fences, and Industrial Credits, while crushed ore, purified ore, and Iron Dust can also feed the Blast Furnace."
         },
         {
           "type": "table",

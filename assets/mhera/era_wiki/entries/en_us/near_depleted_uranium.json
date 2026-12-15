@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 80,
   "title": "Near-depleted and re-enriched uranium",
-  "summary": "Uranium breeding intermediates connecting Refined Uranium, Depleted Isotope Cells, and fresh Uranium Fuel Rods.",
+  "summary": "Uranium breeding intermediates linking Refined Uranium, Depleted Isotope Cells, and fresh Uranium Fuel Rods.",
   "icon": "mhera:re_enriched_uranium",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:near_depleted_uranium> is crafted from one §<item;mhera:uranium_ingot> surrounded by eight §<item;mhera:empty_cell> items. Combining it shapelessly with Coal Dust produces a §<link;mhera:depleted_isotope_fuel_rod#overview;Depleted Isotope Cell>, which absorbs 10,000 weighted neutron points inside an active reactor to become §<item;mhera:re_enriched_uranium>."
+          "text": "§<item;mhera:near_depleted_uranium> is crafted from one §<item;mhera:uranium_ingot> surrounded by eight §<item;mhera:empty_cell> items, yielding 1 per craft. Combining it shapelessly with Coal Dust makes a §<link;mhera:depleted_isotope_fuel_rod#overview;Depleted Isotope Cell>, which absorbs 10,000 weighted neutron points inside an active reactor to turn in place into §<item;mhera:re_enriched_uranium>."
         },
         {
           "type": "table",
@@ -36,13 +36,13 @@
           "rows": [
             [
               "Near-depleted Uranium",
-              "300 ticks (15 s), amplifier 100",
-              "Crafted from 1x Refined Uranium + 8x Empty Cell; combines with Coal Dust to make a Depleted Isotope Cell"
+              "300 game ticks (15 seconds), strength 100",
+              "Crafted from 1 Refined Uranium and 8 empty cells; combines with Coal Dust to make a Depleted Isotope Cell"
             ],
             [
               "Re-Enriched Uranium",
-              "600 ticks (30 s), amplifier 100",
-              "Bred from a Depleted Isotope Cell; combines with Coal Dust to make Fuel Rod (Uranium), or crafts a Classic Nuke"
+              "600 game ticks (30 seconds), strength 100",
+              "Converted from a Depleted Isotope Cell at 10,000 progress; combines with Coal Dust to make Fuel Rod (Uranium) or crafts a Classic Nuke"
             ]
           ]
         },

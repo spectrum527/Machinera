@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 110,
   "title": "Nuke",
-  "summary": "Heavy nuclear demolition charge with a 15-second fuse, governed by server enable and explosion-power caps.",
+  "summary": "Heavy nuclear explosive block with a 15-second fuse, controlled by server enable and explosion-power settings.",
   "icon": "mhera:nuke",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Machinera registers both the configurable §<item;mhera:nuke> and the pre-fueled Classic Nuke. Both prime on a neighbor redstone signal with a 300-tick (15-second) fuse and respect the server settings protection/enableNuke (default true) and protection/nukeExplosionPowerLimit (default 60.0)."
+          "text": "Machinera includes both the loadable §<item;mhera:nuke> and the pre-fueled Classic Nuke. Both activate on a neighbor redstone signal, detonate after a 300-game-tick (15-second) fuse, and follow the server settings protection/enableNuke (default true) and protection/nukeExplosionPowerLimit (default 60.0)."
         },
         {
           "type": "table",
@@ -35,23 +35,23 @@
           "rows": [
             [
               "Fuse length",
-              "300 ticks (15 seconds)",
-              "300 ticks (15 seconds)"
+              "300 game ticks (15 seconds)",
+              "300 game ticks (15 seconds)"
             ],
             [
-              "Inner core (slot 0)",
-              "Uranium, Plutonium, or MOX items (+2.0 power per item)",
+              "Center charge slot (1 slot)",
+              "Accepts Uranium, Plutonium, or MOX items (+2.0 power each)",
               "None required"
             ],
             [
-              "Outer primer (slots 1 to 8)",
-              "At least 1 TNT or Industrial TNT (+1.0 power per item)",
+              "Outer primer slots (8 slots)",
+              "Requires at least 1 vanilla TNT or Industrial TNT (+1.0 power each)",
               "None required"
             ],
             [
               "Explosion power",
-              "min(limit, 4.0 + outerCount + 2.0 * innerCount)",
-              "Fixed at server limit (default 60.0)"
+              "4.0 + outer count + 2.0 * center count (capped at server limit)",
+              "Fixed at the server limit (default 60.0)"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 100,
   "title": "Heat exchanger",
-  "summary": "Bidirectional heat balancer with 2,500 heat capacity, transferring up to 12 heat per side and 4 heat with the hull.",
+  "summary": "General-purpose heat balancer with 2,500 heat capacity, transferring up to 12 heat per side and 4 heat with the hull.",
   "icon": "mhera:heat_exchanger",
   "tags": [
     "nuclear",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heat_exchanger> equalizes relative heat percentages across neighboring components and the reactor hull without dissipating heat itself. Each cycle it balances up to 12 heat with each orthogonal heat-storing neighbor and up to 4 heat with the reactor hull."
+          "text": "The §<item;mhera:heat_exchanger> moves heat across a reactor grid without venting any heat itself, holding up to 2,500 heat. Every cycle it compares heat-to-capacity percentages and transfers heat in either direction, balancing up to 12 heat with each orthogonal heat-storing neighbor first and up to 4 heat with the reactor hull afterward."
         },
         {
           "type": "table",
@@ -33,7 +33,7 @@
           "rows": [
             [
               "Heat capacity",
-              "2,500"
+              "2,500 heat"
             ],
             [
               "Neighbor transfer cap",
@@ -45,10 +45,10 @@
             ],
             [
               "Balancing rule",
-              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+              "Equalizes heat-to-capacity percentage in either direction; melts if capacity is exceeded"
             ],
             [
-              "Excluded parts",
+              "Excluded components",
               "Does not exchange heat with RSH-Condensators or LZH-Condensators"
             ]
           ]

@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_assembly_bench> is a template fabricator paired with solid §<item;mhera:uu_matter> from a Mass Fabricator. Instead of scanning items into a Pattern Storage, slot 0 holds 1 reusable sample item (never consumed) while slot 1 consumes solid UU-Matter at 16 FE/t over 160 ticks (8.0 seconds, 2,560 FE per batch)."
+          "text": "The §<item;mhera:uu_assembly_bench> is a template fabricator that runs on solid §<item;mhera:uu_matter> from a Mass Fabricator without scanning items into a Pattern Storage. Place 1 reusable sample item in the template slot (never consumed) and feed solid UU-Matter into the input slot; the machine runs at 16 FE/t for 160 ticks (8.0 seconds, 2,560 FE per batch) to produce matching materials."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "FE connection",
-              "FE"
+              "Power input",
+              "Accepts standard FE power"
             ],
             [
               "Base consumption and time",
@@ -44,11 +44,11 @@
             ],
             [
               "Automation protection",
-              "Hoppers and pipes only feed slot 1 (UU-Matter) and never touch slot 0 (template)"
+              "Hoppers and pipes only feed the UU-Matter input slot and never overwrite or extract the template slot"
             ],
             [
               "Inventory slots",
-              "1 template, 1 UU-Matter input, 1 output, 4 upgrade"
+              "1 template slot, 1 UU-Matter input slot, 1 output slot, and 4 upgrade slots"
             ]
           ]
         },
@@ -115,7 +115,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Once you obtain a single sample for slot 0, the UU Assembly Bench requires 7 solid UU-Matter per §<item;mhera:iridium_ore> and 9 per diamond, whereas the liquid §<link;mhera:replicator#overview;Replicator> spends 120 mB and 40 mB respectively."
+          "text": "Once you have a single sample for the template slot, the UU Assembly Bench takes 7 solid UU-Matter per §<item;mhera:iridium_ore> (about 1/17 of the liquid cost) and 9 per diamond, whereas the liquid §<link;mhera:replicator#overview;Replicator> spends 120 mB and 40 mB respectively."
         }
       ]
     }

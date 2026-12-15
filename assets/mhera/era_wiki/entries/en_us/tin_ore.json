@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 10,
   "title": "Tin ore and metallurgy",
-  "summary": "Foundational industrial metal generating from Y=-24 to 64, processed into ingots, plates, casings, cells, bronze, and iodine.",
+  "summary": "Basic industrial metal generating from Y=-24 to 64, processed into ingots, plates, casings, fluid cells, batteries, bronze, and Iodine.",
   "icon": "mhera:tin_ore",
   "tags": [
     "tin ore",
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_ore> and §<item;mhera:deepslate_tin_ore> generate across Overworld biomes between Y=-24 and Y=64 (12 veins per chunk, size 8, stone pickaxe or higher) and drop §<item;mhera:raw_tin>. Tin supplies batteries, fluid cells, tin cans, cables, and bronze."
+          "text": "§<item;mhera:tin_ore> and §<item;mhera:deepslate_tin_ore> generate evenly across the Overworld from Y=-24 to Y=64 (12 veins per chunk, size 8) and drop §<item;mhera:raw_tin> when mined with a stone pickaxe or better. Tin supplies batteries, fluid cells, tin cans, cables, and Bronze Dust."
         },
         {
           "type": "table",
@@ -61,8 +61,8 @@
             ],
             [
               "Iodine route",
-              "Hydrate Tin Dust into §<item;mhera:hydrated_tin_dust>, then Extractor",
-              "1x §<item;mhera:iodine>"
+              "Hydrate Tin Dust into §<item;mhera:hydrated_tin_dust>, then process in Extractor",
+              "1x §<item;mhera:iodine> (anti-radiation material)"
             ],
             [
               "Dense plate",

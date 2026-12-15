@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "Stirling Kinetic Generator",
-  "summary": "Converts 6 HU and 1 mB of water into 13 KU and 1 mB of hot water, at most once per tick.",
+  "summary": "Converts 6 HU and 1 mB of water into 12 KU and 1 mB of hot water, at most once per tick.",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -18,15 +18,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Heat, motion and water",
+      "title": "Heat, motion, and water",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Converts 6 HU and 1 mB of water into 13 KU and 1 mB of hot water, at most once per tick."
+          "text": "The Stirling Kinetic Generator converts 6 HU and 1 mB of water into 12 KU and 1 mB of hot water per cycle, running at most once per tick."
         },
         {
           "type": "paragraph",
-          "text": "Connect a heat source at the back and a §<link;mhera:kinetic_generator#overview;Kinetic Generator> at the front. Drain §<link;mhera:hot_water#overview;Hot Water> below. Heat intake stops without water, room for hot water, or demand for 13 KU."
+          "text": "Place a heat source against the back face, connect a §<link;mhera:kinetic_generator#overview;Kinetic Generator> at the front, and drain §<link;mhera:hot_water#overview;Hot Water> from the bottom. Heat intake pauses if water runs out, hot water has no room to drain, or the downstream machine cannot accept 12 KU."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "type": "paragraph",
-          "text": "With ten heater coils, 1,000 cycles yield 13,000 FE. Heating costs 12,600 FE and pumping a full bucket costs 160 FE, leaving 240 FE and a bucket of hot water."
+          "text": "When heated by an Electric Heater fitted with ten coils, 1,000 cycles generate 12,000 FE through a Kinetic Generator. Heating costs 12,600 FE and pumping a full bucket of water costs 160 FE, for a net cost of 760 FE to produce one bucket of hot water."
         }
       ]
     }

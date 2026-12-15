@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fermenter> converts §<link;mhera:biomass#overview;Biomass> into §<link;mhera:biogas#overview;Biogas> using Heat Units (HU) drawn through its front heat port instead of FE. Finished Biogas is automatically pushed out the opposite rear face."
+          "text": "The §<item;mhera:fermenter> converts §<link;mhera:biomass#overview;Biomass> into §<link;mhera:biogas#overview;Biogas> using Heat Units (HU) drawn through its front heat port (up to 100 HU/t) and needs no FE power. Finished Biogas pushes automatically out the opposite rear face."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Batch conversion",
-              "Every 800 HU converts 20 mB Biomass into 400 mB Biogas (1:20 expansion)"
+              "Every 800 HU converts 20 mB of Biomass into 400 mB of Biogas (1:20 expansion)"
             ],
             [
               "Max heat intake",
-              "Up to 100 HU/t on front face (up to 50 mB/t Biogas at 100 HU/t)"
+              "Up to 100 HU/t on the front face (1 batch every 8 ticks at full heat, equal to 50 mB/t of Biogas)"
             ],
             [
               "Fertilizer byproduct",
-              "Produces 1 §<item;mhera:fertilizer> every 25 batches (500 mB Biomass)"
+              "Produces 1 §<item;mhera:fertilizer> every 25 batches (500 mB of Biomass)"
             ],
             [
               "Tanks and slots",
-              "2,000 mB Biomass inlet, 10,000 mB Biogas outlet (400 mB/t out rear), 1 Fertilizer slot"
+              "2,000 mB Biomass inlet tank, 10,000 mB Biogas outlet tank (pushes up to 400 mB/t out the rear), 1 Fertilizer output slot"
             ]
           ]
         }
@@ -64,9 +64,9 @@
         {
           "type": "bullets",
           "items": [
-            "A single 400 mB batch of Biogas yields 25,600 FE in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> or 16,000 HU in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, far exceeding the 800 HU spent to ferment it.",
-            "Keep the §<item;mhera:fertilizer> output slot clear with a hopper or pipe; the 25th batch pauses if the slot is full.",
-            "When Advera is installed, the Fermenter also processes Organic Mana: every 1,000 HU converts 100 mB Organic Mana into 400 mB Biogas, yielding 1 §<item;mhera:fertilizer> every 4 batches."
+            "One 400 mB batch of Biogas (from 20 mB of Biomass and 800 HU) yields 25,600 FE in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> or 16,000 HU in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>, far exceeding the heat spent fermenting it.",
+            "Keep the §<item;mhera:fertilizer> output slot clear with a hopper or pipe; the machine pauses if the slot is full when the 25th batch completes.",
+            "When Advera is installed, the Fermenter also processes Organic Mana: every 1,000 HU turns 100 mB of Organic Mana into 400 mB of Biogas, yielding 1 §<item;mhera:fertilizer> every 4 batches."
           ]
         }
       ]

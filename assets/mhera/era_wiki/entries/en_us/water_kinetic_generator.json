@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:water_kinetic_generator> generates steady Kinetic Units (KU) out its front shaft when fitted with a Bronze, Iron, Steel, or Carbon rotor (Wood rotors are not accepted) whose swept disk is submerged in water. It incrementally traces loaded water to verify connection to a natural sea-level surface body spanning at least 64 columns and 16 blocks across."
+          "text": "The §<item;mhera:water_kinetic_generator> outputs steady Kinetic Units (KU) through its front shaft when fitted with a Bronze, Iron, Steel, or Carbon rotor (Wood rotors are not accepted) and placed with its swept disk submerged in water. It checks loaded water blocks to confirm connection to a natural sea-level water body covering at least 64 columns and spanning at least 16 blocks across, then outputs a fixed tier rate based on biome."
         },
         {
           "type": "table",
@@ -39,17 +39,17 @@
               "4 FE/t"
             ],
             [
-              "Natural River or Frozen River",
+              "Natural River or Frozen River (at least 64 columns and 16 blocks across)",
               "150 KU/t",
               "150 FE/t"
             ],
             [
-              "Natural Ocean (all shallow variants)",
+              "Natural Ocean (Ocean, Cold, Frozen, Lukewarm, and Warm shallow variants)",
               "300 KU/t",
               "300 FE/t"
             ],
             [
-              "Natural Deep Ocean (all deep variants)",
+              "Natural Deep Ocean (Deep, Deep Cold, Deep Frozen, and Deep Lukewarm variants)",
               "400 KU/t",
               "400 FE/t"
             ]
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "Submerged disk diameters are 4 blocks for Bronze and Iron rotors, 6 blocks for Steel, and 8 blocks for Carbon. Every block in the disk must hold water with an empty collision shape and cannot overlap another Water Turbine's disk.",
-            "Can be oriented in any of the 6 directions, including vertically. All valid rotors produce the full biome KU/t and wear at a constant 1 durability per second, giving Carbon rotors 168 hours of continuous operation."
+            "Submerged swept disk diameters are more compact than in wind turbines: 4 blocks for Bronze and Iron rotors, 6 blocks for Steel, and 8 blocks for Carbon. Every block in the disk must contain water with no collision box and cannot overlap another Water Turbine's disk.",
+            "The turbine can face any of the six directions, including straight up or down. All accepted rotor materials produce the same biome KU/t and lose 1 durability per second, so higher-tier rotors last longer, with Carbon rotors running continuously for 168 hours."
           ]
         }
       ]

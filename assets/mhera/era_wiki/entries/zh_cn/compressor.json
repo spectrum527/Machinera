@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:compressor>是压制成型设备，基础功耗 8 FE/t，单次耗时 300 刻（15.0 秒）。它是合成§<item;mhera:alloy>与§<item;mhera:carbon_plate>等中后期结构件的必经工位，也用于将 9 份小撮金属粉合并为完整粉末。"
+          "text": "§<item;mhera:compressor>用于压制各类工业材料，基础功耗 8 FE/t，单次耗时 300 刻（15.0 秒）。中后期常用的§<item;mhera:alloy>、§<item;mhera:carbon_plate>和§<item;mhera:energy_crystal>，以及致密金属板与§<item;mhera:air_cell>都需要用它压制；它还能把 9 份小撮金属粉合并为 1 份完整粉末。"
         },
         {
           "type": "table",
@@ -89,9 +89,9 @@
         {
           "type": "bullets",
           "items": [
-            "复合材料与晶体：将§<item;mhera:mixed_metal_ingot>压为§<item;mhera:alloy>，§<item;mhera:carbon_mesh>压为§<item;mhera:carbon_plate>，9 份§<item;mhera:energium_dust>压为§<item;mhera:energy_crystal>，§<item;mhera:coal_chunk>压为§<item;mhera:industrial_diamond>。",
-            "板材与粉末整合：将 9 张普通金属板压制成致密金属板（如§<item;mhera:dense_copper_plate>），将 9 份小撮粉或 9 枚§<item;mhera:iridium_shard>合成为完整粉末或§<item;mhera:iridium_ore>。",
-            "高炉供气与联动制雪：将空§<item;mhera:fluid_cell>压制为§<item;mhera:air_cell>；输入槽留空且紧邻存有至少 1,000 mB 水的§<link;mhera:pump#overview;泵>时，压缩机会抽取 1,000 mB 水直接制成雪球。"
+            "可将§<item;mhera:mixed_metal_ingot>压为§<item;mhera:alloy>，§<item;mhera:carbon_mesh>压为§<item;mhera:carbon_plate>，9 份§<item;mhera:energium_dust>压为§<item;mhera:energy_crystal>，§<item;mhera:coal_chunk>压为§<item;mhera:industrial_diamond>。",
+            "可将 9 张普通金属板压制成致密金属板（如§<item;mhera:dense_copper_plate>），将 9 份小撮粉或 9 枚§<item;mhera:iridium_shard>合成为完整粉末或§<item;mhera:iridium_ore>。",
+            "可将空§<item;mhera:fluid_cell>压制为§<item;mhera:air_cell>供给高炉；输入槽留空，且紧邻的§<link;mhera:pump#overview;泵>在连接的输出面存有至少 1,000 mB 水时，压缩机会消耗 1,000 mB 水制成 1 个雪球。"
           ]
         }
       ]

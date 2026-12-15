@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 70,
   "title": "手摇动能发生机",
-  "summary": "玩家右键摇动曲柄每次注入 40 KU（折合 40 FE）的应急手动动能发生设备。",
+  "summary": "右键摇动曲柄即可每次产出 40 KU（折合 40 FE）的应急手动动能设备。",
   "icon": "mhera:manual_kinetic_generator",
   "tags": [
     "manual_kinetic_generator",
@@ -23,13 +23,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:manual_kinetic_generator> 是无需任何燃料的应急人力动能源。玩家对其右键交互即可摇动曲柄产生动能，并由正面轴口输出至相邻的 §<link;mhera:kinetic_generator#overview;动能发电机>。"
+          "text": "§<item;mhera:manual_kinetic_generator>无需任何燃料，适合应急启动或测试动能装置。右键交互可摇动曲柄并将产生的动能暂存在机内，随后经正面传动轴输出给相邻的§<link;mhera:kinetic_generator#overview;动能发电机>。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
@@ -42,7 +42,7 @@
             ],
             [
               "交互冷却",
-              "每次摇动间隔至少 5 游戏刻（0.25 秒）"
+              "每次摇动间隔至少 5 刻（0.25 秒）"
             ]
           ]
         }

@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 70,
   "title": "Hazmat Suit",
-  "summary": "Hazmat chest piece (64 durability) that blocks radiation, fire, magma floor, and lightning damage when worn with all four Hazmat pieces.",
+  "summary": "Hazmat chest piece (64 durability) that blocks radiation, fire, magma block, lightning, and chemical hazards when worn as a full four-piece set.",
   "icon": "mhera:hazmat_chestplate",
   "tags": [
     "hazmat suit",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:hazmat_chestplate> is the chest component of the protective Hazmat ensemble. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields the player from radioactive nuclear fuels and cancels fire, hot-floor, and lightning bolt damage."
+          "text": "The §<item;mhera:hazmat_chestplate> is the chest piece of the rubberized Hazmat set and provides no environmental immunity by itself. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields you from uranium, plutonium, and MOX radiation, cancels fire, magma block, and lightning damage, and protects against chemical sprays."
         },
         {
           "type": "table",
@@ -44,7 +44,7 @@
             ],
             [
               "Full-suit protection",
-              "Blocks nuclear radiation, fire, magma block, and lightning damage; blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and cuts Sodium Hydroxide damage to 25% without Blindness"
+              "Blocks nuclear radiation, fire, magma block, and lightning damage and extinguishes flames; blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and cuts Sodium Hydroxide damage to 25% without Blindness"
             ]
           ]
         },

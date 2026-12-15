@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 150,
   "title": "Stone, clay, and silica dusts",
-  "summary": "Mineral powders from ore washing and maceration used in Construction Foam, Crystal Memory, and chemical clay or leaching recipes.",
+  "summary": "Mineral powders from ore washing and maceration used in Construction Foam, Crystal Memory, wet clay synthesis, and slag leaching.",
   "icon": "mhera:stone_dust",
   "tags": [
     "stone dust",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:stone_dust> is produced alongside every washed ore in the §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> (or from 2 mB Water + 2 mB Lava in the Chemical Reaction Pool) and feeds Construction Foam, wet clay synthesis, and slag leaching."
+          "text": "§<item;mhera:stone_dust> is produced alongside every washed ore in an §<link;mhera:ore_washing_plant#overview;Ore Washing Plant> (and can also be synthesized from 2 mB Water and 2 mB Lava in a Chemical Reaction Pool). It feeds §<item;mhera:cf_powder>, Construction Foam slurry, wet clay synthesis, and slag leaching."
         },
         {
           "type": "table",
@@ -35,19 +35,19 @@
           "rows": [
             [
               "§<item;mhera:stone_dust>",
-              "Ore Washing byproduct; crafts CF Powder, Construction Foam slurry, wet clay, and slag leaching"
+              "1x byproduct per washed crushed ore; crafts CF Powder, Construction Foam slurry, wet clay, and slag leaching"
             ],
             [
               "§<item;mhera:clay_dust>",
-              "Macerated clay/terracotta; centrifuged for Lithium and used in CF Powder and raw Crystal Memory"
+              "Macerated clay or terracotta; centrifuged for Lithium and used in CF Powder and raw Crystal Memory"
             ],
             [
               "§<item;mhera:silicon_dioxide_dust>",
-              "Centrifuge and slag-leaching product; crafts §<item;mhera:raw_crystal_memory>"
+              "Thermal Centrifuge and slag-leaching product; crafts §<item;mhera:raw_crystal_memory>"
             ],
             [
               "§<item;mhera:netherrack_dust>",
-              "Macerated Netherrack"
+              "Macerated from Netherrack for building and specialty recipes"
             ]
           ]
         },

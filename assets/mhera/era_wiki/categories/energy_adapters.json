@@ -4,7 +4,7 @@
   "order": 25,
   "icon": "mhera:lv_transformer",
   "title": {
-    "zh_cn": "旧能源适配器迁移",
+    "zh_cn": "旧版能源适配器迁移",
     "en_us": "Legacy adapter migration"
   }
 }

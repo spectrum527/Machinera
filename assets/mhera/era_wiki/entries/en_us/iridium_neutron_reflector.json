@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 210,
   "title": "Iridium neutron reflector",
-  "summary": "Unbreakable neutron reflector that permanently adds +1 pulse to all orthogonally adjacent fuel rods.",
+  "summary": "Unbreakable neutron reflector that adds +1 power pulse and +1 heat pulse to every orthogonally adjacent fuel rod without wearing out.",
   "icon": "mhera:iridium_neutron_reflector",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from six §<item;mhera:thick_neutron_reflector> units, two Dense Copper Plates, and one §<item;mhera:iridium> plate, the §<item;mhera:iridium_neutron_reflector> never accumulates wear and runs indefinitely in unattended reactors."
+          "text": "The §<item;mhera:iridium_neutron_reflector> is immune to neutron irradiation wear, running indefinitely without replacement even when surrounded on all four sides by quad fuel rods in an unattended reactor. Crafting one takes six §<item;mhera:thick_neutron_reflector> units, two Dense Copper Plates, and one §<item;mhera:iridium>."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Effect on adjacent rods",
-              "+4 FE pulse and +1 heat pulse per orthogonal rod"
+              "+1 power pulse and +1 heat pulse per orthogonal rod"
             ],
             [
               "Durability",
@@ -42,11 +42,11 @@
             ],
             [
               "Wear per cycle",
-              "Sum of adjacent active rod cell counts (1, 2, or 4 per rod)"
+              "0 (immune to neutron wear)"
             ],
             [
               "Heat capacity",
-              "0 (does not absorb heat)"
+              "0 (does not absorb fission heat)"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 210,
   "title": "转子(碳)",
-  "summary": "效率系数 150% 的动能转子，安全风速上限 110 MCW，常规寿命 604,800 秒（约 168.0 小时）。",
+  "summary": "效率系数 150%、安全风速上限 110 MCW 的碳纤维动能转子，常规寿命 604,800 秒（约 168.0 小时），适用于风力与水力机组。",
   "icon": "mhera:carbon_rotor",
   "tags": [
     "转子(碳)",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:carbon_rotor>由 4 片§<item;mhera:carbon_rotor_blade>围绕中心轴组装而成，安装于动能发生机转子槽内将自然风力或水流转化为机械动能（KU）。环境风速不超过安全上限（110 MCW）时每秒损耗 1 点耐久；环境风速超限时每秒损耗 4 点耐久。"
+          "text": "§<item;mhera:carbon_rotor>由 4 片§<item;mhera:carbon_rotor_blade>与中心轴组装而成，是动能转子中效率最高、寿命最长的型号。它可装入风力与水力动能发生机，扫掠直径分别为 11 格和 8 格，效率系数达 150%。安全风速上限为 110 MCW，正常运转每秒消耗 1 点耐久，超风速时增至每秒 4 点。"
         },
         {
           "type": "table",
@@ -45,18 +45,18 @@
             ],
             [
               "安全风速上限",
-              "110 MCW（超限触发 4 倍磨损）"
+              "110 MCW（超限 4 倍磨损）"
             ],
             [
               "适用机组",
-              "风力与水力动能发生机通用"
+              "风力与水力动能发生机"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:carbon_rotor_blade",
-          "title": "扇叶合成配方"
+          "title": "碳扇叶合成配方"
         },
         {
           "type": "recipe",

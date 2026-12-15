@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 30,
   "title": "Silver metallurgy",
-  "summary": "Conductive precious metal recovered primarily by centrifuging Purified Crushed Gold Ore and used in Glass Fibre Cables.",
+  "summary": "Conductive precious metal recovered primarily by centrifuging Purified Crushed Gold Ore, used in Glass Fibre Cables and power splitters.",
   "icon": "mhera:silver_ingot",
   "tags": [
     "silver ingot",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Machinera does not generate standalone silver ore veins; in pure Machinera worlds, silver is recovered by processing §<item;mhera:purified_gold> in a Thermal Centrifuge to obtain §<item;mhera:small_silver_dust>, nine of which craft §<item;mhera:silver_dust> for smelting into §<item;mhera:silver_ingot>. External silver ores also process through crushed and purified stages."
+          "text": "Machinera does not generate standalone silver ore veins. In worlds without external silver ores, silver comes from processing §<item;mhera:purified_gold> in a Thermal Centrifuge to obtain §<item;mhera:small_silver_dust>; nine tiny piles craft §<item;mhera:silver_dust>, which smelts into §<item;mhera:silver_ingot>. Silver ores from other mods also work with the full crushing, washing, and centrifuging chain."
         },
         {
           "type": "table",
@@ -48,7 +48,7 @@
             [
               "Primary use",
               "Combined with Energium Dust and glass",
-              "Crafts §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable>"
+              "Crafts high-throughput §<link;mhera:glass_fibre_cable#overview;Glass Fibre Cable> and splitter parts"
             ]
           ]
         },

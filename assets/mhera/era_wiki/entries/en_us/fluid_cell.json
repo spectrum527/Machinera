@@ -20,7 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_cell> is Machinera's all-purpose 1,000 mB liquid and gas container, crafted from four §<item;mhera:tin_casing> pieces framing one Glass block. It scoops natural water and lava sources, interacts directly with machine and tank ports, and fills or drains inside canning machines."
+          "text": "The §<item;mhera:fluid_cell> is Machinera's all-purpose 1,000 mB liquid and gas container, crafted by placing four §<item;mhera:tin_casing> pieces above, below, and beside one Glass block. It scoops natural water and lava sources, right-clicks machines and tanks to transfer fluids, and fills or drains in bulk inside canning machines."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gas buckets can fill machines, tanks and fluid cells. Players and dispensers cannot pour gas onto the ground. Buckets of gases lighter than air appear upside down."
         },
         {
           "type": "table",
@@ -39,7 +43,7 @@
             ],
             [
               "Supported fluids",
-              "Water, Lava, and all Machinera and platform-compatible fluids"
+              "Water, Lava, all Machinera fluids, and compatible fluids from other mods"
             ],
             [
               "Shell recovery",
@@ -61,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "The §<item;mhera:empty_cell> accepts only Water and Lava, whereas the Universal Fluid Cell carries every industrial gas and liquid.",
-            "Cells transfer fluids into machine and tank ports and do not place source blocks onto open ground."
+            "The Basic Fluid Cell (§<item;mhera:empty_cell>) only holds Water and Lava, while the Universal Fluid Cell carries every industrial gas and liquid such as Steam, Biogas, Coolant, and UU-Matter.",
+            "Universal Fluid Cells transfer fluids through machine ports, tanks, and canning machines; they do not place source blocks onto open ground."
           ]
         }
       ]

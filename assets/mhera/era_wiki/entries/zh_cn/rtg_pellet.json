@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 70,
   "title": "放射性同位素燃料靶丸",
-  "summary": "耐久不会耗尽的致密铁封钚靶丸，驱动放射性同位素温差发电机与放射性同位素热源机持续运行。",
+  "summary": "不会损耗耐久的致密铁封钚靶丸，装入放射性同位素温差发电机或放射性同位素热源机即可持续供电或供热。",
   "icon": "mhera:rtg_pellet",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rtg_pellet> 由 6 张致密铁板（共耗铁 54 锭）包覆 3 块 §<item;mhera:plutonium> 合成。装入 §<link;mhera:rt_generator#overview;放射性同位素温差发电机> 或 §<link;mhera:rt_heat_generator#overview;放射性同位素热源机> 的 6 个独立单格槽位后，无需燃料补给或红石控制即可永久持续产出 FE 或 HU 热能。"
+          "text": "§<item;mhera:rtg_pellet>由 6 张致密铁板（共耗铁 54 锭）包覆 3 块§<item;mhera:plutonium>合成。把它逐枚装入§<link;mhera:rt_generator#overview;放射性同位素温差发电机>或§<link;mhera:rt_heat_generator#overview;放射性同位素热源机>的 6 个单格槽位后，无需补充燃料或红石控制，就会永久持续输出 FE 或 HU 热能。"
         },
         {
           "type": "table",
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "背包放射性：未防护携带时施加 40 刻（2 秒）、放大等级 90 的辐射效果。",
-            "材料全额拆解：退役的靶丸可在 5,000 热量的 §<link;mhera:centrifuge#overview;热能离心机> 中分离回 3×§<item;mhera:plutonium> 与 54×铁粉。"
+            "未穿戴防化装备携带靶丸时，会受到持续 40 游戏刻（2 秒）、强度 90 的辐射效果。",
+            "不再使用的靶丸可放进预热至 5,000 热量的§<link;mhera:centrifuge#overview;热能离心机>，全额回收 3 块§<item;mhera:plutonium>与 54 份铁粉。"
           ]
         },
         {

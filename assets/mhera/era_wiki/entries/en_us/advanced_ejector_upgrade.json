@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 50,
   "title": "Advanced ejector upgrade",
-  "summary": "Filtered item ejection upgrade with a 9-slot Allow/Deny GUI supporting damage, energy, tag, and face rules.",
+  "summary": "Filtered item ejection upgrade with a 9-slot Allow/Deny menu supporting damage, energy, tag, and face rules.",
   "icon": "mhera:advanced_ejector_upgrade",
   "tags": [
     "upgrade",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from an §<item;mhera:ejector_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_ejector_upgrade> opens a dedicated 9-slot filter configuration screen when right-clicked in the air while standing."
+          "text": "Crafted shapelessly from an §<item;mhera:ejector_upgrade>, an Advanced Circuit, and a Redstone Comparator, the §<item;mhera:advanced_ejector_upgrade> opens a 9-slot filter configuration screen when right-clicked in the air while not sneaking."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Allow / Deny button",
-              "Switches between whitelist (matching items only) and blacklist"
+              "Switches between whitelist (matching items only) and blacklist (excluding matching items)"
             ],
             [
               "Damage toggle",
@@ -51,13 +51,13 @@
             ],
             [
               "Direction button (*/D/U/N/S/W/E)",
-              "Cycles between all faces (*) and a single world face"
+              "Cycles between all six faces (*) and a single world face"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Batch size scales across 1, 4, 16, and 64 items at 1 to 4 stacked upgrades, letting multi-output machines such as the Ore Washing Plant, Thermal Centrifuge, and Chemical Reaction Pool split byproducts across different sides."
+          "text": "Stacking 1/2/3/4+ upgrades in one slot scales the per-face transfer limit to 1/4/16/64 items, letting multi-output machines such as the Ore Washing Plant, Thermal Centrifuge, and Chemical Reaction Pool split byproducts across different sides."
         },
         {
           "type": "recipe",

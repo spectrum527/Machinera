@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 110,
   "title": "工业工作台",
-  "summary": "无需通电的手工装配台，集成 3×3 留存合成网，配有锻造锤和板材切割剪刀两个独立加工位与 18 格材料抽屉。",
+  "summary": "无需通电的手工装配台，带有可保留物品的 3×3 合成网、锻造锤与板材切割剪刀两个独立工具位以及 18 格材料抽屉。",
   "icon": "mhera:industrial_workbench",
   "tags": [
     "工业工作台",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:industrial_workbench>是面向前期高频工具加工与零件拼装的无源综合工作台。关闭界面后台面与底部材料区的物品均原位保留，省去了反复在工作台摆入§<item;mhera:forge_hammer>与§<item;mhera:cutter>的繁琐步骤。"
+          "text": "§<item;mhera:industrial_workbench>是不需要通电的综合工作台，适合前期高频加工金属板材与组装零件。关闭界面后，合成网与底部材料区内的物品都会留在原位；顶部还设有两个独立的工具加工位，免去反复把§<item;mhera:forge_hammer>和§<item;mhera:cutter>摆进合成网的麻烦。"
         },
         {
           "type": "table",
@@ -35,20 +35,20 @@
               "无需通电（0 FE/t）"
             ],
             [
-              "主合成工位",
-              "9 格（3×3）持久化合成网 + 清空合成网退回背包按钮"
+              "主合成区",
+              "3×3（9 格）留存式合成网，带一键清空并退回背包的按钮"
             ],
             [
-              "顶部工具专席",
-              "左席放锻造锤与原料制板或外壳；右席放板材切割剪刀与原料剪线"
+              "顶部工具位",
+              "左侧放锻造锤与原料制板或制壳；右侧放板材切割剪刀与原料剪线"
             ],
             [
-              "底部材料暂存区",
-              "18 格（2×9）内置零件抽屉（Shift+点击优先转入抽屉）"
+              "底部材料抽屉",
+              "18 格（2×9）内置存储区，Shift+点击物品时优先转入抽屉"
             ],
             [
               "拆卸行为",
-              "非便携容器，破坏方块时内部留存物品会掉落"
+              "破坏方块时会掉落内部留存的全部物品，不能打包带走"
             ]
           ]
         },
@@ -61,13 +61,13 @@
     },
     {
       "id": "operation",
-      "title": "工具专席用法与进阶",
+      "title": "工具位用法与后续合成",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "顶部左侧工具位固定放置§<item;mhera:forge_hammer>，右侧工具位固定放置§<item;mhera:cutter>；在旁边原料格放入金属锭或金属板即可直接从对应成品格连点取出板材、外壳或裸导线，扣减耐久后的工具会自动留在原工具位。",
-            "工业工作台同时也是合成电动全自动§<link;mhera:batch_crafter#overview;批量工作台>与§<link;mhera:uu_assembly_bench#overview;UU组装台>的核心前置方块。"
+            "把§<item;mhera:forge_hammer>放在顶部左侧工具位，把§<item;mhera:cutter>放在右侧工具位，再向旁边的原料格放入金属锭或金属板，就能从对应成品格直接连点取出板材、外壳或裸导线，扣减耐久后的工具会自动留在原位。",
+            "工业工作台也是合成电动§<link;mhera:batch_crafter#overview;批量工作台>和§<link;mhera:uu_assembly_bench#overview;UU组装台>的基础材料。"
           ]
         }
       ]

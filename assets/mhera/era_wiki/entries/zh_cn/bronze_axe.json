@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 240,
   "title": "青铜斧",
-  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "summary": "用青铜锭锻造的伐木与重击斧，耐久 350 点（比原版铁斧高 40%），挖掘速度 6.0，攻击伤害 9 点。",
   "icon": "mhera:bronze_axe",
   "tags": [
     "青铜斧",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:bronze_axe>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于砍伐橡胶原木与常规木材及早期重击防身。"
+          "text": "§<item;mhera:bronze_axe>由§<item;mhera:bronze_ingot>与木棍制成，具备与原版铁斧一致的 6.0 砍伐速度和 9 点攻击伤害，耐久提升至 350 点，适合砍伐橡胶原木、常规木材及前期近战防身。"
         },
         {
           "type": "table",

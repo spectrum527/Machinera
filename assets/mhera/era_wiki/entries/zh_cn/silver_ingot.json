@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 30,
   "title": "银与伴生提纯体系",
-  "summary": "主要通过金矿热能离心伴生获取的贵金属，是合成玻璃纤维导线与分流合流器的核心导电材料。",
+  "summary": "主要通过金矿热能离心伴生获取的导电贵金属，用于合成玻璃纤维导线与分流合流器。",
   "icon": "mhera:silver_ingot",
   "tags": [
     "银锭",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "主世界不直接生成独立银矿脉；在原版生产流程中，银主要通过对§<item;mhera:purified_gold>进行热能离心获得§<item;mhera:small_silver_dust>（9 份小撮合成 1 份§<item;mhera:silver_dust>并烧炼为§<item;mhera:silver_ingot>），同时完整兼容其他模组的银矿粉碎、水洗与离心产线。"
+          "text": "机电纪元不在主世界生成独立的银矿脉。未安装其他带银矿的模组时，银主要通过将§<item;mhera:purified_gold>送入热能离心机提取§<item;mhera:small_silver_dust>获得，9 份小撮粉合成为 1 份§<item;mhera:silver_dust>后即可烧炼为§<item;mhera:silver_ingot>。其他模组的银矿同样支持粉碎、水洗与热能离心流程。"
         },
         {
           "type": "table",
@@ -38,18 +38,18 @@
           "rows": [
             [
               "金矿伴生离心",
-              "热能离心机（温度 >= 2,000）处理纯净粉碎金矿石",
+              "热能离心机（最低温度 2,000）处理纯净粉碎金矿石",
               "金粉 ×1 + §<item;mhera:small_silver_dust> ×1"
             ],
             [
               "银矿兼容产线",
-              "粉碎银矿经洗矿与离心（温度 >= 2,000）",
-              "银粉 ×1 + 小撮铅粉 ×1"
+              "热能离心机（最低温度 2,000）处理纯净粉碎银矿石",
+              "§<item;mhera:silver_dust> ×1 + 小撮铅粉 ×1"
             ],
             [
-              "核心工业用途",
+              "主要工业用途",
               "银粉或银锭配合能量水晶粉与玻璃",
-              "制造高流量§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>"
+              "合成高流量§<link;mhera:glass_fibre_cable#overview;玻璃纤维导线>及分流合流器部件"
             ]
           ]
         },

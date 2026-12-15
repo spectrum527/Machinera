@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_generator> is a fuel-free generator that produces 4 FE/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky above the block, sky darkness below 4, and no rain."
+          "text": "The §<item;mhera:solar_generator> is a fuel-free generator that produces 4 FE/t during clear daytime. It requires a dimension with sky light, an unobstructed view of the sky directly above the block, sky darkness below 4, and no rain."
         },
         {
           "type": "table",
@@ -30,10 +30,6 @@
             "Value"
           ],
           "rows": [
-            [
-              "Power",
-              "FE"
-            ],
             [
               "Generation rate",
               "4 FE/t in clear daylight"
@@ -44,13 +40,13 @@
             ],
             [
               "Outputs and slots",
-              "Outputs on all 6 faces; one item charge slot"
+              "Outputs on all six faces (usually wired from the sides or bottom to keep the top clear); 1 item charge slot"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "The 8 FE buffer supplies charging slots and the grid through a shared 128 FE/t output limit. An §<link;mhera:transformer_upgrade#overview;I/O Upgrade> increases throughput without changing generation."
+          "text": "Its 8 FE internal buffer supplies both the charging slot and the grid under a shared 128 FE/t base output limit. Installing an §<link;mhera:transformer_upgrade#overview;I/O Upgrade> raises throughput while keeping the generation rate unchanged."
         }
       ]
     },
@@ -66,7 +62,7 @@
         {
           "type": "bullets",
           "items": [
-            "Store spare daytime power for nights and rain. Eighteen generators supply 72 FE/t in clear daylight.",
+            "Store spare daytime power in storage units for nights and rain; 18 generators supply 72 FE/t together in clear daylight.",
             "When Ecolera is installed, Solar Panels can be upgraded into §<link;ecera:advanced_solar_panel#overview;Advanced Solar Panels> and higher photovoltaic tiers."
           ]
         }

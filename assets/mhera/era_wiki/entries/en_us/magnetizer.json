@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 40,
   "title": "Magnetizer",
-  "summary": "Electromagnetic field block that powers Iron Fence vertical elevators (±12 blocks) and drives wireless Magnetic Stirring for Chemical Reaction Pools.",
+  "summary": "Electromagnetic device that powers Iron Fence vertical elevators (±12 blocks) and provides wireless Magnetic Stirring for Chemical Reaction Pools 1 to 5 blocks above it.",
   "icon": "mhera:magnetizer",
   "tags": [
     "magnetizer",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:magnetizer> is a magnetic field generator with two functions: propelling metal-booted players along vertical §<item;mhera:iron_fence> shafts and wirelessly powering a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> equipped with a Magnetic Stirring Upgrade."
+          "text": "The §<item;mhera:magnetizer> is a magnetic field generator with two uses. At 8 FE/t while active, it lifts metal-booted players along vertical §<item;mhera:iron_fence> columns and wirelessly drives a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> fitted with a Magnetic Stirring Upgrade."
         },
         {
           "type": "table",
@@ -31,8 +31,8 @@
           ],
           "rows": [
             [
-              "FE connection",
-              "Accepts FE. I/O Upgrades raise the input limit."
+              "Power input",
+              "Accepts FE; I/O Upgrades increase the input limit"
             ],
             [
               "Internal buffer",
@@ -40,11 +40,11 @@
             ],
             [
               "Operating draw",
-              "8 FE/t per lifted player; flat 8 FE/t during Magnetic Stirring"
+              "8 FE/t per lifted player; flat 8 FE/t during wireless Magnetic Stirring"
             ],
             [
               "Elevator range",
-              "12 blocks above and 12 blocks below the Magnetizer"
+              "12 blocks above and below the Magnetizer, within ±1.2 blocks horizontally"
             ],
             [
               "Wireless stirring depth",
@@ -52,7 +52,7 @@
             ],
             [
               "Inventory slots",
-              "1 player footwear mirror slot, 1 discharge, 4 upgrade (Storage / I/O)"
+              "1 player footwear mirror slot, 1 battery discharge slot, and 4 upgrade slots (Energy Storage and I/O Upgrades)"
             ]
           ]
         },
@@ -70,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "Iron Fence lift: place vertical §<item;mhera:iron_fence> posts within 1.2 blocks horizontally and 12 blocks vertically of the Magnetizer. Touching the posts while wearing metal or powered boots (Iron, Chainmail, Gold, Netherite, Bronze, Static, NanoSuit, or QuantumSuit Boots; Leather and Rubber Boots do not react) lifts you upward at 8 FE/t with zero fall damage, while sneaking slows descent.",
-            "Wireless Magnetic Stirring: place a powered Magnetizer 1 to 5 blocks straight beneath a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> holding a §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade>. The Magnetizer pays a flat 8 FE/t regardless of the pool's overclocker count, and the pool consumes zero FE of its own."
+            "Build vertical §<item;mhera:iron_fence> columns within 1.2 blocks horizontally and 12 blocks above or below the Magnetizer. Touching the fence while wearing metal or powered boots (Iron, Chainmail, Gold, Netherite, Bronze, Static, NanoSuit, or QuantumSuit Boots; Leather and Rubber Boots do not work) lifts you upward at 8 FE/t with no fall damage, while sneaking slows your descent.",
+            "Place a powered Magnetizer holding at least 8 FE directly 1 to 5 blocks below a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> equipped with a §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring Upgrade> (floors or pipes in between do not block it). For ambient reactions the pool uses zero FE and the Magnetizer pays a flat 8 FE/t regardless of Overclocker Upgrades; heated reactions still require separate FE on the pool for heating."
           ]
         }
       ]

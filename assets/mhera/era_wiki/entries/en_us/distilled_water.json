@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 40,
   "title": "Distilled Water",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "Scale-free pure industrial water produced by a Solar Distiller, Condenser, or hydrogen-oxygen synthesis in a Chemical Reaction Pool.",
   "icon": "mhera:distilled_water_cell",
   "tags": [
     "distilled water",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Scale-free pure water produced in a Solar Distiller, Condenser, or Chemical Reaction Pool (200 mB Hydrogen + 100 mB Oxygen yields 200 mB Distilled Water)."
+          "text": "Distilled Water is scale-free pure water obtained from a Solar Distiller, recovered by a Condenser, or synthesized in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> from 200 mB of Hydrogen and 100 mB of Oxygen (yielding 200 mB)."
         },
         {
           "type": "paragraph",
-          "text": "Prevents calcification in the §<link;mhera:steam_generator#overview;Steam Boiler>, brews 1,000 mB of §<link;mhera:coolant#overview;Coolant> with just 1 Lapis Dust (instead of 8 with ordinary water), and feeds Heavy Water enrichment and Pahoehoe cracking."
+          "text": "Using it in a §<link;mhera:steam_generator#overview;Steam Boiler> prevents calcification (ordinary water calcifies and halts the boiler after 10,000 cycles). Mixing 1,000 mB of §<link;mhera:coolant#overview;Coolant> with Distilled Water takes only 1 Lapis Dust instead of 8 with ordinary water. It also feeds Heavy Water enrichment and Pahoehoe Lava cracking."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 90,
   "title": "Crushed and purified uranium ore",
-  "summary": "Non-radioactive ore intermediates washed in an Ore Washing Plant and centrifuged at heat 3,000 into Uranium 235 and Uranium 238.",
+  "summary": "Non-radioactive uranium refining intermediates washed in an Ore Washing Plant and centrifuged at heat 3,000 into Uranium 235 and Uranium 238.",
   "icon": "mhera:crushed_uranium",
   "tags": [
     "crushed uranium ore",
@@ -21,13 +21,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Uranium must pass through mechanical refining to separate fissile isotopes. Macerating Raw Uranium produces two §<item;mhera:crushed_uranium> (Silk-Touched Uranium Ore first macerates into 2 to 4 Raw Uranium), which wash into §<item;mhera:purified_uranium> before centrifuging into Uranium 235 and Uranium 238."
+          "text": "Ordinary furnaces cannot smelt fissile fuel from uranium; it must go through mechanical refining first. Macerating Raw Uranium yields two §<item;mhera:crushed_uranium> (Silk-Touched Uranium Ore first macerates into 2 to 4 Raw Uranium), which wash into §<item;mhera:purified_uranium> and then separate at heat 3,000 in a Thermal Centrifuge into Tiny Piles of Uranium 235 and Uranium 238."
         },
         {
           "type": "callout",
           "style": "info",
           "title": "Radiation note",
-          "text": "Crushed Uranium Ore and Purified Crushed Uranium Ore do not inflict inventory radiation and are not stored in a Containment Box. Radiation begins only after thermal centrifuging separates them into Tiny Piles of Uranium 235 and Uranium 238, so prepare a full Hazmat suit or Containment Box before removing centrifuge outputs."
+          "text": "Crushed Uranium Ore and Purified Crushed Uranium Ore do not inflict inventory radiation and are not stored in a Containment Box. Radiation starts only after thermal centrifuging separates them into Tiny Piles of Uranium 235 and Uranium 238, so equip a full Hazmat suit or carry a Containment Box before removing the outputs."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 250,
   "title": "Bronze Shovel",
-  "summary": "Bronze tool with iron-tier speed (6.0) and 350 durability (40% more uses than vanilla iron).",
+  "summary": "Bronze shovel with 6.0 digging speed and 350 durability (40% more uses than vanilla iron).",
   "icon": "mhera:bronze_shovel",
   "tags": [
     "bronze shovel",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_shovel> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches vanilla iron mining speed (6.0) and harvest level while raising durability to 350 uses for clearing soil, gravel, and clay."
+          "text": "The §<item;mhera:bronze_shovel> is crafted from §<item;mhera:bronze_ingot> and sticks. It matches an iron shovel's 6.0 digging speed while raising durability to 350 uses for clearing dirt, sand, gravel, and clay or creating dirt paths."
         },
         {
           "type": "table",

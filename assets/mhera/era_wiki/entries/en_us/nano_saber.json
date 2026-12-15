@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 130,
   "title": "Nano Saber",
-  "summary": "toggleable melee weapon holding 640,000 FE that grants +20 attack damage while active.",
+  "summary": "Toggleable melee weapon holding 640,000 FE that grants +20 attack damage while active.",
   "icon": "mhera:nano_saber",
   "tags": [
     "nano saber",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:nano_saber> is a energy weapon with a 640,000 FE buffer. Right-clicking toggles the blade on or off; while active with at least 1,600 FE stored, its main-hand attack damage modifier rises from +4 to +20 (21 total base damage)."
+          "text": "The §<item;mhera:nano_saber> is an energy melee weapon with a 640,000 FE capacity. Right-clicking toggles the blade on or off; while active with at least 1,600 FE stored, its main-hand attack damage bonus rises from +4 to +20 (21 total base damage)."
         },
         {
           "type": "table",
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "An active blade drains 256 FE every 16 ticks anywhere in the player's inventory, so turn it off between fights.",
-            "Automatically powers down when stored FE drops below the idle or strike cost."
+            "An active blade drains 256 FE every 16 ticks anywhere in your inventory, so turn it off between fights.",
+            "Powers down automatically when stored FE falls below the idle or strike cost."
           ]
         }
       ]

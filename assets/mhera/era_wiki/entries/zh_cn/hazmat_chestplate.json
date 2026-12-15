@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 70,
   "title": "防化服",
-  "summary": "防化防护服的胸部组件（耐久 64 点），集齐全部四件防化装备穿戴时免疫核辐射与火焰，并抵御岩浆块和雷击伤害。",
+  "summary": "防化套装的胸部组件（耐久 64 点），穿齐全部四件防化装备时可免疫核辐射与火焰，并抵御岩浆块和雷击，并提供化学防护。",
   "icon": "mhera:hazmat_chestplate",
   "tags": [
     "防化服",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:hazmat_chestplate>以橙色染料与橡胶等材料缝制。单件穿戴不触发环境免疫；同时穿戴§<item;mhera:hazmat_helmet>与§<item;mhera:hazmat_chestplate>，并搭配§<item;mhera:hazmat_leggings>和§<item;mhera:rubber_boots>组成全套四件防化装备时，玩家可安全手持铀、钚与 MOX 等放射性材料，同时抵御火焰与雷击伤害。"
+          "text": "§<item;mhera:hazmat_chestplate>由橙色染料与橡胶等材料缝制，单独穿戴不具备环境免疫。集齐§<item;mhera:hazmat_helmet>与§<item;mhera:hazmat_chestplate>，并搭配§<item;mhera:hazmat_leggings>和§<item;mhera:rubber_boots>全套穿戴时，既能安全处理铀、钚与 MOX 等放射性核燃料，也能免疫火焰与岩浆块，同时防护雷击和化学喷雾中的氯气。"
         },
         {
           "type": "table",
@@ -63,7 +63,7 @@
           "type": "callout",
           "style": "danger",
           "title": "缺件即失去辐射屏蔽",
-          "text": "四件防化部件只要卸下任意一件（例如将防化服替换为电池背包）或某件耐久耗尽损坏，辐射与化学防护会立即失效。"
+          "text": "四件防化部件只要卸下任意一件（例如将防化服换成电池背包），或其中一件耐久耗尽损坏，辐射与化学防护会立刻失效。"
         }
       ]
     }

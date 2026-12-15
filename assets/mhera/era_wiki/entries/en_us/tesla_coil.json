@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 70,
   "title": "Tesla Coil",
-  "summary": "Redstone-triggered defense coil that shocks living entities within 4 blocks every 20 ticks for up to 8 damage (12,800 FE).",
+  "summary": "Redstone-triggered defense coil that shocks living entities within 4 blocks every 20 ticks for up to 8 damage (4 hearts, 12,800 FE).",
   "icon": "mhera:tesla_coil",
   "tags": [
     "tesla coil",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:tesla_coil> is a perimeter defense device with a 40,000 FE internal buffer. While powered by a neighbor redstone signal and holding at least 1,600 FE, it discharges once every 20 ticks (1.0 second) into a living entity inside a 9x9x9 box (4 blocks in each axis)."
+          "text": "The §<item;mhera:tesla_coil> is a perimeter defense device with a 40,000 FE buffer. While receiving a neighbor redstone signal and holding at least 1,600 FE, it discharges once every 20 ticks (1.0 second) into one living entity inside a 9x9x9 area (4 blocks in each direction)."
         },
         {
           "type": "table",
@@ -31,11 +31,11 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Activation",
-              "Requires an active redstone signal and at least 1,600 FE"
+              "Requires an active neighbor redstone signal and at least 1,600 FE"
             ],
             [
               "Discharge interval and area",
@@ -43,7 +43,7 @@
             ],
             [
               "Damage and FE cost",
-              "1 damage per 1,600 FE stored, capped at 8 damage (4 hearts, 12,800 FE)"
+              "1 damage per 1,600 FE spent, capped at 8 damage (4 hearts, 12,800 FE)"
             ]
           ]
         },
@@ -62,7 +62,7 @@
           "type": "callout",
           "style": "danger",
           "title": "Indiscriminate target selection",
-          "text": "A Tesla Coil shocks players and passive animals as well as hostile mobs. Wire its redstone trigger to a switch outside the 4-block radius so you can disarm it before walking past."
+          "text": "A Tesla Coil shocks players and passive animals as well as hostile mobs. Wire its redstone switch outside the 4-block radius so you can turn it off before passing through or doing maintenance."
         }
       ]
     }

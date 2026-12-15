@@ -186,6 +186,24 @@ class BuildContractTest {
                     assertTrue(
                             mixinText.contains("\"minVersion\""),
                             platform.target() + ": mhera.mixins.json must declare minVersion");
+                    for (String name :
+                            List.of("ServerWorldAccessMixin", "ClientWorldAccessMixin")) {
+                        assertTrue(mixinText.contains("\"" + name + "\""));
+                        assertNotNull(
+                                jar.getJarEntry("com/machinera/mhera/mixin/" + name + ".class"));
+                    }
+                    for (String name :
+                            List.of(
+                                    "WorldMigration",
+                                    "WorldTransaction",
+                                    "LegacyRecords",
+                                    "MigrationHost",
+                                    "AnvilMigration",
+                                    "LegacyConfig")) {
+                        assertNotNull(
+                                jar.getJarEntry(
+                                        "com/machinera/mhera/migration/" + name + ".class"));
+                    }
                 }
                 String recipeDir =
                         platform.isForge() ? "data/mhera/recipes/" : "data/mhera/recipe/";
@@ -316,6 +334,87 @@ class BuildContractTest {
                     }
                 }
             }
+        }
+    }
+
+    @Test
+    void packagedMachinesAnimateOnlyTheirWorkingSurfaces() throws IOException {
+        var rows = Files.readAllLines(Path.of(requiredProperty("mhera.machineSurfaces")));
+        var directions = rows.getFirst().split("\t");
+        for (var target : platformJars()) {
+            try (var jar = new JarFile(target.path().toFile())) {
+                var checked = new HashSet<String>();
+                var idle = new HashMap<String, String[]>();
+                var fronts = new HashSet<String>();
+                for (var line : rows.subList(1, rows.size())) {
+                    var row = line.split("\t");
+                    var id = row[0];
+                    if (row[1].equals("off")) {
+                        idle.put(id, row);
+                        continue;
+                    }
+                    // Legacy adapters are absent in 4.x. Transformer 'active' selects a direction.
+                    if (id.endsWith("_energy_adapter") || id.endsWith("_transformer")) continue;
+                    String label = target.target() + " " + id;
+                    var off = idle.get(id);
+                    assertNotNull(off, label);
+                    assertFalse(row[4].equals(off[4]), label + " front has no working state");
+                    assertTrue(fronts.add(off[4]), label + " reuses another machine's face");
+                    var state = resourceText(jar, "blockstates/" + id + ".json");
+                    assertTrue(state.contains("\"mhera:block/" + id + "_active\""), label);
+                    for (var variant : List.of(off, row)) {
+                        String suffix = variant == off ? "" : "_active";
+                        String model = resourceText(jar, "models/block/" + id + suffix + ".json");
+                        for (int i = 2; i < directions.length; i++) {
+                            String sprite = variant[i];
+                            assertTrue(
+                                    model.contains(
+                                            "\"" + directions[i] + "\": \"mhera:" + sprite + "\""),
+                                    label + " " + directions[i]);
+                            String path = "textures/" + sprite + ".png";
+                            boolean animated = !sprite.equals(off[i]);
+                            assertEquals(
+                                    animated,
+                                    jar.getJarEntry("assets/mhera/" + path + ".mcmeta") != null,
+                                    label + " " + path);
+                            if (checked.add(path)) checkMachineSprite(jar, path, animated);
+                        }
+                    }
+                }
+                assertTrue(fronts.size() >= 80, target.target());
+            }
+        }
+    }
+
+    private static void checkMachineSprite(JarFile jar, String path, boolean animated)
+            throws IOException {
+        var entry = jar.getJarEntry("assets/mhera/" + path);
+        assertNotNull(entry, path);
+        try (var input = jar.getInputStream(entry)) {
+            var image = ImageIO.read(input);
+            assertNotNull(image, path);
+            assertEquals(16, image.getWidth(), path);
+            assertEquals(animated ? 128 : 16, image.getHeight(), path);
+            if (!animated) return;
+            assertTrue(
+                    resourceText(jar, path + ".mcmeta")
+                            .matches("(?s).*\\\"frametime\\\"\\s*:\\s*[1-9][0-9]*.*"),
+                    path);
+            var frames = new HashSet<Integer>();
+            for (int y = 0; y < image.getHeight(); y += 16) {
+                var pixels = image.getRGB(0, y, 16, 16, null, 0, 16);
+                assertTrue(
+                        frames.add(java.util.Arrays.hashCode(pixels)),
+                        path + " duplicate frame at " + y);
+            }
+        }
+    }
+
+    private static String resourceText(JarFile jar, String path) throws IOException {
+        var entry = jar.getJarEntry("assets/mhera/" + path);
+        assertNotNull(entry, path);
+        try (var input = jar.getInputStream(entry)) {
+            return new String(input.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
 

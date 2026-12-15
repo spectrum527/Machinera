@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 30,
   "title": "Energy storage upgrade",
-  "summary": "Adds +40,000 FE per upgrade to a machine's internal energy buffer.",
+  "summary": "Adds 40,000 FE per upgrade to a machine's internal energy storage, smoothing out high overclock demand or intermittent power.",
   "icon": "mhera:energy_storage_upgrade",
   "tags": [
     "upgrade",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an RE-Battery, two Insulated Copper Cables, an Electronic Circuit, and five Rubber Planks, each §<item;mhera:energy_storage_upgrade> adds a flat +40,000 FE to the host machine's internal energy reserve (up to +2,560,000 FE for a stack of 64)."
+          "text": "Crafted from an RE-Battery, two Insulated Copper Cables, an Electronic Circuit, and five Rubber Planks, each §<item;mhera:energy_storage_upgrade> adds a flat +40,000 FE to the host machine's internal energy capacity (up to +2,560,000 FE for a stack of 64)."
         },
         {
           "type": "table",
@@ -43,7 +43,7 @@
             ],
             [
               "Supported machines",
-              "Basic/workshop processors, Chemical Reaction Pool, Magnetizer, and RSH/LZH Injectors"
+              "Basic and workshop processors, Chemical Reaction Pool, Magnetizer, and RSH/LZH Reactor Coolant Injectors"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 80,
   "title": "Pump attachment (128 mB/t)",
-  "summary": "Fluid-pipe-only attachment that pulls up to 128 mB/t (2,560 mB/s) from an adjacent fluid source without consuming FE.",
+  "summary": "Higher-rate unpowered fluid-pipe attachment that pulls up to 128 mB/t (2,560 mB/s) from an adjacent tank or machine.",
   "icon": "mhera:pump_cover_mv",
   "tags": [
     "logistics",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from a Medium Steel Fluid Pipe, a Piston, and an Insulated Gold Cable, the §<link;mhera:pump_cover_mv#overview;Pump attachment (128 mB/t)> attaches to any open fluid pipe face. It pulls up to 128 mB/t from an adjacent tank or machine output without needing FE cables, boosting intake speed on small or medium bronze pipes."
+          "text": "The §<item;mhera:pump_cover_mv> is a higher-flow fluid pipe fitting crafted shapelessly from a Medium Steel Fluid Pipe, a Piston, and an Insulated Gold Cable. Mounted on any open face of a fluid pipe, it runs without FE and pulls up to 128 mB/t from an adjacent tank or machine output, raising intake speed on small or medium bronze pipes."
         },
         {
           "type": "table",
@@ -36,7 +36,7 @@
           "rows": [
             [
               "Compatible pipes",
-              "Bronze and Steel Fluid Pipes (requires an open, un-nozzled face)"
+              "Bronze and Steel Fluid Pipes (requires an open face without a nozzle or closed valve)"
             ],
             [
               "Extraction rate",
@@ -44,11 +44,11 @@
             ],
             [
               "One-way valve",
-              "Prevents fluid inside the pipe from draining back out through the covered face"
+              "Pulls fluid inward only and prevents fluid inside the pipe from draining back out through the covered face"
             ],
             [
               "Removal tool",
-              "Right-click with a Crowbar to remove"
+              "Right-click the covered face with a Crowbar to remove"
             ]
           ]
         },

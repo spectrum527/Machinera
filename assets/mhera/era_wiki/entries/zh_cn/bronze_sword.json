@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 270,
   "title": "青铜剑",
-  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "summary": "用青铜锭锻造的近战剑，攻击伤害 6 点，耐久 350 点（比原版铁剑高 40%）。",
   "icon": "mhera:bronze_sword",
   "tags": [
     "青铜剑",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:bronze_sword>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于过渡期近战防身武器。"
+          "text": "§<item;mhera:bronze_sword>由§<item;mhera:bronze_ingot>与木棍制成，攻击伤害（6 点）与攻速（1.6 次每秒）与原版铁剑相同，耐久提升至 350 点，适合前期近战防身。"
         },
         {
           "type": "table",

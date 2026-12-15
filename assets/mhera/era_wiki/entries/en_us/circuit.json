@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 30,
   "title": "Electronic Circuit",
-  "summary": "Foundational control board crafted from an Iron Plate, two Redstone Dust, and six Insulated Copper Cables.",
+  "summary": "Standard control board crafted from an Iron Plate, two Redstone Dust, and six Insulated Copper Cables for basic machines, tools, and upgrades.",
   "icon": "mhera:circuit",
   "tags": [
     "electronic circuit",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:circuit> is the standard control board, assembled from one §<item;mhera:iron_plate>, two Redstone Dust, and six §<item;mhera:insulated_copper_cable> items in either horizontal or vertical orientation."
+          "text": "The §<item;mhera:circuit> is Machinera's standard electronic control board, crafted from one §<item;mhera:iron_plate>, two Redstone Dust, and six §<item;mhera:insulated_copper_cable> items in either horizontal or vertical orientation."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Primary uses",
-              "Basic machines, tools, machine upgrades, and §<link;mhera:advanced_circuit#overview;Advanced Circuit>"
+              "Basic machines, electric tools, machine upgrades, and §<link;mhera:advanced_circuit#overview;Advanced Circuit>"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 130,
   "title": "Tin Can and Filled Tin Can",
-  "summary": "Extruded tin food containers filled in a Canning Machine for compact rations and QuantumSuit Helmet auto-feeding.",
+  "summary": "Extruded tin food container filled in a Canning Machine for compact rations and QuantumSuit Helmet auto-feeding, returning an empty can when eaten.",
   "icon": "mhera:tin_can",
   "tags": [
     "tin can",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A §<item;mhera:tin_can> is extruded from one §<item;mhera:tin_casing> in a §<link;mhera:metal_former#overview;Metal Former>. Sealing food with empty cans inside a §<link;mhera:canner#overview;Fluid/Solid Canning Machine> or §<link;mhera:solid_canner#overview;Solid Canning Machine> produces §<item;mhera:filled_tin_can> stacks scaled to the food's nutrition value."
+          "text": "A §<item;mhera:tin_can> is extruded from one §<item;mhera:tin_casing> in a §<link;mhera:metal_former#overview;Metal Former>. Sealing food with empty cans in a §<link;mhera:canner#overview;Fluid/Solid Canning Machine> or §<link;mhera:solid_canner#overview;Solid Canning Machine> produces §<item;mhera:filled_tin_can> items scaled to the food's nutrition value (Rotten Flesh and Poisonous Potatoes require two items per cycle)."
         },
         {
           "type": "table",
@@ -33,19 +33,19 @@
           "rows": [
             [
               "Bound items",
-              "mhera:tin_can, mhera:filled_tin_can"
+              "§<item;mhera:tin_can>, §<item;mhera:filled_tin_can>"
             ],
             [
               "Nutrition per can",
-              "Restores 1 hunger and 1.2 saturation (can still be eaten at full hunger to replenish saturation), returning an empty §<item;mhera:tin_can>"
+              "Restores 1 hunger and 1.2 saturation (can still be eaten at full hunger to top up saturation), returning an empty §<item;mhera:tin_can>"
             ],
             [
               "QuantumSuit Helmet",
-              "Automatically feeds 1 can for 4,000 FE whenever hunger drops to 16 or below"
+              "Automatically feeds 1 can for 4,000 FE whenever hunger drops to 16 or below while wearing §<link;mhera:quantum_helmet#overview;QuantumSuit Helmet>"
             ],
             [
               "Recycling",
-              "Extractor empties a filled can; Macerator grinds 2 empty cans into 1 Tin Dust"
+              "An Extractor empties a filled can back into an empty one; a Macerator grinds 2 empty cans into 1 Tin Dust"
             ]
           ]
         },

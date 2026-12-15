@@ -50,8 +50,7 @@ class ElectricHeaterPhysicsTest {
                 assertEquals(current * current * r, ratedHeat);
                 assertEquals((current * current * (r + 1)) * 2.0, ratedEu, 1e-12);
                 assertEquals(ratedEu, ElectricHeaterPhysics.euCost(coils, ratedHeat), 1e-12);
-                // Strictly below 0.5 HU/FE rules out Stirling Generator (2 FE/HU) perpetual
-                // loops.
+                // The water-cooled Stirling cycle recovers at most 2 FE per HU.
                 assertTrue(ratedHeat / ratedEu < 0.5);
             }
         }
@@ -161,14 +160,18 @@ class ElectricHeaterPhysicsTest {
             int credit = 0;
             long spent = 0;
             for (int i = 0; i < 1000; i++) {
-                var part = ElectricHeaterPhysics.supply(n, 2, 100, 0, 6, credit);
+                var part =
+                        ElectricHeaterPhysics.supply(
+                                n, 2, 100, 0, StirlingPhysics.KINETIC_HU, credit);
                 assertEquals(6, part.heatUnits());
                 credit = part.credit();
                 spent += part.feSpent();
                 assertTrue(credit >= 0 && credit < 2520);
             }
             assertEquals(6000L * (5040 + 2520 / n), spent * 2520 - credit);
-            if (n == 10) assertEquals(240, 13000 - spent - 160);
+            long recovered = 1000L * StirlingPhysics.KINETIC_KU;
+            assertTrue(recovered < spent);
+            if (n == 10) assertEquals(-760, recovered - spent - 160);
         }
         assertEquals(0, ElectricHeaterPhysics.supply(0, 0, 999, 0, 1, 0).heatUnits());
         assertEquals(0, ElectricHeaterPhysics.supply(10, 2, 2, 0, 1, 0).heatUnits());
@@ -193,6 +196,7 @@ class ElectricHeaterPhysicsTest {
                         "gui.mhera.workshop.heater_joule",
                         "gui.mhera.workshop.heater_efficiency",
                         "gui.mhera.workshop.heater_no_coils",
+                        "gui.mhera.workshop.stirling_pending",
                         "top.mhera.heat_output");
         for (String target : targets) {
             Path jarPath = Path.of(requiredProperty("mhera.target." + target + ".jar"));
@@ -220,6 +224,22 @@ class ElectricHeaterPhysicsTest {
                                             + "/electric_heat_generator.json");
                     assertTrue(wiki.contains("Q = I²Rt"), target + " " + lang + " wiki");
                     assertTrue(wiki.contains("320 HU/t"), target + " " + lang + " wiki");
+                    String entries = "assets/mhera/era_wiki/entries/" + lang + "/";
+                    String ordinary = readEntry(jar, entries + "stirling_generator.json");
+                    assertTrue(
+                            ordinary.contains("10 HU")
+                                    && ordinary.contains("17 FE")
+                                    && ordinary.contains("170 FE/t"),
+                            target + " " + lang);
+                    String kinetic = readEntry(jar, entries + "stirling_kinetic_generator.json");
+                    assertTrue(
+                            kinetic.contains("6 HU")
+                                    && kinetic.contains("12 KU")
+                                    && kinetic.contains("760 FE"),
+                            target + " " + lang);
+                    assertTrue(
+                            readEntry(jar, entries + "hot_water.json").contains("12 KU"),
+                            target + " " + lang);
                     assertTrue(wiki.contains("\"id\": \"overview\""), target + " " + lang);
                     assertTrue(wiki.contains("\"id\": \"crafting_and_use\""), target + " " + lang);
                 }

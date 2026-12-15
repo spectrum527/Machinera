@@ -200,7 +200,7 @@ public final class ElectricalTooltipCatalog {
                             "semifluid_generator" ->
                             128;
                     case "kinetic_generator" -> 2048;
-                    case "stirling_generator" -> 200;
+                    case "stirling_generator" -> StirlingPhysics.MAX_FE;
                     case "electrolyzer", "block_cutter", "replicator" -> 8192;
                     case "centrifuge" -> 12288;
                     case "uu_scanner" -> 65536;

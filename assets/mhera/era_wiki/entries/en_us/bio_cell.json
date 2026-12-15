@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 230,
   "title": "Bio Cell",
-  "summary": "Precursor cell crafted from Compressed Plants and a Universal Fluid Cell, refined in an Extractor into a Biofuel Cell.",
+  "summary": "Intermediate biomass cell crafted from Compressed Plants and a Universal Fluid Cell, refined in an Extractor into a Biofuel Cell.",
   "icon": "mhera:bio_cell",
   "tags": [
     "bio cell",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bio_cell> combines §<item;mhera:compressed_plants> with an empty §<item;mhera:fluid_cell> and refines inside an §<link;mhera:extractor#overview;Extractor> into a §<link;mhera:biofuel_cell#overview;Biofuel Cell>."
+          "text": "Craft §<item;mhera:bio_cell> shapelessly from §<item;mhera:compressed_plants> and an empty §<item;mhera:fluid_cell>. Processing it in an §<link;mhera:extractor#overview;Extractor> yields a §<link;mhera:biofuel_cell#overview;Biofuel Cell>."
         },
         {
           "type": "recipe",

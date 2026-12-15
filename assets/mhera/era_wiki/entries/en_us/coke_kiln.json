@@ -35,24 +35,24 @@
           ],
           "rows": [
             [
-              "Refractory Bricks (mhera:refractory_bricks)",
+              "Refractory Bricks",
               "23 blocks forming all remaining shell positions"
             ],
             [
-              "Coke Kiln controller (mhera:coke_kiln)",
-              "1 block at the center of any horizontal wall, facing outward"
+              "Coke Kiln controller",
+              "1 block at the center of any middle-layer side wall, facing outward"
             ],
             [
-              "Coke Kiln Hatch (mhera:coke_kiln_hatch)",
-              "1 block at top center (0, +1, 0), facing up"
+              "Coke Kiln Hatch",
+              "1 block at top center, facing up"
             ],
             [
-              "Coke Kiln Grate (mhera:coke_kiln_grate)",
-              "1 block at bottom center (0, -1, 0), facing down (10,000 mB tank)"
+              "Coke Kiln Grate",
+              "1 block at bottom center, facing down (10,000 mB tank)"
             ],
             [
-              "Interior center (0, 0, 0)",
-              "1 air block (must remain empty)"
+              "Interior center",
+              "1 air block (must remain empty, with no torches or fluids)"
             ],
             [
               "Pyrolysis cycle",
@@ -95,14 +95,14 @@
           ],
           "rows": [
             [
-              "1 Coal (minecraft:coal)",
-              "1 Coal Coke (mhera:coke)",
-              "500 mB Creosote (mhera:creosote)"
+              "1 Coal",
+              "1 Coal Coke",
+              "500 mB Creosote"
             ],
             [
-              "1 Log (#minecraft:logs)",
-              "1 Charcoal (minecraft:charcoal)",
-              "250 mB Creosote (mhera:creosote)"
+              "1 Log (any type)",
+              "1 Charcoal",
+              "250 mB Creosote"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 50,
   "title": "提取机",
-  "summary": "提纯与退罐设备，可将单份黏性树脂提取为 3 份橡胶，基础功耗 8 FE/t。",
+  "summary": "材料提取与容器回收设备，可将 1 份黏性树脂提取为 3 份橡胶，基础功耗 8 FE/t。",
   "icon": "mhera:extractor",
   "tags": [
     "提取机",
@@ -88,9 +88,9 @@
         {
           "type": "bullets",
           "items": [
-            "化工材料提取：火药提取为§<item;mhera:sulfur_dust>，下界岩或§<item;mhera:netherrack_dust>提取为§<item;mhera:small_sulfur_dust>，§<item;mhera:hydrated_tin_dust>提取为§<item;mhera:iodine>，§<item;mhera:bobs_yer_uncle_ranks_berry>提取为§<item;mhera:small_emerald_dust>。",
-            "经典燃料制备：将§<item;mhera:hydrated_coal_cell>转化为§<item;mhera:coalfuel_cell>，将§<item;mhera:bio_cell>转化为§<item;mhera:biofuel_cell>。",
-            "空容器与还原：可将§<item;mhera:air_cell>、§<item;mhera:water_cell>等满单元排空回收为§<item;mhera:fluid_cell>，将§<item;mhera:filled_tin_can>回收为§<item;mhera:tin_can>，以及将染色羊毛脱色为白色羊毛。"
+            "可将火药提取为§<item;mhera:sulfur_dust>，下界岩或§<item;mhera:netherrack_dust>提取为§<item;mhera:small_sulfur_dust>，§<item;mhera:hydrated_tin_dust>提取为§<item;mhera:iodine>，§<item;mhera:bobs_yer_uncle_ranks_berry>提取为§<item;mhera:small_emerald_dust>。",
+            "可将§<item;mhera:hydrated_coal_cell>转化为§<item;mhera:coalfuel_cell>，将§<item;mhera:bio_cell>转化为§<item;mhera:biofuel_cell>。",
+            "可将§<item;mhera:air_cell>、§<item;mhera:water_cell>等满单元排空回收为§<item;mhera:fluid_cell>，将§<item;mhera:filled_tin_can>回收为§<item;mhera:tin_can>，将砖块或黏土块拆回 4 份原料，以及将染色羊毛脱色为白色羊毛。"
           ]
         }
       ]

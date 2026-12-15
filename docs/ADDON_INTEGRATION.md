@@ -19,6 +19,17 @@
 
 环保、冒险和农厨的自有机型需注册各自的按面能力。壳体通过 `energyOwner()` 指向同一核心。旧 Java 名称保留作源码过渡时，4.x 的数值一律按 FE 传入，禁止再乘 4。经贸、物流、计算可直接使用平台 FE。百科配方显式传入单位和长整型功率。
 
+## 4.x 单原料加工配方
+
+数据包可在 `data/<namespace>/mhera_recipes/<machine>/` 下添加 JSON 配方。`extractor`、`macerator` 和 `compressor` 每条配方只能指定一种产物，`ore_washer` 与 `centrifuge` 最多可指定三种。在 `input.tag` 中填写物品标签 ID，省略开头的 `#`。标签为空时，配方不生效。
+
+仅 NeoForge 26.2 自带以下两条配方。附属模组可向对应的物品标签追加原料。
+
+| 机器 | 物品标签 | 默认原料 | 每次产物 |
+|---|---|---|---|
+| 提取机 | `#mhera:sulfur_blocks` | 4 个 `minecraft:sulfur` | 1 份硫粉 |
+| 热能离心机 | `#mhera:potent_sulfur_blocks` | 1 个 `minecraft:potent_sulfur` | 1 份硫粉和 1 份火药 |
+
 ## 作物与杂交
 
 - 用 [作物扩展 API 与数据包指南](CROP_API.md) 定义品种、性状、作物架和杂交规则，或通过 `MachineraExtensionProvider.registerCrops` 提供自己的算法。
@@ -105,11 +116,15 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 
 > **调用时机**：五端 `Machinera` 主入口构造期间自动调用 `MachineraExtensions.loadOnce(...)` 一次（早于 NeoForge `RegisterCapabilitiesEvent` 与 Forge `FMLCommonSetupEvent`）。单个提供者抛出异常时会被隔离并记录日志，不影响主模组与其它附属启动。
 
+在启动回调中同步写入机电纪元的注册项会在该提供者失败时撤回，包括后续作物注册失败的情况。附属自身的状态和异步任务仍由附属负责。
+
 ---
 
 ## 3. 公开扩展点总览
 
 ### 3.1 命名流体单元与跨端门面
+
+同一单元物品可重复注册到相同壳体和流体。将已绑定的单元改成另一种壳体或流体会抛出 `IllegalArgumentException`，以免旧存档中的单元被解释成其他物质。
 
 | 类 | 模块 | 核心方法 | 说明 |
 |---|---|---|---|
@@ -118,11 +133,13 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 
 ### 3.2 全机器配方、燃料、热工艺、化学池、UU 与查看器
 
+已包装的食物可以加入物品标签 `mhera:exclude_from_food_canning`。装罐机将跳过按饥饿值自动计算的锡罐配方，避免二次装罐时吞掉外包装。明确登记的配方仍然生效。该标签不影响进食、发酵或其他机器。
+
 | 类 | 模块 | 核心方法 | 说明 |
 |---|---|---|---|
 | `com.machinera.mhera.content.ProcessingMachine` | `:common` | `new ProcessingMachine(baseDuration, baseEnergy, reserve, baseTier)`<br>`registerAddon(machinePath, Recipe)`<br>`replaceDynamicRecipes(ownerId, machinePath, List<Recipe>)`<br>`clearDynamicRecipes(ownerId, machinePath)`<br>`registerRecipeFilter(BiPredicate<String, Recipe>)` | 支持任意电压档基础加工机；静态、按 `ownerId` 隔离的动态重载（适配 `/reload` 数据包）及全局过滤器同时作用于机器执行与 JEI/EMI。 |
 | `com.machinera.mhera.industrial.WorkshopRecipeRegistry` | `minecraft/shared` | `registerAddon(machineType, WorkshopRecipe)`<br>`replaceDynamicRecipes(ownerId, machineType, List<WorkshopRecipe>)`<br>`clearDynamicRecipes(ownerId, machineType)`<br>`registerFilter(BiPredicate<String, WorkshopRecipe>)`<br>`invalidateCache()`<br>`recipesFor(machineType)`、`isExcludedFromRecycling(stack)`<br>`registerRecyclerBlacklist(itemId)`<br>`registerBladeHardness(itemId, hardness)`、`bladeHardness(itemId)` | 配套 `:common` 不可变 DTO：`WorkshopRecipe`、`WorkshopIngredient`、`WorkshopOutput`。覆盖洗矿机、热力离心机、高炉、切块机、金属成型机、装罐机、回收机等全部工坊机与配方查看器；动态条件过滤器在配置 `/reload` 变更后调用 `invalidateCache()` 即可立即刷新缓存。 |
-| `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同步接入半流体发电机、液体燃料燃烧室与 JEI/EMI。 |
+| `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同一键重复注册时以最后一次为准，精确 ID 优先于标签。每步消耗不得超过 10,000 mB，半流体每步产能不得超过 64,000 FE。 |
 | `com.machinera.mhera.content.ThermalProcessRegistry` | `:common` | `registerFermenter(FermenterRecipe)`、`findFermenter(...)`<br>`registerCokeKiln(CokeKilnRecipe)`、`findCokeKiln(...)`<br>`registerElectrolyzer(ElectrolyzerRecipe)`、`findElectrolyzer(...)`<br>`registerClassicElectrolyzer(ClassicElectrolyzerRecipe)`、`findClassicElectrolyzer(...)`<br>`registerAmplifier(itemId, value)`、`amplifierValue(itemId)` | 开放发酵机、焦炭窑、工业电解机（支持最多 3 种流体产物，保留 9 参二产物兼容重载构造）、电解储能器（`classic_electrolyzer`）配方及质量发生器催化物数值注册，同步反映在机器运行与 JEI/EMI。 |
 | `com.machinera.mhera.content.PortableSprayRegistry` | `:common` | `registerFlammableFuel(FlammableSprayFuel)`、`findFlammableFuel(fluidId, tagPred)`、`allFlammableFuels()`<br>`registerChemicalAgent(ChemicalSprayAgent)`、`findChemicalAgent(fluidId, tagPred)`、`allChemicalAgents()`<br>`DEFAULT_CAPACITY_MB`（`4000`） | 开放高压火焰喷射器易燃燃料与化学喷射器药剂注册（精确 ID 优先于 `#c:`/`#forge:` 标签）。内置氢气、沼气、环保纪元天然气（`ecera:natural_gas`）、水煤气（`ecera:water_gas`）、杂酚油及氯气、氢氧化钠溶液。 |
 | `com.machinera.mhera.content.ChemicalReactionRecipes` | `:common` | `registerAddon(ChemicalReactionRecipe)` | 化学反应池公开注册入口（`Machinera >= 2.2.0`）。建议在双端启动阶段或 `MachineraExtensionProvider` 中注册以保持服务端与客户端一致；现有 `MessageChannel` 仅用于 `EchoProtocol` 协议校验，不承担化学配方广播。 |
@@ -211,14 +228,14 @@ PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_ches
   - 动能发生器方块实体实现 `com.machinera.mhera.power.WorldKineticSource`（`drawKinetic(ServerLevel, Direction, int)` + 可选 `isKineticSource()`、`currentKineticOutput()`、`maxKineticOutput()`）。
   - 机电纪元的动能发电机原生从相邻 `WorldKineticSource` 抽能并按 `1 KU = 1 FE` 结算。
 - **共享转子与风速计**：
-  - 通过 `com.machinera.mhera.power.RotorRegistry.register(RotorSpec)` 注册自定义风/水力转子（`RotorSpec` 支持任意 `ns:texture` 路径，自动分配网络同步 ID >= 6；四端 `WindRotorModel`/`WindRotorRenderer` 按需惰性烘焙并渲染）。
+  - 通过 `com.machinera.mhera.power.RotorRegistry.register(RotorSpec)` 注册自定义风/水力转子（`RotorSpec` 支持任意 `ns:texture` 路径，本地数字 ID 从 6 开始分配，跨端渲染按完整物品 ID 同步，五端 `WindRotorModel`/`WindRotorRenderer` 按需惰性烘焙并渲染）。
   - 方块实体实现 `com.machinera.mhera.power.WindMeterTarget`（`readWindMeter(ServerLevel)`）即可响应风速计右键测风。
 
 ### 3.6 升级 SPI、自动化工具、零代码 HUD 与辅助扩展
 
 - **升级常量与 SPI**：
   - `com.machinera.mhera.content.UpgradeIds` 提供经校验的全部 built-in 升级 ID 常量（含 `OVERCLOCKER`、`TRANSFORMER`、`ENERGY_STORAGE`、`EJECTOR`、`ADVANCED_EJECTOR`、`PULLING`、`ADVANCED_PULLING`、`FLUID_EJECTOR`、`FLUID_PULLING`、`REDSTONE_INVERTER`（`mhera:redstone_inverter_upgrade`）、`REMOTE_INTERFACE` 及 4 项化学池专用升级）。
-  - `com.machinera.mhera.content.UpgradeRegistry.register(UpgradeSpec)` 允许注册自定义机器升级（等效超频、I/O 和储能升级数量及自定义 `UpgradeModifier`），自动注入 `ProcessingUpgrades`。
+  - `com.machinera.mhera.content.UpgradeRegistry.register(UpgradeSpec)` 允许注册自定义机器升级（等效超频、I/O 和储能升级数量及自定义 `UpgradeModifier`），自动注入 `ProcessingUpgrades`。调用 `count(...)` 后以 `installedStats(...)` 读取含附属修正的结果。四参数 `stats(...)` 仍只计算内置等效数量。
 - **四端对称自动化（`com.machinera.mhera.world.MachineAutomation`）**：
   - `transferRate(int)`、`pullItem(...)`、多槽 `transfer(..., int[] inputSlots, int[] outputSlots, ...)`、`fluidTransferRate(int)`、`FluidTransferTarget` + `transferFluids(...)`、`pushFluid(...)`、`pullFluid(...)`、`isRedstoneSuppressed(level, pos, installed)`、`hasUpgrade(...)`、`countUpgrade(...)`。
   - 六面访问权限统一由 `MachineAccess.allowsUpgrade(machine, face, eject, fluid)` 判定（第 3 参数统一为 `eject`：`true` 表示推出/输出，`false` 表示拉入/输入）。

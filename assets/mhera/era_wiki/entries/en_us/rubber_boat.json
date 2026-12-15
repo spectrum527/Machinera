@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:rubber_boat> is a basic watercraft crafted from §<item;mhera:rubber>. If wrecked, it drops a §<item;mhera:broken_rubber_boat> that can be recycled back into rubber."
+          "text": "The §<item;mhera:rubber_boat> is a basic watercraft crafted from §<item;mhera:rubber>. Unlike a vanilla wooden boat, it does not shatter into planks and sticks on a crash; it drops a §<item;mhera:broken_rubber_boat> that can be processed back into rubber."
         },
         {
           "type": "table",

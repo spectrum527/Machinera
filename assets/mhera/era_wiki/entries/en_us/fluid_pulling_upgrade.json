@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an Electric Motor, a Treetap, and four Tin Plates (or four Dense Tin Plates for 9 upgrades), the §<item;mhera:fluid_pulling_upgrade> draws valid input fluids from neighboring fluid handlers. Sneak+Right-clicking a block face restricts pulling to that side."
+          "text": "The §<item;mhera:fluid_pulling_upgrade> is crafted from an Electric Motor, a Treetap, and four Tin Plates (or four Dense Tin Plates for 9 upgrades) and draws valid input fluids from neighboring tanks or pipes. Sneak+Right-clicking a block face locks pulling to that side."
         },
         {
           "type": "table",
@@ -42,7 +42,7 @@
             ],
             [
               "3+ upgrades",
-              "1,000 mB on workshop/pool/tank/port blocks (Crop-Matron refills up to its 4,000 mB tanks every 4 ticks)"
+              "1,000 mB on processors, Chemical Reaction Pools, Tanks, and Reactor Fluid Ports; in a Crop-Matron it pulls 100 * 4^(n - 1) mB every 4 ticks to refill its 4,000 mB water, Fertilizer Slurry, and herbicide tanks"
             ]
           ]
         },

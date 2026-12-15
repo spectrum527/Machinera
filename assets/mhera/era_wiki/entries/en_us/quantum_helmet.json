@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 140,
   "title": "QuantumSuit Helmet",
-  "summary": "electric helmet storing 40,000,000 FE that refills air underwater, feeds Filled Tin Cans, and clears poison, wither, and radiation.",
+  "summary": "Electric helmet storing 40,000,000 FE that refills air underwater, feeds Filled Tin Cans, and clears poison, wither, and radiation.",
   "icon": "mhera:quantum_helmet",
   "tags": [
     "quantumsuit helmet",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:quantum_helmet> is a helmet storing 40,000,000 FE. Alongside damage absorption, it maintains life support by refilling underwater air, feeding §<item;mhera:filled_tin_can> stacks from your inventory, and curing poison, wither, and radiation."
+          "text": "The §<item;mhera:quantum_helmet> is an electric helmet storing 40,000,000 FE. Alongside QuantumSuit energy damage absorption, it refills underwater air, feeds §<item;mhera:filled_tin_can> items from your inventory, and clears poison, wither, and radiation."
         },
         {
           "type": "table",
@@ -31,7 +31,7 @@
           ],
           "rows": [
             [
-              "Capacity / charger",
+              "Capacity / charging rate",
               "40,000,000 FE, charging at 48,000 FE/t"
             ],
             [
@@ -39,12 +39,12 @@
               "2 (retained even when unpowered)"
             ],
             [
-              "Underwater air refill (air <= 100)",
+              "Underwater air refill (air at or below 100)",
               "4,000 FE"
             ],
             [
-              "Auto-feed 1 Filled Tin Can (food <= 16)",
-              "4,000 FE (returns empty Tin Can)"
+              "Auto-feed 1 Filled Tin Can (food at or below 16)",
+              "4,000 FE (restores 1 hunger and 0.6 saturation, returns empty Tin Can)"
             ],
             [
               "Cure Poison / Wither",
@@ -70,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "Wearing all four charged QuantumSuit pieces brightens dark areas without adding a Night Vision potion effect and multiplies block break speed by 1.4x.",
-            "Recharges in an §<link;mhera:mfsu#overview;EV Storage Unit>, EV Charge Pad, or with a §<item;mhera:charging_lapotron_crystal>."
+            "Wearing all four charged QuantumSuit pieces brightens dark areas without adding a Night Vision potion effect and multiplies block breaking speed by 1.4x.",
+            "Recharges in an §<link;mhera:mfsu#overview;EV Storage Unit>, an EV Charge Pad, or with a §<item;mhera:charging_lapotron_crystal>."
           ]
         }
       ]

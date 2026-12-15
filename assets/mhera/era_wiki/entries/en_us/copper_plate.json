@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 60,
   "title": "Copper processing, plates, and casings",
-  "summary": "Copper ore multiplication chain (yielding Tiny Pile of Tin Dust in the Thermal Centrifuge) along with plates, dense plates, and item casings.",
+  "summary": "Copper ore processing chain yielding extra Tiny Piles of Copper and Tin Dust, plus plates, dense plates, and item casings.",
   "icon": "mhera:copper_plate",
   "tags": [
     "copper plate",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Macerating vanilla Copper Ore or Raw Copper yields two Crushed Copper Ore, which can be washed and centrifuged for extra metal yield plus Tiny Pile of Tin Dust before rolling into plates, dense plates, and casings for Copper Cables, Coils, Heat Conductors, Copper Boilers, and Bronze Dust."
+          "text": "Vanilla Copper Ore and Raw Copper double into two §<item;mhera:crushed_copper> inside a Macerator. Washing and centrifuging the crushed ore adds extra Tiny Piles of Copper Dust and a Tiny Pile of Tin Dust byproduct. Finished ingots form into plates, dense plates, and casings for Copper Cables, Coils, Heat Conductors, Copper Boilers, and Bronze Dust."
         },
         {
           "type": "table",

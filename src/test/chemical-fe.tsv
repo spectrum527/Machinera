@@ -55,6 +55,7 @@ ecera:chemical_reaction/wet_irradiant_reinforced_plate	200	64	352	83200	72000
 ecera:chemical_reaction/bioleaching_slag_recovery	200	64	0	12800	1600
 avera:chemical_reaction/unstable_mana	160	64	0	10240	1280
 avera:chemical_reaction/healing_hot_spring	160	48	64	17920	11520
+avera:chemical_reaction/enchanted_gravitite	160	64	0	10240	1280
 cvera:chemical_reaction/tomato_sauce	100	24	0	2400	800
 cvera:chemical_reaction/knead_wheat	80	16	0	1280	640
 cvera:chemical_reaction/grape_roll	80	16	0	1280	640

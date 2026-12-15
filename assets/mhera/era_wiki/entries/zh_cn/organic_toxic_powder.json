@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 82,
   "title": "有机毒性粉末",
-  "summary": "由蜘蛛眼（1:2）或毒马铃薯（1:1）打粉制得，亦由剧毒紫罗兰与食人花收获，是化学反应池配制有机除草剂的活性成分。",
+  "summary": "在打粉机中研磨蜘蛛眼（1:2）或毒马铃薯（1:1）制得，也可由剧毒紫罗兰与食人花收获，用于在化学反应池中配制有机除草剂。",
   "icon": "mhera:organic_toxic_powder",
   "tags": [
     "有机毒性粉末",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:organic_toxic_powder>是配制§<link;mhera:organic_herbicide#overview;有机除草剂>的核心有机毒质原料。在§<link;mhera:macerator#overview;打粉机>中研磨 1 枚蜘蛛眼可获得 2 份有机毒性粉末，研磨 1 个毒马铃薯可获得 1 份；此外也可通过杂交培育 3 阶剧毒紫罗兰或 5 阶食人花稳定收获。"
+          "text": "§<item;mhera:organic_toxic_powder>是在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中配制§<link;mhera:organic_herbicide#overview;有机除草剂>的毒质原料。在§<link;mhera:macerator#overview;打粉机>中研磨 1 枚蜘蛛眼可得 2 份有机毒性粉末，研磨 1 个毒马铃薯可得 1 份；也可以通过杂交培育 3 级剧毒紫罗兰或 5 级食人花收获。"
         },
         {
           "type": "machine_recipe",

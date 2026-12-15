@@ -78,6 +78,11 @@ def scaled(value, where):
     return amount
 
 
+def rounded_fe(amount):
+    """Round the exact nonnegative FE amount once, with ties toward the next whole FE."""
+    return math.floor(amount + Fraction(1, 2))
+
+
 class Records:
     def __init__(self, platform, mods):
         self.platform = platform
@@ -91,7 +96,8 @@ class Records:
     def record(self, where, category, **kwargs):
         self.rows.append(dict(location=where, kind=category, **kwargs))
 
-    def convert(self, obj, where, keys, new, *, output=None, cap=None, kind=None, refund=False):
+    def convert(self, obj, where, keys, new, *, output=None, cap=None, kind=None, refund=False,
+                rounding_limit=None):
         found = [key for key in keys if key in obj]
         if not found:
             return
@@ -108,7 +114,9 @@ class Records:
             required(Fraction(value) == amount, path, "inexact decimal conversion")
             residue = Fraction(0)
         else:
-            value = math.floor(amount)
+            value = rounded_fe(amount)
+            if rounding_limit is not None:
+                value = min(value, rounding_limit)
             residue = amount - value
         if kind == INT:
             required(value <= (1 << 31) - 1, path, "FE exceeds signed int")
@@ -135,9 +143,6 @@ class Records:
                     target=new, value=value, target_type=kind, refund_fe=extra,
                     remainder_fe=str(residue), input_sha256=digest(payload(old)),
                     output_sha256=digest(payload(output[new])))
-        if residue:
-            # Never truncate an unspendable fraction and declare that world playable.
-            self.failed.append(f"{path}: {residue} FE retained in ledger, pending settlement")
 
     def remap_palette(self, root, location):
         self.adapter_at = {}
@@ -238,9 +243,18 @@ class Records:
             obj = obj[mod].compound()
             where += "/" + mod
         mappings = SETTINGS.get(mod, {})
+        input_limit = None
+        if mod == "ecera" and "energy_in_fe" not in obj:
+            # Valid paid and buffered fractions may otherwise round above the batch total.
+            progress = {new: scaled(obj[old].value, where + "/" + old)
+                        for old, new in mappings.items()
+                        if old in obj and new in {"energy_used_fe", "energy_in_fe", "total_fe"}}
+            if len(progress) == 3 and progress["energy_used_fe"] + progress["energy_in_fe"] <= progress["total_fe"]:
+                input_limit = rounded_fe(progress["total_fe"]) - rounded_fe(progress["energy_used_fe"])
         for new in sorted(set(mappings.values())):
             aliases = [old for old, key in mappings.items() if key == new]
-            self.convert(obj, where, aliases, new)
+            self.convert(obj, where, aliases, new,
+                         rounding_limit=input_limit if new == "energy_in_fe" else None)
         if mod == "mhera":
             if id_ == "mhera:power_device":
                 for key in ("output", "water_fraction"):

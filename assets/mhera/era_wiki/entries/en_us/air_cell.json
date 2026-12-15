@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 30,
   "title": "Compressed Air",
-  "summary": "Compressed gas made from empty Universal Fluid Cells in a Compressor, used in the Blast Furnace with Iron Ingots or Iron Dust.",
+  "summary": "300 K compressed gas made by compressing empty Universal Fluid Cells, used in the Blast Furnace with Iron Ingots or Iron Dust.",
   "icon": "mhera:air_cell",
   "tags": [
     "compressed air cell",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Compressing an empty §<item;mhera:fluid_cell> in a §<link;mhera:compressor#overview;Compressor> yields a §<item;mhera:air_cell> (fluid form also carried in §<item;mhera:air_bucket>). In the §<link;mhera:blast_furnace#overview;Blast Furnace>, Compressed Air smelts Iron Ingots or Iron Dust in 4,000 ticks (4,000 mB per ingot) and returns the empty cell; iron ores do not accept Air."
+          "text": "Compressing an empty §<item;mhera:fluid_cell> in a §<link;mhera:compressor#overview;Compressor> yields a §<item;mhera:air_cell> (also carried in §<item;mhera:air_bucket>). Fed into a §<link;mhera:blast_furnace#overview;Blast Furnace>, Compressed Air smelts Iron Ingots or Iron Dust into §<item;mhera:steel_ingot> at 4,000 mB and 4,000 ticks per ingot, returning the empty Universal Fluid Cell; iron ores cannot use Compressed Air."
         },
         {
           "type": "table",
@@ -32,16 +32,16 @@
           ],
           "rows": [
             [
-              "Bound items",
-              "mhera:air_cell, mhera:air_bucket"
+              "Bound containers",
+              "§<item;mhera:air_cell>, §<item;mhera:air_bucket>"
             ],
             [
               "Temperature / viscosity",
-              "300 K / 500 (density 0)"
+              "300 K / 500 (gas density 0)"
             ],
             [
               "Use",
-              "Smelts Iron Ingots and Iron Dust in the Blast Furnace (4,000 mB, 4,000 ticks per ingot)"
+              "Smelts Iron Ingots or Iron Dust in the Blast Furnace (4,000 mB, 4,000 ticks per ingot), returning empty Universal Fluid Cells"
             ]
           ]
         },

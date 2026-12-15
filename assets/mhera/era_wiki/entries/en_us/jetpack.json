@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:jetpack> is a fluid-powered flight pack worn in the chest slot (or Curios back slot) that runs exclusively on §<link;mhera:biogas#overview;Biogas>. With a 30,000 mB tank, it spends 2 mB/t during normal climb thrust and 1 mB/t in hover mode."
+          "text": "The §<item;mhera:jetpack> is a fluid-powered flight pack worn in the chest slot (or Curios back slot) that runs only on §<link;mhera:biogas#overview;Biogas>. Its 30,000 mB tank burns 2 mB/t during normal climb thrust and 1 mB/t in hover mode, giving longer flight time per fill than the Electric Jetpack."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Tank capacity",
-              "30,000 mB"
+              "30,000 mB (30 buckets of Biogas)"
             ],
             [
               "Normal / hover consumption",
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "Produce Biogas from Biomass in a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> and fill the pack in a fluid canning machine.",
-            "Right-clicking with the pack in hand equips it directly when the chest armor slot is empty."
+            "Produce Biogas from Biomass (made from Bio Chaff and water) in a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>.",
+            "Fill the pack with Biogas in a fluid canning machine; right-clicking with it in hand equips it directly when the chest armor slot is empty."
           ]
         }
       ]

@@ -82,7 +82,7 @@ def audit(output=None, check_dependencies=True):
         table = csv.reader(stream, delimiter='\t')
         next(table)
         expected = {key: tuple(map(int, values)) for key, *values in table}
-    require(len(expected) == 63, 'expected 63 independent recipe budgets')
+    require(len(expected) == 64, 'expected 64 independent recipe budgets')
     files = {}
     checksums = {}
     definitions = {}

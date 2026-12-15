@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 40,
   "title": "Bronze metallurgy",
-  "summary": "Copper-tin alloy mixed at a 3:1 dust ratio to craft wrenches, fluid and item pipes, tanks, casings, and Mixed Metal Ingots.",
+  "summary": "Copper-tin alloy mixed at a 3:1 dust ratio for wrenches, item and fluid pipes, tanks, casings, and Mixed Metal Ingots.",
   "icon": "mhera:bronze_ingot",
   "tags": [
     "bronze ingot",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Combining three §<item;mhera:copper_dust> with one §<item;mhera:tin_dust> yields four §<item;mhera:bronze_dust>, which smelt into §<item;mhera:bronze_ingot>. Bronze builds wrenches, item and fluid pipes, bronze tanks, and the middle layer of §<item;mhera:mixed_metal_ingot>."
+          "text": "Mixing three §<item;mhera:copper_dust> with one §<item;mhera:tin_dust> crafts four §<item;mhera:bronze_dust>, which smelt into §<item;mhera:bronze_ingot>. Bronze is used to craft wrenches, item and fluid pipes, bronze tanks, and the middle layer of §<item;mhera:mixed_metal_ingot>."
         },
         {
           "type": "table",
@@ -44,13 +44,13 @@
             ],
             [
               "§<item;mhera:bronze_plate>",
-              "Metal Former (Rolling) or Block Cutter (hardness 2)",
-              "Pipes, tanks, casings, and Mixed Metal Ingot"
+              "Metal Former (Rolling) or Block Cutting Machine (hardness 2)",
+              "Pipes, tanks, casings, and Mixed Metal Ingots"
             ],
             [
               "§<item;mhera:bronze_casing>",
               "Metal Former (Rolling) turns 1x Bronze Plate into 2x casings",
-              "Advanced RE-Battery and storage hardware"
+              "Advanced RE-Battery, storage boxes, and valve parts"
             ],
             [
               "§<item;mhera:dense_bronze_plate>",

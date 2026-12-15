@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:centrifuge> is a mineral separator and nuclear fuel reprocessor. It consumes 192 FE/t for 500 ticks (25.0 seconds, 96,000 FE per batch) once its internal heater climbs above the recipe's minimum heat threshold (100 to 5,000 HU)."
+          "text": "The §<item;mhera:centrifuge> separates mineral dusts and reprocesses nuclear fuel. It draws 192 FE/t for 500 ticks (25.0 seconds, 96,000 FE per batch) once its internal heater reaches the recipe's minimum heat threshold (100 to 5,000 HU)."
         },
         {
           "type": "table",
@@ -31,7 +31,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -40,7 +40,7 @@
             ],
             [
               "Heater draw",
-              "4 FE/t (+1 HU/t while active or redstone-powered; -1 HU/t when idle)"
+              "4 FE/t (+1 HU/t while heating up)"
             ],
             [
               "Base duration",
@@ -98,7 +98,7 @@
             [
               "1 Purified Crushed Uranium Ore",
               "3,000 HU",
-              "1 Tiny Pile of Uranium 235 + 6 Uranium 238"
+              "1 Tiny Pile of Uranium 235 + 6 Uranium 238 (unwashed Crushed Uranium Ore gives 4 Uranium 238 + Stone Dust)"
             ],
             [
               "Depleted Uranium Rod (Single / Dual / Quad)",
@@ -115,8 +115,8 @@
         {
           "type": "callout",
           "style": "warning",
-          "title": "Power starvation and redstone standby",
-          "text": "Applying a redstone signal keeps the heater warm at 4 FE/t between batches. If stored energy drops below 192 FE/t during a run, progress on the current batch resets to zero."
+          "title": "Redstone preheating and standby",
+          "text": "A redstone signal preheats an idle centrifuge by 1 HU per tick up to 5,001 HU. Heating up and holding that temperature both cost 4 FE/t. Without a signal or with less than 4 FE stored, the idle centrifuge cools by 1 HU per tick."
         }
       ]
     }

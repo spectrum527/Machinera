@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 160,
   "title": "60k coolant cell",
-  "summary": "High-capacity passive heat sink storing 60,000 heat per slot for pulsed cores and bulk Overclocker Upgrade crafting.",
+  "summary": "Large passive heat sink holding 60,000 heat per slot for high-output pulsed reactors and bulk Overclocker Upgrade crafting.",
   "icon": "mhera:sextuple_reactor_coolant_cell",
   "tags": [
     "nuclear",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from two §<item;mhera:triple_reactor_coolant_cell> units, six Tin Plates, and one Iron Plate, the §<item;mhera:sextuple_reactor_coolant_cell> stores up to 60,000 heat. Exceeding its capacity destroys the cell, so pulsed reactors should cut redstone power before cells saturate."
+          "text": "The §<item;mhera:sextuple_reactor_coolant_cell> is the largest standard coolant cell, holding up to 60,000 heat per slot. Because any coolant cell is destroyed as soon as stored heat passes its limit, high-output pulsed reactors use redstone timers to cut power before cells saturate. It is crafted from two §<item;mhera:triple_reactor_coolant_cell> units, six Tin Plates, and one Iron Plate."
         },
         {
           "type": "table",
@@ -36,15 +36,15 @@
               "60,000 heat"
             ],
             [
-              "Self-cooling rate",
-              "0 (cooled via adjacent Component Heat Vents or Heat Exchangers)"
+              "Self-venting rate",
+              "0 (cooled by adjacent Component Heat Vents or Heat Exchangers)"
             ],
             [
               "Overheat behavior",
               "Destroyed if stored heat exceeds capacity"
             ],
             [
-              "Crafting use",
+              "Crafting uses",
               "3 cells craft 12 Overclocker Upgrades in one batch"
             ]
           ]

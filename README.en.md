@@ -4,7 +4,7 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-> `main` tracks 4.x. [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. Stop the server and [migrate a copy](tools/migration/README.md) before opening an old world. Keep the original world and its 3.9.9 installation. Migration is one-way.
+> `main` tracks 4.x. [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. To upgrade a 3.2.5 or 3.9.9 world, close the game or stop the server and make a copy of the world. Keep the original intact and update all installed Era mods to 4.0.0 on the copy. Keep the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and blocks loading if either step fails. Keep the original mods and configuration. Migration is one-way.
 > [4.0.0 changes and upgrade notes](docs/4.0.0.md#english-release-notes)
 
 **Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod inspired by IC2 that features extensive original mechanics, covering FE power networks, processing machines, pipe logistics, and nuclear technology.

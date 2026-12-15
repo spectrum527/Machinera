@@ -9,8 +9,8 @@
     "en_us": "Machinera"
   },
   "subtitle": {
-    "zh_cn": "电力网络与工业机器、管道物流及核反应堆图鉴",
-    "en_us": "Reference guide for FE power grids, industrial machines, fluid pipes, and nuclear reactors"
+    "zh_cn": "FE 电力网络、工业机器、管道物流与核反应堆图鉴",
+    "en_us": "Reference guide for FE power grids, industrial machines, pipe logistics, and nuclear reactors"
   },
   "landing_entry": "mhera:getting_started"
 }

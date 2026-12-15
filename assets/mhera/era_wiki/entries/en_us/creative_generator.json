@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 90,
   "title": "Creative Generator",
-  "summary": "A creative test source. All six faces share the selected output rate.",
+  "summary": "Test power source for Creative mode whose six faces share the selected output limit.",
   "icon": "mhera:creative_generator",
   "tags": [
     "creative_generator",
@@ -21,13 +21,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A creative test source. All six faces share the selected output rate."
+          "text": "The Creative Generator is a test power source for Creative mode. It switches between six output presets, and all six faces share the selected combined output limit."
         },
         {
           "type": "table",
           "headers": [
             "Preset",
-            "Combined limit"
+            "Combined output limit"
           ],
           "rows": [
             [

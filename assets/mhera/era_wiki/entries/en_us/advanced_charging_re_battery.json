@@ -3,7 +3,7 @@
   "category": "batteries_packs",
   "order": 70,
   "title": "Advanced Charging Battery",
-  "summary": "Auto-feeding power cell holding 1,600,000 FE (4,096 FE/t) that charges hotbar and offhand tools without occupying the chest slot.",
+  "summary": "Auto-charging battery holding 1,600,000 FE (4,096 FE/t) that tops up hotbar and offhand tools without taking the chest slot.",
   "icon": "mhera:advanced_charging_re_battery",
   "tags": [
     "advanced charging battery",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_charging_re_battery> combines four §<item;mhera:advanced_re_battery> units into a 1,600,000 FE portable charger. While placed on the hotbar or in the offhand, it automatically transfers up to 4,096 FE/t each tick to compatible powered tools on the hotbar and offhand."
+          "text": "The §<item;mhera:advanced_charging_re_battery> upgrades four §<item;mhera:advanced_re_battery> cells into a 1,600,000 FE charger. Kept on the hotbar or in the offhand, it supplies up to 4,096 FE/t each tick to compatible powered tools in those slots without using the chest slot."
         },
         {
           "type": "table",
@@ -57,8 +57,8 @@
         {
           "type": "bullets",
           "items": [
-            "Active only when sitting in hotbar slots 0 to 8 or the offhand; storing it in the upper inventory pauses automatic transfer.",
-            "Charges non-provider FE tools while leaving your chest armor slot free for protective armor or a jetpack."
+            "Active only while on the hotbar or in the offhand; moving it into the main inventory pauses automatic transfer.",
+            "Charges powered tools (such as drills, chainsaws, scanners, the Mining Laser, and the Nano Saber) while skipping other batteries and packs, leaving the chest armor slot free for armor or a jetpack."
           ]
         }
       ]

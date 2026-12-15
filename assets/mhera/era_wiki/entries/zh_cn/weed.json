@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 80,
   "title": "杂草",
-  "summary": "空置作物架或高生长低抗性植株滋生的有害侵染物，32 株杂草可在打粉机粉碎为 1 份糠。",
+  "summary": "空置作物架或高生长低抗性植株上滋生的杂草，可用空手或除草剂清除；32 株杂草可在打粉机中粉碎为 1 份糠。",
   "icon": "mhera:weed",
   "tags": [
     "杂草",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "未及时播种的§<item;mhera:crop_stick>（尤其交叉放置的两根作物架）或生长值过高而缺乏除草剂保护的植株容易长出杂草并侵染邻格作物。空手右击或喷洒§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>、§<link;mhera:organic_herbicide#overview;有机除草剂>可清除杂草；收集到的§<item;mhera:weed>满 32 份可在打粉机中制成 1 份§<item;mhera:bio_chaff>，也可投入堆肥桶（65% 概率）。"
+          "text": "未及时播种的§<item;mhera:crop_stick>（尤其是交叉放置的杂交架），或生长值偏高、抗性偏低且缺乏除草剂保护的植株，都容易长出杂草并蔓延到邻格作物。空手右击，或喷洒§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>与§<link;mhera:organic_herbicide#overview;有机除草剂>均可清除杂草。收集 32 份§<item;mhera:weed>可在打粉机中制成 1 份§<item;mhera:bio_chaff>，也可投入堆肥桶（65% 概率）。"
         },
         {
           "type": "machine_recipe",

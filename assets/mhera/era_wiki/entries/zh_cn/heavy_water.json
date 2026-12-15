@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 140,
   "title": "重水",
-  "summary": "由蒸馏水与氢气在化学反应池反应浓缩制得的氘源工业流体。",
+  "summary": "在化学反应池中由蒸馏水与氢气浓缩制得的含氘工业流体。",
   "icon": "mhera:heavy_water_cell",
   "tags": [
     "重水",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中以 1,000 mB 蒸馏水与 200 mB 氢气在 64 FE/t 下反应 200 刻富集制得（每周期产出 100 mB 重水与 500 mB 热水），亦支持合成调配。"
+          "text": "重水是在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中浓缩制得的含氘流体。每消耗 1,000 mB 蒸馏水与 200 mB 氢气，在 64 FE/t 下反应 200 刻，可产出 100 mB 重水与 500 mB 热水；它也可通过其他合成方式调配。"
         },
         {
           "type": "paragraph",
-          "text": "作为同位素化工与高级核能扩展工艺的氘源储备流体。"
+          "text": "重水可储存在通用流体单元、流体桶或储罐中，作为同位素化工与高级核能扩展工艺的氘源储备。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:heavy_water_cell>、§<item;mhera:heavy_water_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "300 K / 1,000"
             ],
             [

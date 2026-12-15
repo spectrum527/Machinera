@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 150,
   "title": "Windmeter",
-  "summary": "handheld instrument holding 40,000 FE that reads ambient wind or live wind generator output for 200 FE per reading.",
+  "summary": "Handheld instrument holding 40,000 FE that measures ambient wind or live wind generator output for 200 FE per reading.",
   "icon": "mhera:wind_meter",
   "tags": [
     "windmeter",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wind_meter> measures wind conditions for siting turbines. Right-clicking in the air reports ambient wind at your altitude, while clicking a §<link;mhera:wind_generator#overview;Wind Mill> or §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> reports live FE/t or KU/t output."
+          "text": "The §<item;mhera:wind_meter> measures wind conditions when siting turbines and checking live output. Right-clicking in the air reports ambient wind at your altitude, while clicking a §<link;mhera:wind_generator#overview;Wind Mill> or §<link;mhera:wind_kinetic_generator#overview;Wind Turbine> reports live FE/t or KU/t output after accounting for obstructions."
         },
         {
           "type": "table",
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "Clicking a Wind Turbine with no rotor installed shows a missing-rotor notice without spending FE.",
-            "Compare ambient wind against a rotor's max safe wind rating (MCW) to avoid 4x over-wind wear."
+            "Clicking a Wind Turbine with no rotor installed shows a missing-rotor notice without spending 200 FE.",
+            "Compare ambient wind against a rotor's max safe wind rating (MCW) to check whether a high-altitude site will trigger 4x over-wind wear."
           ]
         }
       ]

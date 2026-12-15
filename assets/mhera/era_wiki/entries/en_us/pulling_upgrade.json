@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a Sticky Piston and four Tin Plates (or four Dense Tin Plates for 9 upgrades), the §<item;mhera:pulling_upgrade> pulls only items valid for the machine's input slot from neighboring inventories. Sneak+Right-clicking a block face locks extraction to that world side."
+          "text": "The §<item;mhera:pulling_upgrade> is crafted from a Sticky Piston and four Tin Plates (or four Dense Tin Plates for 9 upgrades). Once installed, it checks neighboring inventories and pulls only items valid for the machine's input slot. Sneak+Right-clicking a block face locks extraction to that world side."
         },
         {
           "type": "table",
@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Supported in electric processors, the Chemical Reaction Pool, §<link;mhera:rci_rsh#overview;Reactor Coolant Injector (RSH)>, §<link;mhera:rci_lzh#overview;Reactor Coolant Injector (LZH)>, and slot 25 of the §<link;mhera:weighted_item_distributor#overview;Weighted Item Distributor>."
+          "text": "Supported in electric processors, the Chemical Reaction Pool, §<link;mhera:rci_rsh#overview;Reactor Coolant Injector (RSH)>, §<link;mhera:rci_lzh#overview;Reactor Coolant Injector (LZH)>, and the dedicated upgrade slot of the §<link;mhera:weighted_item_distributor#overview;Weighted Item Distributor>."
         },
         {
           "type": "recipe",

@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 240,
   "title": "Containment reactor plating",
-  "summary": "Blast-mitigating hull plate that adds +500 max hull heat and multiplies meltdown explosion power by 0.90.",
+  "summary": "Blast-focused hull plate adding +500 max hull heat and multiplying meltdown explosion power by 0.90.",
   "icon": "mhera:containment_reactor_plating",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from one §<item;mhera:reactor_plating> and two §<item;mhera:alloy> plates, §<item;mhera:containment_reactor_plating> prioritizes blast attenuation when testing experimental core layouts."
+          "text": "When testing experimental reactor layouts, §<item;mhera:containment_reactor_plating> provides the strongest meltdown blast reduction, multiplying explosion power by 0.90 per plate while adding +500 max hull heat. It is crafted shapelessly from one §<item;mhera:reactor_plating> and two §<item;mhera:alloy>."
         },
         {
           "type": "table",
@@ -38,15 +38,15 @@
             ],
             [
               "Meltdown power multiplier",
-              "x0.90 per plate (multiplicative)"
+              "x0.90 per plate (10% reduction, multiplicative)"
             ],
             [
               "Slot placement",
-              "Active from any exposed reactor grid slot"
+              "Active from any unlocked reactor grid slot"
             ],
             [
               "Component wear",
-              "Stores 0 heat and suffers no wear during normal operation"
+              "Stores 0 heat and takes no wear during normal operation"
             ]
           ]
         },

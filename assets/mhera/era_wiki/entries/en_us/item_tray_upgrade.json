@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from an §<item;mhera:iron_storage_box>, five Iron Plates, two Pistons, and an Electronic Circuit, the §<item;mhera:item_tray_upgrade> fits into the dedicated bay of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (limit 1). Expanding both item input and item output trays from 4 slots to 6 slots unlocks multi-reagent processes such as slag leaching (5 item inputs and 6 dust outputs)."
+          "text": "Placing an §<item;mhera:item_tray_upgrade> in the dedicated upgrade slot of a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> (maximum 1) expands both the item input tray and item output tray from 4 slots to 6. The extra space unlocks multi-reagent processes such as slag leaching (5 item inputs and 6 dust outputs). It is crafted from an §<item;mhera:iron_storage_box>, five Iron Plates, two Pistons, and an Electronic Circuit."
         },
         {
           "type": "table",
@@ -43,7 +43,7 @@
             ],
             [
               "Unlocked recipes",
-              "Slag leaching and multi-recipe ingredient staging"
+              "Slag leaching (5 inputs and 6 outputs) and staging ingredients for multiple recipes"
             ]
           ]
         },

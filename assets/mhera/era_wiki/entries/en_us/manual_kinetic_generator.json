@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:manual_kinetic_generator> is a fuel-free hand crank for bootstrapping or testing kinetic setups. Right-clicking the block stores Kinetic Units (KU) and feeds them out its front shaft into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
+          "text": "The §<item;mhera:manual_kinetic_generator> is a fuel-free hand crank for emergency startups or testing kinetic setups. Right-clicking the block stores Kinetic Units (KU) and sends them out its front shaft into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>."
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
             ],
             [
               "Click cooldown",
-              "5 ticks (0.25 seconds) between cranks"
+              "At least 5 ticks (0.25 seconds) between cranks"
             ]
           ]
         }

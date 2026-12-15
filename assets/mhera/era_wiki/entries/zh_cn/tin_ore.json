@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 10,
   "title": "锡矿与锡冶金体系",
-  "summary": "分布于主世界 Y=-24 至 64 的基础工业金属，涵盖粗锡与洗矿离心提纯链，以及湿锡粉制碘和板材外壳加工。",
+  "summary": "分布于主世界 Y=-24 至 64 的基础工业金属，可经粉碎、水洗与离心增产，可用于制作流体单元、电池与锡罐，以及青铜合金和湿锡粉提碘。",
   "icon": "mhera:tin_ore",
   "tags": [
     "锡矿石",
@@ -34,7 +34,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tin_ore>与§<item;mhera:deepslate_tin_ore>在主世界地下 Y=-24 至 64 均匀生成（每区块 12 簇、簇规模 8，石镐即可开采掉落§<item;mhera:raw_tin>）。锡广泛用于制作电池与液体单元，也用于锡罐、低压导线和青铜合金。"
+          "text": "§<item;mhera:tin_ore>与§<item;mhera:deepslate_tin_ore>在主世界地下 Y=-24 至 Y=64 均匀生成（每区块 12 处矿脉，每处规模 8），用石镐及以上工具开采即可掉落§<item;mhera:raw_tin>。锡是制作充电电池与流体单元的常用金属，也广泛用于锡罐、导线以及青铜合金。"
         },
         {
           "type": "table",
@@ -47,7 +47,7 @@
             [
               "初级粉碎",
               "打粉机处理粗锡或锡矿石",
-              "产出 2 份§<item;mhera:crushed_tin>"
+              "§<item;mhera:crushed_tin> ×2"
             ],
             [
               "水洗去杂",
@@ -62,12 +62,12 @@
             [
               "提碘支线",
               "锡粉与水合成§<item;mhera:hydrated_tin_dust>后送入提取机",
-              "产出抗辐射药物原料§<item;mhera:iodine> ×1"
+              "抗辐射药物原料§<item;mhera:iodine> ×1"
             ],
             [
               "板材压密",
               "9 块§<item;mhera:tin_plate>经压缩机压制",
-              "产出 1 块§<item;mhera:dense_tin_plate>"
+              "§<item;mhera:dense_tin_plate> ×1"
             ]
           ]
         },

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 120,
   "title": "采矿镭射枪",
-  "summary": "内置 8 种射击模式的 3 级远程采掘工具，储电量 1,200,000 FE，潜行右击循环切换模式。",
+  "summary": "内置 8 种射击模式的远程采掘工具，储电量 1,200,000 FE，潜行右击可循环切换模式。",
   "icon": "mhera:mining_laser",
   "tags": [
     "采矿镭射枪",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mining_laser>是 3 级远程能量采掘设备，最大储电量 1,200,000 FE，充电传输上限 2,048 FE/t。站立右击发射激光束（射击冷却 5 刻），按住潜行键右击可在 8 种作业模式间循环切换且切换本身不耗电。"
+          "text": "§<item;mhera:mining_laser>是远程能量采掘工具，储电上限 1,200,000 FE，最高充电速率 2,048 FE/t。普通右击发射激光束（冷却 5 刻），潜行右击可在 8 种作业模式间循环切换，切换模式不耗电。"
         },
         {
           "type": "table",
@@ -110,8 +110,8 @@
         {
           "type": "bullets",
           "items": [
-            "需使用 3 级及以上设备（§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>）充电。",
-            "水平模式要求准星朝向接近地平线（视线纵向分量绝对值不超过 0.5），否则屏幕提示调整角度且不扣电。"
+            "支持最高 2,048 FE/t 充电速率，推荐使用§<link;mhera:mfe#overview;高压储电箱>、§<link;mhera:mfsu#overview;超高压储电箱>或§<link;mhera:energy_pack#overview;能量水晶储电背包>快速补电。",
+            "水平模式要求准星尽量贴近地平线（上下仰俯偏移不超过 0.5），仰俯角过大时会提示调整角度且不耗电。"
           ]
         }
       ]

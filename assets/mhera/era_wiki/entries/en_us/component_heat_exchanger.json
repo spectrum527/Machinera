@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 130,
   "title": "Component heat exchanger",
-  "summary": "Component-only heat balancer storing 5,000 heat that transfers up to 36 heat per side without touching hull heat.",
+  "summary": "Component-only heat balancer with 5,000 capacity that transfers up to 36 heat per side while staying isolated from the hull.",
   "icon": "mhera:component_heat_exchanger",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a §<item;mhera:heat_exchanger> and four Gold Plates, the §<item;mhera:component_heat_exchanger> balances up to 36 heat per side across adjacent heat-storing components while keeping hull transfer at 0. Because it never touches hull heat, it spreads rod heat across vents inside pre-heated MOX reactors without cooling the hull."
+          "text": "The §<item;mhera:component_heat_exchanger> moves up to 36 heat per side between adjacent heat-storing components and leaves hull transfer at 0. Because it never drains heat from the reactor hull, pre-heated MOX layouts use it to distribute fuel rod heat across multiple Advanced Heat Vents without losing the temperature bonus. It is made from one §<item;mhera:heat_exchanger> and four Gold Plates."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Heat capacity",
-              "5,000"
+              "5,000 heat"
             ],
             [
               "Neighbor transfer cap",
@@ -42,14 +42,14 @@
             ],
             [
               "Hull transfer cap",
-              "0 (isolated from hull)"
+              "0 (isolated from the hull)"
             ],
             [
               "Balancing rule",
-              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+              "Equalizes heat-to-capacity percentage in either direction; melts if capacity is exceeded"
             ],
             [
-              "Excluded parts",
+              "Excluded components",
               "Does not exchange heat with RSH-Condensators or LZH-Condensators"
             ]
           ]

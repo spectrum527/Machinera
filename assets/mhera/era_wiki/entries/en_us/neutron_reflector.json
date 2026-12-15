@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 190,
   "title": "Neutron reflector",
-  "summary": "Basic reflector rated for 30,000 neutron pulses that adds +4 FE and heat pulse to each adjacent fuel rod.",
+  "summary": "Basic reflector rated for 30,000 radiation pulses that adds +1 power pulse and +1 heat pulse to each adjacent fuel rod.",
   "icon": "mhera:neutron_reflector",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four Tin Dust, four Coal Dust, and one Copper Plate, the §<item;mhera:neutron_reflector> adds +4 FE pulse and +1 heat pulse to every orthogonally adjacent active fuel rod without burning nuclear fuel. Each cycle it takes wear equal to the sum of cell counts of adjacent active rods (1 for single, 2 for dual, 4 for quad)."
+          "text": "The §<item;mhera:neutron_reflector> adds +1 power pulse and +1 heat pulse to every orthogonally adjacent active fuel rod without consuming nuclear fuel itself. Each cycle it takes wear equal to the total cell count of adjacent active rods (1 for single, 2 for dual, 4 for quad), breaking once its 30,000-pulse durability runs out. It is crafted from four Tin Dust, four Coal Dust, and one Copper Plate."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Effect on adjacent rods",
-              "+4 FE pulse and +1 heat pulse per orthogonal rod"
+              "+1 power pulse and +1 heat pulse per orthogonal rod"
             ],
             [
               "Durability",
@@ -46,7 +46,7 @@
             ],
             [
               "Heat capacity",
-              "0 (does not absorb heat)"
+              "0 (does not absorb fission heat)"
             ]
           ]
         },

@@ -202,11 +202,14 @@ def check(args):
             sprint(1000)
             hot, engine, output = sample([heater, stirling, dynamo])
             (home / 'kinetic.json').write_text(json.dumps([pumped, hot, engine, output], indent=2))
-            if (amount(hot) != 3400 or amount(hot, 'heater_credit') != 0 or amount(output) != 13000
+            if (amount(hot) != 3400 or amount(hot, 'heater_credit') != 0 or amount(output) != 12000
                     or amount(engine, 'mhera_input_amount') != 0 or amount(engine, 'mhera_output_amount') != 1000
                     or 'mhera:hot_water' not in engine):
                 raise AssertionError('unexpected Stirling balance')
-            print('Stirling: 13000 - 12600 - 160 = 240 FE; 1000 mB hot water', flush=True)
+            net = amount(output) - (16000 - amount(hot)) - 160
+            if net != -760:
+                raise AssertionError(f'Unexpected Stirling net {net} FE')
+            print(f'Stirling: 12000 - 12600 - 160 = {net} FE; 1000 mB hot water', flush=True)
             # A second bank is charged from real fuel, separately from the washing line.
             # Each row has fifteen MFSUs. Both routes converge before the last segment
             # on the first bank, and enter separate faces on the second bank.

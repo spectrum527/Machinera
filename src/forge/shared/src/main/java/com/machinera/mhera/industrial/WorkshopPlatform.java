@@ -180,6 +180,7 @@ public final class WorkshopPlatform {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (net.minecraftforge.event.entity.player.ItemTooltipEvent event) -> {
                     WindRotorMount.appendTooltip(event.getItemStack(), event.getToolTip());
+                    ReactorComponentItem.appendTooltip(event.getItemStack(), event.getToolTip());
                     ElectricalTooltips.appendTooltip(event.getItemStack(), event.getToolTip());
                 });
         registerItem("steam_turbine", properties -> new Item(properties.stacksTo(1)));

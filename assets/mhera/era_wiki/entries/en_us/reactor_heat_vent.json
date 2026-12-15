@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 70,
   "title": "Reactor heat vent",
-  "summary": "Hull-coupled vent with 1,000 heat capacity that pulls up to 5 heat from the hull and vents 5 heat per cycle.",
+  "summary": "Hull-cooling vent with 1,000 heat capacity that draws up to 5 heat from the hull and vents up to 5 heat per cycle.",
   "icon": "mhera:reactor_heat_vent",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Surrounded by eight Copper Plates around a §<item;mhera:heat_vent>, the §<item;mhera:reactor_heat_vent> pulls up to 5 heat per cycle from the reactor hull and dissipates up to 5 heat from itself. Without adjacent fuel rods dumping extra heat into it, it runs heat-neutral at full hull suction."
+          "text": "Unlike the standard vent, the §<item;mhera:reactor_heat_vent> pulls heat directly out of the reactor hull. Each cycle it absorbs up to 5 hull heat and vents up to 5 heat from itself, so placing it away from fuel rods lets it cool the hull steadily while running or shut down without building up internal heat. It is crafted by surrounding a §<item;mhera:heat_vent> with eight Copper Plates."
         },
         {
           "type": "table",
@@ -34,11 +34,11 @@
           "rows": [
             [
               "Heat capacity",
-              "1,000"
+              "1,000 heat"
             ],
             [
               "Self-venting rate",
-              "5 heat/cycle"
+              "Up to 5 heat/cycle"
             ],
             [
               "Hull heat draw",
@@ -56,7 +56,7 @@
         },
         {
           "type": "paragraph",
-          "text": "If placed directly adjacent to an active fuel rod while the hull is hot, combined rod heat plus 5 hull suction can exceed its 5/cycle cooling rate unless assisted by an adjacent §<item;mhera:component_heat_vent>."
+          "text": "Placing this vent directly beside an active fuel rod while the hull is hot can push total incoming heat above its 5 heat/cycle venting limit. Without an adjacent §<item;mhera:component_heat_vent> to shed the excess, stored heat will eventually exceed 1,000 and destroy the vent."
         },
         {
           "type": "recipe",

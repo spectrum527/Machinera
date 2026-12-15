@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 100,
   "title": "Crop Harvester",
-  "summary": "Agricultural harvester that collects ripe Crop Stick drops across a 9x3x9 area at 124 FE per harvest.",
+  "summary": "Automated agricultural harvester that inspects ripe Crop Sticks across a 9x3x9 area, harvests produce at 124 FE per plant, and stores drops in 8 output slots.",
   "icon": "mhera:crop_harvester",
   "tags": [
     "crop harvester",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:crop_harvester> is a harvesting machine paired with the §<link;mhera:cropmatron#overview;Crop-Matron>. Holding up to 40,000 FE, it scans 12 positions every 4 ticks across a 9x3x9 volume (±4 horizontally, -1 to +1 vertically) and harvests ripe non-weed §<link;mhera:crop_stick#overview;Crop Stick> plants at 124 FE per harvest while leaving the plant rooted to regrow."
+          "text": "The §<item;mhera:crop_harvester> works alongside the §<link;mhera:cropmatron#overview;Crop-Matron> and holds a 40,000 FE buffer. Every 4 ticks it checks 12 positions across a 9x3x9 volume (±4 blocks horizontally, -1 to +1 vertically), harvesting ripe non-weed §<link;mhera:crop_stick#overview;Crop Stick> plants for 124 FE while leaving each plant rooted to regrow."
         },
         {
           "type": "table",
@@ -31,7 +31,7 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Scan area and cadence",
@@ -43,11 +43,11 @@
             ],
             [
               "Inventory slots",
-              "8 output slots (0 to 7) and 1 battery slot (8)"
+              "8 output slots and 1 battery discharge slot"
             ],
             [
               "Multiple drops",
-              "The output slots must hold the entire harvest. If space runs out, the plant keeps its stage and the machine spends no energy."
+              "The output slots must hold the entire harvest; if space runs out, the plant keeps its stage and the machine spends no energy"
             ]
           ]
         },
@@ -65,8 +65,8 @@
         {
           "type": "bullets",
           "items": [
-            "Before harvesting a ripe crop, the machine verifies that slots 0 through 7 have space for the full drop stack; if full, it leaves the crop on the stick instead of spilling items onto the ground.",
-            "Attach hoppers or item pipes with an extraction nozzle to pull harvested produce into storage or processing lines."
+            "Before harvesting a ripe crop, the machine checks that its 8 output slots can hold the full drop; if full, the crop stays on the stick and does not spill onto the ground.",
+            "Attach hoppers below or on the sides, or connect bronze or steel item pipes with an extraction nozzle, to send harvested crops such as Ferru, Cyprium, Stickreed, or Terra Wart to storage or processing lines."
           ]
         }
       ]

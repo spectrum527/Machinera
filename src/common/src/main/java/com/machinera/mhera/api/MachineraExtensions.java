@@ -35,7 +35,7 @@ public final class MachineraExtensions {
      * Loads and executes all {@link MachineraExtensionProvider} services visible to {@code
      * classLoader}. Primarily useful for tests and isolated classloader harnesses.
      */
-    public static List<String> loadFrom(
+    public static synchronized List<String> loadFrom(
             ClassLoader classLoader, BiConsumer<String, Throwable> onError) {
         List<String> ids = new ArrayList<>();
         var loader = ServiceLoader.load(MachineraExtensionProvider.class, classLoader);
@@ -59,8 +59,12 @@ public final class MachineraExtensions {
                 if (id == null || id.isBlank()) {
                     id = provider.getClass().getName();
                 }
-                provider.register();
-                CropRegistrar.register(id, provider::registerCrops);
+                String owner = id;
+                ExtensionRegistration.run(
+                        () -> {
+                            provider.register();
+                            CropRegistrar.register(owner, provider::registerCrops);
+                        });
                 ids.add(id);
             } catch (Throwable error) {
                 if (onError != null) {

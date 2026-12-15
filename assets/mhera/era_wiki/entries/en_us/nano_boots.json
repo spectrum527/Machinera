@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 130,
   "title": "NanoSuit Boots",
-  "summary": "powered feet armor storing 4,000,000 FE that absorbs incoming damage using stored energy instead of durability.",
+  "summary": "Powered foot armor storing 4,000,000 FE that absorbs incoming damage with stored energy instead of physical durability.",
   "icon": "mhera:nano_boots",
   "tags": [
     "nanosuit boots",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:nano_boots> is a electric armor piece built from §<item;mhera:carbon_plate> and an §<item;mhera:energy_crystal>. It absorbs incoming damage by spending stored FE without taking physical wear, and upgrades into the corresponding QuantumSuit piece."
+          "text": "The §<item;mhera:nano_boots> is an electric armor piece crafted from §<item;mhera:carbon_plate> and an §<item;mhera:energy_crystal>. It absorbs incoming damage by spending stored FE without taking physical wear, and wearing all four charged NanoSuit pieces splits and absorbs regular damage across the set."
         },
         {
           "type": "table",
@@ -48,6 +48,10 @@
             [
               "Unpowered armor value",
               "0"
+            ],
+            [
+              "Upgrade path",
+              "Combines with Iridium Reinforced Plates and a Lapotron Crystal to craft the matching QuantumSuit piece"
             ]
           ]
         },

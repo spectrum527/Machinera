@@ -3,7 +3,7 @@
   "category": "energy_adapters",
   "order": 10,
   "title": "旧版低压能源适配器迁移",
-  "summary": "3.9.9 的旧设备在迁移副本时替换为一级分流合流器。",
+  "summary": "迁移 3.9.9 存档副本时，旧版低压能源适配器会替换为一级分流合流器。",
   "icon": "mhera:lv_transformer",
   "tags": [
     "lv_energy_adapter",
@@ -15,15 +15,15 @@
   "sections": [
     {
       "id": "overview",
-      "title": "副本迁移",
+      "title": "存档副本迁移",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "方块与物品都替换为§<link;mhera:lv_transformer#overview;一级分流合流器>。原主面朝向不变。主面原来接收 FE 时固定为分流，原来输出 FE 时固定为合流。"
+          "text": "世界中已放置的方块和物品栏里的物品，都会自动替换为§<link;mhera:lv_transformer#overview;一级分流合流器>，并保持原来的主面朝向不变。如果旧设备的主面原本用来接收 FE，迁移后会锁定为分流模式；如果原本用来输出 FE，则会锁定为合流模式。"
         },
         {
           "type": "paragraph",
-          "text": "只转换实际余额。主缓冲最多保存 2,560 FE。新设备可直接接入 FE 网络。"
+          "text": "迁移时只按旧设备里实际存着的电量折算，新设备的主缓冲最多能存 2,560 FE，转换完成后就能直接接入 FE 电网使用。"
         }
       ]
     }

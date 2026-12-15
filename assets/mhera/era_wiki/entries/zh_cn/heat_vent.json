@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 50,
   "title": "散热片",
-  "summary": "基础反应堆散热元件，储热上限 1,000，每周期消除自身 6 点热量。",
+  "summary": "基础主动散热元件，储热上限为 1,000 点，每周期消除自身最多 6 点热量，不从反应堆外壳吸热。",
   "icon": "mhera:heat_vent",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:heat_vent> 是最基础的主动散热元件。它可直接紧贴单根 §<item;mhera:uranium_fuel_rod> 接收每周期 4 点裂变热并全额散除，也可接收相邻热交换器导来的热量；但它不会主动抽取反应堆外壳热量。"
+          "text": "§<item;mhera:heat_vent>是反应堆最基础的主动散热元件。将它放在孤立的单根§<item;mhera:uranium_fuel_rod>旁边时，每周期可吸收燃料棒产生的全部 4 点裂变热并直接散除；它也能消散相邻热交换器导来的热量，最高速率为每周期 6 点，不会主动抽取反应堆外壳的热量。"
         },
         {
           "type": "table",
@@ -33,30 +33,30 @@
           ],
           "rows": [
             [
-              "自身储热容量",
-              "1,000"
+              "自身储热上限",
+              "1,000 点热量"
             ],
             [
               "自身散热速率",
-              "6 热/周期"
+              "最多 6 点/周期"
             ],
             [
-              "从堆壳抽热上限",
-              "0（不从堆壳吸热）"
+              "从反应堆外壳吸热",
+              "0（不从外壳吸热）"
             ],
             [
               "为相邻元件散热",
               "0（仅散除自身热量）"
             ],
             [
-              "流体模式换热比",
-              "每散除 1 点热量转化 2 mB 热冷却液"
+              "流体模式换热比例",
+              "每散除 1 点热量产生 2 mB 热冷却液"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "同时用于合成 §<item;mhera:advanced_heat_vent> 与 §<item;mhera:reactor_heat_vent>，也是 §<item;mhera:component_heat_vent> 和 §<item;mhera:rsh_condensator> 的前置材料。"
+          "text": "它在合成中用途广泛，既用于制作§<item;mhera:advanced_heat_vent>和§<item;mhera:reactor_heat_vent>，也是§<item;mhera:component_heat_vent>与§<item;mhera:rsh_condensator>的前置材料。"
         },
         {
           "type": "recipe",

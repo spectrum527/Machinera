@@ -64,12 +64,12 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电炉兼容全部原版与模组熔炉配方，适合紧接在§<link;mhera:macerator#overview;打粉机>或§<link;mhera:ore_washing_plant#overview;洗矿机>之后将矿粉烧炼成金属锭。下方放电槽除了支持 电池放电外，在机内剩余缓存空间不少于 3,200 FE 时还可直接消耗红石粉补充 3,200 FE。"
+          "text": "电炉兼容全部原版与模组熔炉配方，适合紧接在§<link;mhera:macerator#overview;打粉机>或§<link;mhera:ore_washing_plant#overview;洗矿机>之后，将矿粉烧炼成金属锭。下方放电槽除了支持电池放电外，在机内剩余缓存空间不少于 3,200 FE 时，还可直接消耗红石粉补充 3,200 FE。"
         },
         {
           "type": "bullets",
           "items": [
-            "右侧 4 个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>与§<link;mhera:transformer_upgrade#overview;I/O升级>及§<link;mhera:energy_storage_upgrade#overview;储能升级>。",
+            "右侧 4 个升级槽可安装§<link;mhera:overclocker_upgrade#overview;超频升级>、§<link;mhera:transformer_upgrade#overview;I/O升级>与§<link;mhera:energy_storage_upgrade#overview;储能升级>。",
             "安装§<link;mhera:pulling_upgrade#overview;抽入升级>或§<link;mhera:ejector_upgrade#overview;弹出升级>（含高级型号）后，机器可自动从相邻容器抓取待烧炼原料并推送成品。",
             "需要同时高速烧炼两组原料时，可将电炉进一步升级为§<link;mhera:induction_furnace#overview;感应炉>。"
           ]

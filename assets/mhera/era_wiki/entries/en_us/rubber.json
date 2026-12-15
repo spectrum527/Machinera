@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 160,
   "title": "Rubber and Sticky Resin",
-  "summary": "Core electrical insulation material refined from Sticky Resin at 1x yield in a furnace, 3x in an Extractor, or 4x via creosote vulcanization.",
+  "summary": "Primary electrical insulation and hazmat material refined from Sticky Resin at 1x yield in a furnace, 3x in an Extractor, or 4x via creosote vulcanization.",
   "icon": "mhera:rubber",
   "tags": [
     "rubber",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:resin> is tapped from Rubber Trees or harvested from Sticky Reed crops and refined into §<item;mhera:rubber> to insulate cables and craft boots, Hazmat gear, and Heat Conductors. Upgrading from smelting to extraction and vulcanization quadruples yield per resin."
+          "text": "§<item;mhera:resin> is tapped from Rubber Tree resin holes or harvested from Sticky Reed crops and refined into §<item;mhera:rubber> to insulate cables and craft Rubber Boots, Hazmat armor, and Heat Conductors. Upgrading from smelting to extraction and chemical vulcanization increases output from 1 to 4 Rubber per resin."
         },
         {
           "type": "table",

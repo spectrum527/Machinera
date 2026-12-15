@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 70,
   "title": "Pump attachment (32 mB/t)",
-  "summary": "Fluid-pipe-only attachment that pulls up to 32 mB/t (640 mB/s) from an adjacent tank or machine without drawing FE.",
+  "summary": "Unpowered fluid-pipe attachment that pulls up to 32 mB/t (640 mB/s) from an adjacent tank or machine.",
   "icon": "mhera:pump_cover_lv",
   "tags": [
     "logistics",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted shapelessly from a Medium Bronze Fluid Pipe, a Piston, and an Insulated Copper Cable, the §<link;mhera:pump_cover_lv#overview;Pump attachment (32 mB/t)> mounts onto any open face of a fluid pipe. It draws up to 32 mB/t from an adjacent fluid source without requiring electrical power, bounded only by free space in the host pipe."
+          "text": "Crafted shapelessly from a Medium Bronze Fluid Pipe, a Piston, and an Insulated Copper Cable, the §<item;mhera:pump_cover_lv> mounts onto any open face of a fluid pipe. It needs no FE and draws up to 32 mB/t from an adjacent tank or machine output, limited only by free space in the pipe."
         },
         {
           "type": "table",
@@ -36,19 +36,19 @@
           "rows": [
             [
               "Compatible pipes",
-              "Bronze and Steel Fluid Pipes (requires an open, un-nozzled face)"
+              "Bronze and Steel Fluid Pipes (requires an open face without a nozzle or closed valve)"
             ],
             [
               "Extraction rate",
-              "Up to 32 mB/t (640 mB/s)"
+              "Up to 32 mB/t (640 mB/s; exceeds the 20 mB/t native rate when mounted on a Tiny Bronze Fluid Pipe)"
             ],
             [
               "One-way valve",
-              "Prevents fluid inside the pipe from draining back out through the covered face"
+              "Pulls fluid inward only and prevents fluid inside the pipe from draining back out through the covered face"
             ],
             [
               "Removal tool",
-              "Right-click with a Crowbar to remove"
+              "Right-click the covered face with a Crowbar to remove"
             ]
           ]
         },

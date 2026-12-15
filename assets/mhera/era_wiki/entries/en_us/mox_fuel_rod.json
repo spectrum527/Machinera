@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 20,
   "title": "MOX fuel rods",
-  "summary": "10,000-cycle plutonium-uranium mixed oxide rods whose FE output scales up to 5x with reactor hull heat.",
+  "summary": "10,000-cycle plutonium-uranium mixed oxide rods whose FE output scales linearly up to 5x with reactor hull heat.",
   "icon": "mhera:mox_fuel_rod",
   "tags": [
     "nuclear",
@@ -29,11 +29,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mox_fuel_rod>, §<item;mhera:dual_mox_fuel_rod>, and §<item;mhera:quad_mox_fuel_rod> burn mixed oxide nuclear fuel for 10,000 reactor cycles (10,000 seconds). Heat generation per cycle follows the same 2 * C * P * (P + 1) formula as Uranium rods, and unshielded rods apply Radiation (200 ticks, amplifier 100)."
+          "text": "§<item;mhera:mox_fuel_rod>, §<item;mhera:dual_mox_fuel_rod>, and §<item;mhera:quad_mox_fuel_rod> burn plutonium-uranium mixed oxide fuel for 10,000 reactor cycles (10,000 seconds). Heat generation per cycle uses the same 2 × C × P × (P + 1) formula as Uranium rods, and carrying fresh or depleted MOX rods without full hazmat protection inflicts Radiation (200 ticks, strength 100)."
         },
         {
           "type": "paragraph",
-          "text": "In electric mode, MOX electrical output scales linearly with the reactor's current hull heat ratio: 5 * C * P * (1 + 4 * heat / maxHeat) FE/t. Output starts at 1.0x at cold hull (0 heat), reaches 3.0x at 50% hull heat, and hits 4.4x at 85% hull heat. Fluid mode disables direct FE output without boosting heat output, so pre-heated hull operation applies only to electric reactors."
+          "text": "In electric mode, MOX electrical output scales linearly with the reactor's current hull heat ratio: 20 × C × P × (1 + 4 × hull heat / max hull heat) FE/t. Output starts at 1.0x on a cold hull (0 heat), rises to 3.0x at 50% hull heat, and reaches 4.4x at 85% hull heat. Fluid mode suppresses direct FE output without raising heat generation, so pre-heated hull operation applies only to electric reactors."
         },
         {
           "type": "table",
@@ -117,7 +117,7 @@
           "type": "callout",
           "style": "warning",
           "title": "Hull heat stability",
-          "text": "Avoid Reactor Heat Vents, Overclocked Heat Vents, and hull-coupled heat exchangers in pre-heated MOX layouts. Those parts pull heat out of the hull, which either drains your temperature bonus or destroys overloaded vents. Cool the rods directly with Component Heat Exchangers, Heat Vents, and Component Heat Vents."
+          "text": "Do not install Reactor Heat Vents, Overclocked Heat Vents, or hull-coupled heat exchangers in pre-heated MOX layouts. Those components draw heat out of the reactor hull, reducing the temperature multiplier or melting overloaded Overclocked Heat Vents and upsetting thermal balance. Cool the rods inside the component grid with Component Heat Exchangers, Heat Vents, and Component Heat Vents."
         },
         {
           "type": "table",

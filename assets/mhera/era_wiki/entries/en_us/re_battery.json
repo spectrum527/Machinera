@@ -3,12 +3,12 @@
   "category": "batteries_packs",
   "order": 20,
   "title": "RE-Battery",
-  "summary": "Rechargeable energy cell storing 40,000 FE with a 400 FE/t transfer limit.",
+  "summary": "Rechargeable battery storing 40,000 FE with a 400 FE/t transfer limit.",
   "icon": "mhera:re_battery",
   "tags": [
     "re-battery",
     "battery",
-    "eu storage"
+    "fe storage"
   ],
   "item_bindings": [
     "mhera:re_battery"
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:re_battery> is a rechargeable portable power source with a capacity of 40,000 FE. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in compatible machines and gear."
+          "text": "The §<item;mhera:re_battery> is a basic rechargeable battery with a 40,000 FE capacity. It is used to build generators and LV Storage Units, as well as drills and the Electric Wrench."
         },
         {
           "type": "table",
@@ -50,7 +50,7 @@
         },
         {
           "type": "paragraph",
-          "text": "An empty rechargeable battery stacks to 64. A charge of even 1 FE makes it a single item. Leave room to separate the rest of an empty stack."
+          "text": "Empty RE-Batteries stack up to 64, while holding even 1 FE turns a battery into a single unstackable item. Leave an open slot when charging a stack so the remaining empty batteries have room to split off."
         }
       ]
     },
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "Supplies FE in machine discharge slots, or transfers power to a tool held in the opposite hand when right-clicked.",
-            "Stacks up to 64 when completely empty and switches to stack size 1 while holding any charge."
+            "Supplies FE in machine or storage discharge slots, or transfers power to a powered tool held in the opposite hand when right-clicked.",
+            "Stacks up to 64 when completely empty and switches to a stack size of 1 while holding any charge."
           ]
         }
       ]

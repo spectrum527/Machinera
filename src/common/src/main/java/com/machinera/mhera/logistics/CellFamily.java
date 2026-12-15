@@ -1,5 +1,6 @@
 package com.machinera.mhera.logistics;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashSet;
@@ -84,9 +85,10 @@ public enum CellFamily {
      *
      * <p>Both {@code itemId} and {@code fluidId} accept full {@code namespace:path} identifiers as
      * well as bare {@code path} shorthands (resolved under {@code mhera:}). Registration is
-     * thread-safe and idempotent; built-in empty shells cannot be overridden.
+     * idempotent. Previously bound items cannot change fluid or family, including built-in cells.
      */
-    public static void registerNamedCell(CellFamily family, String itemId, String fluidId) {
+    public static synchronized void registerNamedCell(
+            CellFamily family, String itemId, String fluidId) {
         Objects.requireNonNull(family, "family");
         String fullItemId = normalizeId(itemId);
         String fullFluidId = normalizeId(fluidId);
@@ -97,6 +99,12 @@ public enum CellFamily {
             throw new IllegalArgumentException(
                     "Cannot register empty shell as a named cell: " + fullItemId);
         }
+        CellFamily previous = of(fullItemId);
+        if (previous != null) {
+            if (previous == family && fullFluidId.equals(fluidForNamedCell(fullItemId))) return;
+            throw new IllegalArgumentException("Conflicting cell binding for " + fullItemId);
+        }
+        ExtensionRegistration.onFailure(() -> removeNamedCell(fullItemId));
         EXTERNAL_FAMILIES.put(fullItemId, family);
         EXTERNAL_ITEM_TO_FLUID.put(fullItemId, fullFluidId);
         EXTERNAL_FLUID_TO_ITEM.get(family).putIfAbsent(fullFluidId, fullItemId);
@@ -261,7 +269,10 @@ public enum CellFamily {
     }
 
     static void unregisterNamedCellForTest(String itemId) {
-        String fullId = normalizeId(itemId);
+        removeNamedCell(normalizeId(itemId));
+    }
+
+    private static synchronized void removeNamedCell(String fullId) {
         CellFamily family = EXTERNAL_FAMILIES.remove(fullId);
         String fluid = EXTERNAL_ITEM_TO_FLUID.remove(fullId);
         if (family != null && fluid != null) {

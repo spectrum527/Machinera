@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 90,
   "title": "Rubber Boots",
-  "summary": "Insulated boots (64 durability) that cancel fall damage from 3 to 10 blocks and complete the four-piece Hazmat ensemble.",
+  "summary": "Insulated boots (64 durability) that negate fall damage from 3 to 10 blocks and complete the four-piece Hazmat set.",
   "icon": "mhera:rubber_boots",
   "tags": [
     "rubber boots",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rubber_boots> are crafted from §<item;mhera:rubber> and wool. Worn alone, they cancel fall damage for falls greater than 3 blocks and up to 10 blocks as long as enough durability remains; worn with the three Hazmat pieces, they complete radiation and fire protection."
+          "text": "§<item;mhera:rubber_boots> are crafted from §<item;mhera:rubber> and wool. Worn alone, they cancel fall damage for falls greater than 3 blocks and up to 10 blocks as long as enough durability remains, spending (distance - 3) / 2 durability per landing, rounded up; worn with the other three Hazmat pieces, they complete radiation and fire protection."
         },
         {
           "type": "table",
@@ -39,11 +39,11 @@
             ],
             [
               "Fall absorption range",
-              "Falls > 3 blocks and <= 10 blocks"
+              "Greater than 3 blocks and up to 10 blocks (negates damage while durability lasts)"
             ],
             [
               "Durability cost per fall",
-              "ceil((distance - 3) / 2)"
+              "(distance - 3) / 2, rounded up"
             ]
           ]
         },

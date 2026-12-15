@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 180,
   "title": "建筑泡沫粉、颗粒与浆液",
-  "summary": "由石粉、黏土粉与沙子配制的速凝建材浆料，加注至建筑泡沫喷枪与背包后用于浇筑泡沫墙与防爆石。",
+  "summary": "由石粉、黏土粉与沙子等配制的速凝建筑浆料，灌入建筑泡沫喷枪或背包后可浇筑泡沫墙与防爆石。",
   "icon": "mhera:cf_powder",
   "tags": [
     "建筑泡沫粉",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cf_powder>由石粉与黏土粉，配合沙子和煤粉合成（也可压缩为固态§<item;mhera:pellet>）。在装罐机富集模式将 1 份建筑泡沫粉混入 1,000 mB 水，或在化学反应池将石粉 ×2 与黏土粉 ×2，外加沙子 ×2 和 1,000 mB 水搅拌，均可制得 1,000 mB 液态建筑泡沫（对应§<item;mhera:construction_foam_cell>与§<item;mhera:construction_foam_bucket>）。"
+          "text": "§<item;mhera:cf_powder>由石粉和黏土粉配合沙子与煤粉合成，也可进一步制成固态§<item;mhera:pellet>。在流体/固体装罐机富集模式中将 1 份建筑泡沫粉混入 1,000 mB 水，或在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中将石粉 ×2、黏土粉 ×2 与沙子 ×2 加 1,000 mB 水反应，都能制得 1,000 mB 液态建筑泡沫（对应§<item;mhera:construction_foam_cell>和§<item;mhera:construction_foam_bucket>）。"
         },
         {
           "type": "recipe",

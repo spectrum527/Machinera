@@ -33,8 +33,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Loader-neutral coordinator for Machinera's bundled startup preload and server datapack reload of
- * {@code data/<ns>/chemical_reaction/*.json} and {@code
- * data/<ns>/mhera_recipes/{electrolyzer,fermenter,blast_furnace,chemical_spray,uu_amplifier}/*.json}.
+ * {@code data/<ns>/chemical_reaction/*.json} and {@code data/<ns>/mhera_recipes/<category>/*.json}
+ * for {@link MheraDataRecipes#ALL_CATEGORIES}.
  *
  * <p>All optional cross-mod recipes are parsed and pruned once at load/reload time via {@link
  * RecipePresenceFilter}, leaving zero dead recipes and zero per-tick filtering overhead.

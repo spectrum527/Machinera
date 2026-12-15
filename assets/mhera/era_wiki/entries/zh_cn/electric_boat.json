@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 260,
   "title": "电动艇",
-  "summary": "由骑乘者身上储电背包供能的高速快艇，每刻消耗 16 FE 提供 +0.042 推进加速度。",
+  "summary": "由驾驶员穿戴的储电背包供电的高速快艇，每刻消耗 16 FE 提供 +0.042 推进加速度。",
   "icon": "mhera:electric_boat",
   "tags": [
     "电动艇",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_boat>是机电纪元航速最快的人员水上载具，艇体自身不设电池槽，直接从驾驶员胸甲槽或背部饰品槽穿戴的储电背包取电。供电充足时每刻消耗 16 FE，输出 +0.042 推进力。"
+          "text": "§<item;mhera:electric_boat>是机电纪元航速最快的人员水上载具。艇体本身没有电池槽，会直接从驾驶员胸甲槽或 Curios 背部饰品槽穿戴的§<item;mhera:batpack>、§<item;mhera:advanced_batpack>或§<item;mhera:energy_pack>取电，供电充足时每刻消耗 16 FE，输出 +0.042 推进加速度。"
         },
         {
           "type": "table",
@@ -43,7 +43,7 @@
             ],
             [
               "无背包或断电状态",
-              "附加推力归零，仅保留基础漂浮与普通划行，回收完整掉落电动艇"
+              "附加推力归零，仅保留基础漂浮与普通划行，回收时完整掉落§<item;mhera:electric_boat>"
             ]
           ]
         },
@@ -60,7 +60,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电动艇适合单人高速巡航；若需跨海域自动化批量运送货物，可参阅同生态物流纪元的智能港口与电动货运船系统。"
+          "text": "电动艇适合单人高速巡航。如果需要跨海域自动化批量运送货物，可以查看同生态物流纪元的智能港口与电动货运船。"
         }
       ]
     }

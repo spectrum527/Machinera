@@ -24,13 +24,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:ejector_upgrade> crafts from a Piston and four Tin Plates (or four Dense Tin Plates for 9 upgrades). By default it checks all six faces; Sneak+Right-clicking a block face binds the upgrade to that world direction, and Sneak+Right-clicking the same face again resets it to all faces."
+          "text": "The §<item;mhera:ejector_upgrade> is crafted from a Piston and four Tin Plates, or four Dense Tin Plates for 9 upgrades at once. By default it checks all six faces; Sneak+Right-clicking a block face locks output to that world direction, and Sneak+Right-clicking the same face again resets it to all six faces."
         },
         {
           "type": "table",
           "headers": [
             "Stack count in slot",
-            "Max items pushed per face (4^(min(4, n - 1)))"
+            "Max items pushed per face (×4 per extra upgrade, up to 64)"
           ],
           "rows": [
             [
@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Besides electric processors and the Chemical Reaction Pool, placing one in slot 26 of an §<link;mhera:item_buffer#overview;Item Buffer> enables active front-face ejection of up to 16 items every 8 ticks."
+          "text": "Besides electric processors and the Chemical Reaction Pool, placing one in the dedicated upgrade slot of an §<link;mhera:item_buffer#overview;Item Buffer> enables active front-face ejection of up to 16 items every 8 ticks."
         },
         {
           "type": "recipe",

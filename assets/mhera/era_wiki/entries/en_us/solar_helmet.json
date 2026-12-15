@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:solar_helmet> mounts a compact solar cell on the head slot and never wears out. Under an unobstructed sky during clear daytime, it delivers 4 FE/t into rechargeable equipment worn in the chest slot (or a Curios back slot)."
+          "text": "The §<item;mhera:solar_helmet> mounts a compact solar cell on the head slot, stores no energy itself, and never wears out. Under an unobstructed sky during clear daytime, it produces 4 FE/t and sends it into rechargeable gear worn in the chest slot or a Curios back slot."
         },
         {
           "type": "table",
@@ -38,8 +38,8 @@
               "4 FE/t in clear daylight with sky access"
             ],
             [
-              "Charge target",
-              "Chest slot equipment first, then Curios back slot"
+              "Charge priority",
+              "Chest slot equipment (including a mounted jetpack) first, then Curios back slot"
             ],
             [
               "Durability",

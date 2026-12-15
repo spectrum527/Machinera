@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 10,
   "title": "超频升级",
-  "summary": "缩短加工时间并提高功耗。需要同时考虑电源、导线和机器输入速率。",
+  "summary": "缩短机器加工时间并提高功耗，安装前需同时核对供电端、导线和机器输入上限。",
   "icon": "mhera:overclocker_upgrade",
   "tags": [
     "upgrade",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "标准加工机每片超频将基础工时乘 0.7、功率乘 1.6，先按 FE 计算再取整。机器能在电力不足时蓄电续作。下表为打粉机满料数据。"
+          "text": "在标准加工机中，每装入 1 片超频升级都会将基础加工时间乘以 0.7、功率乘以 1.6，具体数值先按 FE 计算再取整。电力不足时，机器会暂停并继续蓄电，电量充足后再接着运行。下表以满料运行的打粉机为例。"
         },
         {
           "type": "table",
@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "16 片超频时建议至少安装 1 片§<link;mhera:transformer_upgrade#overview;I/O升级>，将输入上限从 4,096 提至 16,384 FE/t。"
+          "text": "装入 16 片超频升级时，建议至少搭配 1 片§<link;mhera:transformer_upgrade#overview;I/O升级>，将机器输入上限从 4,096 提至 16,384 FE/t。"
         }
       ]
     },
@@ -102,9 +102,9 @@
         {
           "type": "bullets",
           "items": [
-            "合成产量随冷却单元等级倍增：使用 3 个 §<item;mhera:reactor_coolant_cell> 产出 2 枚，使用 3 个 §<item;mhera:triple_reactor_coolant_cell> 产出 6 枚，使用 3 个 §<item;mhera:sextuple_reactor_coolant_cell> 一次产出 12 枚。",
-            "高超频时先检查供电端、每段导线和机器输入，再根据需要安装 I/O升级与储能升级。",
-            "适用于打粉机、提取机与压缩机，以及电炉、金属成型机和洗矿机；同样兼容热能离心机、回收机与切块机，还有装罐机、固体装罐机和流体灌装机，外加泵、UU 物质组装台与化学反应池（电解机也支持超频升级）。"
+            "使用更高级的冷却单元可成倍提高单次合成产量：3 个§<item;mhera:reactor_coolant_cell>产出 2 枚，3 个§<item;mhera:triple_reactor_coolant_cell>产出 6 枚，3 个§<item;mhera:sextuple_reactor_coolant_cell>一次产出 12 枚。",
+            "高倍超频时应先核对供电端、每段导线和机器输入上限，再按需加装 I/O升级与储能升级。",
+            "支持各类加工机器（如打粉机、提取机、压缩机、电炉、金属成型机、洗矿机、热能离心机、回收机与方块切割机）、流体与装罐设备（如流体/固体装罐机、固体装罐机、流体装罐机、泵与电解机），以及 UU 物质组装台和化学反应池；感应炉不支持超频升级。"
           ]
         }
       ]

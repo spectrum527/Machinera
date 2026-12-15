@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wrench> rotates and dismantles Machinera machines, storage blocks, transformers, tanks, and pipes. Aiming at a supported block highlights blue edge zones for rotation and a red center zone for safe removal."
+          "text": "The §<item;mhera:wrench> rotates and dismantles Machinera machines, storage blocks, tanks, and pipes. Aiming at a supported block displays blue edge zones for rotation and a red center zone for safe removal."
         },
         {
           "type": "table",
@@ -39,11 +39,11 @@
             ],
             [
               "Blue edge zones",
-              "Rotates the machine or toggles pipe connections toward that side (1 durability)"
+              "Rotates the block's facing or output side, or toggles pipe connections toward that side (1 durability)"
             ],
             [
               "Red center zone",
-              "Dismantles the block intact (1 durability)"
+              "Dismantles machines, storage blocks, tanks, pipes, and cables intact (1 durability)"
             ],
             [
               "Tag compatibility",
@@ -66,19 +66,19 @@
           "type": "callout",
           "style": "warning",
           "title": "Avoid mining machines with pickaxes",
-          "text": "Breaking Machinera machines with a pickaxe can revert them to §<item;mhera:machine>. Always click the red center zone with a wrench to recover the machine."
+          "text": "Mining Machinera machines with a regular pickaxe can drop only a §<item;mhera:machine> instead of the full block. Click the red center zone with a wrench to recover machines and storage blocks intact."
         },
         {
           "type": "bullets",
           "items": [
-            "Clicking one of the four blue edge rectangles turns the block toward the matching world direction while keeping its inventory and tank contents.",
-            "Clicking gaps between rectangles or unsupported directions cancels the action and spends no durability.",
-            "Dismantled energy storage blocks retain 80% of their stored FE by default."
+            "Clicking any of the four blue edge rectangles rotates the block toward that direction while keeping its inventory and fluid contents.",
+            "Clicking gaps between zones or an unsupported direction cancels the action and spends no durability.",
+            "Dismantled energy storage blocks keep 80% of their stored FE by default."
           ]
         },
         {
           "type": "paragraph",
-          "text": "With a Configurator, item, fluid and energy modes change only the selected channel. Rotate mode faces the clicked side, or the opposite side while sneaking. Sneak and right-click in wrench mode to dismantle with permission."
+          "text": "With a Configurator, item, fluid, and energy modes change only the matching channel on the clicked face. Rotate mode faces the clicked side, or the opposite side while sneaking; sneak-right-click in wrench mode to dismantle when permitted."
         }
       ]
     }

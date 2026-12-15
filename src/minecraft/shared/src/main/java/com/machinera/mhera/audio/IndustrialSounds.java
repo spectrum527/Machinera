@@ -1,5 +1,6 @@
 package com.machinera.mhera.audio;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +40,7 @@ public final class IndustrialSounds {
             throw new IllegalArgumentException("soundEventId must not be blank");
         }
         String normalizedBlock = blockId.contains(":") ? blockId : "mhera:" + blockId;
-        ADDON_LOOPS.put(normalizedBlock, soundEventId);
+        ExtensionRegistration.put(ADDON_LOOPS, normalizedBlock, soundEventId);
     }
 
     /** Looks up the configured loop sound event ID for a full {@code ns:path} or bare block ID. */

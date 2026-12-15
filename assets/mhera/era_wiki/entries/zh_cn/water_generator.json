@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 60,
   "title": "水力发电机",
-  "summary": "既可浸入水体被动微弱发电，也可消耗水桶或水单元按 4 FE/t 发电的设备。",
+  "summary": "支持周围水体被动发电和消耗水容器按 4 FE/t 发电的早期水电设备。",
   "icon": "mhera:water_generator",
   "tags": [
     "water_generator",
@@ -22,38 +22,42 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:water_generator> 是早期的水力发电方块，具备容器耗水与周围水体被动感应两种工作方式。"
+          "text": "§<item;mhera:water_generator>是早期的水力发电方块，支持两种工作方式：消耗装水的容器按 4 FE/t 发电，或利用周围 3×3×3 范围内的水体被动发电。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
+              "内置缓存",
+              "16 FE"
+            ],
+            [
               "容器供水模式",
-              "每份 1,000 mB 水桶或水单元维持 500 刻，输出 4 FE/t（共 2,000 FE）"
+              "每份 1,000 mB 水桶或水单元运行 500 刻，输出 4 FE/t（共 2,000 FE）并返还空容器"
             ],
             [
               "环境水体模式",
-              "每 64 刻扫描周围 3×3×3 区域，每格水体提供 0.04 FE/t（最多 26 格水 = 1.04 FE/t）"
+              "每 64 刻扫描周围 3×3×3 区域，每格水体提供 0.04 FE/t（最多 26 格水为 1.04 FE/t，留 1 格接导线时 25 格水为 1 FE/t）"
             ],
             [
               "槽位配置",
-              "1 个水容器输入槽，1 个空容器返还槽，1 个 充电槽"
+              "1 个水容器输入槽，1 个空容器返还槽，1 个充电槽"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "缓存 16 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 16 FE 电力缓存同时向充电槽和电网供电，两者共用 128 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与使用提示",
+      "title": "合成与使用说明",
       "blocks": [
         {
           "type": "recipe",
@@ -63,8 +67,8 @@
         {
           "type": "bullets",
           "items": [
-            "被动模式下系统会累加小数电量，凑满整点 FE 时向缓存结算；留出 1 格引出导线时周围最多容纳 25 格水（约 1 FE/t）。",
-            "若已在天然河流或海洋旁建厂，升级为安装转子的 §<link;mhera:water_kinetic_generator#overview;水力动能发生机> 可获得数十倍以上的电力产出。"
+            "被动模式下，每刻产生的小数电量会持续累加，凑满 1 FE 后以整数存入缓存。",
+            "在天然河流或海洋旁建厂时，改用装有转子的§<link;mhera:water_kinetic_generator#overview;水力动能发生机>配合§<link;mhera:kinetic_generator#overview;动能发电机>，可获得数十倍以上的电力产出。"
           ]
         }
       ]

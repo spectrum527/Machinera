@@ -38,6 +38,11 @@ public final class PowerSettings {
                         .orElse(32));
     }
 
+    static int pumpSourceThreshold() {
+        var setting = ActiveConfig.PUMP_SOURCE_THRESHOLD;
+        return config.current().map(s -> s.get(setting.key())).orElse(setting.defaultValue());
+    }
+
     static boolean inventoryWeight() {
         return config.current()
                 .map(

@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 60,
   "title": "MOX nuclear fuel",
-  "summary": "High-radiation plutonium-uranium mixed oxide fuel charge canned into empty rods to produce MOX Fuel Rods.",
+  "summary": "High-radiation plutonium-uranium mixed oxide fuel charge used to make MOX Fuel Rods or load Nuke cores.",
   "icon": "mhera:mox",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:mox> combines six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) with three §<item;mhera:plutonium>, and converts 1:1 shapelessly with §<item;mhera:mox_pellet>. Carrying either item without full hazmat protection inflicts a 6,000-tick (5-minute) Radiation effect, the longest exposure duration in Machinera."
+          "text": "§<item;mhera:mox> is crafted from six §<item;mhera:uranium_238> (or §<item;mhera:uranium_ingot>) and three §<item;mhera:plutonium>, and converts 1:1 shapelessly with §<item;mhera:mox_pellet>. Carrying either item without full hazmat armor and rubber boots, or outside a Containment Box, inflicts a 6,000-tick (5-minute) Radiation effect, the longest duration in Machinera."
         },
         {
           "type": "table",
@@ -34,19 +34,19 @@
           "rows": [
             [
               "Inventory radiation",
-              "6,000 ticks (300 seconds), amplifier 100"
+              "6,000 game ticks (300 seconds), strength 100"
             ],
             [
               "Crafting ratio",
-              "6x Uranium 238 (or Refined Uranium) + 3x Plutonium"
+              "6 Uranium 238 (or Refined Uranium) and 3 Plutonium craft 1 MOX Nuclear Fuel"
             ],
             [
               "Pellet conversion",
-              "1x MOX Nuclear Fuel converts 1:1 with Pellets of MOX Nuclear Fuel"
+              "1 MOX Nuclear Fuel converts 1:1 shapelessly with 1 Pellets of MOX Nuclear Fuel"
             ],
             [
               "Downstream uses",
-              "Canned into Fuel Rod (MOX) or loaded into Nuke inner slot (+2.0 power/item)"
+              "Canned into Fuel Rod (MOX) in a Solid Canner or Canner, or loaded into a Nuke center slot (+2.0 explosion power each)"
             ]
           ]
         },

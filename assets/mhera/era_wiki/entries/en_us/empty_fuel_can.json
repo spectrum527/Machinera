@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 140,
   "title": "Fuel Can",
-  "summary": "Reusable tin fuel canister filled with six Coalfuel Cells in a Classic Canner to provide 15,288 ticks of furnace or generator burn time.",
+  "summary": "Reusable tin fuel canister filled with six Coalfuel Cells in a Classic Canner for 15,288 ticks of furnace or generator burn time.",
   "icon": "mhera:empty_fuel_can",
   "tags": [
     "fuel can",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:empty_fuel_can> is crafted from Tin Plates and is used both to build the Biogas §<item;mhera:jetpack> and to store concentrated fuel. Filling one empty can with six §<item;mhera:coalfuel_cell> items in a §<link;mhera:canner#overview;Classic Canner> produces a §<item;mhera:filled_fuel_can> worth 15,288 furnace burn ticks, returning the empty can afterward."
+          "text": "Crafted from Tin Plates, the §<item;mhera:empty_fuel_can> is used to build the Biogas §<item;mhera:jetpack> and to package concentrated fuel. Combining one empty can with six §<item;mhera:coalfuel_cell> items in a §<link;mhera:canner#overview;Classic Canner> produces a §<item;mhera:filled_fuel_can> that burns for 15,288 ticks (~9.55 Coal) in furnaces, Iron Furnaces, or Generators, returning the empty can afterward."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Bound items",
-              "mhera:empty_fuel_can, mhera:filled_fuel_can"
+              "§<item;mhera:empty_fuel_can>, §<item;mhera:filled_fuel_can>"
             ],
             [
               "Filling recipe",
@@ -40,7 +40,7 @@
             ],
             [
               "Burn time",
-              "15,288 ticks (returns empty Fuel Can when spent)"
+              "15,288 ticks (~9.55 Coal; returns empty Fuel Can when spent)"
             ]
           ]
         },

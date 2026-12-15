@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 50,
   "title": "风力发电机",
-  "summary": "无需安装转子的小型风电设备，输出随海拔、净空与天气波动。",
+  "summary": "无需安装转子的小型风电设备，输出随高度、净空和天气变化。",
   "icon": "mhera:wind_generator",
   "tags": [
     "wind_generator",
@@ -22,32 +22,32 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:wind_generator> 是一体式风力发电方块，不需要额外装入转子。发电功率由所在高度响应曲线、周围净空比例以及当前天气风力共同决定。"
+          "text": "§<item;mhera:wind_generator>是一体式风力发电方块，不需要单独安装转子。实际发电功率由所在高度的响应曲线、周围空气净空比例以及当前世界的风力系数共同决定。"
         },
         {
           "type": "table",
           "headers": [
             "参数项",
-            "数值 / 规则"
+            "数值与规则"
           ],
           "rows": [
             [
-              "净空检测窗口",
-              "9×7×9 范围（水平 ±4，下方 2 格至上方 4 格，共 567 格），每 128 刻刷新"
+              "净空检测范围",
+              "9×7×9 区域（水平 X/Z 各 ±4 格，竖直方向从下方 2 格至上方 4 格，共 567 个相邻方块），每 128 刻刷新一次"
             ],
             [
               "天气倍率",
               "晴天 1.0×，降雨 1.25×，雷暴 1.5×（风速每 1,024 刻平滑变化）"
             ],
             [
-              "最佳高度与缓存",
-              "主世界 Y = 223 附近达到高度响应峰值；内置缓存 128 FE，含 1 个 充电槽"
+              "峰值高度与缓存",
+              "主世界 Y = 223 附近达到高度响应峰值；内置 128 FE 缓存和 1 个充电槽"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "缓存 128 FE。充电槽与电网共用 128 FE/t 的基础输出上限。安装§<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
+          "text": "内置 128 FE 电力缓存同时向充电槽和电网供电，两者共用 128 FE/t 的基础输出上限。安装 §<link;mhera:transformer_upgrade#overview;I/O升级>可提高输出上限，发电速率保持不变。"
         }
       ]
     },
@@ -63,8 +63,8 @@
         {
           "type": "bullets",
           "items": [
-            "检测范围内每多出 1 个非空气方块（含相邻导线与其他发电机），净空系数就会扣减 1/567，架设时建议仅从底部引出单根导线。",
-            "施工前可手持 §<link;mhera:wind_meter#overview;风力计> 测量目标高度的环境风力，中后期如需更高功率可改建安装转子的 §<link;mhera:wind_kinetic_generator#overview;风力动能发生机>。"
+            "567 格检测范围内每多出 1 个非空气方块（包括导线和相邻风力发电机），输出就会减少 1/567，架设时建议仅从底部引出单根竖直导线以减少遮挡。",
+            "建造前可用§<link;mhera:wind_meter#overview;风力计>测量目标高度的风力。中后期需要更高风电功率时，可将安装转子的§<link;mhera:wind_kinetic_generator#overview;风力动能发生机>与§<link;mhera:kinetic_generator#overview;动能发电机>配合使用。"
           ]
         }
       ]

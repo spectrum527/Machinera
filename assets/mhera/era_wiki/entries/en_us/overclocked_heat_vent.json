@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 80,
   "title": "Overclocked heat vent",
-  "summary": "High-throughput vent that pulls up to 36 heat from the hull and dissipates 20 heat per cycle.",
+  "summary": "High-output hull vent with 1,000 heat capacity that pulls up to 36 heat from the hull and clears 20 heat per cycle.",
   "icon": "mhera:overclocked_heat_vent",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from a §<item;mhera:reactor_heat_vent> and four Gold Plates, the §<item;mhera:overclocked_heat_vent> is the highest-output single-slot vent. It pulls up to 36 heat per cycle from the hull while dissipating 20 heat from itself, leaving a +16 heat/cycle surplus whenever hull heat is 36 or higher."
+          "text": "The §<item;mhera:overclocked_heat_vent> has the highest cooling rate of any single-slot vent and is commonly used in high-output electric and fluid reactors. Made from a §<item;mhera:reactor_heat_vent> and four Gold Plates, it pulls up to 36 heat per cycle from the hull while venting 20 heat on its own, which leaves a net surplus of 16 heat per cycle whenever hull heat is at least 36."
         },
         {
           "type": "table",
@@ -34,11 +34,11 @@
           "rows": [
             [
               "Heat capacity",
-              "1,000"
+              "1,000 heat"
             ],
             [
               "Self-venting rate",
-              "20 heat/cycle"
+              "Up to 20 heat/cycle"
             ],
             [
               "Hull heat draw",
@@ -56,7 +56,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Without adjacent §<item;mhera:component_heat_vent> blocks (four neighbors clear the full 16 surplus) or heat exchangers sharing the load, continuous 36-heat hull suction melts the vent in roughly 63 cycles."
+          "text": "Because intake exceeds self-cooling, it cannot run continuously at full hull draw by itself. Without adjacent §<item;mhera:component_heat_vent> units (four surrounding vents clear the full 4 x 4 = 16 surplus) or heat exchangers sharing the load, steady 36-heat suction exceeds its 1,000 capacity and melts the vent in roughly 63 cycles (63 seconds)."
         },
         {
           "type": "recipe",

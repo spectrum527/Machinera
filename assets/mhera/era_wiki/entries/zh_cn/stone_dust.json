@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 150,
   "title": "硅酸盐与岩石粉尘",
-  "summary": "洗矿与粉碎作业产出的基础无机矿物粉体，广泛用于调配建筑泡沫、烧制模式存储水晶及矿渣浸出。",
+  "summary": "洗矿与打粉作业产出的岩石与硅酸盐粉末，用于配制建筑泡沫与人工湿法制黏土，也用于烧制模式存储水晶和矿渣浸出。",
   "icon": "mhera:stone_dust",
   "tags": [
     "石粉",
@@ -24,18 +24,18 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:stone_dust>大量副产自§<link;mhera:ore_washing_plant#overview;洗矿机>的矿石水洗过程（或水与熔岩各 2 mB 在化学反应池直接生成），是合成§<item;mhera:cf_powder>、人工湿法制黏土及矿渣浸出回收金属的基础填料。"
+          "text": "§<item;mhera:stone_dust>是§<link;mhera:ore_washing_plant#overview;洗矿机>水洗矿石时的常见副产物（也可在化学反应池用 2 mB 水与 2 mB 熔岩直接合成），广泛用于合成§<item;mhera:cf_powder>、人工湿法制黏土以及矿渣化学浸出。"
         },
         {
           "type": "table",
           "headers": [
             "物品",
-            "来源与下游工艺"
+            "来源与用途"
           ],
           "rows": [
             [
               "§<item;mhera:stone_dust>",
-              "洗矿机每洗 1 份粉碎矿石副产 1 份；用于调配建筑泡沫浆料、合成建筑泡沫粉与湿法黏土"
+              "洗矿机每洗 1 份粉碎矿石副产 1 份；用于调配建筑泡沫浆料、合成建筑泡沫粉、湿法制黏土与矿渣浸出"
             ],
             [
               "§<item;mhera:clay_dust>",
@@ -47,7 +47,7 @@
             ],
             [
               "§<item;mhera:netherrack_dust>",
-              "打粉机粉碎下界岩，可用于建材与特种配方"
+              "打粉机粉碎下界岩制得，可用于建材与特种配方"
             ]
           ]
         },

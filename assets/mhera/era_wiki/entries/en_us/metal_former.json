@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:metal_former> is a metalworking machine that replaces manual §<item;mhera:forge_hammer> and §<item;mhera:cutter> crafting without consuming tool durability. At base speed it runs at 40 FE/t for 200 ticks (10.0 seconds, 8,000 FE per operation) and switches among three forming modes in its GUI."
+          "text": "The §<item;mhera:metal_former> replaces manual §<item;mhera:forge_hammer> and §<item;mhera:cutter> crafting without consuming tool durability. At base speed it runs at 40 FE/t for 200 ticks (10.0 seconds, 8,000 FE per operation) and switches among three forming modes in its interface."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -110,7 +110,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Extruding a copper ingot yields 3 §<item;mhera:copper_cable> compared to 2 when rolling and cutting a plate, and Rolling is required for §<item;mhera:steel_plate> because steel cannot be hammered by hand. Switching modes resets any in-flight progress, so automated factories typically dedicate one Metal Former to each mode."
+          "text": "Extruding a copper ingot yields 3 §<item;mhera:copper_cable> compared to 2 when rolling and cutting a plate, and Rolling is required for §<item;mhera:steel_plate> and Lead Plates because they cannot be hammered by hand. Switching modes resets any in-progress work, so automated factories typically dedicate one Metal Former to each mode."
         }
       ]
     }

@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cf_pack> stores up to 80,000 mB of liquid §<link;mhera:construction_foam#overview;Construction Foam> in the chest armor slot. While worn, a handheld §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> draws from its own 8,000 mB tank and the backpack's 80,000 mB reserve, supporting up to 880 placed blocks before refilling."
+          "text": "The §<item;mhera:cf_pack> stores up to 80,000 mB of liquid §<link;mhera:construction_foam#overview;Construction Foam> in the chest armor slot for large-scale wall and reinforced stone construction. While worn, a handheld §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> draws from both its own 8,000 mB tank and the backpack's 80,000 mB reserve, placing up to 880 foam blocks before refilling."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
             ],
             [
               "Foam capacity",
-              "80,000 mB (800 foam blocks)"
+              "80,000 mB (80 buckets, 800 foam blocks)"
             ],
             [
               "Equip slot",

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 100,
   "title": "Iridium Drill",
-  "summary": "electric drill with netherite harvest level, 24.0 mining speed, 1,200,000 FE capacity, and 3,200 FE per block.",
+  "summary": "Electric drill with netherite harvest level, 24.0 mining speed, 1,200,000 FE capacity, and 3,200 FE per block.",
   "icon": "mhera:iridium_drill",
   "tags": [
     "iridium drill",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:iridium_drill> is crafted from a §<link;mhera:diamond_drill#overview;Diamond Drill>, §<item;mhera:iridium>, and an §<item;mhera:energy_crystal>. It mines pickaxe and shovel blocks at netherite tier with speed 24.0."
+          "text": "The §<item;mhera:iridium_drill> is crafted from a §<link;mhera:diamond_drill#overview;Diamond Drill>, §<item;mhera:iridium>, and an §<item;mhera:energy_crystal>. It mines all pickaxe and shovel blocks at netherite tier with a speed of 24.0."
         },
         {
           "type": "table",
@@ -60,13 +60,13 @@
     },
     {
       "id": "charging",
-      "title": "charging requirements",
+      "title": "Charging notes",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Requires a or higher power source such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal>.",
-            "and chargers cannot recharge this tool."
+            "Accepts up to 4,000 FE/t when recharging; use an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, §<link;mhera:energy_pack#overview;Energy Pack>, or §<item;mhera:charging_energy_crystal> for fast refills.",
+            "Lower-rate storage blocks and battery packs can still recharge the drill, though filling its 1,200,000 FE capacity takes longer."
           ]
         }
       ]

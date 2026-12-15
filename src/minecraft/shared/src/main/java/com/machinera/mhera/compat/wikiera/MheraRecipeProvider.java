@@ -271,16 +271,14 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
 
         // 10. Semifluid & Fluid Heat Generators
         if (fluidId != null) {
-            for (SemifluidFuel fuel : FluidFuelRegistry.allSemifluidFuels()) {
-                if (matchesFluidRef(fuel.idOrTag(), fluidId)) {
-                    results.add(toSemifluidRecipe(fuel));
-                }
-            }
-            for (FluidHeatFuel fuel : FluidFuelRegistry.allFluidHeatFuels()) {
-                if (matchesFluidRef(fuel.idOrTag(), fluidId)) {
-                    results.add(toFluidHeatRecipe(fuel));
-                }
-            }
+            var semifluid =
+                    FluidFuelRegistry.findSemifluid(
+                            fluidId, tag -> WorkshopPlatform.fluidTagged(fluidId, tag));
+            if (semifluid != null) results.add(toSemifluidRecipe(semifluid));
+            var heat =
+                    FluidFuelRegistry.findFluidHeat(
+                            fluidId, tag -> WorkshopPlatform.fluidTagged(fluidId, tag));
+            if (heat != null) results.add(toFluidHeatRecipe(heat));
         }
 
         return results;

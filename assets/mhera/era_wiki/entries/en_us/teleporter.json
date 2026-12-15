@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 60,
   "title": "Teleporter",
-  "summary": "Teleports entities between paired devices in one dimension. The machine stores enough FE before each trip.",
+  "summary": "Paired teleporter that moves entities within the same dimension after storing enough FE for the trip.",
   "icon": "mhera:teleporter",
   "tags": [
     "teleporter",
@@ -21,11 +21,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Teleports entities between paired devices in one dimension. The machine stores enough FE before each trip."
+          "text": "A paired Teleporter moves entities between two linked pads in the same dimension. It stores FE in advance and teleports only once enough energy is ready for the trip."
         },
         {
           "type": "paragraph",
-          "text": "Pair two teleporters using a Frequency Transmitter and connect FE power. The default input limit is 4,096 FE/t. The target and price are checked before departure. Failed trips cost nothing."
+          "text": "Link two Teleporters with a Frequency Transmitter and connect FE power (default input limit 4,096 FE/t). The machine rechecks both the destination and energy cost before departure, and failed trips spend no FE."
         },
         {
           "type": "recipe",
@@ -40,7 +40,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A trip costs 4 × floor(weight × 5 × (distance + 10)^0.7) FE. A weight of 1,000 over 100 blocks costs 537,036 FE."
+          "text": "Each trip costs 4 × (weight × 5 × (distance + 10)^0.7, rounded down) FE. For example, a weight of 1,000 over 100 blocks requires 537,036 FE."
         }
       ]
     }

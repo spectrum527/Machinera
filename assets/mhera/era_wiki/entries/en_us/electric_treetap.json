@@ -3,12 +3,12 @@
   "category": "tools_weapons",
   "order": 20,
   "title": "Electric Treetap",
-  "summary": "powered resin harvester holding 40,000 FE and spending 200 FE per tap without durability loss.",
+  "summary": "Powered resin harvester holding 40,000 FE and spending 200 FE per tap with no durability wear.",
   "icon": "mhera:electric_treetap",
   "tags": [
     "electric treetap",
     "resin",
-    "eu tool"
+    "fe tool"
   ],
   "item_bindings": [
     "mhera:electric_treetap"
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_treetap> is the powered counterpart to the §<link;mhera:treetap#overview;Treetap>. Each tap on a wet resin hole yields 1 to 3 §<item;mhera:resin> for 200 FE, giving 200 taps per full charge without breaking."
+          "text": "The §<item;mhera:electric_treetap> is the powered version of the §<link;mhera:treetap#overview;Treetap>. Each tap on a wet resin hole yields 1 to 3 §<item;mhera:resin> for 200 FE, giving 200 taps per full charge without breaking."
         },
         {
           "type": "table",
@@ -57,9 +57,9 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in an §<link;mhera:batbox#overview;LV Storage Unit>, other storage block, or charge pad.",
-            "Draws power automatically while held if the player wears a §<link;mhera:batpack#overview;BatPack> or carries a charging battery on the hotbar.",
-            "Stops tapping below 200 FE without destroying the item."
+            "Recharges in an §<link;mhera:batbox#overview;LV Storage Unit>, another storage block, or a charge pad.",
+            "Draws power automatically while held if you wear a §<link;mhera:batpack#overview;BatPack> or carry a charging battery on the hotbar.",
+            "Stops tapping below 200 FE without destroying the tool."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "uu_machines",
   "order": 30,
   "title": "Pattern Storage",
-  "summary": "Unpowered 12-slot pattern database block that bridges adjacent Scanners and Replicators and exchanges data with Crystal Memory.",
+  "summary": "Unpowered 12-slot pattern storage block that connects to adjacent Scanners and Replicators and exchanges patterns with Crystal Memory.",
   "icon": "mhera:pattern_storage",
   "tags": [
     "pattern storage",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pattern_storage> is an unpowered pattern archive placed adjacent to a §<link;mhera:uu_scanner#overview;Scanner> and a §<link;mhera:replicator#overview;Replicator>. It holds up to 12 distinct item patterns and rejects duplicate entries automatically."
+          "text": "The §<item;mhera:pattern_storage> is an unpowered pattern storage device placed adjacent to a §<link;mhera:uu_scanner#overview;Scanner> and a §<link;mhera:replicator#overview;Replicator>. One block stores up to 12 distinct item patterns and rejects duplicates automatically."
         },
         {
           "type": "table",
@@ -36,7 +36,7 @@
             ],
             [
               "Pattern capacity",
-              "12 unique item patterns"
+              "12 unique item patterns (duplicates are skipped automatically)"
             ],
             [
               "Neighbor coupling",
@@ -62,9 +62,9 @@
         {
           "type": "bullets",
           "items": [
-            "Place the Pattern Storage directly touching both a Scanner and a Replicator so scanned patterns save into free slots and feed the Replicator without manual item handling.",
-            "Use the previous and next buttons in the GUI to select which recorded pattern an adjacent Replicator will fabricate.",
-            "Using a recorded §<item;mhera:crystal_memory> on the block imports its pattern into a free slot; using an empty Crystal Memory copies out the currently selected pattern for backup or additional replication lines."
+            "Place the Pattern Storage directly touching both a Scanner and a Replicator so scanned patterns save into free slots and supply the Replicator without manual item transfer.",
+            "Use the previous and next buttons in the GUI to choose which saved pattern an adjacent Replicator will produce.",
+            "Right-clicking the block with a recorded §<item;mhera:crystal_memory> imports its pattern into a free slot; using an empty Crystal Memory copies out the selected pattern for backup or moving rare patterns (such as Iridium Ore or Netherite Scrap) to other lines."
           ]
         }
       ]

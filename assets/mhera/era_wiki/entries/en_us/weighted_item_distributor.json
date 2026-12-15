@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 110,
   "title": "Weighted item distributor",
-  "summary": "Unpowered item router that takes items through its front face and delivers them to other sides in descending order of stack-count weight.",
+  "summary": "Unpowered priority item router that takes items through its front face and delivers them to the other five sides from highest stack-count weight to lowest.",
   "icon": "mhera:weighted_item_distributor",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:weighted_item_distributor> operates without FE. Its front face is the dedicated item intake (and pulls up to 16 items every 8 ticks from the front neighbor if a §<item;mhera:pulling_upgrade> sits in slot 25). Slots 18 to 23 set the priority weight of each world face by the stack count (1 to 64) placed inside each slot."
+          "text": "The §<item;mhera:weighted_item_distributor> runs without FE, has an 18-slot item buffer, and uses its front face as the sole intake. External pipes can only insert through the front face; placing a §<item;mhera:pulling_upgrade> in the upgrade slot also pulls up to 16 items every 8 ticks from the front neighbor. Six directional weight slots match the six world faces, and the stack count (1 to 64) of any item placed in a non-front slot sets that side's delivery priority."
         },
         {
           "type": "table",
@@ -38,20 +38,20 @@
               "0 FE/t"
             ],
             [
-              "Intake face",
-              "Front face only (+optional Pulling Upgrade in slot 25 for active 16-item pulls)"
+              "Intake face and active pull",
+              "Front face only; with a Pulling Upgrade in the upgrade slot, pulls up to 16 items every 8 ticks from the front neighbor"
             ],
             [
               "Delivery cadence",
-              "Up to 16 items every 8 ticks from the first non-empty buffer slot (0 to 17)"
+              "Up to 16 items every 8 ticks from the first non-empty slot in the 18-slot buffer"
             ],
             [
               "Priority order",
-              "Tries non-front faces with weight > 0 from highest stack count to lowest"
+              "Tries non-front faces with a weight above 0 in order from highest stack count to lowest"
             ],
             [
               "Zero-weight fallback",
-              "Pushes out of the back face (opposite front) when all non-front weights are 0"
+              "Pushes out of the back face (opposite the front) when all non-front weight slots are empty"
             ]
           ]
         },

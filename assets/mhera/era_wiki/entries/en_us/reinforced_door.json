@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 160,
   "title": "Reinforced Door",
-  "summary": "Redstone-operated containment door with 8.0 hardness and 180.0 blast resistance matching Reinforced Stone.",
+  "summary": "Redstone-operated containment door with 8.0 hardness and 180.0 blast resistance matching Reinforced Stone, preventing mobs or accidental clicks from opening it.",
   "icon": "mhera:reinforced_door",
   "tags": [
     "reinforced door",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:reinforced_door> matches the 180.0 blast resistance of §<link;mhera:reinforced_stone#overview;Reinforced Stone> (hardness 8.0) to seal reactor bunkers. Like a vanilla Iron Door, it opens and closes only via redstone power."
+          "text": "The §<item;mhera:reinforced_door> matches the 180.0 blast resistance of §<link;mhera:reinforced_stone#overview;Reinforced Stone> (with 8.0 hardness) to seal reactor bunker entrances. Like a vanilla Iron Door, it cannot be opened by hand and opens or closes only with redstone signals from buttons, levers, or pressure plates."
         },
         {
           "type": "table",

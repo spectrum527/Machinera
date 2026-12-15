@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 20,
   "title": "Cropnalyzer",
-  "summary": "A scanner that identifies crop species and traits in the field or in seed bags. Stores 400,000 FE.",
+  "summary": "Scans crop species and traits in the field or inside seed bags, with a 400,000 FE energy capacity.",
   "icon": "mhera:cropnalyzer",
   "tags": [
     "cropnalyzer",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cropnalyzer> stores 400,000 FE and charges at 512 FE/t. Use it on a plant to inspect its traits. Four scans reveal Growth, Gain and Resistance on a standard seed bag. Added crops can have different traits and scan counts. Scroll to see more than three rows."
+          "text": "The §<item;mhera:cropnalyzer> stores 400,000 FE and charges at 512 FE/t. Right-click a planted crop to inspect its traits. Built-in species track Growth, Gain, and Resistance, and a standard seed bag requires 4 scans to reveal all details. Added species can define different traits and scan counts; scroll the mouse wheel when more than three lines appear."
         },
         {
           "type": "table",
@@ -39,11 +39,11 @@
             ],
             [
               "Default scan cost",
-              "`60 + stage x 30` FE (90, 120, 150, and 720 FE across stages 1 to 4)"
+              "240 + stage × 120 FE (360, 480, 600, and 720 FE across stages 1 to 4, increasing by 120 FE per stage)"
             ],
             [
               "Analyzer menu",
-              "Right-click in air without an offhand seed bag to open the analyzer screen"
+              "Right-click in the air without a seed bag in the offhand to open the analyzer screen"
             ]
           ]
         },

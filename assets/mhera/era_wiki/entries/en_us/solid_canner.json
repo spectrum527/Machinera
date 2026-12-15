@@ -30,7 +30,7 @@
           ],
           "rows": [
             [
-              "FE connection",
+              "Power input",
               "FE"
             ],
             [
@@ -93,7 +93,7 @@
           "type": "bullets",
           "items": [
             "Because its recipe mode cannot be switched accidentally, automated nuclear fuel lines use the Solid Canning Machine to pack §<item;mhera:uranium> and §<item;mhera:mox> into §<item;mhera:fuel_rod>. Wear full Hazmat protection when handling nuclear fuel.",
-            "Canning food consumes one §<item;mhera:tin_can> per hunger point restored (up to 64 per item) and outputs uniform stacks of §<item;mhera:filled_tin_can>, which also feed the QuantumSuit Helmet's auto-feeder."
+            "Canning food consumes one §<item;mhera:tin_can> per hunger point restored (up to 64 per item) and outputs uniform stacks of §<item;mhera:filled_tin_can>. Eating them returns empty Tin Cans, and the QuantumSuit Helmet's auto-feeder can also draw from them."
           ]
         }
       ]

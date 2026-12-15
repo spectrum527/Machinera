@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
@@ -373,7 +374,7 @@ public final class PortableSprayRegistry {
 
     /** Registers an addon flammable fuel for the High-Pressure Flamethrower. */
     public static void registerFlammableFuel(FlammableSprayFuel fuel) {
-        ADDON_FLAMMABLE.add(Objects.requireNonNull(fuel, "fuel"));
+        ExtensionRegistration.append(ADDON_FLAMMABLE, Objects.requireNonNull(fuel, "fuel"));
     }
 
     /**
@@ -456,7 +457,7 @@ public final class PortableSprayRegistry {
 
     /** Registers an addon chemical agent for the Chemical Sprayer. */
     public static void registerChemicalAgent(ChemicalSprayAgent agent) {
-        ADDON_CHEMICAL.add(Objects.requireNonNull(agent, "agent"));
+        ExtensionRegistration.append(ADDON_CHEMICAL, Objects.requireNonNull(agent, "agent"));
     }
 
     /**
@@ -548,7 +549,7 @@ public final class PortableSprayRegistry {
         }
         String trimmed = itemIdOrTag.trim();
         if (!ADDON_ALKALI_CORRODIBLE_ARMOR.contains(trimmed)) {
-            ADDON_ALKALI_CORRODIBLE_ARMOR.add(trimmed);
+            ExtensionRegistration.append(ADDON_ALKALI_CORRODIBLE_ARMOR, trimmed);
         }
     }
 

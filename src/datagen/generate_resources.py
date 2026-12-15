@@ -719,6 +719,22 @@ generate_advancements(repo, args.target, write)
 generate_families(repo, out, args.target, write)
 generate_common_tags(repo, out, forge, newest, write)
 
+# Vanilla's slow_bouncy tag also contains stone, bricks and other unrelated blocks.
+if args.target == 'neoforge-26.2':
+    data('tags/item/sulfur_blocks', {'replace': False, 'values': ['minecraft:sulfur']})
+    data('tags/item/potent_sulfur_blocks', {'replace': False, 'values': ['minecraft:potent_sulfur']})
+    data('mhera_recipes/extractor/sulfur_to_sulfur_dust', {
+        'input': {'tag': 'mhera:sulfur_blocks', 'count': 4},
+        'output': {'item': 'mhera:sulfur_dust', 'count': 1},
+    })
+    data('mhera_recipes/centrifuge/potent_sulfur_to_sulfur_dust', {
+        'input': {'tag': 'mhera:potent_sulfur_blocks', 'count': 1},
+        'outputs': [
+            {'item': 'mhera:sulfur_dust', 'count': 1},
+            {'item': 'minecraft:gunpowder', 'count': 1},
+        ],
+    })
+
 # The original Classic game profile has distinct machine IDs that coexist with Experimental.
 classic = json.loads((repo / "spec/registry/classic-playable-recipes.json").read_text())
 for entry in classic["recipes"]:

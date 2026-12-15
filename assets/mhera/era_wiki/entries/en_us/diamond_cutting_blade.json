@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 250,
   "title": "Block Cutting Blade (Diamond)",
-  "summary": "Hardness 9 rotary blade for the Block Cutting Machine that unlocks recipes up to hardness 9 without wearing out.",
+  "summary": "Hardness 9 blade for the Block Cutting Machine that never wears out and unlocks every cutting recipe, including Steel Blocks and Obsidian.",
   "icon": "mhera:diamond_cutting_blade",
   "tags": [
     "block cutting blade (diamond)",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:diamond_cutting_blade> fits the blade slot of the §<link;mhera:block_cutter#overview;Block Cutting Machine> and unlocks cutting recipes requiring up to hardness 9 without losing durability."
+          "text": "Placed in the center blade slot of a §<link;mhera:block_cutter#overview;Block Cutting Machine>, the §<item;mhera:diamond_cutting_blade> handles every recipe up to hardness 9, adding Steel Block and Obsidian plate cuts. It takes no durability damage while operating."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Unlocked cuts",
-              "All blade recipes plus Steel Block to 9 Steel Plates and Obsidian to 9 Obsidian Plates (hardness 8)"
+              "All iron and steel blade recipes, plus Steel Block to 9 Steel Plates and Obsidian to 9 Obsidian Plates (hardness 8)"
             ]
           ]
         },

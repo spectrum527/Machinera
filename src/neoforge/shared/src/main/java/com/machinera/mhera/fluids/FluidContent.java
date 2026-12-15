@@ -1,15 +1,20 @@
 package com.machinera.mhera.fluids;
 
 import com.machinera.mhera.content.IndustrialFluid;
+import com.machinera.mhera.equipment.PortableSprayLogic;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -35,6 +40,15 @@ public final class FluidContent {
         FLUIDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        bus.addListener(
+                RegisterCapabilitiesEvent.class,
+                event ->
+                        GasBucketItem.registerCapabilities(
+                                event,
+                                FAMILIES.stream()
+                                        .filter(f -> f.spec.isGas())
+                                        .map(f -> f.bucket.get())
+                                        .toArray(Item[]::new)));
         if (client) FluidAppearance.install(bus);
     }
 
@@ -76,20 +90,34 @@ public final class FluidContent {
                                                     .replaceable()
                                                     .strength(100)
                                                     .lightLevel(state -> spec.light())));
+            if (path.equals("sodium_hydroxide")) {
+                NeoForge.EVENT_BUS.addListener(
+                        EntityTickEvent.Post.class,
+                        event -> {
+                            if (event.getEntity() instanceof LivingEntity target) {
+                                PortableSprayLogic.tickCausticContact(
+                                        target.level(), target, source);
+                            }
+                        });
+            }
             bucket =
                     ITEMS.registerItem(
                             path + "_bucket",
-                            props ->
-                                    new BucketItem(
-                                            source.get(),
-                                            props.stacksTo(1).craftRemainder(Items.BUCKET)));
+                            props -> {
+                                props.stacksTo(1).craftRemainder(Items.BUCKET);
+                                return spec.isGas()
+                                        ? new GasBucketItem(source.get(), props)
+                                        : new BucketItem(source.get(), props);
+                            });
         }
 
         private BaseFlowingFluid.Properties properties() {
-            return new BaseFlowingFluid.Properties(type, source, flow)
-                    .block(block)
-                    .bucket(bucket)
-                    .tickRate(spec.tickDelay());
+            var properties =
+                    new BaseFlowingFluid.Properties(type, source, flow)
+                            .bucket(bucket)
+                            .tickRate(spec.tickDelay());
+            // Keep old block IDs readable, but give fluid placement utilities no gas block.
+            return spec.isGas() ? properties : properties.block(block);
         }
     }
 }

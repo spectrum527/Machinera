@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 60,
   "title": "抽入升级",
-  "summary": "自动从相邻容器抓取合规原料填入机器输入槽，支持潜行右击绑定抽料方向。",
+  "summary": "自动从相邻容器抓取符合配方要求的原料填入机器输入槽，支持潜行右击绑定抽料方向。",
   "icon": "mhera:pulling_upgrade",
   "tags": [
     "upgrade",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:pulling_upgrade> 由 1 个黏性活塞与 4 张锡板合成（4 张致密锡板一次产出 9 枚）。安装后机器会自动校验相邻容器中的物品是否符合自身当前输入槽配方要求，仅抓取合法原料填入。手持升级潜行右击方块表面可指定单一抽入方向。"
+          "text": "§<item;mhera:pulling_upgrade>由 1 个黏性活塞与 4 张锡板合成，改用 4 张致密锡板一次产出 9 枚。安装后，机器会检查相邻容器中的物品是否符合输入槽配方要求，只抓取可用原料填入。手持升级潜行右击方块表面可将抽料锁定至该方向。"
         },
         {
           "type": "table",
@@ -46,14 +46,14 @@
               "16 个物品"
             ],
             [
-              "4 枚",
+              "4 枚及以上",
               "64 个物品"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "除电动加工设备与化学反应池外，还可安装在 §<link;mhera:rci_rsh#overview;反应堆冷却液注入器(RSH)>、§<link;mhera:rci_lzh#overview;反应堆冷却液注入器(LZH)> 以及 §<link;mhera:weighted_item_distributor#overview;高级物品分配机>（槽位 25）中。"
+          "text": "除各类电动加工机和化学反应池外，还可装入§<link;mhera:rci_rsh#overview;反应堆冷却液注入器(RSH)>、§<link;mhera:rci_lzh#overview;反应堆冷却液注入器(LZH)>以及§<link;mhera:weighted_item_distributor#overview;高级物品分配机>的专用升级槽。"
         },
         {
           "type": "recipe",

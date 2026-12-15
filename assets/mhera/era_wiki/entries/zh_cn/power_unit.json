@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 70,
   "title": "驱动把手",
-  "summary": "集成充电电池、电路板与电动马达的标准手持动力握把，用于组装采矿钻头与链锯。",
+  "summary": "由充电电池、电路板与电动马达组装的手持动力握把，用于制造采矿钻头与链锯。",
   "icon": "mhera:power_unit",
   "tags": [
     "驱动把手",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:power_unit>内置 3 枚§<item;mhera:re_battery>、铜质导线与铁质外壳，并配装电路板和电动马达，为§<link;mhera:drill#overview;采矿钻头>和§<link;mhera:chainsaw#overview;链锯>提供 120,000 FE 的储电握把与电机传动结构。"
+          "text": "§<item;mhera:power_unit>由 3 枚§<item;mhera:re_battery>配合铜质导线和铁质外壳，再加上§<item;mhera:circuit>与§<item;mhera:electric_motor>合成，为§<link;mhera:drill#overview;采矿钻头>和§<link;mhera:chainsaw#overview;链锯>提供 120,000 FE 储电与电机传动结构。"
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
               "mhera:power_unit"
             ],
             [
-              "下游工具",
+              "可用于合成",
               "§<item;mhera:drill>、§<item;mhera:chainsaw>"
             ]
           ]

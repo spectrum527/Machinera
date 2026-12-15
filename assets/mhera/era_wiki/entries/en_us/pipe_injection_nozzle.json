@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 60,
   "title": "Pipe injection nozzle",
-  "summary": "One-way outbound pipe fitting that marks explicit delivery faces and prevents reverse ejection from adjacent machines.",
+  "summary": "One-way outbound fitting for item and fluid pipes that marks a face as a delivery outlet and blocks reverse ejection from adjacent machines.",
   "icon": "mhera:pipe_injection_nozzle",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:pipe_injection_nozzle> attaches to any item or fluid pipe face touching an external machine or storage block. Fitted faces are one-way outbound sinks that refuse inbound items or fluids from that neighbor and block reverse Ejector Upgrades."
+          "text": "The §<item;mhera:pipe_injection_nozzle> attaches to any item or fluid pipe face touching an external machine or storage block. A fitted face only delivers items or fluids outward from the pipe, never pulls from that neighbor, and blocks adjacent Ejector Upgrades from pushing back in."
         },
         {
           "type": "table",
@@ -35,15 +35,15 @@
           "rows": [
             [
               "Compatible pipes",
-              "All Bronze and Steel Item Pipes and Fluid Pipes (non-pipe faces only)"
+              "All Bronze and Steel Item Pipes and Fluid Pipes (cannot sit between two pipes of the same type)"
             ],
             [
               "Multi-outlet routing",
-              "Allows one item pipe to feed multiple sides while suppressing un-nozzled collar pushes"
+              "Allows one item pipe to feed multiple sides while turning off the default outlet collar push"
             ],
             [
-              "Reverse-push guard",
-              "Rejects inbound automation on that face and blocks neighbor Ejector Upgrades"
+              "Reverse-input protection",
+              "Rejects inbound automation on that face and blocks adjacent Ejector Upgrades"
             ],
             [
               "Removal tool",

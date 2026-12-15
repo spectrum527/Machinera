@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 60,
   "title": "电动马达",
-  "summary": "由线圈、锡质外壳与铁锭制成的旋转驱动件，既用于合成驱动把手与升级模块，也可装入电力动能发生机输出动能。",
+  "summary": "由线圈、锡质外壳与铁锭制成的电动马达，可用于合成驱动把手和机器升级，也可装入电力动能发生机输出动能。",
   "icon": "mhera:electric_motor",
   "tags": [
     "电动马达",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:electric_motor>由 2 个§<item;mhera:coil>、2 个§<item;mhera:tin_casing>与 1 枚铁锭合成。除作为手持电动工具与抽入弹出升级的动力源外，装入§<link;mhera:electric_kinetic_generator#overview;电力动能发生机>内部槽位时，每台马达可按 1 FE 兑 1 KU 的比例提供最高 100 KU/t 的机械动能上限。"
+          "text": "§<item;mhera:electric_motor>由 2 个§<item;mhera:coil>、2 枚§<item;mhera:tin_casing>和 1 枚铁锭合成。它既用于制造手持工具的驱动把手及抽入、弹出升级，也可直接装入§<link;mhera:electric_kinetic_generator#overview;电力动能发生机>的内部槽位，每装入 1 个马达可按 1 FE 兑换 1 KU 的比例增加 100 KU/t 的最大动能输出。"
         },
         {
           "type": "table",
@@ -38,8 +38,8 @@
               "100 KU/t（消耗 100 FE/t）"
             ],
             [
-              "合成下游",
-              "§<item;mhera:power_unit>与§<item;mhera:small_power_unit>，以及弹出升级和抽入升级"
+              "主要用途",
+              "§<item;mhera:power_unit>、§<item;mhera:small_power_unit>、弹出升级与抽入升级"
             ]
           ]
         },

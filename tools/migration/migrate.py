@@ -239,10 +239,13 @@ def migrate(source, output, old_mods, target_mods, *, config=None, interrupt_aft
         byte_count = sum((source / k).stat().st_size for k in originals) + sum(
             (config / k).stat().st_size for k in settings)
         identity = dict(source=str(source), target_version=VERSION, minecraft=mc, loader=loader,
+                        integer_fe_rounding="half_up",
                         mods=mods, source_jars=old, target_jars=new, source_hashes=originals,
                         config_source=str(config.resolve()), config_hashes=settings)
         if checkpoint.exists():
             manifest = json.loads(checkpoint.read_bytes())
+            required(manifest["identity"].get("integer_fe_rounding") == "half_up", checkpoint,
+                     "old rounding policy, use a new output directory")
             required(manifest["identity"] == identity, checkpoint, "input or installed JARs changed")
         else:
             required(shutil.disk_usage(output).free > byte_count * 2, output, "insufficient free space")

@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 110,
   "title": "远程接口升级",
-  "summary": "已注册于创造模式物品栏的预留升级模块，当前版本暂无生存合成配方与关联插槽。",
+  "summary": "可在创造模式物品栏中获取的预留升级物品，当前版本没有生存合成配方，也不影响机器运行。",
   "icon": "mhera:remote_interface_upgrade",
   "tags": [
     "upgrade",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:remote_interface_upgrade> 是注册在机电纪元创造模式分类中的预留升级物品（注册名 mhera:remote_interface_upgrade），供整合包自定义数据包或后续扩展使用。在当前原版生存流程中，该物品没有合成配方，也不会被常规机器升级槽接收。"
+          "text": "§<item;mhera:remote_interface_upgrade>是机电纪元保留的预留升级物品，仅出现在创造模式物品栏中，供整合包自定义数据包或后续扩展使用。在常规生存模式下，该物品没有合成配方，也不能装入常规机器的升级槽。"
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
             ],
             [
               "机器升级槽作用",
-              "预留注册项，当前不改变机器运行参数"
+              "预留物品，当前不改变机器运行参数"
             ]
           ]
         }

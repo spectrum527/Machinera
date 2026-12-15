@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 200,
   "title": "Kinetic Gearbox Rotor (Steel)",
-  "summary": "Kinetic rotor rated at 120% efficiency with 172,800 s (~48.0 h) base lifespan and a 90 MCW safe wind limit.",
+  "summary": "Steel kinetic rotor rated at 120% efficiency, 90 MCW max safe wind, and 172,800 s (~48.0 h) base lifespan for wind and water turbines.",
   "icon": "mhera:steel_rotor",
   "tags": [
     "kinetic gearbox rotor (steel)",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:steel_rotor> is assembled from four §<item;mhera:steel_rotor_blade> pieces around a central shaft. Mounted inside a kinetic generator, it converts wind or water flow into KU/t, losing 1 durability per second under normal conditions or 4 durability per second when wind exceeds 90 MCW."
+          "text": "Assembled from four §<item;mhera:steel_rotor_blade> pieces and one §<item;mhera:steel_shaft>, the §<item;mhera:steel_rotor> steps up to 120% efficiency and a 9-block wind sweep or 6-block water sweep in Wind and Water Kinetic Generators. It loses 1 durability per second up to 90 MCW and 4 per second when wind rises past that threshold."
         },
         {
           "type": "table",
@@ -80,7 +80,7 @@
         {
           "type": "recipe",
           "item": "mhera:steel_rotor_blade",
-          "title": "Rotor blade recipe"
+          "title": "Steel Rotor Blade recipe"
         },
         {
           "type": "recipe",

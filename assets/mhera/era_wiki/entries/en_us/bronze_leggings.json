@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 30,
   "title": "Bronze Leggings",
-  "summary": "Bronze legs armor providing 5 armor points and 225 durability.",
+  "summary": "Bronze leg armor providing 5 armor points and 225 durability.",
   "icon": "mhera:bronze_leggings",
   "tags": [
     "bronze leggings",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:bronze_leggings> matches vanilla iron armor protection (15 total armor points across all four pieces) with an enchantability of 9 and repairs with §<item;mhera:bronze_ingot>."
+          "text": "The §<item;mhera:bronze_leggings> match vanilla iron leggings in protection (15 total armor points across the full set) with an enchantability of 9, repairing with §<item;mhera:bronze_ingot>. They are handy early on when iron is scarce; the set's chestplate can also mount an Electric Jetpack through a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 140,
   "title": "量子头盔",
-  "summary": "储电 40,000,000 FE 的 4 级头盔，自动执行水下补氧与锡罐喂食，并清除中毒、凋零与核辐射状态。",
+  "summary": "储电 40,000,000 FE 的量子头盔，可自动水下补氧、喂食满锡罐，并清除中毒、凋零与核辐射状态。",
   "icon": "mhera:quantum_helmet",
   "tags": [
     "量子头盔",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:quantum_helmet>是 4 级头部电动护甲，储电上限 40,000,000 FE。除承担量子护甲的能量减伤外，还集成水下自动供氧与§<item;mhera:filled_tin_can>自动进食，并能清除中毒、凋零与核辐射状态。"
+          "text": "§<item;mhera:quantum_helmet>是储电上限 40,000,000 FE 的电动头盔。除了提供量子护甲的能量减伤外，还支持水下自动供氧、自动喂食背包里的§<item;mhera:filled_tin_can>，以及清除中毒、凋零与核辐射状态。"
         },
         {
           "type": "table",
@@ -39,11 +39,11 @@
               "2 点"
             ],
             [
-              "水下补满氧气（氧气 <= 100 时）",
+              "水下补满氧气（氧气不高于 100 时）",
               "4,000 FE"
             ],
             [
-              "自动喂食 1 罐锡罐(满)（饥饿值 <= 16 时）",
+              "自动喂食 1 罐锡罐(满)（饥饿值不高于 16 时）",
               "4,000 FE（恢复 1 点饥饿与 0.6 饱和度并返还空罐）"
             ],
             [
@@ -70,8 +70,8 @@
         {
           "type": "bullets",
           "items": [
-            "同时穿戴全套四件量子护甲且每件均有电时，暗处视野自动增亮（不占用原版夜视药水状态），且玩家方块挖掘速度乘以 1.4 倍。",
-            "需使用§<link;mhera:mfsu#overview;超高压储电箱>、超高压充电座或§<item;mhera:charging_lapotron_crystal>补充电量。"
+            "同时穿戴全套四件量子护甲且每件都有电时，暗处视野会自动增亮（不占用原版夜视药水状态），方块挖掘速度提高至 1.4 倍。",
+            "可在§<link;mhera:mfsu#overview;超高压储电箱>、超高压充电座或配合§<item;mhera:charging_lapotron_crystal>补充电量。"
           ]
         }
       ]

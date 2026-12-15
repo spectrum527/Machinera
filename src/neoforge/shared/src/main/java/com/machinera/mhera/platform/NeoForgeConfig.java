@@ -1,5 +1,6 @@
 package com.machinera.mhera.platform;
 
+import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.core.io.ParsingException;
 import com.electronwill.nightconfig.core.io.WritingException;
 import com.electronwill.nightconfig.toml.TomlFormat;
@@ -117,9 +118,13 @@ public final class NeoForgeConfig {
             var candidate = new TomlParser().parse(new StringReader(source));
             // This listener observes value corrections, not comment changes. A correction aborts
             // validation of this detached parse result, which is never written back to the file.
-            // Worlds written before crop profiles are valid on explicit config reload too.
+            // Supply new settings in memory so older worlds can still reload their files.
             if (!candidate.contains("crops"))
                 candidate.set("crops.defaultProfile", "mhera:standard");
+            var pump = ActiveConfig.PUMP_SOURCE_THRESHOLD;
+            if (candidate.get("balance") instanceof UnmodifiableConfig
+                    && !candidate.contains(pump.path()))
+                candidate.set(pump.path(), pump.defaultValue());
             schema.correct(
                     candidate,
                     (action, path, original, replacement) -> {

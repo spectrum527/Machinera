@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 90,
   "title": "Electric sorting machine",
-  "summary": "Six-way item sorter with 18 buffer slots, item and tag filter matching, and a default downward overflow output.",
+  "summary": "Six-way electric item sorter with 18 buffer slots, exact item and anvil-renamed tag filters, and a default downward output for unmatched items.",
   "icon": "mhera:sorting_machine",
   "tags": [
     "logistics",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:sorting_machine> routes mixed items across all six world directions (Down, Up, North, South, West, East). Incoming automation fills its 18 buffer slots; every 8 ticks, it checks the first non-empty buffer stack against the six directional filter slots (slots 18 to 23) and pushes up to 16 items into the matching neighbor for 8 FE."
+          "text": "The §<item;mhera:sorting_machine> sorts mixed items across all six world directions (Down, Up, North, South, West, and East). Incoming pipes or hoppers fill its 18-slot input buffer; every 8 ticks, it checks the first non-empty buffer slot against the six directional filter slots and spends 8 FE to push up to 16 items into the first matching neighbor."
         },
         {
           "type": "table",
@@ -35,23 +35,23 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer and one battery discharge slot"
+              "Powered by FE, with a 40,000 FE internal buffer and 1 battery discharge slot"
             ],
             [
               "Cycle and energy cost",
-              "Every 8 ticks; spends 8 FE per successful push of up to 16 items"
+              "Runs every 8 ticks; spends 8 FE per successful push of up to 16 items"
             ],
             [
               "Inventory layout",
-              "18 input slots (0 to 17), 6 side filter slots (18 to 23), 1 battery slot (24)"
+              "18 input buffer slots, 6 directional filter slots, and 1 battery discharge slot"
             ],
             [
               "Unmatched fallback",
-              "Items matching no filter exit through the bottom (Down) face"
+              "Items matching no filter exit through the bottom face"
             ],
             [
               "Redstone behavior",
-              "Pauses while receiving a neighbor redstone signal"
+              "Pauses while receiving an adjacent redstone signal"
             ]
           ]
         },
@@ -68,7 +68,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Renaming any item on an Anvil to #namespace:path (such as #c:ingots or Tag:c:ores) and placing it in a direction's filter slot routes every item carrying that tag toward that side."
+          "text": "Besides placing a sample item in a directional filter slot for exact matching, you can rename any item on an Anvil to #namespace:path (such as #c:ingots or Tag:c:ores) and place it in that slot to route every item with that tag toward that side."
         }
       ]
     }

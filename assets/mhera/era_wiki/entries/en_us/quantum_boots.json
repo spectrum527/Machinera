@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 170,
   "title": "QuantumSuit Boots",
-  "summary": "electric boots storing 40,000,000 FE that spend 16,000 FE on boosted jumps to launch upward at 0.95 vertical velocity.",
+  "summary": "Electric boots storing 40,000,000 FE that spend 16,000 FE on boosted jumps to launch upward at 0.95 vertical velocity.",
   "icon": "mhera:quantum_boots",
   "tags": [
     "quantumsuit boots",
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:quantum_boots> store 40,000,000 FE at and add powered jump propulsion. Holding the boost control while jumping on land spends 16,000 FE to raise upward velocity to at least 0.95."
+          "text": "§<item;mhera:quantum_boots> store 40,000,000 FE for energy protection and powered jump propulsion. Holding the boost key while jumping on land (unmounted and not underwater) spends 16,000 FE to raise vertical launch velocity to at least 0.95."
         },
         {
           "type": "table",
@@ -42,7 +42,7 @@
             ],
             [
               "Boosted jump cost",
-              "16,000 FE per takeoff"
+              "16,000 FE per takeoff (vertical velocity at least 0.95)"
             ],
             [
               "FE cost per hit (per piece)",
@@ -64,8 +64,8 @@
         {
           "type": "bullets",
           "items": [
-            "Charged QuantumSuit pieces absorb fall impact using stored FE; keep enough charge in your suit before making high jumps.",
-            "Completing all four charged QuantumSuit pieces enables dark-area visibility and 1.4x mining speed."
+            "Charged QuantumSuit pieces absorb fall impact using stored FE; check remaining charge across the suit before making high jumps.",
+            "Wearing all four charged QuantumSuit pieces also enables dark-area visibility and 1.4x block breaking speed."
           ]
         }
       ]

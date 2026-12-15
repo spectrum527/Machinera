@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 140,
   "title": "Energy Meter",
-  "summary": "Right-click a cable or powered machine to inspect actual input, output, net change or cable flow.",
+  "summary": "Handheld energy meter that inspects actual input, output, net change, or cable flow when right-clicked on cables or powered machines.",
   "icon": "mhera:meter",
   "tags": [
     "Energy Meter",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Right-click a cable or powered machine to inspect actual input, output, net change or cable flow."
+          "text": "Right-click a cable or powered machine with the §<item;mhera:meter> to inspect actual power input, output, net change, or total cable flow."
         },
         {
           "type": "recipe",
@@ -35,7 +35,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Choose a sampling period to see the minimum, maximum and average rate. Idle ticks count toward the average. Cable flow adds traffic in both directions. Simulated transfers do not affect the readings."
+          "text": "Pick a sampling period to view the minimum, maximum, and average transfer rate in FE/t. Idle ticks with zero flow count toward the average. Cable readings sum traffic in both directions, and simulated transfers do not affect the readout."
         }
       ]
     }

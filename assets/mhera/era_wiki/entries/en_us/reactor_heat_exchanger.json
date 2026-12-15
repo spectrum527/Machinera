@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 120,
   "title": "Reactor heat exchanger",
-  "summary": "Hull-dedicated exchanger storing 5,000 heat that balances up to 72 heat per cycle with the hull and 0 with neighbors.",
+  "summary": "Hull-focused heat exchanger with 5,000 capacity that transfers up to 72 heat per cycle with the hull and 0 with neighbors.",
   "icon": "mhera:reactor_heat_exchanger",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Surrounded by eight Copper Plates around a §<item;mhera:heat_exchanger>, the §<item;mhera:reactor_heat_exchanger> disables side-to-side component balancing and transfers up to 72 heat per cycle between itself and the reactor hull. Surrounding it with §<item;mhera:component_heat_vent> units drains hull heat steadily."
+          "text": "The §<item;mhera:reactor_heat_exchanger> turns off component-to-component balancing and moves up to 72 heat per cycle directly between itself and the reactor hull. Surrounding it with §<item;mhera:component_heat_vent> units draws heat out of the hull continuously without overheating the exchanger. It is crafted by placing eight Copper Plates around a §<item;mhera:heat_exchanger>."
         },
         {
           "type": "table",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "Heat capacity",
-              "5,000"
+              "5,000 heat"
             ],
             [
               "Neighbor transfer cap",
@@ -46,10 +46,10 @@
             ],
             [
               "Balancing rule",
-              "Equalizes stored-to-capacity percentage in either direction; melts if overheated"
+              "Equalizes heat-to-capacity percentage in either direction; melts if capacity is exceeded"
             ],
             [
-              "Excluded parts",
+              "Excluded components",
               "Does not exchange heat with RSH-Condensators or LZH-Condensators"
             ]
           ]

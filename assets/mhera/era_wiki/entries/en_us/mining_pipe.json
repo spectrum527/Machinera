@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 150,
   "title": "Mining Pipe",
-  "summary": "Slender metal drill pipe consumed and retracted vertically by the Miner to reach deep ore layers.",
+  "summary": "Slender metal drill pipe placed and retracted vertically by the Miner to reach deep ore layers; supports waterlogging.",
   "icon": "mhera:mining_pipe",
   "tags": [
     "mining pipe",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mining_pipe> is the drill-string block required by the standard §<link;mhera:miner#overview;Miner>. As the Miner descends toward bedrock, it places Mining Pipes downward one block at a time and retracts them back into its inventory when withdrawn."
+          "text": "The §<item;mhera:mining_pipe> is the drill-string block required by the standard §<link;mhera:miner#overview;Miner>. As the Miner descends toward bedrock, it places Mining Pipes downward one block at a time and pulls them back into its inventory when withdrawn."
         },
         {
           "type": "table",

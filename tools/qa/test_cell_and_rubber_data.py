@@ -65,6 +65,12 @@ class CellAndRubberDataTest(unittest.TestCase):
                     self.assertEqual(model["textures"]["layer0"], "minecraft:item/bucket", bucket)
                     self.assertIn(model["textures"]["layer1"],
                                   (f"mhera:items/bucket/{fluid}", f"mhera:items/bucket_contents/{fluid}"))
+                    if fluid in ("hydrogen", "biogas", "steam", "superheated_steam"):
+                        for view in ("gui", "ground", "fixed", "head", "thirdperson_righthand"):
+                            self.assertEqual(model["display"][view]["rotation"][2], 180, bucket)
+                        self.assertEqual(model["display"]["firstperson_righthand"]["rotation"][2], -155, bucket)
+                    else:
+                        self.assertNotIn("display", model, bucket)
                     if target.startswith("neoforge-26."):
                         item_def = read(output / "assets/mhera/items", bucket)
                         self.assertEqual(item_def["model"]["model"], f"mhera:item/{bucket}")

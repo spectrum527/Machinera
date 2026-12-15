@@ -29,7 +29,7 @@
       "inventoryTitle": true,
       "source": "Machinera original guithermalcentrifuge.png panel with slot and gauge layout",
       "slots": {"0": [11,21],"9": [124,18],"10": [124,36],"11": [124,54],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [11,60]},
-      "meters": [{"value": "energy","rect": [15,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [84,25,3,28],"direction": "up"},{"value": "heat","rect": [67,66,21,5],"direction": "right","maximum": 1000}]
+      "meters": [{"value": "energy","rect": [15,38,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [84,25,3,28],"direction": "up"},{"value": "heat","rect": [67,66,21,5],"direction": "right","maximum": 5001}]
     },
     "blast_furnace": {
       "atlas": "guiblastfurnacenew",

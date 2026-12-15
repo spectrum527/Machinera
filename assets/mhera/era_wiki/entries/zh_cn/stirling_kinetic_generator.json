@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "斯特林动能发生机",
-  "summary": "用 6 HU 和 1 mB 水产生 13 KU 和 1 mB 热水。每刻最多运行一轮。",
+  "summary": "每轮消耗 6 HU 和 1 mB 水，产出 12 KU 和 1 mB 热水，每刻最多运行一轮。",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -20,21 +20,21 @@
   "sections": [
     {
       "id": "overview",
-      "title": "热量、动能和水",
+      "title": "热量、动能与水",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用 6 HU 和 1 mB 水产生 13 KU 和 1 mB 热水。每刻最多运行一轮。"
+          "text": "斯特林动能发生机每次消耗 6 HU 和 1 mB 水，产出 12 KU 机械动能和 1 mB 热水，每刻最多运行一轮。"
         },
         {
           "type": "paragraph",
-          "text": "背面接热源，正面接§<link;mhera:kinetic_generator#overview;动能发电机>，底部排出§<link;mhera:hot_water#overview;热水>。缺水、热水无处排放或下游无法接收 13 KU 时暂停取热。"
+          "text": "安装时将背面贴合热源，正面连接§<link;mhera:kinetic_generator#overview;动能发电机>，并从底面排出§<link;mhera:hot_water#overview;热水>。缺水、热水无法排出或下游无法接收 12 KU 时，机器会暂停吸热。"
         }
       ]
     },
     {
       "id": "crafting_and_use",
-      "title": "合成与收支",
+      "title": "合成与能量收支",
       "blocks": [
         {
           "type": "recipe",
@@ -43,7 +43,7 @@
         },
         {
           "type": "paragraph",
-          "text": "十线圈电力加热机供热时，1,000 轮回收 13,000 FE。扣除加热的 12,600 FE 和泵取一桶水的 160 FE，余 240 FE，同时产出一桶热水。"
+          "text": "由装满 10 个线圈的电力加热机供热时，运行 1,000 轮经动能发电机可发出 12,000 FE；加热过程消耗 12,600 FE，泵取 1 桶水另耗 160 FE，合计净消耗 760 FE 并产出 1 桶热水。"
         }
       ]
     }

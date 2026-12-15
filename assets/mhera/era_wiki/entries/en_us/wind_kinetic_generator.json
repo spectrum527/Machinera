@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 20,
   "title": "Wind Turbine",
-  "summary": "Rotor-equipped horizontal kinetic generator that converts high-altitude wind into KU/t.",
+  "summary": "Horizontal rotor-equipped kinetic generator that converts high-altitude wind into KU/t.",
   "icon": "mhera:wind_kinetic_generator",
   "tags": [
     "wind_kinetic_generator",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:wind_kinetic_generator> converts wind into Kinetic Units (KU) when fitted with a gearbox rotor. It must face horizontally: its front shaft delivers KU into an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>, while the rotor hub mounts on the opposite rear face. Wind strength equals `clamp(hubY - 64, 0, 200)` plus a `-10` to `+20` variation every 200 ticks, multiplied by the rotor's efficiency rating."
+          "text": "The §<item;mhera:wind_kinetic_generator> converts high-altitude wind into Kinetic Units (KU) when fitted with a gearbox rotor. Place the block horizontally so its front shaft presses against an adjacent §<link;mhera:kinetic_generator#overview;Kinetic Generator>, leaving the opposite rear hub open for the spinning blades. Wind strength starts from the hub's Y coordinate minus 64 (capped between 0 and 200), adds a -10 to +20 fluctuation updated every 200 ticks, and multiplies the total by the rotor's efficiency rating to give the tick's KU/t output."
         },
         {
           "type": "table",
@@ -85,8 +85,8 @@
         {
           "type": "bullets",
           "items": [
-            "The circular blade disk on the rear face must be free of any block with a collision shape and cannot overlap the swept disk of another Wind Turbine.",
-            "Spinning rotors lose 1 durability per second (20 ticks) at or below their max safe wind, and 4 durability per second whenever local wind exceeds that limit."
+            "The circular swept disk behind the rear face must be clear of any block with a collision box and cannot intersect the swept disk of another Wind Turbine, or output drops to zero.",
+            "Spinning rotors lose 1 durability per second (20 ticks) at or below their max safe wind, and 4 durability per second whenever local wind exceeds that limit, such as placing a low-tier rotor at high altitude."
           ]
         }
       ]

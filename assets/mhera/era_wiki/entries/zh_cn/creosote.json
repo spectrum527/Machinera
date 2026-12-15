@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 120,
   "title": "杂酚油",
-  "summary": "焦炭窑干馏原煤与原木副产的煤焦油流体，可用于半流质发电和流体供热，也能用于硫化橡胶或充当高压火焰喷射器燃料。",
+  "summary": "焦炭窑干馏煤炭与原木副产的煤焦油流体，可用于半流质发电与流体供热，也能用于硫化橡胶或作为高压火焰喷射器燃料。",
   "icon": "mhera:creosote_cell",
   "tags": [
     "杂酚油",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "多方块§<link;mhera:coke_kiln#overview;焦炭窑>干馏原煤（副产 500 mB）或原木（副产 250 mB）以及化学反应池催化裂解副产的稠密煤焦油液体。"
+          "text": "杂酚油是一种稠密的煤焦油液体，来自多方块§<link;mhera:coke_kiln#overview;焦炭窑>干馏煤炭（每块副产 500 mB）或原木（每块副产 250 mB），也是§<link;mhera:chemical_reaction_pool#overview;化学反应池>催化裂解沼气时的副产物。"
         },
         {
           "type": "paragraph",
-          "text": "可在半流质发电机中每 mB 发电 32 FE（1,000 mB 共 32,000 FE），在流体加热机中输出 20 HU/t 热量，或在化学反应池中配合硫粉将黏性树脂按 1:4 高产率硫化为橡胶；也可灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（15 mB/t，6.5 格射程，5.5 火焰伤害，点燃 8 秒）。"
+          "text": "在§<link;mhera:semifluid_generator#overview;半流质发电机>中，每 mB 杂酚油可发电 32 FE（每桶 1,000 mB 共 32,000 FE）；在§<link;mhera:fluid_heat_generator#overview;流体加热机>中可提供 20 HU/t 热量。它还能在化学反应池中配合硫粉，将黏性树脂按 1:4 产率硫化为橡胶，或灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（15 mB/t，6.5 格射程，5.5 火焰伤害，点燃 8 秒）。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
               "§<item;mhera:creosote_cell>、§<item;mhera:creosote_bucket>"
             ],
             [
-              "温标与黏度",
+              "温度与黏度",
               "300 K / 50,000（密度 10,000）"
             ],
             [

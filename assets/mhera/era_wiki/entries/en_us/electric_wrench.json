@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 60,
   "title": "Electric Wrench",
-  "summary": "powered wrench holding 48,000 FE, spending 400 FE to rotate blocks and 4,000 FE to dismantle them.",
+  "summary": "Powered wrench holding 48,000 FE, spending 400 FE to rotate blocks and 4,000 FE to dismantle them.",
   "icon": "mhera:electric_wrench",
   "tags": [
     "electric wrench",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_wrench> uses the same blue-edge and red-center surface overlay as the bronze §<link;mhera:wrench#overview;Wrench> while running on FE instead of durability. Turning a block costs 400 FE, and dismantling via the red center zone costs 4,000 FE."
+          "text": "The §<item;mhera:electric_wrench> uses the same blue-edge and red-center overlay as the bronze §<link;mhera:wrench#overview;Wrench>, running on FE instead of durability. Rotating a block via a blue edge spends 400 FE, and dismantling via the red center spends 4,000 FE."
         },
         {
           "type": "table",
@@ -62,7 +62,7 @@
           "type": "bullets",
           "items": [
             "One full charge supports 12 block removals or 120 rotations.",
-            "Refuses to operate when stored FE is below the required cost, so a low battery cannot break a machine.",
+            "Refuses to act when stored FE is below the required cost, so a low battery cannot damage a machine.",
             "Works from the main hand, or from the offhand when the main hand is empty."
           ]
         }

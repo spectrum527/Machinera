@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_spreader> is a stationary area-denial machine with an 8,000 mB corrosion-resistant intake tank and 40,000 FE buffer. It supports full six-direction orientation and disperses lingering chemical clouds matching the §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> through its front nozzle array at roughly one quarter of the handheld fluid consumption."
+          "text": "The §<item;mhera:fluid_spreader> is a stationary area-denial machine with an 8,000 mB corrosion-resistant intake tank and a 40,000 FE buffer. It can face any of the six directions and emits lingering chemical clouds from its front nozzle array with the same mechanics as the §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, at roughly one quarter of the handheld fluid consumption."
         },
         {
           "type": "table",
@@ -35,27 +35,27 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer with 1 battery discharge slot"
+              "Uses FE, with a 40,000 FE buffer and 1 battery discharge slot"
             ],
             [
               "Internal tank and intake",
-              "8,000 mB intake-only tank; accepts pipes on all 5 non-nozzle faces, container drain/return slots, and Shift+Right-Click tank clearing in the GUI"
+              "8,000 mB intake tank; accepts pipes on all 5 non-nozzle faces, container drain and return slots, and Shift+Right-Click on the GUI tank gauge to empty the tank"
             ],
             [
-              "Mode 0: Gas Mode",
+              "Gas Mode",
               "16 FE/t; disperses gaseous chemical agents such as Chlorine"
             ],
             [
-              "Mode 1: Atomization",
+              "Atomization Mode",
               "32 FE/t; atomizes liquid chemical agents such as Sodium Hydroxide Solution and Unstable Mana"
             ],
             [
               "Redstone and upgrades",
-              "Runs continuously while powered and supplied, pausing on redstone signal; installing a Redstone Signal Inverter Upgrade flips it to run only when powered by redstone. Accepts Fluid Pulling, Energy Storage, I/O, Pulling, and Ejector upgrades (no Overclockers)"
+              "Runs continuously while powered and supplied, pausing on a redstone signal; installing a Redstone Signal Inverter Upgrade flips it to run only while receiving redstone. Accepts Fluid Pulling, Energy Storage, I/O, Pulling, and Ejector upgrades (no Overclocker Upgrades)"
             ],
             [
-              "Clearance and safety",
-              "Pauses automatically without consuming fluid if the nozzle face is sealed by a solid block; clouds respect block line-of-sight, never break terrain, and affect unprotected survival players and mobs"
+              "Nozzle check and safety",
+              "Pauses without consuming fluid if the front nozzle is blocked by a solid block; clouds respect block line-of-sight, do not break terrain, and affect any unprotected survival players and mobs"
             ]
           ]
         },
@@ -72,40 +72,40 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Click the mode button in the GUI or Shift+Right-Click the machine with an empty hand to switch between Gas Mode and Atomization. If the tank holds a fluid whose phase does not match the active mode, the machine idles without wasting fluid or FE. Shift+Right-Click the tank gauge in the GUI to empty it when switching fluids."
+          "text": "Click the mode button in the GUI or Shift+Right-Click the machine with an empty hand to switch between Gas Mode and Atomization Mode. If the fluid in the tank does not match the active mode's phase, the machine idles without wasting fluid or FE. To switch fluids, Shift+Right-Click the tank gauge in the GUI to empty the tank."
         },
         {
           "type": "table",
           "headers": [
             "Agent",
             "Required mode",
-            "Spreader cost / power",
+            "Consumption and power",
             "Unprotected effects and suit protection"
           ],
           "rows": [
             [
               "§<link;mhera:chlorine#overview;Chlorine>",
               "Gas Mode",
-              "2 mB/t / 16 FE/t (200 s per full tank)",
-              "7.5 magic damage + Poison II (6 s; Weakness II if poison-immune); full protective suits take 0% damage and block debuffs"
+              "2 mB/t, 16 FE/t (200 s per full tank)",
+              "7.5 magic damage plus Poison II for 6 s (Weakness II if poison-immune); full protective suits negate all damage and effects"
             ],
             [
               "§<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>",
-              "Atomization",
-              "3 mB/t / 32 FE/t (133 s per full tank)",
-              "4.5 physical + 4.5 magic damage + Blindness (3 s) + 20 leather/fur armor corrosion per pulse; full suits cut damage to 25% and negate Blindness"
+              "Atomization Mode",
+              "3 mB/t, 32 FE/t (133 s per full tank)",
+              "4.5 physical plus 4.5 magic damage, Blindness for 3 s, and 20 durability damage per pulse to leather or fur armor; full protective suits reduce damage to 25% and block Blindness"
             ],
             [
               "Unstable Mana (active with Advera)",
-              "Atomization",
-              "4 mB/t / 32 FE/t (100 s per full tank)",
-              "10.5 magic damage in a lingering violet cloud (2.5 block radius, 40 ticks); full suits cut damage to 20%"
+              "Atomization Mode",
+              "4 mB/t, 32 FE/t (100 s per full tank)",
+              "10.5 magic damage in a lingering violet cloud (2.5-block radius, 40 ticks); full protective suits reduce damage to 20%"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Custom chemical agents registered through the PortableSprayRegistry API or data/<namespace>/mhera_recipes/chemical_spray/ datapacks work automatically in the Fluid Spreader and may declare an explicit medium (gas, liquid, or auto)."
+          "text": "Custom chemical agents registered through the PortableSprayRegistry API or data/<namespace>/mhera_recipes/chemical_spray/ datapacks also work in the Fluid Spreader and can specify an explicit medium (gas, liquid, or auto)."
         }
       ]
     }

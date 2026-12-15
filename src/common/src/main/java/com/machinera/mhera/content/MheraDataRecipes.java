@@ -13,15 +13,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 /**
  * Platform-neutral JSON parser and load-time presence pruner for Machinera's generic data-driven
  * machine recipes under {@code data/<namespace>/mhera_recipes/<category>/*.json}.
  *
- * <p>Supported categories: {@code electrolyzer}, {@code fermenter}, {@code blast_furnace}, {@code
- * chemical_spray}, and {@code uu_amplifier}. Every JSON file may declare optional {@code
- * required_mod} (string) or {@code required_mods} (string array) alongside automatic registry
- * presence pruning for all referenced fluids, items, and tags.
+ * <p>Each category in {@link #ALL_CATEGORIES} accepts JSON files with optional {@code required_mod}
+ * (string) or {@code required_mods} (string array) alongside automatic registry presence pruning
+ * for all referenced fluids, items, and tags.
  */
 public final class MheraDataRecipes {
     /** Subdirectory for fluid Electrolyzer data-driven recipes. */
@@ -41,16 +41,15 @@ public final class MheraDataRecipes {
 
     /** All supported data-driven categories under {@code data/<ns>/mhera_recipes/}. */
     public static final List<String> ALL_CATEGORIES =
-            List.of(
-                    CATEGORY_ELECTROLYZER,
-                    CATEGORY_FERMENTER,
-                    CATEGORY_BLAST_FURNACE,
-                    CATEGORY_CHEMICAL_SPRAY,
-                    CATEGORY_UU_AMPLIFIER,
-                    "macerator",
-                    "ore_washer",
-                    "centrifuge",
-                    "compressor");
+            Stream.concat(
+                            Stream.of(
+                                    CATEGORY_ELECTROLYZER,
+                                    CATEGORY_FERMENTER,
+                                    CATEGORY_BLAST_FURNACE,
+                                    CATEGORY_CHEMICAL_SPRAY,
+                                    CATEGORY_UU_AMPLIFIER),
+                            CompatMaterialVisibility.MACHINES.stream())
+                    .toList();
 
     /** Parsed Electrolyzer recipe paired with optional required mod IDs. */
     public record ElectrolyzerEntry(ElectrolyzerRecipe recipe, List<String> requiredMods) {
@@ -142,7 +141,7 @@ public final class MheraDataRecipes {
 
     private MheraDataRecipes() {}
 
-    /** Parses a single-input ore recipe. Concrete results are chosen after tag binding. */
+    /** Parses a single-input processing recipe. Concrete results are chosen after tag binding. */
     public static CompatMaterialVisibility.Rule parseProcessing(
             String machine, String id, String json) {
         var obj = parseRootObject(id, json);

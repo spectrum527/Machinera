@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 130,
   "title": "固体装罐机",
-  "summary": "专用于固体物品装罐的设备，专注封装铀/MOX核燃料棒与锡罐食品，功耗 4 FE/t，耗时 100 刻。",
+  "summary": "专用固体装罐设备，用于封装铀或 MOX 核燃料棒与锡罐食品，功耗 4 FE/t，耗时 100 刻。",
   "icon": "mhera:solid_canner",
   "tags": [
     "固体装罐机",

@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 80,
   "title": "Chunk Loader",
-  "summary": "Chunk-ticket anchor that consumes 32 FE/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded.",
+  "summary": "Chunk-loading machine that consumes 32 FE/t to keep its own chunk and one configurable target chunk within ±4 chunks loaded.",
   "icon": "mhera:chunk_loader",
   "tags": [
     "chunk loader",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chunk_loader> is a world-loading anchor with a 40,000 FE buffer. While powered at 32 FE/t, it holds chunk tickets for both its own host chunk and one selectable target chunk offset up to 4 chunks away on X and Z."
+          "text": "The §<item;mhera:chunk_loader> holds a 40,000 FE buffer. While powered at 32 FE/t, it keeps both its own chunk and one selected target chunk offset up to 4 chunks away on the X and Z axes (up to 2 chunks in total) loaded on the server."
         },
         {
           "type": "table",
@@ -31,19 +31,19 @@
           "rows": [
             [
               "Power and storage",
-              "FE, 40,000 FE buffer"
+              "Uses FE, with a 40,000 FE buffer"
             ],
             [
               "Continuous draw",
-              "32 FE/t (0 FE/t when disabled or paused by redstone)"
+              "32 FE/t (0 FE/t when switched off, unpowered, or paused by redstone)"
             ],
             [
               "Loaded chunks",
-              "Host chunk plus 1 target chunk within (-4..+4, -4..+4) chunk offset"
+              "Its own chunk plus 1 target chunk offset from -4 to +4 chunks on X and Z"
             ],
             [
               "Inventory slots",
-              "battery discharge slot (slot 8)"
+              "1 battery discharge slot"
             ]
           ]
         },
@@ -56,14 +56,14 @@
     },
     {
       "id": "controls",
-      "title": "Target chunk configuration and redstone pause",
+      "title": "Target chunk adjustment and redstone pause",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Shift-right-click the top face to reset the target offset to (0, 0), loading only the host chunk.",
-            "Shift-right-click the North, South, East, or West face to step the target chunk 1 chunk in that direction (clamped to ±4 chunks on each axis).",
-            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily release chunk tickets and stop FE draw."
+            "Shift-right-click the top face to reset the target offset to (0, 0), loading only the machine's own chunk.",
+            "Shift-right-click the North, South, East, or West face to move the target chunk 1 chunk in that direction (clamped to ±4 chunks on each axis); the status bar displays the updated target chunk coordinates.",
+            "Shift-right-click the bottom face to toggle the loader on or off, or apply a neighbor redstone signal to temporarily stop loading and cut FE draw to zero."
           ]
         }
       ]

@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.power.RotorRegistry;
 import com.machinera.mhera.power.WorldKineticSource;
 import java.util.List;
@@ -233,19 +234,22 @@ final class WorkshopKinetic {
 
     private static int stirling(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
         String hotWater = "mhera:hot_water";
-        if (maximum < 13 || node.inlet.amount <= 0 || node.outlet.fill(hotWater, 1, true) != 1) {
+        if (maximum < StirlingPhysics.KINETIC_KU
+                || node.inlet.amount <= 0
+                || node.outlet.fill(hotWater, 1, true) != 1) {
             return 0;
         }
         node.heat +=
-                WorkshopDevices.neighboringHeat(node, level, side.getOpposite(), 6 - node.heat);
-        if (node.heat < 6) {
+                WorkshopDevices.neighboringHeat(
+                        node, level, side.getOpposite(), StirlingPhysics.KINETIC_HU - node.heat);
+        if (node.heat < StirlingPhysics.KINETIC_HU) {
             node.setChanged();
             return 0;
         }
         node.inlet.drain(1, false);
         node.outlet.fill(hotWater, 1, false);
-        node.heat -= 6;
-        return 13;
+        node.heat -= StirlingPhysics.KINETIC_HU;
+        return StirlingPhysics.KINETIC_KU;
     }
 
     private static int turbine(WorkshopNode node, ServerLevel level, Direction side, int maximum) {

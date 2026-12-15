@@ -1,5 +1,6 @@
 package com.machinera.mhera.content;
 
+import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,7 +30,7 @@ public final class RadiationRules {
                             + amplifier);
         }
         String key = normalizeKey(itemId);
-        ADDON_EXPOSURES.put(key, new Dose(durationTicks, amplifier));
+        ExtensionRegistration.put(ADDON_EXPOSURES, key, new Dose(durationTicks, amplifier));
     }
 
     /** Clears addon radiation exposures; intended strictly for isolated unit tests. */

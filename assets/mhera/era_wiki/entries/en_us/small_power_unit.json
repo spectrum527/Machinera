@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:small_power_unit> pairs a single §<item;mhera:re_battery> with copper casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> to build light handheld tools."
+          "text": "The §<item;mhera:small_power_unit> pairs one §<item;mhera:re_battery> with copper casings, an §<item;mhera:circuit>, and an §<item;mhera:electric_motor> to craft light handheld electric tools and measuring instruments."
         },
         {
           "type": "table",

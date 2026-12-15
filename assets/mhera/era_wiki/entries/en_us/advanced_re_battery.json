@@ -3,12 +3,12 @@
   "category": "batteries_packs",
   "order": 30,
   "title": "Advanced RE-Battery",
-  "summary": "Rechargeable energy cell storing 400,000 FE with a 1,024 FE/t transfer limit.",
+  "summary": "Rechargeable battery storing 400,000 FE with a 1,024 FE/t transfer limit.",
   "icon": "mhera:advanced_re_battery",
   "tags": [
     "advanced re-battery",
     "battery",
-    "eu storage"
+    "fe storage"
   ],
   "item_bindings": [
     "mhera:advanced_re_battery"
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_re_battery> is a rechargeable portable power source with a capacity of 400,000 FE. It powers compatible machine discharge slots, recharges held tools via offhand right-click, and is a component in compatible machines and gear."
+          "text": "The §<item;mhera:advanced_re_battery> is made from copper cables, bronze casings, sulfur dust, and lead dust. It holds 400,000 FE, ten times the capacity of a standard RE-Battery."
         },
         {
           "type": "table",
@@ -57,8 +57,8 @@
         {
           "type": "bullets",
           "items": [
-            "Supplies FE in machine discharge slots, or transfers power to a tool held in the opposite hand when right-clicked.",
-            "Stacks up to 16 when completely empty and switches to stack size 1 while holding any charge."
+            "Supplies FE in machine or storage discharge slots, or transfers power to a powered tool held in the opposite hand when right-clicked.",
+            "Stacks up to 16 when completely empty and switches to a stack size of 1 while holding any charge."
           ]
         }
       ]

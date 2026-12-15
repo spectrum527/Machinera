@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 100,
   "title": "碘与碘片",
-  "summary": "从水合锡粉提取的应急消辐药剂，每服用 1 枚碘片缩短 20 刻（1 秒）剩余辐射持续时间。",
+  "summary": "由湿锡粉提取制成的抗辐射药片，每服用 1 枚可减少 20 游戏刻（1 秒）的剩余辐射时间。",
   "icon": "mhera:iodine_tablet",
   "tags": [
     "nuclear",
@@ -21,11 +21,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "制备流程与消辐效果",
+      "title": "制备流程与抗辐射效果",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iodine> 通过在 §<link;mhera:extractor#overview;提取机> 中处理水合锡粉制得，再与 1 张锡板无序合成即可得到 §<item;mhera:iodine_tablet>。机电纪元的辐射状态无法通过饮用原版牛奶桶解除；玩家处于辐射状态时手持碘片右击，每消耗 1 枚碘片可将剩余持续时间扣减 20 游戏刻（1 秒），扣减至 0 及以下时立即清除辐射状态；未受辐射时右击不会消耗碘片。"
+          "text": "§<item;mhera:iodine>需将湿锡粉放进§<link;mhera:extractor#overview;提取机>处理获得，再与 1 张锡板无序合成为§<item;mhera:iodine_tablet>。机电纪元的辐射效果不能靠喝原版牛奶桶解除。受到辐射时，手持碘片右键点击即可服用，每消耗 1 枚会使剩余辐射时间减少 20 游戏刻（1 秒），减至 0 或以下时立即清除辐射状态；没有受到辐射时右键点击不会误耗碘片。"
         },
         {
           "type": "machine_recipe",

@@ -8,10 +8,12 @@ import static com.machinera.mhera.forge.qa.PlayableGameTests.stack;
 
 import com.machinera.mhera.forge.equipment.ForgeGear;
 import com.machinera.mhera.industrial.WorkshopMenu;
+import com.machinera.mhera.power.WorldPowerPort;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -189,6 +192,180 @@ public final class WorkshopGameTests {
                                             .getInt("Amount")
                                     == 900,
                             "Job consumed 100 mB and left 900 mB");
+                });
+    }
+
+    /** Single transfers must remain visible briefly without repeating the transfer. */
+    @GameTest(template = "smoke", timeoutTicks = 30)
+    public static void machineActivityPulses(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var generator = helper.absolutePos(new BlockPos(1, 4, 1));
+        level.setBlockAndUpdate(
+                generator, PlayableGameTests.block("creative_generator").defaultBlockState());
+        var source = (WorldPowerPort) machine(helper, generator);
+        var active = BooleanProperty.create("active");
+        check(helper, source.extractFe(1, true) == 1, "Simulation reports the available FE");
+
+        var valve = helper.absolutePos(new BlockPos(3, 4, 2));
+        var menu = menu(helper, valve, "fluid_regulator");
+        var output =
+                valve.relative(level.getBlockState(valve).getValue(BlockStateProperties.FACING));
+        level.setBlockAndUpdate(output, PlayableGameTests.block("iron_tank").defaultBlockState());
+        var node = machine(helper, valve);
+        var data = node.saveWithoutMetadata();
+        var water = new CompoundTag();
+        water.putString("FluidName", "minecraft:water");
+        water.putInt("Amount", 50);
+        data.put("mhera_input_fluid", water);
+        data.putInt("mhera_mode", 1);
+        data.putLong("fe", 100);
+        node.load(data);
+        helper.runAfterDelay(
+                4,
+                () -> {
+                    check(
+                            helper,
+                            !level.getBlockState(generator).getValue(active),
+                            "A simulated draw cannot animate the source");
+                    check(helper, source.extractFe(1, false) == 1, "A real draw supplies FE");
+                    check(
+                            helper,
+                            menu.active() && menu.energy() == 60 && menu.tank(0).amount() == 0,
+                            "A single valve pulse is visible after dispensing the last 50 mB");
+                });
+        helper.runAfterDelay(
+                7,
+                () ->
+                        check(
+                                helper,
+                                level.getBlockState(generator).getValue(active),
+                                "Supply remains visible after a real draw"));
+        helper.runAfterDelay(
+                15,
+                () -> {
+                    check(
+                            helper,
+                            !level.getBlockState(generator).getValue(active)
+                                    && !menu.active()
+                                    && menu.energy() == 60,
+                            "Both stop without another transfer or energy charge");
+                    helper.succeed();
+                });
+    }
+
+    /** Exercises real redstone, the heater limit, a hot batch and both ways to lose standby. */
+    @GameTest(template = "smoke", timeoutTicks = 40)
+    public static void centrifugeRedstoneStandby(GameTestHelper helper) {
+        var pos = helper.absolutePos(new BlockPos(1, 4, 1));
+        var menu = menu(helper, pos, "centrifuge");
+        var node = machine(helper, pos);
+        var level = helper.getLevel();
+        setEnergy(helper, pos, 100);
+        level.setBlockAndUpdate(pos.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.runAfterDelay(
+                4,
+                () -> {
+                    check(
+                            helper,
+                            menu.heat() > 0
+                                    && menu.energy() == 100 - 4 * menu.heat()
+                                    && menu.progress() == 0,
+                            "Redstone preheats an empty centrifuge for 4 FE per HU");
+                    var state = node.saveWithoutMetadata();
+                    state.putInt("mhera_heat", 5000);
+                    state.putLong("fe", 432);
+                    node.load(state);
+                });
+        helper.runAfterDelay(
+                8,
+                () -> {
+                    check(
+                            helper,
+                            menu.heat() == 5001 && menu.energy() == 416,
+                            "Reaching and holding one HU above the hottest recipe costs 4 FE/t");
+                    menu.getSlot(0).set(stack("crushed_tin"));
+                    var state = node.saveWithoutMetadata();
+                    state.putString("mhera_recipe", "centrifuge/crushed_tin_to_tin_dust");
+                    state.putInt("mhera_progress", 498);
+                    state.putInt("mhera_work_duration", 500);
+                    node.load(state);
+                });
+        helper.runAfterDelay(
+                12,
+                () -> {
+                    check(
+                            helper,
+                            menu.heat() == 5001
+                                    && menu.energy() == 20
+                                    && menu.getSlot(0).getItem().isEmpty()
+                                    && menu.getSlot(9).getItem().is(stack("tin_dust").getItem()),
+                            "Two tin ticks (196 + 192 FE) and two standby ticks preserve full heat");
+                    level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
+                });
+        helper.runAfterDelay(
+                14,
+                () -> {
+                    check(
+                            helper,
+                            menu.heat() == 4999 && menu.energy() == 20,
+                            "Removing redstone cools the idle machine without charging it");
+                    setEnergy(helper, pos, 3);
+                    level.setBlockAndUpdate(pos.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                });
+        helper.runAfterDelay(
+                16,
+                () -> {
+                    check(
+                            helper,
+                            menu.heat() == 4997 && menu.energy() == 3,
+                            "Redstone alone cannot heat or hold temperature with less than 4 FE");
+                    helper.succeed();
+                });
+    }
+
+    /** A blocked centrifuge and an inverted induction furnace share one real redstone input. */
+    @GameTest(template = "smoke", timeoutTicks = 20)
+    public static void blockedCentrifugeAndInvertedFurnace(GameTestHelper helper) {
+        var pos = helper.absolutePos(new BlockPos(0, 4, 1));
+        var centrifuge = menu(helper, pos, "centrifuge");
+        var furnace = menu(helper, pos.east(2), "induction_furnace");
+        setEnergy(helper, pos, 100);
+        setEnergy(helper, pos.east(2), 100);
+        centrifuge.getSlot(0).set(stack("crushed_tin"));
+        for (int slot = 9; slot <= 11; slot++) {
+            centrifuge.getSlot(slot).set(new ItemStack(Items.STONE, 64));
+        }
+        var inverter = stack("redstone_inverter_upgrade");
+        check(helper, furnace.getSlot(18).mayPlace(inverter), "Induction accepts the inverter");
+        furnace.getSlot(18).set(inverter);
+        helper.runAfterDelay(
+                3,
+                () -> {
+                    check(
+                            helper,
+                            centrifuge.heat() == 0
+                                    && centrifuge.energy() == 100
+                                    && furnace.heat() > 0,
+                            "Only the inverted furnace preheats without a signal");
+                    helper.getLevel()
+                            .setBlockAndUpdate(
+                                    pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+                });
+        helper.runAfterDelay(
+                8,
+                () -> {
+                    check(
+                            helper,
+                            centrifuge.heat() == 5
+                                    && centrifuge.energy() == 80
+                                    && centrifuge.progress() == 0
+                                    && centrifuge
+                                            .getSlot(0)
+                                            .getItem()
+                                            .is(stack("crushed_tin").getItem())
+                                    && furnace.heat() == 0,
+                            "Redstone warms only the centrifuge, leaving its blocked input intact");
+                    helper.succeed();
                 });
     }
 

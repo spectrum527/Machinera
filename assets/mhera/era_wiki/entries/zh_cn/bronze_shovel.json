@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 250,
   "title": "青铜铲",
-  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "summary": "用青铜锭锻造的铁级铲子，耐久 350 点（比原版铁铲高 40%），挖掘速度 6.0。",
   "icon": "mhera:bronze_shovel",
   "tags": [
     "青铜铲",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:bronze_shovel>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于清理土石方与压路。"
+          "text": "§<item;mhera:bronze_shovel>由§<item;mhera:bronze_ingot>与木棍制成，挖掘速度与原版铁铲相同（6.0），耐久提升至 350 点，适合清理泥土与沙子，以及砂砾和黏土，也可压制草径。"
         },
         {
           "type": "table",

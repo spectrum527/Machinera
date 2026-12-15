@@ -14,6 +14,7 @@ import com.machinera.mhera.industrial.Radiation;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.lifecycle.ServerLifecycle;
 import com.machinera.mhera.logistics.TransportPlatform;
+import com.machinera.mhera.migration.LegacyConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -23,6 +24,7 @@ import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.loading.FMLPaths;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +35,7 @@ public final class Machinera {
 
     /** Constructs one platform and wires the logical server lifecycle on either physical side. */
     public Machinera(FMLJavaModLoadingContext context) {
+        LegacyConfig.prepare(FMLPaths.CONFIGDIR.get());
         OptionalMods.install(context.getModEventBus());
         var container = context.getContainer();
         var gameBus = MinecraftForge.EVENT_BUS;

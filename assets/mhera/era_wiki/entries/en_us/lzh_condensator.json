@@ -3,7 +3,7 @@
   "category": "reactor_components",
   "order": 180,
   "title": "LZH-condensator",
-  "summary": "High-capacity 100,000-heat isolated sink serviced in place by a Reactor Coolant Injector (LZH).",
+  "summary": "High-capacity isolated sink holding 100,000 heat, reset in place by a Reactor Coolant Injector (LZH).",
   "icon": "mhera:lzh_condensator",
   "tags": [
     "nuclear",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from two §<item;mhera:rsh_condensator> units, a Block of Lapis Lazuli, a §<item;mhera:reactor_heat_vent>, a §<item;mhera:reactor_heat_exchanger>, and four Redstone Dust, the §<item;mhera:lzh_condensator> holds up to 100,000 heat. It sits directly beside Quad Uranium or MOX fuel rods to absorb concentrated fission heat without leaking heat to neighboring components."
+          "text": "With a 100,000-heat limit per slot, the §<item;mhera:lzh_condensator> sits beside Quad Uranium or high-multiplier MOX fuel rods to absorb concentrated fission heat without passing heat to adjacent exchangers, Component Heat Vents, or Heating Cells. It combines two §<item;mhera:rsh_condensator> units and a Block of Lapis Lazuli with a §<item;mhera:reactor_heat_vent>, a §<item;mhera:reactor_heat_exchanger>, and four Redstone Dust."
         },
         {
           "type": "table",
@@ -38,15 +38,15 @@
             ],
             [
               "Thermal isolation",
-              "Absorbs direct rod heat only; ignored by exchangers and component vents"
+              "Absorbs direct fuel rod heat only; ignored by heat exchangers, Component Heat Vents, and Heating Cells"
             ],
             [
-              "In-place recharge unit",
+              "In-place reset machine",
               "Reactor Coolant Injector (LZH) (triggers above 85,000 heat)"
             ],
             [
-              "Recharge cost",
-              "1 Block of Lapis Lazuli + 4,000 FE per reset"
+              "Cost per reset",
+              "1 Block of Lapis Lazuli + 4,000 FE"
             ],
             [
               "Overheat behavior",

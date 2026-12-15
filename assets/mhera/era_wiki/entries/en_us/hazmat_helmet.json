@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 60,
   "title": "Scuba Helmet",
-  "summary": "Hazmat head piece (64 durability) that blocks radiation, fire, magma floor, and lightning damage when worn with all four Hazmat pieces.",
+  "summary": "Hazmat head piece (64 durability) that blocks radiation, fire, magma block, and lightning damage when worn as a full four-piece set.",
   "icon": "mhera:hazmat_helmet",
   "tags": [
     "scuba helmet",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:hazmat_helmet> is the head component of the protective Hazmat ensemble. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields the player from radioactive nuclear fuels and cancels fire, hot-floor, and lightning bolt damage."
+          "text": "The §<item;mhera:hazmat_helmet> is made with orange dye and rubber and gives no environmental immunity on its own. Wearing §<item;mhera:hazmat_helmet>, §<item;mhera:hazmat_chestplate>, §<item;mhera:hazmat_leggings>, and §<item;mhera:rubber_boots> together shields you from uranium, plutonium, and MOX radiation while canceling fire, magma block, and lightning damage."
         },
         {
           "type": "table",
@@ -44,7 +44,7 @@
             ],
             [
               "Full-suit protection",
-              "Blocks nuclear radiation and cancels fire, magma block, and lightning damage"
+              "Blocks nuclear radiation, cancels fire, magma block, and lightning damage, and extinguishes flames"
             ]
           ]
         },
@@ -63,7 +63,7 @@
           "type": "callout",
           "style": "danger",
           "title": "All four slots must stay equipped",
-          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation immunity immediately."
+          "text": "Removing any piece, such as swapping the chestplate for a battery pack, or letting one piece break ends radiation protection immediately."
         }
       ]
     }

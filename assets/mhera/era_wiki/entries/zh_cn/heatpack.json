@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 110,
   "title": "加热元件",
-  "summary": "以熔岩单元与铜质部件封装的堆内加温模块，在受红石激活的核反应堆中为相邻储热元件主动注入热量。",
+  "summary": "由熔岩单元与铜质部件合成的堆内加温元件，在受红石激活的核反应堆中为相邻储热元件主动注入热量。",
   "icon": "mhera:heatpack",
   "tags": [
     "加热元件",
@@ -20,22 +20,22 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:heatpack>（最大堆叠 64）是专为§<link;mhera:nuclear_reactor#overview;核反应堆>设计的主动加温元件。放入受红石信号启动的反应堆内时，它会向上下左右相邻的非冷凝器储热元件持续注入热量（最高加热至堆叠数 × 1,000 点热量），常用于将 MOX 反应堆快速预热并维持在高效率温区。注：§<link;mhera:electric_heat_generator#overview;电力加热机>使用的是§<link;mhera:coil#overview;线圈>（每个 2 Ω）而非加热元件。"
+          "text": "§<item;mhera:heatpack>（最大堆叠 64）是用于§<link;mhera:nuclear_reactor#overview;核反应堆>的主动加温元件。反应堆收到红石信号启动后，它会持续向上下左右相邻的非冷凝器储热元件注入热量，上限为“堆叠数 × 1,000”点，常用于将 MOX 反应堆预热并维持在高效率温区。§<link;mhera:electric_heat_generator#overview;电力加热机>使用的是§<link;mhera:coil#overview;线圈>（每个 2 Ω），不能安装加热元件。"
         },
         {
           "type": "table",
           "headers": [
             "安装位置与属性",
-            "单枚加热元件效果"
+            "效果与参数"
           ],
           "rows": [
             [
-              "核反应堆（通入红石信号时）",
-              "每反应堆周期为相邻可储热元件增加等于堆叠数的热量，目标元件温度上限为 min(元件热容, 堆叠数 × 1,000)"
+              "核反应堆（受红石激活时）",
+              "每反应堆周期为相邻可储热元件增加等于堆叠数的热量，目标元件温度上限取元件热容与“堆叠数 × 1,000”两者中的较小值"
             ],
             [
               "最大堆叠数",
-              "64 枚（反应堆单格亦支持最高 64 枚堆叠）"
+              "64 枚（反应堆单格同样支持最多堆叠 64 枚）"
             ]
           ]
         },

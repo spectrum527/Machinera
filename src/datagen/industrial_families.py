@@ -6,6 +6,16 @@ import csv
 import json
 from pathlib import Path
 
+# Rotate the pail and its contents together. Keep the generated item grip and scale.
+INVERTED_BUCKET_DISPLAY = {
+    "gui": {"rotation": [0, 0, 180]},
+    "ground": {"rotation": [0, 0, 180], "translation": [0, 2, 0], "scale": [0.5] * 3},
+    "fixed": {"rotation": [0, 180, 180]},
+    "head": {"rotation": [0, 180, 180], "translation": [0, 13, 7]},
+    "thirdperson_righthand": {"rotation": [0, 0, 180], "translation": [0, 3, 1], "scale": [0.55] * 3},
+    "firstperson_righthand": {"rotation": [0, -90, -155], "translation": [1.13, 3.2, 1.13], "scale": [0.68] * 3},
+}
+
 
 def sprite_model(name, texture, handheld):
     parent = "minecraft:item/handheld" if handheld else "minecraft:item/generated"
@@ -279,7 +289,11 @@ def generate(repo, out, target, write):
         if not (assets / (sprite + ".png")).is_file():
             sprite = "items/bucket_contents/" + name
         layers = {"layer0": "minecraft:item/bucket", "layer1": checked(sprite)}
-        model("item/" + bucket, {"parent":"minecraft:item/generated","textures":layers})
+        bucket_model = {"parent": "minecraft:item/generated", "textures": layers}
+        # The loader also assigns zero density to air, oxygen and chlorine.
+        if int(fluid["density"]) < 0 or name in ("hydrogen", "biogas"):
+            bucket_model["display"] = INVERTED_BUCKET_DISPLAY
+        model("item/" + bucket, bucket_model)
         item_definition(bucket)
 
     registered = {file.stem for file in (out / "assets/mhera/models/item").glob("*.json")}

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 170,
   "title": "转子(木)",
-  "summary": "效率系数 70% 的动能转子，安全风速上限 60 MCW，常规寿命 10,800 秒（约 3.0 小时）。",
+  "summary": "效率系数 70%、安全风速上限 60 MCW 的入门级风力转子，常规寿命 10,800 秒（约 3.0 小时），仅限风力动能发生机使用。",
   "icon": "mhera:wooden_rotor",
   "tags": [
     "转子(木)",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:wooden_rotor>由 4 片§<item;mhera:wooden_rotor_blade>围绕中心轴组装而成，安装于动能发生机转子槽内将自然风力或水流转化为机械动能（KU）。环境风速不超过安全上限（60 MCW）时每秒损耗 1 点耐久；环境风速超限时每秒损耗 4 点耐久。"
+          "text": "§<item;mhera:wooden_rotor>由 4 片§<item;mhera:wooden_rotor_blade>围绕中心轴组装而成，是前期最容易制作的动能转子，仅能装入风力动能发生机使用（不可用于水力机组）。它的效率系数为 70%，扫掠直径 5 格；风速不超过 60 MCW 时每秒损耗 1 点耐久，超限时每秒损耗 4 点。"
         },
         {
           "type": "table",
@@ -45,7 +45,7 @@
             ],
             [
               "安全风速上限",
-              "60 MCW（超限触发 4 倍磨损）"
+              "60 MCW（超限 4 倍磨损）"
             ],
             [
               "适用机组",
@@ -56,7 +56,7 @@
         {
           "type": "recipe",
           "item": "mhera:wooden_rotor_blade",
-          "title": "扇叶合成配方"
+          "title": "木扇叶合成配方"
         },
         {
           "type": "recipe",

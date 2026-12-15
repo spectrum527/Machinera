@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 110,
   "title": "Heating Cell",
-  "summary": "Stackable thermal component crafted with a Lava Cell that actively preheats adjacent components inside a redstone-powered Nuclear Reactor.",
+  "summary": "Stackable thermal component crafted with a Lava Cell that actively preheats adjacent heat-bearing parts inside a redstone-powered Nuclear Reactor.",
   "icon": "mhera:heatpack",
   "tags": [
     "heating cell",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heatpack> (stackable to 64) actively preheats components inside a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. While the reactor is redstone-powered, a stack warms orthogonal non-condensator heat-bearing parts up to `count x 1,000` heat, making it ideal for keeping MOX reactors in their high-efficiency temperature band. Note: the §<link;mhera:electric_heat_generator#overview;Electric Heater> uses §<link;mhera:coil#overview;Coil> items (2 Ω each) rather than Heating Cells."
+          "text": "The §<item;mhera:heatpack> (stackable to 64) actively preheats components inside a §<link;mhera:nuclear_reactor#overview;Nuclear Reactor>. While the reactor has a redstone signal, each stack warms orthogonally adjacent non-condensator heat-bearing parts up to stack size × 1,000 heat, helping bring MOX reactors into their high-efficiency temperature band. The §<link;mhera:electric_heat_generator#overview;Electric Heater> takes §<link;mhera:coil#overview;Coil> items (2 Ω each) and does not use Heating Cells."
         },
         {
           "type": "table",
@@ -32,7 +32,7 @@
           "rows": [
             [
               "Nuclear Reactor (while active)",
-              "Adds `count` heat per reactor tick to adjacent heat-bearing parts up to `min(part capacity, count x 1,000)`"
+              "Adds heat equal to the stack size per reactor tick to adjacent heat-bearing parts, capped at the smaller of the part's heat capacity and stack size × 1,000"
             ],
             [
               "Max stack size",

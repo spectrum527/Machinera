@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_machine> reinforces a §<item;mhera:machine> with §<item;mhera:carbon_plate> and §<item;mhera:alloy>. It is required for mid-tier and high-tier machines including the Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, Matter Fabricator, and Advanced Miner."
+          "text": "The §<item;mhera:advanced_machine> reinforces a §<item;mhera:machine> with §<item;mhera:carbon_plate> and §<item;mhera:alloy>. It is required for mid-tier and high-tier machines such as the Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, Matter Fabricator, and Advanced Miner."
         },
         {
           "type": "table",
@@ -38,8 +38,8 @@
               "2.0 / 10.0"
             ],
             [
-              "Typical uses",
-              "Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, and Matter Fabricator"
+              "Primary uses",
+              "Induction Furnace, Thermal Centrifuge, Teleporter, Terraformer, Matter Fabricator, and Advanced Miner"
             ]
           ]
         },

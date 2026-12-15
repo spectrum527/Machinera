@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 20,
   "title": "Basic Fluid Cell, Water Cell, and Lava Cell",
-  "summary": "Low-cost 1,000 mB shell (4 per craft) for Water and Lava, alongside universal Water/Lava Cells and camouflage sheets.",
+  "summary": "Low-cost 1,000 mB shell (4 per craft from two Tin Item Casings and a Glass Pane) for Water and Lava, alongside universal Water/Lava Cells and camouflage sheets.",
   "icon": "mhera:empty_cell",
   "tags": [
     "basic fluid cell",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafting two §<item;mhera:tin_casing> items on either side of a Glass Pane yields four §<item;mhera:empty_cell> shells for cheap Water and Lava handling, filling into §<item;mhera:basic_water_cell> and §<item;mhera:basic_lava_cell>. Filling a §<item;mhera:fluid_cell> instead produces §<item;mhera:water_cell> and §<item;mhera:lava_cell>."
+          "text": "Placing two §<item;mhera:tin_casing> items on either side of a Glass Pane crafts four §<item;mhera:empty_cell> shells for cheap Water and Lava transport. Scooping water or lava turns them into §<item;mhera:basic_water_cell> or §<item;mhera:basic_lava_cell>, whereas filling a §<item;mhera:fluid_cell> produces §<item;mhera:water_cell> or §<item;mhera:lava_cell>."
         },
         {
           "type": "table",
@@ -37,15 +37,15 @@
           "rows": [
             [
               "Basic series",
-              "§<item;mhera:empty_cell> fills into §<item;mhera:basic_water_cell> and §<item;mhera:basic_lava_cell> (returns Basic Fluid Cell)"
+              "§<item;mhera:empty_cell> fills into §<item;mhera:basic_water_cell> or §<item;mhera:basic_lava_cell> and returns a Basic Fluid Cell when emptied"
             ],
             [
               "Universal series",
-              "§<item;mhera:fluid_cell> fills into §<item;mhera:water_cell> and §<item;mhera:lava_cell> (used in Electrolyzer and Hydration Cell recipes)"
+              "§<item;mhera:fluid_cell> fills into §<item;mhera:water_cell> or §<item;mhera:lava_cell>, used in Electrolyzer and Hydration Cell recipes"
             ],
             [
               "Camouflage sheets",
-              "§<item;mhera:water_sheet> and §<item;mhera:lava_sheet> apply water or lava textures onto Construction Foam Walls"
+              "Right-clicking Construction Foam Walls with §<item;mhera:water_sheet> or §<item;mhera:lava_sheet> disguises them as water or lava"
             ]
           ]
         },

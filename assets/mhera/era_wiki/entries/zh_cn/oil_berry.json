@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 90,
   "title": "油浆果",
-  "summary": "由 5 级杂交作物油浆果植株结出的富含油脂浆果（2 个生长阶段），支持农田堆肥循环。",
+  "summary": "5 级杂交作物油浆果的收获物（成熟阶段 2），投入原版堆肥桶有 65% 概率增加堆肥层数。",
   "icon": "mhera:oil_berry",
   "tags": [
     "油浆果",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:oil_berry>产自 5 级油浆果植株（Oil Berries，共 2 个生长阶段），可通过杂交育种获得并以 65% 概率用于堆肥桶制肥。"
+          "text": "§<item;mhera:oil_berry>产自通过杂交培育的 5 级油浆果植株（成熟阶段 2），可投入原版堆肥桶，转化概率为 65%。"
         },
         {
           "type": "table",
@@ -30,8 +30,8 @@
           ],
           "rows": [
             [
-              "来源植株等级 / 阶数",
-              "Tier 5 / 2 阶"
+              "来源植株等级 / 成熟阶段",
+              "5 级 / 2 阶"
             ],
             [
               "堆肥桶转化率",

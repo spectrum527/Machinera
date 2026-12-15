@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 170,
   "title": "OV Scanner",
-  "summary": "wide-range ore scanner holding 4,000,000 FE that surveys a 13x13x13 cube around the player for 1,000 FE per scan.",
+  "summary": "Wide-range ore scanner holding 4,000,000 FE that surveys a 13x13x13 cube around you for 1,000 FE per scan.",
   "icon": "mhera:advanced_scanner",
   "tags": [
     "ov scanner",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:advanced_scanner> upgrades the §<link;mhera:scanner#overview;OD Scanner> to capacity and doubles scan radius. Each right-click spends 1,000 FE to count ore blocks across a 6-block radius (13x13x13 cube)."
+          "text": "The §<item;mhera:advanced_scanner> upgrades the §<link;mhera:scanner#overview;OD Scanner> to a 4,000,000 FE capacity and doubles its scan radius. Each right-click spends 1,000 FE to count ore blocks across a 6-block radius (13x13x13 cube)."
         },
         {
           "type": "table",
@@ -61,8 +61,8 @@
         {
           "type": "bullets",
           "items": [
-            "Delivers 4,000 scans per full charge for locating deep uranium and lead veins.",
-            "Provides wider horizontal vein reach than an OD Scanner when installed in a §<link;mhera:miner#overview;Miner>."
+            "Runs 4,000 scans per full charge, well suited for locating deep uranium and lead veins.",
+            "Gives a §<link;mhera:miner#overview;Miner> a wider horizontal vein reach around the shaft than an OD Scanner."
           ]
         }
       ]

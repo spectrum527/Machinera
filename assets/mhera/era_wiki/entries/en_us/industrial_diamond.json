@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 190,
   "title": "Coal balls and Industrial Diamond",
-  "summary": "Four-step high-pressure carbon synthesis converting 64 Coal Dust, 8 Flint, and a core block into an Industrial Diamond.",
+  "summary": "Four-step compression process turning 64 Coal Dust, 8 Flint, and a core block into an Industrial Diamond for drills, blades, and Diamond Dust.",
   "icon": "mhera:industrial_diamond",
   "tags": [
     "industrial diamond",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "When coal is plentiful, 64 §<item;mhera:coal_dust> can be compressed in stages into one §<item;mhera:industrial_diamond>, which substitutes for natural diamond in drills, blades, and §<item;mhera:diamond_dust> maceration."
+          "text": "When coal is plentiful and natural diamonds are scarce, 64 §<item;mhera:coal_dust>, 8 Flint, and one Obsidian (or Iron Block or Bricks) can be compressed in four stages into one §<item;mhera:industrial_diamond>. It substitutes for natural diamond in drills, cutting blades, and §<item;mhera:diamond_dust> maceration."
         },
         {
           "type": "table",
@@ -45,7 +45,7 @@
             ],
             [
               "Step 3 (Crafting)",
-              "8x Compressed Coal Ball around 1x Obsidian/Bricks/Iron Block",
+              "8x Compressed Coal Ball around 1x Obsidian, Bricks, or Iron Block",
               "1x §<item;mhera:coal_chunk>"
             ],
             [

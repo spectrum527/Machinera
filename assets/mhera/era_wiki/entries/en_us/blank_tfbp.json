@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 260,
   "title": "TFBP blueprints",
-  "summary": "Terraformer program cartridges including the Empty blueprint and six active terrain plans covering a 25x25 area.",
+  "summary": "Programmable cartridges for the Terraformer, including the empty template and six active terrain plans covering a 25x25 area.",
   "icon": "mhera:blank_tfbp",
   "tags": [
     "tfbp",
@@ -26,7 +26,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:blank_tfbp> is the blank cartridge used to craft six active Terraformer Blueprints. Inserted into a §<link;mhera:terraformer#overview;Terraformer>, a blueprint modifies surface blocks across a 25x25 square (radius 12, within +/-8 vertical blocks) at 320 FE per modified column every 4 ticks."
+          "text": "§<item;mhera:blank_tfbp> is the blank cartridge used to craft six active Terraformer Blueprints. Inserted into a §<link;mhera:terraformer#overview;Terraformer>, a blueprint reshapes surface blocks across a 25x25 square (radius 12, within ±8 blocks vertically), spending 320 FE every 4 ticks per modified column."
         },
         {
           "type": "table",
@@ -37,11 +37,11 @@
           "rows": [
             [
               "§<item;mhera:flatification_tfbp>",
-              "Levels soil, sand, gravel, and stone toward the layer one block below the Terraformer"
+              "Levels dirt, sand, gravel, and stone to the layer one block below the Terraformer"
             ],
             [
               "§<item;mhera:chilling_tfbp>",
-              "Freezes surface water into ice and places snow layers over soil and sediment"
+              "Freezes surface water into ice and places snow layers over soil and gravel"
             ],
             [
               "§<item;mhera:cultivation_tfbp>",
@@ -49,22 +49,22 @@
             ],
             [
               "§<item;mhera:desertification_tfbp>",
-              "Turns soil, stone, gravel, and snow blocks into sand"
+              "Turns dirt, grass, stone, gravel, and snow blocks into sand"
             ],
             [
               "§<item;mhera:irrigation_tfbp>",
-              "Hydrates farmland to moisture 7 and converts coarse dirt and gravel into dirt"
+              "Hydrates farmland to moisture level 7 and converts coarse dirt and gravel into dirt"
             ],
             [
               "§<item;mhera:mushroom_tfbp>",
-              "Converts soil, sediment, and stone into mycelium"
+              "Converts surface soil, gravel, and stone into mycelium"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:blank_tfbp",
-          "title": "TFBP - Empty recipe"
+          "title": "Empty TFBP recipe"
         },
         {
           "type": "item_showcase",

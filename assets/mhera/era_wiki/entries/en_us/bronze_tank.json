@@ -3,7 +3,7 @@
   "category": "tanks_boxes",
   "order": 70,
   "title": "Bronze tank",
-  "summary": "Passive 32,000 mB fluid storage tank crafted from four Bronze Plates and four Empty Cells.",
+  "summary": "Passive 32,000 mB fluid storage tank crafted from four Bronze Plates and four Basic Fluid Cells.",
   "icon": "mhera:bronze_tank",
   "tags": [
     "logistics",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from four Bronze Plates and four §<item;mhera:empty_cell> items, the §<item;mhera:bronze_tank> stores up to 32,000 mB of any single fluid for early water, biomass, biogas, or creosote buffering."
+          "text": "The §<item;mhera:bronze_tank> stores up to 32,000 mB of any single fluid and is crafted from four Bronze Plates and four §<item;mhera:empty_cell> items. It puts early copper and tin to work buffering water, biomass, biogas, or creosote."
         },
         {
           "type": "table",
@@ -42,11 +42,11 @@
             ],
             [
               "Interaction",
-              "Supports bucket/cell exchange in world or GUI, the 6-face side access panel, and a GUI Empty button"
+              "Right-click the block directly or use the GUI with buckets or Universal Fluid Cells; includes a 6-face side access panel and a GUI Empty button"
             ],
             [
               "Relocation and emptying",
-              "Breaking or dismantling retains stored fluid on the tank item for placement; empty a tank via the GUI button or by crafting the filled tank alone in a crafting table"
+              "Breaking or dismantling keeps stored fluid on the tank item for placement; besides the GUI button, crafting a filled tank by itself empties it back into an empty tank"
             ]
           ]
         },

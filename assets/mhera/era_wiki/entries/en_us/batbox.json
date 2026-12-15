@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 10,
   "title": "LV Storage Unit",
-  "summary": "Stores 160,000 FE. Input and output are each capped at 128 FE/t across the device.",
+  "summary": "Stores up to 160,000 FE with combined input and output caps of 128 FE/t.",
   "icon": "mhera:batbox",
   "tags": [
     "batbox",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:wrench#overview;Wrench> to orient the dotted output face. The five inputs share 128 FE/t and can connect to any FE source."
+          "text": "The dotted face is the energy output and can be turned with a §<link;mhera:wrench#overview;Wrench>. The other five faces act as inputs sharing a combined 128 FE/t limit and accept power directly from any FE source."
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
             ],
             [
               "Time to fill",
-              "1,250 tick"
+              "1,250 ticks"
             ],
             [
               "Retained on removal",
@@ -92,7 +92,7 @@
             ],
             [
               "6",
-              "Disable output unless nearly full"
+              "Disable output with redstone unless nearly full"
             ]
           ]
         }

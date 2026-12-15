@@ -19,6 +19,11 @@ public record IndustrialFluid(
                     .map(IndustrialFluid::parse)
                     .toList();
 
+    /** Gases stay in containers. Biogas retains its legacy positive loader density. */
+    public boolean isGas() {
+        return density <= 0 || path.equals("biogas");
+    }
+
     private static IndustrialFluid parse(String line) {
         var values = line.split("\t");
         return new IndustrialFluid(

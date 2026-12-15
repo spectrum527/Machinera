@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 30,
   "title": "HV Storage Unit",
-  "summary": "Stores 16,000,000 FE. Input and output are each capped at 2,048 FE/t across the device.",
+  "summary": "Stores up to 16,000,000 FE with combined input and output caps of 2,048 FE/t.",
   "icon": "mhera:mfe",
   "tags": [
     "mfe",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:wrench#overview;Wrench> to orient the dotted output face. The five inputs share 2,048 FE/t and can connect to any FE source."
+          "text": "The dotted face is the energy output and can be turned with a §<link;mhera:wrench#overview;Wrench>. The other five faces act as inputs sharing a combined 2,048 FE/t limit and accept power directly from any FE source."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Time to fill",
-              "7,813 tick"
+              "7,813 ticks"
             ],
             [
               "Retained on removal",
@@ -60,11 +60,11 @@
         },
         {
           "type": "paragraph",
-          "text": "A comparator reports the fill level from 0 to 15. Redstone thresholds use the rated output."
+          "text": "A redstone comparator reads the stored energy ratio as a signal from 0 to 15, while the built-in redstone modes determine their empty and full margins from the unit's rated output."
         },
         {
           "type": "paragraph",
-          "text": "The seven modes follow the §<link;mhera:batbox#overview;LV Storage Unit>. The thresholds use one tick of rated output (2,048 FE) or twenty ticks (40,960 FE)."
+          "text": "The seven redstone modes follow the §<link;mhera:batbox#overview;LV Storage Unit>, with thresholds scaled to one tick (2,048 FE) and twenty ticks (40,960 FE) of this unit's rated output."
         }
       ]
     }

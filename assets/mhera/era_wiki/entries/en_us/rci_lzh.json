@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:rci_lzh> recharges §<link;mhera:lzh_condensator#overview;LZH-Condensator> units in place inside an active reactor. Placed with its back face against a §<item;mhera:nuclear_reactor> or §<item;mhera:reactor_chamber>, it consumes 1 Lapis Lazuli Block and 4,000 FE whenever an installed LZH-Condensator exceeds 85,000 stored heat (85% of its 100,000 capacity), resetting that component to 0 heat."
+          "text": "The §<item;mhera:rci_lzh> cools §<link;mhera:lzh_condensator#overview;LZH-Condensator> components inside a running reactor without removing them from the grid. Place its back face against a §<item;mhera:nuclear_reactor> or an attached §<item;mhera:reactor_chamber>; whenever any LZH-Condensator in the 54 slots exceeds 85,000 stored heat (85% of its 100,000 capacity), the injector consumes 1 Block of Lapis Lazuli and 4,000 FE to reset that component to 0 heat."
         },
         {
           "type": "table",
@@ -35,7 +35,7 @@
           "rows": [
             [
               "FE connection",
-              "Accepts FE. I/O Upgrades raise the input limit."
+              "Accepts FE; I/O Upgrades raise the input limit"
             ],
             [
               "Internal FE buffer",
@@ -43,15 +43,15 @@
             ],
             [
               "Target and threshold",
-              "LZH-Condensator with stored heat > 85,000"
+              "LZH-Condensator with stored heat above 85,000"
             ],
             [
               "Cost per injection",
-              "1 Block of Lapis Lazuli (#c:storage_blocks/lapis) + 4,000 FE"
+              "1 Block of Lapis Lazuli (#c:storage_blocks/lapis) and 4,000 FE"
             ],
             [
               "Inventory layout",
-              "9 Lapis Block slots, 1 discharge slot, 4 upgrade slots"
+              "9 Lapis Block input slots, 1 discharge slot, and 4 upgrade slots"
             ],
             [
               "Accepted upgrades",
@@ -73,8 +73,8 @@
         {
           "type": "bullets",
           "items": [
-            "Each 4,000 FE injection removes over 85,000 heat, absorbing five times as much reactor heat per block consumed as an RSH setup.",
-            "Because the back face must touch the core or a reactor chamber directly, condensator injectors work only on open electric-mode reactors; a sealed 5x5x5 pressure vessel blocks direct chamber contact."
+            "Each 4,000 FE injection clears over 85,000 heat, absorbing about five times as much heat per block consumed as an RSH setup, which suits quad uranium or high-output MOX cores.",
+            "The back face must touch the reactor core or a reactor chamber directly. A sealed 5x5x5 pressure vessel blocks that contact, so condensator injectors only work on open electric-mode reactors."
           ]
         }
       ]

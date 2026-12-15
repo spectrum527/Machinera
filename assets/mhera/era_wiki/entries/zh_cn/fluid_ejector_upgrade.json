@@ -3,7 +3,7 @@
   "category": "upgrades",
   "order": 80,
   "title": "流体弹出升级",
-  "summary": "将机器或储罐内的产物液体主动推入相邻流体端口，单槽堆叠 3 枚即可达到 1,000 mB 满额推液。",
+  "summary": "将机器或储罐内的产物流体主动推入相邻流体接口，单槽堆叠 3 枚及以上即可达到每次 1,000 mB 的输出上限。",
   "icon": "mhera:fluid_ejector_upgrade",
   "tags": [
     "upgrade",
@@ -23,13 +23,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fluid_ejector_upgrade> 由 1 台电动马达与 4 张锡板合成（4 张致密锡板一次产出 9 枚）。手持升级潜行右击方块表面可绑定特定推液面，再次潜行右击同一面恢复向全部六个面输出。"
+          "text": "§<item;mhera:fluid_ejector_upgrade>由 1 台电动马达与 4 张锡板合成，改用 4 张致密锡板一次产出 9 枚。手持升级潜行右击方块表面可锁定单一输出方向，再次潜行右击同一面则恢复向全部六个面输出。"
         },
         {
           "type": "table",
           "headers": [
             "单槽堆叠数量",
-            "单次最大推出流量（min(1000, 100 × 4^(n-1))）"
+            "单次最大推出流量（每多 1 枚翻 4 倍，上限 1,000 mB）"
           ],
           "rows": [
             [
@@ -48,7 +48,7 @@
         },
         {
           "type": "paragraph",
-          "text": "可安装在装罐机、流体灌装机与泵中，也可装入 §<link;mhera:chemical_reaction_pool#overview;化学反应池> 通用升级槽，以及 §<link;mhera:tank#overview;流体储存器> 和 §<link;mhera:reactor_fluid_port#overview;反应堆流体接口>（后两者每 8 刻触发一次）。"
+          "text": "可安装在流体/固体装罐机、流体装罐机与泵中，也支持§<link;mhera:chemical_reaction_pool#overview;化学反应池>的通用升级槽，以及§<link;mhera:tank#overview;流体储存器>（每 8 刻触发一次）和§<link;mhera:reactor_fluid_port#overview;反应堆流体接口>（每 8 刻推出热冷却液）。"
         },
         {
           "type": "recipe",

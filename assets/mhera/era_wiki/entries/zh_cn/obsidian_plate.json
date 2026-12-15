@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 110,
   "title": "黑曜石粉与黑曜石板",
-  "summary": "由黑曜石粉碎压制或钻石锯片切割制得的高硬度耐压板材，用于防爆玻璃及高级耐压结构。",
+  "summary": "通过打粉压制、水淬熔岩或钻石锯片切割黑曜石制得的抗爆板材与粉末，用于防爆玻璃与耐压结构。",
   "icon": "mhera:obsidian_plate",
   "tags": [
     "黑曜石粉",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "黑曜石可在打粉机中粉碎为§<item;mhera:obsidian_dust>（亦可在化学反应池淬冷熔岩制蒸汽时副产），经压缩机压制为§<item;mhera:obsidian_plate>；装有钻石切割锯片（硬度 8）的方块切割机更可将 1 块黑曜石直接切出 9 块黑曜石板。9 块黑曜石板可进一步压制为§<item;mhera:dense_obsidian_plate>。"
+          "text": "黑曜石在打粉机中可粉碎为§<item;mhera:obsidian_dust>（在化学反应池用水淬冷熔岩制蒸汽时也会副产），再送入压缩机可压制为§<item;mhera:obsidian_plate>。使用装有钻石切割锯片的方块切割机（硬度 8）则能将 1 块黑曜石直接切出 9 块黑曜石板。9 块黑曜石板可进一步压缩为§<item;mhera:dense_obsidian_plate>。"
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 70,
   "title": "Superheated Steam",
-  "summary": "Industrial fluid packaged in 1,000 mB Universal Fluid Cells and buckets.",
+  "summary": "High-enthalpy 600 K steam that drives Steam Turbines at 400 KU/t while exhausting regular Steam.",
   "icon": "mhera:superheated_steam_cell",
   "tags": [
     "superheated steam",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "High-enthalpy 600 K steam produced in a Steam Boiler above 60,000 heat or by cracking Pahoehoe Lava with Distilled Water in a Chemical Reaction Pool."
+          "text": "Superheated Steam is high-enthalpy 600 K steam produced in a §<link;mhera:steam_generator#overview;Steam Boiler> above 60,000 heat (1 mB of water and 300 heat yield 100 mB), or in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> by cracking 200 mB of Pahoehoe Lava with 200 mB of Distilled Water (yielding 400 mB)."
         },
         {
           "type": "paragraph",
-          "text": "Drives a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine> at 100 mB/t for 400 KU/t while exhausting 90 mB/t of regular Steam out the rear port, or expands 1:2 into regular Steam inside a Steam Re-Pressurizer."
+          "text": "Inside a §<link;mhera:steam_kinetic_generator#overview;Steam Turbine>, it consumes 100 mB/t to output 400 KU/t while exhausting 90 mB/t of regular Steam from the rear port, which must connect to an external fluid receiver for continuous operation. It can also expand 1:2 into regular Steam inside a Steam Re-Pressurizer."
         },
         {
           "type": "table",

@@ -3,7 +3,7 @@
   "category": "components_rotors",
   "order": 20,
   "title": "高级机械外壳",
-  "summary": "由基础机械外壳搭配碳板与高级合金强化的高级机箱，用于制造感应炉、热能离心机及高级采矿机。",
+  "summary": "由基础机械外壳搭配碳板与高级合金强化的高阶机箱，用于制造感应炉、热能离心机与高级采矿机等设备。",
   "icon": "mhera:advanced_machine",
   "tags": [
     "高级机械外壳",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:advanced_machine>以§<item;mhera:machine>为中心，两侧与上下复合§<item;mhera:carbon_plate>及§<item;mhera:alloy>制成，用于组装中高压机器与物质生成设备。"
+          "text": "§<item;mhera:advanced_machine>以§<item;mhera:machine>为中心，在四周复合§<item;mhera:carbon_plate>与§<item;mhera:alloy>制成，用于组装感应炉与热能离心机，也用于制造传送机、地形转换机以及物质生成机和高级采矿机等中高阶设备。"
         },
         {
           "type": "table",
@@ -38,8 +38,8 @@
               "2.0 / 10.0"
             ],
             [
-              "典型下游产物",
-              "感应炉与热能离心机；传送机、地形转换机与高级采矿机；物质生成机"
+              "主要用途",
+              "感应炉、热能离心机、传送机、地形转换机、物质生成机与高级采矿机"
             ]
           ]
         },

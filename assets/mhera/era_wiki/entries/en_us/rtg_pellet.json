@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 70,
   "title": "Pellets of RTG fuel",
-  "summary": "Non-depleting plutonium fuel capsule that powers Radioisotope Thermoelectric Generators and Radioisotope Heat Generators.",
+  "summary": "Non-depleting plutonium capsule sealed in dense iron that powers Radioisotope Thermoelectric Generators and Radioisotope Heat Generators.",
   "icon": "mhera:rtg_pellet",
   "tags": [
     "nuclear",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:rtg_pellet> encapsulates three §<item;mhera:plutonium> between six Dense Iron Plates. Installed one per slot up to six slots inside a §<link;mhera:rt_generator#overview;Radioisotope Thermoelectric Generator> or §<link;mhera:rt_heat_generator#overview;Radioisotope Heat Generator>, pellets never wear out and deliver continuous maintenance-free FE or HU."
+          "text": "§<item;mhera:rtg_pellet> is crafted from three §<item;mhera:plutonium> sealed inside six Dense Iron Plates (54 Iron Ingots total). Placed one per slot in up to six slots inside a §<link;mhera:rt_generator#overview;Radioisotope Thermoelectric Generator> or §<link;mhera:rt_heat_generator#overview;Radioisotope Heat Generator>, the pellets never wear out and output continuous FE or HU without fuel refills or redstone control."
         },
         {
           "type": "table",
@@ -69,8 +69,8 @@
         {
           "type": "bullets",
           "items": [
-            "Inventory radiation: 40 ticks (2 seconds) at amplifier 90 when carried without hazmat protection.",
-            "Material recovery: centrifuging one pellet at 5,000 heat in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> recovers all 3x §<item;mhera:plutonium> and 54x Iron Dust."
+            "Carrying a pellet without hazmat protection inflicts Radiation for 40 game ticks (2 seconds) at strength 90.",
+            "Retired pellets can be processed at 5,000 heat in a §<link;mhera:centrifuge#overview;Thermal Centrifuge> to recover all 3 §<item;mhera:plutonium> and 54 Iron Dust."
           ]
         },
         {

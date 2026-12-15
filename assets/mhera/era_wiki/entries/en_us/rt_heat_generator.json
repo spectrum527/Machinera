@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 40,
   "title": "Radioisotope Heat Generator",
-  "summary": "Permanent decay heat source supplying 2 to 40 HU/t from 1 to 6 Pellets of RTG Fuel.",
+  "summary": "Decay heat source supplying 2 to 40 HU/t continuously from 1 to 6 Pellets of RTG Fuel without fuel depletion.",
   "icon": "mhera:rt_heat_generator",
   "tags": [
     "rt_heat_generator",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:rt_heat_generator> converts nuclear decay from up to six §<link;mhera:rtg_pellet#overview;Pellets of RTG Fuel> into continuous Heat Units (HU) out its front heat port with zero fuel depletion."
+          "text": "The §<item;mhera:rt_heat_generator> uses nuclear decay heat from up to six §<link;mhera:rtg_pellet#overview;Pellets of RTG Fuel> to supply continuous Heat Units (HU) out its front heat port without consuming the pellets."
         },
         {
           "type": "table",
@@ -71,7 +71,7 @@
         {
           "type": "bullets",
           "items": [
-            "Useful for keeping a §<link;mhera:blast_furnace#overview;Blast Furnace> or §<link;mhera:steam_generator#overview;Steam Boiler> warm indefinitely, or running off-grid §<link;mhera:fermenter#overview;Fermenter> and §<link;mhera:stirling_kinetic_generator#overview;Stirling Kinetic Generator> lines."
+            "Use it to keep a §<link;mhera:blast_furnace#overview;Blast Furnace> or §<link;mhera:steam_generator#overview;Steam Boiler> warm indefinitely, or to run §<link;mhera:fermenter#overview;Fermenter> and §<link;mhera:stirling_kinetic_generator#overview;Stirling Kinetic Generator> lines without a power grid."
           ]
         }
       ]

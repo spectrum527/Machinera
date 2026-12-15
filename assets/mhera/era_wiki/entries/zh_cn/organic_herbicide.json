@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 167,
   "title": "有机除草剂",
-  "summary": "在普通化学反应池中由有机毒性粉末、硫粉与水配制的农田除草流体，可在作物监管机中自动除草与防草（单次消耗 200 mB）。",
+  "summary": "在普通化学反应池中由有机毒性粉末、硫粉与水配制的农田除草流体，在作物监管机中每次除草或防草消耗 200 mB。",
   "icon": "mhera:organic_herbicide_cell",
   "tags": [
     "有机除草剂",
@@ -23,11 +23,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:organic_herbicide_cell>所盛装的有机除草剂是机电纪元第二种除草剂，适合前期尚未建立氯碱热化工线时快速量产。在普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>中投入 500 mB 水、2 份§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>与 1 份硫粉（120 刻，32 FE/t），即可生成 500 mB 有机除草剂。"
+          "text": "§<item;mhera:organic_herbicide_cell>盛装的有机除草剂适合在前期尚未搭建氯碱加热化工线时量产。在普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>中投入 500 mB 水、2 份§<link;mhera:organic_toxic_powder#overview;有机毒性粉末>与 1 份硫粉，以 32 FE/t 反应 120 刻，即可制得 500 mB 有机除草剂。"
         },
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:cropmatron#overview;作物监管机>中，有机除草剂每次除草或防草保护消耗 200 mB（高于§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>的 100 mB）；同样支持手持单元或桶直接右键作物架施药。"
+          "text": "通入§<link;mhera:cropmatron#overview;作物监管机>后，有机除草剂每次除草或刷新防草保护消耗 200 mB 与 40 FE，用量是§<link;mhera:sodium_chlorate_solution#overview;氯酸钠溶液>（100 mB）的两倍。玩家也可手持单元或流体桶直接右击作物架施药。"
         },
         {
           "type": "table",
@@ -42,7 +42,7 @@
             ],
             [
               "作物监管机单次消耗",
-              "200 mB ＋ 40 FE"
+              "200 mB + 40 FE"
             ],
             [
               "流体标签",

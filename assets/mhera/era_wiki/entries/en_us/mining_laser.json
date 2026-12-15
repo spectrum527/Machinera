@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 120,
   "title": "Mining Laser",
-  "summary": "ranged mining tool holding 1,200,000 FE with eight selectable beam modes for tunneling, smelting, and area clearing.",
+  "summary": "Ranged mining tool holding 1,200,000 FE with eight beam modes for tunneling, smelting, and area clearing.",
   "icon": "mhera:mining_laser",
   "tags": [
     "mining laser",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:mining_laser> is a ranged excavation tool storing 1,200,000 FE with a 2,048 FE/t charge rate. Right-clicking fires a beam with a 5-tick cooldown, while sneak-right-clicking cycles through eight modes at no FE cost."
+          "text": "The §<item;mhera:mining_laser> is a ranged excavation tool storing 1,200,000 FE with a 2,048 FE/t charge rate. Right-clicking fires a beam with a 5-tick cooldown, and sneak-right-clicking cycles through eight modes at no FE cost."
         },
         {
           "type": "table",
@@ -110,8 +110,8 @@
         {
           "type": "bullets",
           "items": [
-            "Recharges in or higher units such as an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or §<link;mhera:energy_pack#overview;Energy Pack>.",
-            "Horizontal mode checks that vertical look pitch stays within 0.5 of level before firing."
+            "Accepts up to 2,048 FE/t when recharging; use an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or §<link;mhera:energy_pack#overview;Energy Pack> for fast refills.",
+            "Horizontal mode requires aiming close to the horizon (vertical pitch offset within 0.5); steeper angles show a warning and spend no FE."
           ]
         }
       ]

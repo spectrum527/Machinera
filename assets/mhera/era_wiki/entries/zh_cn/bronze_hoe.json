@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 260,
   "title": "青铜锄",
-  "summary": "以青铜锭锻造的传统工具，拥有 350 点耐久（比原版铁制工具高 40%）与 6.0 采掘速度。",
+  "summary": "用青铜锭锻造的铁级农锄，耐久 350 点（比原版铁锄高 40%），适合开垦农田与清理树叶。",
   "icon": "mhera:bronze_hoe",
   "tags": [
     "青铜锄",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:bronze_hoe>由§<item;mhera:bronze_ingot>与木棍制成，采掘等级与挖掘速度同原版铁质工具一致（6.0），耐久上限提升至 350 点，主要用于开垦农田以架设§<link;mhera:crop_stick#overview;作物架>。"
+          "text": "§<item;mhera:bronze_hoe>由§<item;mhera:bronze_ingot>与木棍制成，挖掘速度为 6.0，耐久高达 350 点，适合大面积开垦耕地以架设§<link;mhera:crop_stick#overview;作物架>。"
         },
         {
           "type": "table",
