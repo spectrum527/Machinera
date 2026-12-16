@@ -21,8 +21,15 @@ public final class FeTransfer {
         // The same packed block position retains its allowance across a mid-tick route rebuild.
         // Snapshots copy these values, not a reference to mutable state on a cached route.
         final Long2LongOpenHashMap flow = new Long2LongOpenHashMap();
+        // Throughput is shared by position. Only the flow since installation can energize
+        // the current cable or cause a shock there.
+        private Long2LongOpenHashMap beforeReplacement;
         final List<Runnable> changes = new ArrayList<>();
         boolean busy;
+
+        long installedFlow(long id, long total) {
+            return beforeReplacement == null ? total : total - beforeReplacement.get(id);
+        }
 
         void apply() {
             var actions = List.copyOf(changes);
@@ -44,6 +51,15 @@ public final class FeTransfer {
             budgets.putAll(other.budgets);
             flow.clear();
             flow.putAll(other.flow);
+            // A real block replacement survives rollback, but the reservation it observed
+            // may not. Never subtract more than the restored amount from subsequent flow.
+            if (beforeReplacement != null) {
+                for (var it = beforeReplacement.long2LongEntrySet().fastIterator();
+                        it.hasNext(); ) {
+                    var entry = it.next();
+                    entry.setValue(Math.min(entry.getLongValue(), flow.get(entry.getLongKey())));
+                }
+            }
             changes.clear();
             changes.addAll(other.changes);
         }
@@ -70,9 +86,19 @@ public final class FeTransfer {
             l.tick = level.getGameTime();
             l.budgets.clear();
             l.flow.clear();
+            l.beforeReplacement = null;
             l.changes.clear();
         }
         return l;
+    }
+
+    static void cableChanged(ServerLevel level, long id) {
+        var ledger = LEVELS.get(level);
+        if (ledger == null || ledger.tick != level.getGameTime()) return;
+        long used = ledger.flow.get(id);
+        if (used == 0) return;
+        if (ledger.beforeReplacement == null) ledger.beforeReplacement = new Long2LongOpenHashMap();
+        ledger.beforeReplacement.put(id, used);
     }
 
     static void clear(ServerLevel level) {

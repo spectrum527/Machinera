@@ -22,6 +22,9 @@ public final class FeNetwork {
     private final ServerLevel level;
     private final Map<BlockPos, WorldPowerPort> machines = new LinkedHashMap<>();
     private final Long2ObjectOpenHashMap<Conductor> cables = new Long2ObjectOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<BlockPos> cableChunks = new Long2ObjectOpenHashMap<>();
+    private final Long2ObjectOpenHashMap<BlockPos> missingChunks = new Long2ObjectOpenHashMap<>();
+    private long chunkCheckTick = Long.MIN_VALUE;
     private final Map<BlockPos, Long> detectors = new HashMap<>();
     private final Map<Key, Paths> paths = new HashMap<>();
     private final Set<BlockPos> external = new LinkedHashSet<>();
@@ -85,6 +88,32 @@ public final class FeNetwork {
         dirty = true;
     }
 
+    void cableChanged(BlockPos pos) {
+        invalidate();
+        detectors.remove(pos);
+        FeTransfer.cableChanged(level, pos.asLong());
+    }
+
+    // A chunk can stop being available before its unload callback, then return without
+    // ever unloading. Check each distinct cable chunk and missing boundary once per tick.
+    private void checkChunks() {
+        long now = level.getGameTime();
+        if (dirty || chunkCheckTick == now) return;
+        chunkCheckTick = now;
+        for (var pos : cableChunks.values()) {
+            if (!level.hasChunkAt(pos)) {
+                dirty = true;
+                return;
+            }
+        }
+        for (var pos : missingChunks.values()) {
+            if (level.hasChunkAt(pos)) {
+                dirty = true;
+                return;
+            }
+        }
+    }
+
     /** Whether a detector carried real power in its latest sample window. */
     public boolean active(BlockPos pos, int interval) {
         Long last = detectors.get(pos);
@@ -106,6 +135,10 @@ public final class FeNetwork {
 
     private static long packed(Position p) {
         return BlockPos.asLong(p.x(), p.y(), p.z());
+    }
+
+    private static long chunkKey(BlockPos pos) {
+        return BlockPos.asLong(pos.getX() >> 4, 0, pos.getZ() >> 4);
     }
 
     // Share one immutable description across all routes using the same physical cable.
@@ -140,6 +173,9 @@ public final class FeNetwork {
         rebuilds++;
         paths.clear();
         cables.clear();
+        cableChunks.clear();
+        missingChunks.clear();
+        chunkCheckTick = level.getGameTime();
         external.clear();
         graph = new EnergyGraph();
         machines.entrySet()
@@ -158,10 +194,15 @@ public final class FeNetwork {
         }
         while (!queue.isEmpty()) {
             var at = queue.removeFirst();
-            if (!seen.add(at) || !level.hasChunkAt(at) || machines.containsKey(at)) continue;
+            if (!seen.add(at) || machines.containsKey(at)) continue;
+            if (!level.hasChunkAt(at)) {
+                missingChunks.putIfAbsent(chunkKey(at), at);
+                continue;
+            }
             var state = level.getBlockState(at);
             if (state.getBlock() instanceof PowerCable cable) {
                 if (!cable.conducts(state)) continue;
+                cableChunks.putIfAbsent(chunkKey(at), at);
                 int mask = CableSides.mask(level, at);
                 var open = mask == 0 ? ALL_FACES : EnumSet.noneOf(Face.class);
                 for (var d : DIRECTIONS) {
@@ -293,6 +334,7 @@ public final class FeNetwork {
         if (l.busy || !l.changes.isEmpty()) return;
         l.busy = true;
         try {
+            checkChunks();
             // Re-probe direct neighbors when a third-party port appears or disappears silently.
             if (!dirty && !machines.isEmpty() && Math.floorMod(level.getGameTime(), 20) == 0) {
                 for (var position : machines.keySet()) {
@@ -345,6 +387,8 @@ public final class FeNetwork {
         for (var it = ledger.flow.long2LongEntrySet().fastIterator(); it.hasNext(); ) {
             var entry = it.next();
             long id = entry.getLongKey();
+            long flow = ledger.installedFlow(id, entry.getLongValue());
+            if (flow <= 0) continue;
             var part = cables.get(id);
             // A transfer can invalidate the graph, or a subsequent rebuild can exclude
             // a cable which already carried power earlier this tick.
@@ -355,7 +399,6 @@ public final class FeNetwork {
                     continue;
                 part = Conductor.of(where, cable);
             }
-            long flow = entry.getLongValue();
             if (flow > part.safe()) shocks.record(part.pos(), flow - part.safe());
             if (part.detector()) detectors.put(part.pos(), tick);
         }
@@ -370,6 +413,7 @@ public final class FeNetwork {
             boolean simulate,
             boolean deferred) {
         if (!CableSides.open(level, from, face)) return 0;
+        checkChunks();
         if (dirty || !cables.containsKey(from.asLong())) rebuild(from);
         var l = FeTransfer.ledger(level);
         var before = simulate ? l.copy() : null;

@@ -57,6 +57,7 @@ public final class NativeGameplayFixture {
     private final TransportChecks transport = new TransportChecks();
     private final EnergyTierChecks energyTiers = new EnergyTierChecks();
     private CableShockChecks cableShock;
+    private CableChunkChecks cableChunks;
     private int cableShockAt;
     private FluidWorldChecks fluidWorld;
     private int fluidWorldAt;
@@ -531,8 +532,11 @@ public final class NativeGameplayFixture {
                             }
                             if (ticks == cableShockAt + 3) cableShock.connect(this::check);
                             if (ticks < cableShockAt + 8) yield false;
-                            cableShock.verify(this::check);
-                            yield true;
+                            if (cableChunks == null) {
+                                cableShock.verify(this::check);
+                                cableChunks = new CableChunkChecks(server.overworld(), this::check);
+                            }
+                            yield cableChunks.tick();
                         }
                         case "write" -> writeStage(server.overworld());
                         case "workshop" -> workshop.tick(server.overworld(), this::check);
