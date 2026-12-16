@@ -1,7 +1,10 @@
 package com.machinera.mhera.modernsmoke;
 
+import com.machinera.mhera.equipment.MeterSampling;
 import com.machinera.mhera.machine.FuelGenerator;
 import com.machinera.mhera.machine.FuelGeneratorBlockEntity;
+import com.machinera.mhera.power.CableSides;
+import com.machinera.mhera.power.FeNetwork;
 import io.netty.buffer.Unpooled;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -10,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.Properties;
 import java.util.Set;
 import java.util.function.Supplier;
@@ -231,6 +235,73 @@ public final class ModernServerSmoke {
             require(
                     line.insert(1, root) == 0 && direct.getCapacityAsLong() == 0,
                     "removed FE views");
+        }
+        testCableRoutes(world);
+    }
+
+    // Two routes share the entry and exit. Only the middle segment of each limits flow.
+    private static void testCableRoutes(ServerLevel world) {
+        var start = POS.offset(4, 6, 4);
+        var middle = start.east();
+        var end = middle.east();
+        var storage = end.east();
+        var glass = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:glass_fibre_cable"));
+        var tin = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:insulated_tin_cable"));
+        var copper =
+                BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:insulated_copper_cable"));
+        var box = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:mfsu"));
+        world.setBlockAndUpdate(
+                storage,
+                box.defaultBlockState()
+                        .setValue(
+                                net.minecraft.world.level.block.state.properties
+                                        .BlockStateProperties.FACING,
+                                Direction.EAST));
+        for (var pos : List.of(start, end, start.south(), end.south())) {
+            world.setBlockAndUpdate(pos, glass.defaultBlockState());
+        }
+        world.setBlockAndUpdate(middle, tin.defaultBlockState());
+        world.setBlockAndUpdate(middle.south(), copper.defaultBlockState());
+        var line = world.getCapability(Capabilities.Energy.BLOCK, start, Direction.WEST);
+        var receiver = world.getCapability(Capabilities.Energy.BLOCK, storage, Direction.WEST);
+        require(line != null && receiver != null, "parallel cable capabilities");
+        try (var primary = MeterSampling.watch(world, middle);
+                var bypass = MeterSampling.watch(world, middle.south())) {
+            try (var root = Transaction.openRoot()) {
+                require(line.insert(128, root) == 128, "fill direct route");
+                try (var child = Transaction.open(root)) {
+                    require(line.insert(999, child) == 512, "use bypass once");
+                }
+                long searches = FeNetwork.of(world).statistics().searches();
+                require(line.insert(999, root) == 512, "child rollback reopens bypass");
+                require(
+                        FeNetwork.of(world).statistics().searches() == searches,
+                        "reuse bypass and exhausted frontier after rollback");
+            }
+            require(receiver.getAmountAsLong() == 0, "aborted reservations leave no charge");
+            try (var root = Transaction.openRoot()) {
+                require(line.insert(128, root) == 128, "root rollback reopens direct route");
+                root.commit();
+            }
+            // Changing the route mid-tick must not reset the 128 FE already sent here.
+            world.setBlockAndUpdate(middle, copper.defaultBlockState());
+            require(CableSides.toggle(world, start, Direction.SOUTH), "close bypass");
+            var updated = world.getCapability(Capabilities.Energy.BLOCK, start, Direction.WEST);
+            try (var root = Transaction.openRoot()) {
+                require(
+                        updated != null && updated.insert(999, root) == 384,
+                        "new rating minus old flow");
+                root.commit();
+            }
+            require(receiver.getAmountAsLong() == 512, "no duplicate credit");
+            MeterSampling.finishTick(world);
+            require(
+                    primary.read(3).max() == 512 && bypass.read(3).max() == 0,
+                    "only committed cable flow is metered");
+        }
+        for (var pos :
+                List.of(start, middle, end, start.south(), middle.south(), end.south(), storage)) {
+            world.removeBlock(pos, false);
         }
     }
 

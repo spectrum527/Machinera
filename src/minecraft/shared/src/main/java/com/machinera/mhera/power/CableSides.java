@@ -25,9 +25,11 @@ public final class CableSides {
 
     /** A bit set in the stored mask means this physical face is disconnected. */
     public static boolean open(ServerLevel level, BlockPos pos, Direction side) {
-        return side != null
-                && level.hasChunkAt(pos)
-                && (CableMasks.get(level, pos) & (1 << side.get3DDataValue())) == 0;
+        return side != null && level.hasChunkAt(pos) && open(CableMasks.get(level, pos), side);
+    }
+
+    static boolean open(int mask, Direction side) {
+        return (mask & (1 << side.get3DDataValue())) == 0;
     }
 
     /** Checks both ends for cables and the actual loaded native capability for machines. */
