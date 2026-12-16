@@ -7,6 +7,7 @@ import com.machinera.mhera.equipment.MeterSampling;
 import com.machinera.mhera.industrial.CableShock;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
 import com.machinera.mhera.world.CableColors;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,14 +16,14 @@ import net.minecraft.server.level.ServerLevel;
 /** Loaded-world FE routing shared by Forge and NeoForge. */
 public final class FeNetwork {
     private static final Map<ServerLevel, FeNetwork> WORLDS = new IdentityHashMap<>();
+    private static final Direction[] DIRECTIONS = Direction.values();
+    private static final Set<Face> ALL_FACES = Set.of(Face.values());
 
     private final ServerLevel level;
     private final Map<BlockPos, WorldPowerPort> machines = new LinkedHashMap<>();
-    private final Map<Position, Long> cables = new HashMap<>();
+    private final Long2ObjectOpenHashMap<Conductor> cables = new Long2ObjectOpenHashMap<>();
     private final Map<BlockPos, Long> detectors = new HashMap<>();
-    private final Map<Key, List<Route>> paths = new HashMap<>();
-    // One alternate per source, replaced when the set of blocked exits changes.
-    private final Map<Key, Detour> detours = new HashMap<>();
+    private final Map<Key, Paths> paths = new HashMap<>();
     private final Set<BlockPos> external = new LinkedHashSet<>();
     private EnergyGraph graph = new EnergyGraph();
     private boolean dirty = true;
@@ -99,18 +100,35 @@ public final class FeNetwork {
     }
 
     private static Direction side(BlockPos a, BlockPos b) {
-        for (var d : Direction.values()) if (a.relative(d).equals(b)) return d;
+        for (var d : DIRECTIONS) if (a.relative(d).equals(b)) return d;
         throw new IllegalStateException("Non-adjacent FE connection");
     }
 
-    private long remaining(Position p) {
-        return cables.getOrDefault(p, 0L) - FeTransfer.ledger(level).flow.getOrDefault(pos(p), 0L);
+    private static long packed(Position p) {
+        return BlockPos.asLong(p.x(), p.y(), p.z());
+    }
+
+    // Share one immutable description across all routes using the same physical cable.
+    // Flow and reservations belong to the transaction ledger, never to the route.
+    private record Conductor(BlockPos pos, long rating, long safe, boolean detector) {
+        static Conductor of(BlockPos pos, PowerCable cable) {
+            String path = cable.cablePath();
+            return new Conductor(
+                    pos.immutable(),
+                    PowerGrid.cableRating(path),
+                    PowerGrid.safeCurrent(path),
+                    path.contains("detector"));
+        }
+
+        long remaining(FeTransfer.Ledger ledger) {
+            return rating - ledger.flow.get(pos.asLong());
+        }
     }
 
     private Ports machinePorts(WorldPowerPort port) {
         var input = EnumSet.noneOf(Face.class);
         var output = EnumSet.noneOf(Face.class);
-        for (var side : Direction.values()) {
+        for (var side : DIRECTIONS) {
             var face = Face.valueOf(side.name());
             if (FeTransfer.allowed(port, side, true)) input.add(face);
             if (FeTransfer.allowed(port, side, false)) output.add(face);
@@ -121,7 +139,6 @@ public final class FeNetwork {
     private void rebuild(BlockPos entry) {
         rebuilds++;
         paths.clear();
-        detours.clear();
         cables.clear();
         external.clear();
         graph = new EnergyGraph();
@@ -137,7 +154,7 @@ public final class FeNetwork {
         for (var e : machines.entrySet()) {
             if (!level.hasChunkAt(e.getKey()) || e.getValue().isRemoved()) continue;
             graph.put(key(e.getKey()), machinePorts(e.getValue()));
-            for (var d : Direction.values()) queue.add(e.getKey().relative(d));
+            for (var d : DIRECTIONS) queue.add(e.getKey().relative(d));
         }
         while (!queue.isEmpty()) {
             var at = queue.removeFirst();
@@ -145,12 +162,14 @@ public final class FeNetwork {
             var state = level.getBlockState(at);
             if (state.getBlock() instanceof PowerCable cable) {
                 if (!cable.conducts(state)) continue;
-                var open = EnumSet.allOf(Face.class);
-                for (var d : Direction.values()) {
-                    if (!CableSides.open(level, at, d)) open.remove(Face.valueOf(d.name()));
-                    else queue.addLast(at.relative(d));
+                int mask = CableSides.mask(level, at);
+                var open = mask == 0 ? ALL_FACES : EnumSet.noneOf(Face.class);
+                for (var d : DIRECTIONS) {
+                    if (!CableSides.open(mask, d)) continue;
+                    if (mask != 0) open.add(Face.valueOf(d.name()));
+                    queue.addLast(at.relative(d));
                 }
-                cables.put(key(at), PowerGrid.cableRating(cable.cablePath()));
+                cables.put(at.asLong(), Conductor.of(at, cable));
                 graph.put(key(at), new Ports(open, open, true, CableColors.color(state)));
             } else if (level.getBlockEntity(at) instanceof WorldPowerPort port) {
                 if (!port.isRemoved() && !port.conducts()) {
@@ -160,7 +179,7 @@ public final class FeNetwork {
                 }
             } else if (!state.isAir()) {
                 var open = EnumSet.noneOf(Face.class);
-                for (var face : Direction.values())
+                for (var face : DIRECTIONS)
                     if (NativeEnergy.connected(level, at, face))
                         open.add(Face.valueOf(face.name()));
                 if (!open.isEmpty()) {
@@ -174,43 +193,89 @@ public final class FeNetwork {
 
     private record Key(Position start, boolean reverse) {}
 
-    private record Detour(Set<Position> blocked, List<Route> routes) {}
+    private record CachedRoute(
+            BlockPos sink, Direction sourceFace, Direction sinkFace, Conductor[] conductors) {}
 
-    private boolean usable(List<Route> routes) {
+    // Keep at most one alternate and one exhausted frontier per source and direction.
+    // Filling the bypass should not evict its route for the next tick or a rollback.
+    private static final class Paths {
+        final List<CachedRoute> direct;
+        List<CachedRoute> alternate = List.of();
+        Set<Conductor> blocked = Set.of();
+        Set<Conductor> exhausted = Set.of();
+
+        Paths(List<CachedRoute> direct) {
+            this.direct = direct;
+        }
+    }
+
+    private List<CachedRoute> compileRoutes(BlockPos from, List<Route> routes) {
+        if (routes.isEmpty()) return List.of();
+        var result = new ArrayList<CachedRoute>(routes.size());
+        for (var route : routes) {
+            var dest = pos(route.sink());
+            var path = new Conductor[route.conductors().size()];
+            for (int i = 0; i < path.length; i++) {
+                path[i] = cables.get(packed(route.conductors().get(i)));
+            }
+            BlockPos first = path.length == 0 ? dest : path[0].pos();
+            BlockPos last = path.length == 0 ? from : path[path.length - 1].pos();
+            // A cable entry includes itself in the path. Its caller supplies the face per request.
+            Direction sourceFace = from.equals(first) ? null : side(from, first);
+            result.add(new CachedRoute(dest, sourceFace, side(dest, last), path));
+        }
+        return result;
+    }
+
+    private static boolean usable(List<CachedRoute> routes, FeTransfer.Ledger ledger) {
+        if (ledger.flow.isEmpty()) return true;
         for (var route : routes)
-            for (var part : route.conductors()) if (remaining(part) <= 0) return false;
+            for (var part : route.conductors()) if (part.remaining(ledger) <= 0) return false;
         return true;
     }
 
-    private List<Route> routes(BlockPos from, boolean reverse) {
+    private static boolean stillBlocked(Set<Conductor> frontier, FeTransfer.Ledger ledger) {
+        if (frontier.isEmpty()) return false;
+        for (var part : frontier) if (part.remaining(ledger) > 0) return false;
+        return true;
+    }
+
+    private List<CachedRoute> routes(BlockPos from, boolean reverse, FeTransfer.Ledger ledger) {
         if (dirty) rebuild(null);
         var key = new Key(key(from), reverse);
-        var direct =
+        var cached =
                 paths.computeIfAbsent(
                         key,
                         k -> {
                             searches++;
-                            return graph.routes(k.start, k.reverse, p -> true);
+                            return new Paths(
+                                    compileRoutes(
+                                            from, graph.routes(k.start, k.reverse, p -> true)));
                         });
-        if (usable(direct)) return direct;
-        var last = detours.get(key);
-        // Reusing an empty result is safe only while every blocked frontier is still saturated.
-        // The same check works after a nested transaction has rolled its ledger back.
-        if (last != null
-                && last.blocked.stream().allMatch(p -> remaining(p) <= 0)
-                && usable(last.routes)) return last.routes;
+        if (usable(cached.direct, ledger)) return cached.direct;
+        if (stillBlocked(cached.exhausted, ledger)) return List.of();
+        if (stillBlocked(cached.blocked, ledger) && usable(cached.alternate, ledger))
+            return cached.alternate;
         searches++;
-        var blocked = new HashSet<Position>();
+        var blocked = new HashSet<Conductor>();
         var result =
-                graph.routes(
-                        key.start,
-                        reverse,
-                        p -> {
-                            if (remaining(p) > 0) return true;
-                            blocked.add(p);
-                            return false;
-                        });
-        detours.put(key, new Detour(Set.copyOf(blocked), result));
+                compileRoutes(
+                        from,
+                        graph.routes(
+                                key.start,
+                                reverse,
+                                p -> {
+                                    var part = cables.get(packed(p));
+                                    if (part.remaining(ledger) > 0) return true;
+                                    blocked.add(part);
+                                    return false;
+                                }));
+        if (result.isEmpty()) {
+            cached.exhausted = Set.copyOf(blocked);
+        } else {
+            cached.blocked = Set.copyOf(blocked);
+            cached.alternate = result;
+        }
         return result;
     }
 
@@ -232,7 +297,7 @@ public final class FeNetwork {
             if (!dirty && !machines.isEmpty() && Math.floorMod(level.getGameTime(), 20) == 0) {
                 for (var position : machines.keySet()) {
                     if (!level.hasChunkAt(position)) continue;
-                    for (var face : Direction.values()) {
+                    for (var face : DIRECTIONS) {
                         var adjacent = position.relative(face);
                         if (machines.containsKey(adjacent) || !level.hasChunkAt(adjacent)) continue;
                         var state = level.getBlockState(adjacent);
@@ -259,26 +324,42 @@ public final class FeNetwork {
                             port.getBlockPos(), null, false, Long.MAX_VALUE, false, false, false);
                 }
             }
-            for (var port : sources) {
-                if (live(port) && !port.energyPorts().inputs().isEmpty() && !external.isEmpty())
-                    distribute(port.getBlockPos(), null, true, Long.MAX_VALUE, false, false, true);
+            if (!external.isEmpty()) {
+                for (var port : sources) {
+                    if (live(port) && !port.energyPorts().inputs().isEmpty())
+                        distribute(
+                                port.getBlockPos(), null, true, Long.MAX_VALUE, false, false, true);
+                }
             }
-            CableShock shocks = new CableShock();
-            detectors.values().removeIf(t -> level.getGameTime() - t > 64);
-            l.flow.forEach(
-                    (where, flow) -> {
-                        if (!level.hasChunkAt(where)
-                                || !(level.getBlockState(where).getBlock()
-                                        instanceof PowerCable cable)) return;
-                        String name = cable.cablePath();
-                        long safe = PowerGrid.safeCurrent(name);
-                        if (flow > safe) shocks.record(where, flow - safe);
-                        if (name.contains("detector")) detectors.put(where, level.getGameTime());
-                    });
-            shocks.apply(level);
+            finishConductors(l);
         } finally {
             l.busy = false;
         }
+    }
+
+    private void finishConductors(FeTransfer.Ledger ledger) {
+        long tick = level.getGameTime();
+        detectors.values().removeIf(t -> tick - t > 64);
+        if (ledger.flow.isEmpty()) return;
+        var shocks = new CableShock();
+        for (var it = ledger.flow.long2LongEntrySet().fastIterator(); it.hasNext(); ) {
+            var entry = it.next();
+            long id = entry.getLongKey();
+            var part = cables.get(id);
+            // A transfer can invalidate the graph, or a subsequent rebuild can exclude
+            // a cable which already carried power earlier this tick.
+            if (dirty || part == null) {
+                var where = BlockPos.of(id);
+                if (!level.hasChunkAt(where)
+                        || !(level.getBlockState(where).getBlock() instanceof PowerCable cable))
+                    continue;
+                part = Conductor.of(where, cable);
+            }
+            long flow = entry.getLongValue();
+            if (flow > part.safe()) shocks.record(part.pos(), flow - part.safe());
+            if (part.detector()) detectors.put(part.pos(), tick);
+        }
+        shocks.apply(level);
     }
 
     long cableTransfer(
@@ -289,7 +370,7 @@ public final class FeNetwork {
             boolean simulate,
             boolean deferred) {
         if (!CableSides.open(level, from, face)) return 0;
-        if (dirty || !cables.containsKey(key(from))) rebuild(from);
+        if (dirty || !cables.containsKey(from.asLong())) rebuild(from);
         var l = FeTransfer.ledger(level);
         var before = simulate ? l.copy() : null;
         try {
@@ -316,10 +397,10 @@ public final class FeNetwork {
         int rounds = 0;
         while (left > 0) {
             if (local != null && FeTransfer.limit(ledger, local, null, reverse, left) == 0) break;
-            var candidates = new ArrayList<Route>();
+            var candidates = new ArrayList<CachedRoute>();
             var owners = Collections.newSetFromMap(new IdentityHashMap<Object, Boolean>());
-            for (var route : routes(from, reverse)) {
-                BlockPos dest = pos(route.sink());
+            for (var route : routes(from, reverse, ledger)) {
+                BlockPos dest = route.sink();
                 var remote = machines.get(dest);
                 if (!level.hasChunkAt(dest) || caller != null && dest.equals(from.relative(caller)))
                     continue;
@@ -338,17 +419,16 @@ public final class FeNetwork {
                             && local.source()
                             && !reverse
                             && !cable
-                            && routes(dest, false).stream()
-                                    .anyMatch(r -> r.sink().equals(key(from)))) continue;
+                            && routes(dest, false, ledger).stream()
+                                    .anyMatch(r -> r.sink().equals(from))) continue;
                 }
-                var path = route.conductors();
                 if (local != null) {
-                    var face = side(from, path.isEmpty() ? dest : pos(path.get(0)));
-                    if (FeTransfer.limit(ledger, local, face, reverse, left) == 0) continue;
+                    if (FeTransfer.limit(ledger, local, route.sourceFace(), reverse, left) == 0)
+                        continue;
                 }
                 if (remote != null) {
-                    var face = side(dest, path.isEmpty() ? from : pos(path.get(path.size() - 1)));
-                    if (FeTransfer.limit(ledger, remote, face, !reverse, left) == 0) continue;
+                    if (FeTransfer.limit(ledger, remote, route.sinkFace(), !reverse, left) == 0)
+                        continue;
                     owners.add(remote.energyOwner());
                 }
                 candidates.add(route);
@@ -363,11 +443,11 @@ public final class FeNetwork {
                 count--;
                 if (share == 0) break;
                 var path = route.conductors();
-                var dest = pos(route.sink());
+                var dest = route.sink();
                 WorldPowerPort remote = machines.get(dest);
-                Direction a = cable ? caller : side(from, path.isEmpty() ? dest : pos(path.get(0)));
-                Direction b = side(dest, path.isEmpty() ? from : pos(path.get(path.size() - 1)));
-                for (var p : path) share = Math.min(share, remaining(p));
+                Direction a = cable ? caller : route.sourceFace();
+                Direction b = route.sinkFace();
+                for (var p : path) share = Math.min(share, p.remaining(ledger));
                 if (local != null) share = FeTransfer.limit(ledger, local, a, reverse, share);
                 if (share <= 0) continue;
                 long accepted =
@@ -381,7 +461,7 @@ public final class FeNetwork {
                                 != accepted)
                     throw new IllegalStateException("FE owner failed to settle at " + from);
                 left -= accepted;
-                for (var p : path) ledger.flow.merge(pos(p), accepted, Long::sum);
+                for (var p : path) ledger.flow.addTo(p.pos().asLong(), accepted);
                 if (MeterSampling.watching(level)) {
                     Runnable record =
                             () -> {
@@ -393,7 +473,7 @@ public final class FeNetwork {
                                         accepted,
                                         accepted);
                                 for (var p : path)
-                                    MeterSampling.conductor(level, pos(p), accepted, accepted);
+                                    MeterSampling.conductor(level, p.pos(), accepted, accepted);
                             };
                     if (deferred) ledger.changes.add(record);
                     else record.run();

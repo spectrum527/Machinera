@@ -2,6 +2,7 @@ package com.machinera.mhera.power;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.*;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +18,9 @@ public final class FeTransfer {
     static final class Ledger {
         long tick = Long.MIN_VALUE;
         final Map<WorldPowerPort, Budget> budgets = new IdentityHashMap<>();
-        final Map<net.minecraft.core.BlockPos, Long> flow = new HashMap<>();
+        // The same packed block position retains its allowance across a mid-tick route rebuild.
+        // Snapshots copy these values, not a reference to mutable state on a cached route.
+        final Long2LongOpenHashMap flow = new Long2LongOpenHashMap();
         final List<Runnable> changes = new ArrayList<>();
         boolean busy;
 
