@@ -1,7 +1,7 @@
 {
   "id": "tritium",
   "title": "Tritium",
-  "summary": "Electrolyzing 40 mB Superheavy Water yields 40 mB Tritium and 20 mB Oxygen.",
+  "summary": "Gas produced by electrolyzing Superheavy Water, combined with Deuterium to make Fusion Fuel.",
   "order": 143,
   "category": "fluids_cells",
   "icon": "mhera:tritium_cell",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Electrolyzing 40 mB Superheavy Water yields 40 mB Tritium and 20 mB Oxygen."
+          "text": "Electrolyzing 40 mB of Superheavy Water in an Electrolyzer produces 40 mB of Tritium and 20 mB of Oxygen."
         },
         {
           "type": "paragraph",
-          "text": "Combine 100 mB Deuterium and 100 mB Tritium in a Chemical Reaction Pool at ambient temperature for 200 mB Fusion Fuel."
+          "text": "Combining 100 mB of Deuterium and 100 mB of Tritium in a Chemical Reaction Pool at ambient temperature yields 200 mB of Fusion Fuel."
         },
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tritium_cell>  ·  1,000 mB"
+          "text": "Each §<item;mhera:tritium_cell> holds 1,000 mB of Tritium."
         }
       ]
     }

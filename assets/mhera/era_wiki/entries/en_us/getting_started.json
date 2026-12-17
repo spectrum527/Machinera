@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Look for §<link;mhera:rubber_sapling#overview;rubber trees> with tall grey-brown trunks and spreading crowns in forests and jungles. They are rarer on plains. Use a §<link;mhera:treetap#overview;Treetap> on the golden drop below a slanted cut to collect §<item;mhera:resin>. If the bark is intact, open a hole with a §<link;mhera:rubber_bark_blade#overview;Rubber Bark Blade>. One Sticky Resin yields 1 §<item;mhera:rubber> in a furnace or 3 in an §<link;mhera:extractor#overview;Extractor>."
+          "text": "Look for §<link;mhera:rubber_sapling#overview;rubber trees> with tall grey-brown trunks and spreading crowns in forests and jungles, and more rarely on plains. Use a §<link;mhera:treetap#overview;Treetap> on the golden drop below a slanted cut to collect §<item;mhera:resin>, or open a hole in intact bark with a §<link;mhera:rubber_bark_blade#overview;Rubber Bark Blade>. One Sticky Resin yields 1 §<item;mhera:rubber> in a furnace or 3 in an §<link;mhera:extractor#overview;Extractor>."
         },
         {
           "type": "bullets",

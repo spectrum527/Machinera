@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 230,
   "title": "Scrap and Scrap Box",
-  "summary": "Scrap multiplies progress per FE by six in all three UU-Matter Fabricators. It also crafts into Fertilizer or Scrap Boxes.",
+  "summary": "Produced by the Recycler, Scrap crafts into Fertilizer and Scrap Boxes and gives all three UU-Matter Fabricators 6x progress per FE supplied.",
   "icon": "mhera:scrap",
   "tags": [
     "scrap",
@@ -33,11 +33,11 @@
           "rows": [
             [
               "§<link;mhera:matter_generator#amplifier;UU-Matter Fabricator> credit",
-              "One Scrap amplifies 600,000 FE of input. One Scrap Box amplifies 5,400,000 FE."
+              "1 Scrap amplifies 600,000 FE of input, and 1 Scrap Box amplifies 5,400,000 FE"
             ],
             [
               "Energy savings",
-              "Adds 5 extra FE of progress per 1 FE supplied (6x rate), cutting 1 mB or 1 solid UU-Matter from 4,000,000 FE to ~666,667 FE"
+              "Adds 5 extra FE of progress per 1 FE supplied (6x rate), cutting 1 mB of liquid or 1 solid UU-Matter from 4,000,000 FE to about 666,667 FE"
             ],
             [
               "Fertilizer crafting",

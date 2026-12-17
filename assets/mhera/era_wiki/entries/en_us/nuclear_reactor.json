@@ -84,11 +84,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Supply water or Heavy Water by pipe, bucket or Universal Fluid Cell through a reactor, chamber or vessel fluid port. Each active cycle converts 1 mB per four fuel cells, rounded up. Water becomes Heavy Water and reduces rod wear by 20%. Heavy Water becomes Superheavy Water and reduces wear by 40%. A full product tank restores normal wear. Both 10,000 mB tanks must be empty before switching grades."
+          "text": "Water or Heavy Water can be supplied as a moderator by pipe, bucket, or Universal Fluid Cell through a Nuclear Reactor, Reactor Chamber, or formed Pressure Vessel fluid port. Each active cycle converts 1 mB per 4 fuel cells (rounded up), turning water into Heavy Water (cutting fuel rod wear by 20%) and Heavy Water into Superheavy Water (cutting wear by 40%). Conversion pauses when fission stops, and a full product tank restores normal wear; both 10,000 mB tanks must be empty before switching moderator grades."
         },
         {
           "type": "paragraph",
-          "text": "Install all six reactor chambers and enclose them in a hollow 5×5×5 shell of §<item;mhera:reactor_vessel> and reactor ports. The reactor switches to fluid mode and stops supplying FE directly."
+          "text": "Installing all six Reactor Chambers and enclosing them in a hollow 5x5x5 shell of §<item;mhera:reactor_vessel> and reactor ports switches the reactor to fluid mode and stops direct FE output."
         },
         {
           "type": "paragraph",
@@ -96,7 +96,7 @@
         },
         {
           "type": "paragraph",
-          "text": "After basic cooling, each point of fission heat produced and vented in the same cycle can heat another 2 mB if coolant and tank space remain. Both uranium and MOX rods qualify. Heating Cells and heat left over from earlier cycles use the base rate. A single uranium rod next to a Heat Vent releases 4 heat per cycle and can heat up to 16 mB of Coolant."
+          "text": "After basic cooling, each point of fission heat produced by uranium or MOX rods and vented in the same cycle can heat another 2 mB if coolant and hot tank space remain. Heating Cells and residual heat from earlier cycles use only the base rate; for example, a single uranium rod next to a Heat Vent releases 4 heat per cycle and can heat up to 16 mB of Coolant."
         },
         {
           "type": "callout",

@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Route Hot Water from the generator’s bottom port to a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>. Every 4 mB of Hot Water releases 1 HU and yields 4 mB of ordinary Water, which can flow back to the generator."
+          "text": "Route Hot Water from the generator's bottom port to a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger>, where every 4 mB releases 1 HU and cools into 4 mB of ordinary Water that can flow back to the generator."
         },
         {
           "type": "table",

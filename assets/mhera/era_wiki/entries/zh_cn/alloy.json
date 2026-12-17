@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "将铁、青铜、锡各 3 份放入§<link;mhera:alloy_furnace#overview;合金炉>，使用锭或粉可烧出 2 枚合金锭。改用铁板、青铜板、锡板各 3 块，可直接烧出 2 份高级合金。"
+          "text": "也可以在§<link;mhera:alloy_furnace#overview;合金炉>中投入铁、青铜与锡各 3 份进行熔炼，使用金属锭或金属粉可产出 2 枚合金锭，改用对应的三种金属板各 3 块则可直接烧出 2 份高级合金。"
         },
         {
           "type": "recipe",

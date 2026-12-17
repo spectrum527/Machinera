@@ -116,7 +116,7 @@
         },
         {
           "type": "paragraph",
-          "text": "除了用装罐机填充外，将 1 个§<item;mhera:re_enriched_uranium>与 1 份煤粉无序合成也能制得 1 根§<item;mhera:uranium_fuel_rod>。燃料棒耗尽后会变为对应的枯竭铀棒，送入预热至 4,000 热量以上的§<link;mhera:centrifuge#overview;热能离心机>（192 FE/t，500 刻）可回收铀-238 以及用于制作 MOX 燃料和放射性同位素燃料靶丸的钚。"
+          "text": "除了用装罐机填充外，将 1 个§<item;mhera:re_enriched_uranium>与 1 份煤粉无序合成也能制得 1 根§<item;mhera:uranium_fuel_rod>。燃料棒耗尽后会变为对应的枯竭铀棒，送入预热至 4,000 热量以上的§<link;mhera:centrifuge#overview;热能离心机>（192 FE/t，500 刻）可回收铀-238 和钚，其中钚可用于制作 MOX 燃料与放射性同位素燃料靶丸。"
         },
         {
           "type": "table",

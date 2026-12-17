@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 136,
   "title": "化学喷射器",
-  "summary": "储罐容量为 4,000 mB，可喷洒氯气、氢氧化钠溶液或硫酸。完整防护套装可抵御相应危害。",
+  "summary": "储罐容量为 4,000 mB，可喷洒氯气、氢氧化钠溶液或硫酸，完整防护套装可抵御或减轻相应危害。",
   "icon": "mhera:chemical_sprayer",
   "tags": [
     "化学喷射器",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:canner#overview;流体/固体装罐机>中装填§<link;mhera:chlorine#overview;氯气>、§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>或§<link;mhera:sulfuric_acid#overview;硫酸>。长按右键持续喷洒。装满硫酸可连续喷洒 400 刻（20 秒）。"
+          "text": "可在§<link;mhera:canner#overview;流体/固体装罐机>中为喷射器装填§<link;mhera:chlorine#overview;氯气>、§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>或§<link;mhera:sulfuric_acid#overview;硫酸>，手持长按右键即可持续喷洒；装满硫酸时可连续喷洒 400 刻（20 秒）。"
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ],
             [
               "滞留气雾机制",
-              "雾云半径 2.5 至 3.2 格，持续 40 至 60 刻，每 5 刻结算一次范围效果。"
+              "雾云半径 2.5 至 3.2 格，持续 40 至 60 刻，每 5 刻结算一次范围效果"
             ],
             [
               "安全豁免",
@@ -46,7 +46,7 @@
             ],
             [
               "扩展支持",
-              "附属模组可通过 PortableSprayRegistry API 注册自定义化学喷射剂"
+              "附属模组可通过扩展 API 注册自定义化学喷射剂"
             ]
           ]
         },
@@ -84,8 +84,8 @@
             ],
             [
               "§<link;mhera:sulfuric_acid#overview;硫酸>",
-              "10 mB/t，7 格",
-              "3 点物理伤害和 3 点法术伤害，附加失明 I（3 秒）。酸雾半径 2.5 格，持续 40 刻。",
+              "10 mB/t / 7 格",
+              "3 物理 + 3 法术混合伤害 + 失明 I（3 秒），生成滞留酸雾（半径 2.5 格，持续 40 刻）",
               "免受伤害、失明和腐蚀"
             ],
             [
@@ -98,11 +98,11 @@
         },
         {
           "type": "paragraph",
-          "text": "硫酸每次命中会使铁、锁链、铜和青铜护具每件损耗 12 点耐久。金甲不掉耐久，穿戴者仍会受伤和失明。暮色森林、天境、灾变、冰与火和 Mekanism 系列中的部分金属护具也会被腐蚀。腐蚀只影响有耐久的护具，包括戴在 Curios 功能槽的铁、锁链、重力晶和女武神手套。"
+          "text": "硫酸每次命中会使铁、锁链、铜和青铜护具每件损耗 12 点耐久；金甲不会损耗耐久，但穿戴者仍会受伤并失明。暮色森林、天境与灾变，以及冰与火和 Mekanism 系列中的部分金属护具也会被腐蚀。腐蚀只影响带有耐久的护具，包括佩戴在 Curios 功能槽中的铁、锁链、重力晶和女武神手套。"
         },
         {
           "type": "paragraph",
-          "text": "§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>的直接喷射命中与滞留碱雾云每次结算伤害时，都会对目标穿戴的原版皮革盔甲（含皮革马铠）以及冒险纪元联动模组的皮毛类盔甲（暮色森林极地毛皮、雪怪毛皮；冰与火巨魔皮革、绵羊毛皮；天境皮革手套等）额外扣除 20 点耐久。整合包与附属模组可通过物品标签 #mhera:alkali_corrodible_armor（或 #c:armors/leather、#c:armors/fur）及 PortableSprayRegistry 扩展可腐蚀盔甲范围。"
+          "text": "§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>的直接喷射命中与滞留碱雾云每次结算伤害时，都会对目标穿戴的原版皮革盔甲（含皮革马铠）以及冒险纪元联动模组的皮毛类盔甲（暮色森林极地毛皮、雪怪毛皮；冰与火巨魔皮革、绵羊毛皮；天境皮革手套等）额外扣除 20 点耐久。整合包与附属模组可通过护甲标签 #mhera:alkali_corrodible_armor（或 #c:armors/leather、#c:armors/fur）及扩展 API 扩充可腐蚀盔甲范围。"
         },
         {
           "type": "paragraph",

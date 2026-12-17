@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 41,
   "title": "UHV Storage Unit",
-  "summary": "Stores 640,000,000 FE and exchanges up to 32,768 FE/t with the grid in each direction. Supports fast charging and discharging of ternary lithium batteries.",
+  "summary": "Stores 640,000,000 FE with 32,768 FE/t grid input and output caps, and supports fast charging and discharging of Ternary Lithium Batteries.",
   "icon": "mhera:uhv_storage",
   "tags": [
     "uhv_storage",
@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Place a §<link;mhera:ternary_lithium_battery#overview;ternary lithium battery> in the charge or discharge slot. Filling or emptying one cell takes about 61 seconds at full speed. The device needs enough stored energy to charge the cell or free capacity to accept its charge."
+          "text": "Place a §<link;mhera:ternary_lithium_battery#overview;Ternary Lithium Battery> in the charge or discharge slot to exchange energy directly with the unit, filling or emptying one battery in about 61 seconds at full speed. Fast charging requires enough stored energy in the unit, while fast discharging requires enough free capacity."
         }
       ]
     },
@@ -68,7 +68,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Upgrade an §<link;mhera:mfsu#overview;EV Storage Unit> with two §<link;mhera:lithium_iron_phosphate_battery#overview;lithium iron phosphate batteries> and two §<link;mhera:ternary_lithium_battery#overview;ternary lithium batteries>."
+          "text": "Crafted by upgrading an §<link;mhera:mfsu#overview;EV Storage Unit> with two §<link;mhera:lithium_iron_phosphate_battery#overview;Lithium Iron Phosphate Batteries>, two §<link;mhera:ternary_lithium_battery#overview;Ternary Lithium Batteries>, and additional components."
         },
         {
           "type": "paragraph",

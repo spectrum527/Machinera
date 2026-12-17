@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 130,
   "title": "Pahoehoe Lava and Basalt",
-  "summary": "Combine Machinera Basalt, Lava, and Blaze Powder in a standard Chemical Reaction Pool to make Pahoehoe Lava. Use it as fuel or react it with Distilled Water to produce Superheated Steam, Obsidian, and Sulfur Dust.",
+  "summary": "Combine Machinera Basalt, Lava, and Blaze Powder in a standard Chemical Reaction Pool to make Pahoehoe Lava, which fuels heat generation or reacts with Distilled Water for Superheated Steam, Obsidian, and Sulfur Dust.",
   "icon": "mhera:pahoehoe_lava_cell",
   "tags": [
     "pahoehoe lava",
@@ -25,11 +25,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Supply a standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> with 1,000 mB of Lava, 1 block of §<item;mhera:basalt> from Machinera, and 1 §<item;minecraft:blaze_powder>. The pool produces 1,000 mB of Pahoehoe Lava in 120 ticks at 32 FE/t (3,840 FE total). No heating or upgrades are required."
+          "text": "Supply a standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> with 1,000 mB of Lava, 1 block of Machinera §<item;mhera:basalt>, and 1 §<item;minecraft:blaze_powder> to produce 1,000 mB of Pahoehoe Lava in 120 ticks at 32 FE/t (3,840 FE total), with no heating or upgrades required."
         },
         {
           "type": "paragraph",
-          "text": "§<item;mhera:pahoehoe_lava_cell> and §<item;mhera:pahoehoe_lava_bucket> carry high-viscosity 1,200 K Pahoehoe Lava (light level 10). Volcanic §<item;mhera:basalt> generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, vein size 24) and works as both a building block and an Obscurator texture sample."
+          "text": "Named after its ropy surface folds, Pahoehoe Lava has high viscosity, light level 10, and a temperature of 1,200 K (100 K cooler than ordinary Lava); carry it in a §<item;mhera:pahoehoe_lava_cell> or §<item;mhera:pahoehoe_lava_bucket>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Volcanic §<item;mhera:basalt> generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, vein size 24) and works as both a building block and an Obscurator texture sample."
         },
         {
           "type": "table",

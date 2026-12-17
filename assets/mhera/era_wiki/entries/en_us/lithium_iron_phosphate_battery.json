@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "This battery has the same electrical tier and transfer rate as the §<link;mhera:lapotron_crystal#overview;Lapotron Crystal>. Empty batteries stack up to 16. Charged batteries do not stack. Use two to craft a §<link;mhera:uhv_storage#overview;UHV Storage Unit>."
+          "text": "The Lithium Iron Phosphate Battery stores 80,000,000 FE, twice the capacity of a §<link;mhera:lapotron_crystal#overview;Lapotron Crystal>, while sharing the same 32,368 FE/t transfer limit. Empty batteries stack up to 16, whereas charged batteries have a stack size of 1; two are used to craft a §<link;mhera:uhv_storage#overview;UHV Storage Unit>."
         },
         {
           "type": "recipe",

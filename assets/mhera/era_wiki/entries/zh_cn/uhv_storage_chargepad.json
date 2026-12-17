@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 81,
   "title": "特高压充电座",
-  "summary": "容量 640,000,000 FE，电网输入与输出上限均为 32,768 FE/t，可为三元锂电池快速充放电。",
+  "summary": "储电容量 640,000,000 FE，电网输入与输出上限均为 32,768 FE/t；站上即可为随身物品充电，并可为三元锂电池快速充放电。",
   "icon": "mhera:uhv_storage_chargepad",
   "tags": [
     "uhv_storage_chargepad",
@@ -56,11 +56,11 @@
         },
         {
           "type": "paragraph",
-          "text": "站在充电座上可为随身物品充电。普通装备与电网输出共用 32,768 FE/t。随身携带的§<link;mhera:ternary_lithium_battery#overview;三元锂电池>和槽内的三元锂电池可共用最高 131,072 FE/t 的充电速率，其中包括同一刻已分配给装备和电网的电量。"
+          "text": "站在充电座上即可为随身物品充电。普通装备与电网输出共用 32,768 FE/t；随身携带的和槽内的§<link;mhera:ternary_lithium_battery#overview;三元锂电池>则共用最高 131,072 FE/t 的总充电额度，其中包含同一刻已分配给普通装备和电网的电量。"
         },
         {
           "type": "paragraph",
-          "text": "把§<link;mhera:ternary_lithium_battery#overview;三元锂电池>放入充电槽或放电槽，即可与设备直接交换电量。满速充满或放空一枚约需 61 秒。快充需要设备有足够存电，快放需要留出足够容量。"
+          "text": "把§<link;mhera:ternary_lithium_battery#overview;三元锂电池>放入充电槽或放电槽，即可直接与充电座交换电量，满速充满或放空一枚约需 61 秒。快速充电需要设备有足够存电，快速放电则需要设备留有足够剩余容量。"
         }
       ]
     },
@@ -75,7 +75,7 @@
         },
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:uhv_storage#overview;特高压储电箱>、线圈、高级电路板和重质测重压力板合成。"
+          "text": "由§<link;mhera:uhv_storage#overview;特高压储电箱>搭配线圈、高级电路板与重质测重压力板合成。"
         },
         {
           "type": "paragraph",

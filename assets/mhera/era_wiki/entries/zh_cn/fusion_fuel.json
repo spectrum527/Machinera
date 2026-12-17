@@ -1,7 +1,7 @@
 {
   "id": "fusion_fuel",
   "title": "热核反应燃料",
-  "summary": "在常温化学反应池中混合 100 mB 氘气和 100 mB 氚气，得到 200 mB 热核反应燃料。",
+  "summary": "由氘气与氚气在常温化学反应池中混合制得的燃料，供环保纪元的热核反应堆产出蒸汽或过热蒸汽。",
   "order": 144,
   "category": "fluids_cells",
   "icon": "mhera:fusion_fuel_cell",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在常温化学反应池中混合 100 mB 氘气和 100 mB 氚气，得到 200 mB 热核反应燃料。"
+          "text": "在常温化学反应池中混合 100 mB 氘气与 100 mB 氚气，可制得 200 mB 热核反应燃料。"
         },
         {
           "type": "paragraph",
-          "text": "环保纪元的聚变核反应堆使用这种燃料产生蒸汽或过热蒸汽。"
+          "text": "环保纪元的热核反应堆使用这种燃料运行，产生蒸汽或过热蒸汽。"
         },
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fusion_fuel_cell>  ·  1,000 mB"
+          "text": "单枚§<item;mhera:fusion_fuel_cell>可盛装 1,000 mB 热核反应燃料。"
         }
       ]
     }

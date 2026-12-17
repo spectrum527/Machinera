@@ -35,7 +35,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Both source blocks and flowing solution are corrosive. Contact triggers the same damage, Blindness and armor corrosion checks as caustic mist every 5 ticks. The same protective gear works against both."
+          "text": "Placed source blocks and flowing solution are corrosive as well; contact triggers the same damage, Blindness, and armor corrosion checks as caustic mist every 5 ticks, and the same protective gear works against both."
         },
         {
           "type": "table",

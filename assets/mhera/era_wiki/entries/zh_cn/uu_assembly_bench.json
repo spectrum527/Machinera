@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:uu_assembly_bench>使用§<link;mhera:matter_generator#overview;固态UU物质生成机>或§<item;mhera:classic_mass_fabricator>产出的固态§<item;mhera:uu_matter>，无需扫描物品或存储图样。把 1 件样本放进模板槽，再向输入槽供应固态UU物质即可连续生产。样本不会消耗。每批耗时 160 刻（8 秒），功率为 16 FE/t，共耗电 2,560 FE。"
+          "text": "§<item;mhera:uu_assembly_bench>使用§<link;mhera:matter_generator#overview;固态UU物质生成机>或§<item;mhera:classic_mass_fabricator>产出的固态§<item;mhera:uu_matter>，无需扫描物品或存储图样。把 1 件样本放入模板槽并向输入槽供应固态UU物质即可连续生产，样本本身不会消耗。每批耗时 160 刻（8 秒），功率 16 FE/t，共耗电 2,560 FE。"
         },
         {
           "type": "table",
@@ -139,7 +139,7 @@
         },
         {
           "type": "paragraph",
-          "text": "更多配方可在 JEI 或 EMI 的UU组装台分类中查看。电路板和马达可用§<link;mhera:uu_matter#crafting;固态UU物质的工作台配方>合成。"
+          "text": "更多配方可在 JEI 或 EMI 的UU组装台分类中查看；电路板和电动马达可使用§<link;mhera:uu_matter#crafting;固态UU物质的工作台配方>合成。"
         }
       ]
     }

@@ -31,7 +31,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> smelts three copper and one tin directly into four bronze ingots. Either metal can be supplied as ingots or dust."
+          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> can also smelt three copper and one tin, using either ingots or dust, directly into four Bronze Ingots."
         },
         {
           "type": "table",

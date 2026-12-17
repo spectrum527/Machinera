@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 10,
   "title": "Tin ore and metallurgy",
-  "summary": "Tin ore generates in the Overworld from Y=-24 to 64. Process it for ingots, plates and casings used in fluid cells, batteries, cans and bronze alloys.",
+  "summary": "Tin ore generates in the Overworld from Y=-24 to 64 and yields more metal through maceration, washing, and centrifuging; its ingots, plates, and casings are used for fluid cells, batteries, tin cans, and bronze alloys.",
   "icon": "mhera:tin_ore",
   "tags": [
     "tin ore",

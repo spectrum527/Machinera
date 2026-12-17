@@ -97,9 +97,9 @@
             ],
             [
               "§<link;mhera:sulfuric_acid#overview;Sulfuric Acid>",
-              "Atomization",
+              "Atomization Mode",
               "2 mB/t, 32 FE/t",
-              "3 physical and 3 magic damage with Blindness I for 3 seconds. Each susceptible armor piece loses 12 durability. Gold takes no wear. A full protective suit prevents all effects."
+              "3 physical plus 3 magic damage, Blindness I for 3 s, and 12 durability loss per piece on susceptible armor (gold takes no wear); full protective suits prevent all effects"
             ],
             [
               "Unstable Mana (active with Advera)",
@@ -111,7 +111,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Custom chemical agents registered through the PortableSprayRegistry API or data/<namespace>/mhera_recipes/chemical_spray/ datapacks also work in the Fluid Spreader and can specify an explicit medium (gas, liquid, or auto)."
+          "text": "Custom chemical agents registered by addon mods or datapacks also work in the Fluid Spreader, with their target phase set to gas, liquid, or automatic detection."
         }
       ]
     }

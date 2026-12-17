@@ -27,11 +27,11 @@
         },
         {
           "type": "paragraph",
-          "text": "An §<item;mhera:ethanol_cell> or §<item;mhera:ethanol_bucket> holds 1,000 mB. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> consumes 1 mB per tick for 96 FE/t. A full bucket lasts 50 seconds at full output and supplies 96,000 FE."
+          "text": "An §<item;mhera:ethanol_cell> or §<item;mhera:ethanol_bucket> holds 1,000 mB. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> burns 1 mB per tick for 96 FE/t, so a full bucket runs for 50 seconds at full output and supplies 96,000 FE."
         },
         {
           "type": "paragraph",
-          "text": "With Cultivera installed, a Rectifier extracts ethanol from finished drinks. Each 250 mB of red wine yields 40 mB of ethanol. The same volume of sorghum spirit yields 100 mB."
+          "text": "With Cultivera installed, a Rectifier can also extract ethanol from finished drinks, yielding 40 mB per 250 mB of red wine or 100 mB per 250 mB of sorghum spirit."
         }
       ]
     }

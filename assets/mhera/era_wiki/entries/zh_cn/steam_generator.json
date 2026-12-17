@@ -3,7 +3,7 @@
   "category": "heat_steam",
   "order": 60,
   "title": "蒸汽机",
-  "summary": "从正面吸热将水或蒸馏水转化为蒸汽或过热蒸汽的锅炉设备，使用蒸馏水可避免结垢停机。",
+  "summary": "通过正面吸热将水或蒸馏水转化为蒸汽或过热蒸汽，使用蒸馏水可避免结垢停机。",
   "icon": "mhera:steam_generator",
   "tags": [
     "steam_generator",
@@ -71,7 +71,7 @@
         },
         {
           "type": "paragraph",
-          "text": "停止供热，等蒸汽机停机后，手持§<item;mhera:boiler_descaler>右击机器。每剂清除最多 10,000 点水垢，保留炉温与储罐内容。运行中或无水垢时不消耗。用 500 mB §<link;mhera:hydrochloric_acid#overview;盐酸>、500 mB 水和 1 份黏性树脂可制 4 剂。"
+          "text": "先停止供热并等待蒸汽机停机，再手持§<item;mhera:boiler_descaler>右击机器即可除垢。每剂最多可清除 10,000 点水垢，同时保留炉温与储罐内的流体；机器仍在运行或没有水垢时不会消耗除垢剂。500 mB §<link;mhera:hydrochloric_acid#overview;盐酸>、500 mB 水与 1 份黏性树脂可制成 4 剂锅炉除垢剂。"
         }
       ]
     }

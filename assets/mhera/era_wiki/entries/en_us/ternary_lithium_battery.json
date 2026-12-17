@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "This battery has the same electrical tier as the §<link;mhera:lapotron_crystal#overview;Lapotron Crystal>. Empty batteries stack up to 16. Charged batteries do not stack. Use two to craft a §<link;mhera:uhv_storage#overview;UHV Storage Unit>."
+          "text": "This battery follows the same charging slot and stacking rules as the §<link;mhera:lapotron_crystal#overview;Lapotron Crystal>, stacking up to 16 when empty and 1 when charged. Two batteries are used to craft a §<link;mhera:uhv_storage#overview;UHV Storage Unit>."
         },
         {
           "type": "paragraph",
-          "text": "A UHV Storage Unit or §<link;mhera:uhv_storage_chargepad#overview;UHV Charge Pad> can charge or discharge this battery at 131,072 FE/t. A full cycle in either direction takes 1,221 ticks, about 61 seconds at full speed. Stored energy, free space and competing loads can limit the rate."
+          "text": "A UHV Storage Unit or §<link;mhera:uhv_storage_chargepad#overview;UHV Charge Pad> can charge or discharge this battery at up to 131,072 FE/t, completing a full cycle in either direction in 1,221 ticks (about 61 seconds) at full speed. Actual transfer rate depends on stored energy, free capacity, and competing loads."
         },
         {
           "type": "recipe",

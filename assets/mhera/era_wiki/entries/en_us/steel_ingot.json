@@ -39,7 +39,7 @@
           "rows": [
             [
               "Blast Furnace smelting",
-              "Ingot or dust + Air (4,000t, 4,000 mB) or Oxygen (800t, 800 mB); ore, raw iron, or crushed iron + Hydrogen (200t, 200 mB); purified crushed iron + Hydrogen (150t, 150 mB). Each batch outputs 1 Steel Ingot and 1 Slag."
+              "Ingot or dust + Air (4,000 ticks, 4,000 mB) or Oxygen (800 ticks, 800 mB); ore, raw iron, or crushed iron + Hydrogen (200 ticks, 200 mB); purified crushed iron + Hydrogen (150 ticks, 150 mB). Each batch outputs 1 Steel Ingot and 1 Slag."
             ],
             [
               "§<item;mhera:steel_plate>",
@@ -81,7 +81,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A macerator recovers one §<item;mhera:steel_dust> from a steel ingot, a steel plate or two steel casings. A dense steel plate yields nine dust. Each dust smelts into one steel ingot without producing slag."
+          "text": "A Macerator recovers 1 §<item;mhera:steel_dust> from 1 Steel Ingot, 1 Steel Plate, or 2 Steel Item Casings, while 1 Dense Steel Plate yields 9 dust. Each Steel Dust smelts into 1 Steel Ingot without producing Slag."
         }
       ]
     }

@@ -28,11 +28,11 @@
           "texture": "mhera:textures/gui/illustrations/coke_kiln_layers.png",
           "width": 192,
           "height": 58,
-          "caption": "Top, middle and bottom layers from left to right, seen from above. The flame marks the front controller. Leave the dashed square empty."
+          "caption": "Top, middle, and bottom layers from left to right, viewed from above. The flame marks the front controller, and the dashed center remains empty."
         },
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:coke_kiln_hatch> faces up at the top center. The §<item;mhera:coke_kiln_grate> faces down at the bottom center. Face the controller outward and fill the other 23 spaces with §<item;mhera:refractory_bricks>."
+          "text": "Place the §<item;mhera:coke_kiln_hatch> facing upward at the top center and the §<item;mhera:coke_kiln_grate> facing downward at the bottom center, set the controller facing outward, and fill the other 23 spaces with §<item;mhera:refractory_bricks>."
         },
         {
           "type": "paragraph",
@@ -40,7 +40,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:coke_kiln> is a hollow 3×3×3 structure that needs no power. It converts coal to §<item;mhera:coke> or logs to charcoal in 1,200 ticks (60 seconds). Both processes yield creosote."
+          "text": "The §<item;mhera:coke_kiln> is a hollow 3×3×3 structure that needs no power, converting coal into §<item;mhera:coke> or logs into charcoal in 1,200 ticks (60 seconds) while also producing creosote."
         },
         {
           "type": "table",

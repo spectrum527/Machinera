@@ -50,7 +50,7 @@
             ],
             [
               "Fluid mode conversion",
-              "2 mB per heat point, up to 4 mB for fission heat vented in the cycle that produced it."
+              "2 mB per heat point, or up to 4 mB for fission heat produced and vented in the same cycle"
             ]
           ]
         },

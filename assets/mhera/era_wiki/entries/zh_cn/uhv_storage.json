@@ -55,7 +55,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把§<link;mhera:ternary_lithium_battery#overview;三元锂电池>放入充电槽或放电槽，即可与设备直接交换电量。满速充满或放空一枚约需 61 秒。快充需要设备有足够存电，快放需要留出足够容量。"
+          "text": "把§<link;mhera:ternary_lithium_battery#overview;三元锂电池>放入充电槽或放电槽，即可直接与储电箱交换电量，满速充满或放空一枚约需 61 秒。快速充电需要设备有足够存电，快速放电则需要设备留有足够剩余容量。"
         }
       ]
     },

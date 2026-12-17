@@ -36,11 +36,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "橡胶树生长在森林、丛林及其变种中，包括风袭森林和樱花树林。平原、向日葵平原、积雪平原和冰刺之地也会零星生成。树干呈灰褐色，树冠在高处展开。§<item;mhera:rubber_leaves>凋落或被破坏时有几率掉落§<item;mhera:rubber_sapling>。"
+          "text": "橡胶树生长在森林、丛林及其变种中（包括风袭森林和樱花树林），在平原、向日葵平原以及积雪平原和冰刺之地也会零星生成。它的树干高大且呈灰褐色，树冠在高处展开；§<item;mhera:rubber_leaves>凋落或被破坏时有几率掉落§<item;mhera:rubber_sapling>。"
         },
         {
           "type": "paragraph",
-          "text": "树皮斜口下方的金黄色树脂表示可以采集。用§<link;mhera:treetap#overview;木龙头>或§<link;mhera:electric_treetap#overview;电动树脂提取器>右击树脂孔即可获得§<item;mhera:resin>。没有孔的§<item;mhera:rubber_log>和§<item;mhera:rubber_wood>可用§<link;mhera:rubber_bark_blade#overview;橡胶树皮切割刀片>开孔。"
+          "text": "树皮斜口下方的金黄色树脂表示可以采集。用§<link;mhera:treetap#overview;木龙头>或§<link;mhera:electric_treetap#overview;电动树脂提取器>右击树脂孔即可获得§<item;mhera:resin>。没有树脂孔的§<item;mhera:rubber_log>和§<item;mhera:rubber_wood>可用§<link;mhera:rubber_bark_blade#overview;橡胶树皮切割刀片>开孔。"
         },
         {
           "type": "table",

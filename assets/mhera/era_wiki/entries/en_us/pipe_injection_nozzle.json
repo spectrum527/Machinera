@@ -39,7 +39,7 @@
             ],
             [
               "Multi-outlet routing",
-              "This face is output-only. Ordinary outlets remain active and have the same priority."
+              "Marks only this face as output-only; ordinary outlets remain active with the same priority"
             ],
             [
               "Reverse-input protection",

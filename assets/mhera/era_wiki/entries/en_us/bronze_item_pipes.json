@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 30,
   "title": "Bronze item pipes",
-  "summary": "Bronze pipes move items in batches of up to 1, 4, 16 or 64. Each segment takes 3 ticks to cross.",
+  "summary": "Bronze item pipes move items in batches of up to 1, 4, 16, or 64, taking 3 ticks per block.",
   "icon": "mhera:bronze_item_pipe_medium",
   "tags": [
     "logistics",
@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft a Bronze Item Pipe from a matching fluid pipe and a hopper. Pipes have no fixed direction. Bronze and steel pipes connect when their diameters match. Use a §<link;mhera:wrench#overview;Wrench> to open or close individual faces."
+          "text": "Craft a Bronze Item Pipe shapelessly from a matching Bronze Fluid Pipe and a hopper. These pipes have no fixed direction, connect to steel item pipes of the same diameter, and let you open or close individual faces with a §<link;mhera:wrench#overview;Wrench>."
         },
         {
           "type": "table",
@@ -78,10 +78,10 @@
         {
           "type": "bullets",
           "items": [
-            "An ordinary face accepts items pushed in by machines and delivers to adjacent inventories. Fit a §<item;mhera:pipe_extraction_nozzle> on the face next to a chest to draw items. A §<item;mhera:pipe_injection_nozzle> affects its own face only.",
-            "The pipe accounts for items already in transit before taking a batch. It stops pulling when all destinations are full. The fastest available routes take priority, with ties served in rotation.",
-            "Several different stacks can travel through one pipe. If a route breaks or a destination refuses delivery, the remainder reroutes, tries to return home, then waits in the pipe. Breaking the pipe drops its cargo and fittings.",
-            "Right-click with dye to set a channel or with a wet sponge to clear it. See §<link;mhera:pipe_routing#overview;Sorting and diversion>."
+            "An ordinary face accepts items pushed in by machines and delivers to adjacent inventories. Fit a §<item;mhera:pipe_extraction_nozzle> on the face next to a chest to draw items; a §<item;mhera:pipe_injection_nozzle> restricts only its own face without closing other outlets.",
+            "Before pulling a batch, the pipe accounts for items already in transit and stops once every destination is full. Among available targets, the fastest routes take priority, with ties served in rotation.",
+            "Several different stacks can travel through one pipe at once. If a route breaks or a destination refuses delivery, the remainder reroutes, tries to return home, or waits inside the pipe; breaking the pipe drops its cargo and fittings.",
+            "Right-click with dye to set a channel, or with a wet sponge to clear it; see §<link;mhera:pipe_routing#overview;Sorting and diversion>."
           ]
         }
       ]

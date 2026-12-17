@@ -75,43 +75,43 @@
           "type": "table",
           "headers": [
             "Scanned item",
-            "Cost in microliters (uL)",
-            "Liquid UU-Matter (1 mB = 1,000 uL)"
+            "Cost in microliters (µL)",
+            "Liquid UU-Matter (1 mB = 1,000 µL)"
           ],
           "rows": [
             [
               "Cobblestone / Dirt",
-              "10 uL",
+              "10 µL",
               "0.01 mB (100 items per mB)"
             ],
             [
               "Stone / Sand / Gravel / Oak Log",
-              "20 uL (Oak Log: 50 uL)",
+              "20 µL (Oak Log: 50 µL)",
               "0.02 mB / 0.05 mB"
             ],
             [
               "Coal / Redstone / Sticky Resin / Rubber",
-              "1,000 uL",
+              "1,000 µL",
               "1.0 mB"
             ],
             [
               "Copper / Tin / Iron (ore, raw, or ingot)",
-              "1,500 / 2,000 / 2,500 uL",
+              "1,500 / 2,000 / 2,500 µL",
               "1.5 / 2.0 / 2.5 mB"
             ],
             [
               "Lead / Silver / Gold (ore or ingot)",
-              "3,000 / 6,000 / 8,000 uL",
+              "3,000 / 6,000 / 8,000 µL",
               "3.0 / 6.0 / 8.0 mB"
             ],
             [
               "Uranium (ore or ingot) / Iridium Shard / Emerald",
-              "15,000 / 15,000 / 25,000 uL",
+              "15,000 / 15,000 / 25,000 µL",
               "15 / 15 / 25 mB"
             ],
             [
               "Diamond / Iridium Ore / Netherite Scrap",
-              "40,000 / 120,000 / 250,000 uL",
+              "40,000 / 120,000 / 250,000 µL",
               "40 / 120 / 250 mB"
             ],
             [
@@ -138,7 +138,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The sample must match the default item, including its components. See §<link;mhera:uu_matter#integration;optional items and recipe lookup> for per-item costs."
+          "text": "The sample must have default item data with no extra components; see §<link;mhera:uu_matter#integration;optional items and recipe lookup> for how per-item costs are calculated."
         }
       ]
     }
