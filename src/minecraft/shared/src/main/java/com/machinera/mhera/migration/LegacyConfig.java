@@ -34,7 +34,8 @@ public final class LegacyConfig {
                                 "mnera",
                                 "mnera/custom_mint_recipes.json")
                         .entrySet()) {
-            if (!"4.0.0".equals(installed.get(entry.getKey()))) continue;
+            String version = installed.get(entry.getKey());
+            if (version == null || !version.startsWith("4.")) continue;
             var relative = Path.of(entry.getValue());
             Path file = directory.resolve(relative);
             if (Files.notExists(file, LinkOption.NOFOLLOW_LINKS)) continue;
@@ -65,7 +66,8 @@ public final class LegacyConfig {
 
     /** Remember the effective FE config after the loader fills defaults, even on a new install. */
     public static void rememberEcolera(Path directory) {
-        if (!"4.0.0".equals(MigrationHost.mods().get("ecera"))) return;
+        String version = MigrationHost.mods().get("ecera");
+        if (version == null || !version.startsWith("4.")) return;
         try {
             snapshot(directory);
         } catch (IOException | IllegalArgumentException error) {

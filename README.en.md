@@ -4,7 +4,7 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-> `main` tracks 4.x. [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. To upgrade a 3.2.5 or 3.9.9 world, close the game or stop the server and make a copy of the world. Keep the original intact and update all installed Era mods to 4.0.0 on the copy. Keep the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and blocks loading if either step fails. Keep the original mods and configuration. Migration is one-way.
+> `main` tracks 4.x. [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. To upgrade a 3.2.5 or 3.9.9 world, close the game or stop the server and make a copy of the world. Keep the original intact and update all installed Era mods to 4.x on the copy. Keep the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and blocks loading if either step fails. Keep the original mods and configuration. Migration is one-way.
 > [4.0.0 changes and upgrade notes](docs/4.0.0.md#english-release-notes)
 
 **Machinera (`mhera`)** is the core electromechanical industrial mod of the **Era tech mod ecosystem**. It is an independent open-source Minecraft mod inspired by IC2 that features extensive original mechanics, covering FE power networks, processing machines, pipe logistics, and nuclear technology.
@@ -50,15 +50,15 @@ Click an image to view it at full size.
 
 ## Download and install
 
-The following filenames refer to local 4.0.0 builds. Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
+The following filenames refer to local 4.1.0 builds. Pick the JAR for your Minecraft version and put it in the instance's `mods/` directory. In multiplayer, install the same JAR on the client and the dedicated server.
 
 | Minecraft | Mod loader | Java | Download |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.0.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.1.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.1.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.1.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.1.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.1.0.jar` |
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 

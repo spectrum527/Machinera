@@ -4,7 +4,7 @@
 
 ![机电纪元 (Machinera) 项目封面](assets/brand/cover.jpg)
 
-> `main` 维护 4.x，[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 保留 3.9.9。升级 3.2.5 或 3.9.9 世界时，先退出游戏或停服，复制世界并保留原档。仅在相同 Minecraft 和加载器版本的副本上，把已安装的纪元模组一起换成 4.0.0。首次打开世界时，机电纪元会[自动备份并迁移](tools/migration/README.md)，失败时阻止加载。请保留原版模组和配置，4.x 世界无法降级。
+> `main` 维护 4.x，[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 保留 3.9.9。升级 3.2.5 或 3.9.9 世界时，先退出游戏或停服，复制世界并保留原档。仅在相同 Minecraft 和加载器版本的副本上，把已安装的纪元模组一起换成 4.x。首次打开世界时，机电纪元会[自动备份并迁移](tools/migration/README.md)，失败时阻止加载。请保留原版模组和配置，4.x 世界无法降级。
 > [4.0.0 变更与升级说明](docs/4.0.0.md)
 
 **机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心工业模组，受 IC2 启发而制作，融合了大量自创机制与体系化科技玩法，涵盖 FE 电网、加工机器、管道物流与核工业体系。
@@ -32,15 +32,15 @@
 
 ## 下载与安装
 
-以下是 4.0.0 本地构建的文件名。按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
+以下是 4.1.0 本地构建的文件名。按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
 
 | Minecraft | 加载器 | Java | 下载 |
 | --- | --- | ---: | --- |
-| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.0.0.jar` |
-| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.0.0.jar` |
-| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.0.0.jar` |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.0.0.jar` |
-| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.0.0.jar` |
+| 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.1.0.jar` |
+| 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.1.0.jar` |
+| 1.21.1 | NeoForge 21.1.265 | 21 | `mhera-neoforge-1.21.1-4.1.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.1.0.jar` |
+| 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.1.0.jar` |
 
 游玩的整体思路从寻找橡胶树、搭建第一台火力发电机与基础机器开始。详细起步路线、接线示例与进阶产线请参阅 [玩家指南与入门教程](docs/first-playable.md)；搭配同生态的 **百科纪元 (Wikiera)** 还可在游戏内直接浏览全套图文词条与合成配方。
 
