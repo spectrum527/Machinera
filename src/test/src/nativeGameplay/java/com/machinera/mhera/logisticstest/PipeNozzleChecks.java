@@ -25,7 +25,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -55,7 +54,7 @@ public final class PipeNozzleChecks {
         }
 
         int buffered() {
-            return fluid ? total : rate;
+            return fluid ? total : 0;
         }
     }
 
@@ -113,7 +112,6 @@ public final class PipeNozzleChecks {
         for (var line : lines) {
             var pos = line.pos;
             var state = blocks.apply(line.id).defaultBlockState();
-            if (!line.fluid) state = state.setValue(BlockStateProperties.FACING, Direction.EAST);
             level.setBlockAndUpdate(pos, state);
             level.setBlockAndUpdate(
                     line.source(),
@@ -185,10 +183,11 @@ public final class PipeNozzleChecks {
         boolean all = true;
         for (var line : lines) {
             int cargo = buffered(level, line);
-            if (cargo > 0 && measured.add(line.id)) {
+            if ((cargo > 0 || !line.fluid) && measured.add(line.id)) {
                 check.accept(
-                        "native-first-tick-rate-" + line.id,
-                        cargo == line.rate && sink(level, line) == 0);
+                        (line.fluid ? "native-first-tick-rate-" : "no-item-draw-without-sink-")
+                                + line.id,
+                        cargo == (line.fluid ? line.rate : 0) && sink(level, line) == 0);
             }
             all &= cargo == line.buffered();
         }

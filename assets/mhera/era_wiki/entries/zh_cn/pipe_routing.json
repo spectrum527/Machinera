@@ -1,0 +1,76 @@
+{
+  "id": "pipe_routing",
+  "category": "pipes_attachments",
+  "order": 45,
+  "title": "管道分拣与分流",
+  "summary": "用颜色区分货物去向，给备用路线装限制管，或用红石信号切换支路。",
+  "icon": "mhera:item_sorter_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "filter",
+    "染色",
+    "红石分流"
+  ],
+  "item_bindings": [
+    "mhera:restrictive_item_pipe_tiny",
+    "mhera:restrictive_item_pipe_small",
+    "mhera:restrictive_item_pipe_medium",
+    "mhera:restrictive_item_pipe_large",
+    "mhera:diversion_item_pipe_tiny",
+    "mhera:diversion_item_pipe_small",
+    "mhera:diversion_item_pipe_medium",
+    "mhera:diversion_item_pipe_large",
+    "mhera:item_sorter_tiny",
+    "mhera:item_sorter_small",
+    "mhera:item_sorter_medium",
+    "mhera:item_sorter_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "颜色与管道分拣器",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将管道分拣器装在入口。用抽吸嘴从箱子取货，或让机器把物品推入分拣器。空手右击打开面板，拿起样本后左击上排格子记录样本，右击清除。样本不会消耗。下排色块可用左右键切换颜色。规则从左到右匹配，重命名为 #c:ingots/tin 的样本可匹配对应标签。未匹配物品可留在原处，或使用分拣器本身的颜色。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_sorter_medium",
+          "title": "中型规格合成配方"
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "title": "限制物品管道",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "手持染料右击物品管设置颜色，湿海绵可清除。货物可经过无色管和同色管。限制管带黄色标记，管网优先选择经过限制管较少的路线。可将它装在备用箱前，等正常出口满载后再收货。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:restrictive_item_pipe_medium",
+          "title": "中型规格合成配方"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "title": "红石分流管道",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "空手右击分流管的连接臂或对应面，在始终连通、有信号时连通、无信号时连通之间切换。把两条支路设为相反条件即可用拉杆切换去向。三种管件都有四种口径，按钢管速度运输。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:diversion_item_pipe_medium",
+          "title": "中型规格合成配方"
+        }
+      ]
+    }
+  ]
+}

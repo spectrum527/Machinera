@@ -233,6 +233,8 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "bronze_fluid_pipe_tiny", "bronze_fluid_pipe_small", "bronze_fluid_pipe_medium", "bronze_fluid_pipe_large",
     "steel_item_pipe_tiny", "steel_item_pipe_small", "steel_item_pipe_medium", "steel_item_pipe_large",
     "steel_fluid_pipe_tiny", "steel_fluid_pipe_small", "steel_fluid_pipe_medium", "steel_fluid_pipe_large",
+    *(f"{device}_{size}" for device in ("restrictive_item_pipe", "diversion_item_pipe", "item_sorter")
+      for size in ("tiny", "small", "medium", "large")),
     # Chargepads
     "batbox_chargepad", "cesu_chargepad", "mfe_chargepad", "mfsu_chargepad",
     # Power, nuclear, transformers, teleporter & trading

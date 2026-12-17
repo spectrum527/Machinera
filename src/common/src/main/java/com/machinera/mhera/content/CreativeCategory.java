@@ -150,6 +150,9 @@ public enum CreativeCategory {
             bronze_item_pipe_tiny carbon_boat chunk_loader containment_box electric_boat
             fluid_distributor fluid_regulator mining_pipe pipe_extraction_nozzle pipe_injection_nozzle
             pump_cover_lv pump_cover_mv rubber_boat
+            restrictive_item_pipe_tiny restrictive_item_pipe_small restrictive_item_pipe_medium restrictive_item_pipe_large
+            diversion_item_pipe_tiny diversion_item_pipe_small diversion_item_pipe_medium diversion_item_pipe_large
+            item_sorter_tiny item_sorter_small item_sorter_medium item_sorter_large
             sorting_machine steel_fluid_pipe_large steel_fluid_pipe_medium steel_fluid_pipe_small
             steel_fluid_pipe_tiny steel_item_pipe_large steel_item_pipe_medium steel_item_pipe_small
             steel_item_pipe_tiny teleporter tool_box trade_o_mat weighted_fluid_distributor

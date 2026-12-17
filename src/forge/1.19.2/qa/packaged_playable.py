@@ -258,11 +258,13 @@ def setup_energy_devices(server):
 def setup_logistics(server):
     server.send(
         block(ITEM_SRC, "minecraft:chest"), block(ITEM_DEST, "minecraft:chest"),
-        block(ITEM_PIPE, "mhera:bronze_item_pipe_tiny[facing=east]"),
-        block("26 150 2", "mhera:bronze_item_pipe_small[facing=south]"),
+        block(ITEM_PIPE, "mhera:bronze_item_pipe_tiny"),
+        merge(ITEM_PIPE, "{nozzle_extraction:16}"),
+        block("26 150 2", "mhera:bronze_item_pipe_tiny"),
         f'item replace block {ITEM_SRC} container.0 with minecraft:diamond{{cargo_marker:9}} 12',
         block(ITEM_COLD_SRC, "minecraft:chest"),
-        block(ITEM_COLD_PIPE, "mhera:steel_item_pipe_small[facing=east]"),
+        block(ITEM_COLD_PIPE, "mhera:steel_item_pipe_small"),
+        merge(ITEM_COLD_PIPE, "{nozzle_extraction:16}"),
         f'item replace block {ITEM_COLD_SRC} container.0 with minecraft:diamond{{cargo_marker:42}} 10',
         block(WATER_SRC, "mhera:bronze_tank"), block(WATER_PIPE, "mhera:bronze_fluid_pipe_medium"),
         block(WATER_DEST, "mhera:iron_tank"),
@@ -273,9 +275,9 @@ def setup_logistics(server):
     )
     server.require("item_pipe_turn_preserved_tags",
                    f'if data block {ITEM_DEST} Items[{{id:"minecraft:diamond",Count:12b,tag:{{cargo_marker:9}}}}]')
-    server.require("blocked_steel_pipe_kept_four",
-                   f'if data block {ITEM_COLD_PIPE} {{mhera_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
-                   items(ITEM_COLD_SRC, "minecraft:diamond", 6))
+    server.require("blocked_steel_pipe_kept_stock_at_source",
+                   f"unless data block {ITEM_COLD_PIPE} mhera_cargo",
+                   items(ITEM_COLD_SRC, "minecraft:diamond", 10))
     server.require("lv_pumped_257_mb_to_steel_path", verify_water(WATER_DEST, 257),
                    f"unless data block {WATER_SRC} mhera_fluid", f"unless data block {WATER_PIPE} mhera_fluid")
     server.require("closed_pipe_retained_717_mb", verify_water(WATER_COLD_PIPE, 717),
@@ -284,9 +286,9 @@ def setup_logistics(server):
 
 def restart_logistics(server):
     server.require("saved_items_tags_pipe",
-                   f'if data block {ITEM_COLD_PIPE} {{mhera_cargo:{{id:"minecraft:diamond",Count:4b,tag:{{cargo_marker:42}}}}}}',
-                   f"if block {ITEM_COLD_PIPE} mhera:steel_item_pipe_small[facing=east]",
-                   items(ITEM_COLD_SRC, "minecraft:diamond", 6))
+                   f"unless data block {ITEM_COLD_PIPE} mhera_cargo",
+                   f"if block {ITEM_COLD_PIPE} mhera:steel_item_pipe_small",
+                   items(ITEM_COLD_SRC, "minecraft:diamond", 10))
     server.require("saved_fluid_covers_and_valve", verify_water(WATER_COLD_PIPE, 717),
                    f"if data block {WATER_COLD_PIPE} {{mhera_pump_lv:16,mhera_closed:32}}",
                    f"unless data block {WATER_COLD_DEST} mhera_fluid")

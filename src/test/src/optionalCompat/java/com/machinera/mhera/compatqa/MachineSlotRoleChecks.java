@@ -410,11 +410,9 @@ final class MachineSlotRoleChecks {
         menu.getSlot(0).set(stack("advanced_scanner", 1));
         menu.getSlot(1).set(new ItemStack(Items.DIAMOND_ORE));
         var pipe = source.east();
+        level.setBlockAndUpdate(pipe.north(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(
-                pipe,
-                CompatHost.block("bronze_item_pipe_small")
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+                pipe, CompatHost.block("bronze_item_pipe_small").defaultBlockState());
         var fitting = stack("pipe_extraction_nozzle", 1);
         player.setItemInHand(InteractionHand.MAIN_HAND, fitting);
         var contact = Vec3.atCenterOf(pipe).add(-.5, 0, 0);
@@ -429,17 +427,14 @@ final class MachineSlotRoleChecks {
                 ((TransportNode) level.getBlockEntity(pipe)).nozzle(Direction.WEST)
                         == TransportNode.Nozzle.EXTRACTION,
                 "fitting attached to the source");
-        tick(level, pipe);
-        var output = items(level, pipe, Direction.NORTH);
         require(
-                output.take(0, 4, false).isEmpty()
-                        && menu.getSlot(0).getItem().is(CompatHost.item("advanced_scanner"))
-                        && menu.getSlot(1).getItem().is(Items.DIAMOND_ORE),
-                "fitted extraction cannot move a scanner or mining filter");
+                items(level, source, Direction.EAST).take(0, 4, true).isEmpty()
+                        && items(level, source, Direction.EAST).take(1, 4, true).isEmpty(),
+                "Scanner and mining filter remain protected");
         menu.getSlot(4).set(new ItemStack(Items.RAW_IRON, 2));
         tick(level, pipe);
         require(
-                output.take(0, 4, false).is(Items.RAW_IRON)
+                ((TransportNode) level.getBlockEntity(pipe)).clientCargo().is(Items.RAW_IRON)
                         && menu.getSlot(4).getItem().isEmpty()
                         && menu.getSlot(0).getItem().is(CompatHost.item("advanced_scanner"))
                         && menu.getSlot(1).getItem().is(Items.DIAMOND_ORE),

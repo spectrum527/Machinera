@@ -225,7 +225,8 @@ public final class NativeGameplayFixture {
             if ("worldProgram".equals(phase)
                     || "worldDetails".equals(phase)
                     || "read".equals(phase)) server.tickRateManager().setTickRate(200F);
-            else if ("cableShock".equals(phase)
+            else if ("fluidContact".equals(phase)
+                    || "cableShock".equals(phase)
                     || "heldFluidCell".equals(phase)
                     || "windWrite".equals(phase)
                     || "windRead".equals(phase)) server.tickRateManager().setTickRate(20F);
@@ -481,7 +482,8 @@ public final class NativeGameplayFixture {
                         case "fluidContact" -> {
                             var level = server.overworld();
                             var origin = new BlockPos(18, 104, 18);
-                            if (!level.isPositionEntityTicking(origin)) yield false;
+                            // The entity ticket can become live before the new block tickers run.
+                            if (ticks < 40 || !level.isPositionEntityTicking(origin)) yield false;
                             if (fluidWorld == null) {
                                 fluidWorld =
                                         new FluidWorldChecks(
@@ -504,11 +506,15 @@ public final class NativeGameplayFixture {
                                         NativeGameplayFixture::item,
                                         NativeTransferAccess::itemFluidVolume,
                                         ModList.get().isLoaded("ecera"));
+                                if (ModList.get().isLoaded("ecera"))
+                                    PipeNetworkChecks.ecolera(level, this::check, false);
                                 fluidWorldAt = ticks;
                             }
                             if (ticks == fluidWorldAt + 5) fluidWorld.firstPulse();
                             if (ticks < fluidWorldAt + 17) yield false;
                             fluidWorld.verify();
+                            if (ModList.get().isLoaded("ecera"))
+                                PipeNetworkChecks.ecolera(level, this::check, true);
                             yield true;
                         }
                         case "heldFluidCell" -> {

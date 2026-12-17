@@ -95,15 +95,20 @@ final class NeoTransport {
         return level.getCapability(Capabilities.Item.BLOCK, pos, side) != null;
     }
 
-    static boolean canAcceptItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
+    static int predict(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            ItemStack stack,
+            java.util.List<ItemStack> reserved) {
         var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
-        if (handler == null || stack.isEmpty()) {
-            return false;
-        }
-        try (var transaction = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
+        if (handler == null) return 0;
+        try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
+            for (var inFlight : reserved)
+                ResourceHandlerUtil.insertStacking(
+                        handler, ItemResource.of(inFlight), inFlight.getCount(), tx);
             return ResourceHandlerUtil.insertStacking(
-                            handler, ItemResource.of(stack), 1, transaction)
-                    > 0;
+                    handler, ItemResource.of(stack), stack.getCount(), tx);
         }
     }
 
@@ -121,25 +126,30 @@ final class NeoTransport {
         }
     }
 
-    static ItemStack takeItem(ServerLevel level, BlockPos pos, Direction side, int amount) {
+    static int slots(ServerLevel level, BlockPos pos, Direction side) {
         var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
-        if (handler == null || amount <= 0) {
-            return ItemStack.EMPTY;
+        return handler == null ? 0 : handler.size();
+    }
+
+    static ItemStack pull(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            int slot,
+            int amount,
+            boolean simulate) {
+        var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+        if (handler == null || slot >= handler.size()) return ItemStack.EMPTY;
+        var resource = handler.getResource(slot);
+        if (resource.isEmpty()) return ItemStack.EMPTY;
+        try (var tx = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
+            int taken =
+                    handler.extract(
+                            slot, resource, Math.min(amount, resource.getMaxStackSize()), tx);
+            if (taken <= 0) return ItemStack.EMPTY;
+            if (!simulate) tx.commit();
+            return resource.toStack(taken);
         }
-        for (int slot = 0; slot < handler.size(); slot++) {
-            var resource = handler.getResource(slot);
-            if (resource.isEmpty()) continue;
-            int limit = Math.min(amount, resource.toStack(1).getMaxStackSize());
-            if (limit <= 0) continue;
-            try (var transaction = Transaction.openRoot()) {
-                int taken = handler.extract(slot, resource, limit, transaction);
-                if (taken > 0) {
-                    transaction.commit();
-                    return resource.toStack(taken);
-                }
-            }
-        }
-        return ItemStack.EMPTY;
     }
 
     static boolean hasFluidPort(ServerLevel level, BlockPos pos, Direction side) {
@@ -268,10 +278,14 @@ final class NeoTransport {
             }
             var stack = resource.toStack(Math.min(amount, node.spec.capacity()));
             long now = node.getLevel().getGameTime();
-            int inserted = node.insertItem(side, stack, true, now);
-            if (inserted > 0) {
-                node.journal.updateSnapshots(transaction);
-                return node.insertItem(side, stack, false, now);
+            if (node.getLevel() instanceof ServerLevel world) {
+                var plan = node.transit.preview(world, side, stack, now);
+                if (plan != null) {
+                    node.journal.updateSnapshots(transaction);
+                    stack.setCount(plan.amount());
+                    node.transit.dispatch(side, stack, plan, now);
+                    return plan.amount();
+                }
             }
             return 0;
         }

@@ -91,12 +91,26 @@ final class NeoTransport {
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side) != null;
     }
 
-    static boolean canAcceptItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
+    static int predict(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            ItemStack stack,
+            java.util.List<ItemStack> reserved) {
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
-        if (handler == null || stack.isEmpty()) {
-            return false;
-        }
-        return ItemHandlerHelper.insertItemStacked(handler, stack.copyWithCount(1), true).isEmpty();
+        if (handler == null) return 0;
+        if (reserved.isEmpty())
+            return stack.getCount()
+                    - ItemHandlerHelper.insertItemStacked(handler, stack.copy(), true).getCount();
+        return ItemCapacity.predict(
+                handler.getSlots(),
+                stack,
+                reserved,
+                handler::getStackInSlot,
+                (slot, offered) ->
+                        offered.getCount()
+                                - handler.insertItem(slot, offered.copy(), true).getCount(),
+                TransportPlatform::sameItem);
     }
 
     static int offerItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
@@ -108,17 +122,22 @@ final class NeoTransport {
                 - ItemHandlerHelper.insertItemStacked(handler, stack.copy(), false).getCount();
     }
 
-    static ItemStack takeItem(ServerLevel level, BlockPos pos, Direction side, int amount) {
+    static int slots(ServerLevel level, BlockPos pos, Direction side) {
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
-        if (handler != null) {
-            for (int slot = 0; slot < handler.getSlots(); slot++) {
-                var stack = handler.extractItem(slot, amount, false);
-                if (!stack.isEmpty()) {
-                    return stack;
-                }
-            }
-        }
-        return ItemStack.EMPTY;
+        return handler == null ? 0 : handler.getSlots();
+    }
+
+    static ItemStack pull(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            int slot,
+            int amount,
+            boolean simulate) {
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        return handler == null || slot >= handler.getSlots()
+                ? ItemStack.EMPTY
+                : handler.extractItem(slot, amount, simulate);
     }
 
     static boolean hasFluidPort(ServerLevel level, BlockPos pos, Direction side) {

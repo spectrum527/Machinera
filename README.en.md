@@ -62,7 +62,9 @@ The following filenames refer to local 4.0.0 builds. Pick the JAR for your Minec
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
-Fit an extraction or injection nozzle to any item or fluid pipe. Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. See [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md).
+Pipes carrying the same medium connect across materials when their diameters match. Ordinary faces accept and deliver cargo. Fit an extraction nozzle for active pickup or an injection nozzle for an output-only face. Use dyes, restrictive pipes, redstone diversion pipes and pipe sorters to route items.
+
+Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. See [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md).
 
 The One Probe, JEI / EMI, Jade / WTHIT, and Curios are optional. Information mods display a machine's stored FE and tank fluid levels. Curios adds a back slot so you can wear a battery pack or electric jetpack on your back and charge it by standing on a powered charge pad. See [Integration behavior and tests](spec/platform/optional-integrations.md).
 

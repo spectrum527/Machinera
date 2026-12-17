@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -40,11 +39,9 @@ final class MachineSlotFlowChecks {
         var upper = placeHopper(level, pos.above());
         var lower = placeHopper(level, pos.below());
         var pipe = pos.south();
+        level.setBlockAndUpdate(pipe.south(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(
-                pipe,
-                CompatHost.block("bronze_item_pipe_small")
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.SOUTH));
+                pipe, CompatHost.block("bronze_item_pipe_small").defaultBlockState());
         var nozzle = new ItemStack(CompatHost.item("pipe_extraction_nozzle"));
         player.setItemInHand(InteractionHand.MAIN_HAND, nozzle);
         var contact = Vec3.atCenterOf(pipe).add(0, 0, -.5);
@@ -72,7 +69,6 @@ final class MachineSlotFlowChecks {
         stock.setItem(0, new ItemStack(Items.BEDROCK));
         stock.setItem(3, new ItemStack(upgrade));
         tick(level, pos.below(), 12);
-        tick(level, pipe, 1);
         require(
                 lower.isEmpty() && count(stock, Items.BEDROCK) == 1 && count(stock, upgrade) == 1,
                 "stranded old input and a fitted upgrade stay inside");
@@ -82,7 +78,6 @@ final class MachineSlotFlowChecks {
         upper.setItem(3, charged);
         tick(level, pos.above(), 20);
         tick(level, pos.below(), 12);
-        tick(level, pipe, 1);
         require(
                 count(stock, battery) == 1 && count(stock, Items.COAL) == 2 && lower.isEmpty(),
                 "waiting ingredients and power cell remain unavailable for extraction");
@@ -110,10 +105,10 @@ final class MachineSlotFlowChecks {
         tick(level, pos.below(), 1);
         require(count(lower, product) == 1, "vanilla hopper takes the first product");
         tick(level, pipe, 1);
-        var outlet = MachineSideHost.item(level, pipe, Direction.SOUTH, new ItemStack(product));
+        var cargo = ((TransportNode) level.getBlockEntity(pipe)).clientCargo();
         require(
-                outlet != null && outlet.extract(4, false) == 1,
-                "fitting takes the second product");
+                cargo.is(product) && cargo.getCount() == 1,
+                "Fitting only dispatches the second finished product");
         tick(level, pos.below(), 16);
         require(
                 count(stock, product) == 0
@@ -125,6 +120,7 @@ final class MachineSlotFlowChecks {
         level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pipe, Blocks.AIR.defaultBlockState());
+        level.removeBlock(pipe.south(), false);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
     }
 

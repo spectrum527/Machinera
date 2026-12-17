@@ -92,8 +92,9 @@ def bottled_plant(server):
         block(BOTTLER, "mhera:fluid_bottler"),
         block(INPUT_BARREL, "minecraft:barrel"),
         block(OUTPUT_BARREL, "minecraft:barrel"),
-        *(block(f"{x} 158 320", "mhera:bronze_item_pipe_small[facing=east]")
+        *(block(f"{x} 158 320", "mhera:bronze_item_pipe_small")
           for x in (317, 318, 319, 321, 322)),
+        merge("317 158 320", "{nozzle_extraction:16}"), merge("321 158 320", "{nozzle_extraction:16}"),
         block(GENERATOR, "mhera:generator"),
         block("320 158 316", "mhera:insulated_copper_cable"),
         block(STORAGE, "mhera:batbox[facing=south]"),

@@ -29,10 +29,11 @@ abstract class TransportSaveBase extends BlockEntity {
                 protected TransferState createSnapshot() {
                     var node = (TransportNode) TransportSaveBase.this;
                     return new TransferState(
+                            node.transit == null ? null : node.transit.snapshot(),
+                            node.lastFluidInput,
                             node.cargo.copy(),
                             node.liquid,
                             node.amount,
-                            node.receivedItemAt,
                             node.cargoFrom,
                             node.cargoTo,
                             node.externalIntakeFace,
@@ -48,10 +49,11 @@ abstract class TransportSaveBase extends BlockEntity {
                 @Override
                 protected void revertToSnapshot(TransferState snapshot) {
                     var node = (TransportNode) TransportSaveBase.this;
+                    if (node.transit != null) node.transit.restore(snapshot.transit());
+                    node.lastFluidInput = snapshot.lastFluidInput();
                     node.cargo = snapshot.cargo();
                     node.liquid = snapshot.fluid();
                     node.amount = snapshot.amount();
-                    node.receivedItemAt = snapshot.receivedAt();
                     node.cargoFrom = snapshot.cargoFrom();
                     node.cargoTo = snapshot.cargoTo();
                     node.externalIntakeFace = snapshot.externalIntakeFace();
@@ -95,15 +97,25 @@ abstract class TransportSaveBase extends BlockEntity {
             tag.putInt("cargo_to", encodeDirection(node.cargoTo));
             tag.putInt("cargo_seq", node.cargoSeq);
             tag.putBoolean("cargo_stalled", node.cargoStalled);
-        } else if (node.spec.kind() != Kind.ITEM_PIPE && node.liquid != null && node.amount > 0) {
+        } else if (node.visualFluid() != null) {
             FluidStack.OPTIONAL_CODEC
-                    .encodeStart(ops, TransportPlatform.fluid(node))
+                    .encodeStart(ops, node.visualFluid().stack(Math.max(1, node.amount)))
                     .result()
                     .ifPresent(encoded -> tag.put("fluid", encoded));
             if (node.spec.kind() == Kind.FLUID_PIPE) {
                 tag.putInt("flow_mask", node.fluidFlowMask);
             }
         }
+        if (node.liquid == null && node.visualFluid() != null) tag.putBoolean("flow_only", true);
+        PipeData.write(
+                node,
+                true,
+                tag::putInt,
+                (key, item) ->
+                        ItemStack.OPTIONAL_CODEC
+                                .encodeStart(ops, item)
+                                .result()
+                                .ifPresent(encoded -> tag.put(key, encoded)));
         return tag;
     }
 
@@ -123,6 +135,16 @@ abstract class TransportSaveBase extends BlockEntity {
                 syncedFluid.isEmpty() ? null : new FluidKey(syncedFluid),
                 syncedFluid.getAmount(),
                 input.getIntOr("flow_mask", 0) & PipeVisuals.FLOW_MASK_ALL);
+        if (input.getBooleanOr("flow_only", false)) {
+            node.lastTrackedFluid = node.liquid;
+            node.liquid = null;
+            node.amount = 0;
+        }
+        PipeData.read(
+                node,
+                true,
+                key -> input.getIntOr(key, 0),
+                key -> input.read(key, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
     }
 
     private static int encodeDirection(Direction direction) {
@@ -157,6 +179,11 @@ abstract class TransportSaveBase extends BlockEntity {
         if (node.spec.kind() == Kind.ITEM_PIPE && node.externalIntakeFace != null) {
             output.putInt("external_intake", encodeDirection(node.externalIntakeFace));
         }
+        PipeData.write(
+                node,
+                false,
+                output::putInt,
+                (key, item) -> output.store(key, ItemStack.OPTIONAL_CODEC, item));
     }
 
     @Override
@@ -180,6 +207,11 @@ abstract class TransportSaveBase extends BlockEntity {
                 tank.spec.kind() == Kind.ITEM_PIPE
                         ? decodeDirection(input.getIntOr("external_intake", -1))
                         : null;
+        PipeData.read(
+                tank,
+                false,
+                key -> input.getIntOr(key, 0),
+                key -> input.read(key, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
     }
 
     @Override
@@ -218,10 +250,11 @@ abstract class TransportSaveBase extends BlockEntity {
     }
 
     record TransferState(
+            ItemTransit.Snapshot transit,
+            long lastFluidInput,
             ItemStack cargo,
             FluidKey fluid,
             int amount,
-            long receivedAt,
             Direction cargoFrom,
             Direction cargoTo,
             Direction externalIntakeFace,

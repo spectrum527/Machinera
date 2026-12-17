@@ -54,11 +54,8 @@ public final class WrenchLootChecks {
         String tankPath = "bronze_tank";
         String wire = "insulated_copper_cable";
         String foamed = "insulated_copper_foam_cable";
-        level.setBlockAndUpdate(
-                itemPipe,
-                blocks.apply(itemPath)
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        level.setBlockAndUpdate(itemPipe.east(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(itemPipe, blocks.apply(itemPath).defaultBlockState());
         level.setBlockAndUpdate(fluidPipe, blocks.apply(fluidPath).defaultBlockState());
         level.setBlockAndUpdate(tank, blocks.apply(tankPath).defaultBlockState());
         level.setBlockAndUpdate(
@@ -89,6 +86,7 @@ public final class WrenchLootChecks {
         var tool = new ItemStack(items.apply("wrench"));
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         remove(level, player, itemPipe, tool, itemPath, Direction.NORTH, 5, check);
+        level.removeBlock(itemPipe.east(), false);
         remove(level, player, fluidPipe, tool, fluidPath, Direction.NORTH, 5, check);
         remove(level, player, tank, tool, tankPath, Direction.NORTH, 1, check);
         remove(level, player, cable, tool, wire, Direction.UP, 1, check);

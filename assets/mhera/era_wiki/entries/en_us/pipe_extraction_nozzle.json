@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 50,
   "title": "Pipe extraction nozzle",
-  "summary": "Unpowered fitting for both item and fluid pipes that pulls items or fluids from adjacent containers at the pipe's full rate.",
+  "summary": "Draws items or fluids from the adjacent inventory without using power.",
   "icon": "mhera:pipe_extraction_nozzle",
   "tags": [
     "logistics",
@@ -35,15 +35,15 @@
           "rows": [
             [
               "Compatible pipes",
-              "All Bronze and Steel Item Pipes and Fluid Pipes"
+              "Item or fluid pipe faces next to a machine or container"
             ],
             [
               "Extraction rate",
-              "Full native rate of the pipe (1, 4, 16, or 64 items, or 20 to 480 mB/t)"
+              "Nozzles on one segment share its rate. Items need an available destination before extraction. Fluid may enter the local buffer first."
             ],
             [
               "Backflow protection",
-              "Blocks outbound delivery on that face and stops Pulling Upgrades on the adjacent machine from pulling back out"
+              "Blocks normal reverse transfers. A failed shipment can return to the original face if the source accepts it."
             ],
             [
               "Removal tool",

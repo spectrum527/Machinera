@@ -24,6 +24,14 @@ public final class TankMenus {
                                     (id, inv) -> new TankMenu(id, inv, null, true),
                                     net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
 
+    static final Supplier<MenuType<PipeSorterMenu>> SORTER =
+            TYPES.register(
+                    "item_sorter",
+                    () ->
+                            new MenuType<>(
+                                    (id, inv) -> new PipeSorterMenu(id, inv, null),
+                                    net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+
     private TankMenus() {}
 
     static void install(IEventBus bus) {
@@ -32,6 +40,8 @@ public final class TankMenus {
 
     /** Register the physical tank interface during client initialization. */
     public static void clients(IEventBus bus) {
+        com.machinera.mhera.client.ClientServices.registerMenuScreen(
+                bus, SORTER, PipeSorterScreen::new);
         com.machinera.mhera.client.ClientServices.registerMenuScreen(bus, TYPE, TankScreen::new);
         com.machinera.mhera.client.ClientServices.registerMenuScreen(bus, UTILITY, TankScreen::new);
     }

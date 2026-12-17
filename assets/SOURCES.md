@@ -2148,6 +2148,7 @@
 | `assets/mhera/era_wiki/entries/en_us/steel_cutting_blade.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/steel_fluid_pipes.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/steel_ingot.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
+| `assets/mhera/era_wiki/entries/en_us/pipe_routing.json` | new | Machinera 项目 | LGPL-3.0-only | 管道分拣与分流百科词条 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/en_us/steel_item_pipes.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/steel_rotor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/steel_storage_box.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2469,6 +2470,7 @@
 | `assets/mhera/era_wiki/entries/zh_cn/steel_cutting_blade.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/steel_fluid_pipes.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/steel_ingot.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
+| `assets/mhera/era_wiki/entries/zh_cn/pipe_routing.json` | new | Machinera 项目 | LGPL-3.0-only | 管道分拣与分流百科词条 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/zh_cn/steel_item_pipes.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/steel_rotor.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/steel_storage_box.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |

@@ -87,7 +87,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the pipe's own transfer rate, fitting one onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, which exceeds the 128 mB/t limit of the Pump Attachment (128 mB/t). Steel fluid pipes also connect directly to bronze fluid pipes, toggle side valves with a Wrench, and can be waterlogged."
+          "text": "Because a §<item;mhera:pipe_extraction_nozzle> uses the pipe's own transfer rate, fitting one onto a Medium or Large Steel Fluid Pipe extracts up to 240 mB/t or 480 mB/t, which exceeds the 128 mB/t limit of the Pump Attachment (128 mB/t). Steel fluid pipes also connect directly to bronze fluid pipes of the same diameter, toggle side valves with a Wrench, and can be waterlogged."
+        },
+        {
+          "type": "paragraph",
+          "text": "Only fluid pipes of the same diameter connect directly. Place a tank between different sizes and fit a §<item;mhera:pipe_extraction_nozzle> to the downstream pipe facing the tank."
         }
       ]
     }

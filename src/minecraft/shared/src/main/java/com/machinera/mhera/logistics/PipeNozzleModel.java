@@ -12,6 +12,28 @@ import net.minecraft.core.Direction;
 
 /** Shared socket mesh. Its mouth normal is local +Z and its marker follows the flow. */
 final class PipeNozzleModel {
+    final ModelPart trim = makeTrim();
+
+    private static ModelPart makeTrim() {
+        var mesh = new MeshDefinition();
+        var pieces = CubeListBuilder.create().texOffs(0, 0);
+        // Four narrow corner rails leave a window for cargo on every axis.
+        for (int x : new int[] {-8, 6})
+            for (int z : new int[] {-8, 6}) {
+                pieces.addBox(x, -8, z, 2, 16, 2);
+                pieces.addBox(-8, x, z, 16, 2, 2);
+                pieces.addBox(x, z, -8, 2, 2, 16);
+            }
+        mesh.getRoot().addOrReplaceChild("trim", pieces, PartPose.ZERO);
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot().getChild("trim");
+    }
+
+    static void trimPose(PoseStack pose, int size) {
+        float scale = (4.14F + 2 * size) / 16F;
+        pose.translate(.5, .5, .5);
+        pose.scale(scale, scale, scale);
+    }
+
     private final ModelPart extraction = bake(true);
     private final ModelPart injection = bake(false);
 
@@ -20,7 +42,7 @@ final class PipeNozzleModel {
     }
 
     static boolean steel(TransportSpec pipe) {
-        return pipe.path().startsWith("steel_");
+        return !pipe.path().startsWith("bronze_");
     }
 
     static void position(PoseStack pose, int size, Direction face, boolean connected) {
@@ -42,7 +64,10 @@ final class PipeNozzleModel {
         var socket =
                 CubeListBuilder.create()
                         .texOffs(0, 0)
-                        .addBox(-7, -7, -5, 14, 14, 4)
+                        .addBox(-7, -7, -5, 1.25F, 1.25F, 4)
+                        .addBox(5.75F, -7, -5, 1.25F, 1.25F, 4)
+                        .addBox(-7, 5.75F, -5, 1.25F, 1.25F, 4)
+                        .addBox(5.75F, 5.75F, -5, 1.25F, 1.25F, 4)
                         .texOffs(0, 24)
                         .addBox(-7.5F, -7.5F, -1.15F, 15, 1.75F, 1.15F)
                         .texOffs(0, 24)

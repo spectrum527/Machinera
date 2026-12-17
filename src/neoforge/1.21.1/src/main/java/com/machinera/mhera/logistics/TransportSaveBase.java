@@ -38,12 +38,20 @@ abstract class TransportSaveBase extends BlockEntity {
             tag.putByte("cargo_to", encodeDirection(node.cargoTo));
             tag.putInt("cargo_seq", node.cargoSeq);
             tag.putBoolean("cargo_stalled", node.cargoStalled);
-        } else if (node.spec.kind() != Kind.ITEM_PIPE && node.liquid != null && node.amount > 0) {
-            tag.put("fluid", TransportPlatform.fluid(node).saveOptional(registries));
+        } else if (node.visualFluid() != null) {
+            tag.put(
+                    "fluid",
+                    node.visualFluid().stack(Math.max(1, node.amount)).saveOptional(registries));
             if (node.spec.kind() == Kind.FLUID_PIPE) {
                 tag.putShort("flow_mask", (short) node.fluidFlowMask);
             }
         }
+        if (node.liquid == null && node.visualFluid() != null) tag.putBoolean("flow_only", true);
+        PipeData.write(
+                node,
+                true,
+                tag::putInt,
+                (key, item) -> tag.put(key, item.saveOptional(registries)));
         return tag;
     }
 
@@ -73,6 +81,16 @@ abstract class TransportSaveBase extends BlockEntity {
                 syncedFluid.isEmpty() ? null : new FluidKey(syncedFluid),
                 syncedFluid.getAmount(),
                 flowMask);
+        if (tag.getBoolean("flow_only")) {
+            node.lastTrackedFluid = node.liquid;
+            node.liquid = null;
+            node.amount = 0;
+        }
+        PipeData.read(
+                node,
+                true,
+                tag::getInt,
+                key -> ItemStack.parseOptional(registries, tag.getCompound(key)));
     }
 
     private static byte encodeDirection(Direction direction) {
@@ -110,6 +128,11 @@ abstract class TransportSaveBase extends BlockEntity {
         if (node.spec.kind() == Kind.ITEM_PIPE && node.externalIntakeFace != null) {
             tag.putByte("external_intake", encodeDirection(node.externalIntakeFace));
         }
+        PipeData.write(
+                node,
+                false,
+                tag::putInt,
+                (key, item) -> tag.put(key, item.saveOptional(registries)));
     }
 
     @Override
@@ -131,6 +154,11 @@ abstract class TransportSaveBase extends BlockEntity {
                 tank.spec.kind() == Kind.ITEM_PIPE && tag.contains("external_intake")
                         ? decodeDirection(tag.getByte("external_intake"))
                         : null;
+        PipeData.read(
+                tank,
+                false,
+                tag::getInt,
+                key -> ItemStack.parseOptional(registries, tag.getCompound(key)));
     }
 
     @Override

@@ -27,19 +27,17 @@ class PipeWaterlogContractTest {
                 TransportSpec.DEVICES.values().stream()
                         .filter(spec -> spec.kind() == Kind.TANK)
                         .count();
-        assertEquals(16, pipes);
+        assertEquals(28, pipes);
+        for (var spec : TransportSpec.DEVICES.values()) {
+            if (spec.kind() != Kind.TANK) assertTrue(spec.size() >= 0 && spec.size() <= 3);
+        }
         assertEquals(5, tanks);
 
         var loader = PipeWaterlogContractTest.class.getClassLoader();
         Class<?> pipeClass =
                 Class.forName("com.machinera.mhera.logistics.TransportBlock$Pipe", false, loader);
-        Class<?> itemPipeClass =
-                Class.forName(
-                        "com.machinera.mhera.logistics.TransportBlock$ItemPipe", false, loader);
-
         assertFalse(SimpleWaterloggedBlock.class.isAssignableFrom(TransportBlock.class));
         assertTrue(SimpleWaterloggedBlock.class.isAssignableFrom(pipeClass));
-        assertTrue(SimpleWaterloggedBlock.class.isAssignableFrom(itemPipeClass));
 
         assertNotNull(
                 pipeClass.getDeclaredMethod(

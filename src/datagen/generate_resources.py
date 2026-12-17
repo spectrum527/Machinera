@@ -328,8 +328,11 @@ if args.logistics:
             tex(f'blocks/{name}_cap')))
         blockstate(name, {'variants':{'':{'model':mod('block/' + name)}}})
         block_item(name)
-    # All 16 pipe IDs use transparent cutout models with culled internal junction faces and
-    # distinct material edges + kind accents (amber rails for item pipes, aqua rings for fluid pipes).
+    # Special steel fittings share the same bore and arms, with distinct raised corner bands.
+    devices = {'restrictive_item_pipe': ('yellow', 'minecraft:iron_bars'),
+               'diversion_item_pipe': ('red', 'minecraft:repeater'),
+               'item_sorter': ('cyan', 'mhera:circuit')}
+    special_pipes = {}
     opposite_face = {'north':'south', 'south':'north', 'west':'east', 'east':'west', 'down':'up', 'up':'down'}
     for material in ('bronze','steel'):
         for kind in ('item','fluid'):
@@ -339,8 +342,6 @@ if args.logistics:
                 'arm': tex(f'blocks/transport/{material}/{kind}_pipe_arm'),
                 'end': tex(f'blocks/transport/{material}/{kind}_pipe_end'),
             }
-            if kind == 'item':
-                textures['outlet'] = tex(f'blocks/transport/{material}/item_pipe_outlet')
             for size, lo in [('tiny',6),('small',5),('medium',4),('large',3)]:
                 hi = 16 - lo
                 stem = f'transport/{material}_{kind}_{size}'
@@ -386,21 +387,6 @@ if args.logistics:
                         'textures': textures,
                         'elements': [arm_element(direction, start, end)],
                     })
-                if kind == 'item':
-                    outlet_faces = {
-                        face: {'texture': '#outlet', 'uv': [0, 0, 16, 16]}
-                        for face in ('down','up','north','south','west','east')
-                    }
-                    block_model(f'{stem}_outlet', {
-                        'parent': 'minecraft:block/block',
-                        'render_type': 'minecraft:cutout',
-                        'textures': textures,
-                        'elements': [{
-                            'from': [lo - .15, lo - .15, lo - .4],
-                            'to': [hi + .15, hi + .15, lo + .1],
-                            'faces': outlet_faces,
-                        }],
-                    })
                 inv_elements = [
                     {
                         'from': [lo, lo, lo], 'to': [hi, hi, hi],
@@ -423,15 +409,38 @@ if args.logistics:
                 for direction in directions:
                     parts.append({'when': {direction: 'false'}, 'apply': {'model': mod(f'block/{stem}_core_{direction}')}})
                     parts.append({'when': {direction: 'true'}, 'apply': {'model': mod(f'block/{stem}_{direction}')}})
-                if kind == 'item':
-                    for facing, degrees in rotations.items():
-                        model = {'model': mod(f'block/{stem}_outlet')}
-                        if degrees: model['y'] = degrees
-                        parts.append({'when': {'facing': facing}, 'apply': model})
-                    for facing, degrees in [('up', 270), ('down', 90)]:
-                        parts.append({'when': {'facing': facing}, 'apply': {'model': mod(f'block/{stem}_outlet'), 'x': degrees}})
                 blockstate(name, {'multipart': parts})
                 block_item(name, f'{stem}_inventory')
+                if material == 'steel' and kind == 'item':
+                    for device, (accent, component) in devices.items():
+                        variant = f'{device}_{size}'
+                        special_pipes[variant] = [mod(name), component]
+                        marks = []
+                        def band(start, end, texture):
+                            marks.append({'from':start, 'to':end, 'faces':{
+                                face:{'texture':texture,'uv':[0,0,16,16]} for face in directions}})
+                        # One amber stop band, two red bands, or a cyan selector with a dark inset.
+                        outer = lo - .32
+                        for axis in range(3):
+                            offsets = [-1.2, .45] if device == 'diversion_item_pipe' else [-.65]
+                            for offset in offsets:
+                                for corner in (outer, 16-outer-.72):
+                                    start = [outer, outer, outer]
+                                    end = [16-outer, 16-outer, 16-outer]
+                                    start[axis], end[axis] = 8+offset, 8+offset+(.75 if len(offsets)>1 else 1.3)
+                                    start[(axis+1)%3], end[(axis+1)%3] = corner, corner+.72
+                                    band(start, end, '#accent')
+                        if device == 'item_sorter':
+                            band([lo-.45,hi-.25,lo-.45],[hi+.45,hi+.55,hi+.45],'#panel')
+                            for j, key in enumerate(('#accent','#lamp','#accent')):
+                                band([6.35+j*1.25,hi+.55,7.35],[7.15+j*1.25,hi+.68,8.65],key)
+                        variant_tex = dict(textures, accent=f'minecraft:block/{accent}_concrete',
+                                           panel='minecraft:block/black_concrete',lamp='minecraft:block/lime_concrete')
+                        base = {'parent':'minecraft:block/block','render_type':'minecraft:cutout','textures':variant_tex}
+                        block_model(variant, dict(base, elements=marks))
+                        block_model(variant+'_inventory', dict(base, elements=inv_elements+marks))
+                        blockstate(variant, {'multipart':parts+[{'apply':{'model':mod('block/'+variant)}}]})
+                        block_item(variant, variant+'_inventory')
 
 # All recipe declarations use the same layouts as the observed 39-item slice.
 # Tool remainder is implemented by the native item classes on each platform.
@@ -483,6 +492,8 @@ if args.logistics:
             pattern=['PPP','   ','PPP'] if size in ('tiny','medium') else ['P P','P P','P P']
             R[fluid]=(pattern,{'P':component},count)
             shapeless[item]=([mod(fluid),'minecraft:hopper'],1)
+    for variant, ingredients in special_pipes.items():
+        shapeless[variant] = (ingredients, 1)
     # Bronze is confirmed by the live recipe book; steel requires a separate
     # production route and must not acquire an invented hammer shortcut.
     shapeless['bronze_plate']=(['mhera:bronze_ingot','mhera:forge_hammer'],1)
@@ -602,6 +613,8 @@ if extended_energy:
     for name,_,_,_,_ in cables[4:]:
         self_drop(name)
 if args.logistics:
+    for name in special_pipes:
+        self_drop(name)
     for name in ('bronze_tank','iron_tank','steel_tank','iridium_tank'):
         self_drop(name)
     for material in ('bronze','steel'):
@@ -633,6 +646,7 @@ pickaxe = ['tin_ore','deepslate_tin_ore','machine','iron_furnace','generator','b
 if extended_energy:
     pickaxe += ['cesu','mfe','mfsu'] + [name for name,_,_,_,_ in cables[4:]]
 if args.logistics:
+    pickaxe.extend(special_pipes)
     pickaxe += ['bronze_tank','iron_tank','steel_tank','iridium_tank']
     pickaxe += [f'{material}_{kind}_pipe_{size}' for material in ('bronze','steel')
                 for kind in ('item','fluid') for size in ('tiny','small','medium','large')]
