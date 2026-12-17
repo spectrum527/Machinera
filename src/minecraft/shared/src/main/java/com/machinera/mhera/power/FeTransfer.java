@@ -1,7 +1,9 @@
 package com.machinera.mhera.power;
 
 import com.machinera.mhera.access.MachineAccess;
+import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.platform.CapabilityFacade.Face;
+import com.machinera.mhera.world.MachineAutomation;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.*;
 import net.minecraft.core.Direction;
@@ -128,6 +130,15 @@ public final class FeTransfer {
         return (input ? ports.inputs() : ports.outputs()).contains(Face.valueOf(side.name()));
     }
 
+    // A multiblock shares one balance and aggregate allowance. Each physical face still
+    // has its own allowance, including parallel faces pointing in the same direction.
+    private static long[] faceUsage(
+            Ledger ledger, WorldPowerPort port, WorldPowerPort owner, Budget shared) {
+        return port == owner
+                ? shared.faces
+                : ledger.budgets.computeIfAbsent(port, key -> new Budget()).faces;
+    }
+
     static long limit(
             Ledger ledger, WorldPowerPort port, Direction side, boolean input, long request) {
         if (request <= 0 || port.isRemoved() || (side != null && !allowed(port, side, input)))
@@ -136,12 +147,10 @@ public final class FeTransfer {
         if (owner == null || owner.isRemoved()) return 0;
         var b = ledger.budgets.computeIfAbsent(owner, k -> new Budget());
         long room = input ? owner.maxReceive() - b.input : owner.maxExtract() - b.output;
-        if (side != null)
-            room =
-                    Math.min(
-                            room,
-                            port.faceLimit(side, input)
-                                    - b.faces[side.ordinal() + (input ? 0 : 6)]);
+        if (side != null) {
+            long used = faceUsage(ledger, port, owner, b)[side.ordinal() + (input ? 0 : 6)];
+            room = Math.min(room, port.faceLimit(side, input) - used);
+        }
         if (room <= 0) return 0;
         long pending = input ? b.pendingIn : b.pendingOut;
         long query = Math.min(request, room);
@@ -184,7 +193,8 @@ public final class FeTransfer {
             throw new IllegalStateException("Invalid FE response at " + owner.getBlockPos());
         if (input) b.input += actual;
         else b.output += actual;
-        if (side != null) b.faces[side.ordinal() + (input ? 0 : 6)] += actual;
+        if (side != null)
+            faceUsage(ledger, port, owner, b)[side.ordinal() + (input ? 0 : 6)] += actual;
         return actual;
     }
 
@@ -209,6 +219,55 @@ public final class FeTransfer {
         return stored;
     }
 
+    /** Charges a cell from a storage unit or a player standing on its charge pad. */
+    public static long charge(BlockEntity machine, ItemStack stack, PowerGrid.Storage storage) {
+        return storageItem(machine, stack, storage, false);
+    }
+
+    /** Discharges a cell into a storage unit, observing the shared per-tick input allowance. */
+    public static long discharge(BlockEntity machine, ItemStack stack, PowerGrid.Storage storage) {
+        return storageItem(machine, stack, storage, true);
+    }
+
+    // A compatible cell can use the UHV unit's stored reserve at its own rate. Count this
+    // against the same ledger as ordinary items and cables so the allowances never add up.
+    private static long storageItem(
+            BlockEntity machine, ItemStack stack, PowerGrid.Storage spec, boolean input) {
+        if (stack.isEmpty()) return 0;
+        long rate = spec.itemRate(MachineAutomation.id(stack));
+        if (rate == spec.rate())
+            return input ? discharge(machine, stack, rate) : charge(machine, stack, rate);
+        if (stack.getCount() != 1
+                || machine.isRemoved()
+                || !(machine instanceof WorldPowerPort port)
+                || !(machine instanceof WorldPowerStorage storage)
+                || !(machine.getLevel() instanceof ServerLevel level)) return 0;
+        var ledger = ledger(level);
+        if (ledger.busy || !ledger.changes.isEmpty()) return 0;
+        ledger.busy = true;
+        try {
+            // Redstone can suppress output. Never forward FE which arrived this tick.
+            if (!input && port.offer() < 1) return 0;
+            var budget = ledger.budgets.computeIfAbsent(port.energyOwner(), k -> new Budget());
+            long room =
+                    input ? port.feCapacity() - port.feStored() : port.feStored() - budget.input;
+            long limit = Math.min(room, rate - (input ? budget.input : budget.output));
+            if (limit <= 0) return 0;
+            long before = FeItems.stored(stack);
+            long moved = input ? FeItems.discharge(stack, limit) : FeItems.charge(stack, limit);
+            if (moved == 0) return 0;
+            if (!storage.exchangeStoredEnergy(Math.toIntExact(input ? moved : -moved), false)) {
+                EuItems.restoreEnergy(stack, before);
+                return 0;
+            }
+            if (input) budget.input += moved;
+            else budget.output += moved;
+            return moved;
+        } finally {
+            ledger.busy = false;
+        }
+    }
+
     /** Supplies a machine from its discharge slot using the same input budget as external FE. */
     public static long discharge(BlockEntity machine, ItemStack stack, long limit) {
         if (!(machine instanceof WorldPowerPort port)
@@ -218,9 +277,7 @@ public final class FeTransfer {
         if (ledger.busy || !ledger.changes.isEmpty()) return 0;
         ledger.busy = true;
         try {
-            if (limit > 0
-                    && com.machinera.mhera.world.MachineAutomation.id(stack)
-                            .equals("mhera:single_use_battery"))
+            if (limit > 0 && MachineAutomation.id(stack).equals("mhera:single_use_battery"))
                 return consumeCell(ledger, port, stack);
             long requested = limit(ledger, port, null, true, limit);
             if (requested <= 0) return 0;

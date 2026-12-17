@@ -1,0 +1,86 @@
+{
+  "id": "uhv_storage",
+  "category": "energy_storage",
+  "order": 41,
+  "title": "特高压储电箱",
+  "summary": "容量 640,000,000 FE，电网输入与输出上限均为 32,768 FE/t，可为三元锂电池快速充放电。",
+  "icon": "mhera:uhv_storage",
+  "tags": [
+    "uhv_storage",
+    "storage",
+    "lithium",
+    "特高压储电箱",
+    "特高压"
+  ],
+  "item_bindings": [
+    "mhera:uhv_storage"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "储能与接线",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "带有圆点标记的一面是输出面，可用§<link;mhera:wrench#overview;扳手>旋转朝向。其余五个面均为输入面，共享整机 32,768 FE/t 的总输入上限，可直接连接任意 FE 电源。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值"
+          ],
+          "rows": [
+            [
+              "储电容量",
+              "640,000,000 FE"
+            ],
+            [
+              "电网输入 / 输出上限",
+              "32,768 / 32,768 FE/t"
+            ],
+            [
+              "三元锂电池充放电上限",
+              "131,072 FE/t"
+            ],
+            [
+              "从电网充满耗时",
+              "19,532 刻"
+            ],
+            [
+              "拆除保留电量",
+              "默认 80%，向下取整"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "把§<link;mhera:ternary_lithium_battery#overview;三元锂电池>放入充电槽或放电槽，即可与设备直接交换电量。满速充满或放空一枚约需 61 秒。快充需要设备有足够存电，快放需要留出足够容量。"
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成与红石控制",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:uhv_storage",
+          "title": "合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "由§<link;mhera:mfsu#overview;超高压储电箱>、两枚§<link;mhera:lithium_iron_phosphate_battery#overview;磷酸铁锂电池>和两枚§<link;mhera:ternary_lithium_battery#overview;三元锂电池>等材料合成。"
+        },
+        {
+          "type": "paragraph",
+          "text": "红石比较器会按当前储电比例输出 0 至 15 级信号，机器内置的红石模式则根据额定输出量判定满电与空电余量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "七种红石模式的切换规则与§<link;mhera:batbox#overview;低压储电箱>一致，判定阈值按本机额定输出换算，1 刻为 32,768 FE，20 刻为 655,360 FE。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "hydrolysate",
+  "category": "fluids_cells",
+  "order": 214,
+  "title": "Sugar Hydrolysate",
+  "summary": "Acid treatment converts plant balls into a feedstock for biomass or ethanol.",
+  "icon": "mhera:hydrolysate_cell",
+  "tags": [
+    "Sugar Hydrolysate"
+  ],
+  "item_bindings": [
+    "mhera:hydrolysate",
+    "mhera:hydrolysate_bucket",
+    "mhera:hydrolysate_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On low heat, process two plant balls with 100 mB of §<link;mhera:sulfuric_acid#overview;sulfuric acid> and 1,000 mB of water for 1,000 mB of sugar hydrolysate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Combine 500 mB of hydrolysate with the same volume of water for 1,000 mB of biomass. Alternatively, ferment 1,000 mB of hydrolysate into 500 mB of §<link;mhera:ethanol#overview;ethanol>."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Ecolera installed, hydrolysate can produce culture medium. Adding 150 mB of medium to a bucket of hydrolysate raises the ethanol yield to 550 mB."
+        }
+      ]
+    }
+  ]
+}

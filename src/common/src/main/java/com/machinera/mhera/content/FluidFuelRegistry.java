@@ -96,6 +96,7 @@ public final class FluidFuelRegistry {
             List.of(
                     new SemifluidFuel("mhera:biogas", 64, 1),
                     new SemifluidFuel("#c:biogas", 64, 1),
+                    new SemifluidFuel("mhera:ethanol", 96, 1),
                     new SemifluidFuel("mhera:creosote", 32, 1),
                     new SemifluidFuel("#c:creosote", 32, 1));
 

@@ -23,6 +23,29 @@ final class ClassicCraftChecks {
     static void run(ServerLevel level, BiConsumer<String, Boolean> check) {
         PipeGeometryChecks.run(level, NativeGameplayFixture::block);
         check.accept("all-1024-physical-pipe-shapes", true);
+        checkUuCraft(
+                level,
+                check,
+                "circuit",
+                "mhera:iron_plate",
+                "minecraft:redstone",
+                "minecraft:redstone");
+        checkUuCraft(
+                level,
+                check,
+                "advanced_circuit",
+                "mhera:circuit",
+                "minecraft:glowstone_dust",
+                "minecraft:glowstone_dust");
+        checkUuCraft(level, check, "electric_motor", "mhera:coil", "minecraft:iron_ingot");
+        checkUuCraft(level, check, "carbon_mesh", "mhera:carbon_fibre");
+        checkUuCraft(
+                level,
+                check,
+                "raw_crystal_memory",
+                "mhera:silicon_dioxide_dust",
+                "mhera:silicon_dioxide_dust",
+                "mhera:obsidian_dust");
         var player = FakePlayerFactory.getMinecraft(level);
         var source =
                 Objects.requireNonNull(
@@ -67,6 +90,25 @@ final class ClassicCraftChecks {
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException(e);
         }
+    }
+
+    private static void checkUuCraft(
+            ServerLevel level, BiConsumer<String, Boolean> check, String result, String... parts) {
+        var grid =
+                new CraftingMenu(
+                        55,
+                        FakePlayerFactory.getMinecraft(level).getInventory(),
+                        ContainerLevelAccess.create(level, new BlockPos(5, 150, 5)));
+        // Spread ingredients across the grid to verify that the shortcuts really are shapeless.
+        grid.getSlot(9).set(sample("mhera:uu_matter"));
+        for (int i = 0; i < parts.length; i++) {
+            grid.getSlot(1 + 2 * i).set(sample(parts[i]));
+        }
+        grid.slotsChanged(grid.getSlot(1).container);
+        var actual = grid.getSlot(0).getItem();
+        check.accept(
+                "craft-uu-" + result,
+                actual.is(NativeGameplayFixture.item(result)) && actual.getCount() == 1);
     }
 
     private static ItemStack sampleIngredient(String output, String id) {

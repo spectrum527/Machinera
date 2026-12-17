@@ -6,10 +6,21 @@
     "construction_foam_cell": {"texture": "items/cell/cf_cell"},
     "coolant_cell": {"texture": "items/cell/coolant_cell"},
     "creosote_cell": {"texture": "items/cell/creosote_cell"},
+    "sulfur_dioxide_cell": {"texture": "items/cell/sulfur_dioxide_cell", "shell": "items/cell/fluid_cell"},
+    "sulfur_trioxide_cell": {"texture": "items/cell/sulfur_trioxide_cell", "shell": "items/cell/fluid_cell"},
+    "sulfuric_acid_cell": {"texture": "items/cell/sulfuric_acid_cell", "shell": "items/cell/fluid_cell"},
+    "hydrochloric_acid_cell": {"texture": "items/cell/hydrochloric_acid_cell", "shell": "items/cell/fluid_cell"},
+    "sodium_silicate_solution_cell": {"texture": "items/cell/sodium_silicate_solution_cell", "shell": "items/cell/fluid_cell"},
+    "hydrolysate_cell": {"texture": "items/cell/hydrolysate_cell", "shell": "items/cell/fluid_cell"},
+    "ethanol_cell": {"texture": "items/cell/ethanol_cell", "shell": "items/cell/fluid_cell"},
     "distilled_water_cell": {"texture": "items/cell/distilled_water_cell"},
     "heavy_water_cell": {"texture": "items/cell/heavy_water_cell"},
     "hot_coolant_cell": {"texture": "items/cell/hot_coolant_cell"},
     "hot_water_cell": {"texture": "items/cell/hot_water_cell"},
+    "deuterium_cell": {"texture": "items/cell/deuterium_cell"},
+    "tritium_cell": {"texture": "items/cell/tritium_cell"},
+    "superheavy_water_cell": {"texture": "items/cell/superheavy_water_cell"},
+    "fusion_fuel_cell": {"texture": "items/cell/fusion_fuel_cell"},
     "hydrogen_cell": {"texture": "items/cell/hydrogen_cell"},
     "oxygen_cell": {"texture": "items/cell/oxygen_cell"},
     "brine_cell": {"texture": "items/cell/brine_cell"},
@@ -80,6 +91,10 @@
       "active": true
     },
     "blast_furnace": {
+      "facing": "horizontal",
+      "active": true
+    },
+    "alloy_furnace": {
       "facing": "horizontal",
       "active": true
     },

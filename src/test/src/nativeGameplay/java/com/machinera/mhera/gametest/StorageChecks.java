@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -133,6 +134,10 @@ final class StorageChecks {
         owner.setShiftKeyDown(false);
         NativeGameplayFixture.place(level, owner, box.id(), POS);
         if (box.id().equals("personal_chest")) {
+            check.accept(
+                    key + "door-faces-owner",
+                    level.getBlockState(POS).getValue(BlockStateProperties.HORIZONTAL_FACING)
+                            == owner.getDirection().getOpposite());
             owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             owner.gameMode.useItemOn(
                     owner, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit(level));

@@ -31,8 +31,12 @@ public enum MachineLayout {
             case "electric_furnace" -> ELECTRIC_FURNACE;
             case "iron_furnace" -> IRON_FURNACE;
             case "generator" -> GENERATOR;
-            case "batbox", "cesu", "mfe", "mfsu" -> STORAGE;
-            case "batbox_chargepad", "cesu_chargepad", "mfe_chargepad", "mfsu_chargepad" ->
+            case "batbox", "cesu", "mfe", "mfsu", "uhv_storage" -> STORAGE;
+            case "batbox_chargepad",
+                    "cesu_chargepad",
+                    "mfe_chargepad",
+                    "mfsu_chargepad",
+                    "uhv_storage_chargepad" ->
                     CHARGE_PAD;
             default -> throw new IllegalArgumentException("Machine has no panel: " + path);
         };

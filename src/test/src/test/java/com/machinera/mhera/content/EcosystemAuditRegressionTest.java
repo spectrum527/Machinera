@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.jar.JarFile;
 import javax.imageio.ImageIO;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -16,6 +17,11 @@ import org.junit.jupiter.api.Test;
  * matching, transparent cutout pipe assets, standard common tags, and optional compat plugins.
  */
 class EcosystemAuditRegressionTest {
+    @AfterEach
+    void resetUuRegistry() {
+        UuValues.setPresenceFilter(null);
+    }
+
     @Test
     void copperIngotRemovedAndBiogasCellRegisteredInMaterialsAndCreativeCatalog() {
         assertFalse(
@@ -509,6 +515,7 @@ class EcosystemAuditRegressionTest {
 
     @Test
     void uuValuesResolveExactAndCommonTagEquivalentsForScannerAndAssemblyBench() {
+        UuValues.setPresenceFilter(RecipePresenceFilter.ALLOW_ALL);
         assertEquals(40_000, UuValues.scanCostMicroliters("minecraft:diamond", tag -> false));
         assertEquals(2_000, UuValues.scanCostMicroliters("mhera:tin_ore", tag -> false));
         assertEquals(120_000, UuValues.scanCostMicroliters("mhera:iridium_ore", tag -> false));
@@ -543,7 +550,81 @@ class EcosystemAuditRegressionTest {
         assertEquals(5, moddedTin.outputCount());
 
         assertNull(UuValues.assemblyRecipe("othermod:unknown", tag -> false));
-        assertEquals(19, UuValues.allAssemblyRecipes().size());
+        assertEquals(97, UuValues.allAssemblyRecipes().size());
+    }
+
+    @Test
+    void uuPricesRespectSamplesStackLimitsAndExactViewerRatios() {
+        UuValues.setPresenceFilter(RecipePresenceFilter.ALLOW_ALL);
+        var copies = UuValues.allReplicationRecipes();
+        assertEquals(144, copies.size());
+        for (var price : copies) {
+            assertEquals(price.microliters(), UuValues.scanCostMicroliters(price.itemId(), null));
+            assertEquals(
+                    1000L * price.batchMb(),
+                    (long) price.microliters() * price.batchCount(),
+                    price.itemId());
+            assertTrue(price.batchCount() <= 128);
+        }
+        assertTrue(copies.contains(new UuValues.ReplicationRecipe("cvera:grape", 375, 3, 8)));
+        assertTrue(copies.contains(new UuValues.ReplicationRecipe("mhera:coil", 7500, 15, 2)));
+        for (var recipe : UuValues.allAssemblyRecipes()) {
+            assertEquals(recipe, UuValues.assemblyRecipe(recipe.templateId(), null));
+            if (!recipe.templateId().equals("mhera:uu_matter")) {
+                assertEquals(recipe.templateId(), recipe.outputId());
+            }
+        }
+        assertEquals(1, UuValues.assemblyRecipe("trera:rf_chip_1", null).outputCount());
+        assertEquals(
+                8, UuValues.assemblyRecipe("mhera:insulated_copper_cable", null).outputCount());
+        assertEquals(22_000, UuValues.scanCostMicroliters("mhera:advanced_circuit", null));
+        assertNull(UuValues.assemblyRecipe("mhera:advanced_circuit", null));
+        assertEquals(0, UuValues.scanCostMicroliters("mhera:uu_matter", null));
+        for (String id :
+                List.of(
+                        "mhera:uu_matter_cell",
+                        "mhera:scrap",
+                        "mhera:crystal_memory",
+                        "mhera:coin",
+                        "mnera:coin_1000",
+                        "cpera:punched_card",
+                        "trera:dimension_rift_upgrade",
+                        "ecera:sunnarium",
+                        "avera:tf_lich_seal",
+                        "minecraft:nether_star",
+                        "aether:gold_dungeon_key")) {
+            assertNull(UuValues.assemblyRecipe(id, null), id);
+            assertEquals(0, UuValues.scanCostMicroliters(id, null), id);
+        }
+    }
+
+    @Test
+    void uuTableAndFiveIndependentCraftingShortcutsShipOnEveryTarget() throws IOException {
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            String prefix =
+                    "data/mhera/"
+                            + (target.equals("1.19.2") || target.equals("1.20.1")
+                                    ? "recipes"
+                                    : "recipe")
+                            + "/uu/";
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                var table = readEntry(jar, "com/machinera/mhera/content/uu-values.tsv");
+                assertEquals(
+                        IndustrialMaterials.rows("uu-values.tsv"), table.lines().skip(1).toList());
+                for (String item :
+                        List.of(
+                                "circuit",
+                                "advanced_circuit",
+                                "electric_motor",
+                                "carbon_mesh",
+                                "raw_crystal_memory")) {
+                    String json = readEntry(jar, prefix + item + ".json");
+                    assertTrue(json.contains("minecraft:crafting_shapeless"), target);
+                    assertTrue(json.contains("mhera:uu_matter"), target);
+                    assertTrue(json.contains("mhera:" + item), target);
+                }
+            }
+        }
     }
 
     @Test
@@ -599,6 +680,68 @@ class EcosystemAuditRegressionTest {
                 assertEquals(
                         List.of(dust, new CompatMaterialVisibility.Stack("minecraft:gunpowder", 1)),
                         separation.outputs());
+            }
+        }
+    }
+
+    @Test
+    void alloyFurnaceShipsWithDistinctTinInputsAndMachineOnlyNetherite() throws IOException {
+        assertEquals(CreativeCategory.MACHINES, CreativeCategory.forItem("alloy_furnace"));
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            boolean forge = target.equals("1.19.2") || target.equals("1.20.1");
+            String recipes = forge ? "recipes/" : "recipe/";
+            String tags = "data/mhera/tags/" + (forge ? "items/" : "item/") + "alloying/";
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                assertTrue(
+                        readEntry(jar, "data/mhera/" + recipes + "alloy_furnace.json")
+                                .contains("\"mhera:alloy_furnace\""),
+                        target);
+                assertNull(
+                        jar.getEntry("data/minecraft/" + recipes + "netherite_ingot.json"), target);
+                var table = readEntry(jar, "com/machinera/mhera/content/workshop-recipes.tsv");
+                assertTrue(
+                        table.contains(
+                                "alloy_furnace/netherite\tminecraft:netherite_scrap@2,#forge:ingots/gold@2\tminecraft:netherite_ingot@1\t"),
+                        target);
+                String copper = readEntry(jar, tags + "copper.json");
+                for (String form : List.of("ingots", "dusts")) {
+                    assertTrue(
+                            copper.contains((forge ? "#forge:" : "#c:") + form + "/copper"),
+                            target);
+                }
+                for (String supplier : List.of("mhera", "mekanism", "thermal")) {
+                    boolean mek = supplier.equals("mekanism");
+                    String tin = readEntry(jar, tags + supplier + "_tin.json");
+                    assertTrue(
+                            tin.contains(supplier + (mek ? ":ingot_tin" : ":tin_ingot")), target);
+                    assertTrue(tin.contains(supplier + (mek ? ":dust_tin" : ":tin_dust")), target);
+                    assertTrue(
+                            table.contains(
+                                    "#mhera:alloying/copper@3,#mhera:alloying/"
+                                            + supplier
+                                            + "_tin@1\t"
+                                            + supplier
+                                            + (mek ? ":ingot_bronze@4" : ":bronze_ingot@4")),
+                            target);
+                }
+                for (String lang : List.of("en_us", "zh_cn")) {
+                    String labels = readEntry(jar, "assets/mhera/lang/" + lang + ".json");
+                    for (String prefix :
+                            List.of(
+                                    "block.mhera.",
+                                    "item.mhera.",
+                                    "emi.category.mhera.",
+                                    "jei.mhera.category.")) {
+                        assertTrue(
+                                labels.contains("\"" + prefix + "alloy_furnace\""), target + lang);
+                    }
+                    assertNotNull(
+                            jar.getEntry(
+                                    "assets/mhera/era_wiki/entries/"
+                                            + lang
+                                            + "/alloy_furnace.json"),
+                            target);
+                }
             }
         }
     }
@@ -716,8 +859,8 @@ class EcosystemAuditRegressionTest {
                 assertNull(jar.getJarEntry("assets/mhera/items/copper_ingot.json"), target);
                 assertNull(jar.getJarEntry(recipeDir + "classic/copper_ingot.json"), target);
 
-                // All 23 industrial fluid cells present with fill + recover recipes
-                assertEquals(23, IndustrialFluid.ALL.size(), target + ": industrial fluid count");
+                // All industrial fluid cells present with fill + recover recipes
+                assertEquals(34, IndustrialFluid.ALL.size(), target + ": industrial fluid count");
                 for (var fluid : IndustrialFluid.ALL) {
                     String cellPath = fluid.path() + "_cell";
                     assertNotNull(

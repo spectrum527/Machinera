@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Superheated Steam is high-enthalpy 600 K steam produced in a §<link;mhera:steam_generator#overview;Steam Boiler> above 60,000 heat (1 mB of water and 300 heat yield 100 mB), or in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> by cracking 200 mB of Pahoehoe Lava with 200 mB of Distilled Water (yielding 400 mB)."
+          "text": "Superheated Steam has a temperature of 600 K. Once a §<link;mhera:steam_generator#overview;Steam Boiler> in superheated mode reaches 60,000 HU, it consumes 1 mB of water and 300 HU per 100 mB of Superheated Steam. A standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> can also produce 3,600 mB from 400 mB of §<link;mhera:pahoehoe_lava#overview;Pahoehoe Lava> and 400 mB of §<link;mhera:distilled_water#overview;Distilled Water>."
         },
         {
           "type": "paragraph",

@@ -45,7 +45,6 @@ mhera:gold_casing	items/resource/casing/gold	Gold Item Casing	黄金外壳
 mhera:gold_dust	items/resource/dust/gold	Gold Dust	金粉
 mhera:gold_plate	items/resource/plate/gold	Gold Plate	金板
 mhera:heat_conductor	items/crafting/heat_conductor	Heat Conductor	热传导器
-mhera:hydrated_tin_dust	items/resource/dust/tin_hydrated	Hydrated Tin Dust	湿锡粉
 mhera:industrial_diamond	items/crafting/industrial_diamond	Industrial Diamond	工业钻石
 mhera:iridium	items/crafting/iridium	Iridium Reinforced Plate	强化铱板
 mhera:iridium_ore	items/resource/iridium_ore	Iridium Ore	铱矿石
@@ -123,3 +122,10 @@ mhera:crushed_zinc	items/resource/crushed/zinc	Crushed Zinc Ore	粉碎锌矿石
 mhera:purified_zinc	items/resource/purified/zinc	Purified Crushed Zinc Ore	纯净的粉碎锌矿石
 mhera:zinc_dust	items/resource/dust/zinc	Zinc Dust	锌粉
 mhera:small_zinc_dust	items/resource/dust/small_zinc	Tiny Pile of Zinc Dust	小撮锌粉
+mhera:gypsum_dust	items/resource/dust/gypsum	Gypsum Dust	石膏粉
+mhera:sodium_sulfate_dust	items/resource/dust/sodium_sulfate	Sodium Sulfate Dust	硫酸钠粉
+mhera:precipitated_silica	items/resource/precipitated_silica	Precipitated Silica	白炭黑
+mhera:reinforced_rubber	items/resource/reinforced_rubber	Reinforced Rubber	强化橡胶
+mhera:boiler_descaler	items/resource/boiler_descaler	Boiler Descaler	锅炉除垢剂
+mhera:steel_dust	items/resource/dust/steel	Steel Dust	钢粉
+mhera:kelp_extract	items/resource/kelp_extract	Kelp Extract	海带浸膏

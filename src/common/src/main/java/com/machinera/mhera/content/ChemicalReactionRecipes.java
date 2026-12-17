@@ -376,7 +376,9 @@ public final class ChemicalReactionRecipes {
                                 parseItemOutputs(cols[4]),
                                 Integer.parseInt(cols[5].trim()),
                                 Integer.parseInt(cols[6].trim()),
-                                List.of(),
+                                cols.length > 8 && !cols[8].isBlank() && !cols[8].equals("-")
+                                        ? List.of(cols[8].split(","))
+                                        : List.of(),
                                 heatTier));
             }
         } catch (IOException failure) {

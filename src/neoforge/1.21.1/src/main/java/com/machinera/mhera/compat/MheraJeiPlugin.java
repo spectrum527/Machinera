@@ -3,6 +3,7 @@ package com.machinera.mhera.compat;
 import com.machinera.mhera.compat.MheraRecipeCatalog.CategorySpec;
 import com.machinera.mhera.compat.MheraRecipeCatalog.MachineRecipe;
 import com.machinera.mhera.content.CompatMaterialVisibility;
+import com.machinera.mhera.gui.DeviceScreen;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,6 +21,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -39,6 +41,11 @@ public final class MheraJeiPlugin implements IModPlugin {
     private final java.util.Set<String> hidden = new java.util.HashSet<>();
     private final Runnable updateItems = () -> Minecraft.getInstance().execute(this::refreshItems);
     private IJeiRuntime runtime;
+
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addGenericGuiContainerHandler(DeviceScreen.class, new DeviceJeiAreas());
+    }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {

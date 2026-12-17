@@ -8,15 +8,18 @@ WATER_CELLS = ["mhera:basic_water_cell", "mhera:water_cell", "mhera:empty_cell",
 LAVA_CELLS = ["mhera:basic_lava_cell", "mhera:lava_cell", "mhera:empty_cell", "mhera:fluid_cell"]
 COOLANT_CELLS = ["mhera:coolant_cell", "mhera:fluid_cell"]
 CHEMICAL_SHELLS = {"mhera:bio_cell", "mhera:hydrated_coal_cell", "mhera:near_depleted_uranium"}
-WATER_REAGENTS = {"mhera:coal_fuel_dust", "mhera:hydrated_tin_dust", "mhera:heavy_water_bucket"}
+WATER_REAGENTS = {"mhera:coal_fuel_dust", "mhera:heavy_water_bucket"}
 RECOVERABLE = (
     "water_cell", "lava_cell", "air_cell", "biogas_cell",
     "biomass_cell", "construction_foam_cell", "coolant_cell", "creosote_cell",
-    "distilled_water_cell", "fertilizer_slurry_cell", "heavy_water_cell", "hot_coolant_cell",
+    "deuterium_cell", "tritium_cell", "superheavy_water_cell", "fusion_fuel_cell",
+    "distilled_water_cell", "ethanol_cell", "fertilizer_slurry_cell", "heavy_water_cell", "hot_coolant_cell",
     "hot_water_cell", "hydrogen_cell", "organic_herbicide_cell", "oxygen_cell",
     "pahoehoe_lava_cell", "sodium_chlorate_solution_cell", "sodium_chloride_solution_cell",
     "steam_cell", "superheated_steam_cell", "uu_matter_cell",
     "brine_cell", "sodium_hydroxide_cell", "chlorine_cell",
+    "sulfur_dioxide_cell", "sulfur_trioxide_cell", "sulfuric_acid_cell",
+    "hydrochloric_acid_cell", "sodium_silicate_solution_cell", "hydrolysate_cell",
     "electrolyzed_water_cell",
     "hydration_cell", "bio_cell", "hydrated_coal_cell", "biofuel_cell", "coalfuel_cell",
 )

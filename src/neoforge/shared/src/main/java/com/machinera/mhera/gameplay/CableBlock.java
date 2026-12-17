@@ -66,12 +66,32 @@ public class CableBlock extends NativeGameplay.CableBlockBase
     final boolean exposed;
     private final int size;
 
+    private final long rating;
+
+    /**
+     * Constructs an insulated add-on cable during block registration. The bore is 6 or 8 pixels.
+     */
+    public static CableBlock insulated(Properties settings, String path, int limit, int diameter) {
+        if (limit <= 0 || diameter != 6 && diameter != 8) throw new IllegalArgumentException();
+        return new CableBlock(settings, path, limit, (diameter - 4) / 2);
+    }
+
+    @Override
+    public long cableRating() {
+        return rating;
+    }
+
     private CableBlock(Properties properties, String path) {
+        this(properties, path, com.machinera.mhera.content.PowerGrid.cableRating(path), size(path));
+    }
+
+    private CableBlock(Properties properties, String path, long limit, int diameterIndex) {
         super(properties);
+        rating = limit;
         this.path = path;
         exposed = !(this instanceof Foamed) && CableShock.isBare(path);
 
-        size = size(path);
+        size = diameterIndex;
         BlockState state = stateDefinition.any().setValue(BlockStateProperties.WATERLOGGED, false);
         for (var property : CONNECTIONS.values()) {
             state = state.setValue(property, false);

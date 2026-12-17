@@ -5,6 +5,7 @@ import com.machinera.mhera.content.ThermalProcessRegistry;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 final class WorkshopCokeKiln {
     static final String BRICKS = "refractory_bricks";
-    private static final String CREOSOTE = "mhera:creosote";
 
     private WorkshopCokeKiln() {}
 
@@ -28,7 +28,7 @@ final class WorkshopCokeKiln {
         if (node.kind != WorkshopKind.COKE_KILN) {
             return false;
         }
-        var kiln = inspect(node, level);
+        var kiln = inspect(node, level, null);
         var current = node.getBlockState();
         var next =
                 current.setValue(WorkshopBlock.FORMED, kiln != null)
@@ -70,12 +70,21 @@ final class WorkshopCokeKiln {
         }
     }
 
-    static boolean takeCreosote(
+    static void interact(
             WorkshopNode node, ServerLevel level, Player player, InteractionHand hand) {
-        if (!node.getBlockState().getValue(WorkshopBlock.FORMED)) return false;
-        var kiln = inspect(node, level);
-        return kiln != null
-                && WorkshopPlatform.interactFluid(kiln.grate(), player, hand, Direction.DOWN);
+        var kiln = inspect(node, level, player);
+        if (kiln == null) return;
+        if (!player.getItemInHand(hand).isEmpty()
+                && WorkshopPlatform.interactFluid(kiln.grate(), player, hand, Direction.DOWN))
+            return;
+        WorkshopPlatform.open(player, node);
+    }
+
+    // A shell can change between the controller tick and a menu request or slot click.
+    static boolean complete(WorkshopNode node) {
+        return !node.isRemoved()
+                && node.getLevel() instanceof ServerLevel level
+                && inspect(node, level, null) != null;
     }
 
     static WorkshopNode.Tank displayedOutlet(WorkshopNode node) {
@@ -143,6 +152,7 @@ final class WorkshopCokeKiln {
             node.progress = 0;
         }
         int duration = spec.durationTicks() > 0 ? spec.durationTicks() : node.kind.duration;
+        node.cycleDuration = duration;
         if (++node.progress >= duration) {
             node.inventory.removeItem(0, 1);
             node.appendOutput(result);
@@ -158,36 +168,45 @@ final class WorkshopCokeKiln {
 
     private record Formation(WorkshopNode hatch, WorkshopNode grate) {}
 
-    private static Formation inspect(WorkshopNode controller, ServerLevel level) {
-        var front = controller.getBlockPos();
-        var center = center(controller);
-        if (level.hasChunkAt(center)
-                && level.getBlockEntity(center.above()) instanceof WorkshopNode hatch
-                && level.getBlockEntity(center.below()) instanceof WorkshopNode grate
-                && hatch.kind == WorkshopKind.COKE_HATCH
-                && grate.kind == WorkshopKind.COKE_GRATE
-                && WorkshopBlock.direction(hatch.getBlockState()) == Direction.UP
-                && WorkshopBlock.direction(grate.getBlockState()) == Direction.DOWN
-                && level.getBlockState(center).isAir()) {
-            for (int x = -1; x <= 1; x++) {
-                for (int y = -1; y <= 1; y++) {
-                    for (int z = -1; z <= 1; z++) {
-                        var pos = center.offset(x, y, z);
-                        if (!level.hasChunkAt(pos)) {
-                            return null;
-                        }
-                        if (x == 0 && z == 0 || pos.equals(front)) {
-                            continue;
-                        }
-                        if (!WorkshopPlatform.blockId(level.getBlockState(pos).getBlock())
-                                .equals("mhera:" + BRICKS)) {
-                            return null;
-                        }
-                    }
-                }
-            }
-            return new Formation(hatch, grate);
+    private static Formation missing(Player player, String part, BlockPos pos) {
+        if (player != null) {
+            WorkshopPlatform.announce(
+                    player,
+                    Component.translatable(
+                            "gui.mhera.workshop.kiln.unformed",
+                            Component.translatable("gui.mhera.workshop.kiln." + part),
+                            pos.getX(),
+                            pos.getY(),
+                            pos.getZ()));
         }
         return null;
+    }
+
+    private static Formation inspect(WorkshopNode controller, ServerLevel level, Player player) {
+        var front = controller.getBlockPos();
+        var center = center(controller);
+        if (!level.hasChunkAt(center)) return missing(player, "unloaded", center);
+        if (!level.getBlockState(center).isAir()) return missing(player, "air", center);
+        if (!(level.getBlockEntity(center.above()) instanceof WorkshopNode hatch)
+                || hatch.kind != WorkshopKind.COKE_HATCH
+                || WorkshopBlock.direction(hatch.getBlockState()) != Direction.UP) {
+            return missing(player, "hatch", center.above());
+        }
+        if (!(level.getBlockEntity(center.below()) instanceof WorkshopNode grate)
+                || grate.kind != WorkshopKind.COKE_GRATE
+                || WorkshopBlock.direction(grate.getBlockState()) != Direction.DOWN) {
+            return missing(player, "grate", center.below());
+        }
+        for (var pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+            if (pos.getX() == center.getX() && pos.getZ() == center.getZ() || pos.equals(front)) {
+                continue;
+            }
+            if (!level.hasChunkAt(pos)) return missing(player, "unloaded", pos);
+            if (!WorkshopPlatform.blockId(level.getBlockState(pos).getBlock())
+                    .equals("mhera:" + BRICKS)) {
+                return missing(player, "bricks", pos);
+            }
+        }
+        return new Formation(hatch, grate);
     }
 }

@@ -28,6 +28,10 @@
         },
         {
           "type": "paragraph",
+          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中，100 mB 氯气和 100 mB §<link;mhera:sulfuric_acid#overview;硫酸>可从 1 份海带浸膏中提取 4 份§<link;mhera:iodine_tablet#overview;碘>。"
+        },
+        {
+          "type": "paragraph",
           "text": "将氯气灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>或通入气体模式的§<link;mhera:fluid_spreader#overview;流体散布机>（2 mB/t），会在空气中生成滞留的黄绿色毒云。毒云会对范围内无防护的目标造成 7.5 点法术伤害并施加中毒 II；对免疫中毒的亡灵或首领类生物，则会改为施加虚弱 II。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可完全免疫氯气伤害与负面效果。"
         },
         {

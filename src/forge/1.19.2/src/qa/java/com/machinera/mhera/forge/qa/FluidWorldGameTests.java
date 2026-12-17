@@ -1,11 +1,15 @@
 package com.machinera.mhera.forge.qa;
 
 import com.machinera.mhera.fluidtest.FluidWorldChecks;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
@@ -40,6 +44,12 @@ public final class FluidWorldGameTests {
                 path -> ForgeRegistries.ITEMS.getValue(new ResourceLocation("mhera", path)),
                 stack -> FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY).getAmount(),
                 ModList.get().isLoaded("ecera"));
+        var profile = new GameProfile(UUID.randomUUID(), "AcidArmorQA");
+        var player = new ServerPlayer(level.getServer(), level, profile, null);
+        player.connection = new FakePlayer(level, profile).connection;
+        player.setPos(origin.getX(), origin.getY() + 10, origin.getZ());
+        for (int tick = 0; tick <= 60; tick++) player.tick();
+        checks.verifyGold(player);
         helper.runAfterDelay(5, checks::firstPulse);
         helper.runAfterDelay(
                 17,

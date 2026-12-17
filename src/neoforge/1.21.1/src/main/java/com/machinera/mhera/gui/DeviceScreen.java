@@ -1,8 +1,10 @@
 package com.machinera.mhera.gui;
 
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -57,18 +59,22 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
         }
     }
 
+    /** Screen-space areas reserved for the access button or the open permission editor. */
+    public final List<Rect2i> accessAreas() {
+        return access == null ? List.of() : List.of(access.exclusionArea());
+    }
+
     @Override
     public final void render(GuiGraphics graphics, int x, int y, float tick) {
         // A container submits slot stacks, the carried stack and deferred tooltips in
         // separate passes. Keep its menu alive, but submit none of those passes here.
-        if (access != null && access.isOpen()) {
+        boolean editing = access != null && access.isOpen();
+        if (editing) {
             hoveredSlot = null;
-            moveAccess();
-            access.draw(PanelGraphics.at(graphics, font, 0, 0), x, y);
-            return;
+        } else {
+            renderPanel(graphics, x, y, tick);
+            if (access == null) return;
         }
-        renderPanel(graphics, x, y, tick);
-        if (access == null) return;
         moveAccess();
         var entry = access.entry();
         boolean entryHovered = entry.isMouseOver(x, y);
@@ -76,7 +82,19 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
                 getFocused() == entry
                         && minecraft != null
                         && minecraft.getLastInputType().isKeyboard();
-        access.drawGear(PanelGraphics.at(graphics, font, 0, 0), entryHovered, entryFocused);
+        var pose = graphics.pose();
+        pose.pushPose();
+        try {
+            pose.translate(0, 0, AccessPanel.FOREGROUND_Z);
+            var canvas = PanelGraphics.at(graphics, font, 0, 0);
+            if (editing) {
+                access.draw(canvas, x, y);
+                return;
+            }
+            access.drawGear(canvas, entryHovered, entryFocused);
+        } finally {
+            pose.popPose();
+        }
         entry.render(graphics, x, y, tick);
         if (entryHovered || entryFocused) {
             int tooltipX = entryHovered ? x : entry.getX() + entry.getWidth() / 2;

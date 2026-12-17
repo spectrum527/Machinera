@@ -23,13 +23,13 @@ forge:dusts/coal	mhera:coal_dust
 forge:dusts/diamond	mhera:diamond_dust
 forge:dusts/energium	mhera:energium_dust
 forge:dusts/glowstone	minecraft:glowstone_dust
-forge:dusts/hydrated_tin	mhera:hydrated_tin_dust
 forge:dusts/iron	mhera:iron_dust
 forge:dusts/lapis	mhera:lapis_dust
 forge:dusts/netherrack	mhera:netherrack_dust
 forge:dusts/obsidian	mhera:obsidian_dust
 forge:dusts/redstone	minecraft:redstone
 forge:dusts/salt	mhera:mineral_salt
+forge:dusts/steel	mhera:steel_dust
 forge:dusts/stone	mhera:stone_dust
 forge:dusts/sulfur	mhera:sulfur_dust
 forge:ender_pearls	minecraft:ender_pearl

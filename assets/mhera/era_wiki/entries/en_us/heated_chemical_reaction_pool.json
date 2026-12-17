@@ -78,6 +78,10 @@
         {
           "type": "paragraph",
           "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:sulfuric_acid#overview;sulfuric acid line> uses a heated pool for sulfur combustion and oxidation, followed by an ambient pool for absorption."
         }
       ]
     },
@@ -101,6 +105,12 @@
               "8 Rubber (120 ticks, 96 FE/t)"
             ],
             [
+              "Sugar fermentation",
+              "Low",
+              "1,000 mB Water + 8 Sugar",
+              "160 mB §<link;mhera:ethanol#overview;Ethanol> (120 ticks, 96 FE/t)"
+            ],
+            [
               "Alkali lithium leaching",
               "Low",
               "400 mB §<item;mhera:sodium_hydroxide> + 2 Clay Dust + 2 Stone Dust",
@@ -111,6 +121,12 @@
               "Low",
               "1,000 mB Water + 200 mB §<item;mhera:sodium_hydroxide> + 1 Plantball",
               "1,250 mB Biomass + 400 mB §<item;mhera:fertilizer_slurry> (100 ticks, 96 FE/t)"
+            ],
+            [
+              "§<link;mhera:iodine_tablet#overview;Kelp extraction>",
+              "Low",
+              "8 §<item;minecraft:dried_kelp> + 200 mB §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>",
+              "1 §<item;mhera:kelp_extract> (100 ticks, 96 FE/t)"
             ],
             [
               "Hydrothermal quartz growth",
@@ -133,8 +149,8 @@
             [
               "Heavy water enrichment",
               "Medium",
-              "1,000 mB Distilled Water + 200 mB Hydrogen",
-              "100 mB Heavy Water + 500 mB Hot Water (200 ticks, 224 FE/t)"
+              "1,000 mB Water + 200 mB Hydrogen + 1 Sulfur Dust",
+              "900 mB Distilled Water + 100 mB Heavy Water + 1 Scrap (200 ticks, 224 FE/t)"
             ],
             [
               "Pressure slag leaching (6 item slots)",
@@ -183,12 +199,6 @@
               "High",
               "500 mB Steam + 250 mB Biogas",
               "1,000 mB Hydrogen + 200 mB Hot Water (100 ticks, 384 FE/t)"
-            ],
-            [
-              "Deep cascade heavy water enrichment (3 tanks)",
-              "High",
-              "1,000 mB Distilled Water + 400 mB Hydrogen + 200 mB Steam",
-              "250 mB Heavy Water + 600 mB Hot Water (200 ticks, 416 FE/t)"
             ],
             [
               "Molten-salt iridium extraction (3 tanks + 6 slots)",

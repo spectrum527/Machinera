@@ -71,7 +71,7 @@ abstract class TransportSaveBase extends BlockEntity {
                 tag.contains("cargo") ? ItemStack.of(tag.getCompound("cargo")) : ItemStack.EMPTY;
         var syncedFluid =
                 tag.contains("fluid")
-                        ? FluidStack.loadFluidStackFromNBT(tag.getCompound("fluid"))
+                        ? TransportPlatform.loadFluid(tag.getCompound("fluid"))
                         : FluidStack.EMPTY;
         int flowMask =
                 tag.contains("flow_mask")
@@ -157,7 +157,7 @@ abstract class TransportSaveBase extends BlockEntity {
         var fluid =
                 node.spec.kind() == Kind.ITEM_PIPE
                         ? FluidStack.EMPTY
-                        : FluidStack.loadFluidStackFromNBT(tag.getCompound("mhera_fluid"));
+                        : TransportPlatform.loadFluid(tag.getCompound("mhera_fluid"));
         if (node.cargo.getCount() > Math.min(node.spec.capacity(), node.cargo.getMaxStackSize())
                 || fluid.getAmount() > node.spec.capacity()) {
             throw new IllegalStateException(

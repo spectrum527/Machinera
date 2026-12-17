@@ -9,7 +9,8 @@
     "steel ingot",
     "refined iron",
     "blast furnace",
-    "steel plate"
+    "steel plate",
+    "Steel Dust"
   ],
   "item_bindings": [
     "mhera:refined_iron_ingot",
@@ -17,7 +18,8 @@
     "mhera:steel_block",
     "mhera:steel_plate",
     "mhera:dense_steel_plate",
-    "mhera:steel_casing"
+    "mhera:steel_casing",
+    "mhera:steel_dust"
   ],
   "sections": [
     {
@@ -76,6 +78,10 @@
               "item": "mhera:steel_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A macerator recovers one §<item;mhera:steel_dust> from a steel ingot, a steel plate or two steel casings. A dense steel plate yields nine dust. Each dust smelts into one steel ingot without producing slag."
         }
       ]
     }

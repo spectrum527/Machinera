@@ -34,6 +34,12 @@ abstract class PowerSaveBase extends BlockEntity {
         tag.putInt("chambers", node.chambers);
         tag.putInt("coolant", node.coolant);
         tag.putInt("hot_coolant", node.hotCoolant);
+        if (node.kind == PowerKind.NUCLEAR_REACTOR) {
+            tag.putInt("moderator_kind", node.moderator.kind());
+            tag.putInt("moderator_feed", node.moderator.amount(false));
+            tag.putInt("moderator_product", node.moderator.amount(true));
+            tag.putInt("moderator_credit", node.moderator.credit());
+        }
         if (node.owner != null) tag.putString("trade_owner", node.owner.toString());
         tag.putInt("offer_fe", node.saleSize);
         tag.putInt("trades", node.trades);
@@ -69,6 +75,11 @@ abstract class PowerSaveBase extends BlockEntity {
         node.credit = nonNegative(tag.getLong("credit_fe"));
         node.target = tag.getBoolean("linked") ? BlockPos.of(tag.getLong("peer")) : null;
         node.cooldownUntil = tag.getLong("transfer_cooldown");
+        node.moderator.restore(
+                tag.getInt("moderator_kind"),
+                tag.getInt("moderator_feed"),
+                tag.getInt("moderator_product"),
+                tag.getInt("moderator_credit"));
         node.reactor.restore(
                 Math.max(0, tag.getInt("hull_heat")), nonNegative(tag.getDouble("output")));
     }

@@ -1,0 +1,39 @@
+{
+  "id": "ethanol",
+  "category": "fluids_cells",
+  "order": 205,
+  "title": "乙醇",
+  "summary": "每毫桶可在半流质发电机中产生 96 FE 的液体燃料。",
+  "icon": "mhera:ethanol_cell",
+  "tags": [
+    "乙醇",
+    "乙醇桶",
+    "乙醇单元",
+    "燃料"
+  ],
+  "item_bindings": [
+    "mhera:ethanol",
+    "mhera:ethanol_cell",
+    "mhera:ethanol_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "储存和发电",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中投入 8 份糖和 1,000 mB 水，低热发酵 120 刻得到 160 mB 乙醇。每批消耗 11,520 FE，所得乙醇可发出 15,360 FE。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:ethanol_cell>和§<item;mhera:ethanol_bucket>各装 1,000 mB 乙醇。§<link;mhera:semifluid_generator#overview;半流质发电机>每刻消耗 1 mB，发出 96 FE。持续供电时，满桶可用 50 秒，共发出 96,000 FE。"
+        },
+        {
+          "type": "paragraph",
+          "text": "安装农厨纪元后，可用精馏机从成酒中提取乙醇。每 250 mB 红葡萄酒可提取 40 mB 乙醇，每 250 mB 高粱烧可提取 100 mB。"
+        }
+      ]
+    }
+  ]
+}

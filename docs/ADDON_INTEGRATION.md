@@ -19,6 +19,14 @@
 
 环保、冒险和农厨的自有机型需注册各自的按面能力。壳体通过 `energyOwner()` 指向同一核心。旧 Java 名称保留作源码过渡时，4.x 的数值一律按 FE 传入，禁止再乘 4。经贸、物流、计算可直接使用平台 FE。百科配方显式传入单位和长整型功率。
 
+### 扩展导线与流体管道
+
+新方块使用附属模组自己的注册 ID，在方块注册阶段调用下列工厂。方块实体类型创建时，机电纪元会从已注册的方块中收集原生管线，附属模组无需重复注册方块实体、能力或管内流体渲染器。
+
+- 导线使用 `CableBlock.insulated(properties, id, limit, diameter)`。Forge 的类位于 `forge.content`，NeoForge 位于 `gameplay`。传入带命名空间的 ID、每刻 FE 上限和 6 或 8 像素的直径。`PowerCable.cableRating()` 返回每段共享限额，所有通过同一段的线路共同占用额度。
+- 流体管道使用 `logistics.TransportBlock.fluidPipe(properties, spec)`。`content.TransportSpec` 的类型取 `FLUID_PIPE`，容量按 mB、流量按 mB/t 计，尺寸索引 0 至 3 分别对应 4、6、8、10 像素。请使用 `noOcclusion()` 属性并给模型预留流体观察窗。
+- 两种模型均用 `up`、`down`、`north`、`south`、`west`、`east` 表示连接臂，另有 `waterlogged` 属性。附属模组负责物品、模型、名称、配方、掉落和额定值提示。
+
 ## 4.x 单原料加工配方
 
 数据包可在 `data/<namespace>/mhera_recipes/<machine>/` 下添加 JSON 配方。`extractor`、`macerator` 和 `compressor` 每条配方只能指定一种产物，`ore_washer` 与 `centrifuge` 最多可指定三种。在 `input.tag` 中填写物品标签 ID，省略开头的 `#`。标签为空时，配方不生效。
@@ -124,6 +132,8 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 
 ### 3.1 命名流体单元与跨端门面
 
+乙醇已从农厨纪元迁入机电纪元。配方与过滤器使用 `mhera:ethanol`，容器使用 `mhera:ethanol_cell` 和 `mhera:ethanol_bucket`。机电纪元内置半流质发电机燃料，每刻消耗 1 mB，发出 96 FE。附属模组无需再次注册。旧世界的注册表映射由加载器处理。附属模组如果在储罐或批次中自行保存了流体名称，可在读取时用 `IndustrialFluid.savedId` 转换旧字符串。自定义数据包中的旧 ID 需要同步替换。
+
 同一单元物品可重复注册到相同壳体和流体。将已绑定的单元改成另一种壳体或流体会抛出 `IllegalArgumentException`，以免旧存档中的单元被解释成其他物质。
 
 | 类 | 模块 | 核心方法 | 说明 |
@@ -139,13 +149,21 @@ public final class ExampleMachineraExtension implements MachineraExtensionProvid
 |---|---|---|---|
 | `com.machinera.mhera.content.ProcessingMachine` | `:common` | `new ProcessingMachine(baseDuration, baseEnergy, reserve, baseTier)`<br>`registerAddon(machinePath, Recipe)`<br>`replaceDynamicRecipes(ownerId, machinePath, List<Recipe>)`<br>`clearDynamicRecipes(ownerId, machinePath)`<br>`registerRecipeFilter(BiPredicate<String, Recipe>)` | 支持任意电压档基础加工机；静态、按 `ownerId` 隔离的动态重载（适配 `/reload` 数据包）及全局过滤器同时作用于机器执行与 JEI/EMI。 |
 | `com.machinera.mhera.industrial.WorkshopRecipeRegistry` | `minecraft/shared` | `registerAddon(machineType, WorkshopRecipe)`<br>`replaceDynamicRecipes(ownerId, machineType, List<WorkshopRecipe>)`<br>`clearDynamicRecipes(ownerId, machineType)`<br>`registerFilter(BiPredicate<String, WorkshopRecipe>)`<br>`invalidateCache()`<br>`recipesFor(machineType)`、`isExcludedFromRecycling(stack)`<br>`registerRecyclerBlacklist(itemId)`<br>`registerBladeHardness(itemId, hardness)`、`bladeHardness(itemId)` | 配套 `:common` 不可变 DTO：`WorkshopRecipe`、`WorkshopIngredient`、`WorkshopOutput`。覆盖洗矿机、热力离心机、高炉、切块机、金属成型机、装罐机、回收机等全部工坊机与配方查看器；动态条件过滤器在配置 `/reload` 变更后调用 `invalidateCache()` 即可立即刷新缓存。 |
-| `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同一键重复注册时以最后一次为准，精确 ID 优先于标签。每步消耗不得超过 10,000 mB，半流体每步产能不得超过 64,000 FE。 |
+| `com.machinera.mhera.content.FluidFuelRegistry` | `:common` | `registerSemifluidFuel(fluidIdOrTag, euPerMb[, mbPerTick])`<br>`registerFluidHeatFuel(fluidIdOrTag, huPerTick[, mbPerTick])`<br>`findSemifluid(fluidId, tagPred)`、`findFluidHeat(fluidId, tagPred)`<br>`allSemifluidFuels()`、`allFluidHeatFuels()` | 预置 `biogas`、`ethanol`、`creosote`、`lava`、`pahoehoe_lava`，支持精确流体 ID 与 `#c:`/`#forge:` 标签自动别名匹配，同一键重复注册时以最后一次为准，精确 ID 优先于标签。每步消耗不得超过 10,000 mB，半流体每步产能不得超过 64,000 FE。 |
 | `com.machinera.mhera.content.ThermalProcessRegistry` | `:common` | `registerFermenter(FermenterRecipe)`、`findFermenter(...)`<br>`registerCokeKiln(CokeKilnRecipe)`、`findCokeKiln(...)`<br>`registerElectrolyzer(ElectrolyzerRecipe)`、`findElectrolyzer(...)`<br>`registerClassicElectrolyzer(ClassicElectrolyzerRecipe)`、`findClassicElectrolyzer(...)`<br>`registerAmplifier(itemId, value)`、`amplifierValue(itemId)` | 开放发酵机、焦炭窑、工业电解机（支持最多 3 种流体产物，保留 9 参二产物兼容重载构造）、电解储能器（`classic_electrolyzer`）配方及质量发生器催化物数值注册，同步反映在机器运行与 JEI/EMI。 |
 | `com.machinera.mhera.content.PortableSprayRegistry` | `:common` | `registerFlammableFuel(FlammableSprayFuel)`、`findFlammableFuel(fluidId, tagPred)`、`allFlammableFuels()`<br>`registerChemicalAgent(ChemicalSprayAgent)`、`findChemicalAgent(fluidId, tagPred)`、`allChemicalAgents()`<br>`DEFAULT_CAPACITY_MB`（`4000`） | 开放高压火焰喷射器易燃燃料与化学喷射器药剂注册（精确 ID 优先于 `#c:`/`#forge:` 标签）。内置氢气、沼气、环保纪元天然气（`ecera:natural_gas`）、水煤气（`ecera:water_gas`）、杂酚油及氯气、氢氧化钠溶液。 |
 | `com.machinera.mhera.content.ChemicalReactionRecipes` | `:common` | `registerAddon(ChemicalReactionRecipe)` | 化学反应池公开注册入口（`Machinera >= 2.2.0`）。建议在双端启动阶段或 `MachineraExtensionProvider` 中注册以保持服务端与客户端一致；现有 `MessageChannel` 仅用于 `EchoProtocol` 协议校验，不承担化学配方广播。 |
 | `com.machinera.mhera.content.UuValues` | `:common` | `registerScanCost(itemId, uL)`、`registerTagScanCost(tag, uL)`<br>`registerAssemblyRecipe(templateId, uuCost, outputId, count)`<br>`registerTagAssembly(tag, uuCost, count)` | 开放 UU 扫描仪成本与 UU 组装台模板注册，支持 `c:`/`forge:` 标签别名。 |
 | `com.machinera.mhera.content.RecyclerRules` | `:common` | `registerBlacklist(itemIdOrTag)` | 注册不可回收物品黑名单，同步作用于回收机与 JEI/EMI。 |
 | `com.machinera.mhera.compat.MheraRecipeViewerApi` | `:common` | `registerCatalyst(categoryId, itemId)`<br>`registerCatalysts(categoryId, List<String>)`<br>`catalystsFor(categoryId)` | 零 JEI/EMI 依赖地为 Machinera 全部分类（含 `semifluid_generator`、`fluid_heat_generator`、`chemical_reaction_pool`、`smelting`）注册额外工作站图标。 |
+
+#### UU物质配方的启用条件
+
+`UuValues` 在启动和数据重载时按已加载的模组与物品注册表筛选[内置配方](../spec/registry/uu-values.tsv)。非原版物品以注册 ID 的命名空间判断来源模组。模组已加载但该版本未注册物品时，对应条目仍会隐藏。组装台分别检查模板和产物。扫描、复制、图样导入、标签匹配和附属注册的配方沿用相同条件。
+
+- `twilightforest`、`aether`、`cataclysm`、`iceandfire` 的物品还需冒险纪元（`avera`）。
+- `farmersdelight`、`kaleidoscope_cookery`、`kaleidoscope_tavern` 的物品还需农厨纪元（`cvera`）。
+- 其他模组无需这两个附属。JEI、EMI 和百科纪元从 `allAssemblyRecipes()` 与 `allReplicationRecipes()` 读取已启用的明确配方。通用标签在查询具体物品时匹配。
 
 #### 三产物电解配方与便携喷射装备扩展样例
 
@@ -199,6 +217,8 @@ PortableSprayRegistry.registerChemicalAgent(
 // 4. 登记额外的强碱可腐蚀皮革/皮毛盔甲（也支持直接通过数据包物品标签 #mhera:alkali_corrodible_armor 扩展）
 PortableSprayRegistry.registerAlkaliCorrodibleArmor("example_addon:wolf_fur_chestplate");
 ```
+
+硫酸使用[内置护具清单](../spec/registry/acid-corrodible-armor.tsv)和物品标签 `#mhera:acid_corrodible_armor`。附属模组可通过标签加入其他金属护具。跨模组条目使用 `required: false`，无需安装对应模组。命中时检查原生护甲槽以及 Curios 的 `aether_gloves` 和 `hands` 功能槽，只对可损耗的护具扣除耐久，不额外消耗储能。原版金甲即使被加入标签也不会损耗。
 
 ### 3.3 核反应堆组件 SPI 与辐射规则
 
@@ -376,6 +396,12 @@ public final class MheraSoftBridge {
     }
 }
 ```
+
+## 合金炉配方
+
+通过 `WorkshopRecipeRegistry.registerAddon(WorkshopRecipeRegistry.ALLOY_FURNACE, recipe)` 注册合金炉配方。每条配方接收两种或三种物品，产出一种物品。每种原料占一格，放置顺序不限，所有非空输入格都必须参与配方。输入可用具体物品 ID 或 `#命名空间:标签`。默认加工时间为 200 刻，功耗为 64 FE/t，可在 `requirements` 中设置 `duration` 覆盖加工时间。
+
+内置青铜配方使用 `#mhera:alloying/copper` 和按来源区分的锡标签 `#mhera:alloying/mhera_tin`、`#mhera:alloying/mekanism_tin`、`#mhera:alloying/thermal_tin`。扩展这些标签时，应让每种锡只属于一个来源，以免同一批原料匹配多种产物。配方浏览器和百科纪元均读取当前生效的合金炉配方。
 
 ## 3.0.1 数据驱动联动、核电耗损查询与百科纪元 SPI
 

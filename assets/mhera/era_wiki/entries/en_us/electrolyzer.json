@@ -111,6 +111,18 @@
               "200 mB Organic Mana",
               "Product 1: 80 mB Inorganic Mana + Product 2: 100 mB §<item;mhera:hydrogen> + Product 3: 50 mB §<item;mhera:oxygen>",
               "200 ticks, 128 FE/t"
+            ],
+            [
+              "Heavy Water electrolysis",
+              "40 mB Heavy Water",
+              "40 mB Deuterium + 20 mB Oxygen",
+              "100 ticks, 64 FE/t"
+            ],
+            [
+              "Superheavy Water electrolysis",
+              "40 mB Superheavy Water",
+              "40 mB Tritium + 20 mB Oxygen",
+              "100 ticks, 64 FE/t"
             ]
           ]
         }

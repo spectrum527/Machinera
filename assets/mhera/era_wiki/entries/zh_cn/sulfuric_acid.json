@@ -1,0 +1,74 @@
+{
+  "id": "sulfuric_acid",
+  "category": "fluids_cells",
+  "order": 211,
+  "title": "硫酸、二氧化硫与三氧化硫",
+  "summary": "每份硫粉可制得 200 mB 硫酸，用于矿物浸出、电子元件、肥料和化工材料。",
+  "icon": "mhera:sulfuric_acid_cell",
+  "tags": [
+    "硫酸",
+    "二氧化硫",
+    "三氧化硫"
+  ],
+  "item_bindings": [
+    "mhera:sulfuric_acid",
+    "mhera:sulfuric_acid_bucket",
+    "mhera:sulfuric_acid_cell",
+    "mhera:sulfur_dioxide",
+    "mhera:sulfur_dioxide_bucket",
+    "mhera:sulfur_dioxide_cell",
+    "mhera:sulfur_trioxide",
+    "mhera:sulfur_trioxide_bucket",
+    "mhera:sulfur_trioxide_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取与用途",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中，硫粉与 1,000 mB 压缩空气低热反应，生成 200 mB 二氧化硫。再加入 500 mB 压缩空气，中热氧化为等量三氧化硫。两步也可分别改用 200、100 mB 氧气，耗时减半。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中，每 200 mB 三氧化硫与等量水反应，得到 200 mB 硫酸。普通水需要 160 刻，蒸馏水需要 80 刻。"
+        },
+        {
+          "type": "paragraph",
+          "text": "安装§<link;mhera:fluid_tank_expansion_upgrade#overview;流体罐扩展升级>后，在第三个输入槽加入 800 mB 硫酸。循环吸收每批用 40 刻，产出 1,000 mB，其中 800 mB 需送回输入槽。连续生产时可锁定该配方。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每 200 mB 酸可浸出 2 份粉碎铜矿石，得到 3 份纯净的粉碎铜矿石，也可处理 4 份矿渣。未涂蜡的氧化铜建材每次清洗 8 件，形状和数量不变。"
+        },
+        {
+          "type": "paragraph",
+          "text": "硫酸还用于电路板、高级充电电池、磷肥、§<link;mhera:gypsum#overview;石膏>、§<link;mhera:hydrochloric_acid#overview;盐酸>、§<link;mhera:sodium_silicate_solution#overview;白炭黑>和§<link;mhera:hydrolysate#overview;水解糖液>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:iodine_tablet#overview;海带提碘>时，每份海带浸膏消耗 100 mB 硫酸和 100 mB §<link;mhera:chlorine#overview;氯气>，可得 4 份碘。"
+        }
+      ]
+    },
+    {
+      "id": "field_use",
+      "title": "手持单元与雾化",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿装有硫酸的通用流体单元，副手拿装水的通用流体单元，潜行右击方解石。两个单元各消耗 200 mB，方解石转化为 2 份石膏粉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用主手硫酸单元潜行右击未涂蜡的氧化铜建材，按氧化程度每件消耗 7、13 或 19 mB。双层台阶按两件合计后向上取整。箱子等带方块实体的建材请先清空并拆下，再送入反应池。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:chemical_sprayer#overview;化学喷射器>每刻消耗 10 mB 硫酸。直接喷射、酸雾和地面酸液每次造成 6 点基础伤害，并使目标失明 3 秒。护甲可减免其中 3 点伤害。易腐蚀的金属护具每件损耗 12 点耐久，金甲不掉耐久。完整防护套装可免受上述影响。"
+        }
+      ]
+    }
+  ]
+}

@@ -122,34 +122,18 @@ for name, texture in {
     'machine': 'blocks/resource/machine',
     'tin_ore': 'blocks/resource/ore/tin_ore',
     'deepslate_tin_ore': 'blocks/resource/ore/deepslate_tin_ore',
-    'rubber_leaves': 'blocks/resource/rubber_leaves',
 }.items(): cube_model(name, texture)
 block_model('rubber_leaves', {'parent': 'minecraft:block/cube_all', 'render_type': 'minecraft:cutout_mipped',
     'textures': {'all': tex('blocks/resource/rubber_leaves')}})
+# Vary the leaf clusters across broad crowns without rotating the item in inventory.
+blockstate('rubber_leaves', {'variants': {'': [
+    {'model':mod('block/rubber_leaves'), 'x':x, 'y':y}
+    for x, y in ((0, 0), (90, 90), (180, 0), (270, 90))
+]}})
+block_item('rubber_leaves')
 block_model('rubber_sapling', {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout', 'textures': {'cross': tex('blocks/resource/rubber_sapling')}})
 blockstate('rubber_sapling', {'variants': {'': {'model': mod('block/rubber_sapling')}}})
 item_sprite('rubber_sapling', 'blocks/resource/rubber_sapling')
-
-# Explicit faces let every world-axis + resin-hole combination remain valid.
-axes = {'x': ('east', 'west'), 'y': ('up', 'down'), 'z': ('north', 'south')}
-holes = ['none'] + [f'{state}_{face}' for state in ('wet','dry') for face in ('north','east','south','west')]
-variants = {}
-for axis, ends in axes.items():
-    for hole in holes:
-        state_name = hole.split('_')[0] if hole != 'none' else None
-        sides = 'rubber_wood_' + state_name + '_leftrightback' if state_name else 'rubber_wood_sides'
-        end = 'rubber_wood_' + state_name + '_bottomtop' if state_name else 'rubber_wood_bottomtop'
-        face_textures = {face: tex('blocks/resource/' + sides) for face in ('up','down','north','south','east','west')}
-        for face in ends: face_textures[face] = tex('blocks/resource/' + end)
-        if hole != 'none':
-            state, face = hole.split('_')
-            face_textures[face] = tex('blocks/resource/rubber_wood_' + state + '_front')
-        face_textures['particle'] = tex('blocks/resource/' + sides)
-        model = 'rubber_log_' + axis + '_' + hole
-        block_model(model, {'parent': 'minecraft:block/cube', 'textures': face_textures})
-        variants['axis=' + axis + ',resin_hole=' + hole] = {'model': mod('block/' + model)}
-blockstate('rubber_log', {'variants': variants})
-block_item('rubber_log', 'rubber_log_y_none')
 
 # Each operating machine has its own real front/side/top art. Facing=north is unrotated.
 machines = {
@@ -193,11 +177,11 @@ variants['facing=down'] = {'model': mod('block/batbox'), 'x': 90}
 blockstate('batbox', {'variants': variants})
 block_item('batbox')
 if extended_energy:
-    for name in ('cesu','mfe','mfsu'):
+    for name in ('cesu','mfe','mfsu','uhv_storage'):
         base='blocks/wiring/storage/'+name+'_'
-        side=base+('leftrightback' if name=='mfsu' else 'leftright')
+        side=base+('leftrightback' if name in ('mfsu','uhv_storage') else 'leftright')
         block_model(name, {'parent':'minecraft:block/cube','textures':{
-            'north':tex(base+'front'), 'south':tex(side if name=='mfsu' else base+'back'),
+            'north':tex(base+'front'), 'south':tex(side if name in ('mfsu','uhv_storage') else base+'back'),
             'west':tex(side),'east':tex(side),'up':tex(base+'bottomtop'),
             'down':tex(base+'bottomtop'),'particle':tex(side)}})
         variants={}
@@ -294,7 +278,7 @@ if forge:
         'textures': {'layer0': tex('items/battery/re_battery_0')},
         'overrides': [{'predicate': {'mhera:charge': level / 4},
                        'model': mod('item/re_battery_' + str(level))} for level in range(1, 5)]})
-for name in ('treetap','forge_hammer','cutter','bronze_pickaxe'):
+for name in ('treetap','rubber_bark_blade','forge_hammer','cutter','bronze_pickaxe'):
     item_sprite(name, 'items/tool/' + name, True)
 if materials_enabled:
     with (Path(__file__).parent / 'material-assets.tsv').open(encoding='utf-8',newline='') as f:
@@ -446,6 +430,7 @@ if args.logistics:
 # Tool remainder is implemented by the native item classes on each platform.
 R = {
  'treetap':([' P ','PPP','P  '], {'P':'#minecraft:planks'},1),
+ 'rubber_bark_blade':([' P','S '], {'P':'mhera:iron_plate','S':'minecraft:stick'},1),
  'forge_hammer':(['II ','ISS','II '], {'I':'minecraft:iron_ingot','S':'minecraft:stick'},1),
  'cutter':(['P P',' P ','I I'], {'P':'mhera:iron_plate','I':'minecraft:iron_ingot'},1),
  'circuit':(['CCC','RPR','CCC'], {'C':'mhera:insulated_copper_cable','R':'minecraft:redstone','P':'mhera:iron_plate'},1),
@@ -473,7 +458,7 @@ shapeless = {
  'tin_cable':(['mhera:tin_plate','mhera:cutter'],3),
  'insulated_copper_cable':(['mhera:rubber','mhera:copper_cable'],1),
  'insulated_tin_cable':(['mhera:rubber','mhera:tin_cable'],1),
- 'bronze_dust':(['mhera:crushed_tin'] + ['mhera:crushed_copper'] * 3,4),
+ 'bronze_dust':(['mhera:tin_dust'] + ['mhera:copper_dust'] * 3,4),
 }
 if extended_energy:
     shapeless['insulated_iron_cable']=(['mhera:rubber','mhera:iron_cable'],1)
@@ -514,6 +499,22 @@ if args.logistics:
             ['mhera:bronze_casing', 'mhera:bronze_casing', 'mhera:bronze_fluid_pipe_tiny', 'minecraft:' + actuator], 1)
     shapeless['pump_cover_lv']=(['mhera:bronze_fluid_pipe_medium','minecraft:piston','mhera:insulated_copper_cable'],1)
     shapeless['pump_cover_mv']=(['mhera:steel_fluid_pipe_medium','minecraft:piston','mhera:insulated_gold_cable'],1)
+    R['lead_acid_battery'] = (['PCP', 'BSB', 'PRP'], {
+        'P': mod('lead_plate'), 'C': mod('double_insulated_gold_cable'),
+        'B': mod('advanced_re_battery'), 'S': mod('sulfur_dust'), 'R': mod('rubber')}, 1)
+    R['lithium_iron_phosphate_battery'] = (['GCG', 'ILI', 'PDP'], {
+        'G': mod('carbon_plate'), 'C': mod('advanced_circuit'), 'I': mod('iron_plate'),
+        'L': mod('lapotron_crystal'), 'P': 'minecraft:bone_meal', 'D': mod('lithium_dust')}, 1)
+    R['ternary_lithium_battery'] = (['GCG', 'DLD', 'PIP'], {
+        'G': mod('carbon_plate'), 'C': mod('advanced_circuit'), 'D': mod('lithium_dust'),
+        'L': mod('lithium_iron_phosphate_battery'), 'P': mod('gold_plate'), 'I': mod('iridium_shard')}, 1)
+    R['uhv_storage'] = (['PCP', 'TST', 'GAG'], {
+        'P': mod('lithium_iron_phosphate_battery'), 'C': mod('uhv_cable'),
+        'T': mod('ternary_lithium_battery'), 'S': mod('mfsu'),
+        'G': mod('carbon_plate'), 'A': mod('advanced_circuit')}, 1)
+    R['uhv_storage_chargepad'] = (['PCP', 'WSW'], {
+        'P': 'minecraft:heavy_weighted_pressure_plate', 'C': mod('advanced_circuit'),
+        'W': mod('coil'), 'S': mod('uhv_storage')}, 1)
 # Independent recipes keep replacements affordable without consuming lower tiers.
 R['uhv_cable'] = (['GGG', 'CIC', 'GGG'], {'G': mod('glass_fibre_cable'), 'C': mod('carbon_plate'), 'I': mod('iridium_shard')}, 6)
 for cable in ('detector_cable','splitter_cable'):
@@ -531,7 +532,19 @@ for name, (pattern, keys, count) in R.items():
         'result': result('wrench' if name == 'wrench_down' else name,count)})
 for name, (inputs,count) in shapeless.items():
     data(recipe_dir + name, {'type':'minecraft:crafting_shapeless', 'ingredients':[ingredient(x) for x in inputs], 'result': result(name,count)})
-base_smelting=[('raw_tin','tin_ingot',0.5),('resin','rubber',0.3),('bronze_dust','bronze_ingot',0.0)]
+# Gypsum is reversible only as an intact storage block. Use exact items for
+# reinforced insulation, preserving the normal rubber recipes.
+for name, source, product, count in (
+    ('gypsum_block', ['gypsum_dust'] * 4, 'gypsum_block', 1),
+    ('gypsum_dust_from_block', ['gypsum_block'], 'gypsum_dust', 4),
+    ('gypsum_board', ['gypsum_dust', 'minecraft:paper'] * 2, 'gypsum_board', 2),
+    ('reinforced_copper_cable', ['reinforced_rubber', 'copper_cable'], 'insulated_copper_cable', 1),
+    ('reinforced_tin_cable', ['reinforced_rubber', 'tin_cable'], 'insulated_tin_cable', 1),
+):
+    data(recipe_dir + name, {'type': 'minecraft:crafting_shapeless',
+        'ingredients': [ingredient(x if ':' in x else mod(x)) for x in source],
+        'result': result(product, count)})
+base_smelting=[('steel_dust','steel_ingot',0.0),('raw_tin','tin_ingot',0.5),('resin','rubber',0.3),('bronze_dust','bronze_ingot',0.0)]
 for source, product, xp in base_smelting:
     data(recipe_dir + product + '_from_' + source, {'type':'minecraft:smelting', 'ingredient':ingredient(mod(source)),
         'result': mod(product) if forge else {'id': mod(product)}, 'experience':xp, 'cookingtime':200})
@@ -608,7 +621,7 @@ for name in ('rubber_log','rubber_sapling','machine','iron_furnace','generator',
              'electric_furnace','compressor','extractor','copper_cable','insulated_copper_cable','tin_cable','insulated_tin_cable'):
     self_drop(name)
 if extended_energy:
-    for name in ('cesu','mfe','mfsu'):
+    for name in ('cesu','mfe','mfsu','uhv_storage'):
         self_drop(name)
     for name,_,_,_,_ in cables[4:]:
         self_drop(name)
@@ -644,7 +657,7 @@ def minecraft_tag(path, values):
 pickaxe = ['tin_ore','deepslate_tin_ore','machine','iron_furnace','generator','batbox','macerator',
     'electric_furnace','compressor','extractor','copper_cable','insulated_copper_cable','tin_cable','insulated_tin_cable']
 if extended_energy:
-    pickaxe += ['cesu','mfe','mfsu'] + [name for name,_,_,_,_ in cables[4:]]
+    pickaxe += ['cesu','mfe','mfsu','uhv_storage','uhv_storage_chargepad'] + [name for name,_,_,_,_ in cables[4:]]
 if args.logistics:
     pickaxe.extend(special_pipes)
     pickaxe += ['bronze_tank','iron_tank','steel_tank','iridium_tank']
@@ -670,10 +683,10 @@ def state(name, **properties): return {'Name':mod(name),'Properties':properties}
 wood_states = [{'data':state('rubber_log',axis='y',resin_hole=hole), 'weight':6 if hole=='none' else 1}
                for hole in ('none','wet_north','wet_east','wet_south','wet_west')]
 tree_config = {
- 'decorators':[], 'foliage_placer':{'type':'minecraft:blob_foliage_placer','height':3,'offset':0,'radius':2},
+ 'decorators':[], 'foliage_placer':{'type':'minecraft:fancy_foliage_placer','height':4,'offset':4,'radius':2},
  'foliage_provider':{'type':'minecraft:simple_state_provider','state':state('rubber_leaves',distance='7',persistent='false',waterlogged='false')},
  'ignore_vines':True, 'minimum_size':{'type':'minecraft:two_layers_feature_size','limit':1,'lower_size':0,'upper_size':1},
- 'trunk_placer':{'type':'minecraft:straight_trunk_placer','base_height':5,'height_rand_a':2,'height_rand_b':0},
+ 'trunk_placer':{'type':'minecraft:fancy_trunk_placer','base_height':7,'height_rand_a':3,'height_rand_b':1},
  'trunk_provider':{'type':'minecraft:weighted_state_provider','entries':wood_states}}
 if newest:
     tree_config['below_trunk_provider']={'type':'minecraft:simple_state_provider','state':{'Name':'minecraft:dirt'}}
@@ -688,17 +701,34 @@ rubber_ground = {'type': 'minecraft:any_of', 'predicates': [
         {'type': 'minecraft:matching_block_tag', 'offset': [0, -2, 0], 'tag': 'minecraft:dirt'},
     ]},
 ]}
-data('worldgen/placed_feature/rubber_tree', {'feature':mod('rubber_tree'),'placement':[
- {'type':'minecraft:rarity_filter','chance':6}, {'type':'minecraft:in_square'},
- {'type':'minecraft:surface_water_depth_filter','max_water_depth':0}, {'type':'minecraft:heightmap','heightmap':'OCEAN_FLOOR'},
- {'type':'minecraft:biome'}, {'type':'minecraft:block_predicate_filter','predicate':rubber_ground}]})
-data('tags/worldgen/biome/has_rubber_trees', {'replace': False, 'values': [
-    '#minecraft:is_forest', '#minecraft:is_jungle', 'minecraft:plains',
-    'minecraft:sunflower_plains', 'minecraft:snowy_plains', 'minecraft:ice_spikes',
-]})
 loader='forge' if forge else 'neoforge'
-for name,biomes,step in [('tin_ore','#minecraft:is_overworld','underground_ores'), ('rubber_tree','#mhera:has_rubber_trees','vegetal_decoration')]:
-    data(loader + '/biome_modifier/add_' + name, {'type':loader + ':add_features','biomes':biomes,'features':mod(name),'step':step})
+def add_feature(name, biomes, step):
+    data(loader + '/biome_modifier/add_' + name, {'type':loader + ':add_features',
+         'biomes':biomes, 'features':mod(name), 'step':step})
+
+add_feature('tin_ore', '#minecraft:is_overworld', 'underground_ores')
+
+# Biome modifiers run after vanilla trees and undergrowth. Look through leaves, but
+# keep fluids and trunks as obstructions so the soil test rejects submerged sites.
+def rubber_trees(name, tag, biomes, chance=1):
+    placement = [] if chance == 1 else [{'type':'minecraft:rarity_filter', 'chance':chance}]
+    placement.extend([
+        {'type':'minecraft:in_square'},
+        {'type':'minecraft:heightmap', 'heightmap':'MOTION_BLOCKING_NO_LEAVES'},
+        {'type':'minecraft:biome'},
+        {'type':'minecraft:block_predicate_filter', 'predicate':rubber_ground},
+    ])
+    data('worldgen/placed_feature/' + name, {'feature':mod('rubber_tree'), 'placement':placement})
+    data('tags/worldgen/biome/' + tag, {'replace':False, 'values':biomes})
+    add_feature(name, '#' + mod(tag), 'vegetal_decoration')
+
+rubber_trees('rubber_tree', 'has_rubber_trees', [
+    '#minecraft:is_forest', '#minecraft:is_jungle', 'minecraft:windswept_forest',
+    {'id':'minecraft:cherry_grove', 'required':False},
+])
+rubber_trees('rubber_tree_sparse', 'has_sparse_rubber_trees', [
+    'minecraft:plains', 'minecraft:sunflower_plains', 'minecraft:snowy_plains', 'minecraft:ice_spikes',
+], chance=12)
 
 repo = Path(__file__).resolve().parents[2]
 # The game stitches Machinera sprite names only when its atlas definition explicitly includes them.
@@ -731,6 +761,10 @@ if args.target == 'forge-1.20.1':
 generate_world(repo, out, args.target, write)
 generate_advancements(repo, args.target, write)
 generate_families(repo, out, args.target, write)
+if not materials_enabled:
+    # Supply the base bronze recipe's dust tags without enabling optional industrial recipes.
+    for metal in ('copper', 'tin'):
+        item_sprite(f'{metal}_dust', f'items/resource/dust/{metal}')
 generate_common_tags(repo, out, forge, newest, write)
 
 # Vanilla's slow_bouncy tag also contains stone, bricks and other unrelated blocks.
@@ -761,11 +795,33 @@ for entry in classic["recipes"]:
     recipe["result"] = result(entry["output"], entry["count"])
     data(recipe_dir + "classic/" + entry["output"], recipe)
 
+# One solid UU replaces part of a component recipe. Keep each shortcut separate from
+# the ordinary recipe so a data pack can override either one independently.
+uu_shortcuts = {
+    'circuit': ['mhera:iron_plate', 'minecraft:redstone', 'minecraft:redstone'],
+    'advanced_circuit': ['mhera:circuit', 'minecraft:glowstone_dust', 'minecraft:glowstone_dust'],
+    'electric_motor': ['mhera:coil', 'minecraft:iron_ingot'],
+    'carbon_mesh': ['mhera:carbon_fibre'],
+    'raw_crystal_memory': ['mhera:silicon_dioxide_dust', 'mhera:silicon_dioxide_dust', 'mhera:obsidian_dust'],
+}
+for output, parts in uu_shortcuts.items():
+    data(recipe_dir + 'uu/' + output, {
+        'type': 'minecraft:crafting_shapeless',
+        'ingredients': [ingredient(part) for part in ['mhera:uu_matter', *parts]],
+        'result': result(output),
+    })
+
 if args.logistics:
     generate_cell_recipes(repo, forge, newest, write)
 
-# Chemical Reaction Pool & its four dedicated upgrades (early-to-mid game LV/MV progression)
-chemical_crafting = {
+# Workshop machines and dedicated upgrades
+workshop_crafting = {
+    'alloy_furnace': (
+        ['PHP', 'CFC', 'PMP'],
+        {'P': mod('copper_plate'), 'H': 'minecraft:hopper', 'C': mod('coil'),
+         'F': mod('electric_furnace'), 'M': mod('advanced_machine')},
+        1,
+    ),
     'chemical_reaction_pool': (
         ['GTG', 'CMC', 'PWP'],
         {'G': 'minecraft:glass', 'T': mod('tank'), 'C': mod('circuit'),
@@ -804,7 +860,7 @@ chemical_crafting = {
         1,
     ),
 }
-for cname, (pattern, keys, count) in chemical_crafting.items():
+for cname, (pattern, keys, count) in workshop_crafting.items():
     data(recipe_dir + cname, {
         'type': 'minecraft:crafting_shaped',
         'pattern': pattern,
@@ -864,7 +920,46 @@ with (repo / 'spec/registry/chemical-reaction-recipes.tsv').open(encoding='utf-8
         heat_tier = (row.get('heat_tier') or '').strip().lower()
         if heat_tier and heat_tier != 'none':
             payload['heat_tier'] = heat_tier
+        mods = row.get('required_mods', '-')
+        if mods and mods != '-':
+            payload['required_mods'] = mods.split(',')
         data('chemical_reaction/' + stem, payload)
+        if stem == 'wood_pulp_paper':
+            # Resolve exact, versioned overworld log and wood IDs. Never accept stems,
+            # planks, or a tag that a pack could expand to include processed paper.
+            with (repo / 'spec/registry/processing-tags.tsv').open(encoding='utf-8') as tags:
+                for row_tags in csv.reader(tags, delimiter='\t'):
+                    if len(row_tags) != 2:
+                        continue
+                    tag, values = row_tags
+                    if not tag.endswith('_logs') or not tag.startswith(('minecraft:', 'mhera:')):
+                        continue
+                    if (legacy_1192 and tag == 'minecraft:cherry_logs') or (
+                            not newest and tag == 'minecraft:pale_oak_logs'):
+                        continue
+                    for log in values.split(','):
+                        if log == 'minecraft:oak_log':
+                            continue
+                        data('chemical_reaction/wood_pulp_paper_' + log.split(':')[1], {
+                            **payload,
+                            'item_inputs': [payload['item_inputs'][0], {'item': log, 'count': 2}],
+                        })
+        # Oxidation changes the surface, never the shape or count. Only generate
+        # unwaxed variants that are items in the selected vanilla version.
+        if stem in ('clean_exposed_copper', 'clean_weathered_copper', 'clean_oxidized_copper'):
+            stage = stem.split('_')[1]
+            shapes = ['cut_copper', 'cut_copper_slab', 'cut_copper_stairs']
+            if not forge:
+                shapes += ['chiseled_copper', 'copper_grate', 'copper_bulb', 'copper_door', 'copper_trapdoor']
+            if newest:
+                shapes += ['copper_chest', 'copper_golem_statue', 'copper_bars', 'copper_chain',
+                           'copper_lantern', 'lightning_rod']
+            for shape in shapes:
+                data(f'chemical_reaction/{stem}_{shape}', {
+                    **payload,
+                    'item_inputs': [{'item': f'minecraft:{stage}_{shape}', 'count': 8}],
+                    'item_outputs': [{'item': 'minecraft:' + shape, 'count': 8}],
+                })
 
 # Emit optional cross-mod data-driven recipes guarded by required_mods and load-time presence pruning.
 tag_ns = 'forge' if forge else 'c'

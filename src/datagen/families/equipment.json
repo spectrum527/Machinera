@@ -12,6 +12,9 @@
     "single_use_battery": {},
     "energy_crystal": {},
     "lapotron_crystal": {},
+    "lead_acid_battery": {},
+    "lithium_iron_phosphate_battery": {},
+    "ternary_lithium_battery": {},
     "charging_re_battery": {},
     "advanced_charging_re_battery": {},
     "charging_energy_crystal": {},
@@ -55,6 +58,7 @@
     "batbox_chargepad": {"facing": "all", "active": true},
     "cesu_chargepad": {"facing": "all", "active": true},
     "mfe_chargepad": {"facing": "all", "active": true},
+    "uhv_storage_chargepad": {"facing": "all", "active": true},
     "mfsu_chargepad": {"facing": "all", "active": true}
   }
 }

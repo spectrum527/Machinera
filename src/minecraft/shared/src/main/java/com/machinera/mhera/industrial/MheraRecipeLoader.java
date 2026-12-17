@@ -12,6 +12,7 @@ import com.machinera.mhera.content.MheraDataRecipes.UuAmplifierEntry;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.RecipePresenceFilter;
 import com.machinera.mhera.content.ThermalProcessRegistry;
+import com.machinera.mhera.content.UuValues;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.JarURLConnection;
@@ -40,9 +41,7 @@ import org.slf4j.LoggerFactory;
  * RecipePresenceFilter}, leaving zero dead recipes and zero per-tick filtering overhead.
  */
 public final class MheraRecipeLoader {
-    /**
-     * Dynamic owner namespace reserved for Machinera's own datapack-loaded Blast Furnace entries.
-     */
+    /** Dynamic owner namespace for Machinera's own reloadable workshop recipes. */
     public static final String DATAPACK_OWNER = "mhera:datapack";
 
     private static final Logger LOG = LoggerFactory.getLogger(MheraRecipeLoader.class);
@@ -210,6 +209,11 @@ public final class MheraRecipeLoader {
                 DATAPACK_OWNER,
                 WorkshopRecipeRegistry.BLAST_FURNACE,
                 toWorkshopBlastRecipes(activeBlast));
+        UuValues.setPresenceFilter(filter);
+        WorkshopRecipeRegistry.replaceDynamicRecipes(
+                DATAPACK_OWNER,
+                WorkshopRecipeRegistry.ALLOY_FURNACE,
+                optionalAlloys(filter == null ? RecipePresenceFilter.ALLOW_ALL : filter));
         CompatMaterialVisibility.publish(processing);
         WorkshopRecipeRegistry.invalidateCache();
     }
@@ -224,6 +228,7 @@ public final class MheraRecipeLoader {
             applyBundle(bundle, filter);
         } else {
             ChemicalReactionRecipes.setPresenceFilter(filter);
+            UuValues.setPresenceFilter(filter);
         }
     }
 
@@ -233,6 +238,7 @@ public final class MheraRecipeLoader {
         CompatMaterialVisibility.publish(
                 new CompatMaterialVisibility.Snapshot(Map.of(), Map.of(), Map.of()));
         ChemicalReactionRecipes.resetToBuiltin();
+        UuValues.setPresenceFilter(null);
         ThermalProcessRegistry.clearDatapackForTest();
         PortableSprayRegistry.clearDatapackForTest();
         WorkshopRecipeRegistry.clearDynamicRecipes(DATAPACK_OWNER);
@@ -394,6 +400,19 @@ public final class MheraRecipeLoader {
         if (byCategory == null) return List.of();
         var map = byCategory.get(category);
         return map == null || map.isEmpty() ? List.of() : List.copyOf(map.entrySet());
+    }
+
+    private static List<WorkshopRecipe> optionalAlloys(RecipePresenceFilter filter) {
+        String type = WorkshopRecipeRegistry.ALLOY_FURNACE;
+        return WorkshopRecipes.builtinForType(type).stream()
+                .filter(recipe -> recipe.id().startsWith(type + "/compat_"))
+                .filter(recipe -> filter.itemExists(recipe.outputs().get(0).id()))
+                .filter(
+                        recipe ->
+                                recipe.inputs().stream()
+                                        .allMatch(in -> filter.itemOrTagPresent(in.id())))
+                .map(WorkshopRecipeRegistry::toPublic)
+                .toList();
     }
 
     private static List<WorkshopRecipe> toWorkshopBlastRecipes(List<BlastFurnaceEntry> entries) {

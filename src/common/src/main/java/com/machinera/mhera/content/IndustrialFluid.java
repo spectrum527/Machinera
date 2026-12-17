@@ -24,6 +24,16 @@ public record IndustrialFluid(
         return density <= 0 || path.equals("biogas");
     }
 
+    /** Read untyped tank strings written before ethanol moved from Cultivera. */
+    public static String savedId(String id) {
+        if (id == null) return "";
+        return switch (id) {
+            case "cvera:ethanol" -> "mhera:ethanol";
+            case "cvera:flowing_ethanol" -> "mhera:flowing_ethanol";
+            default -> id;
+        };
+    }
+
     private static IndustrialFluid parse(String line) {
         var values = line.split("\t");
         return new IndustrialFluid(

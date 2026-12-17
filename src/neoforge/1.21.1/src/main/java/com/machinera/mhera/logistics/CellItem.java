@@ -39,6 +39,8 @@ public final class CellItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (com.machinera.mhera.industrial.AcidTreatment.use(context))
+            return InteractionResult.SUCCESS;
         var player = context.getPlayer();
         if (player == null) return InteractionResult.PASS;
         var pos = context.getClickedPos();

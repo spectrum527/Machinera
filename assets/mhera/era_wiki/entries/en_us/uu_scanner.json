@@ -113,8 +113,32 @@
               "Diamond / Iridium Ore / Netherite Scrap",
               "40,000 / 120,000 / 250,000 uL",
               "40 / 120 / 250 mB"
+            ],
+            [
+              "Glass / String",
+              "40 / 250 µL",
+              "0.04 / 0.25 mB"
+            ],
+            [
+              "Coil / Electric Motor",
+              "7,500 / 20,000 µL",
+              "7.5 / 20 mB"
+            ],
+            [
+              "Electronic Circuit / Advanced Circuit",
+              "10,000 / 22,000 µL",
+              "10 / 22 mB"
+            ],
+            [
+              "Shulker Shell / Echo Shard",
+              "32,000 µL each",
+              "32 mB each"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The sample must match the default item, including its components. See §<link;mhera:uu_matter#integration;optional items and recipe lookup> for per-item costs."
         }
       ]
     }

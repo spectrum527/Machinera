@@ -8,6 +8,27 @@ import org.junit.jupiter.api.Test;
 
 class AccessLayoutTest {
     @Test
+    void recipeViewersFollowTheVisibleControlAcrossResizes() {
+        var panel = AccessLayout.fit(480, 270);
+        var entry = AccessLayout.entry(270, 328, 52, 166);
+        assertEquals(new Rect(332, 78, 26, 20), entry);
+        assertEquals(new Rect(330, 76, 30, 24), panel.exclusion(entry, false));
+        assertEquals(new Rect(96, 21, 288, 228), panel.exclusion(entry, true));
+
+        var small = AccessLayout.fit(320, 181);
+        var viewport = PanelViewport.fit(320 - AccessPanel.ENTRY_GUTTER, 181, 350, 210);
+        int right = viewport.left() + viewport.drawSize(350);
+        var scaledEntry = AccessLayout.entry(181, right, viewport.top(), viewport.drawSize(210));
+        var closed = small.exclusion(scaledEntry, false);
+        assertEquals(right + 2, closed.x());
+        assertEquals(viewport.top() + 24, closed.y());
+        assertEquals(30, closed.w());
+        assertEquals(24, closed.h());
+        assertTrue(closed.x() + closed.w() <= 320);
+        assertEquals(new Rect(16, 6, 288, 168), small.exclusion(scaledEntry, true));
+    }
+
+    @Test
     void allFacesFitEvenAtTheMinimumStandardViewport() {
         var panel = AccessLayout.fit(320, 240);
         assertEquals(6, panel.rows());

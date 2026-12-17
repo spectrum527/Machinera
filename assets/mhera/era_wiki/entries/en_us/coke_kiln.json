@@ -24,8 +24,23 @@
       "title": "Overview and multiblock structure",
       "blocks": [
         {
+          "type": "image",
+          "texture": "mhera:textures/gui/illustrations/coke_kiln_layers.png",
+          "width": 192,
+          "height": 58,
+          "caption": "Top, middle and bottom layers from left to right, seen from above. The flame marks the front controller. Leave the dashed square empty."
+        },
+        {
           "type": "paragraph",
-          "text": "The §<item;mhera:coke_kiln> is a non-electric 3x3x3 hollow multiblock kiln that pyrolyzes coal and logs over 1,200 ticks (60.0 seconds) without fuel or FE. Forming the structure requires 26 kiln blocks enclosing a single air block at the center."
+          "text": "The §<item;mhera:coke_kiln_hatch> faces up at the top center. The §<item;mhera:coke_kiln_grate> faces down at the bottom center. Face the controller outward and fill the other 23 spaces with §<item;mhera:refractory_bricks>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Right-click the controller to open the kiln once it forms. If the structure is incomplete, the controller shows what to check and where."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:coke_kiln> is a hollow 3×3×3 structure that needs no power. It converts coal to §<item;mhera:coke> or logs to charcoal in 1,200 ticks (60 seconds). Both processes yield creosote."
         },
         {
           "type": "table",

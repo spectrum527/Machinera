@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 140,
   "title": "重水",
-  "summary": "在化学反应池中由蒸馏水与氢气浓缩制得的含氘工业流体。",
+  "summary": "铀堆或 MOX 堆可用重水作减速剂，电解重水可获得氘气。",
   "icon": "mhera:heavy_water_cell",
   "tags": [
     "重水",
@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "重水是在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中浓缩制得的含氘流体。每消耗 1,000 mB 蒸馏水与 200 mB 氢气，在 64 FE/t 下反应 200 刻，可产出 100 mB 重水与 500 mB 热水；它也可通过其他合成方式调配。"
+          "text": "§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>每次消耗 1 份硫粉、200 mB 氢气和 1,000 mB 水，产出 900 mB 蒸馏水、100 mB 重水和 1 份废料。"
         },
         {
           "type": "paragraph",
-          "text": "重水可储存在通用流体单元、流体桶或储罐中，作为同位素化工与高级核能扩展工艺的氘源储备。"
+          "text": "将水或重水用管道、桶或通用流体单元送入核反应堆、核反应仓或成型压力容器的流体接口。每个运转周期，每四个燃料单元消耗 1 mB 减速剂，不足四个按四个计。水转为重水，重水转为超重水。足量供应时，燃料棒耐久消耗分别减少 20% 和 40%。停止裂变时不转换，产物槽满时按原速消耗燃料。两槽各容纳 10,000 mB，换用另一种减速剂前要用完原料并抽走产物。"
         },
         {
           "type": "table",

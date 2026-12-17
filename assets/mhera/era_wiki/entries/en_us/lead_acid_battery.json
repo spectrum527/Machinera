@@ -1,0 +1,36 @@
+{
+  "id": "lead_acid_battery",
+  "category": "batteries_packs",
+  "order": 41,
+  "title": "Lead-Acid Battery",
+  "summary": "Stores 8,000,000 FE and transfers up to 8,192 FE/t.",
+  "icon": "mhera:lead_acid_battery",
+  "tags": [
+    "Lead-Acid Battery",
+    "battery"
+  ],
+  "item_bindings": [
+    "mhera:lead_acid_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Charging and crafting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft one battery with two §<link;mhera:advanced_re_battery#overview;Advanced RE-Batteries>, four lead plates, one double-insulated gold cable, one sulfur dust and one rubber. The new battery starts empty, so drain the two batteries before crafting."
+        },
+        {
+          "type": "paragraph",
+          "text": "The lead-acid battery holds twice as much energy as an §<link;mhera:energy_crystal#overview;Energy Crystal> at the same tier and transfer rate. Empty batteries stack up to 16. Charged batteries do not stack."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lead_acid_battery",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

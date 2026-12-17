@@ -17,66 +17,90 @@ final class LavaInlet implements IFluidHandler {
 
     @Override
     public int getTanks() {
-        return geothermal() ? 1 : 2;
+        return geothermal() ? 1 : 4;
     }
 
     @Override
     public int getTankCapacity(int slot) {
-        return slot < 0 || slot >= getTanks()
-                ? 0
-                : geothermal() ? 8000 : ReactorVessel.TANK_CAPACITY;
+        if (slot < 0 || slot >= getTanks()) return 0;
+        if (geothermal()) return 8000;
+        var t = node.moderatorCore();
+        return t == null || slot < 2 && !t.fluidMode ? 0 : ReactorVessel.TANK_CAPACITY;
     }
 
     @Override
     public FluidStack getFluidInTank(int slot) {
         if (getTankCapacity(slot) == 0) return FluidStack.EMPTY;
         if (geothermal()) return WorkshopPlatform.fluid("minecraft:lava", node.liquid);
-        var tank = node.coolantTank();
-        return tank == null
-                ? FluidStack.EMPTY
-                : WorkshopPlatform.fluid(
-                        slot == 0 ? "mhera:coolant" : "mhera:hot_coolant",
-                        tank.coolantAmount(slot == 1));
+        var t = node.moderatorCore();
+        if (t == null) return FluidStack.EMPTY;
+        if (slot >= 2)
+            return WorkshopPlatform.fluid(
+                    t.moderator.fluid(slot == 3), t.moderator.amount(slot == 3));
+        return WorkshopPlatform.fluid(
+                slot == 0 ? "mhera:coolant" : "mhera:hot_coolant", t.coolantAmount(slot == 1));
     }
 
     @Override
     public boolean isFluidValid(int slot, FluidStack stack) {
-        if (slot != 0 || stack.isEmpty()) return false;
+        if (stack.isEmpty() || getTankCapacity(slot) == 0) return false;
         String id = WorkshopPlatform.fluidId(stack);
-        return geothermal() ? WorkshopThermal.isLava(id) : WorkshopThermal.isCoolant(id);
+        if (geothermal()) return WorkshopThermal.isLava(id);
+        var t = node.moderatorCore();
+        return t != null
+                && (slot == 2
+                        ? t.moderator.accepts(id)
+                        : slot == 0 && t.fluidMode && WorkshopThermal.isCoolant(id));
     }
 
     @Override
     public int fill(FluidStack stack, FluidAction action) {
-        if (!isFluidValid(0, stack)) return 0;
-        if (geothermal()) return node.fillLava(stack.getAmount(), action.simulate());
-        var tank = node.coolantTank();
-        if (tank == null) return 0;
-        int accepted = Math.min(stack.getAmount(), ReactorVessel.TANK_CAPACITY - tank.coolant);
-        if (accepted > 0 && action.execute()) {
-            tank.coolant += accepted;
-            tank.setChanged();
-        }
-        return accepted;
+        if (stack.isEmpty()) return 0;
+        if (geothermal())
+            return isFluidValid(0, stack) ? node.fillLava(stack.getAmount(), action.simulate()) : 0;
+        var t = node.moderatorCore();
+        if (t == null) return 0;
+        String id = WorkshopPlatform.fluidId(stack);
+        int n;
+        if (t.fluidMode && WorkshopThermal.isCoolant(id)) {
+            n = Math.min(stack.getAmount(), ReactorVessel.TANK_CAPACITY - t.coolant);
+            if (action.execute()) t.coolant += n;
+        } else n = t.moderator.fill(id, stack.getAmount(), action.simulate());
+        if (n > 0 && action.execute()) t.setChanged();
+        return n;
     }
 
     @Override
     public FluidStack drain(FluidStack stack, FluidAction action) {
-        if (stack.isEmpty() || !WorkshopThermal.isHotCoolant(WorkshopPlatform.fluidId(stack)))
-            return FluidStack.EMPTY;
-        return drain(stack.getAmount(), action);
+        return stack.isEmpty()
+                ? FluidStack.EMPTY
+                : drain(stack.getAmount(), WorkshopPlatform.fluidId(stack), action);
     }
 
     @Override
     public FluidStack drain(int max, FluidAction action) {
-        if (max <= 0 || geothermal()) return FluidStack.EMPTY;
-        var tank = node.coolantTank();
-        if (tank == null) return FluidStack.EMPTY;
-        int removed = Math.min(max, tank.hotCoolant);
-        if (removed > 0 && action.execute()) {
-            tank.hotCoolant -= removed;
-            tank.setChanged();
+        return drain(max, "", action);
+    }
+
+    private FluidStack drain(int max, String filter, FluidAction action) {
+        if (geothermal() || max <= 0) return FluidStack.EMPTY;
+        var t = node.moderatorCore();
+        if (t == null) return FluidStack.EMPTY;
+        boolean coolant =
+                t.fluidMode
+                        && t.hotCoolant > 0
+                        && (filter.isEmpty() || WorkshopThermal.isHotCoolant(filter));
+        String id = coolant ? "mhera:hot_coolant" : t.moderator.fluid(true);
+        if (!coolant && !filter.isEmpty() && !filter.equals(id)) return FluidStack.EMPTY;
+        int n =
+                coolant
+                        ? Math.min(max, t.hotCoolant)
+                        : t.moderator.drain(true, max, action.simulate());
+        if (n <= 0) return FluidStack.EMPTY;
+        if (action.execute()) {
+            if (coolant) t.hotCoolant -= n;
+            t.setChanged();
         }
-        return WorkshopPlatform.fluid("mhera:hot_coolant", removed);
+        return WorkshopPlatform.fluid(id, n);
     }
 }

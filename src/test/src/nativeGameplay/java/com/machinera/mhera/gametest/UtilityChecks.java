@@ -612,8 +612,8 @@ final class UtilityChecks {
                     "fluid-reactor-reference-six-cycles",
                     core.componentUse(0) == 6
                             && core.hullHeat() == 0
-                            && core.coolantAmount(false) == 952
-                            && core.coolantAmount(true) == 48
+                            && core.coolantAmount(false) == 904
+                            && core.coolantAmount(true) == 96
                             && core.offer() == 0);
             var cashier = menu(level, STORE, player);
             var stock = (Container) level.getBlockEntity(STORE.east());

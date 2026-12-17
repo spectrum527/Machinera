@@ -531,6 +531,53 @@
     ]
   },
   {
+    "id": "uhv_storage",
+    "screen": "MachineScreen",
+    "atlas": "guielectricblock",
+    "size": [
+      176,
+      196
+    ],
+    "slots": 42,
+    "anchors": [
+      [
+        56,
+        17
+      ],
+      [
+        56,
+        53
+      ],
+      [
+        8,
+        114
+      ],
+      [
+        152,
+        172
+      ],
+      [
+        8,
+        84
+      ],
+      [
+        26,
+        84
+      ],
+      [
+        44,
+        84
+      ],
+      [
+        62,
+        84
+      ]
+    ],
+    "setup": [
+      "data merge block {target} {machine:{fe:320000000L}}"
+    ]
+  },
+  {
     "id": "batbox_chargepad",
     "screen": "MachineScreen",
     "atlas": "guichargepadblock",
@@ -662,6 +709,37 @@
     ],
     "setup": [
       "data merge block {target} {machine:{fe:80000000L}}"
+    ]
+  },
+  {
+    "id": "uhv_storage_chargepad",
+    "screen": "MachineScreen",
+    "atlas": "guichargepadblock",
+    "size": [
+      176,
+      161
+    ],
+    "slots": 38,
+    "anchors": [
+      [
+        56,
+        17
+      ],
+      [
+        56,
+        53
+      ],
+      [
+        8,
+        79
+      ],
+      [
+        152,
+        137
+      ]
+    ],
+    "setup": [
+      "data merge block {target} {machine:{fe:320000000L}}"
     ]
   },
   {

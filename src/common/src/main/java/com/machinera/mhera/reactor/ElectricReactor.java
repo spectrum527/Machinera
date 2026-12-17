@@ -13,6 +13,11 @@ public final class ElectricReactor {
     public static final int ROWS = 6;
     public static final int SLOTS = STRIDE * ROWS;
 
+    // In fluid mode the final two entries track fresh fission heat in the hull and at the vents.
+    private static final int HULL = SLOTS;
+    private static final int VENTED = HULL + 1;
+    private static final int MB_PER_HEAT = 2;
+
     /**
      * Inventory methods operate on the native stacks so components keep their names and custom
      * data.
@@ -27,6 +32,11 @@ public final class ElectricReactor {
         /** Native component count, used by stackable heating cells. */
         default int count(int slot) {
             return 1;
+        }
+
+        /** Called once per powered cycle with the combined fuel-cell count. */
+        default boolean spendFuel(int cells) {
+            return true;
         }
 
         /** Updates only the machine-owned use field of the same stack. */
@@ -55,7 +65,34 @@ public final class ElectricReactor {
 
     /** Handles the energy, hull heat and installed cooling parts for one component cycle. */
     public void cycle(Grid grid, int chambers, boolean powered, double multiplier) {
+        cycle(grid, chambers, powered, multiplier, null);
+    }
+
+    /**
+     * Runs one fluid-mode cycle and returns the mB to move from cold to hot coolant. Each vented
+     * heat point requires 2 mB for cooling. Only after all vents have been served can another 2 mB
+     * be heated per point of fission heat produced and vented in this cycle. Missing base cooling
+     * returns to the hull. Unused extra recovery expires.
+     */
+    public int fluidCycle(
+            Grid grid,
+            int chambers,
+            boolean powered,
+            double multiplier,
+            int coldMb,
+            int hotRoomMb) {
+        int[] fresh = new int[VENTED + 1];
+        cycle(grid, chambers, powered, multiplier, fresh);
+        int pairs = Math.max(0, Math.min(coldMb, hotRoomMb)) / MB_PER_HEAT;
+        int cooled = Math.min(vented, pairs);
+        returnHeat(vented - cooled);
+        int extra = Math.min(fresh[VENTED], pairs - cooled);
+        return (cooled + extra) * MB_PER_HEAT;
+    }
+
+    private void cycle(Grid grid, int chambers, boolean powered, double multiplier, int[] fresh) {
         int width = width(chambers);
+        int activeCells = 0;
         vented = 0;
         int[] radiation = new int[SLOTS];
         maxHeat = 10_000;
@@ -66,6 +103,7 @@ public final class ElectricReactor {
             maxHeat += spec.hullHeatBonus();
             if (!powered || multiplier <= 0 || !spec.isFuelRod()) continue;
             int cells = spec.fuelCells();
+            activeCells += cells;
             int pulses = spec.basePulses();
             for (int n : adjacent(s, width)) {
                 var neighbor = ReactorComponentRegistry.get(grid.part(n));
@@ -74,7 +112,9 @@ public final class ElectricReactor {
                 if (neighbor.isReflector() || neighbor.isBreeder()) radiation[n] += cells;
             }
             int generated = (int) Math.round(spec.heatMultiplier() * cells * pulses * (pulses + 1));
-            heat += distributeHeat(grid, s, width, generated);
+            int toHull = distributeHeat(grid, s, width, generated, fresh);
+            heat += toHull;
+            if (fresh != null) fresh[HULL] += toHull;
         }
         for (int s = 0; s < SLOTS; s++) {
             if (radiation[s] == 0) continue;
@@ -100,6 +140,7 @@ public final class ElectricReactor {
             if (wear >= limit) grid.replace(s, spec.depletedResultId());
             else grid.wear(s, wear);
         }
+        boolean spend = activeCells > 0 && grid.spendFuel(activeCells);
         rate = 0;
         String[] spentResult = new String[SLOTS];
         for (int s = 0; s < SLOTS; s++) {
@@ -116,14 +157,14 @@ public final class ElectricReactor {
                         spec.moxHeatScale() > 0 ? 1.0 + spec.moxHeatScale() * heat / maxHeat : 1.0;
                 rate += spec.euPerPulse() * cells * pulses * multiplier * moxScale;
                 int limit = spec.maxDurability();
-                if (limit > 0) {
+                if (spend && limit > 0) {
                     int wear = grid.wear(s) + 1;
                     if (wear >= limit) spentResult[s] = spec.depletedResultId();
                     else grid.wear(s, wear);
                 }
             }
             if (spec != null) {
-                cool(grid, s, width, powered, spec);
+                cool(grid, s, width, powered, spec, fresh);
             }
         }
         for (int s = 0; s < SLOTS; s++) {
@@ -166,7 +207,7 @@ public final class ElectricReactor {
         return spec == null ? 0 : spec.maxHeat();
     }
 
-    private static int distributeHeat(Grid grid, int slot, int width, int added) {
+    private static int distributeHeat(Grid grid, int slot, int width, int added, int[] fresh) {
         int[] neighbors = adjacent(slot, width);
         int count = 0;
         for (int n : neighbors) if (heatCapacity(grid.part(n)) > 0) count++;
@@ -175,8 +216,13 @@ public final class ElectricReactor {
             if (capacity == 0) continue;
             int accepted = (added + count - 1) / count;
             int charged = grid.wear(n) + accepted;
-            if (charged > capacity) grid.replace(n, "");
-            else grid.wear(n, charged);
+            if (charged > capacity) {
+                grid.replace(n, "");
+                if (fresh != null) fresh[n] = 0;
+            } else {
+                grid.wear(n, charged);
+                if (fresh != null) fresh[n] += accepted;
+            }
             added -= accepted;
             count--;
         }
@@ -196,7 +242,19 @@ public final class ElectricReactor {
                 : -Math.min(other, Math.min(capacity - stored, amount));
     }
 
-    private void exchange(Grid grid, int slot, int width, ReactorComponent spec) {
+    // Follow the same signed transfers as the physical heat. Remove fresh heat first so a
+    // component holding residual heat can still recover its current fuel input. Heatpacks and
+    // stored component wear never create fresh heat, even beside an active rod.
+    private static void moveFresh(int[] fresh, int from, int to, int amount) {
+        if (fresh == null || amount == 0) return;
+        int source = amount > 0 ? from : to;
+        int target = amount > 0 ? to : from;
+        int moved = Math.min(fresh[source], Math.abs(amount));
+        fresh[source] -= moved;
+        fresh[target] += moved;
+    }
+
+    private void exchange(Grid grid, int slot, int width, ReactorComponent spec, int[] fresh) {
         int cap = spec.maxHeat();
         int own = grid.wear(slot);
         int sideLimit = spec.sideExchangeLimit();
@@ -208,6 +266,7 @@ public final class ElectricReactor {
                 int previous = grid.wear(other);
                 int sent = balance(own, cap, previous, capacity, sideLimit);
                 if (sent != 0) {
+                    moveFresh(fresh, slot, other, sent);
                     grid.wear(other, previous + sent);
                     own -= sent;
                 }
@@ -216,15 +275,17 @@ public final class ElectricReactor {
         int hullLimit = spec.hullExchangeLimit();
         if (hullLimit > 0) {
             int toHull = balance(own, cap, heat, maxHeat, hullLimit);
+            moveFresh(fresh, slot, HULL, toHull);
             heat += toHull;
             own -= toHull;
         }
         grid.wear(slot, own);
     }
 
-    private void cool(Grid grid, int s, int width, boolean powered, ReactorComponent spec) {
+    private void cool(
+            Grid grid, int s, int width, boolean powered, ReactorComponent spec, int[] fresh) {
         if (spec.sideExchangeLimit() > 0 || spec.hullExchangeLimit() > 0) {
-            exchange(grid, s, width, spec);
+            exchange(grid, s, width, spec, fresh);
             return;
         }
         if (powered && spec.isHeatpack()) {
@@ -246,6 +307,7 @@ public final class ElectricReactor {
                 var neighbor = ReactorComponentRegistry.get(grid.part(n));
                 if (neighbor != null && neighbor.acceptsAdjacentThermalTransfer()) {
                     int removed = Math.min(amount, grid.wear(n));
+                    moveFresh(fresh, n, VENTED, removed);
                     vented += removed;
                     grid.wear(n, grid.wear(n) - removed);
                 }
@@ -256,12 +318,15 @@ public final class ElectricReactor {
         if (cooling <= 0) return;
         int suction = spec.hullDraw();
         int moved = Math.min(heat, suction);
+        moveFresh(fresh, HULL, s, moved);
         heat -= moved;
         int hot = grid.wear(s) + moved;
         if (hot > spec.maxHeat()) {
             grid.replace(s, "");
+            if (fresh != null) fresh[s] = 0;
         } else {
             int removed = Math.min(hot, cooling);
+            moveFresh(fresh, s, VENTED, removed);
             vented += removed;
             grid.wear(s, hot - removed);
         }
@@ -286,7 +351,7 @@ public final class ElectricReactor {
         return heat;
     }
 
-    /** Current continuous electrical generation in EU/t. */
+    /** Current continuous electrical generation in FE/t before fluid-mode suppression. */
     public double output() {
         return rate;
     }

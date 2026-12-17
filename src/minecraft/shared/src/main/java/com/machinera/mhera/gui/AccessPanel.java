@@ -1,5 +1,8 @@
 package com.machinera.mhera.gui;
 
+import static com.machinera.mhera.gui.AccessLayout.ENTRY_HEIGHT;
+import static com.machinera.mhera.gui.AccessLayout.ENTRY_WIDTH;
+
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.gui.AccessLayout.Rect;
 import java.util.ArrayList;
@@ -8,14 +11,15 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 /** One modal editor in the existing device menu. Only server state lights the selectors. */
 final class AccessPanel {
-    static final int ENTRY_WIDTH = 26;
     static final int ENTRY_GUTTER = ENTRY_WIDTH + 8;
-    private static final int ENTRY_HEIGHT = 20;
+    // Above item stacks, below native tooltips on depth-based clients.
+    static final int FOREGROUND_Z = 260;
     private static final int GEAR_SIZE = 16;
     private static final String KEY = "gui.mhera.access.";
     private static final String[] FACES = {"up", "down", "left", "right", "front", "back"};
@@ -44,8 +48,7 @@ final class AccessPanel {
     private int pointerY;
     private int screenWidth;
     private int screenHeight;
-    private int entryLeft;
-    private int entryTop;
+    private Rect entryBounds;
     private int lastState = -1;
     private int lastChannel = -1;
 
@@ -73,14 +76,8 @@ final class AccessPanel {
     }
 
     void move(int screenWidth, int screenHeight, int panelRight, int panelTop, int panelHeight) {
-        entryLeft = panelRight + 4;
-        entryTop =
-                Math.max(
-                        2,
-                        Math.min(
-                                screenHeight - 22,
-                                panelTop + Math.min(26, panelHeight - ENTRY_HEIGHT)));
-        DeviceScreen.moveAccessWidget(entry, entryLeft, entryTop);
+        entryBounds = AccessLayout.entry(screenHeight, panelRight, panelTop, panelHeight);
+        DeviceScreen.moveAccessWidget(entry, entryBounds.x(), entryBounds.y());
         if (this.screenWidth != screenWidth || this.screenHeight != screenHeight) {
             this.screenWidth = screenWidth;
             this.screenHeight = screenHeight;
@@ -90,6 +87,11 @@ final class AccessPanel {
         }
         if (open && (lastState != menu.accessData() || lastChannel != menu.accessChannel()))
             rebuild();
+    }
+
+    Rect2i exclusionArea() {
+        var area = layout.exclusion(entryBounds, open);
+        return new Rect2i(area.x(), area.y(), area.w(), area.h());
     }
 
     private void open() {
@@ -242,6 +244,8 @@ final class AccessPanel {
     }
 
     void drawGear(PanelCanvas canvas, boolean hovered, boolean focused) {
+        int entryLeft = entryBounds.x();
+        int entryTop = entryBounds.y();
         int right = entryLeft + ENTRY_WIDTH;
         int bottom = entryTop + ENTRY_HEIGHT;
         int border = focused ? 0xfff3d888 : hovered ? 0xffeef4f4 : 0xff9ca9ad;

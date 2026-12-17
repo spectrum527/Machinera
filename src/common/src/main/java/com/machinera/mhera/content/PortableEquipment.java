@@ -9,6 +9,16 @@ public enum PortableEquipment {
     ADVANCED_RE_BATTERY("advanced_re_battery", 400000, 1024, 2, Kind.BATTERY),
     ENERGY_CRYSTAL("energy_crystal", 4000000, 8192, 3, Kind.BATTERY),
     LAPOTRON_CRYSTAL("lapotron_crystal", 40000000, 32368, 4, Kind.BATTERY),
+    LEAD_ACID_BATTERY(
+            "lead_acid_battery", 8_000_000, ENERGY_CRYSTAL.rate, ENERGY_CRYSTAL.tier, Kind.BATTERY),
+    LITHIUM_IRON_PHOSPHATE_BATTERY(
+            "lithium_iron_phosphate_battery",
+            80_000_000,
+            LAPOTRON_CRYSTAL.rate,
+            LAPOTRON_CRYSTAL.tier,
+            Kind.BATTERY),
+    TERNARY_LITHIUM_BATTERY(
+            "ternary_lithium_battery", 160_000_000, 131_072, LAPOTRON_CRYSTAL.tier, Kind.BATTERY),
     CHARGING_RE_BATTERY("charging_re_battery", 160000, 512, 1, Kind.CHARGER),
     ADVANCED_CHARGING_RE_BATTERY("advanced_charging_re_battery", 1600000, 4096, 2, Kind.CHARGER),
     CHARGING_ENERGY_CRYSTAL("charging_energy_crystal", 16000000, 32768, 3, Kind.CHARGER),

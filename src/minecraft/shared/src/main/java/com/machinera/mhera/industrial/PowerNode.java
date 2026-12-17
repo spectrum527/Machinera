@@ -54,6 +54,30 @@ public final class PowerNode extends PowerSaveBase
     boolean fluidMode;
     int coolant;
     int hotCoolant;
+    int warmedLastCycle;
+    final com.machinera.mhera.reactor.ReactorModerator moderator =
+            new com.machinera.mhera.reactor.ReactorModerator();
+
+    boolean fluidDevice() {
+        return kind == PowerKind.GEO_GENERATOR
+                || kind == PowerKind.REACTOR_FLUID_PORT
+                || kind == PowerKind.REACTOR_CHAMBER
+                || kind == PowerKind.NUCLEAR_REACTOR;
+    }
+
+    PowerNode moderatorCore() {
+        if (isRemoved()) return null;
+        if (kind == PowerKind.NUCLEAR_REACTOR) return this;
+        if (kind == PowerKind.REACTOR_CHAMBER && getLevel() instanceof ServerLevel server)
+            return controller(server);
+        return coolantTank();
+    }
+
+    /** Live moderator or separated isotope volume in mB. */
+    public int moderatorAmount(boolean product) {
+        return moderator.amount(product);
+    }
+
     BlockPos vesselCenter;
 
     PowerNode coolantTank() {
@@ -167,18 +191,22 @@ public final class PowerNode extends PowerSaveBase
                     refillCoolant();
                 }
                 if ((now + worldPosition.asLong()) % 20 == 0) {
-                    reactor.cycle(inventory, count, powered, PowerSettings.multiplier("nuclear"));
+                    double multiplier = PowerSettings.multiplier("nuclear");
                     if (fluidMode) {
-                        int heat = reactor.ventedHeat();
                         int warmed =
-                                Math.min(
-                                        heat * 2,
-                                        Math.min(
-                                                coolant, ReactorVessel.TANK_CAPACITY - hotCoolant));
-                        warmed &= ~1;
+                                reactor.fluidCycle(
+                                        inventory,
+                                        count,
+                                        powered,
+                                        multiplier,
+                                        coolant,
+                                        ReactorVessel.TANK_CAPACITY - hotCoolant);
+                        warmedLastCycle = warmed;
                         coolant -= warmed;
                         hotCoolant += warmed;
-                        reactor.returnHeat(heat - warmed / 2);
+                    } else {
+                        warmedLastCycle = 0;
+                        reactor.cycle(inventory, count, powered, multiplier);
                     }
                     setChanged();
                     if (reactor.heat() >= reactor.limit()) {
@@ -442,13 +470,26 @@ public final class PowerNode extends PowerSaveBase
         if (kind == PowerKind.GEO_GENERATOR) {
             return List.of(readTank(LAVA, liquid, LAVA_CAPACITY));
         }
-        var core = coolantTank();
-        return core == null
-                ? List.of()
-                : List.of(
-                        readTank("mhera:coolant", core.coolant, ReactorVessel.TANK_CAPACITY),
-                        readTank(
-                                "mhera:hot_coolant", core.hotCoolant, ReactorVessel.TANK_CAPACITY));
+        var core = moderatorCore();
+        if (core == null) return List.of();
+        var tanks = new java.util.ArrayList<FluidContents>();
+        if (core.fluidMode) {
+            tanks.add(readTank("mhera:coolant", core.coolant, ReactorVessel.TANK_CAPACITY));
+            tanks.add(readTank("mhera:hot_coolant", core.hotCoolant, ReactorVessel.TANK_CAPACITY));
+        }
+        if (core.moderator.kind() != 0) {
+            tanks.add(
+                    readTank(
+                            core.moderator.fluid(false),
+                            core.moderator.amount(false),
+                            ReactorVessel.TANK_CAPACITY));
+            tanks.add(
+                    readTank(
+                            core.moderator.fluid(true),
+                            core.moderator.amount(true),
+                            ReactorVessel.TANK_CAPACITY));
+        }
+        return List.copyOf(tanks);
     }
 
     private static FluidContents readTank(String id, int amount, int capacity) {
@@ -777,8 +818,7 @@ public final class PowerNode extends PowerSaveBase
 
     @Override
     public boolean exchangeHeldFluid(Player player, InteractionHand hand, Direction side) {
-        return (kind == PowerKind.GEO_GENERATOR || kind == PowerKind.REACTOR_FLUID_PORT)
-                && PowerPlatform.handFluid(this, player, hand);
+        return fluidDevice() && PowerPlatform.handFluid(this, player, hand);
     }
 
     @Override

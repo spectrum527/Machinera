@@ -15,7 +15,15 @@ final class LavaInlet extends SnapshotJournal<int[]> implements ResourceHandler<
 
     @Override
     protected int[] createSnapshot() {
-        return new int[] {node.liquid, node.coolant, node.hotCoolant};
+        return new int[] {
+            node.liquid,
+            node.coolant,
+            node.hotCoolant,
+            node.moderator.kind(),
+            node.moderator.amount(false),
+            node.moderator.amount(true),
+            node.moderator.credit()
+        };
     }
 
     @Override
@@ -23,6 +31,7 @@ final class LavaInlet extends SnapshotJournal<int[]> implements ResourceHandler<
         node.liquid = before[0];
         node.coolant = before[1];
         node.hotCoolant = before[2];
+        node.moderator.restore(before[3], before[4], before[5], before[6]);
     }
 
     @Override
@@ -35,21 +44,24 @@ final class LavaInlet extends SnapshotJournal<int[]> implements ResourceHandler<
     }
 
     private PowerNode tank() {
-        return geo() ? node : node.coolantTank();
+        return geo() ? node : node.moderatorCore();
     }
 
     private FluidResource resource(int slot) {
-        return FluidResource.of(
-                WorkshopPlatform.fluid(
-                        geo()
-                                ? "minecraft:lava"
-                                : slot == 0 ? "mhera:coolant" : "mhera:hot_coolant",
-                        1));
+        var t = tank();
+        if (t == null) return FluidResource.EMPTY;
+        String id =
+                geo()
+                        ? "minecraft:lava"
+                        : slot < 2
+                                ? (slot == 0 ? "mhera:coolant" : "mhera:hot_coolant")
+                                : t.moderator.fluid(slot == 3);
+        return FluidResource.of(WorkshopPlatform.fluid(id, 1));
     }
 
     @Override
     public int size() {
-        return geo() ? 1 : 2;
+        return geo() ? 1 : 4;
     }
 
     @Override
@@ -60,52 +72,56 @@ final class LavaInlet extends SnapshotJournal<int[]> implements ResourceHandler<
     @Override
     public long getAmountAsLong(int slot) {
         var t = tank();
-        return t == null || slot < 0 || slot >= size()
-                ? 0
-                : geo() ? t.liquid : t.coolantAmount(slot == 1);
+        if (t == null || slot < 0 || slot >= size()) return 0;
+        if (geo()) return t.liquid;
+        if (slot >= 2) return t.moderator.amount(slot == 3);
+        return t.fluidMode ? t.coolantAmount(slot == 1) : 0;
     }
 
     @Override
-    public long getCapacityAsLong(int slot, FluidResource resource) {
-        return slot < 0 || slot >= size() ? 0 : geo() ? 8000 : ReactorVessel.TANK_CAPACITY;
+    public long getCapacityAsLong(int slot, FluidResource value) {
+        if (slot < 0 || slot >= size()) return 0;
+        if (geo()) return 8000;
+        var t = tank();
+        return t == null || slot < 2 && !t.fluidMode ? 0 : ReactorVessel.TANK_CAPACITY;
     }
 
     @Override
     public boolean isValid(int slot, FluidResource value) {
-        if (slot < 0 || slot >= size() || value.isEmpty()) return false;
-        if (resource(slot).equals(value)) return true;
-        if (slot == 0) {
-            String id = WorkshopPlatform.worldFluidId(value.getFluid());
-            return geo() ? WorkshopThermal.isLava(id) : WorkshopThermal.isCoolant(id);
-        }
-        return false;
+        if (value.isEmpty() || getCapacityAsLong(slot, value) == 0) return false;
+        String id = WorkshopPlatform.worldFluidId(value.getFluid());
+        if (slot == 2) return tank().moderator.accepts(id);
+        if (slot == 0) return geo() ? WorkshopThermal.isLava(id) : WorkshopThermal.isCoolant(id);
+        return resource(slot).equals(value);
     }
 
     @Override
     public int insert(int slot, FluidResource value, int amount, TransactionContext tx) {
-        if (slot != 0 || amount <= 0 || !isValid(slot, value)) return 0;
+        if ((slot != 0 && slot != 2) || amount <= 0 || !isValid(slot, value)) return 0;
         var t = tank();
         if (t == null) return 0;
-        int accepted =
-                Math.min(amount, geo() ? 8000 - t.liquid : ReactorVessel.TANK_CAPACITY - t.coolant);
-        if (accepted > 0) {
+        int n = (int) Math.min(amount, getCapacityAsLong(slot, value) - getAmountAsLong(slot));
+        if (n > 0) {
             t.inlet.updateSnapshots(tx);
-            if (geo()) t.liquid += accepted;
-            else t.coolant += accepted;
+            if (slot == 2)
+                return t.moderator.fill(WorkshopPlatform.worldFluidId(value.getFluid()), n, false);
+            if (geo()) t.liquid += n;
+            else t.coolant += n;
         }
-        return accepted;
+        return n;
     }
 
     @Override
     public int extract(int slot, FluidResource value, int amount, TransactionContext tx) {
-        if (geo() || slot != 1 || amount <= 0 || !isValid(slot, value)) return 0;
+        if (geo() || (slot != 1 && slot != 3) || amount <= 0 || !isValid(slot, value)) return 0;
         var t = tank();
         if (t == null) return 0;
-        int drained = Math.min(amount, t.hotCoolant);
-        if (drained > 0) {
+        int n = (int) Math.min(amount, getAmountAsLong(slot));
+        if (n > 0) {
             t.inlet.updateSnapshots(tx);
-            t.hotCoolant -= drained;
+            if (slot == 3) return t.moderator.drain(true, n, false);
+            t.hotCoolant -= n;
         }
-        return drained;
+        return n;
     }
 }

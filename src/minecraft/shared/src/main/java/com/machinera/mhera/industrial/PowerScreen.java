@@ -26,6 +26,24 @@ final class PowerScreen extends AuthoredScreen<PowerMenu> {
 
     @Override
     protected Component tooltipAt(int x, int y) {
+        if (menu.kind == PowerKind.MAGNETIZER) {
+            for (int i = 0; i < menu.machineSlots; i++) {
+                var slot = menu.getSlot(i);
+                if (!slot.hasItem()
+                        && x >= slot.x
+                        && x < slot.x + 16
+                        && y >= slot.y
+                        && y < slot.y + 16) {
+                    return Component.translatable(
+                            switch (i) {
+                                case 0 -> "mhera.panel.magnetizer.boots";
+                                case 1 -> "gui.mhera.workshop.slot.discharge";
+                                default -> "mhera.panel.magnetizer.upgrade";
+                            });
+                }
+            }
+        }
+        if (menu.core()) return ReactorPanel.tooltip(menu, x, y);
         return PowerPanel.creativeTooltip(menu, x, y);
     }
 

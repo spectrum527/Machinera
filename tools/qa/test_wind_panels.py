@@ -12,10 +12,16 @@ class KineticPanelTest(unittest.TestCase):
         turbines = [layouts[f"{source}_kinetic_generator"] for source in ("wind", "water")]
         converter = layouts["kinetic_generator"]
         for turbine in turbines:
-            self.assertEqual([label["text"] for label in turbine["labels"]], ["kinetic_available", "active"])
-            self.assertEqual(turbine["slots"]["0"], [80, 26])
+            self.assertEqual([label["text"] for label in turbine["labels"]],
+                             ["rotor_life", "kinetic_available", "active"])
+            self.assertEqual(turbine["slots"], {"0": [90, 33]})
+            self.assertEqual(turbine["meters"][0]["value"], "rotor_life")
             self.assertFalse(turbine["inventoryTitle"])
-        self.assertIn("kinetic_input", [label["text"] for label in converter["labels"]])
+        self.assertEqual(["kinetic_input", "kinetic_generation", "energy"],
+                         [label["text"] for label in converter["labels"]])
+        self.assertEqual("energy", converter["meters"][0]["value"])
+        rotor, = converter["draw"]
+        self.assertGreater(rotor["kineticFrames"], 1)
         for panel in (*turbines, converter):
             for label in panel["labels"]:
                 _, top, _, height = label["rect"]
@@ -24,3 +30,4 @@ class KineticPanelTest(unittest.TestCase):
             translations = json.loads((ASSETS / f"lang/{language}.json").read_text())
             for key in ("kinetic_available", "kinetic_input"):
                 self.assertIn("%s KU/t", translations[f"gui.mhera.workshop.{key}"])
+            self.assertIn("%s FE/t", translations["gui.mhera.workshop.kinetic_generation"])

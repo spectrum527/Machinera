@@ -3,14 +3,15 @@
   "category": "tools_weapons",
   "order": 136,
   "title": "化学喷射器",
-  "summary": "内置 4,000 mB 耐腐蚀储罐的广角雾化化学武器，可装填氯气或氢氧化钠溶液布设滞留雾云，穿戴完整防化服或带电纳米、量子护甲可抵御危害。",
+  "summary": "储罐容量为 4,000 mB，可喷洒氯气、氢氧化钠溶液或硫酸。完整防护套装可抵御相应危害。",
   "icon": "mhera:chemical_sprayer",
   "tags": [
     "化学喷射器",
     "氯气",
     "氢氧化钠溶液",
     "防化服",
-    "武器"
+    "武器",
+    "硫酸"
   ],
   "item_bindings": [
     "mhera:chemical_sprayer"
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:chemical_sprayer>采用铅钢防腐蚀腔体与电动雾化喷嘴，专门用于喷洒氯碱化工产物。在§<link;mhera:canner#overview;流体/固体装罐机>中装填§<link;mhera:chlorine#overview;氯气>或§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>后，长按右键即可在前方和落点区域布设持续 3 秒的滞留化学雾云，压制范围内的目标。"
+          "text": "在§<link;mhera:canner#overview;流体/固体装罐机>中装填§<link;mhera:chlorine#overview;氯气>、§<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>或§<link;mhera:sulfuric_acid#overview;硫酸>。长按右键持续喷洒。装满硫酸可连续喷洒 400 刻（20 秒）。"
         },
         {
           "type": "table",
@@ -37,7 +38,7 @@
             ],
             [
               "滞留气雾机制",
-              "喷洒生成半径 3.0 至 3.2 格、持续 60 刻（3 秒）的滞留化学云，每 5 刻结算一次范围效果"
+              "雾云半径 2.5 至 3.2 格，持续 40 至 60 刻，每 5 刻结算一次范围效果。"
             ],
             [
               "安全豁免",
@@ -82,12 +83,22 @@
               "混合伤害降至 25%，且免疫失明"
             ],
             [
+              "§<link;mhera:sulfuric_acid#overview;硫酸>",
+              "10 mB/t，7 格",
+              "3 点物理伤害和 3 点法术伤害，附加失明 I（3 秒）。酸雾半径 2.5 格，持续 40 刻。",
+              "免受伤害、失明和腐蚀"
+            ],
+            [
               "不稳定魔力流体（安装冒险纪元时启用）",
               "16 mB/t / 8.0 格",
               "10.5 法术伤害，生成滞留紫雾云（半径 2.5 格，持续 40 刻），无额外负面状态与护甲腐蚀",
               "伤害降至 20%"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "硫酸每次命中会使铁、锁链、铜和青铜护具每件损耗 12 点耐久。金甲不掉耐久，穿戴者仍会受伤和失明。暮色森林、天境、灾变、冰与火和 Mekanism 系列中的部分金属护具也会被腐蚀。腐蚀只影响有耐久的护具，包括戴在 Curios 功能槽的铁、锁链、重力晶和女武神手套。"
         },
         {
           "type": "paragraph",

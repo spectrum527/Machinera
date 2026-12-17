@@ -50,7 +50,7 @@
             ],
             [
               "Fluid mode conversion",
-              "2 mB Hot Coolant per 1 heat vented"
+              "2 mB per heat point, up to 4 mB for fission heat vented in the cycle that produced it."
             ]
           ]
         },

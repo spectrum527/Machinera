@@ -22,3 +22,14 @@ sodium_chloride_solution	blocks/fluid/fluid_water_still	blocks/fluid/fluid_water
 sodium_chlorate_solution	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	F08CE3DC	1280	1550	300	0	6
 organic_herbicide	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	F24F8C36	1080	1800	300	0	5
 fertilizer_slurry	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	FA6D4E28	1250	2800	300	0	6
+ethanol	blocks/fluid/ethanol_still	blocks/fluid/ethanol_flow	FFFFFFFF	790	900	300	0	5
+sulfur_dioxide	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	BFEABA58	-2	500	340	0	5
+sulfur_trioxide	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	D7F0DCD0	-3	650	360	0	5
+sulfuric_acid	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	F3D8EB64	1840	2700	300	0	5
+hydrochloric_acid	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	EB84D89F	1180	1150	300	0	5
+sodium_silicate_solution	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	EC7CBACE	1410	3900	300	0	5
+hydrolysate	blocks/fluid/fluid_still	blocks/fluid/fluid_flow	F6CA792D	1170	2300	300	0	5
+deuterium	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	B449DBFE	0	500	300	0	5
+tritium	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	B873F48F	0	500	300	0	5
+superheavy_water	blocks/fluid/fluid_water_still	blocks/fluid/fluid_water_flow	F47965C5	1100	1000	300	0	5
+fusion_fuel	blocks/fluid/fluid_2_still	blocks/fluid/fluid_2_still	D8F29542	0	500	300	0	5

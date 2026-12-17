@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -71,6 +72,10 @@ final class StorageMatrix {
         owner.setShiftKeyDown(false);
         place(level, owner, pos, PlayableGameTests.stack(box.id()), check, key);
         if (box.id().equals("personal_chest")) {
+            check.accept(
+                    key + "door-faces-owner",
+                    level.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING)
+                            == owner.getDirection().getOpposite());
             owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             use(level, owner, pos, ItemStack.EMPTY);
         }

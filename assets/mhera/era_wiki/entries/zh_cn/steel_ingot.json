@@ -9,7 +9,8 @@
     "钢锭",
     "精炼铁锭",
     "高炉",
-    "钢板"
+    "钢板",
+    "钢粉"
   ],
   "item_bindings": [
     "mhera:refined_iron_ingot",
@@ -17,7 +18,8 @@
     "mhera:steel_block",
     "mhera:steel_plate",
     "mhera:dense_steel_plate",
-    "mhera:steel_casing"
+    "mhera:steel_casing",
+    "mhera:steel_dust"
   ],
   "sections": [
     {
@@ -76,6 +78,10 @@
               "item": "mhera:steel_casing"
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "打粉机可将 1 钢锭、1 钢板或 2 钢质外壳回收成 1 份§<item;mhera:steel_dust>，一块致密钢板可回收 9 份。每份钢粉熔炼成 1 钢锭，不产生矿渣。"
         }
       ]
     }

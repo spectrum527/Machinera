@@ -45,6 +45,7 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                     WorkshopRecipeRegistry.ORE_WASHER,
                     WorkshopRecipeRegistry.CENTRIFUGE,
                     WorkshopRecipeRegistry.BLAST_FURNACE,
+                    WorkshopRecipeRegistry.ALLOY_FURNACE,
                     WorkshopRecipeRegistry.BLOCK_CUTTER,
                     WorkshopRecipeRegistry.CANNER_BOTTLE,
                     WorkshopRecipeRegistry.CANNER_ENRICH);
@@ -52,6 +53,25 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
     private static final Map<String, String> TAG_REPRESENTATIVES =
             Map.ofEntries(
                     Map.entry("ingots/iron", "minecraft:iron_ingot"),
+                    Map.entry("ingots/gold", "minecraft:gold_ingot"),
+                    Map.entry("alloying/copper", "minecraft:copper_ingot"),
+                    Map.entry("alloying/iron", "minecraft:iron_ingot"),
+                    Map.entry("alloying/gold", "minecraft:gold_ingot"),
+                    Map.entry("alloying/bronze", "mhera:bronze_ingot"),
+                    Map.entry("alloying/tin", "mhera:tin_ingot"),
+                    Map.entry("alloying/mhera_tin", "mhera:tin_ingot"),
+                    Map.entry("alloying/mekanism_tin", "mekanism:ingot_tin"),
+                    Map.entry("alloying/thermal_tin", "thermal:tin_ingot"),
+                    Map.entry("alloying/lead", "mhera:lead_ingot"),
+                    Map.entry("alloying/nickel", "thermal:nickel_ingot"),
+                    Map.entry("alloying/silver", "mhera:silver_ingot"),
+                    Map.entry("alloying/ender_pearl", "minecraft:ender_pearl"),
+                    Map.entry("plates/iron", "mhera:iron_plate"),
+                    Map.entry("plates/bronze", "mhera:bronze_plate"),
+                    Map.entry("plates/tin", "mhera:tin_plate"),
+                    Map.entry("dusts/diamond", "mhera:diamond_dust"),
+                    Map.entry("dusts/redstone", "minecraft:redstone"),
+                    Map.entry("coal_coke", "mhera:coke"),
                     Map.entry("dusts/iron", "mhera:iron_dust"),
                     Map.entry("ores/iron", "minecraft:iron_ore"),
                     Map.entry("raw_materials/iron", "minecraft:raw_iron"),
@@ -177,6 +197,12 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
             }
         }
 
+        var probe = safeItemStack(norm);
+        if (!probe.isEmpty()) {
+            int cost =
+                    UuValues.scanCostMicroliters(norm, tag -> WorkshopPlatform.tagged(probe, tag));
+            if (cost > 0) results.add(toReplicationRecipe(norm, cost));
+        }
         return results;
     }
 
@@ -266,6 +292,13 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
             if (recipe.templateId().equalsIgnoreCase(norm)
                     || "mhera:uu_matter".equalsIgnoreCase(norm)) {
                 results.add(toUuAssemblyRecipe(recipe));
+            }
+        }
+
+        // Cells and buckets identify liquid UU unambiguously. The bare item is solid UU.
+        if ("mhera:uu_matter".equals(fluidId) && !norm.equals(fluidId)) {
+            for (var recipe : UuValues.allReplicationRecipes()) {
+                results.add(toReplicationRecipe(recipe.itemId(), recipe.microliters()));
             }
         }
 
@@ -463,7 +496,7 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
         int euPerTick =
                 switch (machine) {
                     case "blast_furnace" -> 0;
-                    case "ore_washer" -> 64;
+                    case "ore_washer", WorkshopRecipeRegistry.ALLOY_FURNACE -> 64;
                     case "centrifuge" -> 192;
                     case "block_cutter" -> 128;
                     case "canner_bottle", "canner_enrich" -> 4;
@@ -506,16 +539,32 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
                 "FE");
     }
 
+    private static WikiMachineRecipe toReplicationRecipe(String item, int microliters) {
+        String amount =
+                java.math.BigDecimal.valueOf(microliters, 3).stripTrailingZeros().toPlainString();
+        return new WikiMachineRecipe(
+                "mhera:replicator",
+                "",
+                List.of(),
+                List.of(WikiItemStack.of(item, 1)),
+                128,
+                3,
+                amount + " mB UU",
+                "",
+                WikiBlock.ProgressStyle.ARROW,
+                "FE");
+    }
+
     private static WikiMachineRecipe toUuAssemblyRecipe(UuValues.AssemblyRecipe recipe) {
         return new WikiMachineRecipe(
                 "mhera:uu_assembly_bench",
-                "UU Assembly Bench",
+                "",
                 List.of(
                         WikiItemStack.of(recipe.templateId(), 1),
                         WikiItemStack.of("mhera:uu_matter", recipe.uuCost())),
                 List.of(WikiItemStack.of(recipe.outputId(), recipe.outputCount())),
-                0,
-                1,
+                16,
+                160,
                 "",
                 "",
                 WikiBlock.ProgressStyle.ARROW,
@@ -664,6 +713,7 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
             case WorkshopRecipeRegistry.ORE_WASHER -> "Ore Washing Plant";
             case WorkshopRecipeRegistry.CENTRIFUGE -> "Thermal Centrifuge";
             case WorkshopRecipeRegistry.BLAST_FURNACE -> "Blast Furnace";
+            case WorkshopRecipeRegistry.ALLOY_FURNACE -> "Alloy Furnace";
             case WorkshopRecipeRegistry.BLOCK_CUTTER -> "Block Cutting Machine";
             case WorkshopRecipeRegistry.CANNER_BOTTLE -> "Fluid/Solid Canning Machine";
             case WorkshopRecipeRegistry.CANNER_ENRICH -> "Fluid Enricher";
@@ -673,7 +723,9 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
 
     private static WikiBlock.ProgressStyle workshopStyle(String machine) {
         return switch (machine) {
-            case WorkshopRecipeRegistry.BLAST_FURNACE, WorkshopRecipeRegistry.CENTRIFUGE ->
+            case WorkshopRecipeRegistry.BLAST_FURNACE,
+                    WorkshopRecipeRegistry.CENTRIFUGE,
+                    WorkshopRecipeRegistry.ALLOY_FURNACE ->
                     WikiBlock.ProgressStyle.SMELT;
             case WorkshopRecipeRegistry.METAL_FORMER_ROLLING,
                     WorkshopRecipeRegistry.METAL_FORMER_EXTRUDING ->

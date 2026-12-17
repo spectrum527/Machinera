@@ -62,6 +62,8 @@ The following filenames refer to local 4.0.0 builds. Pick the JAR for your Minec
 
 Gameplay starts with finding rubber trees, building your first coal-fired generator, and wiring up basic machines. See the [Player guide and wiring examples](docs/first-playable.en.md) for a complete walkthrough. Installing **Wikiera** alongside Machinera also unlocks the interactive in-game handbook with recipes and illustrations.
 
+Lead-acid batteries store 8 million FE at the Energy Crystal tier. Lithium iron phosphate and ternary lithium batteries store 80 million and 160 million FE respectively at the Lapotron Crystal tier. Use two of each lithium battery to upgrade an EV Storage Unit to a UHV Storage Unit, which can also be crafted into a UHV Charge Pad. Both UHV devices hold 640 million FE and exchange up to 32,768 FE/t with the grid in each direction. They charge and discharge ternary lithium batteries directly at up to 131,072 FE/t, filling an empty cell in about 61 seconds when enough energy is stored.
+
 Pipes carrying the same medium connect across materials when their diameters match. Ordinary faces accept and deliver cargo. Fit an extraction nozzle for active pickup or an injection nozzle for an output-only face. Use dyes, restrictive pipes, redstone diversion pipes and pipe sorters to route items.
 
 Use the gear button beside a machine GUI to configure automation on each face. Hoppers and pipes can supply ingredients and compatible batteries, then collect finished items from output or working slots. See [Pipe nozzles and machine access](spec/logistics/nozzles-and-side-access.md).

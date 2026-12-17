@@ -101,7 +101,7 @@ public final class IndustrialSounds {
             case "compressor" -> "machine.compressor.operate";
             case "extractor" -> "machine.extractor.operate";
             case "electric_furnace" -> "machine.furnace.electric.loop";
-            case "induction_furnace" -> "machine.furnace.induction.loop";
+            case "induction_furnace", "alloy_furnace" -> "machine.furnace.induction.loop";
             case "iron_furnace" -> "machine.furnace.iron.operate";
             case "electrolyzer", "classic_electrolyzer" -> "machine.electrolyzer.loop";
             case "canner", "classic_canner", "solid_canner", "fluid_bottler" ->

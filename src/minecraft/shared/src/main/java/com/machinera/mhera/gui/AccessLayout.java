@@ -2,6 +2,9 @@ package com.machinera.mhera.gui;
 
 /** Logical-pixel geometry shared by painting and native button hit areas. */
 record AccessLayout(int left, int top, int width, int rows) {
+    static final int ENTRY_WIDTH = 26;
+    static final int ENTRY_HEIGHT = 20;
+    private static final int CLEARANCE = 2;
     static final int ROW = 20;
     static final int COLUMN = 44;
     static final int FIRST_ROW = 72;
@@ -12,6 +15,21 @@ record AccessLayout(int left, int top, int width, int rows) {
         int center() {
             return x + w / 2;
         }
+    }
+
+    static Rect entry(int screenHeight, int panelRight, int panelTop, int panelHeight) {
+        int y = panelTop + Math.min(26, panelHeight - ENTRY_HEIGHT);
+        y = Math.max(CLEARANCE, Math.min(screenHeight - ENTRY_HEIGHT - CLEARANCE, y));
+        return new Rect(panelRight + 4, y, ENTRY_WIDTH, ENTRY_HEIGHT);
+    }
+
+    Rect exclusion(Rect entry, boolean open) {
+        Rect area = open ? new Rect(left, top, width, height()) : entry;
+        return new Rect(
+                area.x() - CLEARANCE,
+                area.y() - CLEARANCE,
+                area.w() + 2 * CLEARANCE,
+                area.h() + 2 * CLEARANCE);
     }
 
     static AccessLayout fit(int screenWidth, int screenHeight) {

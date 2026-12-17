@@ -251,11 +251,22 @@ public final class TransportPlatform {
         return copy;
     }
 
+    // Forge's serialized tank and cell payloads store a string outside the item registry.
+    static FluidStack loadFluid(CompoundTag tag) {
+        String id = tag.getString("FluidName");
+        String current = com.machinera.mhera.content.IndustrialFluid.savedId(id);
+        if (!id.equals(current)) {
+            tag = tag.copy();
+            tag.putString("FluidName", current);
+        }
+        return FluidStack.loadFluidStackFromNBT(tag);
+    }
+
     static FluidStack readTankFluid(ItemStack stack) {
         if (!isTank(stack)) return FluidStack.EMPTY;
         var tag = stack.getTagElement(TANK_FLUID_TAG);
         if (tag == null) return FluidStack.EMPTY;
-        var fluid = FluidStack.loadFluidStackFromNBT(tag);
+        var fluid = loadFluid(tag);
         if (fluid.isEmpty()) return FluidStack.EMPTY;
         int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
         return fluid.getAmount() > capacity ? new FluidStack(fluid, capacity) : fluid;

@@ -6,24 +6,24 @@
     "screen": "PowerScreen",
     "atlas": "guinuclearreactor",
     "size": [
-      212,
+      250,
       242
     ],
     "anchors": [
       [
-        26,
+        45,
         25
       ],
       [
-        44,
+        63,
         25
       ],
       [
-        62,
+        81,
         25
       ],
       [
-        26,
+        45,
         161
       ]
     ],
@@ -36,24 +36,24 @@
     "screen": "PowerScreen",
     "atlas": "guinuclearreactorfluid",
     "size": [
-      212,
+      250,
       242
     ],
     "anchors": [
       [
-        26,
+        45,
         25
       ],
       [
-        44,
+        63,
         25
       ],
       [
-        62,
+        81,
         25
       ],
       [
-        26,
+        45,
         161
       ]
     ],
@@ -236,32 +236,11 @@
   {
     "id": "magnetizer",
     "kind": "block",
-    "target": "magnetizer",
     "screen": "PowerScreen",
     "atlas": "guimagnetizer",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        45,
-        26
-      ],
-      [
-        8,
-        44
-      ],
-      [
-        152,
-        8
-      ],
-      [
-        8,
-        84
-      ]
-    ],
-    "slots": 42
+    "size": [196, 196],
+    "slots": 42,
+    "anchors": [[88, 43], [16, 80], [164, 29], [164, 47], [164, 65], [164, 83], [18, 114], [18, 172]]
   },
   {
     "id": "trade_o_mat",

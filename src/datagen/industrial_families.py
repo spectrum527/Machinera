@@ -20,6 +20,14 @@ INVERTED_BUCKET_DISPLAY = {
 def sprite_model(name, texture, handheld):
     parent = "minecraft:item/handheld" if handheld else "minecraft:item/generated"
     result = {"parent": parent, "textures": {"layer0": texture}}
+    if name == "rubber_bark_blade":
+        result["display"] = {
+            "firstperson_" + hand: {
+                "rotation": [0, -90 * sign, 25 * sign],
+                "translation": [-0.8, 3.7, 0.2], "scale": [0.48] * 3,
+            }
+            for hand, sign in (("righthand", 1), ("lefthand", -1))
+        }
     if name in ("wrench", "electric_wrench", "forge_hammer"):
         # The grips run down the middle of these sprites. Bring both jaws or
         # striking faces inside the viewport and seat the straight grip in hand.
@@ -174,6 +182,8 @@ def generate(repo, out, target, write):
         if not sprite:
             raise ValueError(f"Choose an artwork path for {name}")
         item_model = sprite_model(name, checked(sprite), entry.get("handheld"))
+        if shell := entry.get("shell"):
+            item_model["textures"] = {"layer0": checked(shell), "layer1": checked(sprite)}
         parent = item_model["parent"]
         if name in ("quantum_helmet", "quantum_chestplate", "quantum_leggings", "quantum_boots"):
             charged = "mhera:item/" + name + "_charged"
@@ -291,7 +301,7 @@ def generate(repo, out, target, write):
         layers = {"layer0": "minecraft:item/bucket", "layer1": checked(sprite)}
         bucket_model = {"parent": "minecraft:item/generated", "textures": layers}
         # The loader also assigns zero density to air, oxygen and chlorine.
-        if int(fluid["density"]) < 0 or name in ("hydrogen", "biogas"):
+        if int(fluid["density"]) < 0 or name in ("hydrogen", "biogas", "tritium", "deuterium", "fusion_fuel"):
             bucket_model["display"] = INVERTED_BUCKET_DISPLAY
         model("item/" + bucket, bucket_model)
         item_definition(bucket)

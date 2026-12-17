@@ -1,7 +1,10 @@
 package com.machinera.mhera.fluids;
 
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -10,6 +13,19 @@ final class FluidAppearance {
     private FluidAppearance() {}
 
     static void install(IEventBus bus) {
+        bus.addListener(
+                FMLClientSetupEvent.class,
+                event ->
+                        event.enqueueWork(
+                                () -> {
+                                    for (var family : FluidContent.FAMILIES) {
+                                        if (!family.spec.path().equals("ethanol")) continue;
+                                        ItemBlockRenderTypes.setRenderLayer(
+                                                family.source.get(), RenderType.translucent());
+                                        ItemBlockRenderTypes.setRenderLayer(
+                                                family.flow.get(), RenderType.translucent());
+                                    }
+                                }));
         bus.addListener(
                 RegisterClientExtensionsEvent.class,
                 event -> {

@@ -751,7 +751,11 @@ public final class WorkshopPlatform {
     }
 
     static void announceMode(Player player, WorkshopNode node) {
-        player.displayClientMessage(Component.translatable(node.modeKey()), true);
+        announce(player, Component.translatable(node.modeKey()));
+    }
+
+    static void announce(Player player, Component message) {
+        player.displayClientMessage(message, true);
     }
 
     record Port(WorkshopFluidPort access) implements IFluidHandler {

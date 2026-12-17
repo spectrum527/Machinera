@@ -18,7 +18,12 @@ public final class CuriosBack {
 
     /** References to the currently equipped stacks, in slot order. */
     public static List<ItemStack> slots(LivingEntity wearer) {
-        return ModList.get().isLoaded("curios") ? Loaded.slots(wearer) : List.of();
+        return slots(wearer, "back");
+    }
+
+    /** Live stacks in a functional slot group, excluding the cosmetic inventory. */
+    public static List<ItemStack> slots(LivingEntity wearer, String group) {
+        return ModList.get().isLoaded("curios") ? Loaded.slots(wearer, group) : List.of();
     }
 
     /** Live stacks a pad can charge, including worn gear, the player's inventory and Curios. */
@@ -54,16 +59,16 @@ public final class CuriosBack {
     }
 
     private static final class Loaded {
-        static List<ItemStack> slots(LivingEntity wearer) {
+        static List<ItemStack> slots(LivingEntity wearer, String group) {
             var inventory = CuriosApi.getCuriosInventory(wearer).orElse(null);
             if (inventory == null) return List.of();
-            var back = inventory.getStacksHandler("back").orElse(null);
-            if (back == null) return List.of();
-            var stacks = back.getStacks();
+            var handler = inventory.getStacksHandler(group).orElse(null);
+            if (handler == null) return List.of();
+            var stacks = handler.getStacks();
             var equipped = new ArrayList<ItemStack>(stacks.getSlots());
             for (int slot = 0; slot < stacks.getSlots(); slot++) {
                 var stack = stacks.getStackInSlot(slot);
-                if (!stack.isEmpty() && inventory.isSlotActive("back", slot)) equipped.add(stack);
+                if (!stack.isEmpty() && inventory.isSlotActive(group, slot)) equipped.add(stack);
             }
             return equipped;
         }

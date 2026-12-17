@@ -1,0 +1,38 @@
+{
+  "id": "hydrochloric_acid",
+  "category": "fluids_cells",
+  "order": 212,
+  "title": "Hydrochloric Acid and Sodium Sulfate",
+  "summary": "Mineral salt and sulfuric acid yield hydrochloric acid and sodium sulfate dust.",
+  "icon": "mhera:hydrochloric_acid_cell",
+  "tags": [
+    "Hydrochloric Acid",
+    "Sodium Sulfate Dust"
+  ],
+  "item_bindings": [
+    "mhera:hydrochloric_acid",
+    "mhera:hydrochloric_acid_bucket",
+    "mhera:hydrochloric_acid_cell",
+    "mhera:sodium_sulfate_dust"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On high heat, combine two mineral salt with 200 mB of §<link;mhera:sulfuric_acid#overview;sulfuric acid> and 400 mB of water to obtain 500 mB of hydrochloric acid and one sodium sulfate dust."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use 100 mB of hydrochloric acid to shape four steel ingots into four plates. The acid also neutralizes caustic soda and goes into §<link;mhera:steam_generator#overview;boiler descaler>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use one sodium sulfate dust with 16 sand to make 16 glass, or add two matching logs and 1,000 mB of water for 12 paper."
+        }
+      ]
+    }
+  ]
+}

@@ -28,6 +28,10 @@
         },
         {
           "type": "paragraph",
+          "text": "In a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, 100 mB of Chlorine and 100 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> yield 4 §<link;mhera:iodine_tablet#overview;Iodine> from 1 Kelp Extract."
+        },
+        {
+          "type": "paragraph",
           "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Gas Mode (2 mB/t), Chlorine releases lingering yellow-green clouds. They deal 7.5 magic damage and apply Poison II to unprotected targets, switching to Weakness II on poison-immune undead or bosses. Full Hazmat armor or powered Nano or Quantum suits block both damage and status effects."
         },
         {

@@ -1,5 +1,7 @@
 # 素材来源登记
 
+## 电池与特高压储能设备
+## 合金炉
 每项生产素材登记一行。`resource_path` 为成品中的完整路径，例如 `assets/mhera/textures/blocks/machine/processing/basic/macerator_front.png`。机器、物品、线缆的投产纹理一律登记为 `new`。共享材质按唯一包内路径登记，多个使用者列入批次交接。
 
 - `status` 只能为 `legacy` 或 `new`；`date` 填写登记日期。
@@ -10,6 +12,62 @@
 
 | resource_path | status | author | license | source | date |
 |---|---|---|---|---|---|
+| `assets/mhera/era_wiki/entries/en_us/lead_acid_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/lithium_iron_phosphate_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/ternary_lithium_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/uhv_storage.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/uhv_storage_chargepad.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/lead_acid_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/lithium_iron_phosphate_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/ternary_lithium_battery.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/uhv_storage.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/uhv_storage_chargepad.json` | new | Machinera 项目 | LGPL-3.0-only | 电池与特高压设备百科 | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_back_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_back_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_front_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_left_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_left_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_right_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_right_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_top_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/chargepad/chargepad_uhv_storage_top_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/storage/uhv_storage_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/storage/uhv_storage_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/wiring/storage/uhv_storage_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/battery/lead_acid_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/battery/lithium_iron_phosphate_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/battery/ternary_lithium_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/deuterium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氘气单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/deuterium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氘气桶口原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/tritium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氚气单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/tritium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氚气桶口原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/superheavy_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超重水单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/superheavy_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超重水桶口原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/fusion_fuel_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 热核反应燃料单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/fusion_fuel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 热核反应燃料桶口原创像素纹理 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/deuterium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/tritium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/superheavy_water.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/fusion_fuel.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/deuterium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写英文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/tritium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写英文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/superheavy_water.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写英文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/fusion_fuel.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写英文百科词条 | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_back.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_front_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_leftright.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_leftright_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/machine/processing/advanced/alloy_furnace_leftright_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/alloy_furnace.json` | new | Machinera 项目 | CC BY-SA 4.0 | 合金炉中文百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/alloy_furnace.json` | new | Machinera 项目 | CC BY-SA 4.0 | 合金炉英文百科词条 | 2026-12-17 |
 | `assets/mhera/lang/en_us.json` | new | Machinera 项目 | CC BY-SA 4.0 | P2-T7 客户端状态页英文文案 | 2026-11-19 |
 | `assets/mhera/lang/zh_cn.json` | new | Machinera 项目 | CC BY-SA 4.0 | P2-T7 客户端状态页中文文案 | 2026-11-19 |
 | `assets/mhera/status/client.json` | new | Machinera 项目 | CC BY-SA 4.0 | P2-T7 客户端状态资源默认文案 | 2026-11-19 |
@@ -60,18 +118,18 @@
 | `assets/mhera/textures/blocks/machine/processing/basic/macerator_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/machine/processing/basic/macerator_top_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/resource/machine.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/machine.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/deepslate_tin_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/ore/deepslate_tin_ore.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/tin_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/ore/tin_ore.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_leaves.png` | new | Machinera 项目（像素绘制） | CC BY-SA 4.0 | 空白画布新绘 | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_sapling.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_sapling.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_bottomtop.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_dry_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_dry_bottomtop.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_dry_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_dry_front.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_dry_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_dry_leftrightback.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_sides.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_wet_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_wet_bottomtop.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_wet_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_wet_front.png` | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber_wood_wet_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/resource/rubber_wood_wet_leftrightback.png` | 2026-11-20 |
+| `assets/mhera/textures/blocks/resource/ore/deepslate_tin_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按深板岩色板重绘岩纹与矿粒边缘 | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/ore/tin_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按石头色板重绘岩纹与矿粒边缘 | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/rubber_leaves.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_sapling.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_dry_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_dry_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_dry_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_sides.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_wet_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_wet_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber_wood_wet_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/textures/blocks/wiring/cable/copper_cable_0.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/wiring/cable/copper_cable_0.png` | 2026-11-20 |
 | `assets/mhera/textures/blocks/wiring/cable/copper_cable_1_black.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/wiring/cable/copper_cable_1_black.png` | 2026-11-20 |
 | `assets/mhera/textures/blocks/wiring/cable/copper_cable_1_blue.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/blocks/wiring/cable/copper_cable_1_blue.png` | 2026-11-20 |
@@ -145,6 +203,7 @@
 | `assets/mhera/textures/items/tool/cutter.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/tool/cutter.png` | 2026-11-20 |
 | `assets/mhera/textures/items/tool/forge_hammer.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 原创 32×32 双平面锻造锤，横向钢锤头、柄箍与直木柄 | 2026-12-01 |
 | `assets/mhera/textures/items/tool/treetap.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/tool/treetap.png` | 2026-11-20 |
+| `assets/mhera/textures/items/tool/rubber_bark_blade.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/textures/models/armor/bronze_layer_1.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创装备纹理包（bronze_layer_1.png） | 2026-11-20 |
 | `assets/mhera/textures/models/armor/bronze_layer_2.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创装备纹理包（bronze_layer_2.png） | 2026-11-20 |
 
@@ -283,7 +342,7 @@
 | `assets/mhera/textures/items/resource/dust/energium.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/dust/energium.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/dust/gold.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/dust/gold.png` | 2026-11-20 |
 | `assets/mhera/textures/items/crafting/heat_conductor.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/crafting/heat_conductor.png` | 2026-11-20 |
-| `assets/mhera/textures/items/resource/dust/tin_hydrated.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/dust/tin_hydrated.png` | 2026-11-20 |
+| `assets/mhera/textures/items/resource/dust/tin_hydrated.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理，已随湿锡粉移除，仅保留署名 | 2026-11-20 |
 | `assets/mhera/textures/items/crafting/industrial_diamond.png` | new | Machinera 项目 | CC BY-SA 4.0 | 按用户提供的轮廓参考，以 ImageGen 起稿后手工重绘 16×16 像素纹理 | 2026-12-09 |
 | `assets/mhera/textures/items/crafting/iridium.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/crafting/iridium.png` | 2026-11-20 |
 | `assets/mhera/textures/items/resource/iridium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | Machinera 原创纹理包：`assets/mhera/textures/items/resource/iridium_ore.png` | 2026-11-20 |
@@ -1026,12 +1085,12 @@
 | `assets/mhera/textures/blocks/personal/energy_o_mat_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/personal/energy_o_mat_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/personal/energy_o_mat_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
-| `assets/mhera/textures/blocks/personal/personal_chest_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/personal/personal_chest_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创保险箱像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/blocks/personal/personal_chest_case_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/personal/personal_chest_case_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/personal/personal_chest_front.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/personal/personal_chest_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/personal/personal_chest_top.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/personal/personal_chest_case_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创保险箱像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/personal/personal_chest_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创保险箱像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/personal/personal_chest_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创保险箱像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/personal/personal_chest_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创保险箱像素稿 `tools/art/MachineSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/blocks/personal/trade_o_mat_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/personal/trade_o_mat_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/personal/trade_o_mat_leftrightback.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-15 |
@@ -1054,22 +1113,22 @@
 | `assets/mhera/textures/blocks/resource/copper_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/copper_ore.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/lead_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/deepslate_lead_ore.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/deepslate_uranium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/lead_ore.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/resource/ore/deepslate_lead_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按深板岩色板重绘岩纹与矿粒边缘 | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/ore/deepslate_uranium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按深板岩色板重绘岩纹与矿粒边缘 | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/ore/lead_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按石头色板重绘岩纹与矿粒边缘 | 2026-12-17 |
 | `assets/mhera/textures/blocks/resource/ore/raw_lead_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/ore/raw_tin_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/ore/raw_uranium_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/ore/uranium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/resource/ore/uranium_ore.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创矿石像素稿，按石头色板重绘岩纹与矿粒边缘 | 2026-12-17 |
 | `assets/mhera/textures/blocks/resource/reinforced_stone.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber/door_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber/door_top.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber/planks.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/rubber/trapdoor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/resource/rubber/door_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber/door_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber/planks.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/rubber/trapdoor.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/textures/blocks/resource/silver_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/steel_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/stripped_rubber_log.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/blocks/resource/stripped_rubber_log_top.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/blocks/resource/stripped_rubber_log.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/blocks/resource/stripped_rubber_log_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/textures/blocks/resource/tin_block.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/uranium_block_bottomtop.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/blocks/resource/uranium_block_sides.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1255,12 +1314,16 @@
 | `assets/mhera/textures/gui/guiadvminer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guibatchcrafter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiblastfurnace.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guiblastfurnacenew.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guiblastfurnacenew.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guiblockcutter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guibottler.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guicanner.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创重构工业 UI 纹理（双竖向刻度流体槽、储罐互换键与模式面板） | 2026-12-11 |
 | `assets/mhera/textures/gui/guichargepadblock.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guichunkloader.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guicokekiln.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/gui/illustrations/coke_kiln_layers.png` | new | Machinera 项目 | CC BY-SA 4.0 | 百科纪元焦炭窑三层俯视图 `tools/art/WorkshopSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/gui/guiclassicelectrolyzer.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/gui/guimanualkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guicondenser.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guicontainmentbox.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guicropharvester.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1269,43 +1332,43 @@
 | `assets/mhera/textures/gui/guicropnalyzer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guielectricblock.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guielectricheatgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guielectrickineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guielectrickineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guielectrolyzer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guienergyomatclosed.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guienergyomatopen.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guifermenter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guifermenter.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guifluiddistributor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guifluidgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guifluidheatgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guifluidregulator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guiheatsourcefluid.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guiheatsourcefluid.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guiindustrialworkbench.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiitembuffer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guikineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guikineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guilathe.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guimagnetizer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guimagnetizer.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guimatter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guimetalformer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guimetalformer.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guiminer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guinuclearreactor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guinuclearreactorfluid.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guinuclearreactor.png` | new | Machinera 项目 | CC BY-SA 4.0 | 核反应堆原生控制面板，tools/art/ReactorPanels.java | 2026-12-17 |
+| `assets/mhera/textures/gui/guinuclearreactorfluid.png` | new | Machinera 项目 | CC BY-SA 4.0 | 核反应堆原生控制面板，tools/art/ReactorPanels.java | 2026-12-17 |
 | `assets/mhera/textures/gui/guinuke.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiorewashingplant.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guioverlay.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guipatternstorage.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guireactorfluidport.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guireplicator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guireplicator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guirtheatgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiscanner.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guisolardestiller.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guisolardestiller.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guisolidcanner.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guisolidheatgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guisortingmachine.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guisteamgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guisteamkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guisteamgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
+| `assets/mhera/textures/gui/guisteamkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guisteamrepressurizer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guistirlinggenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guistirlingkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guistirlingkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guithermalcentrifuge.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guitoolbox.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guitooleumeter.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1313,10 +1376,10 @@
 | `assets/mhera/textures/gui/guitradeomatclosed.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guitradeomatopen.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guitransfomer.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guiwaterkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guiwaterkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/guiweightedfluiddistributor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/guiweighteditemdistributor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/gui/guiwindkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/gui/guiwindkineticgenerator.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器界面与仪表 `tools/art/WorkshopSprites.java` | 2026-12-17 |
 | `assets/mhera/textures/gui/icons/side_access_gear.png` | new | Machinera 项目（逐像素绘制） | CC BY-SA 4.0 | 1.0.6 手工绘制 16×16 六面权限齿轮图标 | 2026-11-22 |
 | `assets/mhera/textures/gui/infobutton.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/gui/overlay/blast_furnace.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1523,8 +1586,8 @@
 | `assets/mhera/textures/items/rotor/steel_rotor_model.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/rotor/wood_rotor.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/rotor/wood_rotor_model.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/rubber_door.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
-| `assets/mhera/textures/items/rubber_sign.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
+| `assets/mhera/textures/items/rubber_door.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
+| `assets/mhera/textures/items/rubber_sign.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/textures/items/tfbp/blank.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tfbp/chilling.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
 | `assets/mhera/textures/items/tfbp/cultivation.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，同名 PNG | 2026-11-20 |
@@ -1761,7 +1824,7 @@
 | `assets/mhera/equipment/quantum.json` | new | Machinera 项目 | CC BY-SA 4.0 | 本项目编写的原生装备图层索引 | 2026-11-20 |
 | `assets/mhera/equipment/solar_helmet.json` | new | Machinera 项目 | CC BY-SA 4.0 | 本项目编写的原生装备图层索引 | 2026-11-20 |
 | `assets/mhera/equipment/static_boots.json` | new | Machinera 项目 | CC BY-SA 4.0 | 本项目编写的原生装备图层索引 | 2026-11-20 |
-| `assets/mhera/textures/entity/signs/rubber.png` | new | Machinera 项目 | CC BY-SA 4.0（项目登记） | Machinera 原创纹理包，适配橡胶告示牌 | 2026-11-20 |
+| `assets/mhera/textures/entity/signs/rubber.png` | new | Machinera 项目 | CC BY-SA 4.0 | 橡胶树与木作，空白画布原创像素画 | 2026-12-16 |
 | `assets/mhera/gui/power-layouts.json` | new | Machinera 项目 | CC BY-SA 4.0 | 根据作者专用 GUI 图稿、游戏公开槽位和像素测量重新编写的玩家界面布局 | 2026-11-20 |
 | `assets/qa/first-playable-0.1.0/processing-comparison.png` | new | Machinera 项目 | 验收文档图；作者纹理及游戏元素保留原许可 | 原创 GUI 图稿与实际游戏中成形机、洗矿机的并列验证图，仅供文档使用 | 2026-11-20 |
 | `assets/qa/first-playable-0.1.0/workbench-comparison.png` | new | Machinera 项目 | 验收文档图；作者纹理及游戏元素保留原许可 | 工业工作台实机运行验证截图，仅供文档使用 | 2026-11-20 |
@@ -2170,6 +2233,7 @@
 | `assets/mhera/era_wiki/entries/en_us/trade_o_mat.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/transformer_upgrade.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/treetap.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
+| `assets/mhera/era_wiki/entries/en_us/rubber_bark_blade.json` | new | Machinera 项目 | LGPL-3.0-only | 橡胶树皮切割刀片百科词条 | 2026-12-16 |
 | `assets/mhera/era_wiki/entries/en_us/triple_reactor_coolant_cell.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/uranium.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/en_us/uranium_235.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写英文百科词条 | 2026-12-04 |
@@ -2492,6 +2556,7 @@
 | `assets/mhera/era_wiki/entries/zh_cn/trade_o_mat.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/transformer_upgrade.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/treetap.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
+| `assets/mhera/era_wiki/entries/zh_cn/rubber_bark_blade.json` | new | Machinera 项目 | LGPL-3.0-only | 橡胶树皮切割刀片百科词条 | 2026-12-16 |
 | `assets/mhera/era_wiki/entries/zh_cn/triple_reactor_coolant_cell.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/uranium.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
 | `assets/mhera/era_wiki/entries/zh_cn/uranium_235.json` | new | Machinera 项目 | LGPL-3.0-only | 2.2.0 独立编写中文百科词条 | 2026-12-04 |
@@ -2928,3 +2993,42 @@
 | `assets/mhera/textures/blocks/wiring/chargepad/chargepad_mfsu_right_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/wiring/chargepad/chargepad_mfsu_top_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-15 |
 | `assets/mhera/textures/blocks/wiring/storage/electrolyzer_sides_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-15 |
+| `assets/mhera/textures/blocks/fluid/ethanol_still.png` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/textures/blocks/fluid/ethanol_still.png.mcmeta` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/textures/blocks/fluid/ethanol_flow.png` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/textures/blocks/fluid/ethanol_flow.png.mcmeta` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/ethanol_cell.png` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/ethanol.png` | new | Alex9125 / Era Ecosystem | CC BY-SA 4.0 | 农厨纪元原乙醇素材，随乙醇移入机电纪元 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/ethanol.json` | new | Machinera 项目 | LGPL-3.0-only | 乙醇储存、发电和农厨纪元精馏联动百科词条 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/ethanol.json` | new | Machinera 项目 | LGPL-3.0-only | 乙醇储存、发电和农厨纪元精馏联动百科词条 | 2026-12-17 |
+| `assets/mhera/textures/items/resource/dust/gypsum.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/dust/sodium_sulfate.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/precipitated_silica.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/reinforced_rubber.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/kelp_extract.png` | new | Machinera 项目 | CC BY-SA 4.0 | 海带浸膏像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/boiler_descaler.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/resource/dust/steel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/gypsum_block.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/blocks/resource/gypsum_board.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/sulfur_dioxide_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/sulfur_trioxide_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/sulfuric_acid_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/hydrochloric_acid_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/sodium_silicate_solution_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/cell/hydrolysate_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/sulfur_dioxide.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/sulfur_trioxide.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/sulfuric_acid.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/hydrochloric_acid.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/sodium_silicate_solution.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/textures/items/bucket_contents/hydrolysate.png` | new | Machinera 项目 | CC BY-SA 4.0 | 化工与建筑像素材质 `tools/art/ChemistrySprites.java` | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/sulfuric_acid.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/sulfuric_acid.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/hydrochloric_acid.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/hydrochloric_acid.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/gypsum.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/gypsum.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/sodium_silicate_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/sodium_silicate_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/zh_cn/hydrolysate.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/era_wiki/entries/en_us/hydrolysate.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |

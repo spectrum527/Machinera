@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:chemical_reaction_pool>可以让多种流体与固体原料同时参与反应，接入 FE 电网即可运行 18 条内置常温化学反应（需要加热的反应请使用§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>）。内置常温配方涵盖水与熔岩造石、熔岩与灼热熔岩制取蒸汽、低温冷却液与肥浆调配，以及有机除草剂、湿法火药和矿物盐溶盐等工艺；安装环保纪元或冒险纪元后，还会自动加入对应联动反应。"
+          "text": "§<item;mhera:chemical_reaction_pool>接入 FE 电网后，可用流体和固体原料进行 常温反应。用玄武石、熔岩和烈焰粉可以制取§<link;mhera:pahoehoe_lava#overview;绳状熔岩>，再加入蒸馏水即可裂解制取过热蒸汽。其他配方包括造石、调配冷却液和肥浆、制取有机除草剂和火药、溶解矿物盐等。安装环保纪元或冒险纪元可使用相应的联动配方。需要加热的反应请使用§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "反应功耗与耗时",
-              "内置配方 16 至 64 FE/t，40 至 200 刻",
+              "内置常温配方 16 至 32 FE/t，40 至 120 刻",
               "磁力搅拌激活时反应池自身耗电 0 FE/t"
             ],
             [
@@ -72,6 +72,10 @@
         {
           "type": "paragraph",
           "text": "每个工作通道独立消耗基础功率与加热功率。常温不附加加热功耗，低热、中热与高热分别附加 64、160 与 352 FE/t。启用磁力搅拌后，磁化机为同一台反应池支付 8 FE/t，两个通道共享这笔费用，但各通道仍需各自支付加热功耗。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:sulfuric_acid#overview;硫酸产线>在加热化学反应池中焚硫并氧化，最后在常温化学反应池中吸收。"
         }
       ]
     },
@@ -109,8 +113,13 @@
               "1,000 mB 冷却液（120 刻，32 FE/t）"
             ],
             [
-              "灼热熔岩闪蒸过热蒸汽",
-              "400 mB 灼热熔岩 + 400 mB 蒸馏水",
+              "制取绳状熔岩",
+              "1,000 mB 熔岩 + 1 块§<item;mhera:basalt> + 1 份§<item;minecraft:blaze_powder>",
+              "1,000 mB §<link;mhera:pahoehoe_lava#overview;绳状熔岩>（120 刻，32 FE/t）"
+            ],
+            [
+              "绳状熔岩闪蒸过热蒸汽",
+              "400 mB 绳状熔岩 + 400 mB 蒸馏水",
               "3,600 mB 过热蒸汽 + 1 黑曜石 + 2 硫粉（100 刻，32 FE/t）"
             ],
             [
@@ -137,6 +146,16 @@
               "盐块批量溶盐",
               "1,000 mB 水 + 1 §<item;mhera:mineral_salt_block>",
               "1,000 mB §<item;mhera:brine>（120 刻，32 FE/t）"
+            ],
+            [
+              "§<link;mhera:iodine_tablet#overview;氧化提碘>",
+              "1 份§<item;mhera:kelp_extract> + 100 mB §<link;mhera:sulfuric_acid#overview;硫酸> + 100 mB §<link;mhera:chlorine#overview;氯气>",
+              "4 份§<item;mhera:iodine>（80 刻，32 FE/t）"
+            ],
+            [
+              "热核反应燃料",
+              "100 mB 氘气 + 100 mB 氚气",
+              "200 mB 热核反应燃料（100 刻，32 FE/t）"
             ]
           ]
         }

@@ -103,15 +103,15 @@ public final class ReactorComponentRegistry {
         // Fuel rods
         map.put(
                 "uranium_fuel_rod",
-                ReactorComponent.fuelRod(1, 20_000, 20.0, 2.0, 0.0, "depleted_uranium_fuel_rod"));
+                ReactorComponent.fuelRod(1, 20_000, 24.0, 2.0, 0.0, "depleted_uranium_fuel_rod"));
         map.put(
                 "dual_uranium_fuel_rod",
                 ReactorComponent.fuelRod(
-                        2, 20_000, 20.0, 2.0, 0.0, "depleted_dual_uranium_fuel_rod"));
+                        2, 20_000, 24.0, 2.0, 0.0, "depleted_dual_uranium_fuel_rod"));
         map.put(
                 "quad_uranium_fuel_rod",
                 ReactorComponent.fuelRod(
-                        4, 20_000, 20.0, 2.0, 0.0, "depleted_quad_uranium_fuel_rod"));
+                        4, 20_000, 24.0, 2.0, 0.0, "depleted_quad_uranium_fuel_rod"));
         map.put(
                 "mox_fuel_rod",
                 ReactorComponent.fuelRod(1, 10_000, 20.0, 2.0, 4.0, "depleted_mox_fuel_rod"));

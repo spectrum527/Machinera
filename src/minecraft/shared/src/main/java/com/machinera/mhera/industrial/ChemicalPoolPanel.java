@@ -465,9 +465,10 @@ final class ChemicalPoolPanel {
             if (rowRect.contains(x, y)) {
                 var chosen = list.get(start + row);
                 int globalIndex = ChemicalReactionRecipes.indexOf(chosen.id());
-                if (globalIndex >= 0 && globalIndex < ChemicalPoolMenu.MAX_DIRECT_RECIPES) {
+                if (globalIndex >= 0) {
                     sendButton.accept(ChemicalPoolMenu.BTN_SET_EDIT_CHANNEL_BASE + recipeChannel);
-                    sendButton.accept(ChemicalPoolMenu.BTN_SELECT_RECIPE_BASE + globalIndex);
+                    ChemicalPoolMenu.sendIndex(
+                            sendButton, ChemicalPoolMenu.BTN_SELECT_RECIPE_BASE, globalIndex);
                     modal = Modal.NONE;
                 }
                 return true;
@@ -538,7 +539,8 @@ final class ChemicalPoolPanel {
         for (int i = 0; i < CAND_PER_PAGE && fStart + i < candFluids.size(); i++) {
             if (new Rect(CAND_X + i * 19, FLUID_WL_Y, 18, 18).contains(x, y)) {
                 sendButton.accept(ChemicalPoolMenu.BTN_SET_EDIT_FACE_BASE + routingFace);
-                sendButton.accept(ChemicalPoolMenu.BTN_TOGGLE_CAND_FLUID_BASE + (fStart + i));
+                ChemicalPoolMenu.sendIndex(
+                        sendButton, ChemicalPoolMenu.BTN_TOGGLE_CAND_FLUID_BASE, fStart + i);
                 return true;
             }
         }
@@ -558,7 +560,8 @@ final class ChemicalPoolPanel {
         for (int i = 0; i < CAND_PER_PAGE && iStart + i < candItems.size(); i++) {
             if (new Rect(CAND_X + i * 19, ITEM_WL_Y, 18, 18).contains(x, y)) {
                 sendButton.accept(ChemicalPoolMenu.BTN_SET_EDIT_FACE_BASE + routingFace);
-                sendButton.accept(ChemicalPoolMenu.BTN_TOGGLE_CAND_ITEM_BASE + (iStart + i));
+                ChemicalPoolMenu.sendIndex(
+                        sendButton, ChemicalPoolMenu.BTN_TOGGLE_CAND_ITEM_BASE, iStart + i);
                 return true;
             }
         }

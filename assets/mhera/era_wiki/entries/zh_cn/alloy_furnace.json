@@ -1,0 +1,160 @@
+{
+  "id": "alloy_furnace",
+  "category": "ore_material_machines",
+  "order": 35,
+  "title": "合金炉",
+  "summary": "将两种或三种原料熔炼成合金。每枚下界合金锭只需 2 个下界合金碎片和 2 枚金锭。",
+  "icon": "mhera:alloy_furnace",
+  "tags": [
+    "合金炉",
+    "青铜",
+    "合金锭",
+    "高级合金",
+    "下界合金"
+  ],
+  "item_bindings": [
+    "mhera:alloy_furnace"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "合金炉的使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:alloy_furnace>用电熔炼两种或三种原料。每种原料放一格，顺序不限。配方只需两种原料时，留空一格。原料数量不足或输出槽放不下整批产物时，机器会停止加工。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "基础功耗",
+              "64 FE/t"
+            ],
+            [
+              "最大输入",
+              "4,096 FE/t"
+            ],
+            [
+              "储电量",
+              "40,000 FE"
+            ],
+            [
+              "普通配方",
+              "200 刻（10 秒），12,800 FE"
+            ],
+            [
+              "下界合金",
+              "400 刻（20 秒），25,600 FE"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:alloy_furnace",
+          "title": "合金炉合成配方"
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "熔炼配方",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "原料",
+            "每炉产物"
+          ],
+          "rows": [
+            [
+              "铜 3 份、锡 1 份",
+              "4 枚§<item;mhera:bronze_ingot>"
+            ],
+            [
+              "铁、青铜、锡各 3 份",
+              "2 枚§<item;mhera:mixed_metal_ingot>"
+            ],
+            [
+              "§<item;mhera:iron_plate>、§<item;mhera:bronze_plate>、§<item;mhera:tin_plate>各 3 块",
+              "2 份§<item;mhera:alloy>"
+            ],
+            [
+              "2 个§<item;minecraft:netherite_scrap>、2 枚§<item;minecraft:gold_ingot>",
+              "1 枚§<item;minecraft:netherite_ingot>"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "青铜和合金锭配方中的每种金属都可以用锭或粉。制作高级合金时改用三种金属板，即可省去压缩步骤。合金炉每炉只用 2 个下界合金碎片和 2 枚金锭，两种材料各省一半。工作台仍需各 4 个。"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "模组联动",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "锡的来源决定青铜锭的种类。使用机电纪元、Mekanism 或热力系列的锡锭或锡粉，分别得到对应模组的青铜锭。安装热力系列后，还可按下表熔炼其他合金。玫瑰金和钢需要热力集成提供对应的锭。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料",
+            "每炉产物"
+          ],
+          "rows": [
+            [
+              "金、银各 1 份",
+              "2 枚琥珀金锭"
+            ],
+            [
+              "铁 2 份、镍 1 份",
+              "3 枚殷钢锭"
+            ],
+            [
+              "铜、镍各 1 份",
+              "2 枚康铜锭"
+            ],
+            [
+              "铜 3 份、银 1 份、红石粉 4 份",
+              "4 枚信素锭"
+            ],
+            [
+              "锡 3 份、银 1 份、荧石粉 2 份",
+              "4 枚流明锭"
+            ],
+            [
+              "铅 3 份、钻石粉 1 份、末影珍珠或末影珍珠粉 2 份",
+              "2 枚末影锭"
+            ],
+            [
+              "金、铜各 1 份",
+              "2 枚玫瑰金锭"
+            ],
+            [
+              "铁 1 份、焦炭 1 个",
+              "1 枚钢锭"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upgrades",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "左下方的放电槽可装入电池。右侧四个升级槽支持§<item;mhera:overclocker_upgrade>、§<item;mhera:energy_storage_upgrade>和§<item;mhera:transformer_upgrade>。自动供料和出料可用§<item;mhera:pulling_upgrade>与§<item;mhera:ejector_upgrade>，也可使用§<item;mhera:advanced_pulling_upgrade>与§<item;mhera:advanced_ejector_upgrade>筛选物品。"
+        }
+      ]
+    }
+  ]
+}

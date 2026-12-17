@@ -34,7 +34,7 @@
           "rows": [
             [
               "Oak Log / Stone / Glass",
-              "0.05 mB / 0.02 mB / None",
+              "0.05 mB / 0.02 mB / 0.04 mB",
               "1 UU makes 8 Logs, 16 Stone, or 32 Glass"
             ],
             [
@@ -56,6 +56,21 @@
               "§<item;mhera:iridium_ore>",
               "120 mB (Iridium Shard: 15 mB)",
               "7 UU makes 1 Iridium Ore"
+            ],
+            [
+              "Insulated Copper Cable",
+              "1 mB",
+              "1 UU for 8"
+            ],
+            [
+              "Steel Ingot",
+              "4 mB",
+              "3 UU for 2"
+            ],
+            [
+              "Electronic Circuit / Advanced Circuit",
+              "10 mB / 22 mB",
+              "See crafting recipes below"
             ]
           ]
         },
@@ -73,6 +88,59 @@
               "item": "mhera:uu_matter_bucket"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting with solid UU-Matter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each shapeless recipe consumes one solid UU-Matter and all the listed parts for one output. Smelt the raw Crystal Memory before recording a pattern."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Additional ingredients",
+            "Output"
+          ],
+          "rows": [
+            [
+              "1 Iron Plate, 2 Redstone Dust",
+              "Electronic Circuit"
+            ],
+            [
+              "1 Electronic Circuit, 2 Glowstone Dust",
+              "Advanced Circuit"
+            ],
+            [
+              "1 Coil, 1 Iron Ingot",
+              "Electric Motor"
+            ],
+            [
+              "1 Raw Carbon Fibre",
+              "Raw Carbon Mesh"
+            ],
+            [
+              "2 Silicon Dioxide, 1 Obsidian Dust",
+              "Crystal Memory (raw)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Optional items and recipe lookup",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Optional recipes require the source mod and a registered item. Twilight Forest, The Aether, Cataclysm and Ice and Fire items also require Advera. Farmer’s Delight, Kaleidoscope Cookery and Kaleidoscope Tavern items also require Cultivera."
+        },
+        {
+          "type": "paragraph",
+          "text": "Look up the output in JEI or EMI and select the UU Assembly Bench or Replicator. The bench keeps the sample. The Replicator uses a pattern recorded by the §<link;mhera:uu_scanner#overview;Scanner>. Recipes show an equivalent batch in whole millibuckets. For example, 15 mB yields two coils. Each cycle uses 7.5 mB for one coil and keeps any remaining liquid."
         }
       ]
     }

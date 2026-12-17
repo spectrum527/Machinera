@@ -489,6 +489,10 @@ public final class WorkshopPlatform {
     }
 
     static void announceMode(Player player, WorkshopNode node) {
-        WorkshopNative.announce(player, Component.translatable(node.modeKey()));
+        announce(player, Component.translatable(node.modeKey()));
+    }
+
+    static void announce(Player player, Component message) {
+        WorkshopNative.announce(player, message);
     }
 }

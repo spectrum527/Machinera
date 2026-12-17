@@ -3,6 +3,7 @@ package com.machinera.mhera.forge.content;
 import com.machinera.mhera.compat.CuriosBack;
 import com.machinera.mhera.content.PowerGrid;
 import com.machinera.mhera.forge.ForgeVersion;
+import com.machinera.mhera.power.FeTransfer;
 import com.machinera.mhera.power.WorldPowerStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +37,8 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
     void tick() {
         var charge = inventory().stack(MachineKind.Slot.CHARGE);
         var discharge = inventory().stack(MachineKind.Slot.DISCHARGE);
-        com.machinera.mhera.power.FeTransfer.charge(this, charge, maxExtract());
-        com.machinera.mhera.power.FeTransfer.discharge(this, discharge, maxReceive());
+        FeTransfer.charge(this, charge, storage);
+        FeTransfer.discharge(this, discharge, storage);
         charging = chargepad && chargePlayers();
         updateSignal();
     }
@@ -55,8 +56,7 @@ final class StorageDevice extends InventoryDevice implements WorldPowerStorage {
         boolean transferred = false;
         for (var player : players) {
             for (var stack : CuriosBack.chargeableEquipment(player)) {
-                double accepted =
-                        com.machinera.mhera.power.FeTransfer.charge(this, stack, maxExtract());
+                double accepted = FeTransfer.charge(this, stack, storage);
                 transferred |= accepted > 0;
             }
         }

@@ -19,7 +19,12 @@ public final class CuriosBack {
 
     /** References to the currently equipped stacks, in slot order. */
     public static List<ItemStack> slots(LivingEntity wearer) {
-        return ModList.get().isLoaded("curios") ? Loaded.slots(wearer) : List.of();
+        return slots(wearer, "back");
+    }
+
+    /** Live stacks in a functional slot group, excluding the cosmetic inventory. */
+    public static List<ItemStack> slots(LivingEntity wearer, String group) {
+        return ModList.get().isLoaded("curios") ? Loaded.slots(wearer, group) : List.of();
     }
 
     /** Live stacks a pad can charge, including worn gear, the player's inventory and Curios. */
@@ -58,10 +63,10 @@ public final class CuriosBack {
     static void enqueueSlot() {}
 
     private static final class Loaded {
-        static List<ItemStack> slots(LivingEntity wearer) {
+        static List<ItemStack> slots(LivingEntity wearer, String group) {
             return CuriosApi.getCuriosInventory(wearer)
                     .resolve()
-                    .flatMap(handler -> handler.getStacksHandler("back"))
+                    .flatMap(handler -> handler.getStacksHandler(group))
                     .map(ICurioStacksHandler::getStacks)
                     .map(
                             stacks -> {

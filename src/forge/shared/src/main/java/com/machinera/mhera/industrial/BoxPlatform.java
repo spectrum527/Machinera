@@ -45,7 +45,7 @@ public final class BoxPlatform {
                     BLOCKS.register(
                             k.path,
                             () ->
-                                    new BoxBlock(
+                                    BoxBlock.create(
                                             (k == BoxKind.WOODEN_STORAGE_BOX
                                                             ? ForgeVersion.woodProperties()
                                                             : ForgeVersion.metalProperties())

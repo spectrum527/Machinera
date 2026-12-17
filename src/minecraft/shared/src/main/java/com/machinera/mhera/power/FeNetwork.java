@@ -148,7 +148,7 @@ public final class FeNetwork {
             String path = cable.cablePath();
             return new Conductor(
                     pos.immutable(),
-                    PowerGrid.cableRating(path),
+                    cable.cableRating(),
                     PowerGrid.safeCurrent(path),
                     path.contains("detector"));
         }

@@ -88,7 +88,7 @@
         {
           "type": "bullets",
           "items": [
-            "Extracts §<item;mhera:sulfur_dust> from gunpowder, §<item;mhera:small_sulfur_dust> from netherrack or §<item;mhera:netherrack_dust>, §<item;mhera:iodine> from §<item;mhera:hydrated_tin_dust>, and §<item;mhera:small_emerald_dust> from §<item;mhera:bobs_yer_uncle_ranks_berry>.",
+            "Extracts §<item;mhera:sulfur_dust> from gunpowder, §<item;mhera:small_sulfur_dust> from netherrack or §<item;mhera:netherrack_dust>, and §<item;mhera:small_emerald_dust> from §<item;mhera:bobs_yer_uncle_ranks_berry>.",
             "Refines §<item;mhera:hydrated_coal_cell> into §<item;mhera:coalfuel_cell> and §<item;mhera:bio_cell> into §<item;mhera:biofuel_cell>.",
             "Empties §<item;mhera:air_cell>, §<item;mhera:water_cell>, and other filled cells back into §<item;mhera:fluid_cell>, recovers §<item;mhera:tin_can> from §<item;mhera:filled_tin_can>, splits bricks and clay blocks into four items, and bleaches dyed wool to white wool."
           ]

@@ -45,7 +45,6 @@ mhera:gold_casing
 mhera:gold_dust
 mhera:gold_plate
 mhera:heat_conductor
-mhera:hydrated_tin_dust
 mhera:industrial_diamond
 mhera:iridium
 mhera:iridium_ore
@@ -123,3 +122,10 @@ mhera:crushed_zinc
 mhera:purified_zinc
 mhera:zinc_dust
 mhera:small_zinc_dust
+mhera:gypsum_dust
+mhera:sodium_sulfate_dust
+mhera:precipitated_silica
+mhera:reinforced_rubber
+mhera:boiler_descaler
+mhera:steel_dust
+mhera:kelp_extract

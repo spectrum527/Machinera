@@ -4,20 +4,9 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guimetalformer",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 43,
+    "anchors": [[47, 40], [130, 40], [164, 29], [164, 47], [164, 65], [164, 83], [16, 80], [18, 114], [18, 172]]
   },
   {
     "id": "ore_washing_plant",
@@ -64,19 +53,34 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guiblastfurnacenew",
+    "size": [196, 196],
+    "slots": 41,
+    "anchors": [[74, 32], [16, 32], [16, 74], [159, 34], [159, 70], [18, 114], [18, 172]]
+  },
+  {
+    "id": "alloy_furnace",
+    "kind": "block",
+    "screen": "WorkshopScreen",
+    "atlas": "common",
     "size": [
       176,
       166
     ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
+    "slots": 45,
+    "anchors": [[8, 84], [8, 142], [30, 35], [48, 35], [66, 35], [119, 35], [8, 53], [152, 8], [152, 26], [152, 44], [152, 62]],
+    "setup": [
+      "item replace entity {player} hotbar.1 with mhera:advanced_re_battery[mhera:fe=2400L]"
+    ],
+    "clicks": [
+      {"at": [34, 150]},
+      {
+        "at": [16, 61],
+        "field": "machineEnergy",
+        "value": 2400,
+        "expectSlot": {"at": [8, 53], "item": "mhera:advanced_re_battery", "count": 1},
+        "snapshot": "alloy_furnace_battery",
+        "layout": {"size": [176, 166], "slots": 45}
+      }
     ]
   },
   {
@@ -221,20 +225,17 @@
     "id": "coke_kiln",
     "kind": "block",
     "screen": "WorkshopScreen",
-    "atlas": "common",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
+    "atlas": "guicokekiln",
+    "size": [196, 184],
+    "slots": 38,
+    "anchors": [[20, 48], [130, 48], [18, 102], [18, 160]],
+    "state": "[facing=west]",
+    "setup": [
+      "fill 2 99 -1 4 101 1 mhera:refractory_bricks",
+      "setblock 3 100 0 minecraft:air",
+      "setblock 3 101 0 mhera:coke_kiln_hatch[facing=up]",
+      "setblock 3 99 0 mhera:coke_kiln_grate[facing=down]",
+      "setblock {target} mhera:coke_kiln[facing=west]"
     ]
   },
   {
@@ -262,40 +263,18 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guisolardestiller",
-    "size": [
-      176,
-      184
-    ],
-    "anchors": [
-      [
-        8,
-        102
-      ],
-      [
-        8,
-        160
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 36,
+    "anchors": [[18, 114], [18, 172]]
   },
   {
     "id": "liquid_heat_exchanger",
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guiheatsourcefluid",
-    "size": [
-      176,
-      204
-    ],
-    "anchors": [
-      [
-        8,
-        122
-      ],
-      [
-        8,
-        180
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 36,
+    "anchors": [[18, 114], [18, 172]]
   },
   {
     "id": "weighted_fluid_distributor",
@@ -515,20 +494,9 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guifermenter",
-    "size": [
-      176,
-      184
-    ],
-    "anchors": [
-      [
-        8,
-        102
-      ],
-      [
-        8,
-        160
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 37,
+    "anchors": [[122, 73], [18, 114], [18, 172]]
   },
   {
     "id": "semifluid_generator",
@@ -555,9 +523,11 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guisteamgenerator",
-    "size": [
-      176,
-      220
+    "size": [196, 146],
+    "slots": 0,
+    "clicks": [
+      {"at": [69,120],"blockData": {"mhera_mode": "1"},"snapshot": "steam_generator_mode_1"},
+      {"at": [69,120],"blockData": {"mhera_mode": "0"},"snapshot": "steam_generator_mode_0"}
     ]
   },
   {
@@ -605,18 +575,23 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guisteamkineticgenerator",
+    "slots": 37,
     "size": [
-      176,
-      166
+      196,
+      210
     ],
     "anchors": [
       [
-        8,
-        84
+        90,
+        44
       ],
       [
-        8,
-        142
+        18,
+        128
+      ],
+      [
+        18,
+        186
       ]
     ]
   },
@@ -625,60 +600,27 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guikineticgenerator",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 36,
+    "anchors": [[18, 114], [18, 172]]
   },
   {
     "id": "electric_kinetic_generator",
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guielectrickineticgenerator",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "size": [196, 210],
+    "slots": 47,
+    "anchors": [[49, 34], [67, 34], [85, 34], [103, 34], [121, 34], [49, 52], [67, 52], [85, 52], [103, 52], [121, 52], [18, 84], [18, 128], [18, 186]]
   },
   {
     "id": "manual_kinetic_generator",
     "kind": "block",
     "screen": "WorkshopScreen",
-    "atlas": "common",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ],
+    "atlas": "guimanualkineticgenerator",
+    "size": [196, 184],
+    "slots": 36,
+    "anchors": [[18, 102], [18, 160]],
     "held": "minecraft:stick"
   },
   {
@@ -686,79 +628,39 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guistirlingkineticgenerator",
-    "size": [
-      176,
-      204
-    ],
-    "anchors": [
-      [
-        8,
-        122
-      ],
-      [
-        8,
-        180
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 36,
+    "anchors": [[18, 114], [18, 172]]
   },
   {
     "id": "wind_kinetic_generator",
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guiwindkineticgenerator",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 37,
+    "anchors": [[90, 33], [18, 114], [18, 172]]
   },
   {
     "id": "water_kinetic_generator",
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guiwaterkineticgenerator",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
-    ]
+    "size": [196, 196],
+    "slots": 37,
+    "anchors": [[90, 33], [18, 114], [18, 172]]
   },
   {
     "id": "classic_electrolyzer",
     "kind": "block",
     "screen": "WorkshopScreen",
-    "atlas": "common",
-    "size": [
-      176,
-      166
-    ],
-    "anchors": [
-      [
-        8,
-        84
-      ],
-      [
-        8,
-        142
-      ]
+    "atlas": "guiclassicelectrolyzer",
+    "size": [196, 196],
+    "slots": 38,
+    "anchors": [[21, 42], [159, 42], [18, 114], [18, 172]],
+    "clicks": [
+      {"at": [51,90],"blockData": {"mhera_mode": "1"},"snapshot": "classic_electrolyzer_mode_1"},
+      {"at": [51,90],"blockData": {"mhera_mode": "0"},"snapshot": "classic_electrolyzer_mode_0"}
     ]
   },
   {
@@ -848,19 +750,13 @@
     "kind": "block",
     "screen": "WorkshopScreen",
     "atlas": "guireplicator",
-    "size": [
-      176,
-      184
-    ],
-    "anchors": [
-      [
-        8,
-        102
-      ],
-      [
-        8,
-        160
-      ]
+    "size": [196, 196],
+    "slots": 38,
+    "anchors": [[90, 52], [159, 80], [18, 114], [18, 172]],
+    "clicks": [
+      {"at": [98,88],"blockData": {"mhera_mode": "1"},"snapshot": "replicator_single"},
+      {"at": [127,88],"blockData": {"mhera_mode": "2"},"snapshot": "replicator_repeat"},
+      {"at": [69,88],"blockData": {"mhera_mode": "0"},"snapshot": "replicator_stop"}
     ]
   },
   {

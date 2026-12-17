@@ -25,6 +25,10 @@ public final class WorkshopRecipeRegistry {
     public static final String ORE_WASHER = "ore_washer";
     public static final String CENTRIFUGE = "centrifuge";
     public static final String BLAST_FURNACE = "blast_furnace";
+
+    /** Unordered, two- or three-ingredient alloys with one solid output. */
+    public static final String ALLOY_FURNACE = "alloy_furnace";
+
     public static final String BLOCK_CUTTER = "block_cutter";
     public static final String CANNER_BOTTLE = "canner_bottle";
     public static final String CANNER_ENRICH = "canner_enrich";
@@ -310,6 +314,10 @@ public final class WorkshopRecipeRegistry {
     }
 
     private static boolean allowed(String machineType, WorkshopRecipe recipe) {
+        if (ALLOY_FURNACE.equals(machineType)
+                && (recipe.inputs().size() < 2
+                        || recipe.inputs().size() > 3
+                        || recipe.outputs().size() != 1)) return false;
         var snapshot = CompatMaterialVisibility.current();
         if (recipe.inputs().stream().anyMatch(in -> !snapshot.visible(in.id()))
                 || recipe.outputs().stream().anyMatch(out -> !snapshot.visible(out.id())))
@@ -322,7 +330,7 @@ public final class WorkshopRecipeRegistry {
         return true;
     }
 
-    private static WorkshopRecipe toPublic(WorkshopRecipes.Recipe recipe) {
+    static WorkshopRecipe toPublic(WorkshopRecipes.Recipe recipe) {
         var inputs =
                 recipe.inputs().stream()
                         .map(s -> new WorkshopIngredient(s.id(), s.count()))

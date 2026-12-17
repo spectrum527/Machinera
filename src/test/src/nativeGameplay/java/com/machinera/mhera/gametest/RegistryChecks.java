@@ -79,6 +79,10 @@ final class RegistryChecks {
                 if (key.equals("minecraft:item")) {
                     needed.remove("mhera:copper_ingot");
                     check.accept("removed-copper-ingot", !actual.contains("mhera:copper_ingot"));
+                    needed.remove("mhera:hydrated_tin_dust");
+                    check.accept(
+                            "removed-hydrated-tin-dust",
+                            !actual.contains("mhera:hydrated_tin_dust"));
                     check.accept("registered-biogas-cell", actual.contains("mhera:biogas_cell"));
                 }
                 var missing = new TreeSet<>(needed);

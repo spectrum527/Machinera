@@ -1,5 +1,7 @@
 package com.machinera.mhera.fluidtest;
 
+import com.machinera.mhera.content.PortableSprayRegistry;
+import com.machinera.mhera.equipment.PortableSprayLogic;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -34,7 +36,7 @@ public final class FluidWorldChecks {
     private final BlockPos origin;
     private final BiConsumer<String, Boolean> check;
     private final Supplier<Mob> golem;
-    private Mob exposed, flowing, above, protectedMob, leather;
+    private Mob exposed, flowing, above, protectedMob, leather, metal, protectedAcid, bareAcid;
     private Item hydrogen;
 
     /** Uses a loaded origin near the northwest corner of a test chunk. */
@@ -59,6 +61,8 @@ public final class FluidWorldChecks {
         for (String path :
                 List.of(
                         "air",
+                        "sulfur_dioxide",
+                        "sulfur_trioxide",
                         "biogas",
                         "chlorine",
                         "hydrogen",
@@ -80,6 +84,24 @@ public final class FluidWorldChecks {
                     roundTrip(player, item.apply("tank"), path, volume);
             }
         }
+        testAcidCells(player, item, volume);
+        checkBucket(player, fluid.apply("mhera:sulfuric_acid"), "sulfuric-acid", false, volume);
+        var acidState = level.getBlockState(origin);
+        var acidPos = origin.east(10).south(10);
+        level.setBlockAndUpdate(acidPos, acidState);
+        var bare = origin.east(10).south(5);
+        level.setBlockAndUpdate(bare, acidState);
+        bareAcid = witness(bare, 0);
+        metal = witness(acidPos, 0);
+        metal.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+        var suited = origin.east(5).south(10);
+        level.setBlockAndUpdate(suited, acidState);
+        protectedAcid = witness(suited, 0);
+        protectedAcid.setItemSlot(EquipmentSlot.HEAD, new ItemStack(item.apply("hazmat_helmet")));
+        protectedAcid.setItemSlot(
+                EquipmentSlot.CHEST, new ItemStack(item.apply("hazmat_chestplate")));
+        protectedAcid.setItemSlot(EquipmentSlot.LEGS, new ItemStack(item.apply("hazmat_leggings")));
+        protectedAcid.setItemSlot(EquipmentSlot.FEET, new ItemStack(item.apply("rubber_boots")));
         checkBucket(player, fluid.apply("mhera:distilled_water"), "distilled-water", false, volume);
         checkBucket(
                 player, fluid.apply("mhera:sodium_hydroxide"), "sodium-hydroxide", false, volume);
@@ -111,6 +133,99 @@ public final class FluidWorldChecks {
         hydrogen = fluid.apply("mhera:hydrogen").getBucket();
         ((Container) level.getBlockEntity(dispenser)).setItem(0, new ItemStack(hydrogen));
         level.setBlockAndUpdate(dispenser.west(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+    }
+
+    /** Tests a damageable player because regular automation players ignore all incoming hits. */
+    public void verifyGold(ServerPlayer player) {
+        var acid = PortableSprayRegistry.findChemicalAgent("mhera:sulfuric_acid", null);
+        var gold = new ItemStack(Items.GOLDEN_HELMET);
+        gold.setDamageValue(gold.getMaxDamage() - 1);
+        var iron = new ItemStack(Items.IRON_BOOTS);
+        player.setItemSlot(EquipmentSlot.HEAD, gold);
+        player.setItemSlot(EquipmentSlot.FEET, iron);
+        player.setHealth(20);
+        player.invulnerableTime = 0;
+        PortableSprayLogic.applyChemicalHit(level, player, null, acid);
+        var worn = player.getItemBySlot(EquipmentSlot.HEAD);
+        check.accept(
+                "acid-gold-last-durability",
+                worn.is(Items.GOLDEN_HELMET) && worn.getDamageValue() == worn.getMaxDamage() - 1);
+        check.accept(
+                "acid-gold-mixed-iron",
+                player.getItemBySlot(EquipmentSlot.FEET).getDamageValue() == 12);
+        var blindness = player.getEffect(MobEffects.BLINDNESS);
+        check.accept(
+                "acid-blindness",
+                blindness != null
+                        && blindness.getDuration() == 60
+                        && blindness.getAmplifier() == 0);
+        check.accept("acid-gold-wearer-hit", player.getHealth() < 20 && player.getHealth() >= 14);
+        player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        player.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+        player.removeEffect(MobEffects.BLINDNESS);
+        player.setHealth(20);
+        player.invulnerableTime = 0;
+    }
+
+    private static net.minecraft.world.level.block.Block copperShape(String id) {
+        return ((BlockItem)
+                        com.machinera.mhera.industrial.WorkshopPlatform.itemStack(
+                                        "minecraft:" + id, 1)
+                                .getItem())
+                .getBlock();
+    }
+
+    private void testAcidCells(
+            ServerPlayer player, Function<String, Item> item, ToIntFunction<ItemStack> volume) {
+        var hit = new BlockHitResult(Vec3.atCenterOf(origin), Direction.UP, origin, false);
+        var main = InteractionHand.MAIN_HAND;
+        var off = InteractionHand.OFF_HAND;
+        player.setShiftKeyDown(true);
+        player.setItemInHand(main, new ItemStack(item.apply("sulfuric_acid_cell")));
+        player.setItemInHand(off, ItemStack.EMPTY);
+        level.setBlockAndUpdate(origin, Blocks.CALCITE.defaultBlockState());
+        player.gameMode.useItemOn(player, level, player.getItemInHand(main), main, hit);
+        check.accept(
+                "acid-calcite-requires-water",
+                level.getBlockState(origin).is(Blocks.CALCITE)
+                        && volume.applyAsInt(player.getItemInHand(main)) == 1000);
+        player.setItemInHand(off, new ItemStack(item.apply("water_cell")));
+        int initial = player.getInventory().countItem(item.apply("gypsum_dust"));
+        player.gameMode.useItemOn(player, level, player.getItemInHand(main), main, hit);
+        check.accept(
+                "acid-calcite-doses",
+                level.isEmptyBlock(origin)
+                        && volume.applyAsInt(player.getItemInHand(main)) == 800
+                        && volume.applyAsInt(player.getItemInHand(off)) == 800
+                        && player.getInventory().countItem(item.apply("gypsum_dust"))
+                                == initial + 2);
+        level.setBlockAndUpdate(
+                origin,
+                copperShape("oxidized_cut_copper_stairs")
+                        .defaultBlockState()
+                        .setValue(
+                                net.minecraft.world.level.block.state.properties
+                                        .BlockStateProperties.HORIZONTAL_FACING,
+                                Direction.EAST));
+        player.gameMode.useItemOn(player, level, player.getItemInHand(main), main, hit);
+        check.accept(
+                "acid-copper-same-shape",
+                level.getBlockState(origin).is(copperShape("cut_copper_stairs"))
+                        && level.getBlockState(origin)
+                                        .getValue(
+                                                net.minecraft.world.level.block.state.properties
+                                                        .BlockStateProperties.HORIZONTAL_FACING)
+                                == Direction.EAST
+                        && volume.applyAsInt(player.getItemInHand(main)) == 781);
+        level.setBlockAndUpdate(origin, copperShape("waxed_oxidized_copper").defaultBlockState());
+        player.gameMode.useItemOn(player, level, player.getItemInHand(main), main, hit);
+        check.accept(
+                "acid-waxed-unchanged",
+                level.getBlockState(origin).is(copperShape("waxed_oxidized_copper"))
+                        && volume.applyAsInt(player.getItemInHand(main)) == 781);
+        player.setItemInHand(main, ItemStack.EMPTY);
+        player.setItemInHand(off, ItemStack.EMPTY);
+        player.setShiftKeyDown(false);
     }
 
     @SuppressWarnings("deprecation")
@@ -181,6 +296,16 @@ public final class FluidWorldChecks {
     /** Samples before the first fluid update changes the two shallow pools. */
     public void firstPulse() {
         check.accept(
+                "acid-iron-corrosion",
+                metal.getHealth() < 100
+                        && metal.getItemBySlot(EquipmentSlot.FEET).getDamageValue() == 12);
+        check.accept(
+                "acid-unarmored-six",
+                bareAcid.getHealth() == 94 && bareAcid.hasEffect(MobEffects.BLINDNESS));
+        check.accept(
+                "acid-suit-protected",
+                protectedAcid.getHealth() == 100 && !protectedAcid.hasEffect(MobEffects.BLINDNESS));
+        check.accept(
                 "caustic-single-hit-across-sources",
                 exposed.getHealth() == 91 && exposed.hasEffect(MobEffects.BLINDNESS));
         check.accept(
@@ -202,6 +327,9 @@ public final class FluidWorldChecks {
     /** Checks continued immersion and that dispensing preserves the filled bucket. */
     public void verify() {
         check.accept("caustic-repeats", exposed.getHealth() < 91);
+        check.accept(
+                "acid-repeats-below-alkali",
+                bareAcid.getHealth() < 94 && bareAcid.getHealth() > exposed.getHealth());
         var dispenser = origin.south(10);
         var stock = (Container) level.getBlockEntity(dispenser);
         boolean dropped =

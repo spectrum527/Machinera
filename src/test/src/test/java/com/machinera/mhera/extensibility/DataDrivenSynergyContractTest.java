@@ -7,9 +7,11 @@ import com.machinera.mhera.content.MheraDataRecipes;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.RecipePresenceFilter;
 import com.machinera.mhera.content.ThermalProcessRegistry;
+import com.machinera.mhera.content.UuValues;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,6 +33,8 @@ class DataDrivenSynergyContractTest {
         ThermalProcessRegistry.clearAddonsForTest();
         PortableSprayRegistry.clearDatapackForTest();
         PortableSprayRegistry.clearAddonsForTest();
+        UuValues.setPresenceFilter(null);
+        UuValues.clearAddonsForTest();
     }
 
     @Test
@@ -319,24 +323,24 @@ class DataDrivenSynergyContractTest {
                 MheraDataRecipes.pruneChemicalSpray(
                         List.of(spray), RecipePresenceFilter.ALLOW_ALL));
 
-        assertEquals(4, ThermalProcessRegistry.allElectrolyzerRecipes().size());
+        assertEquals(6, ThermalProcessRegistry.allElectrolyzerRecipes().size());
         assertNotNull(ThermalProcessRegistry.findElectrolyzer("avera:organic_mana", t -> false));
         assertEquals(2, ThermalProcessRegistry.allFermenterRecipes().size());
         assertNotNull(ThermalProcessRegistry.findFermenter("avera:organic_mana", t -> false));
         assertEquals(180_000, ThermalProcessRegistry.amplifierValue("avera:divine_crystal_dust"));
         assertEquals(800_000, ThermalProcessRegistry.amplifierValue("ecera:sunnarium"));
         assertEquals(50_000, ThermalProcessRegistry.amplifierValue("custom:addon_amp"));
-        assertEquals(3, PortableSprayRegistry.allChemicalAgents().size());
+        assertEquals(4, PortableSprayRegistry.allChemicalAgents().size());
         assertNotNull(PortableSprayRegistry.findChemicalAgent("avera:unstable_mana", t -> false));
 
         // Clearing datapack preserves addon and built-in registrations.
         ThermalProcessRegistry.clearDatapackForTest();
         PortableSprayRegistry.clearDatapackForTest();
-        assertEquals(3, ThermalProcessRegistry.allElectrolyzerRecipes().size());
+        assertEquals(5, ThermalProcessRegistry.allElectrolyzerRecipes().size());
         assertEquals(1, ThermalProcessRegistry.allFermenterRecipes().size());
         assertEquals(0, ThermalProcessRegistry.amplifierValue("avera:divine_crystal_dust"));
         assertEquals(50_000, ThermalProcessRegistry.amplifierValue("custom:addon_amp"));
-        assertEquals(2, PortableSprayRegistry.allChemicalAgents().size());
+        assertEquals(3, PortableSprayRegistry.allChemicalAgents().size());
     }
 
     @Test
@@ -468,6 +472,128 @@ class DataDrivenSynergyContractTest {
                                 + leakedWikiera);
             }
         }
+    }
+
+    @Test
+    void uuCatalogDefaultsToBaseItemsUntilTheLoaderProvidesPresence() {
+        UuValues.setPresenceFilter(null);
+        assertEquals(58, UuValues.allAssemblyRecipes().size());
+        assertEquals(84, UuValues.allReplicationRecipes().size());
+        assertEquals(10000, UuValues.scanCostMicroliters("mhera:circuit", null));
+        assertEquals(0, UuValues.scanCostMicroliters("create:zinc_ingot", tag -> true));
+        assertNull(UuValues.assemblyRecipe("twilightforest:liveroot", tag -> true));
+    }
+
+    @Test
+    void everyOptionalUuRecipeRequiresItsOwnerAndTheCorrectEraAddon() {
+        UuValues.setPresenceFilter(RecipePresenceFilter.ALLOW_ALL);
+        var recipes = UuValues.allReplicationRecipes();
+        var templates = UuValues.allAssemblyRecipes();
+        var items = new HashSet<String>();
+        var mods = new HashSet<String>();
+        for (var recipe : recipes) {
+            items.add(recipe.itemId());
+            mods.add(recipe.itemId().split(":")[0]);
+        }
+        items.add("mhera:uu_matter");
+        var adventure = Set.of("twilightforest", "aether", "cataclysm", "iceandfire");
+        var farming = Set.of("farmersdelight", "kaleidoscope_cookery", "kaleidoscope_tavern");
+        assertTrue(mods.containsAll(adventure));
+        assertTrue(mods.containsAll(farming));
+
+        // Keep every item registered even when its source mod is absent to test both gates.
+        for (String absent : mods) {
+            if (absent.equals("minecraft") || absent.equals("mhera")) continue;
+            var installed = new HashSet<>(mods);
+            installed.remove(absent);
+            UuValues.setPresenceFilter(filterFor(installed, Set.of(), items, Set.of()));
+            var hidden = new HashSet<>(Set.of(absent));
+            if (absent.equals("avera")) hidden.addAll(adventure);
+            if (absent.equals("cvera")) hidden.addAll(farming);
+            assertEquals(
+                    recipes.stream()
+                            .filter(r -> !hidden.contains(r.itemId().split(":")[0]))
+                            .toList(),
+                    UuValues.allReplicationRecipes(),
+                    absent);
+            assertEquals(
+                    templates.stream()
+                            .filter(r -> !hidden.contains(r.templateId().split(":")[0]))
+                            .toList(),
+                    UuValues.allAssemblyRecipes(),
+                    absent);
+            for (var recipe : recipes) {
+                String id = recipe.itemId();
+                if (!hidden.contains(id.split(":")[0])) continue;
+                assertEquals(0, UuValues.scanCostMicroliters(id, tag -> true), id);
+                assertNull(UuValues.assemblyRecipe(id, tag -> true), id);
+            }
+        }
+        UuValues.setPresenceFilter(filterFor(mods, Set.of(), items, Set.of()));
+        assertEquals(recipes, UuValues.allReplicationRecipes());
+        assertEquals(templates, UuValues.allAssemblyRecipes());
+    }
+
+    @Test
+    void uuOverridesAndFallbackTagsCannotRestoreDisabledInputsOrOutputs() {
+        String rice = "farmersdelight:rice";
+        String root = "twilightforest:liveroot";
+        String log = "twilightforest:twilight_oak_log";
+        String vanilla = "minecraft:stone";
+        var items = Set.of(rice, root, log, vanilla);
+        UuValues.setPresenceFilter(
+                filterFor(Set.of("farmersdelight", "twilightforest"), Set.of(), items, Set.of()));
+        UuValues.registerAssemblyRecipe(vanilla, 1, rice, 10);
+        UuValues.registerAssemblyRecipe(root, 1, vanilla, 10);
+        UuValues.registerScanCost(rice, 99);
+        UuValues.registerTagScanCost("c:gems/test", 12);
+        UuValues.registerTagAssembly("c:gems/test", 1, 3);
+        assertEquals(0, UuValues.scanCostMicroliters(rice, "c:gems/test"::equals));
+        assertEquals(0, UuValues.scanCostMicroliters(log, "minecraft:logs"::equals));
+        assertNull(UuValues.assemblyRecipe(log, "minecraft:logs"::equals));
+        assertNull(UuValues.assemblyRecipe(root, "c:gems/test"::equals));
+        assertEquals(vanilla, UuValues.assemblyRecipe(vanilla, null).outputId());
+        assertEquals(
+                List.of(UuValues.assemblyRecipe(vanilla, null)), UuValues.allAssemblyRecipes());
+        assertEquals(1, UuValues.allReplicationRecipes().size());
+
+        UuValues.setPresenceFilter(
+                filterFor(
+                        Set.of("farmersdelight", "twilightforest", "cvera", "avera"),
+                        Set.of(),
+                        items,
+                        Set.of()));
+        assertEquals(99, UuValues.scanCostMicroliters(rice, null));
+        assertEquals(rice, UuValues.assemblyRecipe(vanilla, null).outputId());
+        assertEquals(8, UuValues.assemblyRecipe(log, "minecraft:logs"::equals).outputCount());
+        assertEquals(50, UuValues.scanCostMicroliters(log, "minecraft:logs"::equals));
+        assertNull(UuValues.assemblyRecipe("farmersdelight:onion", tag -> true));
+        assertEquals(0, UuValues.scanCostMicroliters("twilightforest:steeleaf_ingot", tag -> true));
+    }
+
+    @Test
+    void optionalUuPricesFollowRegisteredItemsAcrossReloadAndPreserveAddonOverrides() {
+        var partial =
+                filterFor(
+                        Set.of("mhera", "create"),
+                        Set.of(),
+                        Set.of("mhera:circuit", "create:zinc_ingot"),
+                        Set.of());
+        UuValues.setPresenceFilter(partial);
+        assertEquals(1, UuValues.allAssemblyRecipes().size());
+        assertEquals(2, UuValues.allReplicationRecipes().size());
+        assertEquals(4, UuValues.assemblyRecipe("create:zinc_ingot", null).outputCount());
+        assertNull(UuValues.assemblyRecipe("create:andesite_alloy", null));
+        assertEquals(0, UuValues.scanCostMicroliters("ae2:fluix_crystal", null));
+        UuValues.registerScanCost("mhera:circuit", 13_000);
+        UuValues.registerAssemblyRecipe("create:zinc_ingot", 3, "create:zinc_ingot", 5);
+        UuValues.setPresenceFilter(RecipePresenceFilter.ALLOW_ALL);
+        assertEquals(6000, UuValues.scanCostMicroliters("ae2:fluix_crystal", null));
+        assertEquals(13000, UuValues.scanCostMicroliters("mhera:circuit", null));
+        assertTrue(
+                UuValues.allReplicationRecipes()
+                        .contains(new UuValues.ReplicationRecipe("mhera:circuit", 13000, 13, 1)));
+        assertEquals(5, UuValues.assemblyRecipe("create:zinc_ingot", null).outputCount());
     }
 
     private static RecipePresenceFilter filterFor(

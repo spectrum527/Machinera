@@ -1,0 +1,37 @@
+{
+  "id": "rubber_bark_blade",
+  "category": "tools_weapons",
+  "order": 15,
+  "title": "Rubber Bark Blade",
+  "summary": "Cuts a resin hole into unstripped rubber logs or wood. Each blade makes four cuts.",
+  "icon": "mhera:rubber_bark_blade",
+  "tags": [
+    "rubber tree",
+    "resin hole",
+    "blade"
+  ],
+  "item_bindings": [
+    "mhera:rubber_bark_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Cutting and tapping",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Right-click the side of an unstripped rubber log or wood block that has no resin hole. The new hole is ready to tap immediately. Use a §<link;mhera:treetap#overview;Treetap> or an §<link;mhera:electric_treetap#overview;Electric Treetap> on the same face to collect §<item;mhera:resin>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each block holds one hole. A dry hole refills on its own. The blade has 4 durability and loses 1 only when it opens a new hole."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_bark_blade",
+          "title": "Crafting a Rubber Bark Blade"
+        }
+      ]
+    }
+  ]
+}

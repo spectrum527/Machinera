@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 100,
   "title": "Iodine and iodine tablet",
-  "summary": "Anti-radiation consumable made from extracted Iodine and a Tin Plate; each tablet shortens active Radiation by 20 game ticks (1 second).",
+  "summary": "Extract iodine from dried kelp and combine it with a Tin Plate. Each Iodine Tablet shortens the Radiation effect by 1 second.",
   "icon": "mhera:iodine_tablet",
   "tags": [
     "nuclear",
@@ -12,46 +12,63 @@
     "medicine",
     "碘",
     "碘片",
-    "消辐"
+    "消辐",
+    "海带提碘",
+    "干海带",
+    "海带浸膏",
+    "kelp extract",
+    "dried kelp"
   ],
   "item_bindings": [
+    "mhera:kelp_extract",
     "mhera:iodine",
     "mhera:iodine_tablet"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "Extraction and radiation treatment",
+      "title": "Extracting iodine from kelp",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iodine> is extracted from Hydrated Tin Dust in an §<link;mhera:extractor#overview;Extractor> and combined shapelessly with a Tin Plate to craft an §<item;mhera:iodine_tablet>. Drinking a Milk Bucket does not cure Machinera Radiation. While afflicted, right-clicking with an Iodine Tablet consumes one tablet to reduce the remaining duration by 20 game ticks (1 second), clearing Radiation immediately once the timer reaches 0. Right-clicking while unaffected does not consume tablets."
+          "text": "In a §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>, process 8 §<item;minecraft:dried_kelp> with 200 mB of §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> on low heat. The pool filters and concentrates the liquid into 1 §<item;mhera:kelp_extract> containing iodide."
         },
         {
-          "type": "machine_recipe",
-          "machine": "mhera:extractor",
-          "machine_name": "Extractor",
-          "inputs": [
-            {
-              "item": "mhera:hydrated_tin_dust",
-              "count": 1
-            }
-          ],
-          "outputs": [
-            {
-              "item": "mhera:iodine",
-              "count": 1
-            }
-          ],
-          "energy_per_tick": 8,
-          "duration_ticks": 300,
-          "progress_style": "extract",
-          "energy_unit": "FE"
+          "type": "recipe",
+          "item": "mhera:kelp_extract",
+          "title": "Kelp extraction (low heat)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Move the extract to a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Fill one input tank with 100 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> and the other with 100 mB of §<link;mhera:chlorine#overview;Chlorine>. The acid lowers the pH and chlorine oxidizes iodide to iodine. Each batch yields 4 §<item;mhera:iodine>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iodine",
+          "title": "Iodide oxidation (ambient)"
+        },
+        {
+          "type": "paragraph",
+          "text": "An §<link;mhera:electrolyzer#overview;Electrolyzer> processes 200 mB of §<link;mhera:brine#overview;Brine> into enough alkali and chlorine for one batch, plus 100 mB of §<link;mhera:hydrogen#overview;Hydrogen>. Both pools work without slot upgrades."
+        }
+      ]
+    },
+    {
+      "id": "tablets",
+      "title": "Crafting and using Iodine Tablets",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 1 §<item;mhera:iodine> and 1 §<item;mhera:tin_plate> in any arrangement to craft 1 §<item;mhera:iodine_tablet>."
         },
         {
           "type": "recipe",
           "item": "mhera:iodine_tablet",
           "title": "Crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Right-click with a tablet while affected by Radiation to reduce the remaining duration by 20 ticks (1 second). The effect ends when the timer reaches zero. Using a tablet without Radiation consumes nothing. Milk does not clear Machinera Radiation."
         }
       ]
     }

@@ -78,14 +78,11 @@ public final class ElectricalTooltipCatalog {
         machine(map, "electric_furnace", 1);
 
         // Energy storage units & charge pads
-        machine(map, "batbox", PowerGrid.storage("batbox").tier());
-        machine(map, "cesu", PowerGrid.storage("cesu").tier());
-        machine(map, "mfe", PowerGrid.storage("mfe").tier());
-        machine(map, "mfsu", PowerGrid.storage("mfsu").tier());
-        machine(map, "batbox_chargepad", PowerGrid.storage("batbox").tier());
-        machine(map, "cesu_chargepad", PowerGrid.storage("cesu").tier());
-        machine(map, "mfe_chargepad", PowerGrid.storage("mfe").tier());
-        machine(map, "mfsu_chargepad", PowerGrid.storage("mfsu").tier());
+        for (String id : java.util.List.of("batbox", "cesu", "mfe", "mfsu", "uhv_storage")) {
+            var entry = new Entry(KEY_MACHINE, Long.toString(PowerGrid.storage(id).rate()));
+            map.put(id, entry);
+            map.put(id + "_chargepad", entry);
+        }
 
         // Generators & nuclear reactors
         machine(map, "solar_generator", 1);
@@ -114,6 +111,7 @@ public final class ElectricalTooltipCatalog {
         machine(map, "pump", 1);
         machine(map, "centrifuge", 2);
         machine(map, "induction_furnace", 2);
+        machine(map, "alloy_furnace", 2);
         machine(map, "block_cutter", 2);
         machine(map, "electrolyzer", 2);
         machine(map, "steam_repressurizer", 2);
@@ -182,15 +180,6 @@ public final class ElectricalTooltipCatalog {
     private static void machine(Map<String, Entry> map, String path, int tier) {
         long rate =
                 switch (path) {
-                    case "batbox",
-                            "cesu",
-                            "mfe",
-                            "mfsu",
-                            "batbox_chargepad",
-                            "cesu_chargepad",
-                            "mfe_chargepad",
-                            "mfsu_chargepad" ->
-                            PowerGrid.rate(tier);
                     case "generator",
                             "solar_generator",
                             "water_generator",

@@ -6,8 +6,8 @@ import java.util.Map;
 /**
  * Public immutable recipe DTO for Machinera workshop machines ({@code metal_former_extruding},
  * {@code metal_former_rolling}, {@code metal_former_cutting}, {@code ore_washer}, {@code
- * centrifuge}, {@code blast_furnace}, {@code block_cutter}, {@code canner_bottle}, {@code
- * canner_enrich}).
+ * centrifuge}, {@code blast_furnace}, {@code alloy_furnace}, {@code block_cutter}, {@code
+ * canner_bottle}, {@code canner_enrich}).
  */
 public record WorkshopRecipe(
         String id,

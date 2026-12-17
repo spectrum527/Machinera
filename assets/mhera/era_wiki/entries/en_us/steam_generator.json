@@ -10,10 +10,12 @@
     "steam_boiler",
     "steam",
     "superheated_steam",
-    "distilled_water"
+    "distilled_water",
+    "Boiler Descaler"
   ],
   "item_bindings": [
-    "mhera:steam_generator"
+    "mhera:steam_generator",
+    "mhera:boiler_descaler"
   ],
   "sections": [
     {
@@ -62,7 +64,11 @@
           "type": "callout",
           "style": "warning",
           "title": "Use Distilled Water to avoid scale buildup",
-          "text": "Both the water inlet tank and steam outlet tank hold 10,000 mB. Boiling ordinary Water adds 1 calcification point per mB and halts the boiler at 10,000 points (10 buckets) until it is wrenched and placed down again. Supplying §<link;mhera:distilled_water#overview;Distilled Water> from a §<link;mhera:solar_distiller#overview;Solar Distiller> and §<link;mhera:condenser#overview;Condenser> causes no calcification."
+          "text": "Both the water inlet tank and steam outlet tank hold 10,000 mB. Boiling ordinary Water adds 1 calcification point per mB and halts the boiler at 10,000 points (10 buckets). Supplying §<link;mhera:distilled_water#overview;Distilled Water> from a §<link;mhera:solar_distiller#overview;Solar Distiller> and §<link;mhera:condenser#overview;Condenser> causes no calcification."
+        },
+        {
+          "type": "paragraph",
+          "text": "Stop the heat supply and wait for the generator to stop. Right-click it with §<item;mhera:boiler_descaler> to remove up to 10,000 scale without draining tanks or changing the temperature. Running or clean generators use no descaler. Combine 500 mB each of §<link;mhera:hydrochloric_acid#overview;hydrochloric acid> and water with one sticky resin for four doses."
         }
       ]
     }

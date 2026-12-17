@@ -1,0 +1,37 @@
+{
+  "id": "fusion_fuel",
+  "title": "Fusion Fuel",
+  "summary": "Combine 100 mB Deuterium and 100 mB Tritium in a Chemical Reaction Pool at ambient temperature for 200 mB Fusion Fuel.",
+  "order": 144,
+  "category": "fluids_cells",
+  "icon": "mhera:fusion_fuel_cell",
+  "tags": [
+    "Fusion Fuel",
+    "fusion_fuel"
+  ],
+  "item_bindings": [
+    "mhera:fusion_fuel",
+    "mhera:fusion_fuel_cell",
+    "mhera:fusion_fuel_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine 100 mB Deuterium and 100 mB Tritium in a Chemical Reaction Pool at ambient temperature for 200 mB Fusion Fuel."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ecolera fusion reactors consume this fuel to produce steam or superheated steam."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fusion_fuel_cell>  ·  1,000 mB"
+        }
+      ]
+    }
+  ]
+}
