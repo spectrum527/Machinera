@@ -13,8 +13,10 @@ _AUX_ITEM_MODELS = frozenset({
 })
 
 _FLUID_NAMES = (
+    "sulfur_dioxide", "sulfur_trioxide", "sulfuric_acid", "hydrochloric_acid", "sodium_silicate_solution", "hydrolysate",
+    "deuterium", "tritium", "superheavy_water", "fusion_fuel",
     "air", "biogas", "biomass", "brine", "chlorine", "construction_foam", "coolant", "creosote",
-    "distilled_water", "fertilizer_slurry", "heavy_water", "hot_coolant", "hot_water", "hydrogen",
+    "distilled_water", "ethanol", "fertilizer_slurry", "heavy_water", "hot_coolant", "hot_water", "hydrogen",
     "organic_herbicide", "oxygen", "pahoehoe_lava", "sodium_chlorate_solution",
     "sodium_chloride_solution", "sodium_hydroxide", "steam", "superheated_steam", "uu_matter",
 )
@@ -84,7 +86,6 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:ender_pearl_dust": "dusts/ender_pearl",
     "mhera:energium_dust": "dusts/energium",
     "mhera:gold_dust": "dusts/gold",
-    "mhera:hydrated_tin_dust": "dusts/hydrated_tin",
     "mhera:iron_dust": "dusts/iron",
     "mhera:lapis_dust": "dusts/lapis",
     "mhera:lead_dust": "dusts/lead",
@@ -95,6 +96,7 @@ _SHARED_COMMON_ITEM_TAGS = {
     "mhera:silicon_dioxide_dust": "dusts/silicon_dioxide",
     "mhera:silver_dust": "dusts/silver",
     "mhera:stone_dust": "dusts/stone",
+    "mhera:steel_dust": "dusts/steel",
     "mhera:sulfur_dust": "dusts/sulfur",
     "mhera:tin_dust": "dusts/tin",
     # Small / Tiny Dusts (small_dusts/* also includes #tiny_dusts/*)
@@ -218,7 +220,7 @@ _NEO_ONLY_COMMON_ITEM_TAGS = {
 _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     # Base & extended energy machines, storage, cables
     "iron_furnace", "generator", "batbox", "macerator", "electric_furnace", "compressor", "extractor",
-    "cesu", "mfe", "mfsu",
+    "cesu", "mfe", "mfsu", "uhv_storage",
     "copper_cable", "insulated_copper_cable", "tin_cable", "insulated_tin_cable",
     "gold_cable", "insulated_gold_cable", "double_insulated_gold_cable",
     "iron_cable", "insulated_iron_cable", "double_insulated_iron_cable", "triple_insulated_iron_cable",
@@ -233,8 +235,10 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "bronze_fluid_pipe_tiny", "bronze_fluid_pipe_small", "bronze_fluid_pipe_medium", "bronze_fluid_pipe_large",
     "steel_item_pipe_tiny", "steel_item_pipe_small", "steel_item_pipe_medium", "steel_item_pipe_large",
     "steel_fluid_pipe_tiny", "steel_fluid_pipe_small", "steel_fluid_pipe_medium", "steel_fluid_pipe_large",
+    *(f"{device}_{size}" for device in ("restrictive_item_pipe", "diversion_item_pipe", "item_sorter")
+      for size in ("tiny", "small", "medium", "large")),
     # Chargepads
-    "batbox_chargepad", "cesu_chargepad", "mfe_chargepad", "mfsu_chargepad",
+    "batbox_chargepad", "cesu_chargepad", "mfe_chargepad", "mfsu_chargepad", "uhv_storage_chargepad",
     # Power, nuclear, transformers, teleporter & trading
     "nuclear_reactor", "reactor_chamber", "solar_generator", "water_generator", "geo_generator",
     "rt_generator", "creative_generator", "lv_transformer", "mv_transformer", "hv_transformer", "ev_transformer",
@@ -245,7 +249,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "wooden_storage_box", "iron_storage_box", "bronze_storage_box", "steel_storage_box",
     "iridium_storage_box", "personal_chest", "industrial_workbench",
     # Workshop processing, fluid, kinetic, UU & coke kiln multiblock
-    "metal_former", "ore_washing_plant", "centrifuge", "blast_furnace", "induction_furnace",
+    "metal_former", "ore_washing_plant", "centrifuge", "blast_furnace", "induction_furnace", "alloy_furnace",
     "recycler", "block_cutter", "canner", "chemical_reaction_pool", "heated_chemical_reaction_pool", "electric_heat_generator", "solid_heat_generator",
     "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_regulator", "fluid_spreader", "pump",
     "stirling_generator", "electrolyzer", "fluid_heat_generator", "rt_heat_generator",
@@ -276,6 +280,16 @@ def common_tag_for(item_id, forge):
     if tag_path:
         return ("#forge:" if forge else "#c:") + tag_path
     return item_id
+
+
+def vanilla_common_tag_members(forge):
+    """Yield vanilla members of loader-provided item tags used by the generated recipes."""
+    for mapping in (_SHARED_COMMON_ITEM_TAGS, _LOADER_DIFF_ITEM_TAGS, _NEO_ONLY_COMMON_ITEM_TAGS):
+        for item in mapping:
+            if item.startswith("minecraft:"):
+                tag = common_tag_for(item, forge)
+                if tag.startswith("#"):
+                    yield tag[1:], item
 
 
 def common_tag_for_set(choices, forge):
@@ -381,7 +395,6 @@ def generate(repo, out, forge, modern, write):
         "ender_pearl": ["mhera:ender_pearl_dust"],
         "energium": ["mhera:energium_dust"],
         "gold": ["mhera:gold_dust"],
-        "hydrated_tin": ["mhera:hydrated_tin_dust"],
         "iron": ["mhera:iron_dust"],
         "lapis": ["mhera:lapis_dust"],
         "lead": ["mhera:lead_dust"],
@@ -393,6 +406,7 @@ def generate(repo, out, forge, modern, write):
         "silver": ["mhera:silver_dust"],
         **{name: [f"mhera:{name}_dust"] for name in ("osmium", "nickel", "zinc")},
         "stone": ["mhera:stone_dust"],
+        "steel": ["mhera:steel_dust"],
         "sulfur": ["mhera:sulfur_dust"],
         "tin": ["mhera:tin_dust"],
     })
@@ -444,6 +458,7 @@ def generate(repo, out, forge, modern, write):
     emit(item_dir, "batteries", [
         "mhera:re_battery", "mhera:advanced_re_battery", "mhera:single_use_battery",
         "mhera:energy_crystal", "mhera:lapotron_crystal",
+        "mhera:lead_acid_battery", "mhera:lithium_iron_phosphate_battery", "mhera:ternary_lithium_battery",
         "mhera:charging_re_battery", "mhera:advanced_charging_re_battery",
         "mhera:charging_energy_crystal", "mhera:charging_lapotron_crystal",
     ])
@@ -586,7 +601,7 @@ def generate(repo, out, forge, modern, write):
     wrenches = ["mhera:wrench", "mhera:electric_wrench"]
     other_tools = [
         "mhera:mining_laser", "mhera:forge_hammer", "mhera:cutter", "mhera:crowbar",
-        "mhera:treetap", "mhera:electric_treetap", "mhera:meter", "mhera:wind_meter",
+        "mhera:treetap", "mhera:rubber_bark_blade", "mhera:electric_treetap", "mhera:meter", "mhera:wind_meter",
         "mhera:scanner", "mhera:advanced_scanner", "mhera:cropnalyzer", "mhera:obscurator", "mhera:foam_sprayer",
         "mhera:high_pressure_flamethrower", "mhera:chemical_sprayer",
     ]
@@ -630,7 +645,7 @@ def generate(repo, out, forge, modern, write):
             "mhera:bronze_helmet", "mhera:bronze_chestplate", "mhera:bronze_leggings", "mhera:bronze_boots",
             "mhera:hazmat_helmet", "mhera:hazmat_chestplate", "mhera:hazmat_leggings", "mhera:rubber_boots",
             "mhera:solar_helmet", "mhera:static_boots", "mhera:alloy_chestplate",
-            "mhera:forge_hammer", "mhera:cutter", "mhera:wrench", "mhera:crowbar", "mhera:treetap",
+            "mhera:forge_hammer", "mhera:cutter", "mhera:wrench", "mhera:crowbar", "mhera:treetap", "mhera:rubber_bark_blade",
         ]
         emit(item_dir, "enchantable/mining", mining_tools, namespace="minecraft")
         emit(item_dir, "enchantable/mining_loot", mining_tools, namespace="minecraft")
@@ -698,6 +713,25 @@ def generate(repo, out, forge, modern, write):
     emit(block_dir, "relocation_not_supported", [f"mhera:{b}" for b in _RELOCATION_NOT_SUPPORTED_BLOCKS])
 
     # ---- Machinera Own Semantic Tags ----
+    # One slot per metal, accepting either ingots or full dusts. Keep the three
+    # bronze recipes disjoint even with all three tin suppliers installed.
+    for metal in ("copper", "tin", "bronze", "iron", "gold", "silver", "lead", "nickel"):
+        emit(item_dir, f"alloying/{metal}", [
+            {"id": f"#{ns}:{form}/{metal}", "required": False}
+            for form in ("ingots", "dusts")
+        ], namespace="mhera")
+    for supplier, items in {
+        "mhera": ("tin_ingot", "tin_dust"),
+        "mekanism": ("ingot_tin", "dust_tin"),
+        "thermal": ("tin_ingot", "tin_dust"),
+    }.items():
+        emit(item_dir, f"alloying/{supplier}_tin", [
+            {"id": f"{supplier}:{item}", "required": False} for item in items
+        ], namespace="mhera")
+    emit(item_dir, "alloying/ender_pearl", [
+        "minecraft:ender_pearl", {"id": f"#{ns}:ender_pearls", "required": False},
+        {"id": f"#{ns}:dusts/ender_pearl", "required": False},
+    ], namespace="mhera")
     emit(item_dir, "iron_chains", ["minecraft:iron_chain" if modern else "minecraft:chain"], namespace="mhera")
     rubber_logs = ["mhera:rubber_log", "mhera:rubber_wood", "mhera:stripped_rubber_log", "mhera:stripped_rubber_wood"]
     emit(block_dir, "rubber_logs", rubber_logs, namespace="mhera")
@@ -734,13 +768,22 @@ def generate(repo, out, forge, modern, write):
     ]
     emit(item_dir, "alkali_corrodible_armor", alkali_corrodible_armor, namespace="mhera")
 
+    # Keep the optional armor IDs and the common matcher in sync. Copper armor
+    # does not exist on every Minecraft version, and no adventure mod is required.
+    with (repo / "spec/registry/acid-corrodible-armor.tsv").open(encoding="utf-8") as stream:
+        acid_armor = [
+            {"id": row["id"], "required": False}
+            for row in csv.DictReader(stream, delimiter="\t")
+        ]
+    emit(item_dir, "acid_corrodible_armor", acid_armor, namespace="mhera")
+
     # ---- Fluids (including dual-published c:/forge: interop fluids) & Fluid Buckets ----
     emitted_buckets = []
     with (repo / "spec/registry/industrial-fluids.tsv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             fluid = row["path"]
             emit(fluid_dir, fluid, [f"mhera:{fluid}", f"mhera:flowing_{fluid}"])
-            if fluid in ("steam", "superheated_steam", "biogas", "creosote"):
+            if fluid in ("steam", "superheated_steam", "biogas", "creosote", "ethanol"):
                 other_ns = "c" if forge else "forge"
                 emit(fluid_dir, fluid, [f"mhera:{fluid}", f"mhera:flowing_{fluid}"], namespace=other_ns)
             if emit(item_dir, f"buckets/{fluid}", [f"mhera:{fluid}_bucket"]):

@@ -16,7 +16,7 @@ AUX_ITEM_MODELS = frozenset({
     "re_battery_1", "re_battery_2", "re_battery_3", "re_battery_4", "nano_saber_active",
     "quantum_helmet_charged", "quantum_chestplate_charged", "quantum_leggings_charged", "quantum_boots_charged",
 })
-DUAL_INTEROP_FLUIDS = frozenset({"steam", "superheated_steam", "biogas", "creosote"})
+DUAL_INTEROP_FLUIDS = frozenset({"steam", "superheated_steam", "biogas", "creosote", "ethanol"})
 REDUNDANT_DEEPSLATE_ORES = frozenset({
     "mhera:deepslate_tin_ore", "mhera:deepslate_lead_ore", "mhera:deepslate_uranium_ore",
 })
@@ -151,6 +151,15 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
 
                     # Recipe invariants: syntax, 0 duplicates, 0 redundant deepslate smelting, blasting coverage
                     recipes_root = out / "data/mhera" / recipe_dir
+                    bronze = json.loads((recipes_root / "bronze_dust.json").read_text(encoding="utf-8"))
+                    self.assertEqual(bronze["type"], "minecraft:crafting_shapeless")
+                    self.assertCountEqual([_ingredient_value(x) for x in bronze["ingredients"]],
+                                          [f"#{ns}:dusts/copper"] * 3 + [f"#{ns}:dusts/tin"])
+                    self.assertEqual(bronze["result"], {("item" if forge else "id"): "mhera:bronze_dust", "count": 4})
+                    for metal in ("copper", "tin"):
+                        dust = out / f"data/{ns}/tags/{item_dir}/dusts/{metal}.json"
+                        self.assertEqual(json.loads(dust.read_text(encoding="utf-8"))["values"], [f"mhera:{metal}_dust"])
+
                     by_sig = collections.defaultdict(list)
                     blasting_count = 0
                     for file in sorted(recipes_root.rglob("*.json")):
@@ -191,7 +200,9 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                     expected_compat = {pattern.format(metal) for metal in ("osmium", "nickel", "zinc")
                                       for pattern in ("crushed_{}", "purified_{}", "{}_dust")}
                     self.assertEqual(compat, expected_compat if logistics else set())
-                    self.assertEqual(blasting_count - len(compat), 27 if logistics else 6,
+                    self.assertTrue(any(sig[0] == "minecraft:blasting" and sig[1] == "mhera:steel_ingot"
+                                        and f"{ns}:dusts/steel" in sig[3] for sig in by_sig))
+                    self.assertEqual(blasting_count - len(compat), 28 if logistics else 7,
                                      f"{target} logistics={logistics}")
 
                     # Full-build (--logistics) specific contracts
@@ -249,6 +260,31 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                     self.assertEqual(block_ores, [f"#{ns}:ores/tin", f"#{ns}:ores/lead", f"#{ns}:ores/uranium"])
                     read_json(f"data/{ns}/tags/{block_dir}/ore_rates/singular.json")
                     read_json(f"data/{ns}/tags/{item_dir}/ore_rates/singular.json")
+
+                    batteries = set(read_json(f"data/{ns}/tags/{item_dir}/batteries.json")["values"])
+                    for cell in ("lead_acid_battery", "lithium_iron_phosphate_battery", "ternary_lithium_battery"):
+                        self.assertIn(f"mhera:{cell}", batteries)
+                        self.assertIn(cell, items)
+                        read_json(f"data/mhera/{recipe_dir}/{cell}.json")
+                    lead = read_json(f"data/mhera/{recipe_dir}/lead_acid_battery.json")
+                    self.assertEqual(lead["type"], "minecraft:crafting_shaped")
+                    self.assertEqual(lead["result"], {"item" if forge else "id": "mhera:lead_acid_battery", "count": 1})
+                    grid = [[_ingredient_value(lead["key"][symbol]) for symbol in row] for row in lead["pattern"]]
+                    plate, battery = f"#{ns}:plates/lead", "mhera:advanced_re_battery"
+                    self.assertEqual(grid, [
+                        [plate, "mhera:double_insulated_gold_cable", plate],
+                        [battery, f"#{ns}:dusts/sulfur", battery],
+                        [plate, f"#{ns}:rubbers", plate],
+                    ])
+                    unit = read_json(f"data/mhera/{recipe_dir}/uhv_storage.json")
+                    self.assertEqual(_ingredient_value(unit["key"]["P"]), "mhera:lithium_iron_phosphate_battery")
+                    self.assertEqual(_ingredient_value(unit["key"]["T"]), "mhera:ternary_lithium_battery")
+                    pickaxe = read_json(f"data/minecraft/tags/{block_dir}/mineable/pickaxe.json")["values"]
+                    for device in ("uhv_storage", "uhv_storage_chargepad"):
+                        self.assertIn(device, blocks)
+                        self.assertIn(f"mhera:{device}", pickaxe)
+                        read_json(f"data/mhera/{recipe_dir}/{device}.json")
+                        read_json(f"data/mhera/{loot_dir}/blocks/{device}.json")
 
                     reloc = set(read_json(f"data/{ns}/tags/{block_dir}/relocation_not_supported.json")["values"])
                     for block_id in (

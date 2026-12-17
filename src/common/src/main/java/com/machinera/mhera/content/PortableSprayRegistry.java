@@ -4,6 +4,7 @@ import com.machinera.mhera.api.ExtensionRegistration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
@@ -30,6 +31,13 @@ public final class PortableSprayRegistry {
      * alkali-corrodible.
      */
     public static final String ALKALI_CORRODIBLE_ARMOR_TAG = "mhera:alkali_corrodible_armor";
+
+    /** Additional damageable metal armor susceptible to sulfuric acid. */
+    public static final String ACID_CORRODIBLE_ARMOR_TAG = "mhera:acid_corrodible_armor";
+
+    private static final int BLINDNESS_TICKS = 60;
+    private static final Set<String> ACID_ARMOR =
+            Set.copyOf(IndustrialMaterials.rows("acid-corrodible-armor.tsv"));
 
     /** Flammable fuel profile for the High-Pressure Flamethrower. */
     public record FlammableSprayFuel(
@@ -293,6 +301,23 @@ public final class PortableSprayRegistry {
                             0,
                             SprayMedium.GAS),
                     new ChemicalSprayAgent(
+                            "mhera:chemical_sulfuric_acid",
+                            "mhera:sulfuric_acid",
+                            10,
+                            7.0,
+                            24.0,
+                            3.0f,
+                            3.0f,
+                            40,
+                            2.5,
+                            0xD8EB64,
+                            SprayEffectMode.BLINDNESS,
+                            BLINDNESS_TICKS,
+                            0,
+                            0.0f,
+                            12,
+                            SprayMedium.LIQUID),
+                    new ChemicalSprayAgent(
                             "mhera:chemical_sodium_hydroxide",
                             "mhera:sodium_hydroxide",
                             12,
@@ -304,11 +329,28 @@ public final class PortableSprayRegistry {
                             3.0,
                             0xE6F0FA,
                             SprayEffectMode.BLINDNESS,
-                            60,
+                            BLINDNESS_TICKS,
                             0,
                             0.25f,
                             DEFAULT_ALKALI_ARMOR_CORROSION,
                             SprayMedium.LIQUID));
+
+    /** Reports whether a specific metal armor piece is in the built-in acid list. */
+    public static boolean isAcidCorrodibleArmor(String itemId) {
+        return isAcidCorrodibleArmor(itemId, null);
+    }
+
+    /**
+     * Matches optional armor without linking addon classes. A broad pack tag cannot opt gold in.
+     */
+    public static boolean isAcidCorrodibleArmor(String itemId, Predicate<String> matchesItemTag) {
+        if (itemId == null
+                || itemId.isBlank()
+                || itemId.startsWith("minecraft:golden_")
+                || itemId.equals("aether:golden_gloves")) return false;
+        return ACID_ARMOR.contains(itemId)
+                || (matchesItemTag != null && matchesItemTag.test(ACID_CORRODIBLE_ARMOR_TAG));
+    }
 
     private static final List<String> BUILTIN_ALKALI_CORRODIBLE_ARMOR =
             List.of(

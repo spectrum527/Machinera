@@ -11,6 +11,7 @@ import com.machinera.mhera.gui.MenuTransfer;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -38,7 +39,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     static final int PLAYER_HOTBAR_Y = 186;
     static final int MACHINE_SLOTS = ChemicalPoolInventory.SIZE;
 
-    // Button ID layout (0..223; 224..247 reserved by DeviceAccessMenu for MachineAccess).
+    // DeviceAccessMenu owns 224..250. IDs 251..255 extend the next indexed click.
     static final int BTN_TOGGLE_CHANNEL_BASE = 0; // 0..1
     static final int BTN_AUTO_CHANNEL_BASE = 2; // 2..3
     static final int BTN_PREV_RECIPE_BASE = 4; // 4..5
@@ -57,8 +58,20 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
     static final int BTN_TOGGLE_CAND_ITEM_BASE = 96; // 96..127 (32)
     static final int BTN_SELECT_RECIPE_BASE = 128; // 128..223 (96)
 
+    private static final int PAGE_PREFIX = 251;
+    private static final int INDEX_PAGES = 1 + (256 - PAGE_PREFIX);
     static final int MAX_CANDIDATES = 32;
     static final int MAX_DIRECT_RECIPES = 96;
+    private int pendingPage;
+
+    // Keep all existing first-page IDs. A prefix applies only to the next button on this menu.
+    static void sendIndex(IntConsumer send, int base, int index) {
+        int width = base == BTN_SELECT_RECIPE_BASE ? MAX_DIRECT_RECIPES : MAX_CANDIDATES;
+        if (index < 0 || index >= width * INDEX_PAGES) return;
+        int page = index / width;
+        if (page != 0) send.accept(PAGE_PREFIX + page - 1);
+        send.accept(base + index % width);
+    }
 
     // ContainerData indices
     private static final int D_ENERGY_LO = 0;
@@ -480,7 +493,9 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
                 WorkshopPlatform.itemId(stack), stack.getCount(), stack.getMaxStackSize());
     }
 
-    /** Deterministic list of candidate fluids shared between client and server (max 32). */
+    /**
+     * Deterministic list of candidate fluids shared between client and server (32 per button page).
+     */
     static List<String> candidateFluids() {
         var set = new LinkedHashSet<String>();
         for (var recipe : ChemicalReactionRecipes.all()) {
@@ -492,20 +507,23 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             set.add("mhera:" + fluid.path());
         }
         var list = new ArrayList<>(set);
-        return list.size() > MAX_CANDIDATES
-                ? List.copyOf(list.subList(0, MAX_CANDIDATES))
+        return list.size() > MAX_CANDIDATES * INDEX_PAGES
+                ? List.copyOf(list.subList(0, MAX_CANDIDATES * INDEX_PAGES))
                 : List.copyOf(list);
     }
 
-    /** Deterministic list of candidate output items shared between client and server (max 32). */
+    /**
+     * Deterministic list of candidate output items shared between client and server (32 per button
+     * page).
+     */
     static List<String> candidateItems() {
         var set = new LinkedHashSet<String>();
         for (var recipe : ChemicalReactionRecipes.all()) {
             for (var out : recipe.itemOutputs()) set.add(out.itemId());
         }
         var list = new ArrayList<>(set);
-        return list.size() > MAX_CANDIDATES
-                ? List.copyOf(list.subList(0, MAX_CANDIDATES))
+        return list.size() > MAX_CANDIDATES * INDEX_PAGES
+                ? List.copyOf(list.subList(0, MAX_CANDIDATES * INDEX_PAGES))
                 : List.copyOf(list);
     }
 
@@ -517,6 +535,12 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             return false;
         }
         int id = rawButton < 0 ? rawButton + 256 : rawButton;
+        int page = pendingPage;
+        pendingPage = 0;
+        if (id >= PAGE_PREFIX && id <= 255) {
+            pendingPage = id - PAGE_PREFIX + 1;
+            return true;
+        }
 
         // 0..1 Toggle channel enabled
         if (id >= BTN_TOGGLE_CHANNEL_BASE && id < BTN_TOGGLE_CHANNEL_BASE + 2) {
@@ -620,7 +644,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         // 64..95 Toggle candidate fluid 0..31 on editingFace
         if (id >= BTN_TOGGLE_CAND_FLUID_BASE && id < BTN_TOGGLE_CAND_FLUID_BASE + MAX_CANDIDATES) {
             var candidates = candidateFluids();
-            int idx = id - BTN_TOGGLE_CAND_FLUID_BASE;
+            int idx = page * MAX_CANDIDATES + id - BTN_TOGGLE_CAND_FLUID_BASE;
             if (idx < candidates.size()
                     && machine.routing.toggleFluid(editingFace, candidates.get(idx))) {
                 machine.syncToClients();
@@ -631,7 +655,7 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
         // 96..127 Toggle candidate item 0..31 on editingFace
         if (id >= BTN_TOGGLE_CAND_ITEM_BASE && id < BTN_TOGGLE_CAND_ITEM_BASE + MAX_CANDIDATES) {
             var candidates = candidateItems();
-            int idx = id - BTN_TOGGLE_CAND_ITEM_BASE;
+            int idx = page * MAX_CANDIDATES + id - BTN_TOGGLE_CAND_ITEM_BASE;
             if (idx < candidates.size()
                     && machine.routing.toggleItem(editingFace, candidates.get(idx))) {
                 machine.syncToClients();
@@ -639,10 +663,12 @@ public final class ChemicalPoolMenu extends DeviceAccessMenu {
             }
             return false;
         }
-        // 128..223 Select recipe index 0..95 for editingChannel
+        // 128..223 Select a recipe on the requested page for editingChannel.
         if (id >= BTN_SELECT_RECIPE_BASE && id < BTN_SELECT_RECIPE_BASE + MAX_DIRECT_RECIPES) {
             int ch = editingChannel == 1 && machine.hasRapidReaction() ? 1 : 0;
-            var recipe = ChemicalReactionRecipes.at(id - BTN_SELECT_RECIPE_BASE);
+            var recipe =
+                    ChemicalReactionRecipes.at(
+                            page * MAX_DIRECT_RECIPES + id - BTN_SELECT_RECIPE_BASE);
             if (recipe == null || recipe.isHeated() != machine.isHeated()) return false;
             machine.channels[ch].selectedRecipeId = recipe.id();
             machine.channels[ch].progress = 0;

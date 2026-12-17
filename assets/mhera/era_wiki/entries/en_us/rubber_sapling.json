@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 170,
   "title": "Rubber tree and wood blocks",
-  "summary": "Resin-bearing tree generating in forests, jungles, and plains biomes, supplying renewable Sticky Resin and a full set of rubberwood building blocks.",
+  "summary": "Rubber trees are common in forests and jungles and rare on plains. Tap the trunks for resin or cut them into planks for building.",
   "icon": "mhera:rubber_sapling",
   "tags": [
     "rubber tree sapling",
@@ -35,7 +35,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Rubber Trees generate across forest, jungle, plains, sunflower plains, snowy plains, and ice spikes biomes. Breaking §<item;mhera:rubber_leaves> drops §<item;mhera:rubber_sapling> for planting orchards whose §<item;mhera:rubber_log> trunks grow regenerating resin holes that can be tapped repeatedly with a §<link;mhera:treetap#overview;Treetap>."
+          "text": "Look for tall, grey-brown trunks and spreading crowns in forests and jungles, including windswept forests and cherry groves. A few trees also grow in plains, sunflower plains, snowy plains and ice spikes. Breaking §<item;mhera:rubber_leaves> or letting them decay can drop a §<item;mhera:rubber_sapling>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Golden resin below a slanted cut marks a hole ready to harvest. Right-click it with a §<link;mhera:treetap#overview;Treetap> or an §<link;mhera:electric_treetap#overview;Electric Treetap> to collect §<item;mhera:resin>. Use a §<link;mhera:rubber_bark_blade#overview;Rubber Bark Blade> to open a hole in a rubber log or wood block with intact bark."
         },
         {
           "type": "table",

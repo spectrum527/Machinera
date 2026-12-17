@@ -103,6 +103,7 @@ final class TransportChecks {
                     id -> new ItemStack(NativeGameplayFixture.item(id)),
                     new SlotRulesHost(),
                     1);
+    private final PipeNetworkChecks networks = new PipeNetworkChecks();
     private boolean openedOutlet;
     private boolean releasedBackpressure;
     private boolean finishedFluid;
@@ -120,7 +121,12 @@ final class TransportChecks {
         nozzles.place(level, player, check);
         slotRules.place(level, player, check);
         NativeGameplayFixture.place(level, player, "steel_item_pipe_small", ITEM_PIPE);
-        rotate(level, ITEM_PIPE, Direction.EAST);
+        check.accept(
+                "no-port-no-insertion",
+                NativeTransferAccess.insert(
+                                level, ITEM_PIPE, Direction.WEST, namedDiamonds(23), true)
+                        == 0);
+        level.setBlockAndUpdate(BEND, Blocks.BARREL.defaultBlockState());
         NativeGameplayFixture.place(level, player, "bronze_fluid_pipe_medium", FLUID_PIPE);
         check.accept(
                 "item-pipe-simulation",
@@ -136,9 +142,10 @@ final class TransportChecks {
                         && NativeTransferAccess.extract(level, ITEM_PIPE, Direction.WEST, 4, false)
                                 == 0
                         && NativeTransferAccess.extract(level, ITEM_PIPE, Direction.EAST, 4, true)
-                                == 4
+                                == 0
                         && NativeTransferAccess.cargo(level, ITEM_PIPE, Direction.EAST).getCount()
                                 == 4);
+        level.removeBlock(BEND, false);
         check.accept(
                 "fluid-simulation",
                 NativeTransferAccess.fill(level, FLUID_PIPE, Direction.WEST, water(5_000), true)
@@ -183,6 +190,7 @@ final class TransportChecks {
                         == 0);
         setupWaterlogChecks(level, player, check);
         setupColdCornerSourceCheck(level);
+        networks.place(level, check);
         verifyTankRetentionAndEmptying(level, player, check);
     }
 
@@ -196,7 +204,6 @@ final class TransportChecks {
             var tankBlock = NativeGameplayFixture.block(path);
             var tankItem = NativeGameplayFixture.item(path);
 
-            // 1. Fill and empty via GUI button (action 1).
             level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
             boolean filled =
                     NativeTransferAccess.fill(level, pos, Direction.UP, water(3500), false) == 3500;
@@ -211,7 +218,6 @@ final class TransportChecks {
                             && volume(level, pos) == 0
                             && !menu.clickMenuButton(player, 1));
 
-            // 2. Empty tank dismantle produces a clean item without tank_fluid component.
             level.destroyBlock(pos, true, player);
             var emptyDrop =
                     level
@@ -235,7 +241,6 @@ final class TransportChecks {
                             new net.minecraft.world.phys.AABB(pos).inflate(1.5))
                     .forEach(net.minecraft.world.entity.Entity::discard);
 
-            // 3. Filled tank retains fluid on dismantle and restores exact fluid on placement.
             level.setBlockAndUpdate(pos, tankBlock.defaultBlockState());
             NativeTransferAccess.fill(level, pos, Direction.UP, water(4250), false);
             level.destroyBlock(pos, true, player);
@@ -264,7 +269,6 @@ final class TransportChecks {
             check.accept("tank-place-restores-" + path, volume(level, pos) == 4250);
             level.removeBlock(pos, false);
 
-            // 4. Standalone crafting empties filled tank; empty tank does not match.
             var filledInput =
                     net.minecraft.world.item.crafting.CraftingInput.of(
                             1, 1, java.util.List.of(filledDrop.copy()));
@@ -290,18 +294,21 @@ final class TransportChecks {
     private static void setupColdCornerSourceCheck(ServerLevel level) {
         var pipeBlock = NativeGameplayFixture.block("bronze_item_pipe_small");
         level.setBlockAndUpdate(COLD_CORNER_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, COLD_CORNER_SRC.east(), Direction.EAST);
-        setPipe(level, pipeBlock, COLD_CORNER_SRC.east().above(), Direction.UP);
+        setPipe(level, pipeBlock, COLD_CORNER_SRC.east());
+        setPipe(level, pipeBlock, COLD_CORNER_SRC.east().above());
+        extract(level, COLD_CORNER_SRC.east(), Direction.WEST);
         ((Container) level.getBlockEntity(COLD_CORNER_SRC))
                 .setItem(0, new ItemStack(Items.AMETHYST_SHARD, 8));
     }
 
     boolean writeTick(ServerLevel level, BiConsumer<String, Boolean> check) {
-        if (!seededColdCorner
-                && NativeTransferAccess.cargo(level, COLD_CORNER_SRC.east(), Direction.EAST)
-                                .getCount()
-                        == 4) {
-            seededColdCorner = true;
+        if (!seededColdCorner) {
+            seededColdCorner =
+                    NativeTransferAccess.cargo(level, COLD_CORNER_SRC.east(), Direction.EAST)
+                                    .isEmpty()
+                            && ((Container) level.getBlockEntity(COLD_CORNER_SRC))
+                                            .countItem(Items.AMETHYST_SHARD)
+                                    == 8;
         }
         if (!checkedWaterlogging
                 && !level.getFluidState(WET_ITEM_PIPE.east()).isEmpty()
@@ -327,7 +334,9 @@ final class TransportChecks {
                             && isDryPipe(level, LAVA_FLOW_SOURCE.west(), tinyFluid));
             checkedWaterlogging = true;
         }
+        boolean routingDone = networks.observe(level, check);
         return nozzles.waitForBackpressure(level, check)
+                && routingDone
                 && slotRules.tick(level, check)
                 && checkedWaterlogging
                 && seededColdCorner;
@@ -336,6 +345,7 @@ final class TransportChecks {
     void readStart(ServerLevel level, BiConsumer<String, Boolean> check) {
         level.getChunk(0, 0);
         checkColdWaterlogging(level, check);
+        networks.restart(level, check);
         nozzles.letDeliver(level, FakePlayerFactory.getMinecraft(level), "cold", check);
         var sample = NativeTransferAccess.cargo(level, ITEM_PIPE, Direction.WEST);
         check.accept(
@@ -352,11 +362,12 @@ final class TransportChecks {
                                 == 0);
         var player = FakePlayerFactory.getMinecraft(level);
         NativeGameplayFixture.place(level, player, "steel_item_pipe_small", BEND);
-        rotate(level, BEND, Direction.SOUTH);
+
         NativeGameplayFixture.place(level, player, "steel_item_pipe_small", OUTPUT);
-        rotate(level, OUTPUT, Direction.EAST);
+
         level.setBlockAndUpdate(BARREL, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(ITEM_PIPE.west(), Blocks.BARREL.defaultBlockState());
+        extract(level, ITEM_PIPE, Direction.WEST);
         ((Container) level.getBlockEntity(ITEM_PIPE.west())).setItem(0, namedDiamonds(19));
         NativeGameplayFixture.place(level, player, "bronze_tank", SUPPLY);
         NativeGameplayFixture.place(level, player, "bronze_tank", TANK);
@@ -395,7 +406,8 @@ final class TransportChecks {
                 && finishedItems
                 && finishedSingleSegment
                 && finishedCornerAndVertical
-                && finishedFluid;
+                && finishedFluid
+                && networks.delivered(level, check);
     }
 
     String diagnostic(ServerLevel level) {
@@ -420,57 +432,45 @@ final class TransportChecks {
     private void setupSingleSegmentExtractionChecks(
             ServerLevel level, BiConsumer<String, Boolean> check) {
         var pipeBlock = NativeGameplayFixture.block("bronze_item_pipe_small");
-        // 1. Straight single-segment pipe placed with OUT facing empty NORTH air.
+        // Single-segment straight run, a turn with one closed side, and a late destination.
         level.setBlockAndUpdate(SOLO_STRAIGHT_PIPE.west(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(SOLO_STRAIGHT_PIPE.east(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                SOLO_STRAIGHT_PIPE,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(SOLO_STRAIGHT_PIPE, pipeBlock.defaultBlockState());
         click(
                 level,
                 SOLO_STRAIGHT_PIPE,
                 Direction.WEST,
                 new ItemStack(NativeGameplayFixture.item("pipe_extraction_nozzle")));
         check.accept(
-                "single-segment-straight-nozzle-redirects-air-out",
-                level.getBlockState(SOLO_STRAIGHT_PIPE).getValue(BlockStateProperties.FACING)
-                        == Direction.EAST);
+                "single-segment-straight-outlet",
+                com.machinera.mhera.logistics.TransportBlock.connected(
+                        level.getBlockState(SOLO_STRAIGHT_PIPE), Direction.EAST));
         ((Container) level.getBlockEntity(SOLO_STRAIGHT_PIPE.west()))
                 .setItem(0, new ItemStack(Items.IRON_INGOT, 6));
 
-        // 2. 90-degree single-segment pipe with OUT facing empty EAST air + bystander chest NORTH.
         level.setBlockAndUpdate(SOLO_BEND_PIPE.west(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(SOLO_BEND_PIPE.south(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                SOLO_BEND_PIPE,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        level.setBlockAndUpdate(SOLO_BEND_PIPE, pipeBlock.defaultBlockState());
         click(
                 level,
                 SOLO_BEND_PIPE,
                 Direction.WEST,
                 new ItemStack(NativeGameplayFixture.item("pipe_extraction_nozzle")));
         check.accept(
-                "single-segment-bend-nozzle-redirects-to-target",
-                level.getBlockState(SOLO_BEND_PIPE).getValue(BlockStateProperties.FACING)
-                        == Direction.SOUTH);
-        // Place bystander barrel opposite OUT (NORTH): must not be extracted when nozzle is active.
+                "single-segment-bend-outlet",
+                com.machinera.mhera.logistics.TransportBlock.connected(
+                        level.getBlockState(SOLO_BEND_PIPE), Direction.SOUTH));
+        // An explicitly closed side must not receive or supply items.
+        rotate(level, SOLO_BEND_PIPE, Direction.NORTH);
         level.setBlockAndUpdate(SOLO_BEND_PIPE.north(), Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(SOLO_BEND_PIPE.north()))
                 .setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
         ((Container) level.getBlockEntity(SOLO_BEND_PIPE.west()))
                 .setItem(0, new ItemStack(Items.COPPER_INGOT, 5));
 
-        // 3. Target placed AFTER extraction nozzle while cargo is already buffered in the pipe.
+        // No items may leave storage until the late target exists.
         level.setBlockAndUpdate(SOLO_LATE_PIPE.west(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                SOLO_LATE_PIPE,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(SOLO_LATE_PIPE, pipeBlock.defaultBlockState());
         click(
                 level,
                 SOLO_LATE_PIPE,
@@ -483,8 +483,10 @@ final class TransportChecks {
     private void tickSingleSegmentExtractionChecks(
             ServerLevel level, BiConsumer<String, Boolean> check) {
         if (!placedLateTarget) {
-            if (NativeTransferAccess.cargo(level, SOLO_LATE_PIPE, Direction.NORTH).getCount()
-                    == 4) {
+            if (NativeTransferAccess.cargo(level, SOLO_LATE_PIPE, Direction.NORTH).isEmpty()
+                    && ((Container) level.getBlockEntity(SOLO_LATE_PIPE.west()))
+                                    .countItem(Items.EMERALD)
+                            == 4) {
                 level.setBlockAndUpdate(SOLO_LATE_PIPE.south(), Blocks.BARREL.defaultBlockState());
                 placedLateTarget = true;
             }
@@ -512,8 +514,8 @@ final class TransportChecks {
                         && lateDst.getItem(0).is(Items.EMERALD)
                         && lateDst.getItem(0).getCount() == 4
                         && ((Container) level.getBlockEntity(SOLO_LATE_PIPE.west())).isEmpty()
-                        && level.getBlockState(SOLO_LATE_PIPE).getValue(BlockStateProperties.FACING)
-                                == Direction.SOUTH);
+                        && com.machinera.mhera.logistics.TransportBlock.connected(
+                                level.getBlockState(SOLO_LATE_PIPE), Direction.SOUTH));
         finishedSingleSegment = true;
     }
 
@@ -523,91 +525,74 @@ final class TransportChecks {
             BiConsumer<String, Boolean> check) {
         var pipeBlock = NativeGameplayFixture.block("bronze_item_pipe_small");
 
-        // 1. Auto-routing straight UP placed via real BlockPlaceContext (top pipe clicked onto
-        // overhead barrel bottom must face UP into the barrel, not DOWN into the pipe).
         level.setBlockAndUpdate(AUTO_UP_SRC, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(AUTO_UP_SRC.above(4), Blocks.BARREL.defaultBlockState());
         placePipeAgainst(level, player, pipeBlock, AUTO_UP_SRC, Direction.UP);
         placePipeAgainst(level, player, pipeBlock, AUTO_UP_SRC.above(), Direction.UP);
         placePipeAgainst(level, player, pipeBlock, AUTO_UP_SRC.above(4), Direction.DOWN);
         check.accept(
-                "vertical-up-placed-against-overhead-sink-faces-up",
-                level.getBlockState(AUTO_UP_SRC.above(3)).getValue(BlockStateProperties.FACING)
-                        == Direction.UP);
+                "vertical-up-overhead-arm",
+                com.machinera.mhera.logistics.TransportBlock.connected(
+                        level.getBlockState(AUTO_UP_SRC.above(3)), Direction.UP));
         ((Container) level.getBlockEntity(AUTO_UP_SRC))
                 .setItem(0, new ItemStack(Items.DIAMOND, 12));
 
-        // 2. Auto-routing straight UP where top pipe was placed BEFORE lower pipe (OUT=DOWN
-        // opposing lower pipe): must auto-align OUT=UP on delivery and never pull items back.
         level.setBlockAndUpdate(AUTO_UP_OPPOSING_SRC, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(AUTO_UP_OPPOSING_SRC.above(4), Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(1), Direction.UP);
-        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(2), Direction.UP);
-        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(3), Direction.DOWN);
+        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(1));
+        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(2));
+        setPipe(level, pipeBlock, AUTO_UP_OPPOSING_SRC.above(3));
         ((Container) level.getBlockEntity(AUTO_UP_OPPOSING_SRC))
                 .setItem(0, new ItemStack(Items.EMERALD, 12));
 
-        // 2b. Top-down opposing chain: P1(UP) -> P2(DOWN) -> P3(DOWN) -> Sink (placed P3 under
-        // Sink then P2 under P3).
         level.setBlockAndUpdate(AUTO_UP_TOPDOWN_SRC, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(AUTO_UP_TOPDOWN_SRC.above(4), Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(1), Direction.UP);
-        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(2), Direction.DOWN);
-        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(3), Direction.DOWN);
+        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(1));
+        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(2));
+        setPipe(level, pipeBlock, AUTO_UP_TOPDOWN_SRC.above(3));
         ((Container) level.getBlockEntity(AUTO_UP_TOPDOWN_SRC))
                 .setItem(0, new ItemStack(Items.PRISMARINE_SHARD, 12));
 
-        // Cold-reload corner source check: P1 held 4 shards + external_intake=WEST across save/load
-        // with OUT=EAST (air). Attaching destination barrel at P2.east() must deliver all 8 shards
-        // without flipping P1.OUT back into COLD_CORNER_SRC.
         check.accept(
-                "cold-corner-source-retained-cargo-and-out",
-                NativeTransferAccess.cargo(level, COLD_CORNER_SRC.east(), Direction.EAST).getCount()
-                                == 4
-                        && level.getBlockState(COLD_CORNER_SRC.east())
-                                        .getValue(BlockStateProperties.FACING)
-                                == Direction.EAST);
+                "cold-corner-no-premature-extraction",
+                ((Container) level.getBlockEntity(COLD_CORNER_SRC)).countItem(Items.AMETHYST_SHARD)
+                                == 8
+                        && NativeTransferAccess.cargo(level, COLD_CORNER_SRC.east(), Direction.EAST)
+                                .isEmpty());
         level.setBlockAndUpdate(COLD_CORNER_SRC.east(2).above(), Blocks.BARREL.defaultBlockState());
 
-        // 3. Auto-routing horizontal -> UP -> horizontal (terminal pipe OUT=UP into air, sink on
-        // EAST).
         level.setBlockAndUpdate(AUTO_CLIMB_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east(), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east(2).above(), Direction.UP);
+        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east());
+        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east(2));
+        setPipe(level, pipeBlock, AUTO_CLIMB_SRC.east(2).above());
         level.setBlockAndUpdate(AUTO_CLIMB_SRC.east(3).above(), Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(AUTO_CLIMB_SRC))
                 .setItem(0, new ItemStack(Items.IRON_INGOT, 16));
 
-        // 4. Auto-routing DOWN -> side -> UP (with a 1-block gap so the rising leg is a true
-        // terminal pipe, zero nozzles, unrotated terminal OUT=UP into air).
         level.setBlockAndUpdate(AUTO_DIP_UP_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(), Direction.DOWN);
-        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2), Direction.DOWN);
-        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2).east(), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2).east(2), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below().east(2), Direction.UP);
+        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below());
+        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2));
+        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2).east());
+        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below(2).east(2));
+        setPipe(level, pipeBlock, AUTO_DIP_UP_SRC.below().east(2));
         level.setBlockAndUpdate(AUTO_DIP_UP_SRC.below().east(3), Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(AUTO_DIP_UP_SRC))
                 .setItem(0, new ItemStack(Items.COPPER_INGOT, 12));
 
-        // 5. Auto-routing horizontal Z-turn + L-turn (zero nozzles).
         level.setBlockAndUpdate(AUTO_Z_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_Z_SRC.east(), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_Z_SRC.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_Z_SRC.east(2).north(), Direction.NORTH);
-        setPipe(level, pipeBlock, AUTO_Z_SRC.east(3).north(), Direction.EAST);
+        setPipe(level, pipeBlock, AUTO_Z_SRC.east());
+        setPipe(level, pipeBlock, AUTO_Z_SRC.east(2));
+        setPipe(level, pipeBlock, AUTO_Z_SRC.east(2).north());
+        setPipe(level, pipeBlock, AUTO_Z_SRC.east(3).north());
         level.setBlockAndUpdate(AUTO_Z_SRC.east(3).north(2), Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(AUTO_Z_SRC))
                 .setItem(0, new ItemStack(Items.GOLD_INGOT, 12));
 
-        // 6. Auto-routing T-junction splitting to two terminal barrels with backpressure failover
-        // (zero nozzles): north barrel only has room for 6 coal so overflow must route south.
         level.setBlockAndUpdate(AUTO_TEE_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2).north(), Direction.NORTH);
-        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2).south(), Direction.SOUTH);
+        setPipe(level, pipeBlock, AUTO_TEE_SRC.east());
+        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2));
+        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2).north());
+        setPipe(level, pipeBlock, AUTO_TEE_SRC.east(2).south());
         level.setBlockAndUpdate(AUTO_TEE_SRC.east(3).north(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(AUTO_TEE_SRC.east(3).south(), Blocks.BARREL.defaultBlockState());
         var teeNorthBarrel = (Container) level.getBlockEntity(AUTO_TEE_SRC.east(3).north());
@@ -617,29 +602,31 @@ final class TransportChecks {
         }
         ((Container) level.getBlockEntity(AUTO_TEE_SRC)).setItem(0, new ItemStack(Items.COAL, 16));
 
-        // 6b. Auto-routing horizontal U-turn (EAST -> SOUTH -> WEST with a 1-block gap so there is
-        // no shortcut, terminal OUT=SOUTH into air, zero nozzles).
         level.setBlockAndUpdate(AUTO_U_SRC, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, AUTO_U_SRC.east(), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_U_SRC.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, AUTO_U_SRC.east(2).south(), Direction.SOUTH);
-        setPipe(level, pipeBlock, AUTO_U_SRC.east(2).south(2), Direction.SOUTH);
-        setPipe(level, pipeBlock, AUTO_U_SRC.east().south(2), Direction.SOUTH);
+        setPipe(level, pipeBlock, AUTO_U_SRC.east());
+        setPipe(level, pipeBlock, AUTO_U_SRC.east(2));
+        setPipe(level, pipeBlock, AUTO_U_SRC.east(2).south());
+        setPipe(level, pipeBlock, AUTO_U_SRC.east(2).south(2));
+        setPipe(level, pipeBlock, AUTO_U_SRC.east().south(2));
         level.setBlockAndUpdate(AUTO_U_SRC.south(2), Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(AUTO_U_SRC)).setItem(0, new ItemStack(Items.QUARTZ, 12));
 
-        // 7. With extraction + injection nozzles across corner + UP climb + backward OUT faces +
-        // continuous multi-batch flow.
+        for (var pos : java.util.List.of(AUTO_UP_SRC, AUTO_UP_OPPOSING_SRC, AUTO_UP_TOPDOWN_SRC))
+            extract(level, pos.above(), Direction.DOWN);
+        for (var pos : java.util.List.of(AUTO_CLIMB_SRC, AUTO_Z_SRC, AUTO_TEE_SRC, AUTO_U_SRC))
+            extract(level, pos.east(), Direction.WEST);
+        extract(level, AUTO_DIP_UP_SRC.below(), Direction.UP);
+
         level.setBlockAndUpdate(NOZZLE_CLIMB_SRC, Blocks.BARREL.defaultBlockState());
         var nP1 = NOZZLE_CLIMB_SRC.east();
         var nP2 = NOZZLE_CLIMB_SRC.east(2);
         var nP3 = nP2.above();
         var nP4 = nP3.south();
         var nDst = nP4.east();
-        setPipe(level, pipeBlock, nP1, Direction.WEST);
-        setPipe(level, pipeBlock, nP2, Direction.WEST);
-        setPipe(level, pipeBlock, nP3, Direction.DOWN);
-        setPipe(level, pipeBlock, nP4, Direction.NORTH);
+        setPipe(level, pipeBlock, nP1);
+        setPipe(level, pipeBlock, nP2);
+        setPipe(level, pipeBlock, nP3);
+        setPipe(level, pipeBlock, nP4);
         level.setBlockAndUpdate(nDst, Blocks.BARREL.defaultBlockState());
         click(
                 level,
@@ -652,8 +639,9 @@ final class TransportChecks {
                 Direction.EAST,
                 new ItemStack(NativeGameplayFixture.item("pipe_injection_nozzle")));
         check.accept(
-                "injection-nozzle-clears-backward-pipe-out",
-                level.getBlockState(nP4).getValue(BlockStateProperties.FACING) == Direction.EAST);
+                "injection-nozzle-connected",
+                com.machinera.mhera.logistics.TransportBlock.connected(
+                        level.getBlockState(nP4), Direction.EAST));
         // Attempting to install a nozzle onto a pipe-to-pipe face must be ignored and keep the
         // nozzle item.
         var rejectedPipeNozzle = new ItemStack(NativeGameplayFixture.item("pipe_injection_nozzle"));
@@ -670,9 +658,9 @@ final class TransportChecks {
         var eP2 = NOZZLE_EXT_ONLY_SRC.east(2);
         var eP3 = eP2.above();
         var eDst = eP3.south();
-        setPipe(level, pipeBlock, eP1, Direction.NORTH);
-        setPipe(level, pipeBlock, eP2, Direction.EAST);
-        setPipe(level, pipeBlock, eP3, Direction.UP);
+        setPipe(level, pipeBlock, eP1);
+        setPipe(level, pipeBlock, eP2);
+        setPipe(level, pipeBlock, eP3);
         level.setBlockAndUpdate(eDst, Blocks.BARREL.defaultBlockState());
         click(
                 level,
@@ -720,19 +708,16 @@ final class TransportChecks {
                         && ((Container) level.getBlockEntity(AUTO_UP_SRC)).isEmpty()
                         && oppDst.countItem(Items.EMERALD) == 12
                         && ((Container) level.getBlockEntity(AUTO_UP_OPPOSING_SRC)).isEmpty()
-                        && level.getBlockState(AUTO_UP_OPPOSING_SRC.above(3))
-                                        .getValue(BlockStateProperties.FACING)
-                                == Direction.UP
+                        && com.machinera.mhera.logistics.TransportBlock.connected(
+                                level.getBlockState(AUTO_UP_OPPOSING_SRC.above(3)), Direction.UP)
                         && topDownDst.countItem(Items.PRISMARINE_SHARD) == 12
                         && ((Container) level.getBlockEntity(AUTO_UP_TOPDOWN_SRC)).isEmpty()
-                        && level.getBlockState(AUTO_UP_TOPDOWN_SRC.above(3))
-                                        .getValue(BlockStateProperties.FACING)
-                                == Direction.UP
+                        && com.machinera.mhera.logistics.TransportBlock.connected(
+                                level.getBlockState(AUTO_UP_TOPDOWN_SRC.above(3)), Direction.UP)
                         && coldCornerDst.countItem(Items.AMETHYST_SHARD) == 8
                         && ((Container) level.getBlockEntity(COLD_CORNER_SRC)).isEmpty()
-                        && level.getBlockState(COLD_CORNER_SRC.east())
-                                        .getValue(BlockStateProperties.FACING)
-                                == Direction.EAST
+                        && com.machinera.mhera.logistics.TransportBlock.connected(
+                                level.getBlockState(COLD_CORNER_SRC.east()), Direction.UP)
                         && climbDst.countItem(Items.IRON_INGOT) == 16
                         && ((Container) level.getBlockEntity(AUTO_CLIMB_SRC)).isEmpty()
                         && dipUpDst.countItem(Items.COPPER_INGOT) == 12
@@ -752,9 +737,16 @@ final class TransportChecks {
         finishedCornerAndVertical = true;
     }
 
-    private static void setPipe(ServerLevel level, Block pipeBlock, BlockPos pos, Direction out) {
-        level.setBlockAndUpdate(
-                pos, pipeBlock.defaultBlockState().setValue(BlockStateProperties.FACING, out));
+    private static void extract(ServerLevel level, BlockPos pos, Direction side) {
+        click(
+                level,
+                pos,
+                side,
+                new ItemStack(NativeGameplayFixture.item("pipe_extraction_nozzle")));
+    }
+
+    private static void setPipe(ServerLevel level, Block pipeBlock, BlockPos pos) {
+        level.setBlockAndUpdate(pos, pipeBlock.defaultBlockState());
     }
 
     private static void placePipeAgainst(

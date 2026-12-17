@@ -13,15 +13,23 @@ public final class PowerGrid {
             case "cesu" -> new Storage(1_200_000, 2);
             case "mfe" -> new Storage(16_000_000, 3);
             case "mfsu" -> new Storage(160_000_000, 4);
+            case "uhv_storage" -> new Storage(640_000_000, 5);
             default -> throw new IllegalArgumentException("Unknown storage: " + path);
         };
     }
 
-    /** Storage capacity in FE and index into the four nominal rates. */
+    /** Storage capacity in FE and index into the nominal rates. */
     public record Storage(long capacity, int tier) {
         /** Combined allowance over every face, separately for input and output. */
         public long rate() {
             return PowerGrid.rate(tier);
+        }
+
+        /** A UHV unit can exchange charge directly with a ternary cell above its grid rating. */
+        public long itemRate(String itemId) {
+            return tier == 5 && "mhera:ternary_lithium_battery".equals(itemId)
+                    ? PortableEquipment.TERNARY_LITHIUM_BATTERY.rate
+                    : rate();
         }
 
         /** Remaining energy can always be emptied, including the last FE. */

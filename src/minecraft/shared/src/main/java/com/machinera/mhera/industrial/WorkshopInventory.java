@@ -90,6 +90,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (node.kind == WorkshopKind.BLAST_FURNACE && slot < inputCount()) {
             return WorkshopPlans.storedInput(node.kind, node.mode, stack);
         }
+        if (node.kind == WorkshopKind.ALLOY_FURNACE && slot < inputCount()) {
+            return AlloyFurnace.accepts(this, slot, stack);
+        }
         if (slot >= UPGRADE_START && slot < UPGRADE_END) {
             return WorkshopAutomation.canInstall(node, stack);
         }

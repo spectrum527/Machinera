@@ -338,6 +338,12 @@
     "deepslate_uranium_ore": {
       "customModel": true
     },
+    "gypsum_block": {
+      "texture": "blocks/resource/gypsum_block"
+    },
+    "gypsum_board": {
+      "texture": "blocks/resource/gypsum_board"
+    },
     "mineral_salt_block": {
       "customModel": true
     },

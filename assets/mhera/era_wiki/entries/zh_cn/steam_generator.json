@@ -13,10 +13,12 @@
     "distilled_water",
     "蒸汽机",
     "锅炉",
-    "水垢"
+    "水垢",
+    "锅炉除垢剂"
   ],
   "item_bindings": [
-    "mhera:steam_generator"
+    "mhera:steam_generator",
+    "mhera:boiler_descaler"
   ],
   "sections": [
     {
@@ -65,7 +67,11 @@
           "type": "callout",
           "style": "warning",
           "title": "使用蒸馏水避免水垢停机",
-          "text": "内置进水储罐和蒸汽储罐容量均为 10,000 mB。直接通入普通水时，每汽化 1 mB 会累积 1 点水垢，满 10,000 点（10 桶水）后锅炉将停产，必须用扳手拆下并重新放置才能清零。改用§<link;mhera:solar_distiller#overview;太阳能蒸馏机>和§<link;mhera:condenser#overview;冷凝机>提供的§<link;mhera:distilled_water#overview;蒸馏水>则完全不会产生水垢。"
+          "text": "内置进水储罐和蒸汽储罐容量均为 10,000 mB。直接通入普通水时，每汽化 1 mB 会累积 1 点水垢，满 10,000 点（10 桶水）后锅炉将停产。改用§<link;mhera:solar_distiller#overview;太阳能蒸馏机>和§<link;mhera:condenser#overview;冷凝机>提供的§<link;mhera:distilled_water#overview;蒸馏水>则完全不会产生水垢。"
+        },
+        {
+          "type": "paragraph",
+          "text": "停止供热，等蒸汽机停机后，手持§<item;mhera:boiler_descaler>右击机器。每剂清除最多 10,000 点水垢，保留炉温与储罐内容。运行中或无水垢时不消耗。用 500 mB §<link;mhera:hydrochloric_acid#overview;盐酸>、500 mB 水和 1 份黏性树脂可制 4 剂。"
         }
       ]
     }

@@ -78,6 +78,7 @@ class MachineSprites {
                             "classic_mass_fabricator" ->
                             LEAF;
                     case "electric_furnace",
+                            "alloy_furnace",
                             "geo_generator",
                             "induction_furnace",
                             "centrifuge",
@@ -106,6 +107,7 @@ class MachineSprites {
                             "stirling_kinetic_generator" ->
                             COIL;
                     case "macerator",
+                            "personal_chest",
                             "block_cutter",
                             "miner",
                             "semifluid_generator",
@@ -186,6 +188,7 @@ class MachineSprites {
         boolean advanced =
                 is(
                         "centrifuge",
+                        "alloy_furnace",
                         "induction_furnace",
                         "advanced_miner",
                         "replicator",
@@ -424,6 +427,31 @@ class MachineSprites {
             if (on && (t + 3 * i) % 7 == 1 && height < h - 1)
                 p(x + i, bottom - height - 1, HOT.main);
         }
+    }
+
+    // Three feeder chutes pour into a single refractory crucible.
+    void alloyFurnace() {
+        recess(2, 2, 12, 12);
+        for (int i = 0; i < 3; i++) {
+            int x = 4 + i * 3;
+            box(x, 3, 2, 2, COIL.mid);
+            box(x, 3, 2, 1, COIL.light);
+            int drop = (t + i * 3) % 8;
+            if (on && drop < 4) {
+                p(x, 5 + drop, HOT.main);
+                p(x + 1, 5 + drop, HOT.light);
+            }
+        }
+        box(3, 8, 10, 1, on ? HOT.main : GREY);
+        box(4, 9, 8, 2, on ? HOT.mid : STEEL);
+        box(5, 11, 6, 1, on ? HOT.dark : DEEP);
+        if (on) {
+            p(4 + t, 8, WHITE);
+            p(4 + (t + 3) % 8, 9, HOT.light);
+        }
+        box(6, 12, 4, 1, COIL.mid);
+        p(4, 9, SILVER);
+        p(11, 9, SILVER);
     }
 
     void furnace() {
@@ -1030,7 +1058,7 @@ class MachineSprites {
         }
         box(0, 6, 16, 4, INK);
         box(0, 7, 16, 1, STEEL);
-        // End plates and insulated ribs keep the four storage tiers readable from above.
+        // End plates and insulated ribs keep the storage tiers readable from above.
         if (!pad && (face == UP || face == DOWN)) {
             bevel(4, 3, 8, 10, paint.light, paint.mid, paint.dark);
             for (int i = 0; i < 3; i++) {
@@ -1232,6 +1260,7 @@ class MachineSprites {
     void front() {
         switch (id) {
             case "generator", "iron_furnace", "electric_furnace", "induction_furnace" -> furnace();
+            case "alloy_furnace" -> alloyFurnace();
             case "macerator" -> crusher();
             case "compressor" -> press();
             case "metal_former" -> rollingMill();
@@ -1376,6 +1405,7 @@ class MachineSprites {
                     "solid_heat_generator",
                     "fluid_heat_generator",
                     "blast_furnace",
+                    "alloy_furnace",
                     "induction_furnace",
                     "rt_heat_generator" ->
                     grate();
@@ -1432,13 +1462,62 @@ class MachineSprites {
         }
     }
 
+    void safe() {
+        bevel(0, 0, 16, 16, STEEL, INK, BLACK);
+        bevel(1, 1, 14, 14, BLACK, DEEP, STEEL);
+        if (face == FRONT) {
+            // Deep door seam, two hinge pins, lever and a notched brass combination dial.
+            bevel(2, 2, 12, 12, GREY, INK, 0x111a26);
+            box(3, 3, 10, 1, DEEP);
+            stamp(
+                    5,
+                    4,
+                    "..4444..",
+                    ".43#333.",
+                    "43####33",
+                    "4##44##2",
+                    "43#32#32",
+                    "33####32",
+                    ".333#22.",
+                    "..2222..",
+                    "..####..");
+            stamp(2, 6, ".#.", "#w#", "#a#", ".a#", ".m#", ".m#", ".#.");
+            p(4, 4, JADE.main);
+            for (int y : new int[] {4, 9}) stamp(13, y, "waa", "am#", "am#", "so#");
+        } else if (face == UP || face == DOWN) {
+            for (int x : new int[] {3, 10}) {
+                bevel(x, 0, 3, 16, face == UP ? SILVER : STEEL, face == UP ? GREY : INK, BLACK);
+                for (int y : new int[] {1, 13}) stamp(x + 1, y, "w", "o");
+            }
+        } else {
+            bevel(2, 3, 12, 10, GREY, INK, BLACK);
+            box(3, 4, 10, 1, DEEP);
+            for (int x : new int[] {3, 12}) for (int y : new int[] {4, 10}) stamp(x, y, "m", "#");
+            if (face == BACK) {
+                for (int x : new int[] {5, 9}) bevel(x, 2, 2, 12, STEEL, DEEP, BLACK);
+            } else {
+                stamp(5, 5, "..33..", ".3oo3.", ".3::3.", "saaaam", "sm##mm", "sm#omm", "osssso");
+            }
+        }
+        for (int x : new int[] {0, 13})
+            for (int y : new int[] {0, 13}) {
+                bevel(x, y, 3, 3, SILVER, STEEL, GREY);
+                p(x, y, WHITE);
+            }
+    }
+
     void draw() {
+        if (is("personal_chest")) {
+            safe();
+            return;
+        }
         shell();
         if (id.endsWith("_transformer")) transformer();
         else if (is("batbox", "batbox_chargepad")) storage(BRASS);
         else if (is("cesu", "cesu_chargepad")) storage(COIL);
         else if (is("mfe", "mfe_chargepad")) storage(new Ramp(STEEL, GREY, SILVER, WHITE));
         else if (is("mfsu", "mfsu_chargepad")) storage(RED);
+        else if (is("uhv_storage", "uhv_storage_chargepad")) storage(VIOLET);
         else if (is(
                         "sorting_machine",
                         "weighted_item_distributor",
@@ -1483,7 +1562,6 @@ class MachineSprites {
                     "tank",
                     "mining_pipe",
                     "mining_pipe_tip",
-                    "personal_chest",
                     "reactor_vessel",
                     "reactor_fluid_port",
                     "reactor_redstone_port",

@@ -26,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,7 +36,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** A physical item pipe, fluid pipe or tank. Each shape has only its relevant state properties. */
 public class TransportBlock extends TransportBlockBase implements EntityBlock, WrenchTarget {
     final TransportSpec spec;
-    static final EnumProperty<Direction> OUT = BlockStateProperties.FACING;
     private static final Map<Direction, BooleanProperty> SIDES =
             Map.of(
                     Direction.UP,
@@ -58,9 +56,23 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
         this.spec = spec;
     }
 
+    /**
+     * Builds a native fluid pipe for an add-on during block registration. The spec uses mB, mB/t
+     * and the same size index (0 to 3) as standard pipe geometry and attachments.
+     */
+    public static TransportBlock fluidPipe(Properties props, TransportSpec spec) {
+        if (spec.kind() != Kind.FLUID_PIPE
+                || spec.rate() <= 0
+                || spec.capacity() < spec.rate()
+                || spec.size() < 0
+                || spec.size() > 3)
+            throw new IllegalArgumentException("Invalid fluid pipe: " + spec);
+        return new Pipe(props, spec);
+    }
+
     static TransportBlock create(Properties props, TransportSpec spec) {
         return switch (spec.kind()) {
-            case ITEM_PIPE -> new ItemPipe(props, spec);
+            case ITEM_PIPE -> new Pipe(props, spec);
             case FLUID_PIPE -> new Pipe(props, spec);
             case TANK -> new TransportBlock(props, spec);
         };
@@ -101,6 +113,9 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
         var side = hit.getDirection();
         if (spec.kind() != Kind.TANK
                 && serviceAttachment(world, pos, node, player, item, attachmentFace(node, hit), id))
+            return true;
+        if (spec.kind() == Kind.ITEM_PIPE
+                && node.settings.interact(node, world, player, item, attachmentFace(node, hit), id))
             return true;
         if (spec.kind() != Kind.ITEM_PIPE
                 && TransportPlatform.containerInteraction(node, side, player, hand)) return true;
@@ -159,7 +174,6 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
         if (crowbar) {
             var removed = node.removeNozzle(side);
             if (removed != Nozzle.NONE) {
-                node.clearExternalIntake(side);
                 Block.popResource(level, pos, TransportPlatform.nozzleItem(removed));
                 configurationChanged(level, pos, true);
             } else {
@@ -171,62 +185,6 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
             }
         } else if (pumpRate > 0 ? node.cover(side, pumpRate) : node.installNozzle(side, mode)) {
             if (!player.getAbilities().instabuild) item.shrink(1);
-            if (mode != Nozzle.NONE) {
-                node.clearExternalIntake(side);
-            }
-            if (mode == Nozzle.EXTRACTION && spec.kind() == Kind.ITEM_PIPE) {
-                var state = level.getBlockState(pos);
-                if (state.hasProperty(OUT)) {
-                    Direction currentOut = state.getValue(OUT);
-                    boolean conflict =
-                            currentOut == side || node.nozzle(currentOut) == Nozzle.EXTRACTION;
-                    boolean currentProductive =
-                            !conflict
-                                    && (node.isLinkedItemPipe(level, currentOut)
-                                            || node.isValidNonPipeItemTarget(level, currentOut));
-                    Direction redirected = null;
-                    if (conflict) {
-                        redirected =
-                                ItemPipeRouter.redirectedOutput(
-                                        side,
-                                        candidate -> node.nozzle(candidate) == Nozzle.EXTRACTION,
-                                        candidate -> node.isLinkedItemPipe(level, candidate),
-                                        candidate ->
-                                                node.isValidNonPipeItemTarget(level, candidate));
-                    } else if (!currentProductive && node.injectionNozzles == 0) {
-                        Direction pipeTarget =
-                                ItemPipeRouter.preferredTarget(
-                                        candidate -> node.nozzle(candidate) == Nozzle.EXTRACTION,
-                                        candidate -> node.isLinkedItemPipe(level, candidate));
-                        redirected =
-                                pipeTarget != null
-                                        ? pipeTarget
-                                        : ItemPipeRouter.preferredTarget(
-                                                candidate ->
-                                                        node.nozzle(candidate) == Nozzle.EXTRACTION,
-                                                candidate ->
-                                                        node.isValidNonPipeItemTarget(
-                                                                level, candidate));
-                    }
-                    if (redirected != null && redirected != currentOut) {
-                        level.setBlock(pos, state.setValue(OUT, redirected), Block.UPDATE_CLIENTS);
-                    }
-                }
-            } else if (mode == Nozzle.INJECTION && spec.kind() == Kind.ITEM_PIPE) {
-                var state = level.getBlockState(pos);
-                if (state.hasProperty(OUT)) {
-                    Direction currentOut = state.getValue(OUT);
-                    Direction redirected =
-                            ItemPipeRouter.resolvedInjectionOutput(
-                                    side,
-                                    currentOut,
-                                    node.isLinkedItemPipe(level, currentOut),
-                                    node.isValidNonPipeItemTarget(level, currentOut));
-                    if (redirected != currentOut) {
-                        level.setBlock(pos, state.setValue(OUT, redirected), Block.UPDATE_CLIENTS);
-                    }
-                }
-            }
             configurationChanged(level, pos, mode != Nozzle.NONE);
         }
         return true;
@@ -245,6 +203,8 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
     public static void refreshConnections(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) return;
         var original = level.getBlockState(pos);
+        if (original.getBlock() instanceof Pipe pipe && pipe.spec.kind() == Kind.ITEM_PIPE)
+            ItemPipeRouter.invalidate(level);
         var current = original;
         for (var face : TransportNode.SIDES) {
             var adjacent = pos.relative(face);
@@ -252,6 +212,7 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
             var neighbor = level.getBlockState(adjacent);
             if (original.getBlock() instanceof Pipe pipe)
                 current = pipe.connect(current, face, neighbor, level, pos);
+
             if (neighbor.getBlock() instanceof Pipe pipe) {
                 var connected =
                         pipe.connect(neighbor, face.getOpposite(), original, level, adjacent);
@@ -295,6 +256,7 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
                 || !(level.getBlockEntity(pos) instanceof TransportNode node)
                 || !node.toggle(side)) return false;
         node.invalidateMachinePorts();
+        node.syncVisual();
         refreshConnections(level, pos);
         level.updateNeighborsAt(pos, this);
         return true;
@@ -307,20 +269,15 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
 
     @Override
     public boolean wrenchSide(BlockState state, Direction side) {
-        return spec.kind() == Kind.FLUID_PIPE || WrenchTarget.super.wrenchSide(state, side);
+        return isPipe() || WrenchTarget.super.wrenchSide(state, side);
     }
 
     @Override
     public boolean wrenchTurn(ServerLevel level, BlockPos pos, BlockState state, Direction side) {
-        if (spec.kind() == Kind.ITEM_PIPE) {
-            if (!WrenchTarget.super.wrenchTurn(level, pos, state, side)) return false;
-            if (level.getBlockEntity(pos) instanceof TransportNode node) {
-                node.clearExternalIntake(null);
-            }
-        } else if (!(level.getBlockEntity(pos) instanceof TransportNode node)
-                || !node.toggle(side)) {
+        if (!(level.getBlockEntity(pos) instanceof TransportNode node) || !node.toggle(side))
             return false;
-        }
+        node.invalidateMachinePorts();
+        node.syncVisual();
         refreshConnections(level, pos);
         return true;
     }
@@ -376,62 +333,37 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
                     level.getBlockEntity(pos) instanceof TransportNode transport ? transport : null;
             var target = level.getBlockEntity(adjacent);
             var face = side.getOpposite();
+
             if (neighbor.getBlock() instanceof Pipe pipe) {
                 boolean linked =
                         spec.kind() == pipe.spec.kind()
+                                && spec.size() == pipe.spec.size()
+                                && (node == null
+                                        || !(target instanceof TransportNode next)
+                                        || node.channelCompatible(next))
                                 && (node == null || node.exposesPipeFace(side))
                                 && (!(target instanceof TransportNode next)
                                         || next.exposesPipeFace(face));
+                if (spec.kind() == Kind.ITEM_PIPE && linked != state.getValue(arm))
+                    ItemPipeRouter.invalidate(level);
                 return state.setValue(arm, linked);
             }
-            boolean intake =
-                    node == null
-                            ? TransportNode.acceptsDefaultInput(state, side)
-                            : node.permitsInbound(side);
-            boolean outlet =
-                    node == null
-                            ? TransportNode.acceptsDefaultOutput(state, side)
-                            : node.permitsOutbound(side);
+            boolean intake = node == null || node.permitsInbound(side);
+            boolean outlet = node == null || node.permitsOutbound(side);
             boolean allowed =
                     spec.kind() == Kind.ITEM_PIPE
                             ? (intake && TransportNode.machineOutput(target, face))
                                     || (outlet && TransportNode.machineInput(target, face))
                             : (intake && TransportNode.fluidOutput(target, face))
                                     || (outlet && TransportNode.fluidInput(target, face));
-            if (!allowed
-                    && spec.kind() == Kind.ITEM_PIPE
-                    && node != null
-                    && node.nozzle(side) == Nozzle.NONE
-                    && TransportNode.machineInput(target, face)
-                    && node.canUseImplicitOutlet(level)
-                    && side != node.externalIntakeFace
-                    && !ItemPipeRouter.networkHasExplicitOutlet(level, node)) {
-                allowed = true;
-            }
             boolean connected =
                     allowed
                             && (spec.kind() == Kind.ITEM_PIPE
                                     ? TransportPlatform.hasItemPort(level, adjacent, face)
                                     : TransportPlatform.hasFluidPort(level, adjacent, face));
-            if (!connected && node != null && spec.kind() == Kind.ITEM_PIPE) {
-                node.clearExternalIntake(side);
-            }
+            if (spec.kind() == Kind.ITEM_PIPE && connected != state.getValue(arm))
+                ItemPipeRouter.invalidate(level);
             return state.setValue(arm, connected);
-        }
-
-        private static boolean hasAdjacentItemPipe(Level level, BlockPos pos, Direction exclude) {
-            for (var side : TransportNode.SIDES) {
-                if (side == exclude) continue;
-                var adjacent = pos.relative(side);
-                if (!level.hasChunkAt(adjacent)) continue;
-                if (level.getBlockState(adjacent).getBlock() instanceof Pipe pipe
-                        && pipe.spec.kind() == Kind.ITEM_PIPE
-                        && (!(level.getBlockEntity(adjacent) instanceof TransportNode other)
-                                || other.exposesPipeFace(side.getOpposite()))) {
-                    return true;
-                }
-            }
-            return false;
         }
 
         @Override
@@ -443,29 +375,6 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
                             .setValue(
                                     BlockStateProperties.WATERLOGGED,
                                     level.getFluidState(pos).getType() == Fluids.WATER);
-            if (state.hasProperty(OUT)) {
-                var clicked = context.getClickedFace();
-                var against = pos.relative(clicked.getOpposite());
-                Direction facing = context.getNearestLookingDirection();
-                if (level.hasChunkAt(against)) {
-                    var neighbor = level.getBlockState(against);
-                    boolean againstItemPipe =
-                            neighbor.getBlock() instanceof Pipe pipe
-                                    && pipe.spec.kind() == Kind.ITEM_PIPE;
-                    boolean againstPort =
-                            level instanceof ServerLevel server
-                                    && TransportPlatform.hasItemPort(server, against, clicked);
-                    if (againstItemPipe) {
-                        facing = clicked;
-                    } else if (againstPort) {
-                        facing =
-                                hasAdjacentItemPipe(level, pos, clicked.getOpposite())
-                                        ? clicked.getOpposite()
-                                        : clicked;
-                    }
-                }
-                state = state.setValue(OUT, facing);
-            }
             for (Direction side : TransportNode.SIDES) {
                 var adjacent = pos.relative(side);
                 if (level.hasChunkAt(adjacent)) {
@@ -523,20 +432,6 @@ public class TransportBlock extends TransportBlockBase implements EntityBlock, W
             int y = span(state, BlockStateProperties.DOWN, BlockStateProperties.UP);
             int z = span(state, BlockStateProperties.NORTH, BlockStateProperties.SOUTH);
             return joined[x][y][z];
-        }
-    }
-
-    private static final class ItemPipe extends Pipe {
-        ItemPipe(Properties props, TransportSpec spec) {
-            super(props, spec);
-            registerDefaultState(defaultBlockState().setValue(OUT, Direction.NORTH));
-        }
-
-        @Override
-        protected void createBlockStateDefinition(
-                StateDefinition.Builder<Block, BlockState> builder) {
-            super.createBlockStateDefinition(builder);
-            builder.add(OUT);
         }
     }
 }

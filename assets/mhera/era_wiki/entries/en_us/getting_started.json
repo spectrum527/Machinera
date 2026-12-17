@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Rubber Trees grow in forests and jungles. You can spot them by their narrow leaf spire and orange resin spots on the trunk. Right-click an active resin spot with a §<link;mhera:treetap#overview;Treetap> to collect §<item;mhera:resin>. Smelting Sticky Resin in a furnace produces §<item;mhera:rubber> at a 1:1 ratio, while an §<link;mhera:extractor#overview;Extractor> yields 3 Rubber per resin."
+          "text": "Look for §<link;mhera:rubber_sapling#overview;rubber trees> with tall grey-brown trunks and spreading crowns in forests and jungles. They are rarer on plains. Use a §<link;mhera:treetap#overview;Treetap> on the golden drop below a slanted cut to collect §<item;mhera:resin>. If the bark is intact, open a hole with a §<link;mhera:rubber_bark_blade#overview;Rubber Bark Blade>. One Sticky Resin yields 1 §<item;mhera:rubber> in a furnace or 3 in an §<link;mhera:extractor#overview;Extractor>."
         },
         {
           "type": "bullets",

@@ -19,6 +19,7 @@ public final class WorkshopThermal {
     private static final String BIOGAS = "mhera:biogas";
     private static final String HOT_COOLANT = "mhera:hot_coolant";
     private static final int EXCHANGER_MAX_HU = 100;
+    static final int BOILER_SCALE_LIMIT = 10_000;
     private static final HeatExchange COOLANT_EXCHANGE = new HeatExchange("mhera:coolant", 1, 10);
     private static final HeatExchange WATER_EXCHANGE = new HeatExchange(WATER, 4, 1);
 
@@ -400,18 +401,22 @@ public final class WorkshopThermal {
         return true;
     }
 
+    static int boilingThreshold(int mode) {
+        return mode == 0 ? 20_000 : 60_000;
+    }
+
     private static boolean boil(WorkshopNode node, ServerLevel level, Direction facing) {
         WorkshopDevices.push(node, node.outlet, level, facing.getOpposite(), 1000);
         int delivered = WorkshopDevices.neighboringHeat(node, level, facing, 100);
         int temperature =
                 Math.min(100000, Math.max(0, node.heat + (delivered > 0 ? delivered : -1)));
         String gas = node.mode == 0 ? STEAM : SUPERHEATED;
-        int threshold = node.mode == 0 ? 20_000 : 60_000;
+        int threshold = boilingThreshold(node.mode);
         boolean producing =
                 node.inlet.amount > 0
                         && temperature >= threshold
                         && node.outlet.fill(gas, 100, true) == 100
-                        && node.cycles < 10_000;
+                        && node.cycles < BOILER_SCALE_LIMIT;
         int boilCost = node.mode == 0 ? 110 : 300;
         if (producing) {
             if (isWater(node.inlet.id) && !isDistilledWater(node.inlet.id)) {

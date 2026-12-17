@@ -15,6 +15,157 @@ import org.junit.jupiter.api.Test;
 
 /** Unit and packaged-JAR contract tests for the Chemical Reaction Pool and its 4 upgrades. */
 class ChemicalReactionPoolTest {
+    @Test
+    void sugarFermentationIsStandaloneAndAccountsForHeating() {
+        var recipe = ChemicalReactionRecipes.byId("mhera:chemical_reaction/sugar_fermentation");
+        assertNotNull(recipe);
+        assertTrue(recipe.requiredMods().isEmpty());
+        assertEquals(HeatTier.LOW, recipe.heatTier());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.FluidAmount("minecraft:water", 1000)),
+                recipe.fluidInputs());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.ItemIngredient("minecraft:sugar", 8)),
+                recipe.itemInputs());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.FluidAmount("mhera:ethanol", 160)),
+                recipe.fluidOutputs());
+        assertTrue(recipe.itemOutputs().isEmpty());
+        assertEquals(11_520, recipe.totalEnergy());
+        var fuel = FluidFuelRegistry.findSemifluid("mhera:ethanol", t -> false);
+        assertEquals(
+                3840,
+                recipe.fluidOutputs().get(0).amountMb() * fuel.euPerMb() - recipe.totalEnergy());
+    }
+
+    @Test
+    void kelpToIodineUsesOneBrineBatchAndFitsUnexpandedPools() {
+        var brine = ThermalProcessRegistry.findElectrolyzer("mhera:brine", tag -> false);
+        var extract =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/kelp_alkali_extraction");
+        var oxidize = ChemicalReactionRecipes.byId("mhera:chemical_reaction/iodine_from_kelp");
+        for (var step : List.of(extract, oxidize)) {
+            assertTrue(step.requiredMods().isEmpty());
+            assertFalse(step.requiresFluidExpansion());
+            assertFalse(step.requiresItemTray());
+            assertTrue(step.fluidOutputs().isEmpty());
+        }
+        assertEquals(HeatTier.LOW, extract.heatTier());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.ItemIngredient("minecraft:dried_kelp", 8)),
+                extract.itemInputs());
+        assertEquals(
+                List.of(
+                        new ChemicalReactionRecipe.FluidAmount(
+                                brine.primaryFluid(), brine.primaryMb())),
+                extract.fluidInputs());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.ItemOutput("mhera:kelp_extract", 1)),
+                extract.itemOutputs());
+        assertEquals(9_600, extract.totalEnergy());
+
+        var intermediate = extract.itemOutputs().get(0);
+        assertEquals(HeatTier.NONE, oxidize.heatTier());
+        assertEquals(
+                List.of(
+                        new ChemicalReactionRecipe.ItemIngredient(
+                                intermediate.itemId(), intermediate.count())),
+                oxidize.itemInputs());
+        assertEquals(
+                List.of(
+                        new ChemicalReactionRecipe.FluidAmount("mhera:sulfuric_acid", 100),
+                        new ChemicalReactionRecipe.FluidAmount(
+                                brine.secondaryFluid(), brine.secondaryMb())),
+                oxidize.fluidInputs());
+        assertEquals(
+                List.of(new ChemicalReactionRecipe.ItemOutput("mhera:iodine", 4)),
+                oxidize.itemOutputs());
+        assertEquals(2_560, oxidize.totalEnergy());
+
+        assertFalse(IndustrialMaterials.ADDITIONAL.contains("hydrated_tin_dust"));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> CreativeCategory.forItem("hydrated_tin_dust"));
+        assertNull(ProcessingMachine.recipe("extractor", "mhera:hydrated_tin_dust"));
+        assertNull(
+                ProcessingMachine.recipe(
+                        "extractor", "other:wet_tin", "c:dusts/hydrated_tin"::equals));
+        assertTrue(
+                IndustrialMaterials.rows("workshop-recipes.tsv").stream()
+                        .noneMatch(
+                                row ->
+                                        row.startsWith("extractor\t")
+                                                && row.contains("\tmhera:iodine@")));
+    }
+
+    @Test
+    void acidCirculationConsumesTheEntireSeedAndNeedsRoomForTheGrossOutput() {
+        var circulation =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/sulfuric_acid_circulation");
+        var dilute =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/sulfur_trioxide_absorption");
+        assertTrue(
+                ChemicalReactionRecipes.indexOf(circulation.id())
+                        < ChemicalReactionRecipes.indexOf(dilute.id()));
+        assertEquals(1280, circulation.totalEnergy());
+        var so3 = new TankView("mhera:sulfur_trioxide", 200, 8000);
+        var water = new TankView("mhera:distilled_water", 200, 8000);
+        var acid = "mhera:sulfuric_acid";
+        var items = java.util.Collections.nCopies(4, new ItemView("", 0, 64));
+        var other = new TankView("minecraft:water", 8000, 8000);
+        for (int slots : new int[] {2, 3}) {
+            for (int seed : new int[] {799, 800}) {
+                for (int space : new int[] {999, 1000}) {
+                    var match =
+                            ChemicalPoolLogic.match(
+                                    circulation,
+                                    slots,
+                                    4,
+                                    List.of(so3, water, new TankView(acid, seed, 8000)),
+                                    List.of(new TankView(acid, 8000 - space, 8000), other, other),
+                                    items,
+                                    items,
+                                    String::equals,
+                                    (i, t) -> false);
+                    assertEquals(slots == 3 && seed == 800 && space == 1000, match.ready());
+                    if (match.ready()) {
+                        assertEquals(
+                                new ChemicalPoolLogic.FluidDebit(2, 800),
+                                match.fluidDebits().get(2));
+                        assertEquals(
+                                List.of(new ChemicalPoolLogic.FluidCredit(0, acid, 1000)),
+                                match.fluidCredits());
+                    }
+                }
+            }
+        }
+        var enriched = ChemicalReactionRecipes.byId("mhera:chemical_reaction/culture_ethanol");
+        assertEquals(List.of("ecera"), enriched.requiredMods());
+        assertTrue(
+                ChemicalReactionRecipes.indexOf(enriched.id())
+                        < ChemicalReactionRecipes.indexOf(
+                                "mhera:chemical_reaction/hydrolysate_ethanol"));
+    }
+
+    @Test
+    void steelRecyclingRetainsSteelAndCannotSubstituteForIronDust() {
+        for (String part :
+                List.of("steel_ingot", "steel_plate", "dense_steel_plate", "steel_casing")) {
+            var result = ProcessingMachine.recipe("macerator", "mhera:" + part);
+            assertNotNull(result, part);
+            assertEquals(part.equals("steel_casing") ? 2 : 1, result.inputCount());
+            assertEquals("mhera:steel_dust", result.output());
+            assertEquals(part.equals("dense_steel_plate") ? 9 : 1, result.outputCount());
+        }
+        assertEquals(
+                "mhera:steel_dust",
+                ProcessingMachine.recipe("macerator", "other:steel_ingot", "c:ingots/steel"::equals)
+                        .output());
+        assertNull(ProcessingMachine.recipe("macerator", "mhera:steel_dust"));
+        assertNull(FluidFuelRegistry.findSemifluid("mhera:sulfuric_acid", t -> false));
+        assertNull(FluidFuelRegistry.findSemifluid("mhera:hydrolysate", t -> false));
+    }
+
     private ChemicalPoolLogic.MatchResult matchItems(
             List<ChemicalReactionRecipe.ItemIngredient> ingredients,
             List<ItemView> input,
@@ -99,11 +250,11 @@ class ChemicalReactionPoolTest {
     }
 
     @Test
-    void builtinCatalogContainsAllThirtyFiveRecipesWithExactRatiosAndHeatTiers() {
+    void builtinCatalogHasExpectedRatiosAndHeatTiers() {
         var all = ChemicalReactionRecipes.builtin();
-        assertEquals(35, all.size(), "Expected 35 built-in chemical reaction recipes");
-        assertEquals(18, ChemicalReactionRecipes.ambient().size(), "Expected 18 ambient recipes");
-        assertEquals(17, ChemicalReactionRecipes.heated().size(), "Expected 17 heated recipes");
+        assertEquals(75, all.size());
+        assertEquals(42, ChemicalReactionRecipes.ambient().size());
+        assertEquals(33, ChemicalReactionRecipes.heated().size());
 
         var cobble = ChemicalReactionRecipes.byId("mhera:chemical_reaction/cobblestone");
         assertNotNull(cobble);
@@ -301,9 +452,10 @@ class ChemicalReactionPoolTest {
                         .heatTier());
         var deepHeavy =
                 ChemicalReactionRecipes.byId("mhera:chemical_reaction/deep_heavy_water_enrichment");
-        assertNotNull(deepHeavy);
-        assertEquals(HeatTier.HIGH, deepHeavy.heatTier());
-        assertTrue(deepHeavy.requiresFluidExpansion());
+        assertNull(deepHeavy);
+        var fusion = ChemicalReactionRecipes.byId("mhera:chemical_reaction/fusion_fuel");
+        assertFalse(fusion.isHeated());
+        assertEquals("mhera:fusion_fuel", fusion.fluidOutputs().get(0).fluidId());
         var iridium =
                 ChemicalReactionRecipes.byId(
                         "mhera:chemical_reaction/molten_salt_iridium_extraction");
@@ -314,7 +466,61 @@ class ChemicalReactionPoolTest {
     }
 
     @Test
+    void standardPoolMakesOneBucketOfPahoehoeLavaFromBasalt() {
+        var recipe =
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/pahoehoe_lava_from_basalt");
+        assertNotNull(recipe);
+        assertTrue(ChemicalReactionRecipes.ambient().contains(recipe));
+        assertFalse(ChemicalReactionRecipes.heated().contains(recipe));
+        assertEquals(120, recipe.duration());
+        assertEquals(32, recipe.effectiveEnergyPerTick());
+
+        var basalt = new ItemView("mhera:basalt", 1, 64);
+        var powder = new ItemView("minecraft:blaze_powder", 1, 64);
+        var lava = new TankView("minecraft:lava", 1000, ChemicalPoolLogic.TANK_CAPACITY_MB);
+        var empty = new TankView("", 0, ChemicalPoolLogic.TANK_CAPACITY_MB);
+        var match =
+                ChemicalPoolLogic.match(
+                        recipe,
+                        ChemicalPoolLogic.BASE_FLUID_SLOTS,
+                        ChemicalPoolLogic.BASE_ITEM_SLOTS,
+                        List.of(lava),
+                        List.of(empty),
+                        List.of(powder, basalt),
+                        List.of(),
+                        String::equals,
+                        (slot, tag) -> false);
+        assertTrue(match.ready());
+        assertEquals(List.of(new ChemicalPoolLogic.FluidDebit(0, 1000)), match.fluidDebits());
+        assertEquals(
+                List.of(
+                        new ChemicalPoolLogic.ItemDebit(0, 1),
+                        new ChemicalPoolLogic.ItemDebit(1, 1)),
+                match.itemDebits());
+        assertEquals(
+                List.of(new ChemicalPoolLogic.FluidCredit(0, "mhera:pahoehoe_lava", 1000)),
+                match.fluidCredits());
+
+        var emptySlot = new ItemView("", 0, 64);
+        for (var missing : List.of(List.of(basalt, emptySlot), List.of(emptySlot, powder))) {
+            assertFalse(
+                    ChemicalPoolLogic.match(
+                                    recipe,
+                                    ChemicalPoolLogic.BASE_FLUID_SLOTS,
+                                    ChemicalPoolLogic.BASE_ITEM_SLOTS,
+                                    List.of(lava),
+                                    List.of(empty),
+                                    missing,
+                                    List.of(),
+                                    String::equals,
+                                    (slot, tag) -> false)
+                            .inputsSatisfied());
+        }
+    }
+
+    @Test
     void datapackJsonParsingOverridesAndRestoresCatalog() {
+        int builtinCount = ChemicalReactionRecipes.builtin().size();
         String customJson =
                 """
                 {
@@ -346,20 +552,20 @@ class ChemicalReactionPoolTest {
 
         try {
             ChemicalReactionRecipes.applyDatapack(List.of(parsed));
-            assertEquals(36, ChemicalReactionRecipes.all().size());
+            assertEquals(builtinCount + 1, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
 
             var addon =
                     ChemicalReactionRecipes.parseJson(
                             "ecera:chemical_reaction/addon_test", customJson);
             ChemicalReactionRecipes.registerAddon(addon);
-            assertEquals(37, ChemicalReactionRecipes.all().size());
+            assertEquals(builtinCount + 2, ChemicalReactionRecipes.all().size());
             assertNotNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
         } finally {
             ChemicalReactionRecipes.clearAddons();
             ChemicalReactionRecipes.resetToBuiltin();
         }
-        assertEquals(35, ChemicalReactionRecipes.all().size());
+        assertEquals(builtinCount, ChemicalReactionRecipes.all().size());
         assertNull(ChemicalReactionRecipes.byId("pack:custom_coal_wash"));
         assertNull(ChemicalReactionRecipes.byId("ecera:chemical_reaction/addon_test"));
     }
@@ -627,6 +833,17 @@ class ChemicalReactionPoolTest {
                 assertNotNull(
                         jar.getJarEntry(lootDir + "blocks/heated_chemical_reaction_pool.json"),
                         target);
+                assertTrue(
+                        jar.stream()
+                                .noneMatch(
+                                        entry ->
+                                                entry.getName().contains("hydrated_tin")
+                                                        || entry.getName()
+                                                                .endsWith("/tin_hydrated.png")),
+                        target + ": obsolete hydrated tin recipe, tag or asset");
+                assertNotNull(
+                        jar.getJarEntry(recipeDir + "industry/shapeless/iodine_tablet.json"),
+                        target);
                 assertNull(
                         jar.getJarEntry("assets/mhera/models/item/grin_powder.json"),
                         target + ": grin_powder must be removed");
@@ -686,9 +903,21 @@ class ChemicalReactionPoolTest {
                             readEntry(jar, "data/mhera/chemical_reaction/" + stem + ".json");
                     var parsed = ChemicalReactionRecipes.parseJson(recipe.id(), rawJson);
                     assertEquals(recipe.fluidInputs(), parsed.fluidInputs(), target + ": " + stem);
+                    // Tag names vary by loader, but exact item IDs and counts must match.
+                    if (recipe.itemInputs().stream()
+                            .noneMatch(ChemicalReactionRecipe.ItemIngredient::isTag)) {
+                        assertEquals(
+                                recipe.itemInputs(), parsed.itemInputs(), target + ": " + stem);
+                    }
                     assertEquals(
                             recipe.fluidOutputs(), parsed.fluidOutputs(), target + ": " + stem);
                     assertEquals(recipe.itemOutputs(), parsed.itemOutputs(), target + ": " + stem);
+                    assertEquals(
+                            recipe.requiredMods(), parsed.requiredMods(), target + ": " + stem);
+                    if (recipe.itemInputs().stream().noneMatch(i -> i.idOrTag().startsWith("#"))) {
+                        assertEquals(
+                                recipe.itemInputs(), parsed.itemInputs(), target + ": " + stem);
+                    }
                     assertEquals(recipe.duration(), parsed.duration(), target + ": " + stem);
                     assertEquals(
                             recipe.energyPerTick(), parsed.energyPerTick(), target + ": " + stem);

@@ -4,6 +4,7 @@ import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.TransportSpec;
 import com.machinera.mhera.content.TransportSpec.Kind;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.power.ConduitAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -20,7 +21,7 @@ public final class TransportNode extends TransportSaveBase
                 net.minecraft.world.MenuProvider {
     static final Direction[] SIDES = Direction.values();
 
-    /** Number of server ticks an item batch glides across one pipe block. */
+    /** Default bronze travel time. Each pipe uses its own material speed. */
     public static final int ITEM_TRANSIT_TICKS = 3;
 
     private static final int SIDE_MASK = (1 << SIDES.length) - 1;
@@ -44,6 +45,9 @@ public final class TransportNode extends TransportSaveBase
     }
 
     final TransportSpec spec;
+    final PipeSettings settings;
+    final ItemTransit transit;
+    long lastFluidInput = Long.MIN_VALUE;
     ItemStack cargo = ItemStack.EMPTY;
     final net.minecraft.world.SimpleContainer upgrades;
     FluidKey liquid;
@@ -55,7 +59,6 @@ public final class TransportNode extends TransportSaveBase
     int injectionNozzles;
     private boolean pendingConnections = true;
     long lastFluidTick = Long.MIN_VALUE;
-    long receivedItemAt = Long.MIN_VALUE;
     Direction cargoFrom;
     Direction cargoTo;
     Direction externalIntakeFace;
@@ -81,6 +84,8 @@ public final class TransportNode extends TransportSaveBase
     public TransportNode(BlockPos pos, BlockState state) {
         super(TransportPlatform.type(), pos, state);
         spec = ((TransportBlock) state.getBlock()).spec;
+        settings = spec.kind() == Kind.ITEM_PIPE ? new PipeSettings(spec) : null;
+        transit = settings == null ? null : new ItemTransit(this);
         upgrades =
                 new net.minecraft.world.SimpleContainer(spec.path().equals("tank") ? 4 : 0) {
                     @Override
@@ -112,6 +117,7 @@ public final class TransportNode extends TransportSaveBase
             int id,
             net.minecraft.world.entity.player.Inventory player,
             net.minecraft.world.entity.player.Player who) {
+        if (spec.sorter()) return new PipeSorterMenu(id, player, this);
         return spec.kind() == Kind.TANK
                 ? new TankMenu(id, player, this, upgrades.getContainerSize() > 0)
                 : null;
@@ -130,6 +136,7 @@ public final class TransportNode extends TransportSaveBase
     }
 
     void tick(ServerLevel world) {
+        if (spec.kind() == Kind.FLUID_PIPE && !ConduitAccess.enabled(getBlockState())) return;
         if (upgrades.getContainerSize() > 0) {
             if (world.getGameTime() % 8 == 0 && !upgrades.isEmpty()) runUpgrades(world);
             return;
@@ -139,382 +146,31 @@ public final class TransportNode extends TransportSaveBase
             TransportBlock.refreshConnections(world, worldPosition);
         }
         if (spec.kind() == Kind.ITEM_PIPE) {
-            tickItems(world);
+            transit.tick(world, world.getGameTime());
         } else if (spec.kind() == Kind.FLUID_PIPE && lastFluidTick != world.getGameTime()) {
             LiquidNetwork.tick(world, this);
         }
     }
 
-    private void tickItems(ServerLevel world) {
-        Direction output = alignSingleSegmentOutput(world);
-        long time = world.getGameTime();
-        if (pendingItemVisualSync) {
-            pendingItemVisualSync = false;
-            if (!cargo.isEmpty()) {
-                cargoTo = previewNextHop(world, time);
-            }
-            syncVisual();
+    @Override
+    public void setRemoved() {
+        if (transit != null && level instanceof ServerLevel server) {
+            transit.unregister(server);
+            ItemPipeRouter.invalidate(server);
         }
-        if (!cargo.isEmpty() && itemReadyToAdvance(time, receivedItemAt)) {
-            boolean allowDefaultPush = injectionNozzles == 0;
-            for (int i = 0; i < SIDES.length && !cargo.isEmpty(); i++) {
-                var side = SIDES[Math.floorMod(time + i, SIDES.length)];
-                var mode = nozzle(side);
-                if (mode == Nozzle.INJECTION
-                        || (allowDefaultPush && mode == Nozzle.NONE && side == output)) {
-                    sendToNonPipe(world, side);
-                }
-            }
-            if (!cargo.isEmpty()
-                    && canUseImplicitOutlet(world)
-                    && hasReadyImplicitOutlet(world, cargo, true)
-                    && !ItemPipeRouter.networkHasExplicitOutlet(world, this)) {
-                for (int i = 0; i < SIDES.length && !cargo.isEmpty(); i++) {
-                    var side = SIDES[Math.floorMod(time + i, SIDES.length)];
-                    if (!isReadyImplicitOutlet(world, side, cargo, true)) continue;
-                    if (extractionNozzles == 0 && side == output.getOpposite()) {
-                        output = redirectOutputFace(world, side);
-                    }
-                    sendToNonPipe(world, side);
-                }
-            }
-            if (!cargo.isEmpty()) {
-                var decision = ItemPipeRouter.decideHop(world, this, cargo, time);
-                if (decision.hop() != null) {
-                    sendToRoutedPipe(world, decision.hop(), time);
-                } else if (decision.allowDirectedFallback()
-                        && nozzle(output) == Nozzle.NONE
-                        && output != cargoFrom) {
-                    sendToDirectedPipe(world, output, time);
-                }
-            }
-            if (!cargo.isEmpty()) {
-                Direction nextTarget = previewNextHop(world, time);
-                if (!cargoStalled || nextTarget != cargoTo) {
-                    cargoStalled = true;
-                    cargoTo = nextTarget;
-                    syncVisual();
-                }
-            }
-        }
-        boolean allowDefaultPull = extractionNozzles == 0;
-        for (int i = 0; i < SIDES.length && cargo.isEmpty(); i++) {
-            var side = SIDES[Math.floorMod(time + i, SIDES.length)];
-            var mode = nozzle(side);
-            if (mode != Nozzle.EXTRACTION
-                    && (!allowDefaultPull || mode != Nozzle.NONE || side != output.getOpposite()))
-                continue;
-            var pos = worldPosition.relative(side);
-            if (!world.hasChunkAt(pos)) continue;
-            var source = world.getBlockEntity(pos);
-            var face = side.getOpposite();
-            if (!isPipe(source) && machineOutput(source, face)) {
-                var extracted = TransportPlatform.takeItem(world, pos, face, spec.rate());
-                if (!extracted.isEmpty()) {
-                    externalIntakeFace = side;
-                    cargo = extracted;
-                    onCargoEntered(side, time, true);
-                }
-            }
-        }
-    }
-
-    private Direction alignSingleSegmentOutput(ServerLevel world) {
-        var state = getBlockState();
-        Direction output = state.getValue(TransportBlock.OUT);
-        if (extractionNozzles == 0 || injectionNozzles != 0 || hasLinkedItemPipe(world)) {
-            return output;
-        }
-        if (nozzle(output) == Nozzle.NONE && isValidNonPipeItemTarget(world, output)) {
-            return output;
-        }
-        Direction target =
-                cargo.isEmpty()
-                        ? null
-                        : ItemPipeRouter.preferredTarget(
-                                candidate -> nozzle(candidate) == Nozzle.EXTRACTION,
-                                candidate ->
-                                        isValidNonPipeItemTarget(world, candidate)
-                                                && TransportPlatform.canAcceptItem(
-                                                        world,
-                                                        worldPosition.relative(candidate),
-                                                        candidate.getOpposite(),
-                                                        cargo));
-        if (target == null) {
-            target =
-                    ItemPipeRouter.preferredTarget(
-                            candidate -> nozzle(candidate) == Nozzle.EXTRACTION,
-                            candidate -> isValidNonPipeItemTarget(world, candidate));
-        }
-        if (target != null && target != output) {
-            return redirectOutputFace(world, target);
-        }
-        return output;
-    }
-
-    private Direction redirectOutputFace(ServerLevel world, Direction target) {
-        var state = getBlockState();
-        if (!state.hasProperty(TransportBlock.OUT)
-                || state.getValue(TransportBlock.OUT) == target) {
-            return target;
-        }
-        world.setBlock(
-                worldPosition, state.setValue(TransportBlock.OUT, target), Block.UPDATE_CLIENTS);
-        TransportBlock.refreshConnections(world, worldPosition);
-        if (!cargo.isEmpty()) {
-            cargoTo = target;
-            cargoStalled = false;
-            syncVisual();
-        }
-        return target;
-    }
-
-    void clearExternalIntake(Direction side) {
-        if (side == null || externalIntakeFace == side) {
-            externalIntakeFace = null;
-        }
-    }
-
-    boolean hasConfiguredExplicitOutlet(ServerLevel world, Direction side) {
-        if (spec.kind() != Kind.ITEM_PIPE || !open(side)) return false;
-        var mode = nozzle(side);
-        var state = getBlockState();
-        if (mode != Nozzle.INJECTION
-                && (injectionNozzles != 0
-                        || mode != Nozzle.NONE
-                        || !state.hasProperty(TransportBlock.OUT)
-                        || side != state.getValue(TransportBlock.OUT))) {
-            return false;
-        }
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return false;
-        var other = world.getBlockEntity(pos);
-        if (isPipe(other)) return false;
-        var face = side.getOpposite();
-        return machineInput(other, face) && TransportPlatform.hasItemPort(world, pos, face);
-    }
-
-    boolean hasConfiguredExplicitOutlet(ServerLevel world) {
-        for (var side : SIDES) {
-            if (hasConfiguredExplicitOutlet(world, side)) return true;
-        }
-        return false;
-    }
-
-    boolean isReadyExplicitOutlet(ServerLevel world, Direction side, ItemStack stack) {
-        if (spec.kind() != Kind.ITEM_PIPE || !open(side) || stack.isEmpty()) return false;
-        var mode = nozzle(side);
-        var state = getBlockState();
-        if (mode != Nozzle.INJECTION
-                && (injectionNozzles != 0
-                        || mode != Nozzle.NONE
-                        || !state.hasProperty(TransportBlock.OUT)
-                        || side != state.getValue(TransportBlock.OUT))) {
-            return false;
-        }
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return false;
-        var other = world.getBlockEntity(pos);
-        if (isPipe(other)) return false;
-        var face = side.getOpposite();
-        return machineInput(other, face)
-                && TransportPlatform.canAcceptItem(world, pos, face, stack);
-    }
-
-    boolean hasReadyExplicitOutlet(ServerLevel world, ItemStack stack) {
-        for (var side : SIDES) {
-            if (isReadyExplicitOutlet(world, side, stack)) return true;
-        }
-        return false;
-    }
-
-    boolean canUseImplicitOutlet(ServerLevel world) {
-        if (spec.kind() != Kind.ITEM_PIPE || injectionNozzles != 0) return false;
-        var state = getBlockState();
-        if (!state.hasProperty(TransportBlock.OUT)) return false;
-        int linkedPipes = 0;
-        for (var side : SIDES) {
-            if (isLinkedItemPipe(world, side)) linkedPipes++;
-        }
-        if (linkedPipes > 1) return false;
-        Direction output = state.getValue(TransportBlock.OUT);
-        return !hasConfiguredExplicitOutlet(world, output);
-    }
-
-    boolean hasConfiguredImplicitOutlet(ServerLevel world) {
-        for (var side : SIDES) {
-            if (isImplicitOutletFace(world, side, false)) return true;
-        }
-        return false;
-    }
-
-    boolean isImplicitOutletFace(ServerLevel world, Direction side, boolean localDelivery) {
-        if (spec.kind() != Kind.ITEM_PIPE || !open(side) || nozzle(side) != Nozzle.NONE) {
-            return false;
-        }
-        if (side == cargoFrom || side == externalIntakeFace) return false;
-        var state = getBlockState();
-        if (localDelivery
-                && extractionNozzles == 0
-                && state.hasProperty(TransportBlock.OUT)
-                && side == state.getValue(TransportBlock.OUT).getOpposite()
-                && cargoFrom == null) {
-            return false;
-        }
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return false;
-        var other = world.getBlockEntity(pos);
-        if (isPipe(other)) return false;
-        var face = side.getOpposite();
-        return machineInput(other, face) && TransportPlatform.hasItemPort(world, pos, face);
-    }
-
-    boolean isReadyImplicitOutlet(
-            ServerLevel world, Direction side, ItemStack stack, boolean localDelivery) {
-        if (stack.isEmpty() || !isImplicitOutletFace(world, side, localDelivery)) return false;
-        var pos = worldPosition.relative(side);
-        return TransportPlatform.canAcceptItem(world, pos, side.getOpposite(), stack);
-    }
-
-    boolean hasReadyImplicitOutlet(ServerLevel world, ItemStack stack) {
-        return hasReadyImplicitOutlet(world, stack, false);
-    }
-
-    boolean hasReadyImplicitOutlet(ServerLevel world, ItemStack stack, boolean localDelivery) {
-        for (var side : SIDES) {
-            if (isReadyImplicitOutlet(world, side, stack, localDelivery)) return true;
-        }
-        return false;
-    }
-
-    boolean isLinkedItemPipe(ServerLevel world, Direction side) {
-        if (spec.kind() != Kind.ITEM_PIPE) return false;
-        var adjacent = worldPosition.relative(side);
-        return world.hasChunkAt(adjacent)
-                && world.getBlockEntity(adjacent) instanceof TransportNode next
-                && linksTo(side, next);
-    }
-
-    boolean hasLinkedItemPipe(ServerLevel world) {
-        for (var side : SIDES) {
-            if (isLinkedItemPipe(world, side)) return true;
-        }
-        return false;
-    }
-
-    boolean isValidNonPipeItemTarget(ServerLevel world, Direction side) {
-        if (spec.kind() != Kind.ITEM_PIPE || !open(side) || nozzle(side) != Nozzle.NONE) {
-            return false;
-        }
-        var adjacent = worldPosition.relative(side);
-        if (!world.hasChunkAt(adjacent)) return false;
-        var other = world.getBlockEntity(adjacent);
-        if (isPipe(other)) return false;
-        var face = side.getOpposite();
-        return machineInput(other, face) && TransportPlatform.hasItemPort(world, adjacent, face);
-    }
-
-    static boolean itemReadyToAdvance(long time, long receivedAt) {
-        return receivedAt == Long.MIN_VALUE || time - receivedAt >= ITEM_TRANSIT_TICKS;
-    }
-
-    private void onCargoEntered(Direction fromSide, long time, boolean syncNow) {
-        receivedItemAt = time;
-        cargoFrom = fromSide;
-        cargoStalled = false;
-        cargoSeq++;
-        if (syncNow) {
-            cargoTo =
-                    level instanceof ServerLevel world
-                            ? previewNextHop(world, time)
-                            : defaultExit(fromSide);
-            pendingItemVisualSync = false;
-            setChanged();
-            syncVisual();
-        } else {
-            cargoTo = defaultExit(fromSide);
-            pendingItemVisualSync = true;
-            setChanged();
-        }
+        super.setRemoved();
     }
 
     void flushCommittedVisualSync() {
         if (!(level instanceof ServerLevel world)) return;
         if (pendingItemVisualSync) {
             pendingItemVisualSync = false;
-            if (!cargo.isEmpty()) {
-                cargoTo = previewNextHop(world, world.getGameTime());
-            }
             syncVisual();
         }
         if (pendingFluidVisualSync) {
             pendingFluidVisualSync = false;
             syncFluidVisualIfNeeded();
         }
-    }
-
-    private Direction previewNextHop(ServerLevel world, long time) {
-        var state = getBlockState();
-        Direction output =
-                state.hasProperty(TransportBlock.OUT)
-                        ? state.getValue(TransportBlock.OUT)
-                        : Direction.NORTH;
-        for (var side : SIDES) {
-            if (isReadyExplicitOutlet(world, side, cargo)) {
-                return side;
-            }
-        }
-        if (canUseImplicitOutlet(world)
-                && hasReadyImplicitOutlet(world, cargo, true)
-                && !ItemPipeRouter.networkHasExplicitOutlet(world, this)) {
-            for (var side : SIDES) {
-                if (isReadyImplicitOutlet(world, side, cargo, true)) {
-                    return side;
-                }
-            }
-        }
-        Direction routed = ItemPipeRouter.previewHop(world, this, cargo, time);
-        if (routed != null) return routed;
-        if (cargoFrom != null) {
-            Direction straight = cargoFrom.getOpposite();
-            if (isVisualExitFace(world, state, straight, output)) return straight;
-        }
-        if (output != cargoFrom && isVisualExitFace(world, state, output, output)) return output;
-        for (var side : SIDES) {
-            if (side == cargoFrom) continue;
-            if (isVisualExitFace(world, state, side, output)) return side;
-        }
-        return null;
-    }
-
-    private boolean isVisualExitFace(
-            ServerLevel world, BlockState state, Direction side, Direction output) {
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return false;
-        var other = world.getBlockEntity(pos);
-        if (other instanceof TransportNode next && next.spec.kind() != Kind.TANK) {
-            return linksTo(side, next);
-        }
-        var mode = nozzle(side);
-        return (mode == Nozzle.INJECTION
-                        || (injectionNozzles == 0 && mode == Nozzle.NONE && side == output))
-                && TransportBlock.connected(state, side);
-    }
-
-    private Direction defaultExit(Direction fromSide) {
-        var state = getBlockState();
-        if (fromSide != null) {
-            Direction straight = fromSide.getOpposite();
-            if (TransportBlock.connected(state, straight)) return straight;
-        }
-        if (state.hasProperty(TransportBlock.OUT)) {
-            Direction output = state.getValue(TransportBlock.OUT);
-            if (output != fromSide && TransportBlock.connected(state, output)) return output;
-        }
-        for (var side : SIDES) {
-            if (side != fromSide && TransportBlock.connected(state, side)) return side;
-        }
-        return null;
     }
 
     void syncVisual() {
@@ -526,7 +182,14 @@ public final class TransportNode extends TransportSaveBase
 
     void noteFluidFaceFlow(Direction face, int flow, long tick, int moved) {
         if (spec.kind() != Kind.FLUID_PIPE) return;
+        if (liquid != null && moved > 0) lastTrackedFluid = liquid;
         fluidFlow.record(face, flow, tick, moved);
+    }
+
+    // A working segment can receive and forward its entire volume within the same tick.
+    // The short-lived visual key is never used by tank capabilities or persistent storage.
+    FluidKey visualFluid() {
+        return liquid != null ? liquid : fluidFlowMask != 0 ? lastTrackedFluid : null;
     }
 
     void syncFluidVisualIfNeeded() {
@@ -543,15 +206,12 @@ public final class TransportNode extends TransportSaveBase
                                         (int)
                                                 (((long) amount * (steps - 1))
                                                         / Math.max(1, spec.capacity()))));
-        int mask =
-                (spec.kind() == Kind.FLUID_PIPE && liquid != null && amount > 0)
-                        ? fluidFlow.sampleMask(world.getGameTime())
-                        : 0;
+        int mask = (spec.kind() == Kind.FLUID_PIPE) ? fluidFlow.sampleMask(world.getGameTime()) : 0;
         fluidFlowMask = mask;
-        if (!java.util.Objects.equals(liquid, syncedFluid)
+        if (!java.util.Objects.equals(visualFluid(), syncedFluid)
                 || bucket != syncedFluidBucket
                 || mask != syncedFlowMask) {
-            syncedFluid = liquid;
+            syncedFluid = visualFluid();
             syncedFluidBucket = bucket;
             syncedFlowMask = mask;
             syncVisual();
@@ -596,10 +256,10 @@ public final class TransportNode extends TransportSaveBase
 
     /** Whether this block entity has nozzles, moving cargo, or visible fluid to render. */
     public boolean hasVisualRender() {
-        if (hasNozzles()) return true;
+        if (hasNozzles() || (settings != null && settings.color != 0)) return true;
         if (spec.kind() == Kind.ITEM_PIPE) return !cargo.isEmpty();
         if (spec.kind() == Kind.FLUID_PIPE || spec.kind() == Kind.TANK) {
-            return (liquid != null && amount > 0) || clientFluidFill > 0.005F;
+            return visualFluid() != null || clientFluidFill > 0.005F;
         }
         return false;
     }
@@ -631,7 +291,7 @@ public final class TransportNode extends TransportSaveBase
 
     /** Whether this fluid pipe or tank currently holds visible synced fluid. */
     public boolean hasFluidVisual() {
-        return spec.kind() != Kind.ITEM_PIPE && liquid != null && amount > 0;
+        return spec.kind() != Kind.ITEM_PIPE && visualFluid() != null;
     }
 
     /** Target fluid fill fraction in [0, 1] for this fluid pipe or tank. */
@@ -651,56 +311,6 @@ public final class TransportNode extends TransportSaveBase
     /** Packed 12-bit per-face fluid flow mask synced to the client (2 bits per face). */
     public int clientFluidFlowMask() {
         return fluidFlowMask;
-    }
-
-    private void sendToNonPipe(ServerLevel world, Direction side) {
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return;
-        var target = world.getBlockEntity(pos);
-        if (target instanceof TransportNode next && next.spec.kind() != Kind.TANK) return;
-        var face = side.getOpposite();
-        if (!machineInput(target, face)) return;
-        int sent = TransportPlatform.offerItem(world, pos, face, cargo);
-        consumeSent(sent);
-    }
-
-    private void sendToRoutedPipe(ServerLevel world, Direction side, long time) {
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return;
-        if (!(world.getBlockEntity(pos) instanceof TransportNode next) || !linksTo(side, next)) {
-            return;
-        }
-        int sent = next.receiveFromPipe(side.getOpposite(), cargo, time);
-        consumeSent(sent);
-    }
-
-    private void sendToDirectedPipe(ServerLevel world, Direction side, long time) {
-        var pos = worldPosition.relative(side);
-        if (!world.hasChunkAt(pos)) return;
-        if (!(world.getBlockEntity(pos) instanceof TransportNode next) || !linksTo(side, next)) {
-            return;
-        }
-        int sent = next.insertItem(side.getOpposite(), cargo, false, time, false);
-        if (sent > 0) {
-            next.flushCommittedVisualSync();
-        }
-        consumeSent(sent);
-    }
-
-    private void consumeSent(int sent) {
-        if (sent > 0) {
-            cargo.shrink(sent);
-            if (cargo.isEmpty()) {
-                cargo = ItemStack.EMPTY;
-                cargoFrom = null;
-                cargoTo = null;
-                cargoStalled = false;
-            } else {
-                cargoStalled = false;
-            }
-            setChanged();
-            syncVisual();
-        }
     }
 
     static boolean isPipe(BlockEntity entity) {
@@ -725,8 +335,20 @@ public final class TransportNode extends TransportSaveBase
         return machine == null || MachineAccess.allowsOutput(machine, face);
     }
 
+    boolean channelCompatible(TransportNode other) {
+        return settings == null
+                || other.settings == null
+                || spec.sorter()
+                || other.spec.sorter()
+                || settings.color == 0
+                || other.settings.color == 0
+                || settings.color == other.settings.color;
+    }
+
     boolean linksTo(Direction side, TransportNode other) {
         return spec.kind() == other.spec.kind()
+                && spec.size() == other.spec.size()
+                && channelCompatible(other)
                 && exposesPipeFace(side)
                 && other.exposesPipeFace(side.getOpposite());
     }
@@ -755,7 +377,7 @@ public final class TransportNode extends TransportSaveBase
         return switch (nozzle(side)) {
             case EXTRACTION -> true;
             case INJECTION -> false;
-            case NONE -> acceptsDefaultInput(getBlockState(), side);
+            case NONE -> true;
         };
     }
 
@@ -766,9 +388,7 @@ public final class TransportNode extends TransportSaveBase
         return switch (nozzle(side)) {
             case EXTRACTION -> false;
             case INJECTION -> true;
-            case NONE ->
-                    (spec.kind() != Kind.ITEM_PIPE || injectionNozzles == 0)
-                            && acceptsDefaultOutput(getBlockState(), side);
+            case NONE -> true;
         };
     }
 
@@ -780,14 +400,6 @@ public final class TransportNode extends TransportSaveBase
             case INJECTION -> ejectFromMachine;
             case NONE -> false;
         };
-    }
-
-    static boolean acceptsDefaultInput(BlockState state, Direction side) {
-        return !state.hasProperty(TransportBlock.OUT) || side != state.getValue(TransportBlock.OUT);
-    }
-
-    static boolean acceptsDefaultOutput(BlockState state, Direction side) {
-        return !state.hasProperty(TransportBlock.OUT) || side == state.getValue(TransportBlock.OUT);
     }
 
     boolean installNozzle(Direction face, Nozzle mode) {
@@ -826,60 +438,12 @@ public final class TransportNode extends TransportSaveBase
     }
 
     int insertItem(Direction side, ItemStack incoming, boolean simulate, long time) {
-        return insertItem(side, incoming, simulate, time, true);
-    }
-
-    int insertItem(
-            Direction side, ItemStack incoming, boolean simulate, long time, boolean external) {
-        if (spec.kind() != Kind.ITEM_PIPE
-                || incoming.isEmpty()
-                || !permitsInbound(side)
-                || (!cargo.isEmpty() && !TransportPlatform.sameItem(cargo, incoming))) return 0;
-        int space = Math.min(spec.capacity(), incoming.getMaxStackSize()) - cargo.getCount();
-        int accepted = Math.min(incoming.getCount(), Math.max(0, space));
-        if (!simulate && accepted > 0) {
-            if (external && side != null) {
-                externalIntakeFace = side;
-            }
-            boolean wasEmpty = cargo.isEmpty();
-            if (wasEmpty) {
-                cargo = incoming.copy();
-                cargo.setCount(accepted);
-                onCargoEntered(side, time, false);
-            } else {
-                cargo.grow(accepted);
-                pendingItemVisualSync = true;
-                setChanged();
-            }
-        }
-        return accepted;
-    }
-
-    boolean canAcceptRoutedPipeItem(Direction side, ItemStack incoming) {
-        if (spec.kind() != Kind.ITEM_PIPE
-                || incoming.isEmpty()
-                || !exposesPipeFace(side)
-                || (!cargo.isEmpty() && !TransportPlatform.sameItem(cargo, incoming))) return false;
-        return Math.min(spec.capacity(), incoming.getMaxStackSize()) - cargo.getCount() > 0;
-    }
-
-    int receiveFromPipe(Direction side, ItemStack incoming, long time) {
-        if (!canAcceptRoutedPipeItem(side, incoming)) return 0;
-        int space = Math.min(spec.capacity(), incoming.getMaxStackSize()) - cargo.getCount();
-        int accepted = Math.min(incoming.getCount(), Math.max(0, space));
-        if (accepted > 0) {
-            boolean wasEmpty = cargo.isEmpty();
-            if (wasEmpty) {
-                cargo = incoming.copy();
-                cargo.setCount(accepted);
-                onCargoEntered(side, time, true);
-            } else {
-                cargo.grow(accepted);
-                setChanged();
-                syncVisual();
-            }
-        }
-        return accepted;
+        return transit != null
+                        && !isRemoved()
+                        && level instanceof ServerLevel server
+                        && side != null
+                ? transit.insert(server, side, incoming, simulate, time)
+                : 0;
     }
 
     int pump(Direction side) {
@@ -889,7 +453,9 @@ public final class TransportNode extends TransportSaveBase
     }
 
     boolean open(Direction side) {
-        return side == null || (closed & (1 << side.ordinal())) == 0;
+        if (spec.kind() == Kind.FLUID_PIPE && !ConduitAccess.enabled(getBlockState())) return false;
+        return side == null
+                || ((closed & faceMask(side)) == 0 && (settings == null || settings.enabled(side)));
     }
 
     int fill(Direction side, FluidKey key, int offered, boolean simulate) {
@@ -917,6 +483,7 @@ public final class TransportNode extends TransportSaveBase
             if (side != null) {
                 if (recordFlow) {
                     long tick = level != null ? level.getGameTime() : 0L;
+                    lastFluidInput = tick;
                     noteFluidFaceFlow(side, FluidFlowTracker.IN, tick, accepted);
                 }
                 pendingFluidVisualSync = true;
@@ -1050,6 +617,13 @@ public final class TransportNode extends TransportSaveBase
     void dropContents(ServerLevel level) {
         if (!upgrades.isEmpty())
             net.minecraft.world.Containers.dropContents(level, worldPosition, upgrades);
+        if (transit != null && !transit.items.isEmpty()) {
+            transit.unregister(level);
+            for (var parcel : transit.items)
+                Block.popResource(level, worldPosition, parcel.stack());
+            transit.items.clear();
+            cargo = ItemStack.EMPTY;
+        }
         if (!cargo.isEmpty()) {
             Block.popResource(level, worldPosition, cargo);
             cargo = ItemStack.EMPTY;

@@ -9,6 +9,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
 final class WorkshopKinetic {
+    static final int CRANK_KU = 40;
+    static final int CRANK_CAPACITY = 3 * CRANK_KU;
     static final Map<String, Integer> ROTOR_RATINGS = WindRotorMount.ratings();
     static final List<String> ROTOR_MATERIALS = WindRotorMount.names();
 
@@ -85,11 +87,11 @@ final class WorkshopKinetic {
     }
 
     static void crank(WorkshopNode node, ServerLevel level) {
-        if (node.heat >= 120
+        if (node.heat >= CRANK_CAPACITY
                 || node.handledAt != Long.MIN_VALUE && level.getGameTime() - node.handledAt < 5) {
             return;
         }
-        node.heat = Math.min(120, node.heat + 40);
+        node.heat = Math.min(CRANK_CAPACITY, node.heat + CRANK_KU);
         node.handledAt = level.getGameTime();
         node.setChanged();
     }

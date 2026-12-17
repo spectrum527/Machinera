@@ -63,7 +63,7 @@
           "items": [
             "Works only on wet resin holes on the clicked side; tapping turns the hole dry.",
             "A dry resin hole stays on the trunk and has a 1/8 chance per random tick to ooze resin again.",
-            "Chopping the trunk destroys the tree, so leaving rubber trees standing lets you harvest resin repeatedly."
+            "Use a §<link;mhera:rubber_bark_blade#overview;Rubber Bark Blade> to open a hole in an unstripped rubber log or wood block without one."
           ]
         }
       ]

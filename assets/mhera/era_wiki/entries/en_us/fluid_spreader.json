@@ -3,7 +3,7 @@
   "category": "world_machines",
   "order": 75,
   "title": "Fluid Spreader",
-  "summary": "Dual-mode stationary chemical dispersion machine operating in Gas Mode (16 FE/t) or Atomization Mode (32 FE/t) to continuously disperse Chlorine, Sodium Hydroxide Solution, or Unstable Mana at low fluid cost.",
+  "summary": "Disperses agents such as chlorine, sodium hydroxide solution and sulfuric acid. Gas mode draws 16 FE/t and atomization draws 32 FE/t.",
   "icon": "mhera:fluid_spreader",
   "tags": [
     "fluid spreader",
@@ -94,6 +94,12 @@
               "Atomization Mode",
               "3 mB/t, 32 FE/t (133 s per full tank)",
               "4.5 physical plus 4.5 magic damage, Blindness for 3 s, and 20 durability damage per pulse to leather or fur armor; full protective suits reduce damage to 25% and block Blindness"
+            ],
+            [
+              "§<link;mhera:sulfuric_acid#overview;Sulfuric Acid>",
+              "Atomization",
+              "2 mB/t, 32 FE/t",
+              "3 physical and 3 magic damage with Blindness I for 3 seconds. Each susceptible armor piece loses 12 durability. Gold takes no wear. A full protective suit prevents all effects."
             ],
             [
               "Unstable Mana (active with Advera)",

@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> is a multi-input chemical synthesis machine for 18 built-in ambient reactions (heated reactions run in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>). Ambient recipes cover stone and lava quenching, pahoehoe superheated steam flashing, cold coolant, fertilizer slurry, organic herbicide, wet gunpowder, and mineral salt brine dissolution. It also runs ambient reactions added by Ecolera and Advera."
+          "text": "The §<item;mhera:chemical_reaction_pool> uses FE to run ambient reactions. Combine Machinera Basalt, Lava, and Blaze Powder to make §<link;mhera:pahoehoe_lava#overview;Pahoehoe Lava>, then react it with Distilled Water to produce Superheated Steam. Other recipes produce stone, Coolant, Fertilizer Slurry, Organic Herbicide, Gunpowder, and Brine. Ecolera and Advera add more reactions. Recipes that require heat run in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Recipe draw and duration",
-              "16 to 64 FE/t, 40 to 200 ticks",
+              "Built-in ambient recipes use 16 to 32 FE/t for 40 to 120 ticks",
               "0 FE/t pool draw during active Magnetic Stirring"
             ],
             [
@@ -72,6 +72,10 @@
         {
           "type": "paragraph",
           "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:sulfuric_acid#overview;sulfuric acid line> uses a heated pool for sulfur combustion and oxidation, followed by an ambient pool for absorption."
         }
       ]
     },
@@ -109,6 +113,11 @@
               "1,000 mB Coolant (120 ticks, 32 FE/t)"
             ],
             [
+              "Pahoehoe Lava synthesis",
+              "1,000 mB Lava + 1 Machinera §<item;mhera:basalt> + 1 §<item;minecraft:blaze_powder>",
+              "1,000 mB §<link;mhera:pahoehoe_lava#overview;Pahoehoe Lava> (120 ticks, 32 FE/t)"
+            ],
+            [
               "Pahoehoe superheated steam flashing",
               "400 mB Pahoehoe Lava + 400 mB Distilled Water",
               "3,600 mB Superheated Steam + 1 Obsidian + 2 Sulfur Dust (100 ticks, 32 FE/t)"
@@ -137,6 +146,16 @@
               "Bulk salt-block dissolution",
               "1,000 mB Water + 1 §<item;mhera:mineral_salt_block>",
               "1,000 mB §<item;mhera:brine> (120 ticks, 32 FE/t)"
+            ],
+            [
+              "§<link;mhera:iodine_tablet#overview;Iodide oxidation>",
+              "1 §<item;mhera:kelp_extract> + 100 mB §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> + 100 mB §<link;mhera:chlorine#overview;Chlorine>",
+              "4 §<item;mhera:iodine> (80 ticks, 32 FE/t)"
+            ],
+            [
+              "Fusion Fuel",
+              "100 mB Deuterium + 100 mB Tritium",
+              "200 mB Fusion Fuel (100 ticks, 32 FE/t)"
             ]
           ]
         }

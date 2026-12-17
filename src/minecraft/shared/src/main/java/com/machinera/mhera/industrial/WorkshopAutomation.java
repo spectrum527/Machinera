@@ -17,6 +17,7 @@ final class WorkshopAutomation {
                     ORE_WASHER,
                     CENTRIFUGE,
                     INDUCTION,
+                    ALLOY_FURNACE,
                     RECYCLER,
                     BLOCK_CUTTER,
                     CANNER,

@@ -3,7 +3,6 @@ package com.machinera.mhera.logistics;
 import com.machinera.mhera.content.TransportSpec;
 import com.machinera.mhera.content.TransportSpec.Kind;
 import com.machinera.mhera.industrial.WorkshopPlatform;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -28,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -41,14 +39,13 @@ public final class TransportPlatform {
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mhera");
 
-    private static final List<DeferredBlock<TransportBlock>> DEVICES = new ArrayList<>();
     private static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransportNode>> TYPE =
             TYPES.register(
                     "transport",
                     () ->
                             NeoTransport.type(
-                                    DEVICES.stream()
-                                            .map(DeferredBlock::get)
+                                    net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                                            .filter(TransportBlock.class::isInstance)
                                             .toArray(Block[]::new)));
     static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>>
             CELL_FLUID =
@@ -90,7 +87,6 @@ public final class TransportPlatform {
     public static void install(IEventBus bus) {
         for (var spec : TransportSpec.DEVICES.values()) {
             var block = NeoTransport.block(BLOCKS, spec);
-            DEVICES.add(block);
             ITEMS.registerSimpleBlockItem(block);
         }
         ITEMS.registerItem("wrench", properties -> new Item(properties.durability(120)));
@@ -371,16 +367,31 @@ public final class TransportPlatform {
         return NeoTransport.hasItemPort(level, pos, side);
     }
 
-    static boolean canAcceptItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
-        return NeoTransport.canAcceptItem(level, pos, side, stack);
+    static int predict(
+            ServerLevel level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            List<ItemStack> reserved) {
+        return NeoTransport.predict(level, pos, face, stack, reserved);
     }
 
     static int offerItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
         return NeoTransport.offerItem(level, pos, side, stack);
     }
 
-    static ItemStack takeItem(ServerLevel level, BlockPos pos, Direction side, int amount) {
-        return NeoTransport.takeItem(level, pos, side, amount);
+    static int slots(ServerLevel level, BlockPos pos, Direction face) {
+        return NeoTransport.slots(level, pos, face);
+    }
+
+    static ItemStack pull(
+            ServerLevel level,
+            BlockPos pos,
+            Direction face,
+            int slot,
+            int amount,
+            boolean simulate) {
+        return NeoTransport.pull(level, pos, face, slot, amount, simulate);
     }
 
     static boolean hasFluidPort(ServerLevel level, BlockPos pos, Direction side) {
@@ -422,26 +433,7 @@ public final class TransportPlatform {
     }
 
     static ItemStack extract(TransportNode node, Direction side, int requested, boolean simulate) {
-        if (!available(node)
-                || node.cargo.isEmpty()
-                || requested <= 0
-                || !node.permitsOutbound(side)) {
-            return ItemStack.EMPTY;
-        }
-        int amount = Math.min(node.cargo.getCount(), requested);
-        var stack = node.cargo.copyWithCount(amount);
-        if (!simulate) {
-            node.cargo.shrink(amount);
-            if (node.cargo.isEmpty()) {
-                node.cargo = ItemStack.EMPTY;
-                node.cargoFrom = null;
-                node.cargoTo = null;
-                node.cargoStalled = false;
-            }
-            node.pendingItemVisualSync = true;
-            node.setChanged();
-        }
-        return stack;
+        return available(node) ? node.transit.extract(side, requested, simulate) : ItemStack.EMPTY;
     }
 
     static FluidStack fluid(TransportNode node) {
@@ -460,8 +452,8 @@ public final class TransportPlatform {
             node.liquid = new FluidKey(fluid);
             node.amount = Math.min(node.spec.capacity(), fluid.getAmount());
         }
+        if (node.spec.kind() != Kind.TANK) node.closed = closed & 63;
         if (node.spec.kind() == Kind.FLUID_PIPE) {
-            node.closed = closed & 63;
             node.lv = lv & 63;
             node.mv = mv & 63 & ~node.lv;
         }

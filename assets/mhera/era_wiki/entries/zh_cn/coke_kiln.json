@@ -25,8 +25,23 @@
       "title": "概述与多方块材料清单",
       "blocks": [
         {
+          "type": "image",
+          "texture": "mhera:textures/gui/illustrations/coke_kiln_layers.png",
+          "width": 192,
+          "height": 58,
+          "caption": "从左到右依次为顶层、中层、底层的俯视图。火焰标出正面的控制器，虚线格留空。"
+        },
+        {
           "type": "paragraph",
-          "text": "§<item;mhera:coke_kiln>是由 26 个耐火结构方块围绕中心 1 格空气搭建而成的 3×3×3 干馏多方块设备，全程无需消耗 FE 电能。成型后单次干馏耗时 1,200 刻（60 秒），将原木烧制为木炭，或将原版煤炭干馏为高热值§<item;mhera:coke>，同时在底部炉篦收集副产物§<item;mhera:creosote>。"
+          "text": "顶层中央的§<item;mhera:coke_kiln_hatch>朝上，底层中央的§<item;mhera:coke_kiln_grate>朝下。控制器朝外，其余 23 格用§<item;mhera:refractory_bricks>填满。"
+        },
+        {
+          "type": "paragraph",
+          "text": "窑体成型后，右键控制器即可打开界面。未成型时，右键会提示需要检查的方块和坐标。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:coke_kiln>是中空的 3×3×3 多方块窑，无需供电。每次干馏耗时 1,200 刻（60 秒），可将煤炭制成§<item;mhera:coke>，或将原木制成木炭，同时产出杂酚油。"
         },
         {
           "type": "table",

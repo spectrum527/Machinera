@@ -1,0 +1,37 @@
+{
+  "id": "deuterium",
+  "title": "氘气",
+  "summary": "电解 40 mB 重水，得到 40 mB 氘气和 20 mB 氧气。",
+  "order": 141,
+  "category": "fluids_cells",
+  "icon": "mhera:deuterium_cell",
+  "tags": [
+    "氘气",
+    "deuterium"
+  ],
+  "item_bindings": [
+    "mhera:deuterium",
+    "mhera:deuterium_cell",
+    "mhera:deuterium_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "用途与制备",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电解 40 mB 重水，得到 40 mB 氘气和 20 mB 氧气。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在常温化学反应池中混合 100 mB 氘气和 100 mB 氚气，得到 200 mB 热核反应燃料。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:deuterium_cell>  ·  1,000 mB"
+        }
+      ]
+    }
+  ]
+}

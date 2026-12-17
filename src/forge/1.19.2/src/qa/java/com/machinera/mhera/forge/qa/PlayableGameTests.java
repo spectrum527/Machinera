@@ -193,8 +193,21 @@ public final class PlayableGameTests {
                         log.defaultBlockState(),
                         log.getStateDefinition().getProperty("resin_hole"),
                         "wet_north");
-        level.setBlockAndUpdate(pos, wet);
+        level.setBlockAndUpdate(pos, log.defaultBlockState());
         var player = player(helper, pos);
+        var blade = stack("rubber_bark_blade");
+        player.setItemInHand(InteractionHand.MAIN_HAND, blade);
+        useOn(helper, player, pos, Direction.UP, blade);
+        check(
+                helper,
+                blade.getMaxDamage() == 4 && blade.getDamageValue() == 0,
+                "End faces reject the blade");
+        useOn(helper, player, pos, Direction.NORTH, blade);
+        useOn(helper, player, pos, Direction.WEST, blade);
+        check(
+                helper,
+                level.getBlockState(pos).equals(wet) && blade.getDamageValue() == 1,
+                "Cut a single wet hole");
         var tap = stack("treetap");
         player.setItemInHand(InteractionHand.MAIN_HAND, tap);
         useOn(helper, player, pos, Direction.NORTH, tap);
@@ -211,6 +224,17 @@ public final class PlayableGameTests {
                         .mapToInt(ItemStack::getCount)
                         .sum();
         check(helper, resin >= 1 && resin <= 3, "Wet hole provided " + resin + " resin");
+        player.setItemInHand(InteractionHand.MAIN_HAND, blade);
+        useOn(helper, player, pos, Direction.NORTH, blade);
+        check(
+                helper,
+                level.getBlockState(pos).equals(dry) && blade.getDamageValue() == 1,
+                "Dry holes cannot be cut again");
+        for (int i = 0; i < 3; i++) {
+            level.setBlockAndUpdate(pos, block("rubber_wood").defaultBlockState());
+            useOn(helper, player, pos, Direction.NORTH, blade);
+        }
+        check(helper, blade.isEmpty(), "Blade broke after four successful cuts");
         helper.succeed();
     }
 

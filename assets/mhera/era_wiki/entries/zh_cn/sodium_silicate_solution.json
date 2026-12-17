@@ -1,0 +1,36 @@
+{
+  "id": "sodium_silicate_solution",
+  "category": "fluids_cells",
+  "order": 213,
+  "title": "硅酸钠溶液与强化橡胶",
+  "summary": "硅酸钠溶液可制白炭黑，用作橡胶补强剂。",
+  "icon": "mhera:sodium_silicate_solution_cell",
+  "tags": [
+    "硅酸钠溶液",
+    "白炭黑",
+    "强化橡胶"
+  ],
+  "item_bindings": [
+    "mhera:sodium_silicate_solution",
+    "mhera:sodium_silicate_solution_bucket",
+    "mhera:sodium_silicate_solution_cell",
+    "mhera:precipitated_silica",
+    "mhera:reinforced_rubber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取与用途",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "低热处理 4 份二氧化硅粉和 250 mB 氢氧化钠溶液，得到 500 mB 硅酸钠溶液。每 1,000 mB 硅酸钠溶液与 200 mB §<link;mhera:sulfuric_acid#overview;硫酸>在常温反应，产出 8 份白炭黑和 1 份硫酸钠粉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "将 1 份白炭黑与 4 份橡胶送入加热化学反应池，低热制得 8 份强化橡胶。每份可包覆一根裸铜导线或裸锡导线。"
+        }
+      ]
+    }
+  ]
+}

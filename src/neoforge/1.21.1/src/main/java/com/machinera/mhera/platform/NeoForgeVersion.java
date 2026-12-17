@@ -38,6 +38,14 @@ import net.neoforged.neoforge.network.registration.HandlerThread;
 public final class NeoForgeVersion {
     private NeoForgeVersion() {}
 
+    /** Adds an old registry key for content whose namespace changed. */
+    public static void addAlias(
+            net.neoforged.neoforge.registries.DeferredRegister<?> registry,
+            String oldId,
+            String newId) {
+        registry.addAlias(ResourceLocation.parse(oldId), ResourceLocation.parse(newId));
+    }
+
     /** Looks up a stack's smelting fuel value using this game's active fuel API. */
     public static int furnaceBurnTime(ItemStack stack, Level level) {
         return stack.getBurnTime(RecipeType.SMELTING);

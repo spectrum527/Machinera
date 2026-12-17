@@ -30,6 +30,10 @@
           "text": "在工作台将 3 份§<item;mhera:copper_dust>与 1 份§<item;mhera:tin_dust>无序混合，可产出 4 份§<item;mhera:bronze_dust>，烧炼后即可得到§<item;mhera:bronze_ingot>。青铜常用于制作扳手与青铜储罐，也用于物品和流体管道以及§<item;mhera:mixed_metal_ingot>的中间金属层。"
         },
         {
+          "type": "paragraph",
+          "text": "也可以把 3 份铜和 1 份锡放入§<link;mhera:alloy_furnace#overview;合金炉>，直接烧出 4 枚青铜锭。铜和锡均可使用锭或粉。"
+        },
+        {
           "type": "table",
           "headers": [
             "型材",

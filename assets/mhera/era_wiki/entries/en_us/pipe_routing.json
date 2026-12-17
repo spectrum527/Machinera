@@ -1,0 +1,76 @@
+{
+  "id": "pipe_routing",
+  "category": "pipes_attachments",
+  "order": 45,
+  "title": "Sorting and diversion",
+  "summary": "Assign colors to shipments, reserve an overflow route or switch branches with redstone.",
+  "icon": "mhera:item_sorter_medium",
+  "tags": [
+    "logistics",
+    "pipe",
+    "filter",
+    "dye",
+    "redstone"
+  ],
+  "item_bindings": [
+    "mhera:restrictive_item_pipe_tiny",
+    "mhera:restrictive_item_pipe_small",
+    "mhera:restrictive_item_pipe_medium",
+    "mhera:restrictive_item_pipe_large",
+    "mhera:diversion_item_pipe_tiny",
+    "mhera:diversion_item_pipe_small",
+    "mhera:diversion_item_pipe_medium",
+    "mhera:diversion_item_pipe_large",
+    "mhera:item_sorter_tiny",
+    "mhera:item_sorter_small",
+    "mhera:item_sorter_medium",
+    "mhera:item_sorter_large"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Channels and the pipe sorter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place the sorter at the inlet. Fit an extraction nozzle or let a machine push items into it. Right-click with an empty hand to open the panel. Left-click a slot with an item to copy it, or right-click to clear it. Click the swatch below a slot in either direction to change its color. Rules match from left to right. Rename a sample to #c:ingots/tin to match that tag. Unmatched items can stay at the source or take the sorter’s own color."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:item_sorter_medium",
+          "title": "Medium recipe"
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "title": "Restrictive item pipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use dye on a pipe to color it and a wet sponge to clear it. Items can travel through uncolored pipes and matching colored pipes. Routes crossing fewer yellow-marked restrictive pipes take priority. Put one before an overflow chest to fill it when normal outlets are full."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:restrictive_item_pipe_medium",
+          "title": "Medium recipe"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "title": "Redstone diversion pipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Right-click an arm or face with an empty hand to cycle between always open, open when powered and open when unpowered. Set two branches to opposite conditions and switch between them with a lever. All three devices come in four sizes and run at steel pipe speed."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:diversion_item_pipe_medium",
+          "title": "Medium recipe"
+        }
+      ]
+    }
+  ]
+}

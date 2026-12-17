@@ -7,12 +7,16 @@ import com.machinera.mhera.worldtest.WorldChecks;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Properties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -22,6 +26,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
@@ -225,7 +231,8 @@ public final class NativeGameplayFixture {
             if ("worldProgram".equals(phase)
                     || "worldDetails".equals(phase)
                     || "read".equals(phase)) server.tickRateManager().setTickRate(200F);
-            else if ("cableShock".equals(phase)
+            else if ("fluidContact".equals(phase)
+                    || "cableShock".equals(phase)
                     || "heldFluidCell".equals(phase)
                     || "windWrite".equals(phase)
                     || "windRead".equals(phase)) server.tickRateManager().setTickRate(20F);
@@ -305,7 +312,7 @@ public final class NativeGameplayFixture {
                 CraftingInput.of(
                         2,
                         1,
-                        java.util.List.of(
+                        List.of(
                                 new ItemStack(Items.IRON_INGOT),
                                 new ItemStack(item("forge_hammer"))));
         var crafting =
@@ -330,26 +337,106 @@ public final class NativeGameplayFixture {
 
     private void resin(ServerLevel level, FakePlayer player) {
         var log = block("rubber_log");
-        var wet =
-                log.getStateDefinition().getPossibleStates().stream()
-                        .filter(state -> state.toString().contains("axis=y,resin_hole=wet_north"))
-                        .findFirst()
-                        .orElseThrow();
-        level.setBlockAndUpdate(RUBBER, wet);
-        var tap = new ItemStack(item("treetap"));
-        player.setItemInHand(InteractionHand.MAIN_HAND, tap);
+        var blade =
+                NativeArmorCheckAccess.craft(
+                        level,
+                        CraftingInput.of(
+                                2,
+                                2,
+                                List.of(
+                                        ItemStack.EMPTY,
+                                        new ItemStack(item("iron_plate")),
+                                        new ItemStack(Items.STICK),
+                                        ItemStack.EMPTY)));
+        check(
+                "rubber-blade-recipe",
+                blade.is(item("rubber_bark_blade")) && blade.getMaxDamage() == 4);
         player.setPos(RUBBER.getX() + 0.5, RUBBER.getY(), RUBBER.getZ() - 1.5);
-        var hit =
-                new BlockHitResult(
-                        Vec3.atCenterOf(RUBBER).add(0, 0, -0.5), Direction.NORTH, RUBBER, false);
+        for (var invalid :
+                List.of(
+                        Blocks.OAK_LOG,
+                        block("stripped_rubber_log"),
+                        block("stripped_rubber_wood"))) {
+            level.setBlockAndUpdate(RUBBER, invalid.defaultBlockState());
+            check(
+                    "rubber-blade-rejects-" + BuiltInRegistries.BLOCK.getKey(invalid).getPath(),
+                    !useOnRubber(level, player, blade, Direction.NORTH)
+                            && level.getBlockState(RUBBER).is(invalid));
+        }
+        level.setBlockAndUpdate(RUBBER, log.defaultBlockState());
+        check(
+                "rubber-blade-rejects-ends",
+                !useOnRubber(level, player, blade, Direction.UP)
+                        && !useOnRubber(level, player, blade, Direction.DOWN)
+                        && blade.getDamageValue() == 0);
+        check(
+                "rubber-blade-cut",
+                useOnRubber(level, player, blade, Direction.NORTH) && blade.getDamageValue() == 1);
+        var wet = level.getBlockState(RUBBER);
+        check(
+                "rubber-blade-single-hole",
+                wet.toString().contains("resin_hole=wet_north")
+                        && !useOnRubber(level, player, blade, Direction.WEST)
+                        && level.getBlockState(RUBBER).equals(wet)
+                        && blade.getDamageValue() == 1);
+        var tap = new ItemStack(item("treetap"));
         check(
                 "resin-harvest",
-                player.gameMode
-                                .useItemOn(player, level, tap, InteractionHand.MAIN_HAND, hit)
-                                .consumesAction()
+                useOnRubber(level, player, tap, Direction.NORTH)
                         && tap.getDamageValue() == 1
                         && level.getBlockState(RUBBER).toString().contains("resin_hole=dry_north")
                         && player.getInventory().contains(new ItemStack(item("resin"))));
+        check(
+                "rubber-blade-no-refill",
+                !useOnRubber(level, player, blade, Direction.NORTH) && blade.getDamageValue() == 1);
+        var random = RandomSource.create(1234);
+        for (int i = 0; i < 128 && level.getBlockState(RUBBER).isRandomlyTicking(); i++) {
+            level.getBlockState(RUBBER).randomTick(level, RUBBER, random);
+        }
+        check("rubber-blade-regeneration", level.getBlockState(RUBBER).equals(wet));
+        var wood =
+                block("rubber_wood")
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+        for (var face : List.of(Direction.EAST, Direction.SOUTH, Direction.WEST)) {
+            level.setBlockAndUpdate(RUBBER, wood);
+            check(
+                    "rubber-blade-wood-" + face,
+                    useOnRubber(level, player, blade, face)
+                            && level.getBlockState(RUBBER).getValue(BlockStateProperties.AXIS)
+                                    == Direction.Axis.X
+                            && level.getBlockState(RUBBER)
+                                    .toString()
+                                    .contains("resin_hole=wet_" + face.getName()));
+        }
+        check("rubber-blade-breaks-on-fourth", blade.isEmpty());
+    }
+
+    private static boolean useOnRubber(
+            ServerLevel level, FakePlayer player, ItemStack stack, Direction face) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        var hit = new BlockHitResult(Vec3.atCenterOf(RUBBER), face, RUBBER, false);
+        return player.gameMode
+                .useItemOn(player, level, stack, InteractionHand.MAIN_HAND, hit)
+                .consumesAction();
+    }
+
+    // Sample ground-level trunks in the unmodified overworld of the fixture seed 20261120.
+    private boolean hasRubberTree(ServerLevel level, int cx, int cz, ResourceKey<Biome> biome) {
+        var log = block("rubber_log");
+        for (int x = cx - 2; x < cx + 2; x++) {
+            for (int z = cz - 2; z < cz + 2; z++) {
+                var chunk = level.getChunk(x, z);
+                for (var pos :
+                        BlockPos.betweenClosed(x * 16, 60, z * 16, x * 16 + 15, 150, z * 16 + 15)) {
+                    if (chunk.getBlockState(pos).is(log)
+                            && chunk.getBlockState(pos.below()).is(BlockTags.DIRT)
+                            && chunk.getBlockState(pos.above()).is(log)
+                            && level.getBiome(pos).is(biome)) return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void naturalResources(ServerLevel level) {
@@ -373,6 +460,9 @@ public final class NativeGameplayFixture {
             }
         }
         check("generated-tin-ore", foundTin && foundDeepslateTin);
+        check("natural-rubber-forest", hasRubberTree(level, 54, 78, Biomes.FOREST));
+        check("natural-rubber-birch", hasRubberTree(level, 66, 114, Biomes.BIRCH_FOREST));
+        check("natural-rubber-jungle", hasRubberTree(level, 126, 54, Biomes.JUNGLE));
         var pos = new BlockPos(29, 220, 30);
         level.setBlockAndUpdate(pos.below(), Blocks.DIRT.defaultBlockState());
         var sapling = (SaplingBlock) block("rubber_sapling");
@@ -481,7 +571,8 @@ public final class NativeGameplayFixture {
                         case "fluidContact" -> {
                             var level = server.overworld();
                             var origin = new BlockPos(18, 104, 18);
-                            if (!level.isPositionEntityTicking(origin)) yield false;
+                            // The entity ticket can become live before the new block tickers run.
+                            if (ticks < 40 || !level.isPositionEntityTicking(origin)) yield false;
                             if (fluidWorld == null) {
                                 fluidWorld =
                                         new FluidWorldChecks(
@@ -504,11 +595,39 @@ public final class NativeGameplayFixture {
                                         NativeGameplayFixture::item,
                                         NativeTransferAccess::itemFluidVolume,
                                         ModList.get().isLoaded("ecera"));
+                                if (ModList.get().isLoaded("ecera"))
+                                    PipeNetworkChecks.ecolera(level, this::check, false);
+                                fluidWorld.verifyGold(NativeArmorCheckAccess.player(level));
+                                var sprayer =
+                                        NativeTransferAccess.filledCell(
+                                                new ItemStack(item("chemical_sprayer")),
+                                                com.machinera.mhera.industrial.WorkshopPlatform
+                                                        .fluid("mhera:sulfuric_acid", 4000));
+                                var operator = FakePlayerFactory.getMinecraft(level);
+                                operator.setItemInHand(InteractionHand.MAIN_HAND, sprayer);
+                                operator.setPos(
+                                        origin.getX() + 0.5,
+                                        origin.getY() + 18,
+                                        origin.getZ() + 0.5);
+                                operator.setXRot(-90);
+                                com.machinera.mhera.equipment.PortableSprayLogic
+                                        .tickChemicalSprayer(
+                                                level,
+                                                operator,
+                                                sprayer,
+                                                com.machinera.mhera.equipment.PortableSprayLogic
+                                                        .USE_DURATION_TICKS);
+                                check(
+                                        "acid-spray-10mb",
+                                        NativeTransferAccess.itemFluidVolume(sprayer) == 3990);
+                                operator.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                                 fluidWorldAt = ticks;
                             }
                             if (ticks == fluidWorldAt + 5) fluidWorld.firstPulse();
                             if (ticks < fluidWorldAt + 17) yield false;
                             fluidWorld.verify();
+                            if (ModList.get().isLoaded("ecera"))
+                                PipeNetworkChecks.ecolera(level, this::check, true);
                             yield true;
                         }
                         case "heldFluidCell" -> {

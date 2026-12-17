@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 public final class MheraEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
+        registry.addGenericExclusionArea(new DeviceEmiAreas());
         // EMI reconstructs this registry on reload. Evaluate the live tag snapshot in the filter.
         registry.removeEmiStacks(
                 stack ->

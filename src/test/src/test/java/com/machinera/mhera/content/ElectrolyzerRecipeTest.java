@@ -21,7 +21,7 @@ class ElectrolyzerRecipeTest {
     @Test
     void builtinWaterAndBrineElectrolysisMaintainStrictStoichiometricRatios() {
         var all = ThermalProcessRegistry.allElectrolyzerRecipes();
-        assertEquals(3, all.size(), "Expected exactly 3 built-in electrolyzer recipes");
+        assertEquals(5, all.size(), "Expected exactly 5 built-in electrolyzer recipes");
 
         // Water electrolysis: 40 water -> 40 H2 + 20 O2 (strict 2:1)
         var water = ThermalProcessRegistry.findElectrolyzer("minecraft:water", tag -> false);
@@ -245,8 +245,29 @@ class ElectrolyzerRecipeTest {
     }
 
     @Test
+    void ethanolIsABuiltInFuelWithOnlyOneCanonicalIdentity() {
+        var ethanol =
+                IndustrialFluid.ALL.stream()
+                        .filter(f -> f.path().equals("ethanol"))
+                        .findFirst()
+                        .orElseThrow();
+        assertFalse(ethanol.isGas());
+        assertEquals(790, ethanol.density());
+        assertEquals(900, ethanol.viscosity());
+        var fuel = FluidFuelRegistry.findSemifluid("mhera:ethanol", t -> false);
+        assertNotNull(fuel);
+        assertEquals(1, fuel.mbPerTick());
+        assertEquals(96, fuel.euPerTick());
+        assertEquals(96_000, fuel.euPerMb() * CellFamily.CAPACITY);
+        assertNull(FluidFuelRegistry.findSemifluid("cvera:ethanol", t -> false));
+        assertEquals("mhera:ethanol", IndustrialFluid.savedId("cvera:ethanol"));
+        assertEquals("mhera:ethanol", IndustrialFluid.savedId("mhera:ethanol"));
+        assertEquals("other:ethanol", IndustrialFluid.savedId("other:ethanol"));
+    }
+
+    @Test
     void chlorAlkaliCellsAndEquipmentAreRegisteredInCommonCatalogs() {
-        assertEquals(23, IndustrialFluid.ALL.size());
+        assertEquals(34, IndustrialFluid.ALL.size());
         for (String fluid :
                 new String[] {
                     "brine",
@@ -255,7 +276,8 @@ class ElectrolyzerRecipeTest {
                     "sodium_chloride_solution",
                     "sodium_chlorate_solution",
                     "organic_herbicide",
-                    "fertilizer_slurry"
+                    "fertilizer_slurry",
+                    "ethanol"
                 }) {
             String cell = fluid + "_cell";
             String bucket = fluid + "_bucket";

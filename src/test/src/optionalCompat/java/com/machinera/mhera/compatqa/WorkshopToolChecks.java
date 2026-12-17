@@ -63,7 +63,7 @@ final class WorkshopToolChecks {
                 "Waterlogging: all 17 cable items preserve a water source on placement, handle bucket pickup/refill, keep their arms and release the water on removal.");
         kiln(world, player);
         report.add(
-                "Coke kiln: only the controller opens, incomplete shells pause, coal gives 500 mB and logs 250 mB at 1200 steps; the controller draws from the grate's one real tank.");
+                "Coke kiln: only a complete kiln opens, breaking a brick invalidates the menu and pauses work, coal gives 500 mB and logs 250 mB at 1200 steps; the controller draws from the grate's one real tank.");
         player.setPos(6.5, 127, 6.5);
         world.setBlockAndUpdate(new BlockPos(6, 126, 6), Blocks.STONE.defaultBlockState());
         for (var tool :
@@ -193,10 +193,8 @@ final class WorkshopToolChecks {
         }
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private static void kiln(ServerLevel level, ServerPlayer player) {
-        var center = new BlockPos(8, 112, 8);
-        var front = center.north();
+    static void buildKiln(ServerLevel level, BlockPos front) {
+        var center = front.south();
         var hatch = center.above();
         var grate = center.below();
         var brick = CompatHost.block("refractory_bricks").defaultBlockState();
@@ -207,6 +205,17 @@ final class WorkshopToolChecks {
         level.setBlockAndUpdate(front, CompatHost.block("coke_kiln").defaultBlockState());
         level.setBlockAndUpdate(hatch, CompatHost.block("coke_kiln_hatch").defaultBlockState());
         level.setBlockAndUpdate(grate, CompatHost.block("coke_kiln_grate").defaultBlockState());
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void kiln(ServerLevel level, ServerPlayer player) {
+        var center = new BlockPos(8, 112, 8);
+        var front = center.north();
+        var hatch = center.above();
+        var grate = center.below();
+        var brick = CompatHost.block("refractory_bricks").defaultBlockState();
+        player.setPos(front.getX() + .5, front.getY(), front.getZ() - 1.5);
+        buildKiln(level, front);
         var node = (WorkshopNode) level.getBlockEntity(front);
         var state = level.getBlockState(front);
         BlockEntityTicker ticker =
@@ -218,7 +227,7 @@ final class WorkshopToolChecks {
                 formed != null && Boolean.TRUE.equals(level.getBlockState(front).getValue(formed)),
                 "formed coke kiln");
         var menu = (WorkshopMenu) node.createMenu(19, player.getInventory(), player);
-        require(menu != null, "controller owns menu");
+        require(menu != null && menu.stillValid(player), "formed controller owns menu");
         for (var port : List.of(hatch, grate)) {
             require(
                     ((WorkshopNode) level.getBlockEntity(port))
@@ -227,15 +236,39 @@ final class WorkshopToolChecks {
                     "no auxiliary menu " + port);
         }
         var missing = center.east().above();
-        level.setBlockAndUpdate(missing, Blocks.AIR.defaultBlockState());
         menu.getSlot(0).set(new ItemStack(Items.COAL, 2));
+        level.setBlockAndUpdate(missing, Blocks.AIR.defaultBlockState());
+        require(
+                !menu.stillValid(player)
+                        && node.createMenu(21, player.getInventory(), player) == null,
+                "breaking a brick invalidates both menus before the next controller tick");
+        var previous = player.containerMenu;
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        player.gameMode.useItemOn(
+                player,
+                level,
+                player.getMainHandItem(),
+                InteractionHand.MAIN_HAND,
+                hitFace(front, Direction.NORTH));
+        require(player.containerMenu == previous, "unformed controller rejects direct interaction");
         step.run();
         require(
                 Boolean.FALSE.equals(level.getBlockState(front).getValue(formed))
                         && menu.getSlot(0).getItem().getCount() == 2,
                 "incomplete kiln retains input");
         level.setBlockAndUpdate(missing, brick);
+        level.setBlockAndUpdate(center, brick);
+        require(
+                node.createMenu(22, player.getInventory(), player) == null,
+                "blocked central cavity");
+        level.setBlockAndUpdate(center, Blocks.AIR.defaultBlockState());
+        var top = level.getBlockState(hatch);
+        level.setBlockAndUpdate(hatch, top.setValue(BlockStateProperties.FACING, Direction.DOWN));
+        require(node.createMenu(23, player.getInventory(), player) == null, "inverted kiln hatch");
+        level.setBlockAndUpdate(hatch, top);
         for (int i = 0; i < 1199; i++) step.run();
+        menu = (WorkshopMenu) node.createMenu(24, player.getInventory(), player);
+        require(menu != null && menu.stillValid(player), "repaired kiln reopens");
         require(
                 menu.getSlot(9).getItem().isEmpty() && menu.tank(1).amount() == 0,
                 "kiln does not finish early");

@@ -36,7 +36,7 @@ public final class BoxPlatform {
                     BLOCKS.registerBlock(
                             k.path,
                             p ->
-                                    new BoxBlock(
+                                    BoxBlock.create(
                                             p.strength(2.0F, 5.0F)
                                                     .sound(
                                                             k == BoxKind.WOODEN_STORAGE_BOX

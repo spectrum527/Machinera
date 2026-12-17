@@ -11,7 +11,7 @@ public interface FeBuffer {
     /** Total input limit per tick, across all sides. */
     long maxReceive();
 
-    /** Total output limit per tick, including charging slots. */
+    /** Output limit per tick for external faces and ordinary charging slots. */
     long maxExtract();
 
     /** Accepts at most the offered FE and returns the accepted count. */

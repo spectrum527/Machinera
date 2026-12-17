@@ -94,16 +94,13 @@
             [
               "Scrap Box",
               "5,400,000 FE"
-            ],
-            [
-              "Ambrosium Shard Dust (Advera)",
-              "180,000 FE"
-            ],
-            [
-              "Sunnarium (Ecolera)",
-              "800,000 FE"
             ]
           ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:uu_matter",
+          "title": "Available amplifier items"
         }
       ]
     }

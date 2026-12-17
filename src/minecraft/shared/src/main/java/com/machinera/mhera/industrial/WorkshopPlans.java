@@ -102,6 +102,9 @@ final class WorkshopPlans {
         if (kind == WorkshopKind.BLAST_FURNACE) {
             return blastFurnace(node);
         }
+        if (kind == WorkshopKind.ALLOY_FURNACE) {
+            return AlloyFurnace.plan(node.inventory);
+        }
         if (kind == WorkshopKind.CANNER && node.mode == 3) {
             return cannerEnrich(node);
         }
@@ -378,14 +381,14 @@ final class WorkshopPlans {
     }
 
     private static Job parsed(WorkshopNode node, Recipe recipe) {
-        var kind = node.kind;
         if (recipe.value("hardness") > node.bladeHardness()) {
             return null;
         }
         var inputs = inputs(node, recipe, 0);
-        if (inputs == null) {
-            return null;
-        }
+        return inputs == null ? null : job(node.kind, recipe, inputs);
+    }
+
+    static Job job(WorkshopKind kind, Recipe recipe, List<Input> inputs) {
         Liquid requested =
                 kind == WorkshopKind.ORE_WASHER
                         ? new Liquid("minecraft:water", recipe.value("amount"))
@@ -542,6 +545,7 @@ final class WorkshopPlans {
         return switch (node.kind) {
             case INDUCTION -> !WorkshopPlatform.smelt(level, item).isEmpty();
             case PUMP,
+                    ALLOY_FURNACE,
                     FLUID_BOTTLER,
                     FLUID_SPREADER,
                     ELECTROLYZER,

@@ -7,6 +7,7 @@ import static com.machinera.mhera.forge.qa.PlayableGameTests.player;
 import static com.machinera.mhera.forge.qa.PlayableGameTests.stack;
 import static com.machinera.mhera.forge.qa.PlayableGameTests.useOn;
 
+import com.machinera.mhera.logistics.TransportBlock;
 import com.machinera.mhera.logistics.TransportNode;
 import com.machinera.mhera.wrenchtest.WrenchHits;
 import net.minecraft.core.BlockPos;
@@ -59,16 +60,13 @@ public final class LogisticsGameTests {
         var player = player(helper, pos);
         place(helper, player, pos, stack("steel_item_pipe_small"));
         var level = helper.getLevel();
-        level.setBlockAndUpdate(
-                pos,
-                level.getBlockState(pos).setValue(BlockStateProperties.FACING, Direction.NORTH));
-        interact(helper, player, pos, Direction.EAST, stack("wrench"));
-
         var entity = machine(helper, pos);
         check(
                 helper,
-                entity.getBlockState().getValue(BlockStateProperties.FACING) == Direction.EAST,
-                "Wrench changed the item outlet to the clicked face");
+                !entity.getBlockState().hasProperty(BlockStateProperties.FACING),
+                "Unoriented item pipe");
+        level.setBlockAndUpdate(pos.east(), Blocks.BARREL.defaultBlockState());
+        interact(helper, player, pos, Direction.EAST, stack("pipe_injection_nozzle"));
         var west =
                 entity.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.WEST)
                         .orElseThrow(() -> new AssertionError("Missing input handler"));
@@ -95,11 +93,11 @@ public final class LogisticsGameTests {
                 helper,
                 west.extractItem(0, 4, true).isEmpty(),
                 "Input face rejected reverse extraction");
-        var extracted = east.extractItem(0, 3, false);
         check(
                 helper,
-                extracted.getCount() == 3 && extracted.getTag().getInt("mhera_qa_marker") == 9,
-                "Partial extraction conserved tagged diamonds");
+                east.extractItem(0, 3, false).isEmpty()
+                        && west.getStackInSlot(0).getTag().getInt("mhera_qa_marker") == 9,
+                "An in-flight stack cannot be intercepted before its travel time elapses");
         helper.getLevel().destroyBlock(pos, true, player);
         int dropped =
                 helper
@@ -112,8 +110,8 @@ public final class LogisticsGameTests {
                         .sum();
         check(
                 helper,
-                dropped == 1 && west.getStackInSlot(0).isEmpty(),
-                "Actual destruction released only the one remaining diamond");
+                dropped == 4 && west.getStackInSlot(0).isEmpty(),
+                "Actual destruction released the four tagged diamonds once");
         helper.succeed();
     }
 
@@ -359,11 +357,9 @@ public final class LogisticsGameTests {
         helper.succeed();
     }
 
-    /**
-     * Verifies multi-segment BFS item pipe routing, extraction nozzle OUT flip, and sink isolation.
-     */
+    /** Verifies multi-segment item routing and closed side isolation. */
     @GameTest(template = "smoke", timeoutTicks = 40)
-    public static void itemPipeBfsRoutingAndExtractionNozzleFlip(GameTestHelper helper) {
+    public static void itemPipeRoutingAndClosedFace(GameTestHelper helper) {
         var level = helper.getLevel();
         var origin = helper.absolutePos(new BlockPos(1, 2, 1));
         var player = player(helper, origin);
@@ -380,27 +376,16 @@ public final class LogisticsGameTests {
         var pipeBlock =
                 ForgeRegistries.BLOCKS.getValue(
                         ResourceLocation.fromNamespaceAndPath("mhera", "bronze_item_pipe_small"));
-        level.setBlockAndUpdate(
-                pipe1,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.WEST));
-        level.setBlockAndUpdate(
-                pipe2,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.SOUTH));
-        level.setBlockAndUpdate(
-                pipe3,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        level.setBlockAndUpdate(pipe1, pipeBlock.defaultBlockState());
+        level.setBlockAndUpdate(pipe2, pipeBlock.defaultBlockState());
+        level.setBlockAndUpdate(pipe3, pipeBlock.defaultBlockState());
 
+        interact(helper, player, pipe2, Direction.NORTH, stack("wrench"));
         interact(helper, player, pipe1, Direction.WEST, stack("pipe_extraction_nozzle"));
         check(
                 helper,
-                level.getBlockState(pipe1).getValue(BlockStateProperties.FACING) == Direction.EAST,
-                "Installing an extraction nozzle onto OUT auto-flipped OUT toward the linked pipe");
+                TransportBlock.connected(level.getBlockState(pipe1), Direction.EAST),
+                "Extraction leaves the adjacent pipe connected");
 
         var sourceChest =
                 (net.minecraft.world.level.block.entity.ChestBlockEntity)
@@ -416,7 +401,7 @@ public final class LogisticsGameTests {
                             (net.minecraft.world.level.block.entity.ChestBlockEntity)
                                     level.getBlockEntity(isolatedPos);
                     if (!sideChest.getItem(0).isEmpty()) {
-                        helper.fail("Non-OUT adjacent chest received leaked items");
+                        helper.fail("Closed adjacent chest received leaked items");
                     }
                     if (destChest.getItem(0).getCount() == 8 && sourceChest.getItem(0).isEmpty()) {
                         helper.succeed();
@@ -425,8 +410,8 @@ public final class LogisticsGameTests {
     }
 
     /**
-     * Verifies a single-segment item pipe with an extraction nozzle redirects air-facing OUT and
-     * delivers without stalling across straight, 90-degree bend, and late-placed target layouts.
+     * Verifies a single-segment item pipe with an extraction nozzle delivers without stalling
+     * across straight, 90-degree bend, and late-placed target layouts.
      */
     @GameTest(template = "smoke", timeoutTicks = 60)
     public static void singleSegmentExtractionPipeDeliversWithoutStalling(GameTestHelper helper) {
@@ -439,34 +424,25 @@ public final class LogisticsGameTests {
         var straightPipe = helper.absolutePos(new BlockPos(1, 2, 1));
         level.setBlockAndUpdate(straightPipe.west(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(straightPipe.east(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                straightPipe,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(straightPipe, pipeBlock.defaultBlockState());
         interact(helper, player, straightPipe, Direction.WEST, stack("pipe_extraction_nozzle"));
         check(
                 helper,
-                level.getBlockState(straightPipe).getValue(BlockStateProperties.FACING)
-                        == Direction.EAST,
-                "Straight single-segment extraction nozzle redirected air-facing OUT to EAST");
+                TransportBlock.connected(level.getBlockState(straightPipe), Direction.EAST),
+                "Straight single-segment extraction nozzle connects to the east barrel");
         ((net.minecraft.world.Container) level.getBlockEntity(straightPipe.west()))
                 .setItem(0, new ItemStack(Items.IRON_INGOT, 6));
 
         var bendPipe = helper.absolutePos(new BlockPos(1, 2, 4));
         level.setBlockAndUpdate(bendPipe.west(), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(bendPipe.south(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                bendPipe,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.EAST));
+        level.setBlockAndUpdate(bendPipe, pipeBlock.defaultBlockState());
         interact(helper, player, bendPipe, Direction.WEST, stack("pipe_extraction_nozzle"));
         check(
                 helper,
-                level.getBlockState(bendPipe).getValue(BlockStateProperties.FACING)
-                        == Direction.SOUTH,
-                "90-degree single-segment extraction nozzle redirected OUT to SOUTH target");
+                TransportBlock.connected(level.getBlockState(bendPipe), Direction.SOUTH),
+                "90-degree single-segment extraction nozzle connects to SOUTH target");
+        interact(helper, player, bendPipe, Direction.NORTH, stack("wrench"));
         level.setBlockAndUpdate(bendPipe.north(), Blocks.BARREL.defaultBlockState());
         ((net.minecraft.world.Container) level.getBlockEntity(bendPipe.north()))
                 .setItem(0, new ItemStack(Items.GOLD_INGOT, 3));
@@ -475,11 +451,7 @@ public final class LogisticsGameTests {
 
         var latePipe = helper.absolutePos(new BlockPos(5, 2, 2));
         level.setBlockAndUpdate(latePipe.west(), Blocks.BARREL.defaultBlockState());
-        level.setBlockAndUpdate(
-                latePipe,
-                pipeBlock
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.NORTH));
+        level.setBlockAndUpdate(latePipe, pipeBlock.defaultBlockState());
         interact(helper, player, latePipe, Direction.WEST, stack("pipe_extraction_nozzle"));
         ((net.minecraft.world.Container) level.getBlockEntity(latePipe.west()))
                 .setItem(0, new ItemStack(Items.EMERALD, 4));
@@ -499,7 +471,10 @@ public final class LogisticsGameTests {
                                                 ForgeCapabilities.ITEM_HANDLER, Direction.NORTH)
                                         .map(h -> h.getStackInSlot(0))
                                         .orElse(ItemStack.EMPTY);
-                        if (cargo.getCount() == 4) {
+                        if (cargo.isEmpty()
+                                && ((Container) level.getBlockEntity(latePipe.west()))
+                                                .countItem(Items.EMERALD)
+                                        == 4) {
                             level.setBlockAndUpdate(
                                     latePipe.south(), Blocks.BARREL.defaultBlockState());
                             placedLate[0] = true;
@@ -516,8 +491,8 @@ public final class LogisticsGameTests {
                     if (straightDst.getItem(0).getCount() == 6
                             && bendDst.getItem(0).getCount() == 5
                             && lateDst.getItem(0).getCount() == 4
-                            && level.getBlockState(latePipe).getValue(BlockStateProperties.FACING)
-                                    == Direction.SOUTH) {
+                            && TransportBlock.connected(
+                                    level.getBlockState(latePipe), Direction.SOUTH)) {
                         helper.succeed();
                     }
                 });
@@ -805,7 +780,7 @@ public final class LogisticsGameTests {
 
     /**
      * Verifies auto-routing upward vertical climbs (straight up placement against overhead sink,
-     * opposing OUT, top-down opposing chain), horizontal->UP->horizontal, and DOWN->side->UP.
+     * reordered placement, top-down chain), horizontal->UP->horizontal, and DOWN->side->UP.
      */
     @GameTest(template = "smoke", batch = "pipeRouting", timeoutTicks = 120)
     public static void itemPipeVerticalUpwardAutoRouting(GameTestHelper helper) {
@@ -829,19 +804,18 @@ public final class LogisticsGameTests {
         placePipeAgainst(helper, player, pipeBlock, upDst, Direction.DOWN);
         check(
                 helper,
-                level.getBlockState(upSrc.above(3)).getValue(BlockStateProperties.FACING)
-                        == Direction.UP,
+                TransportBlock.connected(level.getBlockState(upSrc.above(3)), Direction.UP),
                 "Vertical UP pipe placed against overhead sink faces UP into the barrel");
         ((Container) level.getBlockEntity(upSrc)).setItem(0, new ItemStack(Items.DIAMOND, 12));
 
-        // 2. Straight UP where top pipe OUT points DOWN (opposing lower pipe).
+        // 2. Straight shaft placed from the source.
         var oppSrc = base.east(3);
         var oppDst = oppSrc.above(4);
         level.setBlockAndUpdate(oppSrc, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(oppDst, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, oppSrc.above(1), Direction.UP);
-        setPipe(level, pipeBlock, oppSrc.above(2), Direction.UP);
-        setPipe(level, pipeBlock, oppSrc.above(3), Direction.DOWN);
+        setPipe(level, pipeBlock, oppSrc.above(1));
+        setPipe(level, pipeBlock, oppSrc.above(2));
+        setPipe(level, pipeBlock, oppSrc.above(3));
         ((Container) level.getBlockEntity(oppSrc)).setItem(0, new ItemStack(Items.EMERALD, 12));
 
         // 3. Top-down opposing chain: P1(UP) -> P2(DOWN) -> P3(DOWN) -> overhead barrel.
@@ -849,37 +823,41 @@ public final class LogisticsGameTests {
         var topDownDst = topDownSrc.above(4);
         level.setBlockAndUpdate(topDownSrc, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(topDownDst, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, topDownSrc.above(1), Direction.UP);
-        setPipe(level, pipeBlock, topDownSrc.above(2), Direction.DOWN);
-        setPipe(level, pipeBlock, topDownSrc.above(3), Direction.DOWN);
+        setPipe(level, pipeBlock, topDownSrc.above(1));
+        setPipe(level, pipeBlock, topDownSrc.above(2));
+        setPipe(level, pipeBlock, topDownSrc.above(3));
         ((Container) level.getBlockEntity(topDownSrc))
                 .setItem(0, new ItemStack(Items.PRISMARINE_SHARD, 12));
 
-        // 4. Horizontal -> UP -> horizontal (terminal pipe OUT=UP into air, sink on EAST).
+        // 4. Horizontal run with a vertical turn and an east outlet.
         var climbSrc = base.south(4);
         var climbDst = climbSrc.east(3).above();
         level.setBlockAndUpdate(climbSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, climbSrc.east(), Direction.EAST);
-        setPipe(level, pipeBlock, climbSrc.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, climbSrc.east(2).above(), Direction.UP);
+        setPipe(level, pipeBlock, climbSrc.east());
+        setPipe(level, pipeBlock, climbSrc.east(2));
+        setPipe(level, pipeBlock, climbSrc.east(2).above());
         level.setBlockAndUpdate(climbDst, Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(climbSrc))
                 .setItem(0, new ItemStack(Items.IRON_INGOT, 16));
 
         // 5. DOWN -> side -> UP (1-block gap so the rising leg is a true terminal pipe, unrotated
-        // terminal OUT=UP into air).
+        // a free upper face).
         var dipSrc = base.offset(5, 2, 4);
         var dipDst = dipSrc.below().east(3);
         level.setBlockAndUpdate(dipSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, dipSrc.below(), Direction.DOWN);
-        setPipe(level, pipeBlock, dipSrc.below(2), Direction.DOWN);
-        setPipe(level, pipeBlock, dipSrc.below(2).east(), Direction.EAST);
-        setPipe(level, pipeBlock, dipSrc.below(2).east(2), Direction.EAST);
-        setPipe(level, pipeBlock, dipSrc.below().east(2), Direction.UP);
+        setPipe(level, pipeBlock, dipSrc.below());
+        setPipe(level, pipeBlock, dipSrc.below(2));
+        setPipe(level, pipeBlock, dipSrc.below(2).east());
+        setPipe(level, pipeBlock, dipSrc.below(2).east(2));
+        setPipe(level, pipeBlock, dipSrc.below().east(2));
         level.setBlockAndUpdate(dipDst, Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(dipSrc))
                 .setItem(0, new ItemStack(Items.COPPER_INGOT, 12));
 
+        for (var src : java.util.List.of(upSrc, oppSrc, topDownSrc))
+            interact(helper, player, src.above(), Direction.DOWN, stack("pipe_extraction_nozzle"));
+        interact(helper, player, climbSrc.east(), Direction.WEST, stack("pipe_extraction_nozzle"));
+        interact(helper, player, dipSrc.below(), Direction.UP, stack("pipe_extraction_nozzle"));
         helper.onEachTick(
                 () -> {
                     var upBox = (Container) level.getBlockEntity(upDst);
@@ -891,14 +869,12 @@ public final class LogisticsGameTests {
                             && ((Container) level.getBlockEntity(upSrc)).isEmpty()
                             && oppBox.countItem(Items.EMERALD) == 12
                             && ((Container) level.getBlockEntity(oppSrc)).isEmpty()
-                            && level.getBlockState(oppSrc.above(3))
-                                            .getValue(BlockStateProperties.FACING)
-                                    == Direction.UP
+                            && TransportBlock.connected(
+                                    level.getBlockState(oppSrc.above(3)), Direction.UP)
                             && topDownBox.countItem(Items.PRISMARINE_SHARD) == 12
                             && ((Container) level.getBlockEntity(topDownSrc)).isEmpty()
-                            && level.getBlockState(topDownSrc.above(3))
-                                            .getValue(BlockStateProperties.FACING)
-                                    == Direction.UP
+                            && TransportBlock.connected(
+                                    level.getBlockState(topDownSrc.above(3)), Direction.UP)
                             && climbBox.countItem(Items.IRON_INGOT) == 16
                             && ((Container) level.getBlockEntity(climbSrc)).isEmpty()
                             && dipBox.countItem(Items.COPPER_INGOT) == 12
@@ -918,26 +894,26 @@ public final class LogisticsGameTests {
         var pipeBlock = PlayableGameTests.block("bronze_item_pipe_small");
         var base = helper.absolutePos(new BlockPos(1, 55, 1));
 
-        // 1. Horizontal L/Z-turn (zero nozzles).
+        // 1. Horizontal L/Z-turn (ordinary outputs).
         var zSrc = base.south(2);
         var zDst = zSrc.east(3).north(2);
         level.setBlockAndUpdate(zSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, zSrc.east(), Direction.EAST);
-        setPipe(level, pipeBlock, zSrc.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, zSrc.east(2).north(), Direction.NORTH);
-        setPipe(level, pipeBlock, zSrc.east(3).north(), Direction.EAST);
+        setPipe(level, pipeBlock, zSrc.east());
+        setPipe(level, pipeBlock, zSrc.east(2));
+        setPipe(level, pipeBlock, zSrc.east(2).north());
+        setPipe(level, pipeBlock, zSrc.east(3).north());
         level.setBlockAndUpdate(zDst, Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(zSrc)).setItem(0, new ItemStack(Items.GOLD_INGOT, 12));
 
-        // 2. Horizontal U-turn (zero nozzles, 1-block gap).
+        // 2. Horizontal U-turn (ordinary outputs, 1-block gap).
         var uSrc = base.south(5);
         var uDst = uSrc.south(2);
         level.setBlockAndUpdate(uSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, uSrc.east(), Direction.EAST);
-        setPipe(level, pipeBlock, uSrc.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, uSrc.east(2).south(), Direction.SOUTH);
-        setPipe(level, pipeBlock, uSrc.east(2).south(2), Direction.SOUTH);
-        setPipe(level, pipeBlock, uSrc.east().south(2), Direction.SOUTH);
+        setPipe(level, pipeBlock, uSrc.east());
+        setPipe(level, pipeBlock, uSrc.east(2));
+        setPipe(level, pipeBlock, uSrc.east(2).south());
+        setPipe(level, pipeBlock, uSrc.east(2).south(2));
+        setPipe(level, pipeBlock, uSrc.east().south(2));
         level.setBlockAndUpdate(uDst, Blocks.BARREL.defaultBlockState());
         ((Container) level.getBlockEntity(uSrc)).setItem(0, new ItemStack(Items.QUARTZ, 12));
 
@@ -946,10 +922,10 @@ public final class LogisticsGameTests {
         var teeNorthDst = teeSrc.east(3).north();
         var teeSouthDst = teeSrc.east(3).south();
         level.setBlockAndUpdate(teeSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, teeSrc.east(), Direction.EAST);
-        setPipe(level, pipeBlock, teeSrc.east(2), Direction.EAST);
-        setPipe(level, pipeBlock, teeSrc.east(2).north(), Direction.NORTH);
-        setPipe(level, pipeBlock, teeSrc.east(2).south(), Direction.SOUTH);
+        setPipe(level, pipeBlock, teeSrc.east());
+        setPipe(level, pipeBlock, teeSrc.east(2));
+        setPipe(level, pipeBlock, teeSrc.east(2).north());
+        setPipe(level, pipeBlock, teeSrc.east(2).south());
         level.setBlockAndUpdate(teeNorthDst, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(teeSouthDst, Blocks.BARREL.defaultBlockState());
         var teeNorthBox = (Container) level.getBlockEntity(teeNorthDst);
@@ -965,9 +941,9 @@ public final class LogisticsGameTests {
         var decoyPos = decoyPipe2.north();
         var explicitDst = decoySrc.east(4);
         level.setBlockAndUpdate(decoySrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, decoySrc.east(), Direction.EAST);
-        setPipe(level, pipeBlock, decoyPipe2, Direction.EAST);
-        setPipe(level, pipeBlock, decoySrc.east(3), Direction.EAST);
+        setPipe(level, pipeBlock, decoySrc.east());
+        setPipe(level, pipeBlock, decoyPipe2);
+        setPipe(level, pipeBlock, decoySrc.east(3));
         level.setBlockAndUpdate(decoyPos, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(explicitDst, Blocks.BARREL.defaultBlockState());
         var explicitBox = (Container) level.getBlockEntity(explicitDst);
@@ -976,6 +952,18 @@ public final class LogisticsGameTests {
         }
         ((Container) level.getBlockEntity(decoySrc)).setItem(0, new ItemStack(Items.REDSTONE, 8));
 
+        var operator = player(helper, base);
+        for (var src : java.util.List.of(zSrc, uSrc, teeSrc, decoySrc))
+            interact(helper, operator, src.east(), Direction.WEST, stack("pipe_extraction_nozzle"));
+        check(
+                helper,
+                ((TransportBlock) pipeBlock)
+                        .togglePipe(
+                                level,
+                                decoyPipe2,
+                                Direction.NORTH,
+                                com.machinera.mhera.access.MachineAccess.Channel.ITEM),
+                "Isolate the north barrel");
         int[] waitTicks = {0};
         boolean[] openedExplicit = {false};
         helper.onEachTick(
@@ -989,7 +977,7 @@ public final class LogisticsGameTests {
                         if (waitTicks[0] >= 25
                                 && ((Container) level.getBlockEntity(decoySrc))
                                                 .countItem(Items.REDSTONE)
-                                        < 8) {
+                                        == 8) {
                             explicitBox.setItem(0, ItemStack.EMPTY);
                             openedExplicit[0] = true;
                         }
@@ -1018,9 +1006,9 @@ public final class LogisticsGameTests {
     }
 
     /**
-     * Verifies extraction+injection vertical/corner climb with backward OUT & continuous flow,
-     * pipe-to-pipe nozzle install rejection, extraction-only climb+corner, and NBT persistence of
-     * external_intake across simulated cold reload.
+     * Verifies extraction+injection vertical/corner climb with continuous flow, pipe-to-pipe nozzle
+     * install rejection, extraction-only climb+corner, and NBT persistence of extraction settings
+     * across a simulated reload.
      */
     @GameTest(template = "smoke", batch = "pipeRouting", timeoutTicks = 140)
     public static void itemPipeNozzleClimbContinuousFlowAndExternalIntakeReload(
@@ -1030,7 +1018,7 @@ public final class LogisticsGameTests {
         var base = helper.absolutePos(new BlockPos(1, 80, 1));
         var player = player(helper, base);
 
-        // 1. Extraction + injection across corner + UP climb + backward OUT + 24-item continuous
+        // 1. Extraction + injection across corner + UP climb + 24-item continuous
         // flow + pipe-face nozzle install rejection.
         var nozzleSrc = base;
         var nP1 = nozzleSrc.east();
@@ -1039,17 +1027,17 @@ public final class LogisticsGameTests {
         var nP4 = nP3.south();
         var nDst = nP4.east();
         level.setBlockAndUpdate(nozzleSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, nP1, Direction.WEST);
-        setPipe(level, pipeBlock, nP2, Direction.WEST);
-        setPipe(level, pipeBlock, nP3, Direction.DOWN);
-        setPipe(level, pipeBlock, nP4, Direction.NORTH);
+        setPipe(level, pipeBlock, nP1);
+        setPipe(level, pipeBlock, nP2);
+        setPipe(level, pipeBlock, nP3);
+        setPipe(level, pipeBlock, nP4);
         level.setBlockAndUpdate(nDst, Blocks.BARREL.defaultBlockState());
         interact(helper, player, nP1, Direction.WEST, stack("pipe_extraction_nozzle"));
         interact(helper, player, nP4, Direction.EAST, stack("pipe_injection_nozzle"));
         check(
                 helper,
-                level.getBlockState(nP4).getValue(BlockStateProperties.FACING) == Direction.EAST,
-                "Injection nozzle realigned backward pipe OUT toward injection face");
+                TransportBlock.connected(level.getBlockState(nP4), Direction.EAST),
+                "Injection face connects to the output");
         var rejectedPipeNozzle = stack("pipe_injection_nozzle");
         var pipeFaceResult = useOnPipeFace(helper, player, nP2, Direction.WEST, rejectedPipeNozzle);
         check(
@@ -1067,9 +1055,9 @@ public final class LogisticsGameTests {
         var eP3 = eP2.above();
         var eDst = eP3.south();
         level.setBlockAndUpdate(extSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, eP1, Direction.NORTH);
-        setPipe(level, pipeBlock, eP2, Direction.EAST);
-        setPipe(level, pipeBlock, eP3, Direction.UP);
+        setPipe(level, pipeBlock, eP1);
+        setPipe(level, pipeBlock, eP2);
+        setPipe(level, pipeBlock, eP3);
         level.setBlockAndUpdate(eDst, Blocks.BARREL.defaultBlockState());
         interact(helper, player, eP1, Direction.WEST, stack("pipe_extraction_nozzle"));
         ((Container) level.getBlockEntity(extSrc)).setItem(0, new ItemStack(Items.REDSTONE, 16));
@@ -1080,62 +1068,36 @@ public final class LogisticsGameTests {
         var cP2 = cP1.above();
         var coldDst = cP2.east();
         level.setBlockAndUpdate(coldSrc, Blocks.BARREL.defaultBlockState());
-        setPipe(level, pipeBlock, cP1, Direction.EAST);
-        setPipe(level, pipeBlock, cP2, Direction.UP);
+        setPipe(level, pipeBlock, cP1);
+        setPipe(level, pipeBlock, cP2);
         ((Container) level.getBlockEntity(coldSrc))
                 .setItem(0, new ItemStack(Items.AMETHYST_SHARD, 8));
 
-        // Stage: 0 = wait for cP1 pull, 1 = wait 5 ticks post-reload without dest, 2 = dest placed
-        int[] coldStage = {0, 0};
+        interact(helper, player, cP1, Direction.WEST, stack("pipe_extraction_nozzle"));
+        int[] coldStage = {0};
         helper.onEachTick(
                 () -> {
-                    if (coldStage[0] == 0) {
-                        var held =
-                                machine(helper, cP1)
-                                        .getCapability(
-                                                ForgeCapabilities.ITEM_HANDLER, Direction.EAST)
-                                        .map(h -> h.getStackInSlot(0))
-                                        .orElse(ItemStack.EMPTY);
-                        if (held.getCount() == 4) {
-                            CompoundTag saved = machine(helper, cP1).saveWithoutMetadata();
-                            check(
-                                    helper,
-                                    saved.contains("external_intake")
-                                            && saved.getByte("external_intake")
-                                                    == (byte) Direction.WEST.ordinal(),
-                                    "Saved item pipe NBT persisted external_intake=WEST");
-                            var reloaded = new TransportNode(cP1, level.getBlockState(cP1));
-                            reloaded.load(saved);
-                            level.setBlockEntity(reloaded);
-                            reloaded.setChanged();
-                            coldStage[0] = 1;
-                        }
-                        return;
+                    if (coldStage[0]++ == 0) {
+                        CompoundTag saved = machine(helper, cP1).saveWithoutMetadata();
+                        check(
+                                helper,
+                                saved.getInt("nozzle_extraction") == (1 << Direction.WEST.ordinal())
+                                        && !saved.contains("mhera_cargo"),
+                                "No valid outlet: nozzle retained and stock untouched");
+                        var reloaded = new TransportNode(cP1, level.getBlockState(cP1));
+                        reloaded.load(saved);
+                        level.setBlockEntity(reloaded);
+                        reloaded.setChanged();
                     }
-                    if (coldStage[0] == 1) {
-                        coldStage[1]++;
-                        if (coldStage[1] >= 5) {
-                            var retained =
-                                    machine(helper, cP1)
-                                            .getCapability(
-                                                    ForgeCapabilities.ITEM_HANDLER, Direction.EAST)
-                                            .map(h -> h.getStackInSlot(0))
-                                            .orElse(ItemStack.EMPTY);
-                            check(
-                                    helper,
-                                    retained.getCount() == 4
-                                            && ((Container) level.getBlockEntity(coldSrc))
-                                                            .countItem(Items.AMETHYST_SHARD)
-                                                    == 4
-                                            && level.getBlockState(cP1)
-                                                            .getValue(BlockStateProperties.FACING)
-                                                    == Direction.EAST,
-                                    "Reloaded corner source pipe kept cargo and OUT without"
-                                            + " dumping back into source");
-                            level.setBlockAndUpdate(coldDst, Blocks.BARREL.defaultBlockState());
-                            coldStage[0] = 2;
-                        }
-                        return;
+                    if (coldStage[0] < 6) return;
+                    if (coldStage[0] == 6) {
+                        check(
+                                helper,
+                                ((Container) level.getBlockEntity(coldSrc))
+                                                .countItem(Items.AMETHYST_SHARD)
+                                        == 8,
+                                "Source is intact while blocked");
+                        level.setBlockAndUpdate(coldDst, Blocks.BARREL.defaultBlockState());
                     }
                     var nozzleBox = (Container) level.getBlockEntity(nDst);
                     var extBox = (Container) level.getBlockEntity(eDst);
@@ -1146,8 +1108,7 @@ public final class LogisticsGameTests {
                             && ((Container) level.getBlockEntity(extSrc)).isEmpty()
                             && coldBox.countItem(Items.AMETHYST_SHARD) == 8
                             && ((Container) level.getBlockEntity(coldSrc)).isEmpty()
-                            && level.getBlockState(cP1).getValue(BlockStateProperties.FACING)
-                                    == Direction.EAST) {
+                            && TransportBlock.connected(level.getBlockState(cP1), Direction.UP)) {
                         helper.succeed();
                     }
                 });
@@ -1256,12 +1217,8 @@ public final class LogisticsGameTests {
     }
 
     private static void setPipe(
-            net.minecraft.server.level.ServerLevel level,
-            Block pipeBlock,
-            BlockPos pos,
-            Direction out) {
-        level.setBlockAndUpdate(
-                pos, pipeBlock.defaultBlockState().setValue(BlockStateProperties.FACING, out));
+            net.minecraft.server.level.ServerLevel level, Block pipeBlock, BlockPos pos) {
+        level.setBlockAndUpdate(pos, pipeBlock.defaultBlockState());
     }
 
     private static void placePipeAgainst(

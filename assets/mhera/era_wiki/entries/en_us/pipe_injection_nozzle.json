@@ -35,11 +35,11 @@
           "rows": [
             [
               "Compatible pipes",
-              "All Bronze and Steel Item Pipes and Fluid Pipes (cannot sit between two pipes of the same type)"
+              "Item or fluid pipe faces next to a machine or container"
             ],
             [
               "Multi-outlet routing",
-              "Allows one item pipe to feed multiple sides while turning off the default outlet collar push"
+              "This face is output-only. Ordinary outlets remain active and have the same priority."
             ],
             [
               "Reverse-input protection",

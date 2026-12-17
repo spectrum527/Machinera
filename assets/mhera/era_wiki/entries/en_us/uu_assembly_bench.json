@@ -61,7 +61,7 @@
     },
     {
       "id": "templates",
-      "title": "Supported templates and UU-Matter costs",
+      "title": "Selected templates and solid UU-Matter costs",
       "blocks": [
         {
           "type": "table",
@@ -110,12 +110,36 @@
               "Uranium Ore / Iridium Ore / Diamond",
               "5 / 7 / 9",
               "1 Uranium Ore / 1 Iridium Ore / 1 Diamond"
+            ],
+            [
+              "Nether Quartz / Rubber",
+              "1",
+              "8 Quartz / 16 Rubber"
+            ],
+            [
+              "Copper Cable / Insulated Copper Cable",
+              "1",
+              "12 / 8"
+            ],
+            [
+              "Bronze Ingot / Steel Ingot",
+              "1 / 3",
+              "3 Bronze / 2 Steel"
+            ],
+            [
+              "Blaze Rod / Ender Pearl",
+              "2",
+              "2 Rods / 2 Pearls"
             ]
           ]
         },
         {
           "type": "paragraph",
           "text": "Once you have a single sample for the template slot, the UU Assembly Bench takes 7 solid UU-Matter per §<item;mhera:iridium_ore> (about 1/17 of the liquid cost) and 9 per diamond, whereas the liquid §<link;mhera:replicator#overview;Replicator> spends 120 mB and 40 mB respectively."
+        },
+        {
+          "type": "paragraph",
+          "text": "Find more templates in the UU Assembly Bench category in JEI or EMI. For circuits and motors, see §<link;mhera:uu_matter#crafting;crafting with solid UU-Matter>."
         }
       ]
     }

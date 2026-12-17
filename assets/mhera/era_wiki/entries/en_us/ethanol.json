@@ -1,0 +1,39 @@
+{
+  "id": "ethanol",
+  "category": "fluids_cells",
+  "order": 205,
+  "title": "Ethanol",
+  "summary": "Liquid fuel that produces 96 FE per millibucket in a Semifluid Generator.",
+  "icon": "mhera:ethanol_cell",
+  "tags": [
+    "Ethanol",
+    "Ethanol Bucket",
+    "Ethanol Cell",
+    "Fuel"
+  ],
+  "item_bindings": [
+    "mhera:ethanol",
+    "mhera:ethanol_cell",
+    "mhera:ethanol_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Storage and power generation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In a §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>, ferment 8 sugar with 1,000 mB of water on low heat for 120 ticks to produce 160 mB of ethanol. Each batch costs 11,520 FE and yields fuel worth 15,360 FE."
+        },
+        {
+          "type": "paragraph",
+          "text": "An §<item;mhera:ethanol_cell> or §<item;mhera:ethanol_bucket> holds 1,000 mB. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> consumes 1 mB per tick for 96 FE/t. A full bucket lasts 50 seconds at full output and supplies 96,000 FE."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Cultivera installed, a Rectifier extracts ethanol from finished drinks. Each 250 mB of red wine yields 40 mB of ethanol. The same volume of sorghum spirit yields 100 mB."
+        }
+      ]
+    }
+  ]
+}

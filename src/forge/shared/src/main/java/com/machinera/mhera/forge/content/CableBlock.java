@@ -58,8 +58,8 @@ public class CableBlock extends Block
             ForgeVersion.blockTag(
                     ResourceLocation.fromNamespaceAndPath("mhera", "cable_connectable"));
     static final BooleanProperty ACTIVE = BooleanProperty.create("active");
-    private static final VoxelShape CORE = box(6, 6, 6, 10, 10, 10);
-    private static final VoxelShape[] SHAPES = buildShapes();
+    private static final VoxelShape[][] SHAPES = {buildShapes(6), buildShapes(5), buildShapes(4)};
+    private final int size;
     private final String path;
 
     @Override
@@ -67,7 +67,7 @@ public class CableBlock extends Block
         return mode != Mode.SPLITTER || state.getValue(ACTIVE);
     }
 
-    private final double rating;
+    private final long rating;
     private final Mode mode;
     private final boolean exposed;
 
@@ -86,10 +86,28 @@ public class CableBlock extends Block
     }
 
     private CableBlock(String path, Mode mode, Properties settings) {
+        this(path, mode, settings, PowerGrid.cableRating(path), 0);
+    }
+
+    /**
+     * Constructs an insulated add-on cable during block registration. The bore is 6 or 8 pixels.
+     */
+    public static CableBlock insulated(Properties settings, String path, int limit, int diameter) {
+        if (limit <= 0 || diameter != 6 && diameter != 8) throw new IllegalArgumentException();
+        return new CableBlock(path, Mode.NORMAL, settings, limit, (diameter - 4) / 2);
+    }
+
+    @Override
+    public long cableRating() {
+        return rating;
+    }
+
+    private CableBlock(String path, Mode mode, Properties settings, long limit, int size) {
         super(settings);
+        this.size = size;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
         this.path = path;
-        rating = PowerGrid.cableRating(path);
+        rating = limit;
         this.mode = mode;
         exposed = !(this instanceof Foamed) && CableShock.isBare(path);
     }
@@ -289,7 +307,7 @@ public class CableBlock extends Block
                 mask |= 1 << side.ordinal();
             }
         }
-        return SHAPES[mask];
+        return SHAPES[size][mask];
     }
 
     private static BooleanProperty arm(Direction side) {
@@ -303,15 +321,17 @@ public class CableBlock extends Block
         };
     }
 
-    private static VoxelShape[] buildShapes() {
+    private static VoxelShape[] buildShapes(int lo) {
+        int hi = 16 - lo;
+        var core = box(lo, lo, lo, hi, hi, hi);
         VoxelShape[] arms = {
-            box(6, 0, 6, 10, 6, 10), box(6, 10, 6, 10, 16, 10),
-            box(6, 6, 0, 10, 10, 6), box(6, 6, 10, 10, 10, 16),
-            box(0, 6, 6, 6, 10, 10), box(10, 6, 6, 16, 10, 10)
+            box(lo, 0, lo, hi, lo, hi), box(lo, hi, lo, hi, 16, hi),
+            box(lo, lo, 0, hi, hi, lo), box(lo, lo, hi, hi, hi, 16),
+            box(0, lo, lo, lo, hi, hi), box(hi, lo, lo, 16, hi, hi)
         };
         var shapes = new VoxelShape[64];
         for (int mask = 0; mask < shapes.length; mask++) {
-            VoxelShape shape = CORE;
+            VoxelShape shape = core;
             for (int side = 0; side < arms.length; side++) {
                 if ((mask & (1 << side)) != 0) {
                     shape = Shapes.or(shape, arms[side]);

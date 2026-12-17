@@ -67,11 +67,28 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
             MultiBufferSource buffers,
             int light,
             int overlay) {
+        if (node.settings != null && node.settings.color != 0) {
+            pose.pushPose();
+            PipeNozzleModel.trimPose(pose, node.spec.size());
+            model.trim.render(
+                    pose,
+                    buffers.getBuffer(
+                            RenderType.entityCutout(
+                                    ResourceLocation.fromNamespaceAndPath(
+                                            "minecraft",
+                                            "textures/block/"
+                                                    + PipeSettings.COLORS[node.settings.color]
+                                                    + "_concrete.png"))),
+                    light,
+                    overlay);
+            pose.popPose();
+        }
         if (node.hasNozzles()) {
             renderNozzles(node, pose, buffers, light, overlay);
         }
         if (node.spec.kind() == Kind.ITEM_PIPE && !node.cargo.isEmpty()) {
-            renderItemCargo(node, partialTick, pose, buffers, light, overlay);
+            for (var visual : node.transit.visuals)
+                renderItemCargo(node, visual, partialTick, pose, buffers, light, overlay);
         } else if (node.spec.kind() == Kind.FLUID_PIPE || node.spec.kind() == Kind.TANK) {
             renderFluidStream(node, pose, buffers, light, overlay);
         }
@@ -99,12 +116,13 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
 
     private void renderItemCargo(
             TransportNode node,
+            ItemTransit.Visual visual,
             float partialTick,
             PoseStack pose,
             MultiBufferSource buffers,
             int light,
             int overlay) {
-        PipeVisuals.itemPosition(node, partialTick, itemPos);
+        PipeVisuals.itemPosition(node, visual, partialTick, itemPos);
         float scale = PipeVisuals.itemScale(node.spec.size());
         pose.pushPose();
         pose.translate(itemPos[0], itemPos[1], itemPos[2]);
@@ -112,7 +130,7 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
         pose.scale(scale, scale, scale);
         int seed = (int) node.getBlockPos().asLong();
         itemRenderer.renderStatic(
-                node.cargo,
+                visual.stack(),
                 ItemDisplayContext.FIXED,
                 light,
                 overlay,
@@ -126,8 +144,8 @@ public final class PipeNozzleRenderer implements BlockEntityRenderer<TransportNo
     private void renderFluidStream(
             TransportNode node, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         float fill = PipeVisuals.smoothFluidFill(node);
-        if (fill <= 0.004F || node.liquid == null) return;
-        var stack = node.liquid.stack(node.amount);
+        if (fill <= 0.004F || node.visualFluid() == null) return;
+        var stack = node.visualFluid().stack(Math.max(1, node.amount));
         if (stack.isEmpty()) return;
         var fluid = stack.getFluid();
         var ext = IClientFluidTypeExtensions.of(fluid);

@@ -74,6 +74,8 @@ public final class CellItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (com.machinera.mhera.industrial.AcidTreatment.use(context))
+            return InteractionResult.SUCCESS;
         var player = context.getPlayer();
         var level = context.getLevel();
         var pos = context.getClickedPos();
@@ -124,12 +126,12 @@ public final class CellItem extends Item {
 
     static boolean hasEncodedFluid(ItemStack stack) {
         var data = stack.getTagElement(CONTENTS);
-        return data != null && !FluidStack.loadFluidStackFromNBT(data).isEmpty();
+        return data != null && !TransportPlatform.loadFluid(data).isEmpty();
     }
 
     static FluidStack contents(ItemStack stack) {
         var data = stack.getTagElement(CONTENTS);
-        var stored = data == null ? FluidStack.EMPTY : FluidStack.loadFluidStackFromNBT(data);
+        var stored = data == null ? FluidStack.EMPTY : TransportPlatform.loadFluid(data);
         if (!stored.isEmpty()) return stored;
         String path = path(stack);
         var fixed = CellFamily.fluidForNamedCell(path);

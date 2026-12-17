@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 30,
   "title": "半流质发电机",
-  "summary": "燃烧沼气（64 FE/t）或杂酚油（32 FE/t）的流体发电机。",
+  "summary": "燃烧乙醇、沼气或杂酚油的流体发电机，基础发电功率分别为 96、64 和 32 FE/t。",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
@@ -11,7 +11,9 @@
     "creosote",
     "半流质发电机",
     "沼气",
-    "杂酚油"
+    "杂酚油",
+    "ethanol",
+    "乙醇"
   ],
   "item_bindings": [
     "mhera:semifluid_generator"
@@ -23,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:semifluid_generator>使用流体燃料发电，可燃烧§<link;mhera:fermenter#overview;发酵机>产出的§<link;mhera:biogas#overview;沼气>，也可燃烧§<link;mhera:coke_kiln#overview;焦炭窑>副产的§<link;mhera:creosote#overview;杂酚油>。"
+          "text": "§<item;mhera:semifluid_generator>使用流体燃料发电，可燃烧§<link;mhera:fermenter#overview;发酵机>产出的§<link;mhera:biogas#overview;沼气>，也可燃烧§<link;mhera:coke_kiln#overview;焦炭窑>副产的§<link;mhera:creosote#overview;杂酚油>。使用§<link;mhera:ethanol#overview;乙醇>时，每桶可发出 96,000 FE。"
         },
         {
           "type": "table",
@@ -32,6 +34,10 @@
             "数值与规则"
           ],
           "rows": [
+            [
+              "乙醇发电",
+              "消耗 1 mB/t，产出 96 FE/t（1,000 mB = 96,000 FE）"
+            ],
             [
               "沼气发电",
               "消耗 1 mB/t，产出 64 FE/t（1,000 mB = 64,000 FE）"
@@ -68,8 +74,8 @@
         {
           "type": "bullets",
           "items": [
-            "内置 64,000 FE 缓存不足以容纳下一刻的发电量时，机器会自动停烧，不会空耗储罐中的沼气或杂酚油。",
-            "沼气和杂酚油可通过流体管道输入，也可用手持桶或单元直接填入，或在输入槽放入流体容器并自动取回空容器。"
+            "缓存剩余空间不足以容纳下一刻的发电量时，发电机会暂停消耗燃料。",
+            "乙醇、沼气和杂酚油可经流体管道、桶或流体单元输入。用容器槽供料时，空容器会退回返还槽。"
           ]
         }
       ]

@@ -43,8 +43,9 @@ final class WorkshopMatter {
                         : ThermalProcessRegistry.findClassicElectrolyzer(
                                 node.mode != 0, WorkshopPlatform.itemId(input));
         if (recipe == null) {
-            if (node.progress != 0) {
+            if (node.progress != 0 || node.cycleDuration != 0) {
                 node.progress = 0;
+                node.cycleDuration = 0;
                 node.setChanged();
             }
             return false;
@@ -54,6 +55,7 @@ final class WorkshopMatter {
         int delta = recipe.energyDeltaEu();
         if (node.energy + delta < 0 || node.energy + delta > node.energyCapacity()) return false;
         int duration = recipe.durationTicks() > 0 ? recipe.durationTicks() : node.kind.duration;
+        node.cycleDuration = duration;
         if (++node.progress >= duration) {
             node.energy += delta;
             node.inventory.removeItem(0, 1);

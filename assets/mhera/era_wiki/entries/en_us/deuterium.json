@@ -1,0 +1,37 @@
+{
+  "id": "deuterium",
+  "title": "Deuterium",
+  "summary": "Electrolyzing 40 mB Heavy Water yields 40 mB Deuterium and 20 mB Oxygen.",
+  "order": 141,
+  "category": "fluids_cells",
+  "icon": "mhera:deuterium_cell",
+  "tags": [
+    "Deuterium",
+    "deuterium"
+  ],
+  "item_bindings": [
+    "mhera:deuterium",
+    "mhera:deuterium_cell",
+    "mhera:deuterium_bucket"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Electrolyzing 40 mB Heavy Water yields 40 mB Deuterium and 20 mB Oxygen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Combine 100 mB Deuterium and 100 mB Tritium in a Chemical Reaction Pool at ambient temperature for 200 mB Fusion Fuel."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:deuterium_cell>  ·  1,000 mB"
+        }
+      ]
+    }
+  ]
+}

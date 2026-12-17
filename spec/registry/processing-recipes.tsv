@@ -81,7 +81,6 @@ extractor	extractor/filled_tin_can_to_tin_can	mhera:filled_tin_can	1	mhera:tin_c
 extractor	extractor/gilded_blackstone_to_gold_nugget	minecraft:gilded_blackstone	1	minecraft:gold_nugget	4
 extractor	extractor/glow_item_frame_to_item_frame	minecraft:glow_item_frame	1	minecraft:item_frame	1
 extractor	extractor/gunpowder_to_sulfur_dust	#forge:gunpowder	1	mhera:sulfur_dust	1
-extractor	extractor/hydrated_tin_dust_to_iodine	#forge:dusts/hydrated_tin	1	mhera:iodine	1
 extractor	extractor/mud_to_clay_ball	minecraft:mud	1	minecraft:clay_ball	4
 extractor	extractor/muddy_mangrove_roots_to_mud	minecraft:muddy_mangrove_roots	1	minecraft:mud	1
 extractor	extractor/nether_bricks_to_nether_brick	minecraft:nether_bricks	1	minecraft:nether_brick	4
@@ -146,7 +145,10 @@ macerator	macerator/ice_to_snowball	minecraft:ice	1	minecraft:snowball	1
 macerator	macerator/ingots_bronze_to_bronze_dust	#forge:ingots/bronze	1	mhera:bronze_dust	1
 macerator	macerator/ingots_lead_to_lead_dust	#forge:ingots/lead	1	mhera:lead_dust	1
 macerator	macerator/ingots_silver_to_silver_dust	#forge:ingots/silver	1	mhera:silver_dust	1
-macerator	macerator/ingots_steel_to_iron_dust	#forge:ingots/steel	1	mhera:iron_dust	1
+macerator	macerator/ingots_steel_to_steel_dust	#forge:ingots/steel	1	mhera:steel_dust	1
+macerator	macerator/steel_plate_to_steel_dust	mhera:steel_plate	1	mhera:steel_dust	1
+macerator	macerator/dense_steel_plate_to_steel_dust	mhera:dense_steel_plate	1	mhera:steel_dust	9
+macerator	macerator/steel_casing_to_steel_dust	mhera:steel_casing	2	mhera:steel_dust	1
 macerator	macerator/ingots_tin_to_tin_dust	#forge:ingots/tin	1	mhera:tin_dust	1
 macerator	macerator/iridium_to_iridium_shard	mhera:iridium	1	mhera:iridium_shard	9
 macerator	macerator/iron_block_to_iron_ingot	#forge:storage_blocks/iron	1	minecraft:iron_ingot	9

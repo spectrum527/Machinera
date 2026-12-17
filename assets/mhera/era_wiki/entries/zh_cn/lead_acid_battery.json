@@ -1,0 +1,36 @@
+{
+  "id": "lead_acid_battery",
+  "category": "batteries_packs",
+  "order": 41,
+  "title": "铅酸电池",
+  "summary": "容量 8,000,000 FE，充放电上限 8,192 FE/t。",
+  "icon": "mhera:lead_acid_battery",
+  "tags": [
+    "铅酸电池",
+    "电池"
+  ],
+  "item_bindings": [
+    "mhera:lead_acid_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "充放电与合成",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用 2 枚§<link;mhera:advanced_re_battery#overview;高级充电电池>、4 块§<item;mhera:lead_plate>、1 根§<item;mhera:double_insulated_gold_cable>、1 份§<item;mhera:sulfur_dust>和 1 份§<item;mhera:rubber>合成。成品初始电量为零，建议先用完原电池中的电量。"
+        },
+        {
+          "type": "paragraph",
+          "text": "铅酸电池的容量是§<link;mhera:energy_crystal#overview;能量水晶>的两倍，电能等级和充放电速率相同。空电时最多堆叠 16 枚，带电时每格只能放 1 枚。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lead_acid_battery",
+          "title": "合成配方"
+        }
+      ]
+    }
+  ]
+}

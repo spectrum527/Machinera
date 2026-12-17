@@ -17,9 +17,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -114,10 +116,17 @@ public final class SprayPlatform {
         return key.isPresent() && stack.is(key.get());
     }
 
-    static void corrodeArmorSlots(ServerLevel level, LivingEntity target, int durability) {
+    static void corrodeArmorSlots(
+            ServerLevel level, LivingEntity target, int durability, boolean acid) {
         for (var slot : ARMOR_SLOTS) {
-            PortableSprayLogic.corrodeSlotIfMatch(level, target, slot, durability);
+            PortableSprayLogic.corrodeSlotIfMatch(level, target, slot, durability, acid);
         }
+    }
+
+    static void corrodeGlove(
+            ServerLevel level, LivingEntity target, ItemStack stack, int durability) {
+        // A Curios break must not broadcast a break event for either held item.
+        stack.hurtAndBreak(durability, target, wearer -> {});
     }
 
     static void corrodeArmor(
@@ -160,6 +169,13 @@ public final class SprayPlatform {
         }
         markAttacker(target, attacker);
         return target.hurt(ForgeVersion.magicDamage(target), damage);
+    }
+
+    static float afterArmor(ServerLevel level, LivingEntity target, float damage) {
+        return CombatRules.getDamageAfterAbsorb(
+                damage,
+                target.getArmorValue(),
+                (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
     }
 
     static boolean dealPhysicalDamage(

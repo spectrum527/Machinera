@@ -347,7 +347,9 @@ public final class CompatMaterialVisibility {
         }
         for (String row : IndustrialMaterials.rows("workshop-recipes.tsv")) {
             String[] fields = row.split("\t");
-            if (!fields[1].startsWith(fields[0] + "/compat_")) continue;
+            // Only the single-input ore processors carry water/heat requirements here.
+            if (!MACHINES.contains(fields[0]) || !fields[1].startsWith(fields[0] + "/compat_"))
+                continue;
             var outputs =
                     java.util.Arrays.stream(fields[3].split(","))
                             .map(CompatMaterialVisibility::stack)

@@ -7,8 +7,10 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -124,10 +126,21 @@ public final class SprayPlatform {
         return NativeSpray.itemTagged(stack, tag);
     }
 
-    static void corrodeArmorSlots(ServerLevel level, LivingEntity target, int durability) {
+    static void corrodeArmorSlots(
+            ServerLevel level, LivingEntity target, int durability, boolean acid) {
         for (var slot : ARMOR_SLOTS) {
-            PortableSprayLogic.corrodeSlotIfMatch(level, target, slot, durability);
+            PortableSprayLogic.corrodeSlotIfMatch(level, target, slot, durability, acid);
         }
+    }
+
+    static void corrodeGlove(
+            ServerLevel level, LivingEntity target, ItemStack stack, int durability) {
+        // A Curios break must not broadcast a break event for either held item.
+        stack.hurtAndBreak(
+                durability,
+                level,
+                target instanceof net.minecraft.server.level.ServerPlayer player ? player : null,
+                item -> {});
     }
 
     static void corrodeArmor(
@@ -158,6 +171,15 @@ public final class SprayPlatform {
     static boolean dealMagicDamage(
             ServerLevel level, LivingEntity target, LivingEntity attacker, float damage) {
         return NativeSpray.dealMagicDamage(level, target, attacker, damage);
+    }
+
+    static float afterArmor(ServerLevel level, LivingEntity target, float damage) {
+        return CombatRules.getDamageAfterAbsorb(
+                target,
+                damage,
+                level.damageSources().generic(),
+                target.getArmorValue(),
+                (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
     }
 
     static boolean dealPhysicalDamage(

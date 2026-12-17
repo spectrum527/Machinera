@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "橡胶树生长在森林和丛林群系中，树冠顶部带有细长的叶尖，树干侧面会生成橙色树脂点。手持§<link;mhera:treetap#overview;木龙头>右键树脂点即可采集§<item;mhera:resin>。将其放入熔炉可按 1:1 烧制成§<item;mhera:rubber>，造出§<link;mhera:extractor#overview;提取机>后，每份黏性树脂可以提取 3 个橡胶。"
+          "text": "在森林和丛林中寻找树干灰褐、树冠高耸的§<link;mhera:rubber_sapling#overview;橡胶树>，平原上也偶尔能见到。用§<link;mhera:treetap#overview;木龙头>右击树皮斜口下方的金黄色树脂，就能采到§<item;mhera:resin>。没有树脂孔时，可用§<link;mhera:rubber_bark_blade#overview;橡胶树皮切割刀片>开孔。每份黏性树脂在熔炉中能烧成 1 个§<item;mhera:rubber>，放入§<link;mhera:extractor#overview;提取机>能得到 3 个。"
         },
         {
           "type": "bullets",

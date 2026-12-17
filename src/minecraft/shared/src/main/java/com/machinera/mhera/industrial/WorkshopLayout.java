@@ -126,7 +126,13 @@ final class WorkshopLayout {
         }
     }
 
-    record Picture(String atlas, Area area, Point uv, int textureWidth, int textureHeight) {
+    record Picture(
+            String atlas,
+            Area area,
+            Point uv,
+            int textureWidth,
+            int textureHeight,
+            int kineticFrames) {
         static Picture read(JsonObject element) {
             String atlas = element.get("atlas").getAsString();
             var area = Area.read(element);
@@ -137,7 +143,8 @@ final class WorkshopLayout {
                     area,
                     uv,
                     size == null ? 256 : number(size, 0),
-                    size == null ? 256 : number(size, 1));
+                    size == null ? 256 : number(size, 1),
+                    element.has("kineticFrames") ? element.get("kineticFrames").getAsInt() : 0);
         }
     }
 
@@ -145,6 +152,7 @@ final class WorkshopLayout {
         PROGRESS,
         ENERGY,
         HEAT,
+        BOILER_SCALE,
         HEAT_OUTPUT,
         HEATER_RESISTANCE,
         INLET,
@@ -154,6 +162,12 @@ final class WorkshopLayout {
         KINETIC,
         KINETIC_AVAILABLE,
         KINETIC_INPUT,
+        KINETIC_GENERATION,
+        KINETIC_OUTPUT,
+        CRANK_STORED,
+        CRANK_YIELD,
+        ROTOR_LIFE,
+        STIRLING_CYCLE,
         MODE,
         PATTERN,
         RECIPE;
@@ -202,12 +216,13 @@ final class WorkshopLayout {
         }
     }
 
-    record Label(Readout value, Area area, boolean light) {
+    record Label(Readout value, Area area, boolean light, boolean centered) {
         static Label read(JsonObject row) {
             return new Label(
                     Readout.read(row.get("text").getAsString()),
                     Area.read(row),
-                    !row.has("light") || row.get("light").getAsBoolean());
+                    !row.has("light") || row.get("light").getAsBoolean(),
+                    row.has("centered") && row.get("centered").getAsBoolean());
         }
     }
 

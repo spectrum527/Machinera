@@ -10,10 +10,12 @@ enum MachineKind {
     CESU("cesu", SlotRole.CHARGE, SlotRole.DISCHARGE),
     MFE("mfe", SlotRole.CHARGE, SlotRole.DISCHARGE),
     MFSU("mfsu", SlotRole.CHARGE, SlotRole.DISCHARGE),
+    UHV_STORAGE("uhv_storage", SlotRole.CHARGE, SlotRole.DISCHARGE),
     BATBOX_CHARGEPAD("batbox_chargepad", SlotRole.CHARGE, SlotRole.DISCHARGE),
     CESU_CHARGEPAD("cesu_chargepad", SlotRole.CHARGE, SlotRole.DISCHARGE),
     MFE_CHARGEPAD("mfe_chargepad", SlotRole.CHARGE, SlotRole.DISCHARGE),
     MFSU_CHARGEPAD("mfsu_chargepad", SlotRole.CHARGE, SlotRole.DISCHARGE),
+    UHV_STORAGE_CHARGEPAD("uhv_storage_chargepad", SlotRole.CHARGE, SlotRole.DISCHARGE),
     IRON_FURNACE("iron_furnace", SlotRole.INPUT, SlotRole.FUEL, SlotRole.OUTPUT),
     MACERATOR(
             "macerator",
@@ -78,10 +80,12 @@ enum MachineKind {
                     CESU,
                     MFE,
                     MFSU,
+                    UHV_STORAGE,
                     BATBOX_CHARGEPAD,
                     CESU_CHARGEPAD,
                     MFE_CHARGEPAD,
-                    MFSU_CHARGEPAD ->
+                    MFSU_CHARGEPAD,
+                    UHV_STORAGE_CHARGEPAD ->
                     true;
             default -> false;
         };

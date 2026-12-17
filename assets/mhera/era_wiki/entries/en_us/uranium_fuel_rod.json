@@ -34,7 +34,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Let C be the internal cell count (1 for single, 2 for dual, 4 for quad) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor holding an active fuel rod or a neutron reflector adds +1 pulse to both power and heat; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 20 * C * P FE/t."
+          "text": "Let C be the internal cell count (1 for single, 2 for dual, 4 for quad) and P₀ the self-pulse count (1 for single, 2 for dual, 3 for quad). Each orthogonal neighbor holding an active fuel rod or a neutron reflector adds +1 pulse to both power and heat; an adjacent breeder rod (§<item;mhera:lithium_fuel_rod> or §<item;mhera:depleted_isotope_fuel_rod>) adds +1 pulse to heat only. Heat per cycle equals 2 * C * P * (P + 1), and electrical output equals 24 * C * P FE/t."
         },
         {
           "type": "table",
@@ -50,25 +50,25 @@
             [
               "Fuel Rod (Uranium)",
               "1",
-              "20 FE/t",
+              "24 FE/t",
               "4 heat",
-              "8,000,000 FE",
+              "9,600,000 FE",
               "Fuel Rod (Depleted Uranium)"
             ],
             [
               "Dual Fuel Rod (Uranium)",
               "2",
-              "80 FE/t",
+              "96 FE/t",
               "24 heat",
-              "32,000,000 FE",
+              "38,400,000 FE",
               "Dual Fuel Rod (Depleted Uranium)"
             ],
             [
               "Quad Fuel Rod (Uranium)",
               "4",
-              "240 FE/t",
+              "288 FE/t",
               "96 heat",
-              "96,000,000 FE",
+              "115,200,000 FE",
               "Quad Fuel Rod (Depleted Uranium)"
             ]
           ]

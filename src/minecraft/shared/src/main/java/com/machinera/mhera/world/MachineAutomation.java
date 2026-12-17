@@ -543,7 +543,8 @@ public final class MachineAutomation {
                         String.join("|", samples)));
     }
 
-    static String tagSpec(ItemStack stack) {
+    /** Reads a named sample as an item tag filter, or returns null for an ordinary sample. */
+    public static String tagSpec(ItemStack stack) {
         return stack == null || stack.isEmpty()
                 ? null
                 : parseTagSpec(WorldNative.customName(stack));

@@ -1,11 +1,13 @@
 package com.machinera.mhera.equipment;
 
 import com.machinera.mhera.audio.IndustrialSounds;
+import com.machinera.mhera.compat.CuriosBack;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.PortableSprayRegistry.ChemicalSprayAgent;
 import com.machinera.mhera.content.PortableSprayRegistry.FlammableSprayFuel;
 import com.machinera.mhera.content.PortableSprayRegistry.SprayEffectMode;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -268,13 +270,18 @@ public final class PortableSprayLogic {
      */
     public static void tickCausticContact(
             Level level, LivingEntity target, Supplier<? extends Fluid> solution) {
+        tickCorrosiveContact(level, target, solution, "mhera:sodium_hydroxide");
+    }
+
+    /** Uses the same protective gear and damage cadence for placed acids and alkalis as sprays. */
+    public static void tickCorrosiveContact(
+            Level level, LivingEntity target, Supplier<? extends Fluid> solution, String id) {
         if (target.tickCount % CHEMICAL_DAMAGE_INTERVAL != 0
                 || !(level instanceof ServerLevel server)
                 || !target.isInFluidType(solution.get().getFluidType())
                 || shouldSkipTarget(target, null)) {
             return;
         }
-        String id = "mhera:sodium_hydroxide";
         var agent =
                 PortableSprayRegistry.findChemicalAgent(
                         id, tag -> SprayPlatform.fluidTagged(id, tag));
@@ -303,6 +310,14 @@ public final class PortableSprayLogic {
         float mult = protectedBySuit ? agent.suitDamageMultiplier() : 1.0F;
         float phys = agent.physicalDamage() * mult;
         float mag = agent.magicDamage() * mult;
+        boolean acid = "mhera:sulfuric_acid".equals(agent.fluidIdOrTag());
+        if (acid && phys > 0.0F) {
+            // A normal physical hit also wears every equipped armor piece, even gold at
+            // one durability. Apply armor reduction first, then deliver one non-wearing
+            // hit. Only the opt-in corrosion pass below may consume item durability.
+            mag += SprayPlatform.afterArmor(level, target, phys);
+            phys = 0.0F;
+        }
 
         boolean physApplied = false;
         if (phys > 0.0F) {
@@ -326,8 +341,19 @@ public final class PortableSprayLogic {
         if (hitApplied
                 && agent.armorCorrosionDurability() > 0
                 && target.isAlive()
+                && !(acid && protectedBySuit)
                 && !(target instanceof Player player && player.isCreative())) {
-            SprayPlatform.corrodeArmorSlots(level, target, agent.armorCorrosionDurability());
+            int wear = agent.armorCorrosionDurability();
+            SprayPlatform.corrodeArmorSlots(level, target, wear, acid);
+            if (acid) {
+                // The Aether defaults to a separate glove slot. Its Curios override uses hands.
+                for (var group : List.of("aether_gloves", "hands")) {
+                    for (var glove : CuriosBack.slots(target, group)) {
+                        if (glove.isDamageableItem() && acidCorrodes(glove))
+                            SprayPlatform.corrodeGlove(level, target, glove, wear);
+                    }
+                }
+            }
         }
 
         if (!protectedBySuit && target.isAlive() && agent.effectDurationTicks() > 0) {
@@ -401,15 +427,25 @@ public final class PortableSprayLogic {
         }
     }
 
+    private static boolean acidCorrodes(ItemStack stack) {
+        return PortableSprayRegistry.isAcidCorrodibleArmor(
+                SprayPlatform.itemId(stack), tag -> SprayPlatform.itemTagged(stack, tag));
+    }
+
     static void corrodeSlotIfMatch(
-            ServerLevel level, LivingEntity target, EquipmentSlot slot, int durability) {
+            ServerLevel level,
+            LivingEntity target,
+            EquipmentSlot slot,
+            int durability,
+            boolean acid) {
         ItemStack stack = target.getItemBySlot(slot);
         if (stack.isEmpty() || !stack.isDamageableItem()) {
             return;
         }
-        String itemId = SprayPlatform.itemId(stack);
-        if (PortableSprayRegistry.isAlkaliCorrodibleArmor(
-                itemId, tag -> SprayPlatform.itemTagged(stack, tag))) {
+        if (acid
+                ? acidCorrodes(stack)
+                : PortableSprayRegistry.isAlkaliCorrodibleArmor(
+                        SprayPlatform.itemId(stack), tag -> SprayPlatform.itemTagged(stack, tag))) {
             SprayPlatform.corrodeArmor(level, target, slot, stack, durability);
         }
     }

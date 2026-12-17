@@ -16,6 +16,7 @@
       "portable": true
     },
     "personal_chest": {
+      "facing": "horizontal",
       "portable": true,
       "ownerLocked": true
     },

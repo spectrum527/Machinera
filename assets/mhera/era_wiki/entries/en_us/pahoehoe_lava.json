@@ -3,11 +3,13 @@
   "category": "fluids_cells",
   "order": 130,
   "title": "Pahoehoe Lava and Basalt",
-  "summary": "1,200 K volcanic fluid and underground Basalt stone; Pahoehoe Lava fuels Liquid Fuel Fireboxes and cracks with Distilled Water into Superheated Steam, Obsidian, and Sulfur Dust.",
+  "summary": "Combine Machinera Basalt, Lava, and Blaze Powder in a standard Chemical Reaction Pool to make Pahoehoe Lava. Use it as fuel or react it with Distilled Water to produce Superheated Steam, Obsidian, and Sulfur Dust.",
   "icon": "mhera:pahoehoe_lava_cell",
   "tags": [
     "pahoehoe lava",
     "basalt",
+    "blaze powder",
+    "chemical reaction pool",
     "superheated steam"
   ],
   "item_bindings": [
@@ -21,6 +23,10 @@
       "id": "overview",
       "title": "Overview",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Supply a standard §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> with 1,000 mB of Lava, 1 block of §<item;mhera:basalt> from Machinera, and 1 §<item;minecraft:blaze_powder>. The pool produces 1,000 mB of Pahoehoe Lava in 120 ticks at 32 FE/t (3,840 FE total). No heating or upgrades are required."
+        },
         {
           "type": "paragraph",
           "text": "§<item;mhera:pahoehoe_lava_cell> and §<item;mhera:pahoehoe_lava_bucket> carry high-viscosity 1,200 K Pahoehoe Lava (light level 10). Volcanic §<item;mhera:basalt> generates naturally underground between Y=-54 and Y=8 (3 veins per chunk, vein size 24) and works as both a building block and an Obscurator texture sample."
@@ -38,7 +44,7 @@
             ],
             [
               "Pahoehoe cracking",
-              "200 mB Pahoehoe Lava and 200 mB Distilled Water in a Chemical Reaction Pool (64 FE/t, 160 ticks) yield 400 mB Superheated Steam, 1 Obsidian, and 1 Sulfur Dust"
+              "400 mB of Pahoehoe Lava and 400 mB of §<link;mhera:distilled_water#overview;Distilled Water> in a Chemical Reaction Pool (32 FE/t, 100 ticks) yield 3,600 mB of §<link;mhera:superheated_steam#overview;Superheated Steam>, 1 Obsidian, and 2 §<item;mhera:sulfur_dust>"
             ],
             [
               "§<item;mhera:basalt>",

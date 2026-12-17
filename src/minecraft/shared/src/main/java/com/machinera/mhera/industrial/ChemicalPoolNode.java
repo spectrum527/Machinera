@@ -873,7 +873,7 @@ public final class ChemicalPoolNode extends ChemicalPoolSaveBase
         return false;
     }
 
-    private static void replaceHeldContainer(
+    static void replaceHeldContainer(
             Player player, InteractionHand hand, ItemStack held, ItemStack remainder) {
         if (player.getAbilities().instabuild) return;
         if (held.getCount() == 1) {

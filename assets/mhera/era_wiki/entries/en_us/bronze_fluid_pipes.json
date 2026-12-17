@@ -27,7 +27,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Bronze fluid pipes are crafted from Bronze Casings or Bronze Plates in four sizes from tiny to large. Each pipe block holds one fluid type at a time and routes it along the shortest path to open downstream tanks or machines. When every outlet is full, connected loaded segments equalize their fill percentages."
+          "text": "Bronze fluid pipes are crafted from bronze casings or plates. Each segment stores a single fluid and transfers it one block at a time at its own rate. Nearby and distant outlets share the supply. Unused shares go to other branches. If all outlets are blocked, connected segments balance their fill levels."
         },
         {
           "type": "table",
@@ -92,6 +92,10 @@
             "Right-clicking any side of a fluid pipe with a §<link;mhera:wrench#overview;Wrench> toggles that side's valve open or closed so parallel runs carrying different fluids stay separated.",
             "All four sizes can be waterlogged and will not wash away underwater."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Only fluid pipes of the same diameter connect directly. Place a tank between different sizes and fit a §<item;mhera:pipe_extraction_nozzle> to the downstream pipe facing the tank."
         }
       ]
     }

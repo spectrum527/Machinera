@@ -142,7 +142,7 @@ final class PowerChecks {
             check.accept(
                     "cold-chamber-generates",
                     box(world, CORE.east(2)).energy() > frozenReceived
-                            && core.reactorOutput() == 20);
+                            && core.reactorOutput() == 24);
             return true;
         }
         if (tick == 30) utilities.start(world, check);
@@ -154,7 +154,7 @@ final class PowerChecks {
             check.accept(
                     "runtime-rod-heat-and-pulses",
                     core.hullHeat() == 4 * core.componentUse(0)
-                            && core.reactorOutput() == 20
+                            && core.reactorOutput() == 24
                             && core.coreWidth() == 4);
             check.accept("fe-exits-chamber", box(world, CORE.east(2)).energy() > 1600);
             world.setBlockAndUpdate(CORE.north(), Blocks.AIR.defaultBlockState());

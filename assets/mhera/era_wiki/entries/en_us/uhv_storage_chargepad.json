@@ -1,0 +1,90 @@
+{
+  "id": "uhv_storage_chargepad",
+  "category": "energy_storage",
+  "order": 81,
+  "title": "UHV Charge Pad",
+  "summary": "Stores 640,000,000 FE and exchanges up to 32,768 FE/t with the grid in each direction. Supports fast charging and discharging of ternary lithium batteries.",
+  "icon": "mhera:uhv_storage_chargepad",
+  "tags": [
+    "uhv_storage_chargepad",
+    "chargepad",
+    "storage",
+    "uhv_storage",
+    "fe"
+  ],
+  "item_bindings": [
+    "mhera:uhv_storage_chargepad"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Storage and wiring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The dotted face is the energy output and can be turned with a §<link;mhera:wrench#overview;Wrench>. The other five faces act as inputs sharing a combined 32,768 FE/t limit and accept power directly from any FE source."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Capacity",
+              "640,000,000 FE"
+            ],
+            [
+              "Grid input / output",
+              "32,768 / 32,768 FE/t"
+            ],
+            [
+              "Ternary lithium battery transfer limit",
+              "131,072 FE/t"
+            ],
+            [
+              "Time to fill from the grid",
+              "19,532 ticks"
+            ],
+            [
+              "Retained on removal",
+              "80% by default, rounded down"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Stand on the pad to charge carried items. Ordinary equipment and the grid share 32,768 FE/t of output. §<link;mhera:ternary_lithium_battery#overview;Ternary lithium batteries> in the pad and in players’ inventories share up to 131,072 FE/t, including any output already used by equipment and the grid that tick."
+        },
+        {
+          "type": "paragraph",
+          "text": "Place a §<link;mhera:ternary_lithium_battery#overview;ternary lithium battery> in the charge or discharge slot. Filling or emptying one cell takes about 61 seconds at full speed. The device needs enough stored energy to charge the cell or free capacity to accept its charge."
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting and redstone",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:uhv_storage_chargepad",
+          "title": "Crafting recipe"
+        },
+        {
+          "type": "paragraph",
+          "text": "Craft this pad with a §<link;mhera:uhv_storage#overview;UHV Storage Unit>, coils, an advanced circuit and heavy weighted pressure plates."
+        },
+        {
+          "type": "paragraph",
+          "text": "A redstone comparator reads the stored energy ratio as a signal from 0 to 15, while the built-in redstone modes determine their empty and full margins from the unit's rated output."
+        },
+        {
+          "type": "paragraph",
+          "text": "The seven redstone modes follow the §<link;mhera:batbox#overview;LV Storage Unit>, with thresholds scaled to one tick (32,768 FE) and twenty ticks (655,360 FE) of this unit's rated output."
+        }
+      ]
+    }
+  ]
+}

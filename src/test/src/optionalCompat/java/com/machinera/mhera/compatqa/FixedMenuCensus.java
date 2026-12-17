@@ -48,7 +48,11 @@ final class FixedMenuCensus {
                 var prototype = factory.newBlockEntity(pos, state);
                 if (!(prototype instanceof MachineAccessTarget host)
                         || !host.exposesMachineAccess()) continue;
-                level.setBlockAndUpdate(pos, state);
+                if (name.equals("coke_kiln")) {
+                    WorkshopToolChecks.buildKiln(level, pos);
+                } else {
+                    level.setBlockAndUpdate(pos, state);
+                }
                 var placed = level.getBlockEntity(pos);
                 AbstractContainerMenu menu =
                         placed instanceof BoxNode box
@@ -77,6 +81,12 @@ final class FixedMenuCensus {
                 opened.add(name);
                 player.containerMenu = previous;
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+                if (name.equals("coke_kiln")) {
+                    for (var part :
+                            BlockPos.betweenClosed(pos.offset(-1, -1, 0), pos.offset(1, 1, 2))) {
+                        level.setBlockAndUpdate(part, Blocks.AIR.defaultBlockState());
+                    }
+                }
             }
         } finally {
             player.containerMenu = previous;

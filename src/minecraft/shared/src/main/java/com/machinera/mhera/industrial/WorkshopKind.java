@@ -56,7 +56,8 @@ enum WorkshopKind {
     PATTERN_STORAGE("pattern_storage", 0, 0, 0, 0),
     REPLICATOR("replicator", 3, 128, 8000000, 4),
     ELECTRIC_HEAT("electric_heat_generator", 0, 0, 40000, 4),
-    SOLID_HEAT("solid_heat_generator", 0, 0, 0, 0);
+    SOLID_HEAT("solid_heat_generator", 0, 0, 0, 0),
+    ALLOY_FURNACE(WorkshopRecipeRegistry.ALLOY_FURNACE, 200, 64, 40000, 2);
 
     final String path;
     final int duration;
@@ -96,6 +97,7 @@ enum WorkshopKind {
         return switch (this) {
             case CANNER -> mode == 1 || mode == 2 ? 1 : 2;
             case INDUCTION, CLASSIC_CANNER, SOLID_CANNER, FLUID_BOTTLER, UU_ASSEMBLY -> 2;
+            case ALLOY_FURNACE -> 3;
             case RADIOISOTOPE_HEAT -> 6;
             case ELECTRIC_HEAT,
                     FLUID_REGULATOR,
@@ -213,6 +215,7 @@ enum WorkshopKind {
                     ORE_WASHER,
                     CENTRIFUGE,
                     INDUCTION,
+                    ALLOY_FURNACE,
                     RECYCLER,
                     BLOCK_CUTTER,
                     CANNER,

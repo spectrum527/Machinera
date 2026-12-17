@@ -39,6 +39,7 @@ final class MheraRecipeCatalog {
         FERMENTER,
         MASS_FABRICATOR,
         UU_ASSEMBLY,
+        REPLICATOR,
         CHEMICAL_REACTION_POOL,
         HEATED_CHEMICAL_REACTION_POOL,
         SEMIFLUID_GENERATOR,
@@ -126,6 +127,11 @@ final class MheraRecipeCatalog {
                             List.of("mhera:blast_furnace"),
                             SourceKind.WORKSHOP),
                     category(
+                            "alloy_furnace",
+                            "mhera:alloy_furnace",
+                            List.of("mhera:alloy_furnace"),
+                            SourceKind.WORKSHOP),
+                    category(
                             "block_cutter",
                             "mhera:block_cutter",
                             List.of("mhera:block_cutter"),
@@ -182,6 +188,14 @@ final class MheraRecipeCatalog {
                             "uu_assembly_bench",
                             List.of("mhera:uu_assembly_bench"),
                             SourceKind.UU_ASSEMBLY),
+                    blockCategory(
+                            "replicator",
+                            "replicator",
+                            List.of(
+                                    "mhera:replicator",
+                                    "mhera:uu_scanner",
+                                    "mhera:pattern_storage"),
+                            SourceKind.REPLICATOR),
                     blockCategory(
                             "chemical_reaction_pool",
                             "chemical_reaction_pool",
@@ -249,6 +263,7 @@ final class MheraRecipeCatalog {
             case FERMENTER -> fermenterRecipes();
             case MASS_FABRICATOR -> massFabricatorRecipes();
             case UU_ASSEMBLY -> uuAssemblyRecipes();
+            case REPLICATOR -> UuReplicationRecipes.forDisplay();
             case CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache, false);
             case HEATED_CHEMICAL_REACTION_POOL -> chemicalPoolRecipes(tagCache, true);
             case SEMIFLUID_GENERATOR -> semifluidGeneratorRecipes();
@@ -314,7 +329,9 @@ final class MheraRecipeCatalog {
             if (!valid || outputs.isEmpty()) continue;
             var fluidInputs = new ArrayList<FluidAmount>();
             String note = "";
-            if (categoryId.equals("ore_washer")) {
+            if (categoryId.equals("alloy_furnace")) {
+                note = recipe.requirements().getOrDefault("duration", 200) + "t";
+            } else if (categoryId.equals("ore_washer")) {
                 int water = recipe.requirements().getOrDefault("amount", 100);
                 addFluidIfRegistered(fluidInputs, "minecraft:water", water);
             } else if (categoryId.equals("blast_furnace")) {

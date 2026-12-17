@@ -141,7 +141,7 @@ def reactor_tiles(file, panel, layout):
         for x, y in closed:
             for sy in range(18):
                 for sx in range(18):
-                    expected = ink.getpixel((212 + sx, sy))
+                    expected = ink.getpixel((18 * (sy // 9) + sx, 244 + sy % 9))
                     if expected[3] != 255:
                         continue
                     same += actual.getpixel(framebuffer_pixel(panel, x + sx, y + sy)) == expected[:3]
@@ -187,12 +187,14 @@ def item_matches(actual, expected):
             and expected.get("tag", "") in actual.get("tag", ""))
 
 
-def owner_clicks(client, item, corner):
+def owner_clicks(client, item, corner, inventory):
+    x, _, y = inventory
+    x += 18
     client.run.command(f"item replace entity P2Tester hotbar.1 with {item}")
     client.check("prepared-native-hand-" + item.split("{")[0], lambda state: any(
-        slot["x"] == 26 and slot["y"] == 142 and slot["item"] == item.split("{")[0]
+        slot["x"] == x and slot["y"] == y and slot["item"] == item.split("{")[0]
         for slot in state.get("uiPanel", {}).get("slots", [])), timeout=8)
-    client.act("click-ui:34,150")
+    client.act(f"click-ui:{x+8},{y+8}")
     client.act(f"click-ui:{corner[0]+8},{corner[1]+8}")
 
 
@@ -204,7 +206,7 @@ def energize_workshop(client, path, layout):
     }[path]
     corner = layout["slots"]["26"]
     before = client.act("state")["workshopEnergy"]
-    owner_clicks(client, f"{item}{{mhera_fe:{initial}L}}", corner)
+    owner_clicks(client, f"{item}{{mhera_fe:{initial}L}}", corner, layout["inventory"])
 
     def matches(state):
         slots = state.get("uiPanel", {}).get("slots", [])
@@ -239,14 +241,18 @@ def click_steps(client, name, steps):
             client.act("ui-item:" + name)
 
         def matches(state):
-            slots = state.get("uiPanel", {}).get("slots", [])
+            panel = state.get("uiPanel") or {}
+            slots = panel.get("slots", [])
+            # A steam boiler has controls but no inventory. Verify its synchronized mode.
+            if not slots and not (panel.get("device") == name and "workshopMode" in check):
+                return False
             ids = {slot["index"] for slot in slots}
             items = all(any([slot["x"], slot["y"]] == expected["at"] and item_matches(slot, expected)
                             for slot in slots) for expected in cells)
             inventory = all(any(item_matches(stack, expected)
                                     for stack in state.get("uiInventory", []))
                             for expected in retained)
-            return (bool(slots) and items and inventory and visible <= ids and not hidden.intersection(ids)
+            return (items and inventory and visible <= ids and not hidden.intersection(ids)
                     and all(state.get(key) == value for key, value in check.items()))
 
         label = step["name"]
@@ -263,11 +269,20 @@ def prepare_block(client, path, key, device):
     session.command(f"setblock {POSITION} minecraft:air")
     session.command("kill @e[type=minecraft:item,x=29,y=90,z=25,distance=..5]")
     session.command("clear P2Tester")
-    session.command(f"setblock {POSITION} {target}{device.get('state', '')}")
+    if path == "coke_kiln":
+        session.command("fill 28 89 25 30 91 27 mhera:refractory_bricks")
+        session.command("setblock 29 90 26 minecraft:air")
+        session.command("setblock 29 91 26 mhera:coke_kiln_hatch[facing=up]")
+        session.command("setblock 29 89 26 mhera:coke_kiln_grate[facing=down]")
+        session.command(f"setblock {POSITION} mhera:coke_kiln[facing=north]")
+    else:
+        session.command(f"setblock {POSITION} {target}{device.get('state', '')}")
     payload = device.get("nbt", initial_state(path))
     if payload:
         session.command(f"data merge block {POSITION} {payload}")
     for command in device.get("setup", []):
+        if path == "coke_kiln":
+            continue  # The NeoForge fixture uses a different position and facing.
         if path == "nuclear_reactor_fluid":
             def translate(m):
                 return " ".join(str(int(n) + d) for n, d in zip(m.groups(), (25, -10, 27)))
@@ -395,7 +410,7 @@ def inspect(client, device, layouts):
         core_layout = json.loads(POWER_LAYOUTS.read_text())["nuclear_reactor"]
         layout["inventory"] = core_layout["inventory"]
         if path == "nuclear_reactor":
-            layout["draw"] = [{"rect": [79, 24, 108, 108]}]
+            layout["draw"] = [{"rect": [98, 24, 108, 108]}]
             closed_cells = reactor_tiles(file, geometry, core_layout)
     if path in layouts:
         verify_workshop(path, layout, geometry)
@@ -409,7 +424,13 @@ def inspect(client, device, layouts):
             raise AssertionError(f"{path} changed its authored atlas")
         upper = layout["inventory"][1] - 3 if layout.get("inventory") else layout["panel"][1] - 4
         pixel_audit = assert_artwork(file, geometry, resource, upper, layout,
-                                     path in ("metal_former", "ore_washing_plant"))
+                                     path in ("metal_former", "ore_washing_plant", "coke_kiln",
+                                              "replicator", "solar_distiller", "blast_furnace", "fermenter",
+                                              "classic_electrolyzer", "steam_generator", "liquid_heat_exchanger",
+                                              "steam_kinetic_generator", "wind_kinetic_generator",
+                                              "water_kinetic_generator", "electric_kinetic_generator",
+                                              "manual_kinetic_generator", "stirling_kinetic_generator",
+                                              "kinetic_generator"))
     result = {"png": str(file), "screen": state["screen"], "title": state["title"],
               "geometry": geometry, "atlas": atlas, "pixels": pixel_audit}
     if path == "chunk_loader":
@@ -426,26 +447,33 @@ def inspect(client, device, layouts):
         action = {"click": click["at"], "name": "click" + str(number)}
         if "field" in click:
             action["state"] = {click["field"]: click["value"]}
+        if "mhera_mode" in click.get("blockData", {}) and path in ("steam_generator", "classic_electrolyzer"):
+            language = os.environ.get("MHERA_QA_LANGUAGE", "en_us")
+            locale = json.loads((ROOT / "assets/mhera/lang" / f"{language}.json").read_text(encoding="utf-8"))
+            mode = click["blockData"]["mhera_mode"]
+            action.setdefault("state", {})["workshopMode"] = locale[f"gui.mhera.workshop.{path}.{mode}"]
         if "snapshot" in click:
             action["name"] = click["snapshot"].removeprefix(path + "_")
         actions.append(action)
     if actions:
         result["steps"] = click_steps(client, path, actions)
     if path == "metal_former":
-        client.act("click-ui:74,63")
+        x, y, w, h = layout["controls"][0]["rect"]
+        client.act(f"click-ui:{x+w//2},{y+h//2}")
+        ux, uy = layout["slots"]["18"]
         language = os.environ.get("MHERA_QA_LANGUAGE", "en_us")
         locale = json.loads((ROOT / "assets/mhera/lang" / f"{language}.json").read_text(encoding="utf-8"))
         cutting = locale["gui.mhera.workshop.metal_former.2"]
         client.check("authored-metal-mode-hotspot-works",
                      lambda state: state.get("workshopMode") == cutting, timeout=8)
-        client.act("click-ui:160,16")
+        client.act(f"click-ui:{ux+8},{uy+8}")
         captured = {"item": "mhera:overclocker_upgrade", "count": 1}
         client.check("authored-metal-upgrade-first-slot-can-pick-up",
                      lambda state: item_matches(state.get("uiPanel", {}).get("carried", {}), captured),
                      timeout=8)
         # Vanilla treats two presses on one slot within 250 ms as a double-click.
         time.sleep(0.3)
-        client.act("click-ui:160,16")
+        client.act(f"click-ui:{ux+8},{uy+8}")
         client.check("authored-metal-upgrade-first-slot-can-replace",
                      lambda state: any(slot["index"] == 18 and item_matches(slot, captured)
                                        for slot in state.get("uiPanel", {}).get("slots", [])),
@@ -458,7 +486,7 @@ def inspect(client, device, layouts):
     if path in ("metal_former", "induction_furnace", "semifluid_generator"):
         result["battery"] = energize_workshop(client, path, layout)
     if path == "pump":
-        owner_clicks(client, "minecraft:bucket", layout["slots"]["0"])
+        owner_clicks(client, "minecraft:bucket", layout["slots"]["0"], layout["inventory"])
         client.check("authored-pump-stored-water-filled-real-container",
                      lambda state: state.get("workshopFluid") == 0 and any(
                          slot["index"] == 9 and slot["item"] == "minecraft:water_bucket"
@@ -488,7 +516,7 @@ def audit(client, devices, layouts):
             errors[path] = str(problem)
         finally:
             current = client.act("state")
-            if path in ("nuclear_reactor_fluid", "nuclear_reactor_chambers"):
+            if path in ("nuclear_reactor_fluid", "nuclear_reactor_chambers", "coke_kiln"):
                 session.command("fill 27 88 24 31 92 29 minecraft:air")
                 session.command("fill 27 89 24 31 89 26 minecraft:stone")
             if not current["world"]:
@@ -529,8 +557,8 @@ def load_devices(file):
             # The real north chamber of an uncovered reactor is the visible interaction face.
             content.insert(1, {
                 "id": "nuclear_reactor_chambers", "kind": "block", "target": "reactor_chamber",
-                "screen": "PowerScreen", "atlas": "guinuclearreactor", "size": [212,242], "slots": 90,
-                "anchors": [[26,25], [170,25], [170,115], [26,161]],
+                "screen": "PowerScreen", "atlas": "guinuclearreactor", "size": [250,242], "slots": 90,
+                "anchors": [[45,25], [189,25], [189,115], [45,161]],
                 "setup": [
                     "setblock 29 90 26 mhera:nuclear_reactor",
                     "setblock 28 90 26 mhera:reactor_chamber",
@@ -540,8 +568,8 @@ def load_devices(file):
                     "setblock 29 90 27 mhera:reactor_chamber",
                     "item replace entity P2Tester hotbar.1 with mhera:heat_vent",
                 ],
-                "steps": [{"name": "last_chamber_accepted", "clicks": [[52,227],[178,123]],
-                           "items": [{"at":[170,115],"item":"mhera:heat_vent"}]}],
+                "steps": [{"name": "last_chamber_accepted", "clicks": [[71,227],[197,123]],
+                           "items": [{"at":[189,115],"item":"mhera:heat_vent"}]}],
             })
         return content
     results = []

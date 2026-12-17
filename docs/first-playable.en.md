@@ -33,9 +33,11 @@ Turning sounds off immediately silences running machines and generators, includi
 
 ### Finding rubber trees and early ores
 
-Start by looking for rubber trees in newly generated forests, jungles and plains, including their biome variants. They grow slightly narrower than oaks and often have a short spire of leaves on top. Look for orange resin spots along the trunk.
+Look for **rubber trees** in newly generated forests, jungles and their variants. A few also grow in plains and their variants. Look for a tall grey-brown trunk with a spreading crown. A golden drop below a slanted cut means the resin is ready to collect.
 
-Craft a Treetap from 5 wooden planks in a faucet shape, then right-click the orange resin spots to collect Sticky Resin. Leave a few rubber trees standing near your base so you can tap them again later, and replant saplings in a small grove. You will go through a lot of rubber.
+Craft a **Treetap** from 5 wooden planks in a faucet shape. Right-click a wet hole to collect 1 to 3 **Sticky Resin**. The hole will refill over time.
+
+To make a **Rubber Bark Blade**, place an iron plate diagonally above and to the right of a stick. Right-click the side of an unstripped rubber log or wood block without a hole. You can tap the new hole immediately. Each blade cuts 4 holes, one per block.
 
 Smelt Sticky Resin in a vanilla furnace for 1 Rubber per resin while you are getting started. Once you build an Extractor, 1 Sticky Resin gives 3 Rubber.
 
@@ -79,7 +81,7 @@ If power cuts out mid-job, the Macerator, Electric Furnace, Extractor, and Compr
 
 Make a Wrench before you move any machine. Breaking a basic Machinera machine with a pickaxe drops only a Basic Machine Casing, so you lose the circuit and the rest of the machine.
 
-A Wrench takes 6 Bronze Ingots. Run raw copper and raw tin through your new Macerator, then combine 3 Crushed Copper Ore with 1 Crushed Tin Ore in any crafting grid to make 4 Bronze Dust. Smelt the dust into Bronze Ingots.
+A Wrench takes 6 Bronze Ingots. Run raw copper and raw tin through the Macerator, then macerate the crushed ores again to get Copper Dust and Tin Dust. Combine **3 Copper Dust and 1 Tin Dust** in any order in a crafting grid to make 4 Bronze Dust. Smelting two batches gives you 8 Bronze Ingots.
 
 Aim a Wrench or Electric Wrench at a machine. Click a blue edge to turn its front or output toward that edge. Click the red center to dismantle it. Gaps leave the block in place. A box with no facing shows only the red center. A wrenched storage block keeps 80% of its stored EU by default; regular machines drop their inventory separately without keeping energy or progress. Later, an Electric Wrench uses EU and never loses tool durability.
 

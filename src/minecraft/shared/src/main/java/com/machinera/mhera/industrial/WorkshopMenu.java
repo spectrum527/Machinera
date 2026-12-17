@@ -158,6 +158,11 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         if (kind == WorkshopKind.FLUID_BOTTLER && slot < 2) {
             return WorkshopInventory.acceptsBottlerInput(slot, item);
         }
+        if (kind == WorkshopKind.ALLOY_FURNACE) {
+            return slot < kind.inputs(mode())
+                    ? AlloyFurnace.accepts(inventory, slot, item)
+                    : WorkshopAutomation.canInstall(kind, item);
+        }
         if (kind == WorkshopKind.SEMIFLUID
                 && slot >= WorkshopInventory.UPGRADE_START
                 && slot < WorkshopInventory.UPGRADE_END)
@@ -211,6 +216,15 @@ public final class WorkshopMenu extends DeviceAccessMenu {
     public Component slotLabel(int index) {
         if (index < 0 || index >= MACHINE_SLOTS) {
             return Component.empty();
+        }
+        if (kind == WorkshopKind.STEAM_TURBINE && index == 0) {
+            return Component.translatable("item.mhera.steam_turbine");
+        }
+        if (index == 0
+                && (kind == WorkshopKind.WIND_KINETIC || kind == WorkshopKind.WATER_KINETIC)) {
+            return Component.translatable(
+                    "gui.mhera.workshop.slot."
+                            + (kind == WorkshopKind.WIND_KINETIC ? "wind_rotor" : "water_rotor"));
         }
         return Component.translatable("gui.mhera.workshop.slot." + role(index).key);
     }
@@ -326,7 +340,20 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                                     machine.getBlockState().getValue(WorkshopBlock.ACTIVE) ? 1 : 0;
                             case MODE -> machine.mode;
                             case CYCLES -> machine.cycles;
-                            case KINETIC -> machine.auxiliaryUnits;
+                            case KINETIC ->
+                                    machine.isKineticSource()
+                                            ? machine.currentKineticOutput()
+                                            : machine.auxiliaryUnits;
+                            case WIND_STRENGTH ->
+                                    machine.kind == WorkshopKind.WIND_KINETIC
+                                                    && machine.getLevel()
+                                                            instanceof ServerLevel level
+                                            ? WorkshopKinetic.windStrength(
+                                                    machine,
+                                                    level,
+                                                    WorkshopBlock.direction(
+                                                            machine.getBlockState()))
+                                            : 0;
                             case PRODUCT -> WorkshopPlatform.previewItemId(machine.preview);
                             case IN_FLUID -> WorkshopPlatform.previewFluidId(machine.inlet.id);
                             case IN_AMOUNT -> machine.inlet.amount;
@@ -403,6 +430,13 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return get(Metric.DURATION);
     }
 
+    /** Deposits left by boiling ordinary water, reported only by the steam generator. */
+    public int boilerScale() {
+        return kind == WorkshopKind.STEAM_BOILER
+                ? Math.min(get(Metric.CYCLES), WorkshopThermal.BOILER_SCALE_LIMIT)
+                : 0;
+    }
+
     public int heat() {
         return get(Metric.HEAT);
     }
@@ -440,6 +474,20 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return get(Metric.KINETIC);
     }
 
+    boolean overWind() {
+        return kind == WorkshopKind.WIND_KINETIC
+                && motion() > 0
+                && get(Metric.WIND_STRENGTH) > WindRotorMount.maxSafeWind(inventory.getItem(0));
+    }
+
+    int rotorDurability() {
+        return WindRotorMount.maxDurability(inventory.getItem(0));
+    }
+
+    int rotorRemaining() {
+        return Math.max(0, rotorDurability() - inventory.getItem(0).getDamageValue());
+    }
+
     Component patternName() {
         for (int slot = WorkshopMatter.FIRST_PATTERN;
                 slot < WorkshopMatter.FIRST_PATTERN + 12;
@@ -468,6 +516,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             return Component.translatable(
                     "gui.mhera.workshop." + spreaderStatus().translationSuffix());
         }
+        if (kind == WorkshopKind.REPLICATOR && mode() == 0) return controlLabel();
         int result = get(Metric.PRODUCT);
         if (result != 0) {
             return Component.translatable(
@@ -501,13 +550,21 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         return switch (row) {
             case 0 ->
                     new TankReadout(
-                            kind.singleTank() ? "tank" : "intake",
+                            switch (kind) {
+                                case STEAM_TURBINE -> "turbine_inlet";
+                                case STIRLING_KINETIC -> "stirling_cold";
+                                default -> kind.singleTank() ? "tank" : "intake";
+                            },
                             kind.inputVolume(),
                             get(Metric.IN_AMOUNT),
                             WorkshopPlatform.previewFluid(get(Metric.IN_FLUID)));
             case 1 ->
                     new TankReadout(
-                            "fluid_out",
+                            switch (kind) {
+                                case STEAM_TURBINE -> "turbine_water";
+                                case STIRLING_KINETIC -> "stirling_hot";
+                                default -> "fluid_out";
+                            },
                             kind == WorkshopKind.COKE_KILN
                                     ? WorkshopKind.COKE_GRATE.outputVolume()
                                     : kind.singleTank() ? 0 : kind.outputVolume(),
@@ -515,7 +572,9 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             WorkshopPlatform.previewFluid(get(Metric.OUT_FLUID)));
             case 2 ->
                     new TankReadout(
-                            "fluid_byproduct",
+                            kind == WorkshopKind.STEAM_TURBINE
+                                    ? "turbine_exhaust"
+                                    : "fluid_byproduct",
                             kind.byproductVolume(),
                             get(Metric.BY_AMOUNT),
                             WorkshopPlatform.previewFluid(get(Metric.BY_FLUID)));
@@ -646,7 +705,9 @@ public final class WorkshopMenu extends DeviceAccessMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return machine == null || inventory.stillValid(player);
+        return machine == null
+                || inventory.stillValid(player)
+                        && (kind != WorkshopKind.COKE_KILN || WorkshopCokeKiln.complete(machine));
     }
 
     @Override
@@ -757,7 +818,8 @@ public final class WorkshopMenu extends DeviceAccessMenu {
         HEAT_OUTPUT,
         HEAT_MAX,
         HEATER_COILS,
-        STIRLING_PENDING
+        STIRLING_PENDING,
+        WIND_STRENGTH
     }
 
     private enum Role {

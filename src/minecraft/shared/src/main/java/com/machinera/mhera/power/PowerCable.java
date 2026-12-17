@@ -7,6 +7,11 @@ public interface PowerCable {
     /** Registry path including a possible foam cover. */
     String cablePath();
 
+    /** Shared per-tick FE limit for every route crossing this physical segment. */
+    default long cableRating() {
+        return com.machinera.mhera.content.PowerGrid.cableRating(cablePath());
+    }
+
     /** Redstone gate. */
     boolean conducts(BlockState state);
 }

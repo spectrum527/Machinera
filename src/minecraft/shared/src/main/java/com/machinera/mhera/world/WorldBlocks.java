@@ -63,6 +63,8 @@ final class WorldBlocks {
                                         .sound(SoundType.STONE)
                                         .requiresCorrectToolForDrops()));
         WorldPlatform.registerItem("mineral_salt", Item::new);
+        ordinary("gypsum_block", p -> new Block(p.strength(1.25F, 3).sound(SoundType.STONE)));
+        ordinary("gypsum_board", p -> new Block(p.strength(0.75F, 1.5F).sound(SoundType.WOOD)));
         ordinary(
                 "reinforced_stone",
                 p ->
@@ -108,7 +110,8 @@ final class WorldBlocks {
         }
 
         ordinary("rubber_planks", p -> new Block(wood(p)));
-        ordinary("rubber_wood", p -> new RotatedPillarBlock(wood(p)));
+        ordinary("rubber_wood", p -> new RubberTimberBlock(wood(p)));
+        WorldPlatform.registerItem("rubber_bark_blade", RubberTimberBlock.BarkBlade::new);
         ordinary("stripped_rubber_log", p -> new RotatedPillarBlock(wood(p)));
         ordinary("stripped_rubber_wood", p -> new RotatedPillarBlock(wood(p)));
         ordinary("rubber_slab", p -> new SlabBlock(wood(p).noOcclusion()));

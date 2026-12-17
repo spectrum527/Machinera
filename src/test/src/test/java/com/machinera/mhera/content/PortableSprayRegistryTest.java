@@ -68,8 +68,19 @@ class PortableSprayRegistryTest {
     @Test
     void builtinChemicalAgentsExposeExactCombatProfilesAndCrossLoaderTags() {
         var all = PortableSprayRegistry.allChemicalAgents();
-        assertEquals(2, all.size(), "Expected exactly 2 built-in chemical spray agents");
+        assertEquals(3, all.size(), "Expected exactly 3 built-in chemical spray agents");
 
+        var acid = PortableSprayRegistry.findChemicalAgent("mhera:sulfuric_acid", tag -> false);
+        assertNotNull(acid);
+        assertEquals(400, PortableSprayRegistry.DEFAULT_CAPACITY_MB / acid.mbPerTick());
+        assertEquals(12, acid.armorCorrosionDurability());
+        assertEquals(3f, acid.physicalDamage());
+        assertEquals(3f, acid.magicDamage());
+        assertEquals(0f, acid.suitDamageMultiplier());
+        assertTrue(PortableSprayRegistry.isAcidCorrodibleArmor("minecraft:iron_chestplate"));
+        assertTrue(PortableSprayRegistry.isAcidCorrodibleArmor("mhera:bronze_boots"));
+        assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor("minecraft:leather_leggings"));
+        assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor("mhera:hazmat_helmet"));
         // Chlorine: buffed 7.5 magic damage, GAS phase, Poison/Weakness fallback, 0x suit
         // multiplier (full immunity), zero armor corrosion.
         var chlorine = PortableSprayRegistry.findChemicalAgent("mhera:chlorine", tag -> false);
@@ -91,6 +102,14 @@ class PortableSprayRegistryTest {
         assertNotNull(naoh);
         assertEquals("mhera:chemical_sodium_hydroxide", naoh.id());
         assertEquals(SprayEffectMode.BLINDNESS, naoh.effectMode());
+        assertEquals(naoh.effectMode(), acid.effectMode());
+        assertEquals(60, acid.effectDurationTicks());
+        assertEquals(naoh.effectDurationTicks(), acid.effectDurationTicks());
+        assertEquals(0, acid.effectAmplifier());
+        assertEquals(naoh.effectAmplifier(), acid.effectAmplifier());
+        assertTrue(
+                acid.physicalDamage() < naoh.physicalDamage()
+                        && acid.magicDamage() < naoh.magicDamage());
         assertEquals(SprayMedium.LIQUID, naoh.medium());
         assertEquals(0.25f, naoh.suitDamageMultiplier(), 1e-6f);
         assertEquals(4.5f, naoh.physicalDamage(), 1e-6f);
@@ -126,6 +145,87 @@ class PortableSprayRegistryTest {
         assertNull(PortableSprayRegistry.findChemicalAgent("", tag -> true));
         assertNull(PortableSprayRegistry.findChemicalAgent(null, tag -> true));
         assertFalse(PortableSprayRegistry.isChemicalAgent("mhera:hydrogen", null));
+    }
+
+    @Test
+    void sulfuricAcidTargetsMetalEquipmentButCannotWearGoldThroughAnAddonTag() {
+        for (var material :
+                List.of(
+                        "minecraft:iron",
+                        "minecraft:chainmail",
+                        "minecraft:copper",
+                        "mhera:bronze",
+                        "twilightforest:ironwood",
+                        "twilightforest:steeleaf",
+                        "twilightforest:fiery",
+                        "twilightforest:knightmetal",
+                        "aether:valkyrie",
+                        "aether:gravitite",
+                        "cataclysm:ignitium",
+                        "cataclysm:cursium",
+                        "iceandfire:dragonsteel_fire",
+                        "iceandfire:dragonsteel_ice",
+                        "iceandfire:dragonsteel_lightning",
+                        "iceandfire:armor_silver_metal",
+                        "iceandfire:armor_copper_metal",
+                        "mekanismtools:osmium",
+                        "mekanismtools:bronze",
+                        "mekanismtools:steel",
+                        "mekanismtools:refined_glowstone",
+                        "mekanismtools:refined_obsidian")) {
+            for (var piece : List.of("helmet", "chestplate", "leggings", "boots")) {
+                String id = material + "_" + piece;
+                assertTrue(PortableSprayRegistry.isAcidCorrodibleArmor(id), id);
+                assertFalse(PortableSprayRegistry.isAlkaliCorrodibleArmor(id, tag -> false), id);
+            }
+        }
+        for (String id :
+                List.of(
+                        "twilightforest:phantom_helmet",
+                        "twilightforest:phantom_chestplate",
+                        "cataclysm:ignitium_elytra_chestplate",
+                        "cataclysm:bone_reptile_helmet",
+                        "cataclysm:bone_reptile_chestplate",
+                        "cataclysm:monstrous_helm",
+                        "aether:sentry_boots",
+                        "aether:iron_gloves",
+                        "aether:chainmail_gloves",
+                        "aether:gravitite_gloves",
+                        "aether:valkyrie_gloves",
+                        "mekanism:free_runners_armored",
+                        "mekanism:jetpack_armored",
+                        "mekanism:mekasuit_helmet",
+                        "mekanism:mekasuit_bodyarmor",
+                        "mekanism:mekasuit_pants",
+                        "mekanism:mekasuit_boots")) {
+            assertTrue(PortableSprayRegistry.isAcidCorrodibleArmor(id), id);
+        }
+        for (var piece : List.of("helmet", "chestplate", "leggings", "boots", "horse_armor")) {
+            assertFalse(
+                    PortableSprayRegistry.isAcidCorrodibleArmor(
+                            "minecraft:golden_" + piece, tag -> true));
+        }
+        for (String id :
+                List.of(
+                        "minecraft:diamond_helmet",
+                        "minecraft:leather_boots",
+                        "twilightforest:yeti_helmet",
+                        "aether:zanite_helmet",
+                        "aether:obsidian_chestplate",
+                        "iceandfire:armor_silver_helmet",
+                        "iceandfire:armor_copper_helmet",
+                        "iceandfire:dragonsteel_fire_sword",
+                        "mekanismtools:lapis_lazuli_chestplate",
+                        "other:steel_chestplate",
+                        "mekanism:hazmat_boots")) {
+            assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor(id), id);
+        }
+        assertTrue(
+                PortableSprayRegistry.isAcidCorrodibleArmor(
+                        "other:custom_mail", "mhera:acid_corrodible_armor"::equals));
+        assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor("aether:golden_gloves", t -> true));
+        assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor("aether:diamond_gloves"));
+        assertFalse(PortableSprayRegistry.isAcidCorrodibleArmor(null, t -> true));
     }
 
     @Test
@@ -221,12 +321,12 @@ class PortableSprayRegistryTest {
         assertEquals(
                 addonChlorineExact,
                 PortableSprayRegistry.findChemicalAgent("mhera:chlorine", "c:chlorine"::equals));
-        assertEquals(4, PortableSprayRegistry.allChemicalAgents().size());
+        assertEquals(5, PortableSprayRegistry.allChemicalAgents().size());
 
         // clearAddonsForTest() restores clean built-in state.
         PortableSprayRegistry.clearAddonsForTest();
         assertEquals(5, PortableSprayRegistry.allFlammableFuels().size());
-        assertEquals(2, PortableSprayRegistry.allChemicalAgents().size());
+        assertEquals(3, PortableSprayRegistry.allChemicalAgents().size());
         assertEquals(
                 "mhera:flammable_hydrogen",
                 PortableSprayRegistry.findFlammableFuel("mhera:hydrogen", "c:hydrogen"::equals)

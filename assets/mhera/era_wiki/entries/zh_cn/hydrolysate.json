@@ -1,0 +1,36 @@
+{
+  "id": "hydrolysate",
+  "category": "fluids_cells",
+  "order": 214,
+  "title": "水解糖液",
+  "summary": "植物球经酸水解制成的中间液，可转化为生物质或乙醇。",
+  "icon": "mhera:hydrolysate_cell",
+  "tags": [
+    "水解糖液"
+  ],
+  "item_bindings": [
+    "mhera:hydrolysate",
+    "mhera:hydrolysate_bucket",
+    "mhera:hydrolysate_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取与用途",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "加热化学反应池低热处理 2 个植物球、100 mB §<link;mhera:sulfuric_acid#overview;硫酸>和 1,000 mB 水，可得 1,000 mB 水解糖液。"
+        },
+        {
+          "type": "paragraph",
+          "text": "常温下，500 mB 糖液与等量水可配成 1,000 mB 生物质。也可直接发酵 1,000 mB 糖液制取 500 mB §<link;mhera:ethanol#overview;乙醇>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "安装环保纪元后，糖液可配制培养液。发酵一桶糖液时加入 150 mB 培养液，乙醇产量提高到 550 mB。"
+        }
+      ]
+    }
+  ]
+}

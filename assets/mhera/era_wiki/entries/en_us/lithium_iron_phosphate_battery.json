@@ -1,0 +1,32 @@
+{
+  "id": "lithium_iron_phosphate_battery",
+  "category": "batteries_packs",
+  "order": 51,
+  "title": "Lithium Iron Phosphate Battery",
+  "summary": "Stores 80,000,000 FE and transfers up to 32,368 FE/t.",
+  "icon": "mhera:lithium_iron_phosphate_battery",
+  "tags": [
+    "Lithium Iron Phosphate Battery",
+    "battery"
+  ],
+  "item_bindings": [
+    "mhera:lithium_iron_phosphate_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Charging and crafting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This battery has the same electrical tier and transfer rate as the §<link;mhera:lapotron_crystal#overview;Lapotron Crystal>. Empty batteries stack up to 16. Charged batteries do not stack. Use two to craft a §<link;mhera:uhv_storage#overview;UHV Storage Unit>."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:lithium_iron_phosphate_battery",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

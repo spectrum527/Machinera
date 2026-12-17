@@ -249,8 +249,11 @@ class BuildContractTest {
 
     private static void assertStorageNames(String locale, String language) {
         boolean chinese = language.equals("zh_cn");
-        var tiers = chinese ? List.of("低压", "中压", "高压", "超高压") : List.of("LV", "MV", "HV", "EV");
-        for (String id : List.of("batbox", "cesu", "mfe", "mfsu")) {
+        var tiers =
+                chinese
+                        ? List.of("低压", "中压", "高压", "超高压", "特高压")
+                        : List.of("LV", "MV", "HV", "EV", "UHV");
+        for (String id : List.of("batbox", "cesu", "mfe", "mfsu", "uhv_storage")) {
             String tier = tiers.get(PowerGrid.storage(id).tier() - 1);
             String unit = tier + (chinese ? "储电箱" : " Storage Unit");
             String pad = tier + (chinese ? "充电座" : " Charge Pad");

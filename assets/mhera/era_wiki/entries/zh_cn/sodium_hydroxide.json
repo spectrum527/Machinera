@@ -27,6 +27,10 @@
         },
         {
           "type": "paragraph",
+          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中用 200 mB 碱液低热浸取 8 个干海带，可得 1 份用于§<link;mhera:iodine_tablet#overview;提碘>的海带浸膏。"
+        },
+        {
+          "type": "paragraph",
           "text": "将其灌入§<link;mhera:chemical_sprayer#overview;化学喷射器>或通入雾化模式的§<link;mhera:fluid_spreader#overview;流体散布机>（3 mB/t），会在区域内形成滞留的强碱白雾，对目标造成 4.5 点物理与 4.5 点法术混合伤害并施加短暂失明。强碱还会腐蚀原版皮革盔甲（含皮革马铠）以及冒险纪元联动模组中的皮毛类护甲（包括暮色森林极地与雪怪毛皮套、冰与火巨魔皮革与绵羊毛皮套以及天境皮革手套等），每次伤害判定扣除 20 点护甲耐久，并可通过物品标签 #mhera:alkali_corrodible_armor 扩展。穿戴全套防化服、有电纳米盔甲或有电量子盔甲可将碱雾伤害降至 25% 并免疫失明。"
         },
         {

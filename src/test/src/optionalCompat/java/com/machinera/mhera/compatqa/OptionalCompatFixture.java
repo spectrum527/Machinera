@@ -313,7 +313,8 @@ public final class OptionalCompatFixture {
         player.getInventory().setItem(18, inventory);
         player.setPos(PAD.getX() + 0.5, PAD.getY() + 1, PAD.getZ() + 0.5);
         player.setOnGround(true);
-        for (var charger : List.of("mfe_chargepad", "mfsu_chargepad")) {
+        long expected = 0;
+        for (var charger : List.of("mfe_chargepad", "mfsu_chargepad", "uhv_storage_chargepad")) {
             place(level, PAD, charger);
             var pad = (WorldPowerStorage) level.getBlockEntity(PAD);
             require(pad.exchangeStoredEnergy(96_007, false), "seed " + charger);
@@ -322,16 +323,17 @@ public final class OptionalCompatFixture {
             for (var slot : slots) total += PortableGear.stored(player.getItemBySlot(slot));
             for (var item : List.of(hand, offhand, hotbar, inventory))
                 total += PortableGear.stored(item);
-            int accepted = charger.equals("mfsu_chargepad") ? 8192 : 2048;
-            require(
-                    total == (charger.equals("mfsu_chargepad") ? 10240 : 2048),
-                    charger + " shared output across equipped stacks: " + total);
+            long accepted =
+                    com.machinera.mhera.content.PowerGrid.storage(
+                                    charger.substring(0, charger.length() - "_chargepad".length()))
+                            .rate();
+            expected += accepted;
+            require(total == expected, charger + " shared output across equipped stacks: " + total);
             require(
                     pad.availableStoredEnergy() == 96_007 - accepted,
                     charger + " energy conservation");
         }
-        report.add(
-                "MFE and MFSU pads charge quantum equipment without tier checks and share their output across all stacks.");
+        report.add("HV, EV and UHV pads share their rated output across all equipped stacks.");
     }
 
     private static void place(ServerLevel level, BlockPos pos, String path) {

@@ -86,9 +86,9 @@ public final class PipeNozzleRenderer
         state.steel = PipeNozzleModel.steel(node.spec);
         state.pipeState = node.getBlockState();
         state.hasNozzles = node.hasNozzles();
-        state.hasItem = false;
+        state.color = node.settings == null ? 0 : node.settings.color;
+        state.parcels.clear();
         state.hasFluid = false;
-        state.itemState.clear();
         state.fluidFlowingSprite = null;
         state.fluidStillSprite = null;
 
@@ -101,26 +101,26 @@ public final class PipeNozzleRenderer
         }
 
         if (node.spec.kind() == Kind.ITEM_PIPE && !node.cargo.isEmpty()) {
-            itemModelResolver.updateForTopItem(
-                    state.itemState,
-                    node.cargo,
-                    ItemDisplayContext.FIXED,
-                    node.getLevel(),
-                    null,
-                    (int) node.getBlockPos().asLong());
-            if (!state.itemState.isEmpty()) {
-                PipeVisuals.itemPosition(node, partialTick, itemPos);
-                state.itemX = itemPos[0];
-                state.itemY = itemPos[1];
-                state.itemZ = itemPos[2];
-                state.itemScale = PipeVisuals.itemScale(state.size);
-                state.itemSpin = PipeVisuals.itemSpinDegrees(node, partialTick);
-                state.hasItem = true;
+            state.itemScale = PipeVisuals.itemScale(state.size);
+            state.itemSpin = PipeVisuals.itemSpinDegrees(node, partialTick);
+            for (var visual : node.transit.visuals) {
+                var item = new ItemStackRenderState();
+                itemModelResolver.updateForTopItem(
+                        item,
+                        visual.stack(),
+                        ItemDisplayContext.FIXED,
+                        node.getLevel(),
+                        null,
+                        (int) node.getBlockPos().asLong());
+                if (!item.isEmpty()) {
+                    PipeVisuals.itemPosition(node, visual, partialTick, itemPos);
+                    state.parcels.add(new ParcelState(item, itemPos[0], itemPos[1], itemPos[2]));
+                }
             }
         } else if (node.spec.kind() == Kind.FLUID_PIPE || node.spec.kind() == Kind.TANK) {
             float fill = PipeVisuals.smoothFluidFill(node);
-            if (fill > 0.004F && node.liquid != null) {
-                var stack = TransportPlatform.fluid(node);
+            if (fill > 0.004F && node.visualFluid() != null) {
+                var stack = node.visualFluid().stack(Math.max(1, node.amount));
                 if (!stack.isEmpty()) {
                     var fluid = stack.getFluid();
                     var fluidState = fluid.defaultFluidState();
@@ -219,13 +219,26 @@ public final class PipeNozzleRenderer
                 pose.popPose();
             }
         }
-        if (state.hasItem) {
+        if (state.color != 0) {
             pose.pushPose();
-            pose.translate(state.itemX, state.itemY, state.itemZ);
+            PipeNozzleModel.trimPose(pose, state.size);
+            var layer =
+                    RenderTypes.entityCutoutCull(
+                            Identifier.fromNamespaceAndPath(
+                                    "minecraft",
+                                    "textures/block/"
+                                            + PipeSettings.COLORS[state.color]
+                                            + "_concrete.png"));
+            collector.submitModelPart(
+                    model.trim, pose, layer, state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+            pose.popPose();
+        }
+        for (var parcel : state.parcels) {
+            pose.pushPose();
+            pose.translate(parcel.x, parcel.y, parcel.z);
             pose.mulPose(Axis.YP.rotationDegrees(state.itemSpin));
             pose.scale(state.itemScale, state.itemScale, state.itemScale);
-            state.itemState.submit(
-                    pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            parcel.model.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
         if (state.hasFluid && state.fluidFlowingSprite != null && state.fluidStillSprite != null) {
@@ -317,6 +330,8 @@ public final class PipeNozzleRenderer
         }
     }
 
+    private record ParcelState(ItemStackRenderState model, float x, float y, float z) {}
+
     static final class State extends BlockEntityRenderState {
         final Nozzle[] modes = new Nozzle[TransportNode.SIDES.length];
         final boolean[] connected = new boolean[TransportNode.SIDES.length];
@@ -325,11 +340,8 @@ public final class PipeNozzleRenderer
         boolean isTank;
         boolean steel;
         boolean hasNozzles;
-        boolean hasItem;
-        final ItemStackRenderState itemState = new ItemStackRenderState();
-        float itemX;
-        float itemY;
-        float itemZ;
+        int color;
+        final java.util.List<ParcelState> parcels = new java.util.ArrayList<>();
         float itemScale;
         float itemSpin;
         boolean hasFluid;

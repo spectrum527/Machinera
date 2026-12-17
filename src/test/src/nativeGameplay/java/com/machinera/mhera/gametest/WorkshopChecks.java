@@ -42,6 +42,7 @@ final class WorkshopChecks {
     private static final BlockPos CENTRIFUGE = EXTRACTOR.east(2);
     private final FluidCellChecks fluidCells = new FluidCellChecks();
     private final CellMachineChecks cellMachines = new CellMachineChecks();
+    private final AlloyFurnaceChecks alloys = new AlloyFurnaceChecks();
     private final PumpSourceChecks pumpSources = new PumpSourceChecks();
     private WorkshopNode electricHeater;
     private WorkshopNode solidHeater;
@@ -67,6 +68,7 @@ final class WorkshopChecks {
         var player = FakePlayerFactory.getMinecraft(world);
         fluidCells.setup(world, check);
         cellMachines.setup(world, check);
+        alloys.setup(world, check);
         var sulfur = WorkshopPlatform.itemStack("minecraft:sulfur", 3);
         if (!sulfur.isEmpty()) {
             var potent = WorkshopPlatform.itemStack("minecraft:potent_sulfur", 1);
@@ -331,6 +333,7 @@ final class WorkshopChecks {
         ++elapsed;
         var cellsReady = fluidCells.tick(world, check);
         var machinesReady = cellMachines.tick(world, check);
+        alloys.tick(world, elapsed, check);
         if (sulfurExtractor != null && elapsed == 400) {
             check.accept(
                     "native-three-sulfur-wait-without-spending-fe",

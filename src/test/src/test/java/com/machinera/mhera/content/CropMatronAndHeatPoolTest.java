@@ -76,10 +76,12 @@ class CropMatronAndHeatPoolTest {
         assertEquals(8 + HeatTier.LOW.heatingEnergyPerTick(), low.effectiveEnergyPerTick());
         assertEquals(8 + HeatTier.HIGH.heatingEnergyPerTick(), high.effectiveEnergyPerTick());
 
+        int ambientCount = ChemicalReactionRecipes.ambient().size();
+        int heatedCount = ChemicalReactionRecipes.heated().size();
         try {
             ChemicalReactionRecipes.applyDatapack(List.of(low, high));
-            assertEquals(18, ChemicalReactionRecipes.ambient().size());
-            assertEquals(19, ChemicalReactionRecipes.heated().size());
+            assertEquals(ambientCount, ChemicalReactionRecipes.ambient().size());
+            assertEquals(heatedCount + 2, ChemicalReactionRecipes.heated().size());
             assertTrue(
                     ChemicalReactionRecipes.ambient().stream()
                             .noneMatch(ChemicalReactionRecipe::isHeated));

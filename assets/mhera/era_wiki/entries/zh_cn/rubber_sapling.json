@@ -3,7 +3,7 @@
   "category": "ores_metals_items",
   "order": 170,
   "title": "橡胶树与橡胶木建材",
-  "summary": "自然分布在森林、丛林与各类平原群系的树脂树种，树干可再生分泌黏性树脂，木材可制作全套原版风格木质方块。",
+  "summary": "橡胶树主要生长在森林和丛林，平原上偶尔也能见到。树干可反复采脂，木材可制成木板、门和栅栏等建材。",
   "icon": "mhera:rubber_sapling",
   "tags": [
     "橡胶树苗",
@@ -36,7 +36,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "橡胶树自然生成于森林、丛林和平原群系，也分布在向日葵平原、积雪平原与冰刺之地。破坏§<item;mhera:rubber_leaves>可获得§<item;mhera:rubber_sapling>用于人工种植林场，长成的§<item;mhera:rubber_log>树干会随机带有树脂孔，可用§<link;mhera:treetap#overview;木龙头>反复采集黏性树脂。"
+          "text": "橡胶树生长在森林、丛林及其变种中，包括风袭森林和樱花树林。平原、向日葵平原、积雪平原和冰刺之地也会零星生成。树干呈灰褐色，树冠在高处展开。§<item;mhera:rubber_leaves>凋落或被破坏时有几率掉落§<item;mhera:rubber_sapling>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "树皮斜口下方的金黄色树脂表示可以采集。用§<link;mhera:treetap#overview;木龙头>或§<link;mhera:electric_treetap#overview;电动树脂提取器>右击树脂孔即可获得§<item;mhera:resin>。没有孔的§<item;mhera:rubber_log>和§<item;mhera:rubber_wood>可用§<link;mhera:rubber_bark_blade#overview;橡胶树皮切割刀片>开孔。"
         },
         {
           "type": "table",

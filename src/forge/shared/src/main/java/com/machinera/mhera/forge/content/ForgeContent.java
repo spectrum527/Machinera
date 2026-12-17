@@ -5,7 +5,7 @@ import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.client.ForgeClient;
 import com.machinera.mhera.logistics.TransportNode.Nozzle;
 import com.machinera.mhera.platform.ConfigFacade;
-import java.util.ArrayList;
+import com.machinera.mhera.world.RubberTimberBlock;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -48,7 +48,6 @@ public final class ForgeContent {
 
     private static final Map<MachineKind, RegistryObject<BlockEntityType<StorageDevice>>> STORAGES =
             new EnumMap<>(MachineKind.class);
-    private static final List<RegistryObject<Block>> CABLES = new ArrayList<>();
 
     static final RegistryObject<Item> RESIN =
             item("resin", () -> new Item(itemProperties("resin")));
@@ -79,8 +78,8 @@ public final class ForgeContent {
                     () ->
                             BlockEntityType.Builder.of(
                                             CableBlock.Conductor::new,
-                                            CABLES.stream()
-                                                    .map(RegistryObject::get)
+                                            ForgeRegistries.BLOCKS.getValues().stream()
+                                                    .filter(CableBlock.class::isInstance)
                                                     .toArray(Block[]::new))
                                     .build(null));
     static final RegistryObject<MenuType<MachineMenu>> MACHINE_MENU =
@@ -134,15 +133,9 @@ public final class ForgeContent {
                 }) {
             boolean specialized =
                     path.endsWith("detector_cable") || path.endsWith("splitter_cable");
-            CABLES.add(
-                    block(
-                            path,
-                            () ->
-                                    specialized
-                                            ? new CableBlock.Special(path)
-                                            : CableBlock.plain(path)));
+            block(path, () -> specialized ? new CableBlock.Special(path) : CableBlock.plain(path));
             String foam = path.substring(0, path.length() - "_cable".length()) + "_foam_cable";
-            CABLES.add(BLOCKS.register(foam, () -> CableBlock.foamed(path)));
+            BLOCKS.register(foam, () -> CableBlock.foamed(path));
         }
         for (String path :
                 new String[] {
@@ -191,7 +184,9 @@ public final class ForgeContent {
                 () ->
                         new DropExperienceBlock(
                                 BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)));
-        block("rubber_log", RubberTree.Log::new);
+        block(
+                "rubber_log",
+                () -> new RubberTimberBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)));
         block(
                 "rubber_leaves",
                 () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));

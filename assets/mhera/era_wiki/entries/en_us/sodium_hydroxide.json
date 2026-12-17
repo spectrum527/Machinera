@@ -27,6 +27,10 @@
         },
         {
           "type": "paragraph",
+          "text": "Use 200 mB with 8 Dried Kelp on low heat in a §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool> to make 1 Kelp Extract for §<link;mhera:iodine_tablet#overview;iodine production>."
+        },
+        {
+          "type": "paragraph",
           "text": "Loaded into a §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> or fed into a §<link;mhera:fluid_spreader#overview;Fluid Spreader> in Atomization mode (3 mB/t), it creates lingering caustic white mist that deals 4.5 physical and 4.5 magic damage while applying brief Blindness. The alkali also corrodes vanilla leather armor (including Leather Horse Armor) and leather or fur gear from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves), removing 20 durability per damage pulse (extensible via the #mhera:alkali_corrodible_armor item tag). Full Hazmat armor or powered Nano or Quantum suits reduce caustic damage to 25% and block Blindness."
         },
         {

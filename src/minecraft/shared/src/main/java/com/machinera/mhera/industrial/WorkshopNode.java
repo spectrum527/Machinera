@@ -51,7 +51,7 @@ public final class WorkshopNode extends WorkshopSaveBase
                 PowerOutputProvider,
                 EuBuffer,
                 MenuProvider {
-    private static final int BLAST_FURNACE_WORK_HEAT = 50_000;
+    static final int BLAST_FURNACE_WORK_HEAT = 50_000;
     private static final int BLAST_FURNACE_HEAT_CAPACITY = 100_000;
     // Work requires heat strictly above minHeat. The hottest built-in recipes need 5,000 HU.
     private static final int CENTRIFUGE_STANDBY_HEAT = 5_001;
@@ -1137,7 +1137,10 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory player, Player opener) {
-        return kind.kilnPort() ? null : new WorkshopMenu(id, player, this);
+        if (kind.kilnPort() || kind == WorkshopKind.COKE_KILN && !WorkshopCokeKiln.complete(this)) {
+            return null;
+        }
+        return new WorkshopMenu(id, player, this);
     }
 
     @Override
@@ -1321,6 +1324,7 @@ public final class WorkshopNode extends WorkshopSaveBase
         void restore(String fluid, int saved) {
             amount = 0;
             id = "";
+            fluid = com.machinera.mhera.content.IndustrialFluid.savedId(fluid);
             if (WorkshopPlatform.fluidExists(fluid)) {
                 fill(fluid, saved, false);
             }

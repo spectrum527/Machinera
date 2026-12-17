@@ -1,0 +1,38 @@
+{
+  "id": "rubber_bark_blade",
+  "category": "tools_weapons",
+  "order": 15,
+  "title": "橡胶树皮切割刀片",
+  "summary": "在带皮的橡胶原木或橡胶木上开树脂孔。每把刀片可开 4 个孔。",
+  "icon": "mhera:rubber_bark_blade",
+  "tags": [
+    "割胶",
+    "树脂孔",
+    "橡胶树",
+    "刀片"
+  ],
+  "item_bindings": [
+    "mhera:rubber_bark_blade"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "开孔与采脂",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "手持刀片，右击没有树脂孔的§<item;mhera:rubber_log>或§<item;mhera:rubber_wood>的侧面。新开的孔会立即渗出树脂，用§<link;mhera:treetap#overview;木龙头>或§<link;mhera:electric_treetap#overview;电动树脂提取器>右击同一面即可采集§<item;mhera:resin>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每个方块只能开一个孔。采集后留下的干孔会重新渗出树脂，无需再割。刀片有 4 点耐久，只有成功开孔才消耗 1 点。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:rubber_bark_blade",
+          "title": "橡胶树皮切割刀片合成配方"
+        }
+      ]
+    }
+  ]
+}

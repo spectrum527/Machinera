@@ -1,0 +1,74 @@
+{
+  "id": "sulfuric_acid",
+  "category": "fluids_cells",
+  "order": 211,
+  "title": "Sulfuric Acid and Sulfur Oxides",
+  "summary": "One sulfur dust yields 200 mB of sulfuric acid for leaching, electronics, fertilizer and chemical processing.",
+  "icon": "mhera:sulfuric_acid_cell",
+  "tags": [
+    "Sulfuric Acid",
+    "Sulfur Dioxide",
+    "Sulfur Trioxide"
+  ],
+  "item_bindings": [
+    "mhera:sulfuric_acid",
+    "mhera:sulfuric_acid_bucket",
+    "mhera:sulfuric_acid_cell",
+    "mhera:sulfur_dioxide",
+    "mhera:sulfur_dioxide_bucket",
+    "mhera:sulfur_dioxide_cell",
+    "mhera:sulfur_trioxide",
+    "mhera:sulfur_trioxide_bucket",
+    "mhera:sulfur_trioxide_cell"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In a §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>, react one sulfur dust with 1,000 mB of compressed air on low heat for 200 mB of sulfur dioxide. Add 500 mB of air on medium heat to make 200 mB of sulfur trioxide. Using 200 and 100 mB of oxygen respectively halves the processing times."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, absorb 200 mB of sulfur trioxide in the same amount of water for 200 mB of acid. Ordinary water takes 160 ticks and distilled water takes 80 ticks."
+        },
+        {
+          "type": "paragraph",
+          "text": "With the §<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion Upgrade>, put 800 mB of acid in the third input. Circulating absorption takes 40 ticks and returns 1,000 mB of acid. Route 800 mB back to the input and lock the recipe for continuous operation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use 200 mB of acid to leach two crushed copper ore into three purified crushed copper ore, or to reclaim four slag. Cleaning unwaxed copper removes oxidation from eight pieces at a time and preserves their shape."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other uses include circuits, advanced rechargeable batteries, fertilizer, §<link;mhera:gypsum#overview;gypsum>, §<link;mhera:hydrochloric_acid#overview;hydrochloric acid>, §<link;mhera:sodium_silicate_solution#overview;precipitated silica> and §<link;mhera:hydrolysate#overview;sugar hydrolysate>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:iodine_tablet#overview;Iodine extraction> uses 100 mB of Sulfuric Acid and 100 mB of §<link;mhera:chlorine#overview;Chlorine> per Kelp Extract to produce 4 Iodine."
+        }
+      ]
+    },
+    {
+      "id": "field_use",
+      "title": "Cells and atomization",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Crouch and use a universal cell of acid on calcite with a universal water cell in the off hand. Each cell supplies 200 mB and the calcite yields two gypsum dust."
+        },
+        {
+          "type": "paragraph",
+          "text": "Crouch and use the acid cell on unwaxed oxidized copper. Each piece costs 7, 13 or 19 mB depending on oxidation. Double slabs count as two pieces before rounding up. Empty and remove blocks with stored data such as chests before cleaning them in a reaction pool."
+        },
+        {
+          "type": "paragraph",
+          "text": "The §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> consumes 10 mB of acid per tick. Direct hits, mist and contact with placed acid deal 6 base damage and cause Blindness for 3 seconds. Armor can reduce 3 of the 6 damage. Each susceptible metal piece loses 12 durability. Gold armor takes no wear. A full protective suit prevents all three effects."
+        }
+      ]
+    }
+  ]
+}

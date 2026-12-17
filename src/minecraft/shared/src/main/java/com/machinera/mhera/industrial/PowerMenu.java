@@ -19,7 +19,7 @@ final class PowerMenu extends DeviceAccessMenu {
     final boolean guest;
     final int playerStart;
     final PowerInventory live;
-    final SimpleContainerData data = new SimpleContainerData(22);
+    final SimpleContainerData data = new SimpleContainerData(25);
     private final Container contents;
     final int machineSlots;
 
@@ -173,8 +173,13 @@ final class PowerMenu extends DeviceAccessMenu {
         value(2, (int) Math.round(n.storedEu()));
         value(4, n.hullHeat());
         value(6, n.reactor.limit());
-        value(8, (int) Math.round(n.reactorOutput() * 10));
+        value(8, n.isFluidReactor() ? n.warmedLastCycle : (int) Math.round(n.reactorOutput() * 10));
         var tank = kind == PowerKind.REACTOR_FLUID_PORT ? n.coolantTank() : n;
+        if (core() || kind == PowerKind.REACTOR_FLUID_PORT) {
+            data.set(22, tank == null ? 0 : tank.moderator.kind());
+            data.set(23, tank == null ? 0 : tank.moderator.amount(false));
+            data.set(24, tank == null ? 0 : tank.moderator.amount(true));
+        }
         data.set(10, tank == null ? 0 : tank.coolant);
         data.set(11, tank == null ? 0 : tank.hotCoolant);
         value(14, (int) n.capacity());

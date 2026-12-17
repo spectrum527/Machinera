@@ -1,0 +1,36 @@
+{
+  "id": "sodium_silicate_solution",
+  "category": "fluids_cells",
+  "order": 213,
+  "title": "Sodium Silicate and Reinforced Rubber",
+  "summary": "Sodium silicate solution yields precipitated silica for reinforcing rubber.",
+  "icon": "mhera:sodium_silicate_solution_cell",
+  "tags": [
+    "Sodium Silicate Solution",
+    "Precipitated Silica",
+    "Reinforced Rubber"
+  ],
+  "item_bindings": [
+    "mhera:sodium_silicate_solution",
+    "mhera:sodium_silicate_solution_bucket",
+    "mhera:sodium_silicate_solution_cell",
+    "mhera:precipitated_silica",
+    "mhera:reinforced_rubber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On low heat, four silicon dioxide dust and 250 mB of sodium hydroxide solution yield 500 mB of sodium silicate solution. Combine 1,000 mB of the solution with 200 mB of §<link;mhera:sulfuric_acid#overview;sulfuric acid> at ambient temperature to obtain eight precipitated silica and one sodium sulfate dust."
+        },
+        {
+          "type": "paragraph",
+          "text": "One precipitated silica and four rubber yield eight reinforced rubber on low heat. Each piece insulates one bare copper or tin cable."
+        }
+      ]
+    }
+  ]
+}

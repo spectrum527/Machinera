@@ -1,0 +1,38 @@
+{
+  "id": "gypsum",
+  "category": "ores_metals_items",
+  "order": 251,
+  "title": "Gypsum and Plasterboard",
+  "summary": "Gypsum dust is used for construction foam, prefabricated walls and two building blocks.",
+  "icon": "mhera:gypsum_block",
+  "tags": [
+    "Gypsum Dust",
+    "Gypsum Block",
+    "Paper-Faced Gypsum Board"
+  ],
+  "item_bindings": [
+    "mhera:gypsum_dust",
+    "mhera:gypsum_block",
+    "mhera:gypsum_board"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Production and uses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Phosphate fertilizer yields gypsum dust as a byproduct. React one calcite with 200 mB each of §<link;mhera:sulfuric_acid#overview;sulfuric acid> and water to make two dust directly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Four dust pack into one reversible gypsum block. Two dust and two paper make two paper-faced gypsum boards. Both blocks can be placed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The gypsum slurry recipe yields 1,000 mB of §<link;mhera:construction_foam#overview;construction foam>. Add one more gypsum dust to produce ten white walls."
+        }
+      ]
+    }
+  ]
+}

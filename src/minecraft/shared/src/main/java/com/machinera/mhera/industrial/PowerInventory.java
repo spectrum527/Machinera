@@ -255,6 +255,11 @@ final class PowerInventory extends SimpleContainer
     }
 
     @Override
+    public boolean spendFuel(int cells) {
+        return device.moderator.spendFuel(cells);
+    }
+
+    @Override
     public int wear(int slot) {
         return PowerPlatform.use(getItem(slot));
     }

@@ -65,7 +65,8 @@ class CellAndRubberDataTest(unittest.TestCase):
                     self.assertEqual(model["textures"]["layer0"], "minecraft:item/bucket", bucket)
                     self.assertIn(model["textures"]["layer1"],
                                   (f"mhera:items/bucket/{fluid}", f"mhera:items/bucket_contents/{fluid}"))
-                    if fluid in ("hydrogen", "biogas", "steam", "superheated_steam"):
+                    if fluid in ("hydrogen", "biogas", "steam", "superheated_steam",
+                                 "sulfur_dioxide", "sulfur_trioxide", "deuterium", "tritium", "fusion_fuel"):
                         for view in ("gui", "ground", "fixed", "head", "thirdperson_righthand"):
                             self.assertEqual(model["display"][view]["rotation"][2], 180, bucket)
                         self.assertEqual(model["display"]["firstperson_righthand"]["rotation"][2], -155, bucket)
@@ -106,20 +107,61 @@ class CellAndRubberDataTest(unittest.TestCase):
                 self.assertIn("mhera:coolant_cell", coolant_ids)
                 for recipe, consumed in [("classic/bio_cell", "empty"), ("world/hydration_cell", "bind_water"), ("classic/heavy_water_bucket", "water")]:
                     self.assertEqual(read(recipes, recipe)["cell_use"], consumed)
-                tag = read(data, "tags/worldgen/biome/has_rubber_trees")
-                self.assertFalse(tag["replace"])
-                self.assertEqual(set(tag["values"]), {
-                    "#minecraft:is_forest", "#minecraft:is_jungle", "minecraft:plains",
-                    "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:ice_spikes",
+                blade = read(recipes, "rubber_bark_blade")
+                self.assertEqual(blade["pattern"], [" P", "S "])
+                self.assertEqual(tag(blade["key"]["P"]), ns + ":plates/iron")
+                self.assertEqual(tag(blade["key"]["S"]), ns + ":rods/wooden")
+                self.assertEqual(blade["result"], {field: "mhera:rubber_bark_blade", "count": 1})
+                assets = output / "assets/mhera"
+                sprite = read(assets, "models/item/rubber_bark_blade")
+                self.assertEqual(sprite["parent"], "minecraft:item/handheld")
+                self.assertEqual(sprite["textures"]["layer0"], "mhera:items/tool/rubber_bark_blade")
+                if target.startswith("neoforge-26."):
+                    self.assertEqual(read(assets, "items/rubber_bark_blade")["model"]["model"],
+                                     "mhera:item/rubber_bark_blade")
+                for name in ("rubber_log", "rubber_wood"):
+                    variants = read(assets, "blockstates/" + name)["variants"]
+                    self.assertEqual(len(variants), 27)
+                    intact = read(assets, "models/block/" + variants["axis=x,resin_hole=none"]["model"].split("/")[-1])
+                    self.assertEqual(intact["elements"][0]["faces"]["north"]["rotation"], 90)
+                    for axis in "xyz":
+                        for kind in ("wet", "dry"):
+                            for face in ("north", "south", "east", "west"):
+                                key = f"axis={axis},resin_hole={kind}_{face}"
+                                model = variants[key]["model"].removeprefix("mhera:")
+                                textures = read(assets, "models/" + model)["textures"]
+                                self.assertEqual(textures[face], f"mhera:blocks/resource/rubber_wood_{kind}_front")
+                                self.assertEqual(sum(t.endswith("_front") for t in textures.values()), 1)
+                                if name == "rubber_wood":
+                                    self.assertNotIn("bottomtop", str(textures))
+
+                forest = read(data, "tags/worldgen/biome/has_rubber_trees")
+                self.assertFalse(forest["replace"])
+                self.assertCountEqual(forest["values"], [
+                    "#minecraft:is_forest", "#minecraft:is_jungle", "minecraft:windswept_forest",
+                    {"id": "minecraft:cherry_grove", "required": False},
+                ])
+                plains = read(data, "tags/worldgen/biome/has_sparse_rubber_trees")
+                self.assertFalse(plains["replace"])
+                self.assertEqual(set(plains["values"]), {
+                    "minecraft:plains", "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:ice_spikes",
                 })
-                modifier = read(data, ("forge" if forge else "neoforge")+"/biome_modifier/add_rubber_tree")
-                self.assertEqual(modifier["biomes"], "#mhera:has_rubber_trees")
-                self.assertEqual(modifier["features"], "mhera:rubber_tree")
-                placed = read(data, "worldgen/placed_feature/rubber_tree")["placement"]
-                self.assertIn({"type": "minecraft:rarity_filter", "chance": 6}, placed)
-                predicates = next(p["predicate"] for p in placed if p["type"] == "minecraft:block_predicate_filter")
-                self.assertEqual(predicates["type"], "minecraft:any_of")
-                self.assertEqual(predicates["predicates"][0]["state"]["Name"], "mhera:rubber_sapling")
-                ground = predicates["predicates"][1]["predicates"]
-                self.assertEqual(ground[0]["blocks"], ["minecraft:snow_block"])
-                self.assertEqual(ground[1]["tag"], "minecraft:dirt")
+                loader = "forge" if forge else "neoforge"
+                for feature, biome_tag, chance in (("rubber_tree", "has_rubber_trees", []),
+                                                   ("rubber_tree_sparse", "has_sparse_rubber_trees", [12])):
+                    modifier = read(data, f"{loader}/biome_modifier/add_{feature}")
+                    self.assertEqual(modifier["biomes"], "#mhera:" + biome_tag)
+                    self.assertEqual(modifier["features"], "mhera:" + feature)
+                    self.assertEqual(modifier["step"], "vegetal_decoration")
+                    placed = read(data, "worldgen/placed_feature/" + feature)
+                    self.assertEqual(placed["feature"], "mhera:rubber_tree")
+                    steps = placed["placement"]
+                    self.assertEqual([p["chance"] for p in steps if p["type"] == "minecraft:rarity_filter"], chance)
+                    self.assertIn({"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}, steps)
+                    self.assertIn({"type": "minecraft:biome"}, steps)
+                    predicates = next(p["predicate"] for p in steps if p["type"] == "minecraft:block_predicate_filter")
+                    self.assertEqual(predicates["type"], "minecraft:any_of")
+                    self.assertEqual(predicates["predicates"][0]["state"]["Name"], "mhera:rubber_sapling")
+                    ground = predicates["predicates"][1]["predicates"]
+                    self.assertEqual(ground[0]["blocks"], ["minecraft:snow_block"])
+                    self.assertEqual(ground[1]["tag"], "minecraft:dirt")

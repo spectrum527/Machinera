@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.FluidSpreaderLogic;
+import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.gui.PanelCanvas;
 import com.machinera.mhera.industrial.WorkshopLayout.Area;
 import com.machinera.mhera.industrial.WorkshopLayout.Meter;
@@ -61,12 +62,20 @@ final class WorkshopPanel {
         }
         for (var picture : layout.pictures) {
             var area = picture.area();
+            int v = picture.uv().y();
+            // Idle parts are painted on the panel. Moving frames run down the atlas.
+            if (picture.kineticFrames() > 0) {
+                if (menu.motion() <= 0) continue;
+                long frameNanos = menu.motion() >= 400 ? 60_000_000L : 120_000_000L;
+                int frame = Math.floorMod(System.nanoTime() / frameNanos, picture.kineticFrames());
+                v += frame * area.height();
+            }
             canvas.blit(
                     picture.atlas(),
                     area.x(),
                     area.y(),
                     picture.uv().x(),
-                    picture.uv().y(),
+                    v,
                     area.width(),
                     area.height(),
                     picture.textureWidth(),
@@ -76,9 +85,26 @@ final class WorkshopPanel {
             meter(menu, canvas, meter);
         }
         for (var control : layout.controls) {
+            var area = control.area();
             if (control.icon().equals("heater_current") || control.icon().equals("spreader_mode")) {
-                var area = control.area();
                 drawBeveledButton(canvas, area.x(), area.y(), area.width(), area.height());
+            } else if (control.icon().equals("former")
+                    || control.icon().equals("replication")
+                    || control.icon().equals("cycle_mode")) {
+                boolean selected =
+                        control.icon().equals("replication") && control.action() == menu.mode() + 1;
+                boolean hovered = area.contains(mouseX, mouseY);
+                if (hovered || selected) {
+                    int color = hovered ? 0xffbcf8ff : 0xffcf96ff;
+                    drawHighlightFrame(
+                            canvas,
+                            area.x(),
+                            area.y(),
+                            area.x() + area.width(),
+                            area.y() + area.height(),
+                            color,
+                            color);
+                }
             }
         }
         if (menu.device().equals("canner")) {
@@ -165,18 +191,18 @@ final class WorkshopPanel {
         }
         for (var label : layout.labels) {
             var area = label.area();
-            var text = readout(menu, label.value());
-            if (menu.device().equals("steam_kinetic_generator")
-                    && label.value() == Readout.KINETIC
-                    && menu.tank(0).amount() > 0) {
-                canvas.fill(
-                        area.x() - 2,
-                        area.y() - 1,
-                        area.x() + area.width() + 2,
-                        area.y() + 9,
-                        0x880c141c);
-            }
+            var text =
+                    switch (label.value()) {
+                        case INLET -> label(menu.tank(0).role());
+                        case OUTLET -> label(menu.tank(1).role());
+                        case BYPRODUCT -> label(menu.tank(2).role());
+                        default -> readout(menu, label.value());
+                    };
             int ink = label.light() ? LCD : DARK;
+            if (label.value() == Readout.KINETIC_GENERATION) ink = 0xffffcf74;
+            if (label.value() == Readout.ACTIVE && menu.overWind()) ink = 0xffff9470;
+            if (label.value() == Readout.BOILER_SCALE
+                    && menu.boilerScale() == WorkshopThermal.BOILER_SCALE_LIMIT) ink = 0xffff9470;
             var fitted = fit.apply(text, area.width() - 2);
             if (menu.device().equals("uu_scanner")
                     || (fitted != text
@@ -184,7 +210,8 @@ final class WorkshopPanel {
                             && label.value() != Readout.PATTERN)) {
                 canvas.fittedText(
                         text, area.x() + area.width() / 2, area.y(), area.width() - 2, ink);
-            } else if (label.value() == Readout.HEAT_OUTPUT
+            } else if (label.centered()
+                    || label.value() == Readout.HEAT_OUTPUT
                     || label.value() == Readout.HEATER_RESISTANCE) {
                 canvas.text(fitted, area.x() + area.width() / 2, area.y(), ink, true);
             } else {
@@ -193,7 +220,25 @@ final class WorkshopPanel {
         }
         for (var control : layout.controls) {
             var area = control.area();
-            if (control.icon().equals("mode")) {
+            if (control.icon().equals("former")) {
+                canvas.fittedText(
+                        control.caption(menu),
+                        area.x() + area.width() / 2 + 6,
+                        area.y() + 7,
+                        area.width() - 36,
+                        LCD);
+            } else if (control.icon().equals("cycle_mode")) {
+                var caption =
+                        menu.device().equals("classic_electrolyzer")
+                                ? label("storage_mode." + menu.mode())
+                                : control.caption(menu);
+                canvas.fittedText(
+                        caption,
+                        area.x() + area.width() / 2 - 5,
+                        area.y() + (area.height() - 8) / 2,
+                        area.width() - 22,
+                        LCD);
+            } else if (control.icon().equals("mode")) {
                 canvas.text(
                         fit.apply(control.caption(menu), area.width() - 2),
                         area.x() + area.width() / 2,
@@ -237,6 +282,9 @@ final class WorkshopPanel {
                 lines.addAll(heatSourceTooltip(menu));
             } else if (menu.heatMeter()) {
                 lines.add(readout(menu, Readout.HEAT));
+                if (menu.device().equals("steam_generator")) {
+                    lines.addAll(scaleTooltip(menu));
+                }
             }
             for (int i = 0; i < 4; i++) {
                 if (menu.tank(i).maximum() > 0) lines.add(tankReadout(menu.tank(i)));
@@ -245,6 +293,16 @@ final class WorkshopPanel {
         }
         for (var control : layout.controls) {
             if (control.area().contains(x, y)) {
+                if (control.icon().equals("cycle_mode")) {
+                    return List.of(
+                            control.caption(menu),
+                            label("control.cycle_mode").copy().withStyle(ChatFormatting.GRAY));
+                }
+                if (control.icon().equals("former")) {
+                    return List.of(
+                            control.caption(menu),
+                            label("control.cycle_former").copy().withStyle(ChatFormatting.GRAY));
+                }
                 if (control.icon().equals("heater_current")) {
                     var lines = new ArrayList<Component>();
                     lines.add(control.caption(menu));
@@ -280,6 +338,24 @@ final class WorkshopPanel {
         }
         for (var meter : layout.meters) {
             if (meter.area().contains(x, y)) {
+                if (meter.value() == Readout.CRANK_STORED) return crankTooltip(menu);
+                if (meter.value() == Readout.HEAT_OUTPUT) return heatSourceTooltip(menu);
+                if (meter.value() == Readout.BOILER_SCALE) return scaleTooltip(menu);
+                if (meter.value() == Readout.HEAT && menu.device().equals("steam_generator")) {
+                    return List.of(
+                            readout(menu, Readout.HEAT),
+                            label(
+                                    "boiling_threshold",
+                                    WorkshopThermal.boilingThreshold(menu.mode())));
+                }
+                if (menu.device().equals("solar_distiller") && meter.value() == Readout.ACTIVE) {
+                    return List.of(readout(menu, Readout.ACTIVE), label("distiller_sky"));
+                }
+                if (menu.device().equals("blast_furnace") && meter.value() == Readout.HEAT) {
+                    return List.of(
+                            readout(menu, Readout.HEAT),
+                            label("blast_threshold", WorkshopNode.BLAST_FURNACE_WORK_HEAT));
+                }
                 if (meter.value() == Readout.PROGRESS) {
                     if (menu.fabricatesMatter()) {
                         return List.of(
@@ -300,6 +376,16 @@ final class WorkshopPanel {
         }
         for (var display : layout.labels) {
             if (display.area().contains(x, y)) {
+                if (display.value() == Readout.CRANK_STORED
+                        || display.value() == Readout.CRANK_YIELD) {
+                    return crankTooltip(menu);
+                }
+                if (display.value() == Readout.STIRLING_CYCLE) {
+                    return List.of(
+                            readout(menu, Readout.STIRLING_CYCLE),
+                            label("heat_buffer", menu.heat(), StirlingPhysics.KINETIC_HU));
+                }
+                if (display.value() == Readout.BOILER_SCALE) return scaleTooltip(menu);
                 if (display.value() == Readout.HEAT_OUTPUT) {
                     return heatSourceTooltip(menu);
                 }
@@ -332,9 +418,31 @@ final class WorkshopPanel {
         return new Area(layout.width + 4, 4, 10, 10);
     }
 
+    private static List<Component> scaleTooltip(WorkshopMenu menu) {
+        int limit = WorkshopThermal.BOILER_SCALE_LIMIT;
+        return List.of(
+                label("boiler_scale", menu.boilerScale() + " / " + limit),
+                label(menu.boilerScale() >= limit ? "boiler_blocked" : "boiler_water"));
+    }
+
+    private static List<Component> crankTooltip(WorkshopMenu menu) {
+        return List.of(
+                readout(menu, Readout.CRANK_STORED), label("crank_hint", WorkshopKinetic.CRANK_KU));
+    }
+
+    private static Component status(WorkshopMenu menu) {
+        boolean wind = menu.device().equals("wind_kinetic_generator");
+        if (wind || menu.device().equals("water_kinetic_generator")) {
+            if (!menu.slots.get(0).hasItem()) return label("rotor_missing");
+            if (menu.overWind()) return label("rotor_overwind");
+            if (!menu.active()) return label(wind ? "wind_still" : "water_still");
+        }
+        return label(menu.active() ? "running" : "waiting");
+    }
+
     private static Component readout(WorkshopMenu menu, Readout readout) {
         return switch (readout) {
-            case ACTIVE -> label(menu.active() ? "running" : "waiting");
+            case ACTIVE -> status(menu);
             case PROGRESS ->
                     menu.fabricatesMatter()
                             ? label("matter_progress", matterPercent(menu.progress()))
@@ -347,6 +455,11 @@ final class WorkshopPanel {
                                     matterFe(menu.progressTarget()))
                             : label("energy", menu.energy(), menu.capacity());
             case HEAT -> label("heat", menu.heat());
+            case BOILER_SCALE -> {
+                int scale = menu.boilerScale();
+                int percent = scale * 100 / WorkshopThermal.BOILER_SCALE_LIMIT;
+                yield label("boiler_scale", scale > 0 && percent == 0 ? "<1%" : percent + "%");
+            }
             case HEAT_OUTPUT -> label("heat_output", menu.heatOutput(), menu.maxHeatOutput());
             case HEATER_RESISTANCE ->
                     label(
@@ -355,6 +468,19 @@ final class WorkshopPanel {
             case KINETIC -> label("kinetic", menu.motion());
             case KINETIC_AVAILABLE -> label("kinetic_available", menu.motion());
             case KINETIC_INPUT -> label("kinetic_input", menu.motion());
+            // WorkshopKinetic.convert adds one FE to the buffer for every KU accepted.
+            case KINETIC_GENERATION -> label("kinetic_generation", menu.motion());
+            case KINETIC_OUTPUT -> label("kinetic_output", menu.motion());
+            case CRANK_STORED -> label("crank_stored", menu.heat(), WorkshopKinetic.CRANK_CAPACITY);
+            case CRANK_YIELD -> label("crank_yield", WorkshopKinetic.CRANK_KU);
+            case ROTOR_LIFE -> {
+                int max = menu.rotorDurability();
+                if (max == 0) yield label("rotor_life", menu.slots.get(0).hasItem() ? "∞" : "–");
+                int remaining = menu.rotorRemaining();
+                long percent = remaining * 100L / max;
+                yield label("rotor_life", remaining > 0 && percent == 0 ? "<1%" : percent + "%");
+            }
+            case STIRLING_CYCLE -> label("stirling_cycle", StirlingPhysics.KINETIC_HU);
             case MODE -> menu.controlLabel();
             case RECIPE -> menu.job();
             case PATTERN -> menu.patternName();
@@ -380,6 +506,10 @@ final class WorkshopPanel {
                     case ENERGY -> menu.capacity();
                     case PROGRESS -> menu.duration();
                     case HEAT -> meter.maximum();
+                    case CRANK_STORED -> WorkshopKinetic.CRANK_CAPACITY;
+                    case ROTOR_LIFE -> menu.rotorDurability();
+                    case HEAT_OUTPUT -> menu.maxHeatOutput();
+                    case BOILER_SCALE -> WorkshopThermal.BOILER_SCALE_LIMIT;
                     case ACTIVE -> 1;
                     case INLET -> menu.tank(0).maximum();
                     case OUTLET -> menu.tank(1).maximum();
@@ -391,6 +521,10 @@ final class WorkshopPanel {
                     case ENERGY -> menu.energy();
                     case PROGRESS -> menu.progress();
                     case HEAT -> menu.heat();
+                    case CRANK_STORED -> menu.heat();
+                    case ROTOR_LIFE -> menu.rotorRemaining();
+                    case HEAT_OUTPUT -> menu.heatOutput();
+                    case BOILER_SCALE -> menu.boilerScale();
                     case ACTIVE -> menu.active() ? 1 : 0;
                     case INLET -> menu.tank(0).amount();
                     case OUTLET -> menu.tank(1).amount();
@@ -431,6 +565,19 @@ final class WorkshopPanel {
                 canvas.fill(
                         area.x(), area.y() + dy, area.x() + width, area.y() + area.height(), paint);
             }
+        }
+        if (meter.value() == Readout.HEAT
+                && menu.device().equals("steam_generator")
+                && maximum > 0) {
+            int target = WorkshopThermal.boilingThreshold(menu.mode());
+            int x = area.x() + area.width() * target / maximum;
+            canvas.fill(x - 1, area.y(), x + 1, area.y() + area.height(), 0xff172431);
+            canvas.fill(
+                    x,
+                    area.y(),
+                    x + 1,
+                    area.y() + area.height(),
+                    menu.heat() >= target ? 0xff73efac : LCD);
         }
         var overlay = meter.overlay();
         if (overlay != null) {

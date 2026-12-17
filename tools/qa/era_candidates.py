@@ -82,7 +82,7 @@ def audit(output=None, check_dependencies=True):
         table = csv.reader(stream, delimiter='\t')
         next(table)
         expected = {key: tuple(map(int, values)) for key, *values in table}
-    require(len(expected) == 64, 'expected 64 independent recipe budgets')
+    require(len(expected) == 104, 'expected 104 independent recipe budgets')
     files = {}
     checksums = {}
     definitions = {}
@@ -90,6 +90,29 @@ def audit(output=None, check_dependencies=True):
                 .read_text().splitlines() if s.startswith('mhera-'))
     for target in TARGETS:
         loader, mc = target.split('-', 1)
+        budgets = expected.copy()
+        shapes = ['cut_copper', 'cut_copper_slab', 'cut_copper_stairs']
+        if loader == 'neoforge':
+            shapes += ['chiseled_copper', 'copper_grate', 'copper_bulb', 'copper_door', 'copper_trapdoor']
+        if mc.startswith('26.'):
+            shapes += ['copper_chest', 'copper_golem_statue', 'copper_bars', 'copper_chain',
+                       'copper_lantern', 'lightning_rod']
+        pulp = 'mhera:chemical_reaction/wood_pulp_paper'
+        species = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'rubber']
+        if mc != '1.19.2':
+            species.append('cherry')
+        if mc.startswith('26.'):
+            species.append('pale_oak')
+        for species_id in species:
+            for kind in ('log', 'wood'):
+                for prefix in ('', 'stripped_'):
+                    path = prefix + species_id + '_' + kind
+                    if path != 'oak_log':
+                        budgets[pulp + '_' + path] = expected[pulp]
+        for stage in ('exposed', 'weathered', 'oxidized'):
+            base = f'mhera:chemical_reaction/clean_{stage}_copper'
+            for shape in shapes:
+                budgets[base + '_' + shape] = expected[base]
         found = {}
         for mod, repo in REPOS.items():
             if mod == 'cpera' and mc != '26.1.2':
@@ -109,9 +132,9 @@ def audit(output=None, check_dependencies=True):
                 metadata(archive, loader, mc, mod)
                 for key, budget, data in recipes(archive, mod):
                     require(key not in found, f'{target}: duplicate {key}')
-                    require(expected.get(key) == budget, f'{target} {key}: {budget} vs {expected.get(key)}')
+                    require(budgets.get(key) == budget, f'{target} {key}: {budget} vs {budgets.get(key)}')
                     found[key] = data
-        require(expected.keys() == found.keys(), f'{target}: missing {expected.keys() - found.keys()}')
+        require(budgets.keys() == found.keys(), f'{target}: missing {budgets.keys() - found.keys()}')
         definitions[target] = found
         print(target, len(found), 'packaged reaction definitions checked')
     require(len(files) == 36, 'wrong number of artifacts')

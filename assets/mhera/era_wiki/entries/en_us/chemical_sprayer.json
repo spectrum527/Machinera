@@ -3,14 +3,15 @@
   "category": "tools_weapons",
   "order": 136,
   "title": "Chemical Sprayer",
-  "summary": "Corrosion-resistant aerosol sprayer with a 4,000 mB tank that deploys lingering Chlorine or Sodium Hydroxide clouds, countered by full Hazmat or powered NanoSuit and QuantumSuit armor.",
+  "summary": "Holds 4,000 mB of chlorine, sodium hydroxide solution or sulfuric acid. Full protective suits reduce exposure.",
   "icon": "mhera:chemical_sprayer",
   "tags": [
     "chemical sprayer",
     "chlorine",
     "sodium hydroxide",
     "hazmat",
-    "weapon"
+    "weapon",
+    "Sulfuric Acid"
   ],
   "item_bindings": [
     "mhera:chemical_sprayer"
@@ -22,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_sprayer> sprays chlor-alkali fluids through an electric atomizing nozzle from a lead-lined tank. Load §<link;mhera:chlorine#overview;Chlorine> or §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> in a §<link;mhera:canner#overview;Canning Machine>, then hold Right-Click to blanket the target area with 3-second lingering chemical clouds."
+          "text": "Fill the §<item;mhera:chemical_sprayer> with §<link;mhera:chlorine#overview;Chlorine>, §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> or §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> in a §<link;mhera:canner#overview;Canning Machine>. Hold the use button to spray. A full tank of acid lasts 400 ticks (20 seconds)."
         },
         {
           "type": "table",
@@ -37,7 +38,7 @@
             ],
             [
               "Lingering cloud mechanics",
-              "Spawns clouds with a 3.0 to 3.2 block radius lasting 60 ticks (3 s), pulsing every 5 ticks"
+              "Clouds have a radius of 2.5 to 3.2 blocks, last 40 to 60 ticks and pulse every 5 ticks."
             ],
             [
               "Safety",
@@ -82,12 +83,22 @@
               "Reduced to 25% damage and blindness negated"
             ],
             [
+              "§<link;mhera:sulfuric_acid#overview;Sulfuric Acid>",
+              "10 mB/t, 7 blocks",
+              "3 physical and 3 magic damage with Blindness I for 3 seconds. Acid mist lasts 40 ticks and has a radius of 2.5 blocks.",
+              "Prevents damage, blindness and corrosion"
+            ],
+            [
               "Unstable Mana (active with Advera)",
               "16 mB/t / 8.0 blocks",
               "10.5 magic damage with lingering violet cloud (2.5 block radius, 40 ticks); no status debuff or armor corrosion",
               "Reduced to 20% damage"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Each acid hit costs iron, chainmail, copper and bronze armor 12 durability per piece. Gold armor takes no wear, though the wearer can still take damage and suffer Blindness. Selected metal armor from the Twilight Forest, the Aether, Cataclysm, Ice and Fire, Mekanism and Mekanism Tools can also corrode. Corrosion only affects items with durability, including iron, chainmail, gravitite and valkyrie gloves in functional Curios slots."
         },
         {
           "type": "paragraph",

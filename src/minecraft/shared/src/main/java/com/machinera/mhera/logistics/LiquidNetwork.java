@@ -2,7 +2,6 @@ package com.machinera.mhera.logistics;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -60,8 +59,11 @@ final class LiquidNetwork {
                 var nozzle = node.nozzle(side);
                 if (legacyRate > 0 || nozzle == TransportNode.Nozzle.EXTRACTION) {
                     if (!TransportNode.fluidOutput(other, face)) continue;
+                    // Pump covers have a fixed intake and fill this segment's buffer.
+                    // Their outflow still competes for the physical segment's transfer rate.
                     int rate = legacyRate > 0 ? legacyRate : extractionBudget;
                     int drawn = pump(world, node, pos, side, face, tank, rate, tick);
+                    if (drawn > 0) node.lastFluidInput = tick;
                     if (legacyRate == 0) extractionBudget -= drawn;
                 } else if (TransportNode.fluidInput(other, face)
                         && (tank != null || TransportPlatform.hasFluidPort(world, pos, face))) {
@@ -124,82 +126,176 @@ final class LiquidNetwork {
         return pipe.liquid == null || pipe.liquid.equals(key);
     }
 
+    private record Outlet(End end, Link link, int limit, int weight) {}
+
+    private static final class Demand {
+        final List<Outlet> outputs = new ArrayList<>();
+        int weight;
+        long limit;
+
+        void add(Outlet outlet) {
+            outputs.add(outlet);
+            weight += outlet.weight;
+            limit += outlet.limit;
+        }
+    }
+
+    /**
+     * Propagate demand up a shortest-path tree rooted at recent inlets. A nearby accepting tank
+     * competes with downstream outlets on equal terms. The second distance map lets residual liquid
+     * leave dead ends after a valve closes or a supply stops.
+     */
     private static void route(
             ServerLevel world,
             List<TransportNode> nodes,
             Map<TransportNode, Ports> ports,
             FluidKey key,
             long tick) {
-        Map<TransportNode, Integer> distance = new HashMap<>();
-        var queue = new ArrayDeque<TransportNode>();
+        var demand = new HashMap<TransportNode, Demand>();
+        var nearest = new HashMap<TransportNode, Integer>();
+        var sinks = new ArrayDeque<TransportNode>();
+        var parent = new HashMap<TransportNode, TransportNode>();
+        var order = new ArrayList<TransportNode>();
+        var available = new HashMap<TransportNode, Integer>();
+        var intake = new HashMap<TransportNode, Integer>();
         for (var pipe : nodes) {
             if (!compatible(pipe, key)) continue;
+            int rate = pipe.spec.rate();
+            // Freeze this tick's supply before any internal transfers, even around a loop.
+            available.put(pipe, Math.min(rate, pipe.amount));
+            intake.put(pipe, rate);
+            var branch = new Demand();
+            demand.put(pipe, branch);
             for (var end : ports.get(pipe).ends) {
-                if (deliver(world, end, key, 1, true) > 0) {
-                    queue.add(pipe);
-                    distance.put(pipe, 0);
+                int limit = deliver(world, end, key, rate, true);
+                if (limit > 0) branch.add(new Outlet(end, null, Math.min(rate, limit), 1));
+            }
+            if (branch.weight > 0) {
+                nearest.put(pipe, 0);
+                sinks.add(pipe);
+            }
+            if (pipe.lastFluidInput != Long.MIN_VALUE && tick - pipe.lastFluidInput <= 40) {
+                order.add(pipe);
+                parent.put(pipe, pipe);
+            }
+        }
+        while (!sinks.isEmpty()) {
+            var pipe = sinks.remove();
+            for (var link : ports.get(pipe).links) {
+                if (demand.containsKey(link.pipe)
+                        && nearest.putIfAbsent(link.pipe, nearest.get(pipe) + 1) == null)
+                    sinks.add(link.pipe);
+            }
+        }
+        for (int i = 0; i < order.size(); i++) {
+            var pipe = order.get(i);
+            for (var link : ports.get(pipe).links) {
+                if (demand.containsKey(link.pipe) && parent.putIfAbsent(link.pipe, pipe) == null)
+                    order.add(link.pipe);
+            }
+        }
+        // Work backwards so outgoing liquid frees space before a branch is refilled.
+        for (int i = order.size() - 1; i >= 0; i--) {
+            var pipe = order.get(i);
+            var child = demand.get(pipe);
+            var upstream = parent.get(pipe);
+            if (upstream == pipe || child.weight == 0) continue;
+            for (var edge : ports.get(upstream).links)
+                if (edge.pipe == pipe) {
+                    demand.get(upstream)
+                            .add(
+                                    new Outlet(
+                                            null,
+                                            edge,
+                                            (int) Math.min(pipe.spec.rate(), child.limit),
+                                            child.weight));
                     break;
                 }
-            }
         }
-        while (!queue.isEmpty()) {
-            var pipe = queue.remove();
-            int next = distance.get(pipe) + 1;
-            for (var link : ports.get(pipe).links) {
-                if (compatible(link.pipe, key) && distance.putIfAbsent(link.pipe, next) == null)
-                    queue.add(link.pipe);
-            }
-        }
-        var order = new ArrayList<>(nodes);
-        order.sort(Comparator.comparingInt(p -> distance.getOrDefault(p, Integer.MAX_VALUE)));
+        java.util.Collections.reverse(order);
+        for (var pipe : nodes)
+            if (!parent.containsKey(pipe) && demand.containsKey(pipe)) order.add(pipe);
         for (var pipe : order) {
-            if (!key.equals(pipe.liquid)) continue;
-            var edges = ports.get(pipe);
-            int budget = Math.min(pipe.amount, pipe.spec.rate());
-            int ownDistance = distance.getOrDefault(pipe, Integer.MAX_VALUE);
-            if (ownDistance == 0) {
-                for (int i = 0; i < edges.ends.size() && budget > 0; i++) {
-                    int index = Math.floorMod(tick + i, edges.ends.size());
-                    var end = edges.ends.get(index);
-                    int sent = deliver(world, end, key, budget, false);
-                    if (sent > 0) {
-                        pipe.noteFluidFaceFlow(
-                                end.side.getOpposite(), FluidFlowTracker.OUT, tick, sent);
+            int budget = available.get(pipe);
+            if (budget <= 0 || !key.equals(pipe.liquid)) continue;
+            var outputs = demand.get(pipe).outputs;
+            boolean stagnant = !nearest.containsKey(pipe);
+            if (outputs.isEmpty()) {
+                for (var edge : ports.get(pipe).links) {
+                    var other = edge.pipe;
+                    if (!demand.containsKey(other)) continue;
+                    int limit;
+                    if (stagnant) {
+                        long delta =
+                                (long) pipe.amount * other.spec.capacity()
+                                        - (long) other.amount * pipe.spec.capacity();
+                        if (delta <= 0) continue;
+                        limit =
+                                (int)
+                                        Math.min(
+                                                budget,
+                                                delta
+                                                        / ((long) pipe.spec.capacity()
+                                                                + other.spec.capacity()));
+                    } else {
+                        if (nearest.getOrDefault(other, Integer.MAX_VALUE) >= nearest.get(pipe))
+                            continue;
+                        limit = other.spec.rate();
                     }
-                    budget -= sent;
-                    pipe.debit(sent);
+                    if (limit > 0) outputs.add(new Outlet(null, edge, limit, 1));
                 }
             }
-            for (int i = 0; i < edges.links.size() && budget > 0; i++) {
-                var link = edges.links.get(Math.floorMod(tick + i, edges.links.size()));
-                int amount = budget;
-                boolean equalizing = ownDistance == Integer.MAX_VALUE;
-                if (equalizing) {
-                    // Equalize filled fractions while every available outlet is blocked.
-                    long difference =
-                            (long) pipe.amount * link.pipe.spec.capacity()
-                                    - (long) link.pipe.amount * pipe.spec.capacity();
-                    amount =
-                            (int)
+            int[] limits = new int[outputs.size()];
+            int[] weights = new int[outputs.size()];
+            for (int i = 0; i < outputs.size(); i++) {
+                var outlet = outputs.get(i);
+                weights[i] = outlet.weight;
+                limits[i] = outlet.limit;
+                if (outlet.link != null) {
+                    var target = outlet.link.pipe;
+                    limits[i] =
+                            Math.min(
+                                    limits[i],
                                     Math.min(
-                                            budget,
-                                            Math.max(
-                                                    0L,
-                                                    difference
-                                                            / (pipe.spec.capacity()
-                                                                    + link.pipe.spec.capacity())));
-                } else if (distance.getOrDefault(link.pipe, Integer.MAX_VALUE) >= ownDistance) {
-                    continue;
+                                            intake.get(target),
+                                            target.spec.capacity() - target.amount));
                 }
-                int sent =
-                        link.pipe.fillInternal(link.side.getOpposite(), key, amount, false, false);
-                if (sent > 0 && (!equalizing || sent >= 2)) {
-                    pipe.noteFluidFaceFlow(link.side, FluidFlowTracker.OUT, tick, sent);
-                    link.pipe.noteFluidFaceFlow(
-                            link.side.getOpposite(), FluidFlowTracker.IN, tick, sent);
+            }
+            // A target may have accepted from another face since simulation. Redistribute any
+            // shortfall immediately, with at most one retry per rejected physical face.
+            for (int pass = 0; pass < outputs.size() && budget > 0; pass++) {
+                var shares = FluidAllocation.split(budget, limits, weights, tick);
+                boolean rejected = false;
+                for (int i = 0; i < outputs.size(); i++) {
+                    if (shares[i] == 0) continue;
+                    var out = outputs.get(i);
+                    int sent;
+                    if (out.end != null) {
+                        sent = deliver(world, out.end, key, shares[i], false);
+                        if (sent > 0)
+                            pipe.noteFluidFaceFlow(
+                                    out.end.side.getOpposite(), FluidFlowTracker.OUT, tick, sent);
+                    } else {
+                        var edge = out.link;
+                        sent =
+                                edge.pipe.fillInternal(
+                                        edge.side.getOpposite(), key, shares[i], false, false);
+                        intake.put(edge.pipe, intake.get(edge.pipe) - sent);
+                        if (sent > 0 && (!stagnant || sent >= 2)) {
+                            pipe.noteFluidFaceFlow(edge.side, FluidFlowTracker.OUT, tick, sent);
+                            edge.pipe.noteFluidFaceFlow(
+                                    edge.side.getOpposite(), FluidFlowTracker.IN, tick, sent);
+                        }
+                    }
+                    pipe.debit(sent);
+                    budget -= sent;
+                    limits[i] -= sent;
+                    if (sent < shares[i]) {
+                        limits[i] = 0;
+                        rejected = true;
+                    }
                 }
-                budget -= sent;
-                pipe.debit(sent);
+                if (!rejected) break;
             }
         }
     }

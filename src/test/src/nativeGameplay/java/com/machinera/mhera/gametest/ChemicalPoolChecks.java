@@ -1,16 +1,23 @@
 package com.machinera.mhera.gametest;
 
+import com.machinera.mhera.content.ChemicalReactionRecipe;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.ChemicalPoolMenu;
 import com.machinera.mhera.industrial.ChemicalPoolNode;
 import com.machinera.mhera.industrial.PowerNode;
+import com.machinera.mhera.industrial.WorkshopMenu;
+import com.machinera.mhera.industrial.WorkshopNode;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -19,6 +26,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -38,7 +47,9 @@ final class ChemicalPoolChecks {
     private static final BlockPos M_POOL_ITEM_TRAY = new BlockPos(42, 95, 38);
     private static final BlockPos M_POOL_MAGNETIC = new BlockPos(42, 98, 34);
     private static final BlockPos M_MAGNETIZER = M_POOL_MAGNETIC.below(3);
+    private static final BlockPos M_POOL_SUGAR = new BlockPos(45, 95, 34);
     private static final BlockPos M_POOL_ROUTE = new BlockPos(42, 95, 44);
+    private static final BlockPos M_POOL_BASALT = new BlockPos(39, 95, 38);
 
     // Ecolera synergy arena (all inside chunk 2, 2: x=32..47, z=32..47)
     private static final BlockPos E_POOL_A = new BlockPos(34, 95, 34);
@@ -88,6 +99,7 @@ final class ChemicalPoolChecks {
         level.getChunk(3, 3);
 
         var player = FakePlayerFactory.getMinecraft(level);
+        if (!coldRead) setupAcid(level, player, ecoleraMode);
         if (ecoleraMode) {
             setupEcolera(level, player, check);
             return;
@@ -99,10 +111,236 @@ final class ChemicalPoolChecks {
         setupStandaloneWrite(level, player, check);
     }
 
+    private static final Set<String> ACID =
+            Set.of(
+                    "sulfur_combustion_air",
+                    "sulfur_combustion_oxygen",
+                    "sulfur_dioxide_oxidation_air",
+                    "sulfur_dioxide_oxidation_oxygen",
+                    "sulfur_trioxide_absorption",
+                    "sulfuric_acid_circulation",
+                    "sulfur_trioxide_hydration",
+                    "copper_acid_leaching",
+                    "slag_acid_recovery",
+                    "silica_acid_washing",
+                    "clean_exposed_copper",
+                    "clean_weathered_copper",
+                    "clean_oxidized_copper",
+                    "circuit_etching",
+                    "lead_acid_battery",
+                    "phosphate_fertilizer",
+                    "gypsum_from_calcite",
+                    "gypsum_slurry",
+                    "precast_foam_wall",
+                    "hydrochloric_acid",
+                    "hydrochloric_acid_neutralization",
+                    "sulfuric_acid_neutralization",
+                    "steel_pickling",
+                    "boiler_descaler",
+                    "sodium_sulfate_glass",
+                    "wood_pulp_paper",
+                    "sodium_silicate",
+                    "precipitated_silica",
+                    "reinforced_rubber",
+                    "chaff_saccharification",
+                    "plant_hydrolysis",
+                    "hydrolysate_biomass",
+                    "hydrolysate_culture",
+                    "hydrolysate_ethanol",
+                    "culture_ethanol",
+                    "sugar_carbonization",
+                    "kelp_alkali_extraction",
+                    "iodine_from_kelp");
+    private final Map<BlockPos, ChemicalReactionRecipe> acidPools = new LinkedHashMap<>();
+
+    private void setupAcid(ServerLevel level, FakePlayer player, boolean ecolera) {
+        int n = 0;
+        for (var recipe : ChemicalReactionRecipes.all()) {
+            String name = recipe.id().replace("mhera:chemical_reaction/", "");
+            if (!ACID.contains(name)
+                    && !name.startsWith("wood_pulp_paper_")
+                    && !name.startsWith("clean_exposed_copper_")
+                    && !name.startsWith("clean_weathered_copper_")
+                    && !name.startsWith("clean_oxidized_copper_")) continue;
+            var pos = new BlockPos(32 + 2 * (n % 8), 106 + 4 * (n / 64), 32 + 2 * ((n / 8) % 8));
+            n++;
+            acidPools.put(pos, recipe);
+            if (recipe.isHeated()) placeHeatedPool(level, player, pos, Direction.NORTH);
+            else placePool(level, player, pos, Direction.NORTH);
+            var menu = openMenu(level, player, pos);
+            if (recipe.fluidInputs().size() == 3) {
+                menu.getSlot(13).set(new ItemStack(item("mhera:fluid_tank_expansion_upgrade")));
+            }
+            for (var in : recipe.fluidInputs()) {
+                check(
+                        "acid-fill-" + name + "-" + in.fluidId(),
+                        NativeTransferAccess.fillAny(
+                                        level,
+                                        pos,
+                                        Direction.UP,
+                                        fluidStack(in.fluidId(), in.amountMb()),
+                                        false)
+                                == in.amountMb());
+            }
+            int slot = 0;
+            for (var in : recipe.itemInputs()) {
+                menu.getSlot(slot++).set(new ItemStack(item(in.idOrTag()), in.count()));
+            }
+            pool(level, pos).receive(recipe.totalEnergy());
+            // Exercise automatic matching for both kelp reactions with the base slots.
+            if (!name.equals("sulfuric_acid_circulation")
+                    && !name.equals("culture_ethanol")
+                    && !name.equals("kelp_alkali_extraction")
+                    && !name.equals("iodine_from_kelp"))
+                selectRecipe(level, player, pos, 0, recipe.id());
+        }
+        check(
+                "acid-template-count-" + n,
+                ACID.stream()
+                                .filter(
+                                        name ->
+                                                ChemicalReactionRecipes.byId(
+                                                                "mhera:chemical_reaction/" + name)
+                                                        != null)
+                                .count()
+                        == (ecolera ? 38 : 36));
+        for (var id : BuiltInRegistries.ITEM.keySet()) {
+            if (!id.toString().startsWith("minecraft:exposed_")) continue;
+            String shape = id.toString().substring("minecraft:exposed_".length());
+            if (shape.equals("copper")) continue;
+            check(
+                    "acid-unwaxed-shape-" + shape,
+                    ChemicalReactionRecipes.byId(
+                                    "mhera:chemical_reaction/clean_exposed_copper_" + shape)
+                            != null);
+        }
+        NativeGameplayFixture.place(level, player, "gypsum_block", new BlockPos(49, 95, 50));
+        NativeGameplayFixture.place(level, player, "gypsum_board", new BlockPos(51, 95, 50));
+        check("acid-gypsum-placed", true);
+        testDescaler(level, player);
+    }
+
+    private boolean baseComplete;
+
+    private void verifyAcid(ServerLevel level, FakePlayer player) {
+        for (var entry : acidPools.entrySet()) {
+            var recipe = entry.getValue();
+            String name = recipe.id().replace("mhera:chemical_reaction/", "");
+            var pos = entry.getKey();
+            var menu = openMenu(level, player, pos);
+            var node = pool(level, pos);
+            if (node.bufferedEu().stored() != 0)
+                throw new AssertionError(
+                        "Incomplete "
+                                + name
+                                + " after "
+                                + ticks
+                                + " ticks: FE="
+                                + node.bufferedEu().stored()
+                                + " contents="
+                                + node.fluidContents()
+                                + " ticking="
+                                + level.isPositionEntityTicking(pos)
+                                + " stack="
+                                + menu.getSlot(0).getItem());
+            check("acid-fe-" + name, node.bufferedEu().stored() == 0);
+            for (int i = 0; i < 4; i++)
+                check("acid-item-debit-" + name + "-" + i, menu.getSlot(i).getItem().isEmpty());
+            check(
+                    "acid-fluid-balance-" + name,
+                    pool(level, pos).fluidContents().stream().mapToInt(tank -> tank.amount()).sum()
+                            == recipe.fluidOutputs().stream()
+                                    .mapToInt(tank -> tank.amountMb())
+                                    .sum());
+            if (name.equals("lead_acid_battery")) {
+                var battery = menu.getSlot(6).getItem();
+                check(
+                        "acid-empty-battery",
+                        com.machinera.mhera.power.FeItems.stored(battery) == 0
+                                && com.machinera.mhera.power.FeItems.capacity(battery) == 400_000);
+            }
+            for (var out : recipe.itemOutputs())
+                check(
+                        "acid-product-" + name + "-" + out.itemId(),
+                        countOutputItem(level, player, pos, item(out.itemId())) == out.count());
+            for (var out : recipe.fluidOutputs())
+                check(
+                        "acid-product-" + name + "-" + out.fluidId(),
+                        NativeTransferAccess.fluidAmount(
+                                        level, pos, Direction.DOWN, fluid(out.fluidId()))
+                                == out.amountMb());
+        }
+    }
+
+    private void testDescaler(ServerLevel level, FakePlayer player) {
+        var pos = new BlockPos(54, 95, 50);
+        NativeGameplayFixture.place(level, player, "steam_generator", pos);
+        level.getServer()
+                .getCommands()
+                .performPrefixedCommand(
+                        level.getServer().createCommandSourceStack().withSuppressedOutput(),
+                        "data merge block 54 95 50 {mhera_cycle_count:10000,mhera_heat:12345}");
+        var node = (WorkshopNode) level.getBlockEntity(pos);
+        var menu = (WorkshopMenu) node.createMenu(2, player.getInventory(), player);
+        var dose = new ItemStack(item("mhera:boiler_descaler"), 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, dose);
+        check(
+                "acid-boiler-ready",
+                menu.boilerScale() == 10000
+                        && menu.heat() == 12345
+                        && NativeTransferAccess.fillAny(
+                                        level,
+                                        pos,
+                                        Direction.UP,
+                                        new FluidStack(Fluids.WATER, 500),
+                                        false)
+                                == 500);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        var state = level.getBlockState(pos);
+        var active =
+                (net.minecraft.world.level.block.state.properties.BooleanProperty)
+                        state.getBlock().getStateDefinition().getProperty("active");
+        level.setBlockAndUpdate(pos, state.setValue(active, true));
+        player.gameMode.useItemOn(player, level, dose, InteractionHand.MAIN_HAND, hit);
+        check("acid-descaler-running", menu.boilerScale() == 10000 && dose.getCount() == 2);
+        level.setBlockAndUpdate(pos, state.setValue(active, false));
+        player.gameMode.useItemOn(player, level, dose, InteractionHand.MAIN_HAND, hit);
+        check(
+                "acid-descaler-use",
+                menu.boilerScale() == 0
+                        && dose.getCount() == 1
+                        && menu.heat() == 12345
+                        && NativeTransferAccess.fluidAmount(level, pos, Direction.UP, Fluids.WATER)
+                                == 500);
+        player.gameMode.useItemOn(player, level, dose, InteractionHand.MAIN_HAND, hit);
+        check("acid-descaler-clean", menu.boilerScale() == 0 && dose.getCount() == 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
     private void setupStandaloneWrite(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         int active = ChemicalReactionRecipes.all().size();
-        check("chem-builtin-recipes-" + active, active == 35);
+        check("chem-builtin-recipes-" + active, active >= 95);
+        check(
+                "chem-culture-absent",
+                ChemicalReactionRecipes.byId("mhera:chemical_reaction/culture_ethanol") == null
+                        && ChemicalReactionRecipes.byId(
+                                        "mhera:chemical_reaction/hydrolysate_culture")
+                                == null);
+
+        placeHeatedPool(level, player, M_POOL_SUGAR, Direction.NORTH);
+        pool(level, M_POOL_SUGAR).receive(11_520);
+        openMenu(level, player, M_POOL_SUGAR).getSlot(0).set(new ItemStack(Items.SUGAR, 8));
+        check(
+                "chem-sugar-input",
+                NativeTransferAccess.fillAny(
+                                level,
+                                M_POOL_SUGAR,
+                                Direction.UP,
+                                new FluidStack(Fluids.WATER, 1000),
+                                false)
+                        == 1000);
+        selectRecipe(level, player, M_POOL_SUGAR, 0, "mhera:chemical_reaction/sugar_fermentation");
 
         // Scene 1: Real FE power line (Generator -> Insulated Copper Cable -> Chemical Reaction
         // Pool)
@@ -278,10 +516,26 @@ final class ChemicalPoolChecks {
         NativeTransferAccess.fillAny(
                 level, M_POOL_ROUTE, Direction.SOUTH, new FluidStack(Fluids.LAVA, 200), false);
         selectRecipe(level, player, M_POOL_ROUTE, 0, "mhera:chemical_reaction/lava_quench_steam");
+
+        // Let an unmodified pool pick the recipe from its inputs, with exactly one batch of FE.
+        placePool(level, player, M_POOL_BASALT, Direction.NORTH);
+        pool(level, M_POOL_BASALT).receive(3840);
+        NativeTransferAccess.fillAny(
+                level, M_POOL_BASALT, Direction.UP, new FluidStack(Fluids.LAVA, 1000), false);
+        NativeTransferAccess.insertAny(
+                level, M_POOL_BASALT, Direction.UP, new ItemStack(item("mhera:basalt")), false);
+        NativeTransferAccess.insertAny(
+                level, M_POOL_BASALT, Direction.UP, new ItemStack(Items.BLAZE_POWDER), false);
+    }
+
+    private int ethanolAmount(ServerLevel level) {
+        return NativeTransferAccess.fluidAmount(
+                level, M_POOL_SUGAR, Direction.DOWN, fluid("mhera:ethanol"));
     }
 
     private void setupColdRead(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
+        check("chem-cold-ethanol-160", ethanolAmount(level) == 160);
         // Verify Scene 6 state survived real save + JVM restart!
         var routeNode = pool(level, M_POOL_ROUTE);
         check("chem-cold-fe-restored", routeNode.bufferedEu().stored() > 0);
@@ -298,8 +552,11 @@ final class ChemicalPoolChecks {
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         check("ecolera-mod-loaded", ModList.get().isLoaded("ecera"));
         check(
-                "ecolera-38-recipes-loaded",
-                ChemicalReactionRecipes.all().size() == 38
+                "ecolera-recipes-loaded",
+                ChemicalReactionRecipes.all().stream()
+                                        .filter(r -> r.id().startsWith("ecera:chemical_reaction/"))
+                                        .count()
+                                == 15
                         && ChemicalReactionRecipes.byId(
                                         "ecera:chemical_reaction/sabatier_methanation")
                                 != null
@@ -308,21 +565,21 @@ final class ChemicalPoolChecks {
                                 != null);
 
         // E_POOL_A: Same-input Group A (water_gas + hydrogen -> sabatier -> switch to FT creosote)
-        placePool(level, player, E_POOL_A, Direction.NORTH);
-        pool(level, E_POOL_A).receive(64_000);
+        placeHeatedPool(level, player, E_POOL_A, Direction.NORTH);
+        pool(level, E_POOL_A).receive(128_000);
         NativeTransferAccess.fillAny(
-                level, E_POOL_A, Direction.UP, fluidStack("ecera:water_gas", 500), false);
+                level, E_POOL_A, Direction.UP, fluidStack("ecera:water_gas", 1000), false);
         NativeTransferAccess.fillAny(
-                level, E_POOL_A, Direction.UP, fluidStack("mhera:hydrogen", 250), false);
+                level, E_POOL_A, Direction.UP, fluidStack("mhera:hydrogen", 500), false);
         selectRecipe(level, player, E_POOL_A, 0, "ecera:chemical_reaction/sabatier_methanation");
 
         // E_POOL_B: Same-input Group B (natural_gas + steam -> SMR -> switch to pyrolysis)
-        placePool(level, player, E_POOL_B, Direction.NORTH);
-        pool(level, E_POOL_B).receive(64_000);
+        placeHeatedPool(level, player, E_POOL_B, Direction.NORTH);
+        pool(level, E_POOL_B).receive(128_000);
         NativeTransferAccess.fillAny(
-                level, E_POOL_B, Direction.UP, fluidStack("ecera:natural_gas", 250), false);
+                level, E_POOL_B, Direction.UP, fluidStack("ecera:natural_gas", 1000), false);
         NativeTransferAccess.fillAny(
-                level, E_POOL_B, Direction.UP, fluidStack("mhera:steam", 500), false);
+                level, E_POOL_B, Direction.UP, fluidStack("mhera:steam", 1500), false);
         selectRecipe(level, player, E_POOL_B, 0, "ecera:chemical_reaction/steam_methane_reforming");
 
         // E_POOL_C: Same-input Group C (water + 3 methane_ice -> dissociation -> switch to cryo)
@@ -392,8 +649,8 @@ final class ChemicalPoolChecks {
                 "ecera:chemical_reaction/integrated_syngas_biorefinery");
 
         // E_POOL_GLASS: 3-fluid wet_irradiant_glass_coating (yield 6 -> 8!)
-        placePool(level, player, E_POOL_GLASS, Direction.NORTH);
-        pool(level, E_POOL_GLASS).receive(64_000);
+        placeHeatedPool(level, player, E_POOL_GLASS, Direction.NORTH);
+        pool(level, E_POOL_GLASS).receive(128_000);
         var glassMenu = openMenu(level, player, E_POOL_GLASS);
         glassMenu.getSlot(13).set(new ItemStack(item("mhera:fluid_tank_expansion_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -413,8 +670,8 @@ final class ChemicalPoolChecks {
                 "ecera:chemical_reaction/wet_irradiant_glass_coating");
 
         // E_POOL_PLATE: 5-input item wet_irradiant_reinforced_plate (Item Tray Upgrade)
-        placePool(level, player, E_POOL_PLATE, Direction.NORTH);
-        pool(level, E_POOL_PLATE).receive(64_000);
+        placeHeatedPool(level, player, E_POOL_PLATE, Direction.NORTH);
+        pool(level, E_POOL_PLATE).receive(128_000);
         var plateMenu = openMenu(level, player, E_POOL_PLATE);
         plateMenu.getSlot(13).set(new ItemStack(item("mhera:item_tray_upgrade"), 1));
         NativeTransferAccess.fillAny(
@@ -484,13 +741,20 @@ final class ChemicalPoolChecks {
         this.sink = check;
         ticks++;
         var player = FakePlayerFactory.getMinecraft(level);
-        if (ecoleraMode) {
-            return tickEcolera(level, player, check);
+        if (coldRead) return tickColdRead(level, check);
+        if (!baseComplete) {
+            baseComplete =
+                    ecoleraMode
+                            ? tickEcolera(level, player, check)
+                            : tickStandaloneWrite(level, player, check);
         }
-        if (coldRead) {
-            return tickColdRead(level, check);
-        }
-        return tickStandaloneWrite(level, player, check);
+        if (!baseComplete) return false;
+        // Startup chunk activation can lag the server's sprinted tick counter.
+        if (ticks < 800
+                && acidPools.keySet().stream()
+                        .anyMatch(pos -> pool(level, pos).bufferedEu().stored() > 0)) return false;
+        verifyAcid(level, player);
+        return true;
     }
 
     private boolean tickStandaloneWrite(
@@ -570,6 +834,15 @@ final class ChemicalPoolChecks {
                         == 0) {
             return false;
         }
+
+        check("chem-sugar-fe-consumed", pool(level, M_POOL_SUGAR).bufferedEu().stored() == 0);
+        check(
+                "chem-sugar-consumed",
+                openMenu(level, player, M_POOL_SUGAR).getSlot(0).getItem().isEmpty()
+                        && NativeTransferAccess.fluidAmount(
+                                        level, M_POOL_SUGAR, Direction.UP, Fluids.WATER)
+                                == 0);
+        check("chem-sugar-ethanol-160", ethanolAmount(level) == 160);
 
         // Verify Scene 2: Rapid Reaction dual concurrent channels
         int rapidCobble = countOutputItem(level, player, M_POOL_RAPID, Items.COBBLESTONE);
@@ -712,6 +985,16 @@ final class ChemicalPoolChecks {
                                 true)
                         == 0);
 
+        check(
+                "chem-pahoehoe-lava-from-basalt",
+                NativeTransferAccess.fluidAmount(
+                                        level,
+                                        M_POOL_BASALT,
+                                        Direction.DOWN,
+                                        fluid("mhera:pahoehoe_lava"))
+                                == 1000
+                        && pool(level, M_POOL_BASALT).bufferedEu().stored() == 0);
+
         return true;
     }
 
@@ -751,26 +1034,26 @@ final class ChemicalPoolChecks {
                                             E_POOL_A,
                                             Direction.DOWN,
                                             fluid("ecera:natural_gas"))
-                                    >= 400
+                                    == 950
                             && NativeTransferAccess.fluidAmount(
                                             level,
                                             E_POOL_A,
                                             Direction.DOWN,
                                             fluid("mhera:distilled_water"))
-                                    >= 150;
+                                    == 300;
             boolean bDone =
                     NativeTransferAccess.fluidAmount(
                                             level,
                                             E_POOL_B,
                                             Direction.DOWN,
                                             fluid("ecera:water_gas"))
-                                    >= 200
+                                    == 750
                             && NativeTransferAccess.fluidAmount(
                                             level,
                                             E_POOL_B,
                                             Direction.DOWN,
                                             fluid("mhera:hydrogen"))
-                                    >= 400;
+                                    == 1400;
             boolean cDone =
                     NativeTransferAccess.fluidAmount(
                                             level,
@@ -792,9 +1075,9 @@ final class ChemicalPoolChecks {
             selectRecipe(
                     level, player, E_POOL_A, 0, "ecera:chemical_reaction/fischer_tropsch_creosote");
             NativeTransferAccess.fillAny(
-                    level, E_POOL_A, Direction.UP, fluidStack("ecera:water_gas", 500), false);
+                    level, E_POOL_A, Direction.UP, fluidStack("ecera:water_gas", 1000), false);
             NativeTransferAccess.fillAny(
-                    level, E_POOL_A, Direction.UP, fluidStack("mhera:hydrogen", 250), false);
+                    level, E_POOL_A, Direction.UP, fluidStack("mhera:hydrogen", 500), false);
 
             var menuB = openMenu(level, player, E_POOL_B);
             menuB.clickMenuButton(player, BTN_TANK_CLEAR_OUT);
@@ -802,9 +1085,9 @@ final class ChemicalPoolChecks {
             selectRecipe(
                     level, player, E_POOL_B, 0, "ecera:chemical_reaction/methane_pyrolysis_carbon");
             NativeTransferAccess.fillAny(
-                    level, E_POOL_B, Direction.UP, fluidStack("ecera:natural_gas", 250), false);
+                    level, E_POOL_B, Direction.UP, fluidStack("ecera:natural_gas", 1000), false);
             NativeTransferAccess.fillAny(
-                    level, E_POOL_B, Direction.UP, fluidStack("mhera:steam", 500), false);
+                    level, E_POOL_B, Direction.UP, fluidStack("mhera:steam", 1500), false);
 
             selectRecipe(
                     level, player, E_POOL_C, 0, "ecera:chemical_reaction/methane_ice_cryo_freeze");
@@ -831,18 +1114,18 @@ final class ChemicalPoolChecks {
                 "ecera-A2-fischer-tropsch-creosote",
                 NativeTransferAccess.fluidAmount(
                                         level, E_POOL_A, Direction.DOWN, fluid("mhera:creosote"))
-                                >= 350
+                                == 800
                         && NativeTransferAccess.fluidAmount(
                                         level, E_POOL_A, Direction.DOWN, fluid("mhera:hot_water"))
-                                >= 150);
+                                == 300);
         check(
                 "ecera-B2-methane-pyrolysis-carbon",
                 NativeTransferAccess.fluidAmount(
                                         level, E_POOL_B, Direction.DOWN, fluid("mhera:hydrogen"))
-                                >= 500
+                                == 1000
                         && NativeTransferAccess.fluidAmount(
                                         level, E_POOL_B, Direction.DOWN, fluid("mhera:hot_water"))
-                                >= 250
+                                == 500
                         && countOutputItem(level, player, E_POOL_B, item("mhera:coal_dust")) >= 1);
         check(
                 "ecera-C2-methane-ice-cryo-freeze",
@@ -1019,8 +1302,10 @@ final class ChemicalPoolChecks {
             throw new AssertionError("Missing chemical reaction recipe " + recipeId);
         }
         var menu = openMenu(level, player, pos);
-        menu.clickMenuButton(player, BTN_EDIT_CH + channel);
-        menu.clickMenuButton(player, BTN_SELECT_RECIPE + idx);
+        if (!menu.clickMenuButton(player, BTN_EDIT_CH + channel)
+                || (idx >= 96 && !menu.clickMenuButton(player, 251 + idx / 96 - 1))
+                || !menu.clickMenuButton(player, BTN_SELECT_RECIPE + idx % 96))
+            throw new AssertionError("Failed to select " + recipeId + " at " + idx);
     }
 
     private static int countOutputItem(

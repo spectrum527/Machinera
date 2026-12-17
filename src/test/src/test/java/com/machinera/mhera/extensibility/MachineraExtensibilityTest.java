@@ -10,6 +10,7 @@ import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.content.RadiationRules;
+import com.machinera.mhera.content.RecipePresenceFilter;
 import com.machinera.mhera.content.RecyclerRules;
 import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.UpgradeIds;
@@ -52,6 +53,7 @@ class MachineraExtensibilityTest {
         FluidFuelRegistry.clearAddonsForTest();
         PortableSprayRegistry.clearAddonsForTest();
         ThermalProcessRegistry.clearAddonsForTest();
+        UuValues.setPresenceFilter(null);
         UuValues.clearAddonsForTest();
         RecyclerRules.clearAddonBlacklistForTest();
         MheraRecipeViewerApi.clearForTest();
@@ -306,6 +308,7 @@ class MachineraExtensibilityTest {
         assertNotNull(ThermalProcessRegistry.findClassicElectrolyzer(true, "avera:mana_cell"));
 
         // UU values + Recycler blacklist + Recipe viewer catalysts.
+        UuValues.setPresenceFilter(RecipePresenceFilter.ALLOW_ALL);
         UuValues.registerScanCost("avera:astral_ingot", 24_000);
         UuValues.registerTagScanCost("c:gems/mana_crystal", 18_000);
         UuValues.registerAssemblyRecipe("avera:astral_ingot", 4, "avera:astral_ingot", 2);

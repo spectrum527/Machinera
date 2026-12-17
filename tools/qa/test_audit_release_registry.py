@@ -1,8 +1,39 @@
+from io import BytesIO
+import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
-from audit_release_registry import find_production_jar
+from audit_release_registry import Route, closure, find_production_jar, unpack
+
+
+class ChemicalAcquisitionTests(unittest.TestCase):
+    def test_pahoehoe_lava_requires_the_pool_recipe_and_its_inputs(self):
+        fluid = ('block', 'mhera:pahoehoe_lava')
+        pool = ('block', 'mhera:chemical_reaction_pool')
+        basalt = ('item', 'mhera:basalt')
+        exchanger = ('block', 'mhera:liquid_heat_exchanger')
+        registry = {fluid, pool, basalt, exchanger, ('item', 'mhera:pahoehoe_lava_bucket')}
+        recipe = {
+            'fluid_inputs': [{'fluid': 'minecraft:lava', 'amount': 1000}],
+            'item_inputs': [{'item': basalt[1]}, {'item': 'minecraft:blaze_powder'}],
+            'fluid_outputs': [{'fluid': fluid[1], 'amount': 1000}],
+        }
+        with ZipFile(BytesIO(), 'w') as jar:
+            prefix = 'com/machinera/mhera/content/'
+            jar.writestr(prefix + 'industrial-fluids.tsv', 'path\npahoehoe_lava\n')
+            for name in ('processing-tags', 'processing-recipes', 'workshop-recipes'):
+                jar.writestr(prefix + name + '.tsv', '')
+            available = [Route('test', 'machine', exchanger), Route('test', 'machine', pool)]
+            rock = Route('test', 'mined', basalt)
+            self.assertNotIn(fluid, closure(unpack(jar, registry) + available + [rock]))
+            jar.writestr('data/mhera/chemical_reaction/pahoehoe_lava_from_basalt.json', json.dumps(recipe))
+            routes = unpack(jar, registry)
+        self.assertNotIn(fluid, closure(routes + available))
+        self.assertNotIn(fluid, closure(routes + [rock]))
+        self.assertIn(('device', 'chemical_reaction/pahoehoe_lava_from_basalt'),
+                      closure(routes + available + [rock])[fluid])
 
 
 class ReleaseJarDiscoveryTests(unittest.TestCase):

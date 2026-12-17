@@ -1,10 +1,13 @@
 package com.machinera.mhera.fluids;
 
+import static com.machinera.mhera.platform.NeoForgeVersion.addAlias;
+
 import com.machinera.mhera.content.IndustrialFluid;
 import com.machinera.mhera.equipment.PortableSprayLogic;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -14,6 +17,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -33,9 +37,33 @@ public final class FluidContent {
 
     private FluidContent() {}
 
+    private static FluidType.Properties fluidProperties(IndustrialFluid spec) {
+        var properties =
+                FluidType.Properties.create()
+                        .descriptionId("fluid.mhera." + spec.path())
+                        .density(spec.density())
+                        .viscosity(spec.viscosity())
+                        .temperature(spec.temperature())
+                        .lightLevel(spec.light());
+        if (spec.path().equals("ethanol")) {
+            properties
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
+        }
+        return properties;
+    }
+
     /** Installs registrations before the loader freezes its registries. */
     public static void register(IEventBus bus, boolean client) {
         for (IndustrialFluid spec : IndustrialFluid.ALL) FAMILIES.add(new Family(spec));
+        addAlias(TYPES, "cvera:ethanol", "mhera:ethanol");
+        addAlias(FLUIDS, "cvera:ethanol", "mhera:ethanol");
+        addAlias(FLUIDS, "cvera:flowing_ethanol", "mhera:flowing_ethanol");
+        addAlias(BLOCKS, "cvera:ethanol", "mhera:ethanol");
+        addAlias(ITEMS, "cvera:ethanol_bucket", "mhera:ethanol_bucket");
+        addAlias(ITEMS, "cvera:ethanol_cell", "mhera:ethanol_cell");
+        // Return the tin dust used in each retired hydrated dust recipe.
+        addAlias(ITEMS, "mhera:hydrated_tin_dust", "mhera:tin_dust");
         TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
@@ -63,17 +91,7 @@ public final class FluidContent {
         Family(IndustrialFluid spec) {
             this.spec = spec;
             String path = spec.path();
-            type =
-                    TYPES.register(
-                            path,
-                            () ->
-                                    new FluidType(
-                                            FluidType.Properties.create()
-                                                    .descriptionId("fluid.mhera." + path)
-                                                    .density(spec.density())
-                                                    .viscosity(spec.viscosity())
-                                                    .temperature(spec.temperature())
-                                                    .lightLevel(spec.light())));
+            type = TYPES.register(path, () -> new FluidType(fluidProperties(spec)));
             source = FLUIDS.register(path, () -> new BaseFlowingFluid.Source(properties()));
             flow =
                     FLUIDS.register(
@@ -90,13 +108,13 @@ public final class FluidContent {
                                                     .replaceable()
                                                     .strength(100)
                                                     .lightLevel(state -> spec.light())));
-            if (path.equals("sodium_hydroxide")) {
+            if (path.equals("sodium_hydroxide") || path.equals("sulfuric_acid")) {
                 NeoForge.EVENT_BUS.addListener(
                         EntityTickEvent.Post.class,
                         event -> {
                             if (event.getEntity() instanceof LivingEntity target) {
-                                PortableSprayLogic.tickCausticContact(
-                                        target.level(), target, source);
+                                PortableSprayLogic.tickCorrosiveContact(
+                                        target.level(), target, source, "mhera:" + path);
                             }
                         });
             }

@@ -4,7 +4,6 @@ import com.machinera.mhera.content.TransportSpec;
 import com.machinera.mhera.content.TransportSpec.Kind;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.ForgeContent;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -43,15 +42,14 @@ public final class TransportPlatform {
             DeferredRegister.create(ForgeRegistries.ITEMS, "mhera");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, "mhera");
-    private static final List<RegistryObject<TransportBlock>> DEVICES = new ArrayList<>();
     private static final RegistryObject<BlockEntityType<TransportNode>> NODE =
             ENTITIES.register(
                     "transport",
                     () ->
                             BlockEntityType.Builder.of(
                                             TransportNode::new,
-                                            DEVICES.stream()
-                                                    .map(RegistryObject::get)
+                                            ForgeRegistries.BLOCKS.getValues().stream()
+                                                    .filter(TransportBlock.class::isInstance)
                                                     .toArray(Block[]::new))
                                     .build(null));
     private static final RegistryObject<Item> PUMP_LV =
@@ -78,7 +76,6 @@ public final class TransportPlatform {
                                                             .sound(SoundType.METAL)
                                                             .requiresCorrectToolForDrops(),
                                                     spec));
-                    DEVICES.add(block);
                     ITEMS.register(
                             path,
                             () -> new BlockItem(block.get(), ForgeContent.itemProperties(path)));
@@ -130,19 +127,26 @@ public final class TransportPlatform {
         return itemHandler(level, pos, side).isPresent();
     }
 
-    static boolean canAcceptItem(ServerLevel level, BlockPos pos, Direction side, ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-        return itemHandler(level, pos, side)
-                .map(
-                        port -> {
-                            var single = stack.copy();
-                            single.setCount(1);
-                            return ItemHandlerHelper.insertItemStacked(port, single, true)
-                                    .isEmpty();
-                        })
-                .orElse(false);
+    static int predict(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            ItemStack stack,
+            java.util.List<ItemStack> reserved) {
+        var handler = itemHandler(level, pos, side).orElse(null);
+        if (handler == null) return 0;
+        if (reserved.isEmpty())
+            return stack.getCount()
+                    - ItemHandlerHelper.insertItemStacked(handler, stack.copy(), true).getCount();
+        return ItemCapacity.predict(
+                handler.getSlots(),
+                stack,
+                reserved,
+                handler::getStackInSlot,
+                (slot, offered) ->
+                        offered.getCount()
+                                - handler.insertItem(slot, offered.copy(), true).getCount(),
+                TransportPlatform::sameItem);
     }
 
     private static Optional<IItemHandler> itemHandler(Level world, BlockPos pos, Direction side) {
@@ -167,18 +171,22 @@ public final class TransportPlatform {
                 .orElse(0);
     }
 
-    static ItemStack takeItem(Level world, BlockPos pos, Direction side, int count) {
-        var port = itemHandler(world, pos, side);
-        if (port.isPresent()) {
-            var handler = port.get();
-            for (int slot = 0; slot < handler.getSlots(); slot++) {
-                var result = handler.extractItem(slot, count, false);
-                if (!result.isEmpty()) {
-                    return result;
-                }
-            }
-        }
-        return ItemStack.EMPTY;
+    static int slots(ServerLevel level, BlockPos pos, Direction side) {
+        var handler = itemHandler(level, pos, side).orElse(null);
+        return handler == null ? 0 : handler.getSlots();
+    }
+
+    static ItemStack pull(
+            ServerLevel level,
+            BlockPos pos,
+            Direction side,
+            int slot,
+            int amount,
+            boolean simulate) {
+        var handler = itemHandler(level, pos, side).orElse(null);
+        return handler == null || slot >= handler.getSlots()
+                ? ItemStack.EMPTY
+                : handler.extractItem(slot, amount, simulate);
     }
 
     private static Optional<IFluidHandler> fluidHandler(Level world, BlockPos pos, Direction side) {
@@ -243,11 +251,22 @@ public final class TransportPlatform {
         return copy;
     }
 
+    // Forge's serialized tank and cell payloads store a string outside the item registry.
+    static FluidStack loadFluid(CompoundTag tag) {
+        String id = tag.getString("FluidName");
+        String current = com.machinera.mhera.content.IndustrialFluid.savedId(id);
+        if (!id.equals(current)) {
+            tag = tag.copy();
+            tag.putString("FluidName", current);
+        }
+        return FluidStack.loadFluidStackFromNBT(tag);
+    }
+
     static FluidStack readTankFluid(ItemStack stack) {
         if (!isTank(stack)) return FluidStack.EMPTY;
         var tag = stack.getTagElement(TANK_FLUID_TAG);
         if (tag == null) return FluidStack.EMPTY;
-        var fluid = FluidStack.loadFluidStackFromNBT(tag);
+        var fluid = loadFluid(tag);
         if (fluid.isEmpty()) return FluidStack.EMPTY;
         int capacity = ((TransportBlock) ((BlockItem) stack.getItem()).getBlock()).spec.capacity();
         return fluid.getAmount() > capacity ? new FluidStack(fluid, capacity) : fluid;
@@ -422,23 +441,12 @@ public final class TransportPlatform {
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (slot != 0 || amount <= 0 || node.cargo.isEmpty() || !node.permitsOutbound(side)) {
-                return ItemStack.EMPTY;
-            }
-            var output = node.cargo.copy();
-            output.setCount(Math.min(amount, output.getCount()));
-            if (!simulate && node.getLevel() instanceof ServerLevel) {
-                node.cargo.shrink(output.getCount());
-                if (node.cargo.isEmpty()) {
-                    node.cargo = ItemStack.EMPTY;
-                    node.cargoFrom = null;
-                    node.cargoTo = null;
-                    node.cargoStalled = false;
-                }
-                node.setChanged();
-                node.syncVisual();
-            }
-            return output;
+            if (slot != 0 || node.isRemoved()) return ItemStack.EMPTY;
+            var result =
+                    node.transit.extract(
+                            side, amount, simulate || !(node.getLevel() instanceof ServerLevel));
+            if (!simulate && !result.isEmpty()) node.flushCommittedVisualSync();
+            return result;
         }
 
         @Override

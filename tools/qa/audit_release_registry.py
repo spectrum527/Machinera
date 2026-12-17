@@ -8,7 +8,11 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src/datagen'))
+from common_tags import vanilla_common_tag_members
 
 
 @dataclass(frozen=True)
@@ -56,19 +60,30 @@ def options(ingredient, tags, visited=frozenset()):
     return (('item', namespace(ingredient)),)
 
 
-def csv_table(archive, path):
-    return csv.DictReader(archive.read('com/industrialage/ia2/content/' + path).decode().splitlines(), delimiter='\t')
-
-
 def unpack(archive, registry, observed_checks=frozenset()):
     entries = set(archive.namelist())
+    package = 'com/machinera/mhera'
+    if f'{package}/content/industrial-fluids.tsv' not in entries:
+        package = 'com/industrialage/ia2'
+
+    def csv_table(path):
+        rows = archive.read(f'{package}/content/{path}').decode().splitlines()
+        return csv.DictReader(rows, delimiter='\t')
+
+    # The single mod JAR omits loader tags for e.g. the pool's glass and the hammer's sticks.
     tags = {}
-    fluids = {'mhera:' + row['path'] for row in csv_table(archive, 'industrial-fluids.tsv')}
+    for tag, item in vanilla_common_tag_members(forge='META-INF/mods.toml' in entries):
+        tags.setdefault(tag, []).append(item)
+    fluids = {'mhera:' + row['path'] for row in csv_table('industrial-fluids.tsv')}
     for filename in sorted(entries):
         parts = filename.split('/', 4)
         if len(parts) == 5 and parts[0] == 'data' and parts[2] == 'tags' and parts[3] in ('item', 'items') and filename.endswith('.json'):
-            tags[parts[1] + ':' + parts[4][:-5]] = json.loads(archive.read(filename))['values']
-    for row in csv_table(archive, 'processing-tags.tsv'):
+            key = parts[1] + ':' + parts[4][:-5]
+            data = json.loads(archive.read(filename))
+            if data.get('replace'):
+                tags[key] = []
+            tags.setdefault(key, []).extend(data['values'])
+    for row in csv_table('processing-tags.tsv'):
         # Metadata here also tracks builtin ore/material aliases used by device recipes.
         name, member = list(row.values())[:2]
         tags.setdefault(name.removeprefix('#'), []).extend(filter(None, (member or '').split(',')))
@@ -87,6 +102,25 @@ def unpack(archive, registry, observed_checks=frozenset()):
                     ingredients.append(data['ingredient'])
                 routes.append(Route('recipe', path[3][:-5], ('item', output),
                                     tuple(options(ingredient, tags) for ingredient in ingredients)))
+        elif path[2] == 'chemical_reaction':
+            # This audit reads the core JAR alone. Conditional addon recipes need their own checks.
+            if data.get('required_mods') or data.get('required_mod'):
+                continue
+            heated = data.get('heat_tier', 'none') != 'none'
+            pool = ('block', 'mhera:heated_chemical_reaction_pool' if heated else 'mhera:chemical_reaction_pool')
+            if pool not in registry:
+                continue
+            inputs = [(pool,)]
+            if max(len(data.get(key, [])) for key in ('fluid_inputs', 'fluid_outputs')) > 2:
+                inputs.append((('item', 'mhera:fluid_tank_expansion_upgrade'),))
+            if max(len(data.get(key, [])) for key in ('item_inputs', 'item_outputs')) > 4:
+                inputs.append((('item', 'mhera:item_tray_upgrade'),))
+            inputs.extend((('block', value['fluid']),) for value in data.get('fluid_inputs', []))
+            inputs.extend(options(value, tags) for value in data.get('item_inputs', []))
+            for output in data.get('fluid_outputs', []):
+                target = ('block', output['fluid'])
+                if target in registry:
+                    routes.append(Route('device', 'chemical_reaction/' + path[3][:-5], target, tuple(inputs)))
         elif path[2] in ('loot_table', 'loot_tables') and path[3].startswith('blocks/'):
             origin = ('block', 'mhera:' + path[3].removeprefix('blocks/')[:-5])
             for pool in data.get('pools', []):
@@ -114,15 +148,15 @@ def unpack(archive, registry, observed_checks=frozenset()):
         'metal_former_extruding': 'metal_former', 'metal_former_rolling': 'metal_former',
         'ore_washer': 'ore_washing_plant', 'ore_washing_plant': 'ore_washing_plant', 'recycler': 'recycler',
     }
-    single_recipes = list(csv_table(archive, 'processing-recipes.tsv'))
-    if 'com/industrialage/ia2/content/classic-processing.tsv' in entries:
-        single_recipes.extend(csv_table(archive, 'classic-processing.tsv'))
+    single_recipes = list(csv_table('processing-recipes.tsv'))
+    if f'{package}/content/classic-processing.tsv' in entries:
+        single_recipes.extend(csv_table('classic-processing.tsv'))
     for row in single_recipes:
         machine = ('block', 'mhera:' + row['machine'])
         if machine in registry and ('item', row['output']) in registry:
             routes.append(Route('device', row['recipe'], ('item', row['output']),
                                 ((machine,), options(row['input'], tags))))
-    for row in csv_table(archive, 'workshop-recipes.tsv'):
+    for row in csv_table('workshop-recipes.tsv'):
         kind = workshop.get(row['machine'])
         if not kind:
             continue
@@ -191,9 +225,9 @@ def unpack(archive, registry, observed_checks=frozenset()):
         add('device', 'native ' + machine, items(*products), blocks(machine))
     # Forge installs these named pools through LootTableLoadEvent. Require both the packaged
     # distribution table and the installed world's sampled chest receipts for this implementation.
-    if ('com/industrialage/ia2/world/ForgeLootAdditions.class' in entries
+    if (f'{package}/world/ForgeLootAdditions.class' in entries
             and 'chest-loot-shipwreck_treasure' in observed_checks):
-        for row in csv_table(archive, 'chest-supplements.tsv'):
+        for row in csv_table('chest-supplements.tsv'):
             chest = row['chest']
             if 'chest-loot-' + chest not in observed_checks:
                 continue
@@ -204,7 +238,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
         'compressor': ('air',), 'fermenter': ('biogas',), 'reactor_vessel': ('hot_coolant',),
         'steam_generator': ('steam', 'superheated_steam'), 'solar_distiller': ('distilled_water',),
         'condenser': ('distilled_water',), 'electrolyzer': ('hydrogen', 'oxygen'), 'matter_generator': ('uu_matter',),
-        'stirling_kinetic_generator': ('hot_water',), 'liquid_heat_exchanger': ('coolant', 'pahoehoe_lava'),
+        'stirling_kinetic_generator': ('hot_water',), 'liquid_heat_exchanger': ('coolant',),
         'coke_kiln': ('creosote',),
     }
     for machine, products in fluid_producers.items():

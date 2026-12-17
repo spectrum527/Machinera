@@ -11,10 +11,12 @@ enum MachineKind {
     CESU("cesu", CHARGE, DISCHARGE),
     MFE("mfe", CHARGE, DISCHARGE),
     MFSU("mfsu", CHARGE, DISCHARGE),
+    UHV_STORAGE("uhv_storage", CHARGE, DISCHARGE),
     BATBOX_CHARGEPAD("batbox_chargepad", CHARGE, DISCHARGE),
     CESU_CHARGEPAD("cesu_chargepad", CHARGE, DISCHARGE),
     MFE_CHARGEPAD("mfe_chargepad", CHARGE, DISCHARGE),
     MFSU_CHARGEPAD("mfsu_chargepad", CHARGE, DISCHARGE),
+    UHV_STORAGE_CHARGEPAD("uhv_storage_chargepad", CHARGE, DISCHARGE),
     MACERATOR("macerator", INPUT, DISCHARGE, OUTPUT, UPGRADE, UPGRADE, UPGRADE, UPGRADE),
     EXTRACTOR("extractor", INPUT, DISCHARGE, OUTPUT, UPGRADE, UPGRADE, UPGRADE, UPGRADE),
     COMPRESSOR("compressor", INPUT, DISCHARGE, OUTPUT, UPGRADE, UPGRADE, UPGRADE, UPGRADE),
@@ -40,10 +42,12 @@ enum MachineKind {
                     CESU,
                     MFE,
                     MFSU,
+                    UHV_STORAGE,
                     BATBOX_CHARGEPAD,
                     CESU_CHARGEPAD,
                     MFE_CHARGEPAD,
-                    MFSU_CHARGEPAD ->
+                    MFSU_CHARGEPAD,
+                    UHV_STORAGE_CHARGEPAD ->
                     true;
             default -> false;
         };

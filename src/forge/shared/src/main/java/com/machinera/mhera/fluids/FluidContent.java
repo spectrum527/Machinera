@@ -6,6 +6,7 @@ import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.ForgeContent;
 import java.util.function.Consumer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -14,12 +15,15 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.IForgeRegistry;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.RegistryObject;
 
 /** Registers the native Forge fluid families with their world blocks, buckets and artwork. */
@@ -35,13 +39,61 @@ public final class FluidContent {
 
     private FluidContent() {}
 
+    private static FluidType.Properties fluidProperties(IndustrialFluid spec) {
+        var properties =
+                FluidType.Properties.create()
+                        .descriptionId("fluid.mhera." + spec.path())
+                        .density(spec.density())
+                        .viscosity(spec.viscosity())
+                        .temperature(spec.temperature())
+                        .lightLevel(spec.light());
+        if (spec.path().equals("ethanol")) {
+            properties
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
+        }
+        return properties;
+    }
+
     /** Attaches the source/flow/block/bucket registrations to the mod bus. */
     public static void register(IEventBus bus) {
+        MinecraftForge.EVENT_BUS.addListener(FluidContent::remapLegacyContent);
         IndustrialFluid.ALL.forEach(Family::new);
         TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
+    }
+
+    private static void remapLegacyContent(MissingMappingsEvent event) {
+        remap(event, ForgeRegistries.FLUID_TYPES.get(), "ethanol");
+        remap(event, ForgeRegistries.FLUIDS, "ethanol", "flowing_ethanol");
+        remap(event, ForgeRegistries.BLOCKS, "ethanol");
+        remap(event, ForgeRegistries.ITEMS, "ethanol_bucket", "ethanol_cell");
+        // One hydrated dust was crafted from one tin dust and water.
+        if (event.getKey().equals(ForgeRegistries.ITEMS.getRegistryKey())) {
+            for (var missing : event.getMappings(ForgeRegistries.ITEMS.getRegistryKey(), "mhera")) {
+                if (missing.getKey().getPath().equals("hydrated_tin_dust")) {
+                    missing.remap(
+                            ForgeRegistries.ITEMS.getValue(
+                                    new ResourceLocation("mhera", "tin_dust")));
+                }
+            }
+        }
+    }
+
+    private static <T> void remap(
+            MissingMappingsEvent event, IForgeRegistry<T> registry, String... paths) {
+        if (!event.getKey().equals(registry.getRegistryKey())) return;
+        for (var missing : event.getMappings(registry.getRegistryKey(), "cvera")) {
+            for (String path : paths) {
+                if (missing.getKey().getPath().equals(path)) {
+                    var replacement = new ResourceLocation("mhera", path);
+                    if (registry.containsKey(replacement))
+                        missing.remap(registry.getValue(replacement));
+                }
+            }
+        }
     }
 
     private static final class Family {
@@ -59,13 +111,7 @@ public final class FluidContent {
                     TYPES.register(
                             path,
                             () ->
-                                    new FluidType(
-                                            FluidType.Properties.create()
-                                                    .descriptionId("fluid.mhera." + path)
-                                                    .density(spec.density())
-                                                    .viscosity(spec.viscosity())
-                                                    .temperature(spec.temperature())
-                                                    .lightLevel(spec.light())) {
+                                    new FluidType(fluidProperties(spec)) {
                                         @Override
                                         public void initializeClient(
                                                 Consumer<IClientFluidTypeExtensions> consumer) {
@@ -106,13 +152,14 @@ public final class FluidContent {
                                                     .noLootTable()
                                                     .strength(100)
                                                     .lightLevel(s -> spec.light())));
-            if (path.equals("sodium_hydroxide")) {
+            if (path.equals("sodium_hydroxide") || path.equals("sulfuric_acid")) {
                 MinecraftForge.EVENT_BUS.addListener(
                         (LivingTickEvent event) ->
-                                PortableSprayLogic.tickCausticContact(
+                                PortableSprayLogic.tickCorrosiveContact(
                                         ForgeVersion.level(event.getEntity()),
                                         event.getEntity(),
-                                        source));
+                                        source,
+                                        "mhera:" + path));
             }
             bucket =
                     ITEMS.register(

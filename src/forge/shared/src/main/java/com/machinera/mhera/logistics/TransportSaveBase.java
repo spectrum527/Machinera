@@ -48,12 +48,19 @@ abstract class TransportSaveBase extends BlockEntity {
             tag.putByte("cargo_to", encodeDirection(node.cargoTo));
             tag.putInt("cargo_seq", node.cargoSeq);
             tag.putBoolean("cargo_stalled", node.cargoStalled);
-        } else if (node.spec.kind() != Kind.ITEM_PIPE && node.liquid != null && node.amount > 0) {
-            tag.put("fluid", node.liquid.stack(node.amount).writeToNBT(new CompoundTag()));
+        } else if (node.visualFluid() != null) {
+            tag.put(
+                    "fluid",
+                    node.visualFluid()
+                            .stack(Math.max(1, node.amount))
+                            .writeToNBT(new CompoundTag()));
             if (node.spec.kind() == Kind.FLUID_PIPE) {
                 tag.putShort("flow_mask", (short) node.fluidFlowMask);
             }
         }
+        if (node.liquid == null && node.visualFluid() != null) tag.putBoolean("flow_only", true);
+        PipeData.write(
+                node, true, tag::putInt, (key, item) -> tag.put(key, item.save(new CompoundTag())));
         return tag;
     }
 
@@ -64,7 +71,7 @@ abstract class TransportSaveBase extends BlockEntity {
                 tag.contains("cargo") ? ItemStack.of(tag.getCompound("cargo")) : ItemStack.EMPTY;
         var syncedFluid =
                 tag.contains("fluid")
-                        ? FluidStack.loadFluidStackFromNBT(tag.getCompound("fluid"))
+                        ? TransportPlatform.loadFluid(tag.getCompound("fluid"))
                         : FluidStack.EMPTY;
         int flowMask =
                 tag.contains("flow_mask")
@@ -81,6 +88,12 @@ abstract class TransportSaveBase extends BlockEntity {
                 syncedFluid.isEmpty() ? null : new FluidKey(syncedFluid),
                 syncedFluid.getAmount(),
                 flowMask);
+        if (tag.getBoolean("flow_only")) {
+            node.lastTrackedFluid = node.liquid;
+            node.liquid = null;
+            node.amount = 0;
+        }
+        PipeData.read(node, true, tag::getInt, key -> ItemStack.of(tag.getCompound(key)));
     }
 
     private static byte encodeDirection(Direction direction) {
@@ -122,6 +135,11 @@ abstract class TransportSaveBase extends BlockEntity {
         if (node.spec.kind() == Kind.ITEM_PIPE && node.externalIntakeFace != null) {
             tag.putByte("external_intake", encodeDirection(node.externalIntakeFace));
         }
+        PipeData.write(
+                node,
+                false,
+                tag::putInt,
+                (key, item) -> tag.put(key, item.save(new CompoundTag())));
     }
 
     @Override
@@ -139,7 +157,7 @@ abstract class TransportSaveBase extends BlockEntity {
         var fluid =
                 node.spec.kind() == Kind.ITEM_PIPE
                         ? FluidStack.EMPTY
-                        : FluidStack.loadFluidStackFromNBT(tag.getCompound("mhera_fluid"));
+                        : TransportPlatform.loadFluid(tag.getCompound("mhera_fluid"));
         if (node.cargo.getCount() > Math.min(node.spec.capacity(), node.cargo.getMaxStackSize())
                 || fluid.getAmount() > node.spec.capacity()) {
             throw new IllegalStateException(
@@ -155,6 +173,7 @@ abstract class TransportSaveBase extends BlockEntity {
                 node.spec.kind() == Kind.ITEM_PIPE && tag.contains("external_intake")
                         ? decodeDirection(tag.getByte("external_intake"))
                         : null;
+        PipeData.read(node, false, tag::getInt, key -> ItemStack.of(tag.getCompound(key)));
     }
 
     @Override

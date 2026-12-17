@@ -63,7 +63,7 @@
           "items": [
             "只对所点侧面上的湿润树脂孔有效，采集后该孔位会变为干燥状态。",
             "干燥树脂孔会留在原木上，每次随机刻有 1/8 概率重新渗出树脂并恢复湿润。",
-            "直接砍伐原木会毁掉树干，保留活体橡胶树可以长期循环采收树脂。"
+            "没有树脂孔的§<item;mhera:rubber_log>和§<item;mhera:rubber_wood>可用§<link;mhera:rubber_bark_blade#overview;橡胶树皮切割刀片>开孔。"
           ]
         }
       ]

@@ -16,6 +16,7 @@ import com.machinera.mhera.machine.BlockEntityBase;
 import com.machinera.mhera.machine.FuelGenerator;
 import com.machinera.mhera.platform.NeoForgeVersion;
 import com.machinera.mhera.power.EuBuffer;
+import com.machinera.mhera.power.FeTransfer;
 import com.machinera.mhera.power.WorldPowerPort;
 import com.machinera.mhera.power.WorldPowerStorage;
 import com.machinera.mhera.world.MachineAutomation;
@@ -372,21 +373,19 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
 
     private boolean transferBattery() {
         var discharge = item(SlotRole.DISCHARGE);
-        int tier = itemTier();
-        boolean changed =
-                com.machinera.mhera.power.FeTransfer.discharge(this, discharge, maxReceive()) > 0;
+        if (storage != null) {
+            boolean received = FeTransfer.discharge(this, discharge, storage) > 0;
+            boolean supplied = FeTransfer.charge(this, item(SlotRole.CHARGE), storage) > 0;
+            return received || supplied;
+        }
+        boolean changed = FeTransfer.discharge(this, discharge, maxReceive()) > 0;
         if (processor != null && isRedstoneFuel(discharge) && capacity() - energy() >= 3200) {
             receive(3200);
             discharge.shrink(1);
             changed = true;
         }
-        if (com.machinera.mhera.power.FeTransfer.charge(this, item(SlotRole.CHARGE), maxExtract())
-                > 0) changed = true;
+        if (FeTransfer.charge(this, item(SlotRole.CHARGE), maxExtract()) > 0) changed = true;
         return changed;
-    }
-
-    private int itemTier() {
-        return storage != null ? storage.tier() : processor == null ? 1 : processor.stats().tier();
     }
 
     private java.util.List<ItemStack> upgrades() {
@@ -408,8 +407,7 @@ public final class IndustrialMachine extends NativeGameplay.InventoryEntity
         boolean worked = false;
         for (var player : players) {
             for (var stack : CuriosBack.chargeableEquipment(player)) {
-                double accepted =
-                        com.machinera.mhera.power.FeTransfer.charge(this, stack, maxExtract());
+                double accepted = FeTransfer.charge(this, stack, storage);
                 worked |= accepted > 0;
             }
         }

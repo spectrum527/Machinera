@@ -17,6 +17,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.Connection;
 import net.minecraft.resources.ResourceLocation;
@@ -88,6 +90,15 @@ public final class ForgeClient {
                 (FMLClientSetupEvent event) ->
                         event.enqueueWork(
                                 () -> {
+                                    for (var path :
+                                            java.util.List.of("ethanol", "flowing_ethanol")) {
+                                        var fluid =
+                                                ForgeRegistries.FLUIDS.getValue(
+                                                        ResourceLocation.fromNamespaceAndPath(
+                                                                "mhera", path));
+                                        ItemBlockRenderTypes.setRenderLayer(
+                                                fluid, RenderType.translucent());
+                                    }
                                     ItemProperties.register(
                                             ForgeContent.battery(),
                                             ResourceLocation.fromNamespaceAndPath(

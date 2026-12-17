@@ -14,7 +14,6 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -26,6 +25,7 @@ final class PipeUpgradeChecks {
         var pos = new BlockPos(6, 100, 6);
         var adjacent = pos.east();
         level.setBlockAndUpdate(pos, CompatHost.block("metal_former").defaultBlockState());
+        level.setBlockAndUpdate(adjacent.east(), Blocks.BARREL.defaultBlockState());
         var node = level.getBlockEntity(pos);
         var menu = ((MenuProvider) node).createMenu(23, player.getInventory(), player);
         Container storage = menu.getSlot(0).container;
@@ -36,12 +36,7 @@ final class PipeUpgradeChecks {
                 String nozzle = eject ? "pipe_injection_nozzle" : "pipe_extraction_nozzle";
                 level.setBlockAndUpdate(adjacent, Blocks.AIR.defaultBlockState());
                 level.setBlockAndUpdate(
-                        adjacent,
-                        CompatHost.block("bronze_item_pipe_small")
-                                .defaultBlockState()
-                                .setValue(
-                                        BlockStateProperties.FACING,
-                                        eject ? Direction.EAST : Direction.WEST));
+                        adjacent, CompatHost.block("bronze_item_pipe_small").defaultBlockState());
                 fit(level, player, adjacent, nozzle);
                 if (eject) storage.setItem(1, new ItemStack(Items.COBBLESTONE));
                 else {
@@ -73,15 +68,17 @@ final class PipeUpgradeChecks {
                 require(
                         !pipe.blocksUpgrade(Direction.WEST, eject, false),
                         upgradeName + " released face");
+                require(
+                        MachineAccess.allowsUpgrade(node, Direction.EAST, eject, false),
+                        upgradeName + " direction released");
                 if (!eject) {
                     require(
-                            level.getBlockState(adjacent).getValue(BlockStateProperties.FACING)
-                                    == Direction.EAST,
-                            upgradeName + " extraction nozzle auto-flipped OUT away from WEST");
-                    level.setBlockAndUpdate(
-                            adjacent,
-                            level.getBlockState(adjacent)
-                                    .setValue(BlockStateProperties.FACING, Direction.WEST));
+                            !pipe.clientCargo().isEmpty(),
+                            upgradeName + " in-flight stock is not intercepted");
+                    // Finish the independent pull-upgrade check with an adjacent storage inventory.
+                    level.setBlockAndUpdate(adjacent, Blocks.BARREL.defaultBlockState());
+                    ((Container) level.getBlockEntity(adjacent))
+                            .setItem(0, new ItemStack(Items.COBBLESTONE));
                 }
                 require(
                         MachineAutomation.transfer(
@@ -112,6 +109,7 @@ final class PipeUpgradeChecks {
                     MachineAccess.allowsUpgrade(node, Direction.EAST, eject, true),
                     "fluid upgrade direction restored");
         }
+        level.removeBlock(adjacent.east(), false);
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         level.setBlockAndUpdate(adjacent, Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());

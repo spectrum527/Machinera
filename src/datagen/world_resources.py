@@ -220,17 +220,45 @@ def generate(repo, out, target, write):
         item_model(name)
         drop(name)
 
+    # Rotate the grain on horizontal pillars, but keep the tapped face in world
+    # coordinates so the resin always runs down the side the player clicked.
+    axes = {"x": ("east", "west"), "y": ("up", "down"), "z": ("north", "south")}
+    holes = ["none"] + [f"{kind}_{face}" for kind in ("wet", "dry") for face in HORIZONTAL]
+    for name in ("rubber_log", "rubber_wood", "stripped_rubber_log", "stripped_rubber_wood"):
+        stripped = name.startswith("stripped_")
+        variants = {}
+        for axis, ends in axes.items():
+            for hole in (["none"] if stripped else holes):
+                kind, _, tapped = hole.partition("_")
+                side = "stripped_rubber_log" if stripped else "rubber_wood_sides"
+                end = "stripped_rubber_log_top" if stripped else "rubber_wood_bottomtop"
+                if tapped:
+                    side = f"rubber_wood_{kind}_leftrightback"
+                    end = f"rubber_wood_{kind}_bottomtop"
+                textures = {"particle": texture("blocks/resource/" + side)}
+                faces = {}
+                for face in SIDES:
+                    is_end = name.endswith("_log") and face in ends
+                    sprite = end if is_end else side
+                    if face == tapped:
+                        sprite = f"rubber_wood_{kind}_front"
+                    textures[face] = texture("blocks/resource/" + sprite)
+                    faces[face] = {"texture": "#" + face, "cullface": face}
+                    horizontal = axis == "x" or (axis == "z" and face in HORIZONTAL)
+                    if horizontal and face != tapped and face not in ends:
+                        faces[face]["rotation"] = 90
+                suffix = "_" + hole if tapped or name == "rubber_log" else ""
+                model_name = f"{name}_{axis}{suffix}"
+                block_model(model_name, {"parent": "minecraft:block/block", "textures": textures,
+                                         "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}]})
+                key = f"axis={axis}" if stripped else f"axis={axis},resin_hole={hole}"
+                variants[key] = file_model(model_name)
+        variant(name, variants)
+        item_model(name, name + ("_y_none" if name == "rubber_log" else "_y"))
+        if name != "rubber_log":
+            drop(name)
+
     wood = "blocks/resource/rubber/planks"
-    for name, side, end in (
-        ("rubber_wood", "rubber_wood_sides", "rubber_wood_sides"),
-        ("stripped_rubber_wood", "stripped_rubber_log", "stripped_rubber_log"),
-        ("stripped_rubber_log", "stripped_rubber_log", "stripped_rubber_log_top")):
-        for axis, ends in (("x", ("west", "east")), ("y", ("up", "down")), ("z", ("north", "south"))):
-            faces = {direction: texture("blocks/resource/" + (end if direction in ends else side)) for direction in SIDES}
-            block_model(f"{name}_{axis}", {"parent": "minecraft:block/cube", "textures": {**faces, "particle": faces["north"]}})
-        variant(name, {f"axis={axis}": file_model(name + "_" + axis) for axis in "xyz"})
-        item_model(name, name + "_y")
-        drop(name)
 
     def vanilla(name, parent, textures, cutout=False):
         data = {"parent": f"minecraft:block/{parent}",
@@ -376,7 +404,7 @@ def generate(repo, out, target, write):
     scaffolds = ["wooden_scaffold", "reinforced_wooden_scaffold", "iron_scaffold", "reinforced_iron_scaffold"]
     ore_names = [deep + metal + "_ore" for deep in ("", "deepslate_") for metal in ("tin", "lead", "uranium")]
     pickaxe = ore_names + [p for p in world["blocks"] if p.endswith("_block")] + [
-        "basalt", "reinforced_glass", "reinforced_stone", "refractory_bricks", "reinforced_door", "iron_fence",
+        "gypsum_board", "basalt", "reinforced_glass", "reinforced_stone", "refractory_bricks", "reinforced_door", "iron_fence",
         "mining_pipe", "mining_pipe_tip", "crop_harvester", "cropmatron", "miner", "advanced_miner", "terraformer"]
     tag_data = {"mineable/pickaxe": pickaxe, "needs_stone_tool": ["lead_ore", "deepslate_lead_ore"],
                 "needs_iron_tool": ["uranium_ore", "deepslate_uranium_ore"], "mineable/axe": timber + scaffolds[:2],

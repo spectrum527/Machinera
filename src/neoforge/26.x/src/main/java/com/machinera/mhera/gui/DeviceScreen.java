@@ -1,10 +1,12 @@
 package com.machinera.mhera.gui;
 
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -57,6 +59,11 @@ public abstract class DeviceScreen<M extends AbstractContainerMenu>
         if (access != null) {
             access.move(width, height, leftPos + getXSize(), topPos, getYSize());
         }
+    }
+
+    /** Screen-space areas reserved for the access button or the open permission editor. */
+    public final List<Rect2i> accessAreas() {
+        return access == null ? List.of() : List.of(access.exclusionArea());
     }
 
     @Override

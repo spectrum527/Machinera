@@ -3,6 +3,7 @@ package com.machinera.mhera.compatqa;
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.industrial.WorkshopPlatform;
+import com.machinera.mhera.logistics.TransportBlock;
 import com.machinera.mhera.logistics.TransportNode;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +24,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /**
- * Live dedicated-server checks for ItemPipeRouter multi-segment routing, extraction nozzle OUT
- * auto-flip, rotor wear/durability, copper_ingot removal, biogas_cell presence, and dynamic tags.
+ * Live dedicated-server checks for ItemPipeRouter multi-segment routing, nozzle direction, rotor
+ * wear/durability, copper_ingot removal, biogas_cell presence, and dynamic tags.
  */
 final class EcosystemLiveChecks {
     private static final BlockPos SRC_BARREL = new BlockPos(3, 85, 4);
@@ -57,44 +58,43 @@ final class EcosystemLiveChecks {
         level.getChunkAt(PIPE_1);
         var operator = FakePlayerFactory.getMinecraft(level);
 
-        // 1. Multi-segment route with arbitrary OUT, decoy non-OUT barrel, and nozzle auto-flip.
+        // 1. Multi-segment route with an explicitly closed side barrel.
         level.setBlockAndUpdate(SRC_BARREL, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(DECOY_BARREL, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(DST_BARREL, Blocks.BARREL.defaultBlockState());
-        placePipe(level, PIPE_1, Direction.WEST);
-        placePipe(level, PIPE_2, Direction.UP);
-        placePipe(level, PIPE_3, Direction.UP);
+        placePipe(level, PIPE_1);
+        placePipe(level, PIPE_2);
+        placePipe(level, PIPE_3);
         installNozzle(level, operator, PIPE_1, Direction.WEST, "pipe_extraction_nozzle");
         require(
-                level.getBlockState(PIPE_1).getValue(BlockStateProperties.FACING) == Direction.EAST,
-                "extraction nozzle on OUT face must auto-flip toward linked adjacent pipe");
+                ((TransportBlock) level.getBlockState(PIPE_2).getBlock())
+                        .wrenchTurn(level, PIPE_2, level.getBlockState(PIPE_2), Direction.SOUTH),
+                "Close the side barrel");
         installNozzle(level, operator, PIPE_3, Direction.EAST, "pipe_injection_nozzle");
         ((Container) level.getBlockEntity(SRC_BARREL)).setItem(0, new ItemStack(Items.DIAMOND, 16));
 
-        // Standalone pipe extraction nozzle auto-flips OUT to opposite face when no pipe neighbors.
-        placePipe(level, SOLO_PIPE, Direction.WEST);
+        // Standalone pipes also have no facing property.
+        placePipe(level, SOLO_PIPE);
         installNozzle(level, operator, SOLO_PIPE, Direction.WEST, "pipe_extraction_nozzle");
         require(
-                level.getBlockState(SOLO_PIPE).getValue(BlockStateProperties.FACING)
-                        == Direction.EAST,
-                "standalone extraction nozzle on OUT face must auto-flip to opposite face");
+                !level.getBlockState(SOLO_PIPE).hasProperty(BlockStateProperties.FACING),
+                "No direction ring");
 
-        // 2. Square-loop detour around an incompatible pipe segment.
+        // 2. Square-loop detour around a closed pipe segment.
         level.setBlockAndUpdate(LOOP_SRC, Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(LOOP_DST, Blocks.BARREL.defaultBlockState());
-        placePipe(level, LOOP_P1, Direction.UP);
-        placePipe(level, LOOP_SHORT, Direction.UP);
-        placePipe(level, LOOP_SINK, Direction.EAST);
-        placePipe(level, LOOP_L1, Direction.UP);
-        placePipe(level, LOOP_L2, Direction.UP);
-        placePipe(level, LOOP_L3, Direction.UP);
+        placePipe(level, LOOP_P1);
+        placePipe(level, LOOP_SHORT);
+        placePipe(level, LOOP_SINK);
+        placePipe(level, LOOP_L1);
+        placePipe(level, LOOP_L2);
+        placePipe(level, LOOP_L3);
         installNozzle(level, operator, LOOP_P1, Direction.WEST, "pipe_extraction_nozzle");
-        var blocker =
-                MachineSideHost.item(
-                        level, LOOP_SHORT, Direction.DOWN, new ItemStack(Items.COBBLESTONE));
         require(
-                blocker != null && blocker.insert(1, false) == 1,
-                "seed incompatible blocker in short branch");
+                ((TransportBlock) level.getBlockState(LOOP_SHORT).getBlock())
+                        .wrenchTurn(
+                                level, LOOP_SHORT, level.getBlockState(LOOP_SHORT), Direction.WEST),
+                "Close the short branch");
         ((Container) level.getBlockEntity(LOOP_SRC)).setItem(0, new ItemStack(Items.IRON_INGOT, 8));
 
         // 3. Wind kinetic generators at safe altitude (Y=92, wind <= 60) and high altitude
@@ -244,7 +244,7 @@ final class EcosystemLiveChecks {
                     "IndustrialMachine compressor accepts dynamically tag-matched bronze_ingot");
 
             report.add(
-                    "Ecosystem live checks: 3-pipe BFS routing, decoy isolation, nozzle OUT auto-flip, square-loop detour, 1x/4x rotor wear + break + steam_turbine non-wear, copper_ingot absent, biogas_cell present, and dynamic c:/forge: machine tag matching passed.");
+                    "Ecosystem live checks: weighted routing, closed-face isolation, independent nozzles, square-loop detour, 1x/4x rotor wear + break + steam_turbine non-wear, copper_ingot absent, biogas_cell present, and dynamic c:/forge: machine tag matching passed.");
         } finally {
             for (var pos :
                     List.of(
@@ -274,12 +274,9 @@ final class EcosystemLiveChecks {
         }
     }
 
-    private static void placePipe(ServerLevel level, BlockPos pos, Direction out) {
+    private static void placePipe(ServerLevel level, BlockPos pos) {
         level.setBlockAndUpdate(
-                pos,
-                CompatHost.block("bronze_item_pipe_small")
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, out));
+                pos, CompatHost.block("bronze_item_pipe_small").defaultBlockState());
     }
 
     private static void installNozzle(

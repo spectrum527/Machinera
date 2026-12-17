@@ -11,7 +11,7 @@ public enum CreativeCategory {
             "machines",
             "macerator",
             """
-            macerator extractor compressor iron_furnace electric_furnace induction_furnace metal_former
+            macerator extractor compressor iron_furnace electric_furnace induction_furnace alloy_furnace metal_former
             ore_washing_plant centrifuge canner fluid_bottler chemical_reaction_pool
             heated_chemical_reaction_pool industrial_workbench
             advanced_ejector_upgrade advanced_miner advanced_pulling_upgrade batch_crafter blast_furnace
@@ -28,12 +28,13 @@ public enum CreativeCategory {
             "power",
             "batbox",
             """
-            generator solar_generator geo_generator wind_generator water_generator batbox cesu mfe mfsu
+            generator solar_generator geo_generator wind_generator water_generator batbox cesu mfe mfsu uhv_storage uhv_storage_chargepad
             lv_transformer mv_transformer hv_transformer ev_transformer
             uhv_cable high_speed_detector_cable high_speed_splitter_cable
             copper_cable
             insulated_copper_cable tin_cable insulated_tin_cable gold_cable iron_cable glass_fibre_cable
-            re_battery advanced_re_battery energy_crystal lapotron_crystal advanced_charging_re_battery
+            re_battery advanced_re_battery energy_crystal lapotron_crystal lead_acid_battery
+            lithium_iron_phosphate_battery ternary_lithium_battery advanced_charging_re_battery
             batbox_chargepad bronze_rotor bronze_rotor_blade bronze_shaft carbon_rotor
             carbon_rotor_blade cesu_chargepad charging_energy_crystal charging_lapotron_crystal
             charging_re_battery classic_electrolyzer condenser
@@ -73,7 +74,7 @@ public enum CreativeCategory {
             "equipment",
             "forge_hammer",
             """
-            treetap forge_hammer cutter wrench electric_wrench meter wind_meter cropnalyzer scanner
+            treetap rubber_bark_blade forge_hammer cutter wrench electric_wrench meter wind_meter cropnalyzer scanner
             advanced_scanner drill diamond_drill iridium_drill chainsaw mining_laser nano_saber
             bronze_helmet bronze_chestplate bronze_leggings bronze_boots nano_helmet nano_chestplate
             nano_leggings nano_boots quantum_helmet quantum_chestplate quantum_leggings quantum_boots
@@ -104,7 +105,7 @@ public enum CreativeCategory {
             dense_bronze_plate dense_copper_plate dense_gold_plate dense_iron_plate dense_lapis_plate
             dense_lead_plate dense_obsidian_plate dense_steel_plate dense_tin_plate
             diamond_cutting_blade diamond_dust electric_motor emerald_dust ender_pearl_dust
-            energium_dust gold_casing gold_dust gold_plate heat_conductor hydrated_tin_dust
+            energium_dust gold_casing gold_dust gold_plate heat_conductor
             industrial_diamond iridium iridium_ore iridium_shard iron_cutting_blade iron_dust lapis_dust
             lapis_plate lead_block lead_casing lead_dust lead_ore lead_plate lithium_dust
             mineral_salt mineral_salt_block mixed_metal_ingot netherrack_dust obsidian_dust
@@ -116,6 +117,7 @@ public enum CreativeCategory {
             small_lead_dust small_lithium_dust small_obsidian_dust small_power_unit small_silver_dust
             small_sulfur_dust small_tin_dust steel_block steel_casing steel_cutting_blade steel_plate
             stone_dust sulfur_dust tin_block tin_dust tin_ore
+            gypsum_dust sodium_sulfate_dust precipitated_silica reinforced_rubber boiler_descaler steel_dust kelp_extract
             """),
     FLUIDS(
             "fluids",
@@ -124,19 +126,27 @@ public enum CreativeCategory {
             """
             empty_cell basic_water_cell basic_lava_cell fluid_cell water_cell lava_cell air_cell
             biogas_cell biomass_cell brine_cell chlorine_cell construction_foam_cell coolant_cell
-            creosote_cell distilled_water_cell fertilizer_slurry_cell heavy_water_cell
+            deuterium_cell tritium_cell superheavy_water_cell fusion_fuel_cell
+            creosote_cell distilled_water_cell ethanol_cell fertilizer_slurry_cell heavy_water_cell
             hot_coolant_cell hot_water_cell hydrogen_cell organic_herbicide_cell oxygen_cell
             pahoehoe_lava_cell sodium_chlorate_solution_cell sodium_chloride_solution_cell
             sodium_hydroxide_cell steam_cell superheated_steam_cell uu_matter_cell
             electrolyzed_water_cell tin_can filled_tin_can empty_fuel_can filled_fuel_can
+            deuterium_bucket tritium_bucket superheavy_water_bucket fusion_fuel_bucket
             air_bucket bio_cell biofuel_cell biogas_bucket biomass_bucket brine_bucket
             chlorine_bucket coalfuel_cell construction_foam_bucket coolant_bucket creosote_bucket
-            distilled_water_bucket fertilizer_slurry_bucket heavy_water_bucket hot_coolant_bucket
+            distilled_water_bucket ethanol_bucket fertilizer_slurry_bucket heavy_water_bucket hot_coolant_bucket
             hot_water_bucket hydrated_coal_cell hydration_cell hydrogen_bucket
             organic_herbicide_bucket oxygen_bucket pahoehoe_lava_bucket
             sodium_chlorate_solution_bucket sodium_chloride_solution_bucket
             sodium_hydroxide_bucket steam_bucket superheated_steam_bucket uu_matter
             uu_matter_bucket
+            sulfur_dioxide_cell sulfur_dioxide_bucket
+            sulfur_trioxide_cell sulfur_trioxide_bucket
+            sulfuric_acid_cell sulfuric_acid_bucket
+            hydrochloric_acid_cell hydrochloric_acid_bucket
+            sodium_silicate_solution_cell sodium_silicate_solution_bucket
+            hydrolysate_cell hydrolysate_bucket
             """),
     LOGISTICS(
             "logistics",
@@ -150,6 +160,9 @@ public enum CreativeCategory {
             bronze_item_pipe_tiny carbon_boat chunk_loader containment_box electric_boat
             fluid_distributor fluid_regulator mining_pipe pipe_extraction_nozzle pipe_injection_nozzle
             pump_cover_lv pump_cover_mv rubber_boat
+            restrictive_item_pipe_tiny restrictive_item_pipe_small restrictive_item_pipe_medium restrictive_item_pipe_large
+            diversion_item_pipe_tiny diversion_item_pipe_small diversion_item_pipe_medium diversion_item_pipe_large
+            item_sorter_tiny item_sorter_small item_sorter_medium item_sorter_large
             sorting_machine steel_fluid_pipe_large steel_fluid_pipe_medium steel_fluid_pipe_small
             steel_fluid_pipe_tiny steel_item_pipe_large steel_item_pipe_medium steel_item_pipe_small
             steel_item_pipe_tiny teleporter tool_box trade_o_mat weighted_fluid_distributor
@@ -162,7 +175,7 @@ public enum CreativeCategory {
             """
             rubber_sapling rubber_log rubber_wood rubber_leaves rubber_planks crop_stick crop_seed_bag
             fertilizer cropmatron crop_harvester wooden_scaffold iron_scaffold reinforced_stone
-            reinforced_glass basalt black_wall blank_tfbp blue_wall bobs_yer_uncle_ranks_berry
+            gypsum_block gypsum_board reinforced_glass basalt black_wall blank_tfbp blue_wall bobs_yer_uncle_ranks_berry
             brown_wall cf_powder chilling_tfbp
             cultivation_tfbp cyan_wall desertification_tfbp
             flatification_tfbp foam gray_wall green_wall iron_fence irrigation_tfbp itnt lava_sheet

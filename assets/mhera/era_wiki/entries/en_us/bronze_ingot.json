@@ -30,6 +30,10 @@
           "text": "Mixing three §<item;mhera:copper_dust> with one §<item;mhera:tin_dust> crafts four §<item;mhera:bronze_dust>, which smelt into §<item;mhera:bronze_ingot>. Bronze is used to craft wrenches, item and fluid pipes, bronze tanks, and the middle layer of §<item;mhera:mixed_metal_ingot>."
         },
         {
+          "type": "paragraph",
+          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> smelts three copper and one tin directly into four bronze ingots. Either metal can be supplied as ingots or dust."
+        },
+        {
           "type": "table",
           "headers": [
             "Form",

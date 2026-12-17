@@ -23,6 +23,10 @@
           "text": "Arranging horizontal rows of three §<item;mhera:iron_plate> (or Refined Iron), three §<item;mhera:bronze_plate>, and three §<item;mhera:tin_plate> crafts two §<item;mhera:mixed_metal_ingot> items. Pressing each ingot in a §<link;mhera:compressor#overview;Compressor> yields one §<item;mhera:alloy>, used in Advanced Machine Casings, Reinforced Stone, Composite Vests, and reactor plating."
         },
         {
+          "type": "paragraph",
+          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> takes three each of iron, bronze and tin. Ingots or dust yield two Mixed Metal Ingots. Plates yield two Advanced Alloys directly."
+        },
+        {
           "type": "recipe",
           "item": "mhera:mixed_metal_ingot",
           "title": "Mixed Metal Ingot recipe"

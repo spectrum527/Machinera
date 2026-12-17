@@ -1,0 +1,36 @@
+{
+  "id": "ternary_lithium_battery",
+  "category": "batteries_packs",
+  "order": 52,
+  "title": "三元锂电池",
+  "summary": "容量 160,000,000 FE，充放电上限 131,072 FE/t。",
+  "icon": "mhera:ternary_lithium_battery",
+  "tags": [
+    "三元锂电池",
+    "电池"
+  ],
+  "item_bindings": [
+    "mhera:ternary_lithium_battery"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "充放电与合成",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "三元锂电池与§<link;mhera:lapotron_crystal#overview;兰波顿水晶>的电能等级相同。空电时最多堆叠 16 枚，带电时每格只能放 1 枚。合成§<link;mhera:uhv_storage#overview;特高压储电箱>需要两枚三元锂电池。"
+        },
+        {
+          "type": "paragraph",
+          "text": "特高压储电箱和§<link;mhera:uhv_storage_chargepad#overview;特高压充电座>可直接以 131,072 FE/t 为电池充放电。满速充满或放空一枚需要 1,221 刻，约 61 秒。实际速率取决于设备的剩余电量、可用容量和同时接入的负载。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:ternary_lithium_battery",
+          "title": "合成配方"
+        }
+      ]
+    }
+  ]
+}

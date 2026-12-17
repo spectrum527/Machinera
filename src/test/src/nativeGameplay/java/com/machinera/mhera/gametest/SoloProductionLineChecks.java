@@ -179,11 +179,9 @@ final class SoloProductionLineChecks {
 
         placeHorizontal(level, STAGE1_MACERATOR, "macerator", Direction.SOUTH);
         NativeGameplayFixture.place(level, player, "bronze_item_pipe_small", PIPE_1);
-        setFacing(level, PIPE_1, Direction.EAST);
 
         placeHorizontal(level, STAGE2_FURNACE, "electric_furnace", Direction.SOUTH);
         NativeGameplayFixture.place(level, player, "bronze_item_pipe_small", PIPE_2);
-        setFacing(level, PIPE_2, Direction.EAST);
 
         placeHorizontal(level, STAGE3_FORMER, "metal_former", Direction.SOUTH);
         level.setBlockAndUpdate(OUTPUT_CHEST, Blocks.CHEST.defaultBlockState());

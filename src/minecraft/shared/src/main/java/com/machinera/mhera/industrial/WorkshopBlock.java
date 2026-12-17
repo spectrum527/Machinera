@@ -3,6 +3,7 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -110,10 +111,31 @@ public class WorkshopBlock extends WorkshopBlockBase implements EntityBlock, Wre
             return false;
         }
         var held = player.getItemInHand(hand);
-        if (kind == WorkshopKind.COKE_KILN
-                && !held.isEmpty()
-                && world instanceof ServerLevel level
-                && WorkshopCokeKiln.takeCreosote(node, level, player, hand)) return true;
+        if (kind == WorkshopKind.COKE_KILN) {
+            if (world instanceof ServerLevel level) {
+                WorkshopCokeKiln.interact(node, level, player, hand);
+            }
+            return true;
+        }
+        if (kind == WorkshopKind.STEAM_BOILER
+                && WorkshopPlatform.itemId(held).equals("mhera:boiler_descaler")) {
+            if (world instanceof ServerLevel && !player.isSpectator() && player.mayBuild()) {
+                if (node.getBlockState().getValue(ACTIVE)) {
+                    player.sendSystemMessage(Component.translatable("message.mhera.descaler.stop"));
+                } else if (node.cycles <= 0) {
+                    player.sendSystemMessage(
+                            Component.translatable("message.mhera.descaler.clean"));
+                } else {
+                    int removed = Math.min(node.cycles, WorkshopThermal.BOILER_SCALE_LIMIT);
+                    node.cycles -= removed;
+                    if (!player.getAbilities().instabuild) held.shrink(1);
+                    node.setChanged();
+                    player.sendSystemMessage(
+                            Component.translatable("message.mhera.descaler.removed", removed));
+                }
+            }
+            return true;
+        }
         if (player.isShiftKeyDown()
                 && held.isEmpty()
                 && kind == WorkshopKind.WEIGHTED_DISTRIBUTOR

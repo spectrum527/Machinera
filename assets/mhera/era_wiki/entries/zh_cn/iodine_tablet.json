@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 100,
   "title": "碘与碘片",
-  "summary": "由湿锡粉提取制成的抗辐射药片，每服用 1 枚可减少 20 游戏刻（1 秒）的剩余辐射时间。",
+  "summary": "用干海带提取碘，再搭配锡板制成碘片。每枚碘片可缩短 1 秒的辐射时间。",
   "icon": "mhera:iodine_tablet",
   "tags": [
     "nuclear",
@@ -12,46 +12,63 @@
     "medicine",
     "碘",
     "碘片",
-    "消辐"
+    "消辐",
+    "海带提碘",
+    "干海带",
+    "海带浸膏",
+    "kelp extract",
+    "dried kelp"
   ],
   "item_bindings": [
+    "mhera:kelp_extract",
     "mhera:iodine",
     "mhera:iodine_tablet"
   ],
   "sections": [
     {
       "id": "overview",
-      "title": "制备流程与抗辐射效果",
+      "title": "海带提碘",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:iodine>需将湿锡粉放进§<link;mhera:extractor#overview;提取机>处理获得，再与 1 张锡板无序合成为§<item;mhera:iodine_tablet>。机电纪元的辐射效果不能靠喝原版牛奶桶解除。受到辐射时，手持碘片右键点击即可服用，每消耗 1 枚会使剩余辐射时间减少 20 游戏刻（1 秒），减至 0 或以下时立即清除辐射状态；没有受到辐射时右键点击不会误耗碘片。"
+          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中，用 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>低热浸取 8 个§<item;minecraft:dried_kelp>。池内过滤、浓缩后得到 1 份含碘离子的§<item;mhera:kelp_extract>。"
         },
         {
-          "type": "machine_recipe",
-          "machine": "mhera:extractor",
-          "machine_name": "提取机",
-          "inputs": [
-            {
-              "item": "mhera:hydrated_tin_dust",
-              "count": 1
-            }
-          ],
-          "outputs": [
-            {
-              "item": "mhera:iodine",
-              "count": 1
-            }
-          ],
-          "energy_per_tick": 8,
-          "duration_ticks": 300,
-          "progress_style": "extract",
-          "energy_unit": "FE"
+          "type": "recipe",
+          "item": "mhera:kelp_extract",
+          "title": "海带碱浸（低热）"
+        },
+        {
+          "type": "paragraph",
+          "text": "把浸膏送入常温§<link;mhera:chemical_reaction_pool#overview;化学反应池>，两个输入罐分别装入 100 mB §<link;mhera:sulfuric_acid#overview;硫酸>和 100 mB §<link;mhera:chlorine#overview;氯气>。硫酸调节酸度，氯气将碘离子氧化成单质碘。每批得到 4 份§<item;mhera:iodine>。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:iodine",
+          "title": "氧化提碘（常温）"
+        },
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:electrolyzer#overview;电解机>处理 200 mB §<link;mhera:brine#overview;矿物盐水>，产出的碱液和氯气刚好够提取一批碘，另得 100 mB §<link;mhera:hydrogen#overview;氢气>。两个反应池都无需扩容。"
+        }
+      ]
+    },
+    {
+      "id": "tablets",
+      "title": "碘片的合成与使用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 1 份§<item;mhera:iodine>和 1 张§<item;mhera:tin_plate>无序合成为 1 枚§<item;mhera:iodine_tablet>。"
         },
         {
           "type": "recipe",
           "item": "mhera:iodine_tablet",
           "title": "碘片合成配方"
+        },
+        {
+          "type": "paragraph",
+          "text": "受到辐射时，手持碘片右击即可服用。每枚可减少 20 游戏刻（1 秒）的剩余辐射时间，减至 0 时辐射消失。未受辐射时右击不会消耗碘片。喝牛奶无法解除机电纪元的辐射效果。"
         }
       ]
     }

@@ -96,27 +96,30 @@ final class PipeVisuals {
         var level = node.getLevel();
         if (level == null) return 0.5F;
         float elapsed = (level.getGameTime() - node.clientCargoStartTick) + partialTick;
-        float progress = Mth.clamp(elapsed / (float) TransportNode.ITEM_TRANSIT_TICKS, 0.0F, 1.0F);
+        float progress = Mth.clamp(elapsed / (float) node.spec.travelTicks(), 0.0F, 1.0F);
         return node.clientCargoStalled ? Math.min(progress, 0.5F) : progress;
     }
 
     /** Writes the interpolated block-local item center (x, y, z) into {@code out}. */
-    static void itemPosition(TransportNode node, float partialTick, float[] out) {
+    static void itemPosition(
+            TransportNode node, ItemTransit.Visual visual, float partialTick, float[] out) {
         var state = node.getBlockState();
-        Direction to = node.clientCargoTo;
+        Direction to = visual.to();
         if (to != null && !TransportBlock.connected(state, to)) {
             to = null;
         }
-        Direction from = node.clientCargoFrom;
+        Direction from = visual.from();
         if (from == null) {
             if (to != null && TransportBlock.connected(state, to.getOpposite())) {
                 from = to.getOpposite();
-            } else if (state.hasProperty(TransportBlock.OUT)) {
-                Direction back = state.getValue(TransportBlock.OUT).getOpposite();
-                if (TransportBlock.connected(state, back)) from = back;
             }
         }
-        float p = itemProgress(node, partialTick);
+        float p =
+                Mth.clamp(
+                        (node.getLevel().getGameTime() - visual.start() + partialTick)
+                                / node.spec.travelTicks(),
+                        0F,
+                        1F);
         if (to == null) {
             p = Math.min(p, 0.5F);
         }
@@ -154,12 +157,15 @@ final class PipeVisuals {
     /** Smoothly eases the rendered fluid fill fraction toward the latest synced server volume. */
     static float smoothFluidFill(TransportNode node) {
         float target = node.clientFluidFillFraction();
+        if (node.spec.kind() == Kind.FLUID_PIPE && node.visualFluid() != null)
+            target = Math.max(target, node.fluidFlowMask != 0 ? 0.16F : 0.01F);
         long now = System.nanoTime();
         if (node.clientFluidRenderNanos == 0L) {
             node.clientFluidFill = target;
             node.clientFluidRenderNanos = now;
             return target;
         }
+        if (target > 0 && node.clientFluidFill < 0.005F) node.clientFluidFill = target;
         float dt = Math.min(0.25F, Math.max(0.0F, (now - node.clientFluidRenderNanos) * 1.0E-9F));
         node.clientFluidRenderNanos = now;
         float alpha = 1.0F - (float) Math.exp(-dt * 14.0F);
@@ -200,7 +206,7 @@ final class PipeVisuals {
             boolean gas,
             int flowMask,
             FluidQuadSink sink) {
-        if (fill <= 0.004F) return;
+        if (fill <= 0.004F && flowMask == 0) return;
         float c0 = (6 - size) / 16.0F + WALL_INSET;
         float c1 = (10 + size) / 16.0F - WALL_INSET;
         float bore = c1 - c0;

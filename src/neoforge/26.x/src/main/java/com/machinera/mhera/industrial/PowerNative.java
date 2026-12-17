@@ -69,11 +69,7 @@ final class PowerNative {
                                 Capabilities.Fluid.BLOCK,
                                 PowerPlatform.type(),
                                 (node, side) ->
-                                        (node.kind == PowerKind.GEO_GENERATOR
-                                                                || node.kind
-                                                                        == PowerKind
-                                                                                .REACTOR_FLUID_PORT)
-                                                        && MachineAccess.connects(node, side)
+                                        node.fluidDevice() && MachineAccess.connects(node, side)
                                                 ? MachinePorts.fluid(node, side, node.inlet)
                                                 : null));
         bus.addListener(

@@ -37,41 +37,12 @@ final class PowerPanel {
             g.slot(at[0], at[1]);
         }
         if (menu.kind != PowerKind.NUKE) {
-            int headingWidth = width - (menu.core() ? 76 : 16);
-            g.fittedText(title, width / 2, 6, headingWidth, INK);
+            int headingWidth = menu.core() ? 125 : width - 16;
+            g.fittedText(
+                    title, menu.core() ? 105 : width / 2, menu.core() ? 7 : 6, headingWidth, INK);
         }
         if (menu.core()) {
-            for (int i = 0; i < 54; i++)
-                if (!menu.exposed(i)) {
-                    var slot = menu.getSlot(i);
-                    g.blit(layout.texture(), slot.x - 1, slot.y - 1, 212, 0, 18, 18);
-                }
-            int heat = menu.value(4), limit = menu.value(6);
-            bar(g, layout.texture(), 8, 137, 0, 243, 98, 6, heat, limit);
-            String output = menu.value(8) / 10.0 + " FE/t";
-            g.text(
-                    Component.literal(
-                            menu.layout.texture().endsWith("fluid")
-                                    ? menu.data.get(11) + " mB"
-                                    : output),
-                    157,
-                    137,
-                    LIGHT,
-                    true);
-            if (menu.layout.texture().endsWith("fluid")) {
-                fluidGauge(
-                        g, 10, 54, 12, 47, menu.data.get(10), 10000, "mhera:coolant", 0xff32a7c6);
-                fluidGauge(
-                        g,
-                        190,
-                        54,
-                        12,
-                        47,
-                        menu.data.get(11),
-                        10000,
-                        "mhera:hot_coolant",
-                        0xffb45339);
-            }
+            ReactorPanel.draw(menu, g);
         } else if (menu.kind.lowTier() > 0) {
             splitter(g, menu, energy, capacity, status);
         } else if (menu.kind == PowerKind.GEO_GENERATOR) {
@@ -95,8 +66,15 @@ final class PowerPanel {
                 g.text(Component.literal("−       +"), 133, 43, INK, true);
             } else g.text(Component.translatable("mhera.panel.trades", status), 116, 39, INK, true);
         } else if (menu.kind == PowerKind.MAGNETIZER) {
-            g.text(Component.literal(energy + " / " + capacity + " FE"), 80, 66, LIGHT, true);
+            int filled =
+                    capacity <= 0 || energy <= 0
+                            ? 0
+                            : Math.max(1, (int) (36L * Math.min(energy, capacity) / capacity));
+            if (filled > 0) g.blit(layout.texture(), 20, 74 - filled, 200, 36 - filled, 8, filled);
+            if (menu.data.get(17) != 0) g.blit(layout.texture(), 63, 26, 0, 205, 67, 11);
+            g.fittedText(Component.literal(energy + " / " + capacity + " FE"), 96, 86, 98, LCD);
         } else if (menu.kind == PowerKind.REACTOR_FLUID_PORT) {
+            moderator(g, menu, 8, 19, 160);
             g.text(Component.literal(menu.data.get(10) + " mB"), 41, 65, INK, true);
             g.text(Component.literal(menu.data.get(11) + " mB"), 135, 65, INK, true);
         } else if (layout.assembled()) {
@@ -121,6 +99,24 @@ final class PowerPanel {
             } else if (menu.kind == PowerKind.CREATIVE_GENERATOR) {
                 drawCreativeGenerator(g, status, mouseX, mouseY);
             } else g.text(Component.literal(energy + " FE"), 44, 39, INK, true);
+        }
+    }
+
+    private static void moderator(PanelCanvas g, PowerMenu menu, int x, int y, int width) {
+        int kind = menu.data.get(22);
+        g.fill(x, y - 1, x + width, y + 10, 0xff132431);
+        for (int i = 0; i < 2; i++) {
+            String label =
+                    kind == 0
+                            ? "mhera.panel." + (i == 0 ? "moderator" : "isotope")
+                            : "fluid.mhera." + (i == 0 ? "heavy_water" : "superheavy_water");
+            if (kind == 1) label = i == 0 ? "block.minecraft.water" : "fluid.mhera.heavy_water";
+            g.fittedText(
+                    Component.translatable(label).append(" " + menu.data.get(23 + i) + " mB"),
+                    x + width / 4 + i * width / 2,
+                    y,
+                    width / 2 - 4,
+                    i == 0 ? LCD : LIGHT);
         }
     }
 
@@ -258,7 +254,7 @@ final class PowerPanel {
         }
     }
 
-    private static void fluidGauge(
+    static void fluidGauge(
             PanelCanvas canvas,
             int x,
             int y,

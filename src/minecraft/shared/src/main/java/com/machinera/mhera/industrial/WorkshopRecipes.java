@@ -23,6 +23,7 @@ final class WorkshopRecipes {
                     "ore_washer",
                     "centrifuge",
                     "blast_furnace",
+                    WorkshopRecipeRegistry.ALLOY_FURNACE,
                     "block_cutter",
                     "canner_bottle",
                     "canner_enrich");

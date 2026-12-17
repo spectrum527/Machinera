@@ -23,6 +23,13 @@ public final class TankMenus {
                             net.minecraftforge.common.extensions.IForgeMenuType.create(
                                     (id, inv, buffer) -> new TankMenu(id, inv, null, true)));
 
+    static final Supplier<MenuType<PipeSorterMenu>> SORTER =
+            TYPES.register(
+                    "item_sorter",
+                    () ->
+                            net.minecraftforge.common.extensions.IForgeMenuType.create(
+                                    (id, inv, buffer) -> new PipeSorterMenu(id, inv, null)));
+
     private TankMenus() {}
 
     static void install(IEventBus bus) {
@@ -31,6 +38,8 @@ public final class TankMenus {
 
     /** Register the physical tank interface during client initialization. */
     public static void clients(IEventBus bus) {
+        com.machinera.mhera.forge.client.ForgeClient.registerMenuScreen(
+                bus, SORTER, PipeSorterScreen::new);
         com.machinera.mhera.forge.client.ForgeClient.registerMenuScreen(bus, TYPE, TankScreen::new);
         com.machinera.mhera.forge.client.ForgeClient.registerMenuScreen(
                 bus, UTILITY, TankScreen::new);

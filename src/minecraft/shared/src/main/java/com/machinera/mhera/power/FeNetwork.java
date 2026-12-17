@@ -148,7 +148,7 @@ public final class FeNetwork {
             String path = cable.cablePath();
             return new Conductor(
                     pos.immutable(),
-                    PowerGrid.cableRating(path),
+                    cable.cableRating(),
                     PowerGrid.safeCurrent(path),
                     path.contains("detector"));
         }
@@ -201,7 +201,7 @@ public final class FeNetwork {
             }
             var state = level.getBlockState(at);
             if (state.getBlock() instanceof PowerCable cable) {
-                if (!cable.conducts(state)) continue;
+                if (!cable.conducts(state) || !ConduitAccess.enabled(state)) continue;
                 cableChunks.putIfAbsent(chunkKey(at), at);
                 int mask = CableSides.mask(level, at);
                 var open = mask == 0 ? ALL_FACES : EnumSet.noneOf(Face.class);
