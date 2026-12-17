@@ -35,6 +35,7 @@ legacyForge {
         forgeVersion = "${mcVersion}-${forgeVer}"
         disableRecompilation = disableRecomp
     }
+    accessTransformers.from('src/main/resources/META-INF/accesstransformer.cfg')
     addModdingDependenciesTo(sourceSets.qa)
     addModdingDependenciesTo(sourceSets.test)
     mods {

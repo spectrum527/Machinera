@@ -22,6 +22,7 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.ForgeRegistry;
 import net.minecraftforge.registries.IForgeRegistry;
 import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.RegistryObject;
@@ -70,14 +71,19 @@ public final class FluidContent {
         remap(event, ForgeRegistries.FLUIDS, "ethanol", "flowing_ethanol");
         remap(event, ForgeRegistries.BLOCKS, "ethanol");
         remap(event, ForgeRegistries.ITEMS, "ethanol_bucket", "ethanol_cell");
-        // One hydrated dust was crafted from one tin dust and water.
-        if (event.getKey().equals(ForgeRegistries.ITEMS.getRegistryKey())) {
-            for (var missing : event.getMappings(ForgeRegistries.ITEMS.getRegistryKey(), "mhera")) {
-                if (missing.getKey().getPath().equals("hydrated_tin_dust")) {
-                    missing.remap(
-                            ForgeRegistries.ITEMS.getValue(
-                                    new ResourceLocation("mhera", "tin_dust")));
-                }
+        for (var missing : event.getMappings(ForgeRegistries.ITEMS.getRegistryKey(), "mhera")) {
+            if (!missing.getKey().getPath().equals("hydrated_tin_dust")) continue;
+            var tin = new ResourceLocation("mhera", "tin_dust");
+            var target = ForgeRegistries.ITEMS.getValue(tin);
+            if (target == null || target == Items.AIR) continue;
+            // A normal remap requests the retired numeric ID for an already loaded item.
+            // Keep the world's tin ID, alias the old name and retire only its numeric slot.
+            if (missing.getRegistry() instanceof ForgeRegistry<?> staging
+                    && staging.getValue(tin) == target) {
+                staging.addAlias(missing.getKey(), tin);
+                missing.ignore();
+            } else {
+                missing.remap(target);
             }
         }
     }
