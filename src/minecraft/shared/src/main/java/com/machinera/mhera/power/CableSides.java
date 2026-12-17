@@ -85,7 +85,7 @@ public final class CableSides {
                                 .equals(prior.cablePath().replace("_cable", "_foam_cable")))) {
             CableMasks.set(level, pos, 0);
         }
-        FeNetwork.of(level).invalidate();
+        FeNetwork.of(level).cableChanged(pos);
         CableMasks.invalidate(level, pos);
     }
 

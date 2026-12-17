@@ -299,6 +299,30 @@ public final class ModernServerSmoke {
                     primary.read(3).max() == 512 && bypass.read(3).max() == 0,
                     "only committed cable flow is metered");
         }
+        var detector = BuiltInRegistries.BLOCK.getValue(Identifier.parse("mhera:detector_cable"));
+        var network = FeNetwork.of(world);
+        world.setBlockAndUpdate(middle, detector.defaultBlockState());
+        network.settle();
+        require(!network.active(middle, 32), "new detector ignores earlier cable flow");
+        try (var root = Transaction.openRoot()) {
+            var port = world.getCapability(Capabilities.Energy.BLOCK, start, Direction.WEST);
+            require(port != null && port.insert(128, root) == 128, "reserve detector flow");
+            world.removeBlock(middle, false);
+            world.setBlockAndUpdate(middle, detector.defaultBlockState());
+        }
+        try (var root = Transaction.openRoot()) {
+            var port = world.getCapability(Capabilities.Energy.BLOCK, start, Direction.WEST);
+            require(
+                    port != null && port.insert(1, root) == 1,
+                    "deliver after replacement and rollback");
+            root.commit();
+        }
+        network.settle();
+        require(network.active(middle, 32), "rollback does not hide new detector flow");
+        require(receiver.getAmountAsLong() == 513, "only one additional FE committed");
+        world.removeBlock(middle, false);
+        world.setBlockAndUpdate(middle, detector.defaultBlockState());
+        require(!network.active(middle, 32), "replaced detector forgets historical pulses");
         for (var pos :
                 List.of(start, middle, end, start.south(), middle.south(), end.south(), storage)) {
             world.removeBlock(pos, false);
