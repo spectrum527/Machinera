@@ -62,6 +62,8 @@ public final class FluidContent {
         addAlias(BLOCKS, "cvera:ethanol", "mhera:ethanol");
         addAlias(ITEMS, "cvera:ethanol_bucket", "mhera:ethanol_bucket");
         addAlias(ITEMS, "cvera:ethanol_cell", "mhera:ethanol_cell");
+        // Return the tin dust used in each retired hydrated dust recipe.
+        addAlias(ITEMS, "mhera:hydrated_tin_dust", "mhera:tin_dust");
         TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);

@@ -57,7 +57,7 @@ public final class FluidContent {
 
     /** Attaches the source/flow/block/bucket registrations to the mod bus. */
     public static void register(IEventBus bus) {
-        MinecraftForge.EVENT_BUS.addListener(FluidContent::remapEthanol);
+        MinecraftForge.EVENT_BUS.addListener(FluidContent::remapLegacyContent);
         IndustrialFluid.ALL.forEach(Family::new);
         TYPES.register(bus);
         FLUIDS.register(bus);
@@ -65,11 +65,21 @@ public final class FluidContent {
         ITEMS.register(bus);
     }
 
-    private static void remapEthanol(MissingMappingsEvent event) {
+    private static void remapLegacyContent(MissingMappingsEvent event) {
         remap(event, ForgeRegistries.FLUID_TYPES.get(), "ethanol");
         remap(event, ForgeRegistries.FLUIDS, "ethanol", "flowing_ethanol");
         remap(event, ForgeRegistries.BLOCKS, "ethanol");
         remap(event, ForgeRegistries.ITEMS, "ethanol_bucket", "ethanol_cell");
+        // One hydrated dust was crafted from one tin dust and water.
+        if (event.getKey().equals(ForgeRegistries.ITEMS.getRegistryKey())) {
+            for (var missing : event.getMappings(ForgeRegistries.ITEMS.getRegistryKey(), "mhera")) {
+                if (missing.getKey().getPath().equals("hydrated_tin_dust")) {
+                    missing.remap(
+                            ForgeRegistries.ITEMS.getValue(
+                                    new ResourceLocation("mhera", "tin_dust")));
+                }
+            }
+        }
     }
 
     private static <T> void remap(
