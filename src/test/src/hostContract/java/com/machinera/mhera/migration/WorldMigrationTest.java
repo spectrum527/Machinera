@@ -510,4 +510,24 @@ class WorldMigrationTest {
                 IllegalArgumentException.class, () -> WorldMigration.open(world, () -> CURRENT));
         assertFalse(Files.exists(directory.resolve("mhera-backups")));
     }
+
+    @Test
+    void supportsDirectUpgradeToLaterFourPointXReleases() throws Exception {
+        var next = Map.of("minecraft", "1.21.1", "neoforge", "21.1.265", "mhera", "4.1.0");
+        Path world =
+                seed(
+                        "3.9.9",
+                        "{Inventory:[{id:\"mhera:re_battery\",count:1,components:{\"mhera:eu\":250d}}]}");
+        WorldMigration.open(world, () -> next);
+        var root = read(Files.readAllBytes(world.resolve("level.dat")), 1);
+        assertEquals(
+                "4.1.0",
+                text(compound(list(child(root, "fml"), "LoadingModList").get(2)), "ModVersion"));
+        var configDir = Files.createDirectory(directory.resolve("cfg-410"));
+        var file = configDir.resolve("ecera-common.toml");
+        Files.writeString(
+                file, "[solar]\nadvancedSolarStorage = 32000\nquantumGeneratorDefaultTier = 3\n");
+        LegacyConfig.prepare(configDir, Map.of("ecera", "4.1.0"));
+        assertEquals("[solar]\nadvancedSolarStorage = 128000\n", Files.readString(file));
+    }
 }

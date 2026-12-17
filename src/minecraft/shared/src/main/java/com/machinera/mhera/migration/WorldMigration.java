@@ -19,7 +19,6 @@ public final class WorldMigration {
     private static final Logger LOG = LoggerFactory.getLogger(WorldMigration.class);
     static final Set<String> ERA =
             Set.of("mhera", "ecera", "trera", "mnera", "cvera", "avera", "cpera", "wikiera");
-    private static final String TARGET = "4.0.0";
     private static final Set<String> SUPPORTED = Set.of("3.2.5", "3.9.9");
     private static final Map<String, Integer> VERSIONS =
             Map.of("1.19.2", 3120, "1.20.1", 3465, "1.21.1", 3955, "26.1.2", 4790, "26.2", 4903);
@@ -146,10 +145,16 @@ public final class WorldMigration {
                 "Loader mismatch: " + loader + " " + mods.get(loader));
         for (var entry : mods.entrySet()) {
             String id = entry.getKey();
-            String expected = ERA.contains(id) ? TARGET : entry.getValue();
-            require(
-                    expected.equals(installed.get(id)),
-                    "Expected " + id + " " + expected + ", found " + installed.get(id));
+            String actual = installed.get(id);
+            if (ERA.contains(id)) {
+                require(
+                        actual != null && actual.startsWith("4."),
+                        "Expected " + id + " 4.x, found " + actual);
+            } else {
+                require(
+                        entry.getValue().equals(actual),
+                        "Expected " + id + " " + entry.getValue() + ", found " + actual);
+            }
         }
     }
 
@@ -199,7 +204,7 @@ public final class WorldMigration {
         anvil.checkExternal();
         Files.writeString(
                 files.audit().resolve("migration.txt"),
-                version + " -> " + TARGET + "\n" + records.summary() + "\n");
+                version + " -> " + installed.get("mhera") + "\n" + records.summary() + "\n");
     }
 
     private void rewriteLevel(Path key, CompoundTag tag) {
@@ -214,7 +219,8 @@ public final class WorldMigration {
         var fml = child(tag, "fml");
         for (var entry : list(fml, "LoadingModList")) {
             var row = compound(entry);
-            if (ERA.contains(text(row, "ModId"))) row.putString("ModVersion", TARGET);
+            String id = text(row, "ModId");
+            if (ERA.contains(id)) row.putString("ModVersion", installed.get(id));
         }
         // Both old and replacement IDs already exist in Forge snapshots.
         for (String reg : List.of("minecraft:block", "minecraft:item")) {
