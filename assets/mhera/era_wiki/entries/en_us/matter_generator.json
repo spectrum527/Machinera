@@ -3,7 +3,7 @@
   "category": "uu_machines",
   "order": 10,
   "title": "UU-Matter Fabricators",
-  "summary": "The Liquid UU-Matter Fabricator produces 1 mB per cycle for the Replicator. The Solid UU-Matter Fabricator and the Classic Mass Fabricator each produce one item for the UU Assembly Bench or a crafting table.",
+  "summary": "The Liquid UU-Matter Fabricator produces 1 mB per cycle for the Replicator, while the Solid UU-Matter Fabricator and Classic Mass Fabricator each produce 1 solid item for the UU Assembly Bench or a crafting table.",
   "icon": "mhera:matter_generator",
   "tags": [
     "Liquid UU-Matter Fabricator",
@@ -53,7 +53,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The center display tracks progress toward the next unit. The total includes any bonus from amplifiers. A power cut preserves progress. If the output slot or tank is full, the display stays at 100% and reads “Awaiting output” until the machine can deliver the unit and start its next cycle."
+          "text": "The center bar and percentage track progress toward the next unit, and the total below includes any extra progress from amplifiers. Progress is preserved if power is lost. When the output slot or tank is full, progress holds at 100% and reads \"Awaiting output\" until space opens up to deliver the unit and start the next cycle."
         },
         {
           "type": "recipe",
@@ -78,7 +78,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "While amplifier credit lasts, each FE supplied counts as 6 FE of progress. A fully amplified cycle takes about 666,667 FE of input. Energy credited toward production cannot be extracted."
+          "text": "While amplifier credit lasts, each FE supplied counts as 6 FE of progress, reducing a fully amplified cycle to about 666,667 FE of input. Energy already credited toward production cannot be extracted."
         },
         {
           "type": "table",

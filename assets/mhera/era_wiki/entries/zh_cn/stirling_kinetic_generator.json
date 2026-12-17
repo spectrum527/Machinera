@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "斯特林动能发生机",
-  "summary": "每轮消耗 6 HU 和 1 mB 水，产出 12 KU 和 1 mB 热水，每刻最多运行一轮。",
+  "summary": "将热量与水转化为机械动能和热水的热机，每刻最多运行一轮。",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "斯特林动能发生机每次消耗 6 HU 和 1 mB 水，产出 12 KU 机械动能和 1 mB 热水，每刻最多运行一轮。"
+          "text": "斯特林动能发生机每运行一轮消耗 6 HU 热量和 1 mB 水，产出 12 KU 机械动能与 1 mB 热水，每刻最多运行 1 轮。"
         },
         {
           "type": "paragraph",
@@ -47,7 +47,7 @@
         },
         {
           "type": "paragraph",
-          "text": "这桶热水可在§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>中放出 250 HU。将热量全部供给§<link;mhera:stirling_generator#overview;斯特林发电机>，可再发出 425 FE，整条线路的净消耗降至 335 FE。冷却后的一桶水可以循环使用。"
+          "text": "这桶热水可在§<link;mhera:liquid_heat_exchanger#overview;流体热交换机>中放出 250 HU；若将这些热量全部供给§<link;mhera:stirling_generator#overview;斯特林发电机>，可再发出 425 FE，使整条线路的净消耗降至 335 FE，冷却后的这桶水也可继续循环使用。"
         }
       ]
     }

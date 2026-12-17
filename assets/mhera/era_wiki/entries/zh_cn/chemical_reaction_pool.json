@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:chemical_reaction_pool>接入 FE 电网后，可用流体和固体原料进行 常温反应。用玄武石、熔岩和烈焰粉可以制取§<link;mhera:pahoehoe_lava#overview;绳状熔岩>，再加入蒸馏水即可裂解制取过热蒸汽。其他配方包括造石、调配冷却液和肥浆、制取有机除草剂和火药、溶解矿物盐等。安装环保纪元或冒险纪元可使用相应的联动配方。需要加热的反应请使用§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>。"
+          "text": "§<item;mhera:chemical_reaction_pool>接入 FE 电网后，可用流体和固体原料进行常温反应。用玄武石、熔岩和烈焰粉可以制取§<link;mhera:pahoehoe_lava#overview;绳状熔岩>，再加入蒸馏水即可裂解制取过热蒸汽。其他配方涵盖造石、调配冷却液与肥浆，以及制取有机除草剂、火药和溶解矿物盐等。安装环保纪元或冒险纪元可使用相应的联动配方，需要加热的反应请使用§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>。"
         },
         {
           "type": "table",
@@ -167,7 +167,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "安装对应的纪元生态模组后，化学反应池会自动启用以下联动反应，未安装对应模组时则不会显示；数据包也可通过 required_mods 条件添加同类联动配方。"
+          "text": "安装对应的纪元生态模组后，化学反应池会自动启用以下联动反应，未安装对应模组时则不会显示；数据包也可按模组加载条件添加同类联动配方。"
         },
         {
           "type": "table",

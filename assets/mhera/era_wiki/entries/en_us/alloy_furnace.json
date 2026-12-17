@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 35,
   "title": "Alloy Furnace",
-  "summary": "Smelts two or three ingredients into an alloy. A netherite ingot takes two scraps and two gold ingots.",
+  "summary": "Electrically smelts two or three ingredients into alloys, making each Netherite Ingot from two scraps and two gold ingots.",
   "icon": "mhera:alloy_furnace",
   "tags": [
     "alloy furnace",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:alloy_furnace> smelts two or three ingredients together. Use one slot per ingredient in any order. Leave the third slot empty for a two-ingredient recipe. The furnace waits until it has enough of each ingredient and room for the entire batch."
+          "text": "The §<item;mhera:alloy_furnace> uses FE to smelt two or three ingredients together, taking one ingredient per slot in any order and leaving the third slot empty for two-ingredient recipes. The furnace waits whenever any ingredient is short or the output slot cannot hold the full batch."
         },
         {
           "type": "table",
@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "For bronze and mixed metal ingots, each metal can be supplied as ingots or dust. Using plates instead produces Advanced Alloy directly, skipping compression. The furnace halves both ingredients for netherite. The crafting table still uses four scraps and four gold ingots."
+          "text": "Metals in the bronze and mixed metal ingot recipes can be supplied as ingots or dust, while using plates yields Advanced Alloy directly and skips compression. For netherite, the furnace uses two scraps and two gold ingots per batch, halving both ingredients compared to the four of each needed on a crafting table."
         }
       ]
     },
@@ -101,7 +101,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The tin determines which bronze ingot you get. Use a tin ingot or tin dust from Machinera, Mekanism or Thermal Series to produce bronze from the same mod. The following alloys require the corresponding Thermal Series items. Thermal Integration supplies rose gold and steel."
+          "text": "The source of the tin determines which bronze ingot you get: tin ingots or dust from Machinera, Mekanism, or Thermal Series produce bronze from that same mod. When Thermal Series is installed, the furnace also smelts the alloys listed below, with rose gold and steel available when Thermal Integration provides those ingots."
         },
         {
           "type": "table",
@@ -152,7 +152,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place a battery in the lower left slot to supply power. The four slots on the right accept §<item;mhera:overclocker_upgrade>, §<item;mhera:energy_storage_upgrade> and §<item;mhera:transformer_upgrade>. Automate input and output with §<item;mhera:pulling_upgrade> and §<item;mhera:ejector_upgrade>. Use §<item;mhera:advanced_pulling_upgrade> and §<item;mhera:advanced_ejector_upgrade> to filter items."
+          "text": "Place a battery in the lower-left slot to supply power, while the four slots on the right accept §<item;mhera:overclocker_upgrade>, §<item;mhera:energy_storage_upgrade>, and §<item;mhera:transformer_upgrade>. Automate input and output with §<item;mhera:pulling_upgrade> and §<item;mhera:ejector_upgrade>, or switch to §<item;mhera:advanced_pulling_upgrade> and §<item;mhera:advanced_ejector_upgrade> to filter items."
         }
       ]
     }

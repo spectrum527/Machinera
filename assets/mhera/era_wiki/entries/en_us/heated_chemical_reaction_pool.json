@@ -22,12 +22,12 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat tiers and automatically swings to the active recipe's required tier with matching heating power."
+          "text": "The §<item;mhera:heated_chemical_reaction_pool> is the thermal counterpart to the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, dedicated to heated chemical syntheses. Its bottom-left analog pointer dial displays Standby, Low, Medium, and High heat settings and automatically swings to the active recipe's required level with matching heating power."
         },
         {
           "type": "table",
           "headers": [
-            "Heat tier",
+            "Heat level",
             "Heating load",
             "Typical reactions"
           ],
@@ -66,7 +66,7 @@
             ],
             [
               "Upgrade support",
-              "Accepts all four dedicated pool upgrades (§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion>, §<link;mhera:item_tray_upgrade#overview;Item Tray>, §<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction>, §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring>) plus general upgrades. Magnetic Stirring waives mechanical stirring FE while the electric heater still draws the active heat tier's FE/t"
+              "Accepts all four dedicated pool upgrades (§<link;mhera:fluid_tank_expansion_upgrade#overview;Fluid Tank Expansion>, §<link;mhera:item_tray_upgrade#overview;Item Tray>, §<link;mhera:rapid_reaction_upgrade#overview;Rapid Reaction>, §<link;mhera:magnetic_stirring_upgrade#overview;Magnetic Stirring>) plus general upgrades. Magnetic Stirring waives mechanical stirring FE while the electric heater still draws the active heat level's FE/t"
             ]
           ]
         },
@@ -77,7 +77,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
+          "text": "Each active lane pays both its base and heating costs: ambient adds 0 FE/t, while low, medium, and high heat add 64, 160, and 352 FE/t respectively. With magnetic stirring, both lanes share a single 8 FE/t payment from the Magnetizer for their base draw, though each lane still pays its own heating cost."
         },
         {
           "type": "paragraph",
@@ -93,7 +93,7 @@
           "type": "table",
           "headers": [
             "Reaction",
-            "Heat tier",
+            "Heat level",
             "Inputs",
             "Outputs and cost"
           ],

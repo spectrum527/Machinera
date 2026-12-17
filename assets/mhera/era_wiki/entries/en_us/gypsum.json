@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Phosphate fertilizer yields gypsum dust as a byproduct. React one calcite with 200 mB each of §<link;mhera:sulfuric_acid#overview;sulfuric acid> and water to make two dust directly."
+          "text": "Phosphate fertilizer production yields Gypsum Dust as a byproduct, or you can react 1 calcite with 200 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> and 200 mB of water in a Chemical Reaction Pool to make 2 Gypsum Dust directly."
         },
         {
           "type": "paragraph",
-          "text": "Four dust pack into one reversible gypsum block. Two dust and two paper make two paper-faced gypsum boards. Both blocks can be placed."
+          "text": "Four Gypsum Dust pack into one reversible Gypsum Block, while two Gypsum Dust and two paper craft two Paper-Faced Gypsum Boards; both blocks can be placed directly."
         },
         {
           "type": "paragraph",
-          "text": "The gypsum slurry recipe yields 1,000 mB of §<link;mhera:construction_foam#overview;construction foam>. Add one more gypsum dust to produce ten white walls."
+          "text": "The gypsum slurry recipe yields 1,000 mB of §<link;mhera:construction_foam#overview;Construction Foam> per batch, and reacting that foam with one more Gypsum Dust produces 10 white Construction Foam Walls."
         }
       ]
     }

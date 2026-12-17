@@ -39,11 +39,11 @@
             ],
             [
               "Extraction rate",
-              "Nozzles on one segment share its rate. Items need an available destination before extraction. Fluid may enter the local buffer first."
+              "Nozzles on one segment share its transfer rate; items are extracted only when an available destination exists, while fluids can enter the pipe buffer first"
             ],
             [
               "Backflow protection",
-              "Blocks normal reverse transfers. A failed shipment can return to the original face if the source accepts it."
+              "Blocks normal reverse transfers; if delivery fails, items can return to the original face when the source accepts them"
             ],
             [
               "Removal tool",

@@ -3,7 +3,7 @@
   "category": "eu_generators",
   "order": 30,
   "title": "Semifluid Generator",
-  "summary": "Burns ethanol, biogas or creosote to generate 96, 64 or 32 FE/t respectively.",
+  "summary": "Burns Ethanol, Biogas, or Creosote to generate 96, 64, or 32 FE/t respectively.",
   "icon": "mhera:semifluid_generator",
   "tags": [
     "semifluid_generator",
@@ -72,7 +72,7 @@
           "type": "bullets",
           "items": [
             "Fuel consumption pauses when the buffer cannot hold the next tick of generation.",
-            "Supply ethanol, biogas or creosote through pipes, buckets or cells. The container slot returns the empty vessel after draining."
+            "Supply Ethanol, Biogas, or Creosote through pipes, buckets, or fluid cells; empty containers placed in the input slot are returned after draining."
           ]
         }
       ]

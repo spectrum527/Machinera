@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 213,
   "title": "Sodium Silicate and Reinforced Rubber",
-  "summary": "Sodium silicate solution yields precipitated silica for reinforcing rubber.",
+  "summary": "Industrial solution made from Silicon Dioxide and Sodium Hydroxide Solution, used to produce Precipitated Silica for Reinforced Rubber.",
   "icon": "mhera:sodium_silicate_solution_cell",
   "tags": [
     "Sodium Silicate Solution",
@@ -24,11 +24,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "On low heat, four silicon dioxide dust and 250 mB of sodium hydroxide solution yield 500 mB of sodium silicate solution. Combine 1,000 mB of the solution with 200 mB of §<link;mhera:sulfuric_acid#overview;sulfuric acid> at ambient temperature to obtain eight precipitated silica and one sodium sulfate dust."
+          "text": "In a Heated Chemical Reaction Pool on low heat, 4 Silicon Dioxide and 250 mB of Sodium Hydroxide Solution yield 500 mB of Sodium Silicate Solution. At ambient temperature in a Chemical Reaction Pool, 1,000 mB of Sodium Silicate Solution and 200 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> produce 8 Precipitated Silica and 1 Sodium Sulfate Dust."
         },
         {
           "type": "paragraph",
-          "text": "One precipitated silica and four rubber yield eight reinforced rubber on low heat. Each piece insulates one bare copper or tin cable."
+          "text": "Processing 1 Precipitated Silica and 4 Rubber on low heat in a Heated Chemical Reaction Pool produces 8 Reinforced Rubber, and each piece insulates 1 bare copper or tin cable."
         }
       ]
     }

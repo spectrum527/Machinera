@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "On high heat, combine two mineral salt with 200 mB of §<link;mhera:sulfuric_acid#overview;sulfuric acid> and 400 mB of water to obtain 500 mB of hydrochloric acid and one sodium sulfate dust."
+          "text": "In a Heated Chemical Reaction Pool on high heat, combining 2 Mineral Salt with 200 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> and 400 mB of water yields 500 mB of Hydrochloric Acid and 1 Sodium Sulfate Dust."
         },
         {
           "type": "paragraph",
-          "text": "Use 100 mB of hydrochloric acid to shape four steel ingots into four plates. The acid also neutralizes caustic soda and goes into §<link;mhera:steam_generator#overview;boiler descaler>."
+          "text": "Using 100 mB of Hydrochloric Acid shapes 4 Steel Ingots into 4 Steel Plates; the acid also neutralizes Sodium Hydroxide Solution and goes into §<link;mhera:steam_generator#overview;Boiler Descaler>."
         },
         {
           "type": "paragraph",
-          "text": "Use one sodium sulfate dust with 16 sand to make 16 glass, or add two matching logs and 1,000 mB of water for 12 paper."
+          "text": "One Sodium Sulfate Dust combines with 16 sand to produce 16 glass, or with 2 matching logs and 1,000 mB of water to produce 12 paper."
         }
       ]
     }

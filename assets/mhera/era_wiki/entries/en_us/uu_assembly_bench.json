@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:uu_assembly_bench> uses solid §<item;mhera:uu_matter> from a §<link;mhera:matter_generator#overview;Solid UU-Matter Fabricator> or a §<item;mhera:classic_mass_fabricator>. Place one reusable sample in the template slot and feed solid UU-Matter into the input slot. No scanning or Pattern Storage is required. Each batch takes 160 ticks (8 seconds) at 16 FE/t, or 2,560 FE in total."
+          "text": "The §<item;mhera:uu_assembly_bench> uses solid §<item;mhera:uu_matter> from a §<link;mhera:matter_generator#overview;Solid UU-Matter Fabricator> or a §<item;mhera:classic_mass_fabricator>, without requiring scanning or Pattern Storage. Place one reusable sample in the template slot and feed solid UU-Matter into the input slot to run continuously. Each batch takes 160 ticks (8 seconds) at 16 FE/t, or 2,560 FE in total."
         },
         {
           "type": "table",

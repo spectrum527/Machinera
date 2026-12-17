@@ -3,7 +3,7 @@
   "category": "nuclear_materials",
   "order": 100,
   "title": "碘与碘片",
-  "summary": "用干海带提取碘，再搭配锡板制成碘片。每枚碘片可缩短 1 秒的辐射时间。",
+  "summary": "从干海带中提取碘并搭配锡板制成碘片，每枚可缩短 1 秒的辐射持续时间。",
   "icon": "mhera:iodine_tablet",
   "tags": [
     "nuclear",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中，用 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>低热浸取 8 个§<item;minecraft:dried_kelp>。池内过滤、浓缩后得到 1 份含碘离子的§<item;mhera:kelp_extract>。"
+          "text": "在§<link;mhera:heated_chemical_reaction_pool#overview;加热化学反应池>中，以低热用 200 mB §<link;mhera:sodium_hydroxide#overview;氢氧化钠溶液>浸取 8 个§<item;minecraft:dried_kelp>，经过滤与浓缩后得到 1 份含碘离子的§<item;mhera:kelp_extract>。"
         },
         {
           "type": "recipe",
@@ -40,7 +40,7 @@
         },
         {
           "type": "paragraph",
-          "text": "把浸膏送入常温§<link;mhera:chemical_reaction_pool#overview;化学反应池>，两个输入罐分别装入 100 mB §<link;mhera:sulfuric_acid#overview;硫酸>和 100 mB §<link;mhera:chlorine#overview;氯气>。硫酸调节酸度，氯气将碘离子氧化成单质碘。每批得到 4 份§<item;mhera:iodine>。"
+          "text": "将海带浸膏送入常温§<link;mhera:chemical_reaction_pool#overview;化学反应池>，在两个输入罐中分别通入 100 mB §<link;mhera:sulfuric_acid#overview;硫酸>与 100 mB §<link;mhera:chlorine#overview;氯气>，由硫酸调节酸度、氯气将碘离子氧化为单质碘，每批产出 4 份§<item;mhera:iodine>。"
         },
         {
           "type": "recipe",
@@ -68,7 +68,7 @@
         },
         {
           "type": "paragraph",
-          "text": "受到辐射时，手持碘片右击即可服用。每枚可减少 20 游戏刻（1 秒）的剩余辐射时间，减至 0 时辐射消失。未受辐射时右击不会消耗碘片。喝牛奶无法解除机电纪元的辐射效果。"
+          "text": "受到辐射时，手持碘片右击服用，每枚可减少 20 游戏刻（1 秒）的剩余辐射时间，减至 0 时辐射随即消失；未受辐射时右击不会消耗碘片。喝牛奶无法解除机电纪元的辐射效果。"
         }
       ]
     }

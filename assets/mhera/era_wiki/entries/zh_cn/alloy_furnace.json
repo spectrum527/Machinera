@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 35,
   "title": "合金炉",
-  "summary": "将两种或三种原料熔炼成合金。每枚下界合金锭只需 2 个下界合金碎片和 2 枚金锭。",
+  "summary": "通电将两种或三种原料熔炼成合金，制作每枚下界合金锭只需 2 个下界合金碎片和 2 枚金锭。",
   "icon": "mhera:alloy_furnace",
   "tags": [
     "合金炉",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:alloy_furnace>用电熔炼两种或三种原料。每种原料放一格，顺序不限。配方只需两种原料时，留空一格。原料数量不足或输出槽放不下整批产物时，机器会停止加工。"
+          "text": "§<item;mhera:alloy_furnace>通过电力将两种或三种原料熔炼成合金。每种原料单独占一格，槽位顺序不限，只需两种原料的配方留空一格即可；原料数量不足或输出槽放不下整批产物时，机器会暂停加工。"
         },
         {
           "type": "table",
@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "青铜和合金锭配方中的每种金属都可以用锭或粉。制作高级合金时改用三种金属板，即可省去压缩步骤。合金炉每炉只用 2 个下界合金碎片和 2 枚金锭，两种材料各省一半。工作台仍需各 4 个。"
+          "text": "青铜和合金锭配方中的金属既可用锭也可用粉；制作高级合金时直接投入三种金属板，可省去压缩步骤。用合金炉制作下界合金锭每炉只需 2 个下界合金碎片和 2 枚金锭，比工作台各需 4 个省去一半原料。"
         }
       ]
     },
@@ -101,7 +101,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "锡的来源决定青铜锭的种类。使用机电纪元、Mekanism 或热力系列的锡锭或锡粉，分别得到对应模组的青铜锭。安装热力系列后，还可按下表熔炼其他合金。玫瑰金和钢需要热力集成提供对应的锭。"
+          "text": "青铜锭的所属模组取决于投入的锡：使用机电纪元、Mekanism 或热力系列的锡锭或锡粉，会产出对应模组的青铜锭。安装热力系列后还可按下表熔炼更多合金，其中玫瑰金锭和钢锭需要热力集成提供对应物品。"
         },
         {
           "type": "table",
@@ -152,7 +152,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "左下方的放电槽可装入电池。右侧四个升级槽支持§<item;mhera:overclocker_upgrade>、§<item;mhera:energy_storage_upgrade>和§<item;mhera:transformer_upgrade>。自动供料和出料可用§<item;mhera:pulling_upgrade>与§<item;mhera:ejector_upgrade>，也可使用§<item;mhera:advanced_pulling_upgrade>与§<item;mhera:advanced_ejector_upgrade>筛选物品。"
+          "text": "左下方的放电槽可装入电池供电，右侧 4 个升级槽支持§<item;mhera:overclocker_upgrade>、§<item;mhera:energy_storage_upgrade>和§<item;mhera:transformer_upgrade>。自动供料和出料可用§<item;mhera:pulling_upgrade>与§<item;mhera:ejector_upgrade>，需要筛选物品时可改用§<item;mhera:advanced_pulling_upgrade>与§<item;mhera:advanced_ejector_upgrade>。"
         }
       ]
     }

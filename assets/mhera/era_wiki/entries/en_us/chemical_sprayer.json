@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Fill the §<item;mhera:chemical_sprayer> with §<link;mhera:chlorine#overview;Chlorine>, §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> or §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> in a §<link;mhera:canner#overview;Canning Machine>. Hold the use button to spray. A full tank of acid lasts 400 ticks (20 seconds)."
+          "text": "Fill the §<item;mhera:chemical_sprayer> with §<link;mhera:chlorine#overview;Chlorine>, §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution>, or §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> in a §<link;mhera:canner#overview;Canning Machine>, then hold the use button to spray continuously; a full tank of acid lasts 400 ticks (20 seconds)."
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ],
             [
               "Lingering cloud mechanics",
-              "Clouds have a radius of 2.5 to 3.2 blocks, last 40 to 60 ticks and pulse every 5 ticks."
+              "Clouds have a radius of 2.5 to 3.2 blocks, last 40 to 60 ticks, and pulse every 5 ticks"
             ],
             [
               "Safety",
@@ -46,7 +46,7 @@
             ],
             [
               "Extensibility",
-              "Addon mods can register custom chemical spray agents through the PortableSprayRegistry API"
+              "Addon mods can register custom chemical spray agents through Machinera's extension API"
             ]
           ]
         },
@@ -84,9 +84,9 @@
             ],
             [
               "§<link;mhera:sulfuric_acid#overview;Sulfuric Acid>",
-              "10 mB/t, 7 blocks",
-              "3 physical and 3 magic damage with Blindness I for 3 seconds. Acid mist lasts 40 ticks and has a radius of 2.5 blocks.",
-              "Prevents damage, blindness and corrosion"
+              "10 mB/t / 7 blocks",
+              "3 physical + 3 magic damage + Blindness I (3 s); generates lingering acid mist (2.5-block radius, 40 ticks)",
+              "Prevents damage, blindness, and corrosion"
             ],
             [
               "Unstable Mana (active with Advera)",
@@ -102,7 +102,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Every direct spray hit or lingering cloud damage pulse from §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> removes 20 durability from worn vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves). Modpacks and addons can extend this list via the #mhera:alkali_corrodible_armor tag (or #c:armors/leather and #c:armors/fur) and PortableSprayRegistry."
+          "text": "Every direct spray hit or lingering cloud damage pulse from §<link;mhera:sodium_hydroxide#overview;Sodium Hydroxide Solution> removes 20 durability from worn vanilla leather armor (including Leather Horse Armor) and leather or fur armor from Advera-linked mods (Twilight Forest Arctic and Yeti fur, Ice and Fire troll leather and sheep wool, and Aether Leather Gloves). Modpacks and addons can extend this list via the #mhera:alkali_corrodible_armor tag (or #c:armors/leather and #c:armors/fur) and Machinera's extension API."
         },
         {
           "type": "paragraph",

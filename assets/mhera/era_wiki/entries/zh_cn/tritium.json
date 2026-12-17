@@ -1,7 +1,7 @@
 {
   "id": "tritium",
   "title": "氚气",
-  "summary": "电解 40 mB 超重水，得到 40 mB 氚气和 20 mB 氧气。",
+  "summary": "电解超重水制得的气体流体，可与氘气混合制备热核反应燃料。",
   "order": 143,
   "category": "fluids_cells",
   "icon": "mhera:tritium_cell",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电解 40 mB 超重水，得到 40 mB 氚气和 20 mB 氧气。"
+          "text": "在电解机中电解 40 mB 超重水，可得到 40 mB 氚气和 20 mB 氧气。"
         },
         {
           "type": "paragraph",
-          "text": "在常温化学反应池中混合 100 mB 氘气和 100 mB 氚气，得到 200 mB 热核反应燃料。"
+          "text": "在常温化学反应池中混合 100 mB 氘气与 100 mB 氚气，即可制得 200 mB 热核反应燃料。"
         },
         {
           "type": "paragraph",
-          "text": "§<item;mhera:tritium_cell>  ·  1,000 mB"
+          "text": "单枚§<item;mhera:tritium_cell>可盛装 1,000 mB 氚气。"
         }
       ]
     }

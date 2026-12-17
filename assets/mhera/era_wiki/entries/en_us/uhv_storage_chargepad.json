@@ -3,7 +3,7 @@
   "category": "energy_storage",
   "order": 81,
   "title": "UHV Charge Pad",
-  "summary": "Stores 640,000,000 FE and exchanges up to 32,768 FE/t with the grid in each direction. Supports fast charging and discharging of ternary lithium batteries.",
+  "summary": "Charge pad storing 640,000,000 FE with 32,768 FE/t grid input and output caps; stand on top to recharge carried items, with fast charging and discharging for Ternary Lithium Batteries.",
   "icon": "mhera:uhv_storage_chargepad",
   "tags": [
     "uhv_storage_chargepad",
@@ -55,11 +55,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Stand on the pad to charge carried items. Ordinary equipment and the grid share 32,768 FE/t of output. §<link;mhera:ternary_lithium_battery#overview;Ternary lithium batteries> in the pad and in players’ inventories share up to 131,072 FE/t, including any output already used by equipment and the grid that tick."
+          "text": "Stand on top of the charge pad to recharge carried items. Ordinary equipment and grid output share the 32,768 FE/t allowance, while §<link;mhera:ternary_lithium_battery#overview;Ternary Lithium Batteries> in the pad's slots or in players' inventories share up to 131,072 FE/t, including any output already used by equipment and the grid that tick."
         },
         {
           "type": "paragraph",
-          "text": "Place a §<link;mhera:ternary_lithium_battery#overview;ternary lithium battery> in the charge or discharge slot. Filling or emptying one cell takes about 61 seconds at full speed. The device needs enough stored energy to charge the cell or free capacity to accept its charge."
+          "text": "Place a §<link;mhera:ternary_lithium_battery#overview;Ternary Lithium Battery> in the charge or discharge slot to exchange energy directly with the pad, filling or emptying one battery in about 61 seconds at full speed. Fast charging requires enough stored energy in the pad, while fast discharging requires enough free capacity."
         }
       ]
     },
@@ -74,7 +74,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Craft this pad with a §<link;mhera:uhv_storage#overview;UHV Storage Unit>, coils, an advanced circuit and heavy weighted pressure plates."
+          "text": "Crafted from a §<link;mhera:uhv_storage#overview;UHV Storage Unit>, coils, an Advanced Circuit, and Heavy Weighted Pressure Plates."
         },
         {
           "type": "paragraph",

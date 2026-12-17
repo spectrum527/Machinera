@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:chemical_reaction_pool> uses FE to run ambient reactions. Combine Machinera Basalt, Lava, and Blaze Powder to make §<link;mhera:pahoehoe_lava#overview;Pahoehoe Lava>, then react it with Distilled Water to produce Superheated Steam. Other recipes produce stone, Coolant, Fertilizer Slurry, Organic Herbicide, Gunpowder, and Brine. Ecolera and Advera add more reactions. Recipes that require heat run in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>."
+          "text": "The §<item;mhera:chemical_reaction_pool> uses FE to run ambient reactions. Combine Machinera Basalt, Lava, and Blaze Powder to make §<link;mhera:pahoehoe_lava#overview;Pahoehoe Lava>, then react it with Distilled Water to produce Superheated Steam. Other recipes produce stone, Coolant, Fertilizer Slurry, Organic Herbicide, Gunpowder, and Brine. Installing Ecolera or Advera enables more reactions, while recipes that require heat run in the §<link;mhera:heated_chemical_reaction_pool#overview;Heated Chemical Reaction Pool>."
         },
         {
           "type": "table",
@@ -71,7 +71,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Each active lane pays its base and heating cost. Ambient, low, medium and high heat add 0, 64, 160 and 352 FE/t. With magnetic stirring, both lanes share one 8 FE/t payment from the Magnetizer. Each lane still pays for heat."
+          "text": "Each active lane pays both its base and heating costs: ambient adds 0 FE/t, while low, medium, and high heat add 64, 160, and 352 FE/t respectively. With magnetic stirring, both lanes share a single 8 FE/t payment from the Magnetizer for their base draw, though each lane still pays its own heating cost."
         },
         {
           "type": "paragraph",
@@ -167,7 +167,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The following cross-mod reactions activate automatically when the matching ecosystem mods are installed and remain hidden otherwise. Datapacks can also define conditional reactions using required_mods."
+          "text": "The following cross-mod reactions activate automatically when the matching ecosystem mods are installed and remain hidden otherwise. Datapacks can also define conditional reactions that activate only when specific mods are loaded."
         },
         {
           "type": "table",

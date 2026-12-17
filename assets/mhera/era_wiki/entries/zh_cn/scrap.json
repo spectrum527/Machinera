@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>。9 份废料可以合成 1 个§<item;mhera:scrap_box>。废料盒可放入UU物质生成机的左侧槽位，也可手持右击或用发射器打开，随机获得原矿、矿粉、食物、橡胶或钻石等物品。"
+          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>。9 份废料可以合成 1 个§<item;mhera:scrap_box>，既可放入UU物质生成机的左侧槽位作增幅材料，也可手持右击或用发射器打开，随机获得原矿和矿粉，或食物、橡胶与钻石等物品。"
         },
         {
           "type": "table",
@@ -37,7 +37,7 @@
             ],
             [
               "UU物质节电效果",
-              "全程增幅时，生成 1 mB 液态UU物质或 1 个固态UU物质的耗电量从 4,000,000 FE 降至约 666,667 FE"
+              "每输入 1 FE 额外计入 5 FE 进度（6 倍速率），全程增幅时生成 1 mB 液态UU物质或 1 个固态UU物质的耗电量从 4,000,000 FE 降至约 666,667 FE"
             ],
             [
               "合成肥料",

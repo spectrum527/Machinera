@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 170,
   "title": "UU-Matter",
-  "summary": "Universal crafting material generated at 4,000,000 FE per unit (~666,667 FE with Scrap), used in solid form in the UU Assembly Bench and fluid form in the Replicator.",
+  "summary": "Universal crafting material generated at 4,000,000 FE per unit (about 666,667 FE with Scrap); solid UU-Matter is used at a crafting table or UU Assembly Bench, while liquid UU-Matter feeds the Replicator.",
   "icon": "mhera:uu_matter",
   "tags": [
     "uu-matter",
@@ -97,7 +97,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each shapeless recipe consumes one solid UU-Matter and all the listed parts for one output. Smelt the raw Crystal Memory before recording a pattern."
+          "text": "Each shapeless recipe consumes 1 solid UU-Matter and all listed ingredients to produce 1 output; smelt Crystal Memory (raw) before recording a pattern."
         },
         {
           "type": "table",
@@ -136,11 +136,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Optional recipes require the source mod and a registered item. Twilight Forest, The Aether, Cataclysm and Ice and Fire items also require Advera. Farmer’s Delight, Kaleidoscope Cookery and Kaleidoscope Tavern items also require Cultivera."
+          "text": "Optional recipes appear only when the source mod is installed and the item is registered. Items from Twilight Forest, The Aether, Cataclysm, and Ice and Fire also require Advera, while items from Farmer's Delight, Kaleidoscope Cookery, and Kaleidoscope Tavern also require Cultivera."
         },
         {
           "type": "paragraph",
-          "text": "Look up the output in JEI or EMI and select the UU Assembly Bench or Replicator. The bench keeps the sample. The Replicator uses a pattern recorded by the §<link;mhera:uu_scanner#overview;Scanner>. Recipes show an equivalent batch in whole millibuckets. For example, 15 mB yields two coils. Each cycle uses 7.5 mB for one coil and keeps any remaining liquid."
+          "text": "Look up an output in JEI or EMI and select the UU Assembly Bench or Replicator tab. The bench keeps its template item; the Replicator uses a pattern recorded by the §<link;mhera:uu_scanner#overview;Scanner>, and recipe viewers show an equivalent batch in whole millibuckets. For example, 15 mB corresponds to 2 coils, while each cycle consumes 7.5 mB for 1 coil and leaves the remaining liquid in the machine."
         }
       ]
     }

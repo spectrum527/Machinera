@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 130,
   "title": "绳状熔岩与玄武石",
-  "summary": "玄武石、熔岩和烈焰粉在普通化学反应池中制成绳状熔岩。绳状熔岩可供热，也可与蒸馏水反应制取过热蒸汽、黑曜石和硫粉。",
+  "summary": "玄武石、熔岩与烈焰粉可在普通化学反应池中制成绳状熔岩，用于供热或与蒸馏水反应制取过热蒸汽、黑曜石和硫粉。",
   "icon": "mhera:pahoehoe_lava_cell",
   "tags": [
     "绳状熔岩",
@@ -26,11 +26,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "向普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>注入 1,000 mB 熔岩，放入 1 块机电纪元的§<item;mhera:basalt>和 1 份§<item;minecraft:blaze_powder>。反应池以 32 FE/t 运行 120 刻，消耗 3,840 FE，产出 1,000 mB 绳状熔岩。无需加热或安装升级。"
+          "text": "向普通§<link;mhera:chemical_reaction_pool#overview;化学反应池>注入 1,000 mB 熔岩，并放入 1 块机电纪元的§<item;mhera:basalt>与 1 份§<item;minecraft:blaze_powder>，即可在 32 FE/t 功率下运行 120 刻（共消耗 3,840 FE）产出 1,000 mB 绳状熔岩，全程无需加热或安装升级。"
         },
         {
           "type": "paragraph",
-          "text": "绳状熔岩因表面呈绳索状的褶皱而得名。它的温度为 1,200 K，比普通熔岩低 100 K。它的黏度较高，发光亮度为 10，可用§<item;mhera:pahoehoe_lava_cell>或§<item;mhera:pahoehoe_lava_bucket>盛装。"
+          "text": "绳状熔岩因表面呈绳索状褶皱而得名，温度为 1,200 K（比普通熔岩低 100 K），黏度较高且发光亮度为 10，可用§<item;mhera:pahoehoe_lava_cell>或§<item;mhera:pahoehoe_lava_bucket>盛装。"
         },
         {
           "type": "paragraph",

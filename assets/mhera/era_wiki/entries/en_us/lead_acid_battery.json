@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Craft one battery with two §<link;mhera:advanced_re_battery#overview;Advanced RE-Batteries>, four lead plates, one double-insulated gold cable, one sulfur dust and one rubber. The new battery starts empty, so drain the two batteries before crafting."
+          "text": "Craft a Lead-Acid Battery with two §<link;mhera:advanced_re_battery#overview;Advanced RE-Batteries>, four Lead Plates, one double-insulated gold cable, one Sulfur Dust, and one Rubber. The crafted battery starts empty, so drain the two input batteries before crafting."
         },
         {
           "type": "paragraph",
-          "text": "The lead-acid battery holds twice as much energy as an §<link;mhera:energy_crystal#overview;Energy Crystal> at the same tier and transfer rate. Empty batteries stack up to 16. Charged batteries do not stack."
+          "text": "The Lead-Acid Battery stores 8,000,000 FE, twice the capacity of an §<link;mhera:energy_crystal#overview;Energy Crystal>, while sharing the same 8,192 FE/t transfer limit. Empty batteries stack up to 16, whereas charged batteries have a stack size of 1."
         },
         {
           "type": "recipe",

@@ -91,7 +91,7 @@
         },
         {
           "type": "paragraph",
-          "text": "同种输送介质的管道只在口径相同时连接。不同口径的流体管可通过储罐中转。在储罐的下游管面安装§<item;mhera:pipe_extraction_nozzle>。"
+          "text": "同种输送介质的管道只有在口径相同时才会直接相连；如需衔接不同口径的流体管道，可在中间放置储罐，并在下游管线朝向储罐的一面安装§<item;mhera:pipe_extraction_nozzle>。"
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "id": "deuterium",
   "title": "氘气",
-  "summary": "电解 40 mB 重水，得到 40 mB 氘气和 20 mB 氧气。",
+  "summary": "通过电解重水制得的氢同位素气体，可与氚气混合生产热核反应燃料。",
   "order": 141,
   "category": "fluids_cells",
   "icon": "mhera:deuterium_cell",
@@ -21,15 +21,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "电解 40 mB 重水，得到 40 mB 氘气和 20 mB 氧气。"
+          "text": "在电解机中电解 40 mB 重水，可产出 40 mB 氘气和 20 mB 氧气。"
         },
         {
           "type": "paragraph",
-          "text": "在常温化学反应池中混合 100 mB 氘气和 100 mB 氚气，得到 200 mB 热核反应燃料。"
+          "text": "将 100 mB 氘气与 100 mB 氚气送入常温化学反应池混合，即可制得 200 mB 热核反应燃料。"
         },
         {
           "type": "paragraph",
-          "text": "§<item;mhera:deuterium_cell>  ·  1,000 mB"
+          "text": "单枚§<item;mhera:deuterium_cell>可盛装 1,000 mB 氘气。"
         }
       ]
     }

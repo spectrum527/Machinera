@@ -24,7 +24,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> takes three each of iron, bronze and tin. Ingots or dust yield two Mixed Metal Ingots. Plates yield two Advanced Alloys directly."
+          "text": "The §<link;mhera:alloy_furnace#overview;Alloy Furnace> also smelts three each of iron, bronze, and tin, producing two Mixed Metal Ingots from ingots or dust, or two Advanced Alloys directly when plates are used."
         },
         {
           "type": "recipe",

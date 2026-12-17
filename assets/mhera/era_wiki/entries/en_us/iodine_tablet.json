@@ -40,7 +40,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Move the extract to a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>. Fill one input tank with 100 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> and the other with 100 mB of §<link;mhera:chlorine#overview;Chlorine>. The acid lowers the pH and chlorine oxidizes iodide to iodine. Each batch yields 4 §<item;mhera:iodine>."
+          "text": "Move the extract to a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, filling one input tank with 100 mB of §<link;mhera:sulfuric_acid#overview;Sulfuric Acid> and the other with 100 mB of §<link;mhera:chlorine#overview;Chlorine>. The acid lowers the pH while chlorine oxidizes iodide into iodine, yielding 4 §<item;mhera:iodine> per batch."
         },
         {
           "type": "recipe",
@@ -68,7 +68,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Right-click with a tablet while affected by Radiation to reduce the remaining duration by 20 ticks (1 second). The effect ends when the timer reaches zero. Using a tablet without Radiation consumes nothing. Milk does not clear Machinera Radiation."
+          "text": "Right-click with an Iodine Tablet while affected by Radiation to reduce the remaining duration by 20 ticks (1 second), clearing the effect once the timer reaches zero. Using a tablet without Radiation consumes nothing, and drinking milk does not clear Machinera Radiation."
         }
       ]
     }

@@ -3,7 +3,7 @@
   "category": "kinetic_generators",
   "order": 50,
   "title": "Stirling Kinetic Generator",
-  "summary": "Converts 6 HU and 1 mB of water into 12 KU and 1 mB of hot water, at most once per tick.",
+  "summary": "Heat engine that turns heat and water into kinetic energy and Hot Water, running at most once per tick.",
   "icon": "mhera:stirling_kinetic_generator",
   "tags": [
     "stirling_kinetic_generator",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Stirling Kinetic Generator converts 6 HU and 1 mB of water into 12 KU and 1 mB of hot water per cycle, running at most once per tick."
+          "text": "Each cycle, the Stirling Kinetic Generator consumes 6 HU and 1 mB of water to produce 12 KU of kinetic energy and 1 mB of Hot Water, running at most once per tick."
         },
         {
           "type": "paragraph",
@@ -45,7 +45,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cooling that bucket in a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger> releases 250 HU. A §<link;mhera:stirling_generator#overview;Stirling Generator> can convert that heat into another 425 FE, bringing the net cost down to 335 FE. The cooled water can be reused."
+          "text": "Cooling that bucket in a §<link;mhera:liquid_heat_exchanger#overview;Liquid Heat Exchanger> releases 250 HU, which a §<link;mhera:stirling_generator#overview;Stirling Generator> can convert into another 425 FE, bringing the net cost down to 335 FE while returning the cooled water for reuse."
         }
       ]
     }

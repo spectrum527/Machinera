@@ -138,7 +138,7 @@
         },
         {
           "type": "paragraph",
-          "text": "样本的物品数据必须与默认物品一致。查看§<link;mhera:uu_matter#integration;联动物品与配方查询>，可了解如何按单件换算复制成本。"
+          "text": "样本的物品数据必须与默认状态一致；查看§<link;mhera:uu_matter#integration;联动物品与配方查询>可了解按单件换算复制成本的方式。"
         }
       ]
     }

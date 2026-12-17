@@ -3,7 +3,7 @@
   "category": "pipes_attachments",
   "order": 45,
   "title": "Sorting and diversion",
-  "summary": "Assign colors to shipments, reserve an overflow route or switch branches with redstone.",
+  "summary": "Assign colors to shipments, reserve an overflow route, or switch branches with redstone.",
   "icon": "mhera:item_sorter_medium",
   "tags": [
     "logistics",
@@ -33,7 +33,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place the sorter at the inlet. Fit an extraction nozzle or let a machine push items into it. Right-click with an empty hand to open the panel. Left-click a slot with an item to copy it, or right-click to clear it. Click the swatch below a slot in either direction to change its color. Rules match from left to right. Rename a sample to #c:ingots/tin to match that tag. Unmatched items can stay at the source or take the sorter’s own color."
+          "text": "Place a Pipe Sorter at the line inlet, then pull items from a chest with an extraction nozzle or let a machine push directly into it. Right-click the sorter with an empty hand to open its panel. Left-click an upper slot with an item to record a sample without consuming it, right-click to clear the slot, and left-click or right-click the color swatch below to cycle its channel color. Rules are checked from left to right, and renaming a sample to #c:ingots/tin matches that item tag. Unmatched items can either stay at the source or take the sorter's own color."
         },
         {
           "type": "recipe",
@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use dye on a pipe to color it and a wet sponge to clear it. Items can travel through uncolored pipes and matching colored pipes. Routes crossing fewer yellow-marked restrictive pipes take priority. Put one before an overflow chest to fill it when normal outlets are full."
+          "text": "Right-click an item pipe with dye to color it or with a wet sponge to clear the color; items travel through both uncolored pipes and pipes of matching color. Yellow-marked Restrictive Item Pipes make the network favor routes that pass through fewer restrictive segments, so placing one ahead of an overflow chest fills it only after normal outlets are full."
         },
         {
           "type": "recipe",
@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Right-click an arm or face with an empty hand to cycle between always open, open when powered and open when unpowered. Set two branches to opposite conditions and switch between them with a lever. All three devices come in four sizes and run at steel pipe speed."
+          "text": "Right-click a Redstone Diversion Pipe arm or face with an empty hand to cycle between always open, open when powered, and open when unpowered. Setting two branches to opposite conditions lets you switch routes with a lever. All three routing pipes come in four diameters and transport items at steel item pipe speed."
         },
         {
           "type": "recipe",

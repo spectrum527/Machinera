@@ -22,15 +22,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "磷肥生产会副产石膏粉。将方解石、200 mB §<link;mhera:sulfuric_acid#overview;硫酸>和 200 mB 水送入化学反应池，可直接得到 2 份石膏粉。"
+          "text": "磷肥生产会副产石膏粉；也可将 1 块方解石、200 mB §<link;mhera:sulfuric_acid#overview;硫酸>与 200 mB 水送入化学反应池，直接制得 2 份石膏粉。"
         },
         {
           "type": "paragraph",
-          "text": "4 份粉可合成一个石膏块，拆开后如数返还。2 份粉与 2 张纸可制作 2 块纸面石膏板。两种方块都能直接放置。"
+          "text": "4 份石膏粉可合成 1 块石膏块，分解后可如数返还；2 份石膏粉与 2 张纸可制成 2 块纸面石膏板。这两种建材都能直接放置。"
         },
         {
           "type": "paragraph",
-          "text": "石膏制浆每批产 1,000 mB §<link;mhera:construction_foam#overview;建筑泡沫>。再加入 1 份石膏粉可预制 10 块白色建筑泡沫墙。"
+          "text": "石膏制浆每批可产出 1,000 mB §<link;mhera:construction_foam#overview;建筑泡沫>，再加入 1 份石膏粉即可预制 10 块白色建筑泡沫墙。"
         }
       ]
     }
