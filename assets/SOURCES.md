@@ -42,13 +42,13 @@
 | `assets/mhera/textures/items/battery/lead_acid_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
 | `assets/mhera/textures/items/battery/lithium_iron_phosphate_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
 | `assets/mhera/textures/items/battery/ternary_lithium_battery.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/BatterySprites.java` | 2026-12-17 |
-| `assets/mhera/textures/items/cell/deuterium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氘气单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/deuterium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 氘气气体纹样 | 2026-12-18 |
 | `assets/mhera/textures/items/bucket_contents/deuterium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氘气桶口原创像素纹理 | 2026-12-17 |
-| `assets/mhera/textures/items/cell/tritium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氚气单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/tritium_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 氚气气体纹样 | 2026-12-18 |
 | `assets/mhera/textures/items/bucket_contents/tritium.png` | new | Machinera 项目 | CC BY-SA 4.0 | 氚气桶口原创像素纹理 | 2026-12-17 |
-| `assets/mhera/textures/items/cell/superheavy_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超重水单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/superheavy_water_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 超重水液面 | 2026-12-18 |
 | `assets/mhera/textures/items/bucket_contents/superheavy_water.png` | new | Machinera 项目 | CC BY-SA 4.0 | 超重水桶口原创像素纹理 | 2026-12-17 |
-| `assets/mhera/textures/items/cell/fusion_fuel_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 热核反应燃料单元原创像素纹理 | 2026-12-17 |
+| `assets/mhera/textures/items/cell/fusion_fuel_cell.png` | new | Machinera 项目 | CC BY-SA 4.0 | 沿用项目通用流体单元外框，逐像素绘制 16×16 热核反应燃料气体纹样 | 2026-12-18 |
 | `assets/mhera/textures/items/bucket_contents/fusion_fuel.png` | new | Machinera 项目 | CC BY-SA 4.0 | 热核反应燃料桶口原创像素纹理 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/zh_cn/deuterium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/zh_cn/tritium.json` | new | Machinera 项目 | LGPL-3.0-only | 4.0.0 独立编写中文百科词条 | 2026-12-17 |
