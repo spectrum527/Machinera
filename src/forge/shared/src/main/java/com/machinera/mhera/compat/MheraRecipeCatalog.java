@@ -3,6 +3,7 @@ package com.machinera.mhera.compat;
 import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.ElectricalTooltipCatalog;
 import com.machinera.mhera.content.FluidFuelRegistry;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingMachine;
@@ -34,6 +35,7 @@ final class MheraRecipeCatalog {
         FLUID_BOTTLER,
         COKE_KILN,
         RECYCLER,
+        FLUID_RECYCLER,
         ELECTROLYZER,
         CLASSIC_ELECTROLYZER,
         FERMENTER,
@@ -159,6 +161,11 @@ final class MheraRecipeCatalog {
                     blockCategory(
                             "recycler", "recycler", List.of("mhera:recycler"), SourceKind.RECYCLER),
                     blockCategory(
+                            "fluid_recycler",
+                            "fluid_recycler",
+                            List.of("mhera:fluid_recycler"),
+                            SourceKind.FLUID_RECYCLER),
+                    blockCategory(
                             "electrolyzer",
                             "electrolyzer",
                             List.of("mhera:electrolyzer"),
@@ -258,6 +265,7 @@ final class MheraRecipeCatalog {
             case FLUID_BOTTLER -> bottlingRecipes();
             case COKE_KILN -> cokeKilnRecipes(tagCache);
             case RECYCLER -> recyclerRecipes(tagCache);
+            case FLUID_RECYCLER -> fluidRecyclerRecipes();
             case ELECTROLYZER -> electrolyzerRecipes();
             case CLASSIC_ELECTROLYZER -> classicElectrolyzerRecipes();
             case FERMENTER -> fermenterRecipes();
@@ -494,6 +502,24 @@ final class MheraRecipeCatalog {
                             List.of(),
                             List.of(),
                             "0%"));
+        }
+        return result;
+    }
+
+    private static List<MachineRecipe> fluidRecyclerRecipes() {
+        var result = new ArrayList<MachineRecipe>();
+        var scrap = WorkshopPlatform.itemStack(FluidRecyclerLogic.OUTPUT_ITEM_ID, 1);
+        var fluidIn = new ArrayList<FluidAmount>();
+        addFluidIfRegistered(fluidIn, "minecraft:water", FluidRecyclerLogic.FLUID_PER_SCRAP_MB);
+        if (!scrap.isEmpty() && !fluidIn.isEmpty()) {
+            result.add(
+                    new MachineRecipe(
+                            "fluid_recycler_scrap",
+                            List.of(),
+                            List.copyOf(fluidIn),
+                            List.of(scrap),
+                            List.of(),
+                            "1,000 mB/t · 4 FE/t"));
         }
         return result;
     }

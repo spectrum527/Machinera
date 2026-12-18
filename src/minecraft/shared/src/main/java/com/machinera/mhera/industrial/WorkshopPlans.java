@@ -547,6 +547,7 @@ final class WorkshopPlans {
             case PUMP,
                     ALLOY_FURNACE,
                     FLUID_BOTTLER,
+                    FLUID_RECYCLER,
                     FLUID_SPREADER,
                     ELECTROLYZER,
                     RECYCLER,

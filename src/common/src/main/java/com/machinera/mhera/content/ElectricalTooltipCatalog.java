@@ -101,6 +101,7 @@ public final class ElectricalTooltipCatalog {
         machine(map, "metal_former", 1);
         machine(map, "ore_washing_plant", 1);
         machine(map, "recycler", 1);
+        machine(map, "fluid_recycler", FluidRecyclerLogic.BASE_ENERGY_TIER);
         machine(map, "canner", 1);
         machine(map, "solid_canner", 1);
         machine(map, "classic_canner", 1);

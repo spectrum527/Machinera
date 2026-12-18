@@ -251,7 +251,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     # Workshop processing, fluid, kinetic, UU & coke kiln multiblock
     "metal_former", "ore_washing_plant", "centrifuge", "blast_furnace", "induction_furnace", "alloy_furnace",
     "recycler", "block_cutter", "canner", "chemical_reaction_pool", "heated_chemical_reaction_pool", "electric_heat_generator", "solid_heat_generator",
-    "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_regulator", "fluid_spreader", "pump",
+    "classic_canner", "fluid_bottler", "fluid_distributor", "fluid_recycler", "fluid_regulator", "fluid_spreader", "pump",
     "stirling_generator", "electrolyzer", "fluid_heat_generator", "rt_heat_generator",
     "fermenter", "steam_generator", "condenser", "steam_kinetic_generator", "kinetic_generator",
     "electric_kinetic_generator", "manual_kinetic_generator", "stirling_kinetic_generator",

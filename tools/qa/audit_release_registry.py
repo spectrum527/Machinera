@@ -218,7 +218,7 @@ def unpack(archive, registry, observed_checks=frozenset()):
 
     direct_products = {
         'classic_electrolyzer': ('electrolyzed_water_cell',), 'classic_canner': ('filled_fuel_can',), 'coke_kiln': ('coke',),
-        'fermenter': ('fertilizer',), 'recycler': ('scrap',),
+        'fermenter': ('fertilizer',), 'fluid_recycler': ('scrap',), 'recycler': ('scrap',),
         'solid_canner': ('filled_tin_can',), 'solid_heat_generator': ('ashes',), 'mass_fabricator': ('uu_matter',),
     }
     for machine, products in direct_products.items():

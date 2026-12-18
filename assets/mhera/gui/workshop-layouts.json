@@ -80,6 +80,15 @@
       "draw": [{"atlas": "guimetalformer","rect": [55,52,18,18],"uv": [200,48]},{"atlas": "common","rect": [80,35,21,15],"uv": [166,0]},{"atlas": "common","rect": [111,30,26,26],"uv": [99,35]}],
       "meters": [{"value": "energy","rect": [59,37,7,13],"direction": "up","sprite": ["common",116,65]},{"value": "progress","rect": [80,35,21,15],"direction": "right","sprite": ["common",166,16]}]
     },
+    "fluid_recycler": {
+      "atlas": "guifluidrecycler",
+      "panel": [176,166],
+      "inventory": [8,84,142],
+      "inventoryTitle": true,
+      "source": "Machinera original guifluidrecycler.png panel with fluid intake tank, container drain/return slots, Scrap output, and 4 upgrade slots",
+      "slots": {"0": [34,17],"9": [116,35],"13": [34,53],"18": [152,8],"19": [152,26],"20": [152,44],"21": [152,62],"26": [8,53]},
+      "meters": [{"value": "energy","rect": [12,37,7,13],"direction": "up","sprite": ["guifluidrecycler",179,1]},{"value": "inlet","rect": [61,18,15,50],"direction": "up","overlay": ["guifluidrecycler",7,4,185,79,7,41]},{"value": "progress","rect": [84,35,21,15],"direction": "right","sprite": ["guifluidrecycler",199,0]}]
+    },
     "block_cutter": {
       "atlas": "guiblockcutter",
       "panel": [176,166],

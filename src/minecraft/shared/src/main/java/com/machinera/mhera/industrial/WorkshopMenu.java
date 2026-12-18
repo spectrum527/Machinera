@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.gui.DeviceAccessMenu;
 import net.minecraft.core.Direction;
@@ -29,6 +30,8 @@ public final class WorkshopMenu extends DeviceAccessMenu {
     static final int BTN_ELEC_TANK_DUMP_BASE = 84; // 84..87
     static final int BTN_SPREADER_TANK_INTERACT = 90;
     static final int BTN_SPREADER_TANK_DUMP = 91;
+    static final int BTN_FLUID_RECYCLER_TANK_INTERACT = 92;
+    static final int BTN_FLUID_RECYCLER_TANK_DUMP = 93;
 
     private static final int MACHINE_SLOTS = WorkshopInventory.SIZE;
     private static final int DATA_SIZE = Metric.values().length * 2;
@@ -189,6 +192,12 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             }
             return slot == 0 && WorkshopInventory.acceptsSpreaderFluid(item);
         }
+        if (kind == WorkshopKind.FLUID_RECYCLER) {
+            if (slot >= WorkshopInventory.UPGRADE_START && slot < WorkshopInventory.UPGRADE_END) {
+                return WorkshopAutomation.canInstall(kind, item);
+            }
+            return slot == 0 && WorkshopInventory.acceptsFluidRecyclerContainer(item);
+        }
         if (kind == WorkshopKind.CLASSIC_CANNER && slot < 2) {
             return WorkshopPlans.acceptsClassicPair(item, inventory.getItem(1 - slot));
         }
@@ -274,6 +283,10 @@ public final class WorkshopMenu extends DeviceAccessMenu {
             if (slot == 0) return Role.DRAIN;
             if (slot == WorkshopInventory.OUTPUT_START) return Role.RETURN;
         }
+        if (kind == WorkshopKind.FLUID_RECYCLER) {
+            if (slot == 0) return Role.DRAIN;
+            if (slot == WorkshopInventory.RETURN_SLOT) return Role.RETURN;
+        }
         if (slot >= WorkshopInventory.OUTPUT_START
                 && slot < WorkshopInventory.OUTPUT_START + kind.outputSlots()) {
             return Role.OUTPUT;
@@ -327,14 +340,18 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                             case ENERGY -> (int) machine.energy;
                             case CAPACITY -> machine.energyCapacity();
                             case PROGRESS ->
-                                    machine.kind == WorkshopKind.ELECTROLYZER
-                                                    && machine.cycleDuration == 0
-                                            ? machine.progress / 2
-                                            : machine.progress;
+                                    machine.kind == WorkshopKind.FLUID_RECYCLER
+                                            ? machine.destroyedFluidMb
+                                            : machine.kind == WorkshopKind.ELECTROLYZER
+                                                            && machine.cycleDuration == 0
+                                                    ? machine.progress / 2
+                                                    : machine.progress;
                             case DURATION ->
-                                    machine.cycleDuration > 0
-                                            ? machine.cycleDuration
-                                            : machine.kind.duration;
+                                    machine.kind == WorkshopKind.FLUID_RECYCLER
+                                            ? FluidRecyclerLogic.FLUID_PER_SCRAP_MB
+                                            : machine.cycleDuration > 0
+                                                    ? machine.cycleDuration
+                                                    : machine.kind.duration;
                             case HEAT -> machine.heat;
                             case ACTIVE ->
                                     machine.getBlockState().getValue(WorkshopBlock.ACTIVE) ? 1 : 0;
@@ -641,6 +658,14 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                 return !player.isSpectator() && machine.interactSpreaderTank(player, true);
             }
         }
+        if (kind == WorkshopKind.FLUID_RECYCLER) {
+            if (action == BTN_FLUID_RECYCLER_TANK_INTERACT) {
+                return !player.isSpectator() && machine.interactFluidRecyclerTank(player, false);
+            }
+            if (action == BTN_FLUID_RECYCLER_TANK_DUMP) {
+                return !player.isSpectator() && machine.interactFluidRecyclerTank(player, true);
+            }
+        }
         if (layout.controls.stream().noneMatch(control -> control.action() == action)) {
             return false;
         }
@@ -789,6 +814,7 @@ public final class WorkshopMenu extends DeviceAccessMenu {
                 && (kind != WorkshopKind.ORE_WASHER
                                 && kind != WorkshopKind.BLAST_FURNACE
                                 && kind != WorkshopKind.FLUID_SPREADER
+                                && kind != WorkshopKind.FLUID_RECYCLER
                         || slots.get(0).mayPlace(stack))
                 && moveItemStackTo(stack, 0, inputs, false);
     }

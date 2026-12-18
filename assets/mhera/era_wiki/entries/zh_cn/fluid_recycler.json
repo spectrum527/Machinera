@@ -1,0 +1,86 @@
+{
+  "id": "fluid_recycler",
+  "category": "ore_material_machines",
+  "order": 165,
+  "title": "流体回收机",
+  "summary": "与回收机保持相同功耗（4 FE/t）的流体销毁设备，基础速率 1,000 mB/t，每实际销毁 100,000 mB 流体产出 1 份废料。",
+  "icon": "mhera:fluid_recycler",
+  "tags": [
+    "流体回收机",
+    "回收机",
+    "废料",
+    "流体"
+  ],
+  "item_bindings": [
+    "mhera:fluid_recycler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述与参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:fluid_recycler>是§<link;mhera:recycler#overview;回收机>的流体版本。它可通过管道、流体拉取升级、对机体右键倒桶或界面容器排空槽接收任意已注册流体，以 4 FE/t 的功耗和 1,000 mB/t（1 B/t）的基础速率销毁流体，每实际销毁 100,000 mB（100 B）流体产出 1 份§<item;mhera:scrap>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "电力输入",
+              "FE（基础输入上限 4,096 FE/t）"
+            ],
+            [
+              "基础功耗",
+              "4 FE/t"
+            ],
+            [
+              "内置缓存",
+              "720 FE"
+            ],
+            [
+              "内置储罐",
+              "32,000 mB（仅输入，接受任意已注册流体）"
+            ],
+            [
+              "基础销毁速率",
+              "1,000 mB/t（1 B/t）"
+            ],
+            [
+              "废料阈值",
+              "每实际销毁 100,000 mB（100 B）产出 1 份废料（基础耗电 400 FE）"
+            ],
+            [
+              "槽位配置",
+              "1 流体容器排空槽 + 1 空容器返还槽 + 1 输出槽 + 1 放电槽 + 4 升级槽"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_recycler",
+          "title": "流体回收机合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "流体处理与升级支持",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "已销毁流体累计进度会跨流体种类与存档重载保留。当储罐排空至 0 mB 后，可直接输入下一种流体继续累计，不会清空进度。",
+            "当储罐余量不足单刻上限或电力偏低时，机器仅按实际可处理量销毁并按比例扣电（每次工作至少消耗 1 FE），累计进度严格按实际销毁的 mB 结算。",
+            "当§<item;mhera:scrap>输出槽满时机器自动暂停，不浪费流体与电量。在界面中按住 Shift 右键点击储罐可清空残留流体，该操作不会增加销毁进度。",
+            "支持§<item;mhera:overclocker_upgrade>（速率按 1 / 0.7^n 提升至最高 32,000 mB/t，功耗按 1.6^n 提升）、§<item;mhera:transformer_upgrade>、§<item;mhera:energy_storage_upgrade>、§<item;mhera:fluid_pulling_upgrade>、§<item;mhera:ejector_upgrade>与§<item;mhera:pulling_upgrade>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds UU-Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
+          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>, or reliably at 1 Scrap per 100,000 mB of any fluid destroyed in a §<link;mhera:fluid_recycler#overview;Fluid Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds UU-Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
         },
         {
           "type": "table",

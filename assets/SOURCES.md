@@ -3040,3 +3040,17 @@
 | `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_out_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
 | `assets/mhera/era_wiki/entries/zh_cn/kinetic_transmitter.json` | new | Machinera 项目 | LGPL-3.0-only | 动能传递器机制与配方百科 | 2026-12-18 |
 | `assets/mhera/era_wiki/entries/en_us/kinetic_transmitter.json` | new | Machinera 项目 | LGPL-3.0-only | 动能传递器机制与配方百科 | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_back.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_bottom.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_front.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_front_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_front_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_leftright.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_leftright_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_leftright_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_top.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_top_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/machine/fluid/fluid_recycler_top_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/gui/guifluidrecycler.png` | new | Machinera 项目 | CC BY-SA 4.0 | 流体回收机原创 176x166 GUI 面板贴图 | 2026-12-18 |
+| `assets/mhera/era_wiki/entries/en_us/fluid_recycler.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体回收机英文百科词条 | 2026-12-18 |
+| `assets/mhera/era_wiki/entries/zh_cn/fluid_recycler.json` | new | Machinera 项目 | LGPL-3.0-only | 独立编写流体回收机中文百科词条 | 2026-12-18 |

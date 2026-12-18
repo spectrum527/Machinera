@@ -58,6 +58,7 @@ class MachineSprites {
                             "canner",
                             "solar_distiller",
                             "recycler",
+                            "fluid_recycler",
                             "fluid_spreader",
                             "water_kinetic_generator" ->
                             JADE;
@@ -512,6 +513,46 @@ class MachineSprites {
             for (int i = 0; i < 3; i++) p(4 + 3 * i, 10 + (t + i) % 3, JADE.light);
         }
         box(4, 12, 8, 1, JADE.mid);
+    }
+
+    void fluidShredder() {
+        recess(2, 3, 12, 11);
+        stamp(4, 2, "....33..", "3233333.", "....33..");
+        p(3, 3, SILVER);
+        p(12, 3, SILVER);
+        p(3, 4, WATER.main);
+        p(12, 4, WATER.main);
+        box(3, 5, 10, 6, INK);
+        for (int x = 3; x <= 12; x++) {
+            int crest = on ? new int[] {0, 0, 1, 1, 0, 0, -1, -1}[(x + t) & 7] : 0;
+            int topY = 6 + (crest < 0 ? -1 : 0);
+            box(x, topY, 1, 11 - topY, on ? WATER.mid : WATER.dark);
+            p(x, topY, on ? (crest < 0 ? ICE.light : ICE.main) : WATER.mid);
+        }
+        p(3, 5, SILVER);
+        p(3, 6, WHITE);
+        p(12, 7, STEEL);
+        for (int i = 0; i < 5; i++) {
+            int x = 3 + 2 * i;
+            box(x, 8, 1, 2, STEEL);
+            p(x, 8 + ((i + t) & 1), WHITE);
+            p(x + 1, 9 - ((i + t) & 1), on ? JADE.main : JADE.mid);
+        }
+        if (on) {
+            p(3 + t, 6, WHITE);
+            p(3 + ((t + 4) & 7), 7, ICE.light);
+            p(3 + ((t * 2) % 10), 8, JADE.light);
+            for (int i = 0; i < 3; i++) {
+                p(4 + 3 * i, 10 + ((t + i) & 1), i == (t % 3) ? ICE.light : JADE.light);
+            }
+        }
+        box(3, 11, 10, 1, INK);
+        if (on) {
+            p(3 + t, 11, JADE.light);
+            p(12 - t, 11, ICE.main);
+        }
+        box(4, 12, 8, 1, JADE.mid);
+        if (on) p(4 + t, 12, JADE.light);
     }
 
     void spout() {
@@ -1287,6 +1328,7 @@ class MachineSprites {
             case "compressor" -> press();
             case "metal_former" -> rollingMill();
             case "recycler" -> shredder();
+            case "fluid_recycler" -> fluidShredder();
             case "block_cutter" -> cutter();
             case "centrifuge" -> spin();
             case "ore_washing_plant" -> washer();
@@ -1386,6 +1428,32 @@ class MachineSprites {
                 if (is("recycler")) box(4, 2, 8, 1, JADE.mid);
                 else hazard(12);
             }
+            case "fluid_recycler" -> {
+                recess(2, 3, 12, 10);
+                for (int x : new int[] {3, 10}) {
+                    for (int i = 0; i < 3; i++) {
+                        int q = (i + (x == 3 ? -t : t)) & 3;
+                        int c = q == 0 ? SILVER : q == 1 ? GREY : q == 2 ? STEEL : DEEP;
+                        box(x + i, 4, 1, 8, c);
+                        if (q == 0) for (int j = 0; j < 4; j++) p(x + i, 4 + j * 2, WHITE);
+                    }
+                }
+                box(6, 4, 4, 8, on ? WATER.dark : INK);
+                box(7, 4, 2, 8, on ? WATER.mid : WATER.dark);
+                for (int j = 0; j < 8; j++) {
+                    int phase = (j + t) & 7;
+                    if (on) {
+                        p(6, 4 + j, phase < 3 ? ICE.main : WATER.dark);
+                        p(9, 4 + j, ((7 - j + t) & 7) < 3 ? JADE.main : WATER.dark);
+                        if (phase == 0) box(7, 4 + j, 2, 1, ICE.light);
+                        else if (phase == 4) box(7, 4 + j, 2, 1, JADE.light);
+                    } else if (j % 3 == 1) {
+                        box(7, 4 + j, 2, 1, WATER.mid);
+                    }
+                }
+                box(4, 2, 8, 1, JADE.mid);
+                if (on) p(4 + t, 2, JADE.light);
+            }
             case "solar_distiller", "solar_generator" -> solar();
             case "chemical_reaction_pool", "heated_chemical_reaction_pool" -> vat();
             case "cropmatron", "crop_harvester" -> field();
@@ -1445,6 +1513,7 @@ class MachineSprites {
                 p(6 + stroke, 11, WHITE);
                 if (on) box(4 + t, 12, 1, 1, BRASS.light);
             }
+            case "fluid_recycler" -> columns(WATER, JADE);
             case "pump",
                     "ore_washing_plant",
                     "extractor",

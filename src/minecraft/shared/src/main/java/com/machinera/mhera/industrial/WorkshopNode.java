@@ -73,6 +73,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     boolean solidProducesAsh;
     ItemStack completedFuel = ItemStack.EMPTY;
     int progress;
+    int destroyedFluidMb;
     int mode;
     int cycles;
     int amplifier;
@@ -136,6 +137,8 @@ public final class WorkshopNode extends WorkshopSaveBase
             transferContainer(0, WorkshopInventory.OUTPUT_START, true);
         } else if (kind == WorkshopKind.FLUID_SPREADER) {
             refillContainers(0, WorkshopInventory.OUTPUT_START);
+        } else if (kind == WorkshopKind.FLUID_RECYCLER) {
+            refillContainers(0, WorkshopInventory.RETURN_SLOT);
         } else if (kind == WorkshopKind.ELECTROLYZER) {
             refillContainers(0, WorkshopInventory.OUTPUT_START);
             fillFromTank(outlet, 1, WorkshopInventory.OUTPUT_START + 1);
@@ -677,6 +680,36 @@ public final class WorkshopNode extends WorkshopSaveBase
         return false;
     }
 
+    boolean interactFluidRecyclerTank(Player player, boolean dump) {
+        if (kind != WorkshopKind.FLUID_RECYCLER || !(player instanceof ServerPlayer serverPlayer)) {
+            return false;
+        }
+        if (dump) {
+            if (inlet.amount > 0) {
+                inlet.drain(inlet.amount, false);
+                setChanged();
+            }
+            return true;
+        }
+        var carried = serverPlayer.containerMenu.getCarried();
+        if (carried.isEmpty()) {
+            return false;
+        }
+        var single = carried.copy();
+        single.setCount(1);
+        var drained = WorkshopPlatform.drainWholeContainer(inlet, single);
+        if (drained != null
+                && drained.liquid().amount() > 0
+                && receiveFluid(drained.liquid().id(), drained.liquid().amount(), true)
+                        == drained.liquid().amount()) {
+            inlet.fill(drained.liquid().id(), drained.liquid().amount(), false);
+            applyCarriedContainerResult(serverPlayer, carried, drained.stack());
+            setChanged();
+            return true;
+        }
+        return false;
+    }
+
     private static void applyCarriedContainerResult(
             ServerPlayer player, ItemStack carried, ItemStack remainder) {
         if (player.getAbilities().instabuild) {
@@ -1128,6 +1161,11 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     @Override
+    public boolean exposesMachineAccess() {
+        return kind != WorkshopKind.KINETIC_TRANSMITTER;
+    }
+
+    @Override
     public BlockEntity accessController() {
         return kind.kilnPort() && getLevel() instanceof ServerLevel level
                 ? WorkshopCokeKiln.controllerForPort(this, level)
@@ -1258,6 +1296,16 @@ public final class WorkshopNode extends WorkshopSaveBase
                         WorkshopPlatform.previewFluid(WorkshopPlatform.previewFluidId(tank.id)),
                         tank.amount,
                         tank.capacity);
+    }
+
+    /** Whether this workshop block entity is a Fluid Recycler. */
+    public boolean isFluidRecycler() {
+        return kind == WorkshopKind.FLUID_RECYCLER;
+    }
+
+    /** Carried destroyed fluid accumulator toward the next Scrap, in millibuckets. */
+    public int destroyedFluidMb() {
+        return destroyedFluidMb;
     }
 
     int energyCapacity() {

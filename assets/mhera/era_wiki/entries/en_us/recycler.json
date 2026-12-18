@@ -70,7 +70,8 @@
           "type": "bullets",
           "items": [
             "Blacklisted items are still destroyed, but have a 0% chance to yield Scrap. By default, glass panes, sticks, snowballs, snow layers, snow blocks, and §<item;mhera:wooden_scaffold> are excluded (adjustable via balance/recyclerBlacklist and balance/recyclerWhitelist).",
-            "§<item;mhera:scrap> amplifies 600,000 FE of input in any §<link;mhera:matter_generator#overview;UU-Matter Fabricator>, crafts 9-to-1 into a §<item;mhera:scrap_box> (which amplifies 5,400,000 FE of input or opens for random loot), and can also burn as solid fuel."
+            "§<item;mhera:scrap> amplifies 600,000 FE of input in any §<link;mhera:matter_generator#overview;UU-Matter Fabricator>, crafts 9-to-1 into a §<item;mhera:scrap_box> (which amplifies 5,400,000 FE of input or opens for random loot), and can also burn as solid fuel.",
+            "To dispose of surplus liquids instead of items, see the §<link;mhera:fluid_recycler#overview;Fluid Recycler>."
           ]
         }
       ]

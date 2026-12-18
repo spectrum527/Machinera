@@ -1,5 +1,7 @@
 package com.machinera.mhera.compat;
 
+import com.machinera.mhera.content.FluidRecyclerLogic;
+import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.FluidContents;
 import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportNode;
@@ -40,6 +42,8 @@ final class MheraProbeData {
     private static final String KINETIC_OUT = "mhera_kinetic_out";
     private static final String HAS_KINETIC_OUT = "mhera_has_kinetic_out";
     private static final String FLUIDS = "mhera_fluids";
+    private static final String HAS_FLUID_RECYCLER = "mhera_has_fluid_recycler";
+    private static final String DESTROYED_FLUID = "mhera_destroyed_fluid_mb";
     private static final String ENTITY_BOAT = "mhera_boat";
     private static final String HAS_BATTERY = "mhera_has_bat";
     private static final String BATTERY_NAME = "mhera_bat_name";
@@ -92,6 +96,11 @@ final class MheraProbeData {
             tag.put(FLUIDS, fluidList);
             any = true;
         }
+        if (device instanceof WorkshopNode node && node.isFluidRecycler()) {
+            tag.putBoolean(HAS_FLUID_RECYCLER, true);
+            tag.putInt(DESTROYED_FLUID, node.destroyedFluidMb());
+            any = true;
+        }
         if (any) {
             tag.putBoolean(PRESENT, true);
         }
@@ -133,6 +142,13 @@ final class MheraProbeData {
             lines.add(
                     Component.translatable(
                             "top.mhera.kinetic_output", ProbeNbt.getInt(tag, KINETIC_OUT)));
+        }
+        if (ProbeNbt.getBoolean(tag, HAS_FLUID_RECYCLER)) {
+            lines.add(
+                    Component.translatable(
+                            "top.mhera.fluid_recycler_progress",
+                            ProbeNbt.getInt(tag, DESTROYED_FLUID),
+                            FluidRecyclerLogic.FLUID_PER_SCRAP_MB));
         }
         return lines;
     }
