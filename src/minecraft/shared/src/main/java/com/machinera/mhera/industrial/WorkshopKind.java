@@ -48,6 +48,7 @@ enum WorkshopKind {
     STIRLING_KINETIC("stirling_kinetic_generator", 0, 0, 0, 0),
     WIND_KINETIC("wind_kinetic_generator", 0, 0, 0, 0),
     WATER_KINETIC("water_kinetic_generator", 0, 0, 0, 0),
+    KINETIC_TRANSMITTER("kinetic_transmitter", 0, 0, 0, 0),
     CLASSIC_ELECTROLYZER("classic_electrolyzer", 200, 0, 80000, 1),
     MASS_FABRICATOR("mass_fabricator", 0, 0, WorkshopMatter.UU_ENERGY, 4),
     CLASSIC_MASS("classic_mass_fabricator", 0, 0, WorkshopMatter.UU_ENERGY, 4),
@@ -75,6 +76,10 @@ enum WorkshopKind {
 
     boolean kilnPort() {
         return this == COKE_HATCH || this == COKE_GRATE;
+    }
+
+    boolean hasScreen() {
+        return !kilnPort() && this != KINETIC_TRANSMITTER;
     }
 
     int modes() {
@@ -109,6 +114,7 @@ enum WorkshopKind {
                     CONDENSER,
                     STEAM_BOILER,
                     KINETIC,
+                    KINETIC_TRANSMITTER,
                     MANUAL_KINETIC,
                     STIRLING_KINETIC,
                     PATTERN_STORAGE,
@@ -158,6 +164,7 @@ enum WorkshopKind {
                     STIRLING_KINETIC,
                     WIND_KINETIC,
                     WATER_KINETIC,
+                    KINETIC_TRANSMITTER,
                     UU_SCANNER,
                     PATTERN_STORAGE,
                     MATTER_GENERATOR,
@@ -192,6 +199,7 @@ enum WorkshopKind {
                     STIRLING_KINETIC,
                     WIND_KINETIC,
                     WATER_KINETIC,
+                    KINETIC_TRANSMITTER,
                     HEAT_EXCHANGER,
                     WEIGHTED_DISTRIBUTOR,
                     COKE_GRATE,

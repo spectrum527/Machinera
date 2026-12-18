@@ -107,7 +107,7 @@ public class WorkshopBlock extends WorkshopBlockBase implements EntityBlock, Wre
     @Override
     boolean interact(
             Level world, BlockPos pos, Player player, InteractionHand hand, Direction side) {
-        if (kind.kilnPort() || !(world.getBlockEntity(pos) instanceof WorkshopNode node)) {
+        if (!kind.hasScreen() || !(world.getBlockEntity(pos) instanceof WorkshopNode node)) {
             return false;
         }
         var held = player.getItemInHand(hand);

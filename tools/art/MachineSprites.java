@@ -724,6 +724,28 @@ class MachineSprites {
             }
             return;
         }
+        if (is("kinetic_transmitter")) {
+            boolean input = face == FRONT;
+            Ramp paint = input ? COIL : ICE;
+            rotor(4, 4.9, paint, true);
+            for (int x : new int[] {3, 11})
+                for (int y : new int[] {3, 11}) bevel(x, y, 2, 2, SILVER, STEEL, INK);
+            box(7, 7, 2, 2, on ? paint.light : paint.main);
+            p(7, 7, WHITE);
+            int mark = on ? paint.light : paint.main;
+            if (input) {
+                box(6, 1, 4, 1, mark);
+                box(6, 14, 4, 1, mark);
+                box(1, 6, 1, 4, mark);
+                box(14, 6, 1, 4, mark);
+            } else {
+                box(7, 1, 2, 1, mark);
+                box(7, 14, 2, 1, mark);
+                box(1, 7, 1, 2, mark);
+                box(14, 7, 1, 2, mark);
+            }
+            return;
+        }
         boolean wind = id.startsWith("wind_"), water = id.startsWith("water_");
         if (is("pump")) {
             disk(7.5, 7.5, 4.5, WATER.dark);
@@ -1303,6 +1325,7 @@ class MachineSprites {
             case "water_kinetic_generator",
                     "wind_kinetic_generator",
                     "kinetic_generator",
+                    "kinetic_transmitter",
                     "steam_kinetic_generator",
                     "manual_kinetic_generator",
                     "electric_kinetic_generator",
@@ -1522,7 +1545,8 @@ class MachineSprites {
                         "sorting_machine",
                         "weighted_item_distributor",
                         "weighted_fluid_distributor",
-                        "fluid_distributor")
+                        "fluid_distributor",
+                        "kinetic_transmitter")
                 || face == FRONT) front();
         else if (is("stirling_kinetic_generator") && face == BACK) heatPort();
         else if (is("stirling_kinetic_generator") && face == DOWN) columns(HOT, WATER);
@@ -1615,6 +1639,7 @@ class MachineSprites {
 
     /** Generate each shared surface once, preferring the front over other faces. */
     public static void main(String[] args) throws IOException {
+        var filter = Set.of(args);
         var seen = new HashSet<String>();
         var inventory = new StringBuilder();
         for (var line : Files.readAllLines(Path.of("src/datagen/machine-surfaces.tsv"))) {
@@ -1622,6 +1647,7 @@ class MachineSprites {
             String id = row[0];
             if (PASSIVE.contains(id) || Arrays.stream(GROUPS).noneMatch(row[4]::startsWith))
                 continue;
+            if (!filter.isEmpty() && !filter.contains(id)) continue;
             for (int face : new int[] {FRONT, EAST, WEST, BACK, UP, DOWN}) {
                 String key = row[2 + face];
                 if (key.equals("blocks/steam/refractory_bricks")) continue;
@@ -1634,7 +1660,9 @@ class MachineSprites {
                 write(id, face, key, row[1].equals("on"));
             }
         }
-        Files.createDirectories(Path.of("build"));
-        Files.writeString(Path.of("build/machine-art.tsv"), inventory);
+        if (filter.isEmpty()) {
+            Files.createDirectories(Path.of("build"));
+            Files.writeString(Path.of("build/machine-art.tsv"), inventory);
+        }
     }
 }

@@ -3,6 +3,7 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.KineticTransmitter;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
 import com.machinera.mhera.content.StirlingPhysics;
@@ -63,6 +64,7 @@ public final class WorkshopNode extends WorkshopSaveBase
     final Tank byproduct;
     final Tank tertiary;
     final ElectrolyzerFaceRouting faceRouting = new ElectrolyzerFaceRouting();
+    final KineticTransmitter kineticTransmitter;
     double energy;
     int heaterCredit;
     int stirlingPendingTenths;
@@ -116,6 +118,8 @@ public final class WorkshopNode extends WorkshopSaveBase
                                 ? kind.outputVolume()
                                 : 0);
         tertiary = new Tank(kind.tertiaryVolume());
+        kineticTransmitter =
+                kind == WorkshopKind.KINETIC_TRANSMITTER ? new KineticTransmitter() : null;
     }
 
     void tick(ServerLevel level) {
@@ -955,7 +959,8 @@ public final class WorkshopNode extends WorkshopSaveBase
                     WATER_KINETIC,
                     WIND_KINETIC,
                     STIRLING_KINETIC,
-                    STEAM_TURBINE ->
+                    STEAM_TURBINE,
+                    KINETIC_TRANSMITTER ->
                     true;
             default -> false;
         };
@@ -968,6 +973,10 @@ public final class WorkshopNode extends WorkshopSaveBase
         }
         return switch (kind) {
             case WIND_KINETIC, WATER_KINETIC -> Math.max(0, auxiliaryUnits);
+            case KINETIC_TRANSMITTER ->
+                    getLevel() instanceof ServerLevel level && kineticTransmitter != null
+                            ? kineticTransmitter.recentOutput(level.getGameTime())
+                            : 0;
             default ->
                     getLevel() instanceof ServerLevel level && kineticAt >= level.getGameTime() - 1
                             ? Math.max(0, auxiliaryUnits)
@@ -1137,7 +1146,8 @@ public final class WorkshopNode extends WorkshopSaveBase
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory player, Player opener) {
-        if (kind.kilnPort() || kind == WorkshopKind.COKE_KILN && !WorkshopCokeKiln.complete(this)) {
+        if (!kind.hasScreen()
+                || kind == WorkshopKind.COKE_KILN && !WorkshopCokeKiln.complete(this)) {
             return null;
         }
         return new WorkshopMenu(id, player, this);

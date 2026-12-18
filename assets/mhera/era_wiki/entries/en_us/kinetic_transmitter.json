@@ -1,0 +1,70 @@
+{
+  "id": "kinetic_transmitter",
+  "category": "kinetic_generators",
+  "order": 80,
+  "title": "Kinetic Transmitter",
+  "summary": "Receives mechanical kinetic energy at its front face and losslessly distributes it evenly across its other 5 output faces without exceeding any receiver's limit.",
+  "icon": "mhera:kinetic_transmitter",
+  "tags": [
+    "kinetic_transmitter",
+    "kinetic",
+    "ku",
+    "splitter",
+    "power"
+  ],
+  "item_bindings": [
+    "mhera:kinetic_transmitter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Transfer and distribution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:kinetic_transmitter> requires no power. Its front face (marked in copper) receives kinetic input, while the remaining 5 faces (marked in cyan) act as kinetic outputs. Use a wrench to rotate the input face to any of the 6 directions, or chain multiple transmitters to fan out further."
+        },
+        {
+          "type": "paragraph",
+          "text": "Incoming Kinetic Units (KU) are transferred with zero loss. When multiple output faces feed active kinetic consumers such as a §<link;mhera:kinetic_generator#overview;Kinetic Generator> or addon kinetic dynamos, supply is divided evenly across active faces without exceeding each receiver's current upper limit, redistributing any capped surplus evenly to the remaining faces."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Power cost and loss",
+              "0 FE/t, lossless transfer (100% KU conserved)"
+            ],
+            [
+              "Input face",
+              "Front (copper-accented face), 6-way wrench rotatable"
+            ],
+            [
+              "Output faces",
+              "Other 5 cyan-accented faces, chainable"
+            ],
+            [
+              "Multi-output split",
+              "Evenly divided across active faces, capped at each receiver's limit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:kinetic_transmitter",
+          "title": "Crafting recipe"
+        }
+      ]
+    }
+  ]
+}

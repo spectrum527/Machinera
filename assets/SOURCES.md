@@ -3032,3 +3032,11 @@
 | `assets/mhera/era_wiki/entries/en_us/sodium_silicate_solution.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/zh_cn/hydrolysate.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
 | `assets/mhera/era_wiki/entries/en_us/hydrolysate.json` | new | Machinera 项目 | LGPL-3.0-only | 化学反应池产线与应用百科 | 2026-12-17 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_in.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_in_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_in_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_out.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_out_active.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创机器像素稿 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/textures/blocks/generator/kinetic/kinetic_transmitter_out_active.png.mcmeta` | new | Machinera 项目 | CC BY-SA 4.0 | 工作动画帧时长 `tools/art/MachineSprites.java` | 2026-12-18 |
+| `assets/mhera/era_wiki/entries/zh_cn/kinetic_transmitter.json` | new | Machinera 项目 | LGPL-3.0-only | 动能传递器机制与配方百科 | 2026-12-18 |
+| `assets/mhera/era_wiki/entries/en_us/kinetic_transmitter.json` | new | Machinera 项目 | LGPL-3.0-only | 动能传递器机制与配方百科 | 2026-12-18 |

@@ -41,7 +41,7 @@ public enum CreativeCategory {
             creative_generator detector_cable double_insulated_gold_cable double_insulated_iron_cable
             electric_heat_generator electric_kinetic_generator energy_o_mat fluid_heat_generator
             insulated_gold_cable insulated_iron_cable iron_rotor iron_rotor_blade iron_shaft
-            kinetic_generator liquid_heat_exchanger magnetizer manual_kinetic_generator mfe_chargepad
+            kinetic_generator kinetic_transmitter liquid_heat_exchanger magnetizer manual_kinetic_generator mfe_chargepad
             mfsu_chargepad semifluid_generator single_use_battery solid_heat_generator splitter_cable
             steam_generator steam_kinetic_generator steam_repressurizer steam_turbine
             steam_turbine_blade steel_rotor steel_rotor_blade steel_shaft stirling_generator

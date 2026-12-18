@@ -77,7 +77,7 @@ final class WorkshopLayout {
                         StandardCharsets.UTF_8)) {
             var all = JsonParser.parseReader(input).getAsJsonObject().getAsJsonObject("machines");
             return Arrays.stream(WorkshopKind.values())
-                    .filter(kind -> !kind.kilnPort())
+                    .filter(WorkshopKind::hasScreen)
                     .collect(
                             Collectors.toUnmodifiableMap(
                                     kind -> kind,

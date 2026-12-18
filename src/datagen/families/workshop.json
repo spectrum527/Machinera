@@ -203,6 +203,10 @@
       "facing": "six",
       "active": true
     },
+    "kinetic_transmitter": {
+      "facing": "six",
+      "active": true
+    },
     "semifluid_generator": {
       "facing": "horizontal",
       "active": true

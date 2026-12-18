@@ -3,8 +3,11 @@ package com.machinera.mhera.industrial;
 import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.power.RotorRegistry;
 import com.machinera.mhera.power.WorldKineticSource;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 
@@ -13,6 +16,9 @@ final class WorkshopKinetic {
     static final int CRANK_CAPACITY = 3 * CRANK_KU;
     static final Map<String, Integer> ROTOR_RATINGS = WindRotorMount.ratings();
     static final List<String> ROTOR_MATERIALS = WindRotorMount.names();
+    private static final Direction[] DIRECTIONS = Direction.values();
+    private static final ThreadLocal<Set<BlockPos>> TRANSMIT_VISITING =
+            ThreadLocal.withInitial(HashSet::new);
 
     private WorkshopKinetic() {}
 
@@ -21,6 +27,11 @@ final class WorkshopKinetic {
         boolean active;
         switch (node.kind) {
             case KINETIC -> active = convert(node, level, facing);
+            case KINETIC_TRANSMITTER ->
+                    active =
+                            node.kineticTransmitter != null
+                                    && node.kineticTransmitter.onServerTick(
+                                            level.getGameTime(), facing.ordinal());
             case WIND_KINETIC -> {
                 int available = wind(node, level, facing);
                 if (available > 0) {
@@ -97,7 +108,14 @@ final class WorkshopKinetic {
     }
 
     static int draw(WorkshopNode node, ServerLevel level, Direction side, int maximum) {
-        if (node.isRemoved() || WorkshopBlock.direction(node.getBlockState()) != side) {
+        if (node.isRemoved() || maximum <= 0) {
+            return 0;
+        }
+        var facing = WorkshopBlock.direction(node.getBlockState());
+        if (node.kind == WorkshopKind.KINETIC_TRANSMITTER) {
+            return transmit(node, level, facing, side, maximum);
+        }
+        if (facing != side) {
             return 0;
         }
         long tick = level.getGameTime();
@@ -126,6 +144,97 @@ final class WorkshopKinetic {
             node.setChanged();
         }
         return delivered;
+    }
+
+    private static int transmit(
+            WorkshopNode node, ServerLevel level, Direction facing, Direction side, int maximum) {
+        if (node.kineticTransmitter == null || side == facing) {
+            return 0;
+        }
+        var visiting = TRANSMIT_VISITING.get();
+        var self = node.getBlockPos();
+        if (!visiting.add(self)) {
+            return 0;
+        }
+        try {
+            long tick = level.getGameTime();
+            int delivered =
+                    node.kineticTransmitter.draw(
+                            tick,
+                            facing.ordinal(),
+                            side.ordinal(),
+                            maximum,
+                            face ->
+                                    expectedFaceDemand(
+                                            node, level, tick, DIRECTIONS[face], visiting),
+                            req -> pullUpstream(node, level, facing, req));
+            if (delivered > 0) {
+                node.kineticAt = tick;
+            }
+            return delivered;
+        } finally {
+            visiting.remove(self);
+        }
+    }
+
+    private static int expectedFaceDemand(
+            WorkshopNode node,
+            ServerLevel level,
+            long tick,
+            Direction face,
+            Set<BlockPos> visiting) {
+        var neighborPos = node.getBlockPos().relative(face);
+        if (!level.hasChunkAt(neighborPos)) {
+            return 0;
+        }
+        var entity = level.getBlockEntity(neighborPos);
+        if (entity == null || entity.isRemoved()) {
+            return 0;
+        }
+        if (entity instanceof WorkshopNode other) {
+            var otherFacing = WorkshopBlock.direction(other.getBlockState());
+            if (otherFacing != face.getOpposite()) {
+                return 0;
+            }
+            if (other.kind == WorkshopKind.KINETIC) {
+                if (other.ranThisTick(level)) {
+                    return 0;
+                }
+                return (int) Math.max(0, other.kind.capacity - other.energy);
+            }
+            if (other.kind == WorkshopKind.KINETIC_TRANSMITTER
+                    && other.kineticTransmitter != null) {
+                if (!visiting.add(neighborPos)) {
+                    return 0;
+                }
+                try {
+                    return other.kineticTransmitter.estimateDemand(
+                            tick,
+                            otherFacing.ordinal(),
+                            childFace ->
+                                    expectedFaceDemand(
+                                            other, level, tick, DIRECTIONS[childFace], visiting));
+                } finally {
+                    visiting.remove(neighborPos);
+                }
+            }
+            return 0;
+        }
+        return node.kineticTransmitter.previousDemand(face.ordinal());
+    }
+
+    private static int pullUpstream(
+            WorkshopNode node, ServerLevel level, Direction facing, int requested) {
+        if (requested <= 0) {
+            return 0;
+        }
+        var sourcePos = node.getBlockPos().relative(facing);
+        if (!level.hasChunkAt(sourcePos)
+                || !(level.getBlockEntity(sourcePos) instanceof WorldKineticSource source)
+                || !source.isKineticSource()) {
+            return 0;
+        }
+        return Math.max(0, source.drawKinetic(level, facing.getOpposite(), requested));
     }
 
     private static int motor(WorkshopNode node, int maximum) {

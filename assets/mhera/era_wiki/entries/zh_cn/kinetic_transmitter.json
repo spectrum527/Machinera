@@ -1,0 +1,71 @@
+{
+  "id": "kinetic_transmitter",
+  "category": "kinetic_generators",
+  "order": 80,
+  "title": "动能传递器",
+  "summary": "从正面接收机械动能，无损传递并平均分配至其余 5 个输出面，不超出各接受方块的上限。",
+  "icon": "mhera:kinetic_transmitter",
+  "tags": [
+    "kinetic_transmitter",
+    "kinetic",
+    "ku",
+    "splitter",
+    "动能传递器",
+    "动能"
+  ],
+  "item_bindings": [
+    "mhera:kinetic_transmitter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "传递与分配规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;mhera:kinetic_transmitter>不消耗电能，正面（铜色标识面）为动能输入面，其余 5 个青色标识面为动能输出面。可使用扳手向任意六个方向旋转输入面，也可将多台动能传递器首尾级联扩展更多输出面。"
+        },
+        {
+          "type": "paragraph",
+          "text": "设备将输入面的动能（KU）无损传递至各输出面。当多个输出面同时连接动能接收设备（如§<link;mhera:kinetic_generator#overview;动能发电机>或其他扩展模组的动能转换设备）时，每刻按活跃输出面平均分配，且每个面不超过对应接受方块的当前上限；某个面触及上限后的余量会继续平均分配给其余未满输出面。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值与规则"
+          ],
+          "rows": [
+            [
+              "能耗与损耗",
+              "0 FE/t，无损传递（100% 保留 KU）"
+            ],
+            [
+              "输入面",
+              "正面（铜色标识面），可用扳手六向旋转"
+            ],
+            [
+              "输出面",
+              "其余 5 个青色标识面，支持级联分路"
+            ],
+            [
+              "多输出面分配",
+              "按活跃输出面平均分配，且不超过对应动能接受方块上限"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crafting_and_use",
+      "title": "合成配方",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "mhera:kinetic_transmitter",
+          "title": "合成配方"
+        }
+      ]
+    }
+  ]
+}

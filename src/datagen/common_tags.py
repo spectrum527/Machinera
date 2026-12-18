@@ -255,7 +255,7 @@ _RELOCATION_NOT_SUPPORTED_BLOCKS = (
     "stirling_generator", "electrolyzer", "fluid_heat_generator", "rt_heat_generator",
     "fermenter", "steam_generator", "condenser", "steam_kinetic_generator", "kinetic_generator",
     "electric_kinetic_generator", "manual_kinetic_generator", "stirling_kinetic_generator",
-    "wind_kinetic_generator", "water_kinetic_generator", "semifluid_generator", "steam_repressurizer",
+    "wind_kinetic_generator", "water_kinetic_generator", "kinetic_transmitter", "semifluid_generator", "steam_repressurizer",
     "classic_electrolyzer", "mass_fabricator", "classic_mass_fabricator", "matter_generator",
     "uu_scanner", "pattern_storage", "replicator", "solid_canner", "solar_distiller",
     "liquid_heat_exchanger", "weighted_fluid_distributor", "tank", "coke_kiln",

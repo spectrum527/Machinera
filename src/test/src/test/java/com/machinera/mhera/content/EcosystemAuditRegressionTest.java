@@ -1023,6 +1023,68 @@ class EcosystemAuditRegressionTest {
         }
     }
 
+    @Test
+    void kineticTransmitterShipsAcrossAllFiveTargets() throws IOException {
+        assertEquals(CreativeCategory.POWER, CreativeCategory.forItem("kinetic_transmitter"));
+        for (String target : requiredProperty("mhera.targets").split(",")) {
+            boolean forge = target.equals("1.19.2") || target.equals("1.20.1");
+            boolean modern = target.startsWith("26.");
+            String recipes = forge ? "data/mhera/recipes/" : "data/mhera/recipe/";
+            String loot =
+                    forge ? "data/mhera/loot_tables/blocks/" : "data/mhera/loot_table/blocks/";
+            String pickaxeTag =
+                    "data/minecraft/tags/"
+                            + (forge ? "blocks" : "block")
+                            + "/mineable/pickaxe.json";
+            try (var jar = new JarFile(requiredProperty("mhera.target." + target + ".jar"))) {
+                assertNotNull(
+                        jar.getJarEntry("com/machinera/mhera/content/KineticTransmitter.class"),
+                        target);
+                String recipe = readEntry(jar, recipes + "kinetic_transmitter.json");
+                assertTrue(recipe.contains("\"mhera:kinetic_transmitter\""), target);
+                assertTrue(recipe.contains("mhera:iron_shaft"), target);
+                assertTrue(recipe.contains("mhera:machine"), target);
+                assertTrue(
+                        readEntry(jar, loot + "kinetic_transmitter.json")
+                                .contains("\"mhera:kinetic_transmitter\""),
+                        target);
+                assertTrue(
+                        readEntry(jar, pickaxeTag).contains("\"mhera:kinetic_transmitter\""),
+                        target);
+                String relocTag =
+                        forge
+                                ? "data/forge/tags/blocks/relocation_not_supported.json"
+                                : "data/c/tags/block/relocation_not_supported.json";
+                assertTrue(
+                        readEntry(jar, relocTag).contains("\"mhera:kinetic_transmitter\""), target);
+                String blockstate =
+                        readEntry(jar, "assets/mhera/blockstates/kinetic_transmitter.json");
+                for (String dir : List.of("north", "south", "east", "west", "up", "down")) {
+                    assertTrue(blockstate.contains("\"facing=" + dir + ",active=false\""), target);
+                    assertTrue(blockstate.contains("\"facing=" + dir + ",active=true\""), target);
+                }
+                assertNotNull(
+                        jar.getJarEntry("assets/mhera/models/item/kinetic_transmitter.json"),
+                        target);
+                if (modern) {
+                    assertNotNull(
+                            jar.getJarEntry("assets/mhera/items/kinetic_transmitter.json"), target);
+                }
+                for (String lang : List.of("en_us", "zh_cn")) {
+                    String labels = readEntry(jar, "assets/mhera/lang/" + lang + ".json");
+                    assertTrue(labels.contains("\"block.mhera.kinetic_transmitter\""), target);
+                    assertTrue(labels.contains("\"item.mhera.kinetic_transmitter\""), target);
+                    assertNotNull(
+                            jar.getJarEntry(
+                                    "assets/mhera/era_wiki/entries/"
+                                            + lang
+                                            + "/kinetic_transmitter.json"),
+                            target + " " + lang);
+                }
+            }
+        }
+    }
+
     private static String readEntry(JarFile jar, String path) throws IOException {
         var entry = jar.getJarEntry(path);
         assertNotNull(entry, "Missing JAR entry " + path);
