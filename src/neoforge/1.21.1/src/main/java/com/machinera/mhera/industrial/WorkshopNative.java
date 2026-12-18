@@ -136,7 +136,8 @@ final class WorkshopNative {
                             Capabilities.ItemHandler.BLOCK,
                             WorkshopPlatform.type(),
                             (node, side) ->
-                                    MachineAccess.connects(node, side)
+                                    node.exposesMachineAccess()
+                                                    && MachineAccess.connects(node, side)
                                             ? MachinePorts.item(
                                                     node,
                                                     side,

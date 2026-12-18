@@ -18,6 +18,8 @@ class RetryGradleTest(unittest.TestCase):
             "java.net.SocketTimeoutException: Read timed out",
             "javax.net.ssl.SSLHandshakeException: Remote host terminated the handshake",
             "java.net.SocketException: Connection reset",
+            "Execution failed for task ':spotlessJava'.\n"
+            "> You need to add a repository containing the '[com.google.googlejavaformat:google-java-format:1.28.0]' artifact in 'build.gradle'.",
         ]
         for sample in samples:
             with self.subTest(sample=sample):

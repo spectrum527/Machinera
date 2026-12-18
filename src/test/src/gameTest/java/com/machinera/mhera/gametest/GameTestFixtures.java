@@ -60,7 +60,7 @@ public final class GameTestFixtures {
      * Exercises native component matching, output limits, overlapping ingredients and one addon
      * upgrade.
      */
-    @GameTest(template = "smoke", required = true, timeoutTicks = 40)
+    @GameTest(template = "smoke", required = true, timeoutTicks = 200)
     public static void chemicalPoolBatch(GameTestHelper helper) {
         ChemicalReactionRecipes.registerAddon(
                 new ChemicalReactionRecipe(
@@ -85,8 +85,9 @@ public final class GameTestFixtures {
                 BuiltInRegistries.BLOCK
                         .getOptional(ResourceLocation.parse("mhera:chemical_reaction_pool"))
                         .orElseThrow());
-        var pool = (ChemicalPoolNode) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
-        var player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        var level = helper.getLevel();
+        var pool = (ChemicalPoolNode) level.getBlockEntity(helper.absolutePos(pos));
+        var player = FakePlayerFactory.getMinecraft(level);
         var menu = pool.createMenu(1, player.getInventory(), player);
         var upgrade = new ItemStack(Items.STICK);
         helper.assertTrue(menu.getSlot(17).mayPlace(upgrade), "addon upgrade was rejected");
@@ -99,33 +100,43 @@ public final class GameTestFixtures {
         menu.getSlot(8).set(new ItemStack(Items.STONE, 64));
         menu.getSlot(9).set(new ItemStack(Items.STONE, 64));
         pool.receive(100);
-        helper.runAfterDelay(
-                4,
-                () -> {
-                    helper.assertTrue(
-                            pool.bufferedEu().stored() == 100
-                                    && menu.getSlot(0).hasItem()
-                                    && menu.getSlot(1).hasItem()
-                                    && !menu.getSlot(6).hasItem(),
-                            "blocked output consumed input or power");
-                    menu.getSlot(8).set(ItemStack.EMPTY);
-                });
-        helper.runAfterDelay(
-                10,
-                () -> {
-                    helper.assertTrue(
-                            !menu.getSlot(0).hasItem() && !menu.getSlot(1).hasItem(),
-                            "overlapping inputs did not match");
-                    helper.assertTrue(
-                            menu.getSlot(6).getItem().getCount() == 16
-                                    && menu.getSlot(8).getItem().getCount() == 15
-                                    && menu.getSlot(7).getItem().getCount() == 1,
-                            "incorrect native stack split or component merge");
-                    helper.assertTrue(
-                            pool.bufferedEu().stored() == 93
-                                    && pool.bufferedEu().capacity() == 64100,
-                            "addon upgrade was not applied exactly once");
-                    helper.succeed();
-                });
+        // GameTestServer ticks without sleeping while entity chunk loading completes
+        // asynchronously;
+        // wait until BlockEntity ticking is live before timing the blocked and unblocked phases.
+        helper.startSequence()
+                .thenWaitUntil(
+                        () ->
+                                helper.assertTrue(
+                                        pool.ranThisTick(level),
+                                        "pool chunk did not start ticking"))
+                .thenExecuteAfter(
+                        4,
+                        () -> {
+                            helper.assertTrue(
+                                    pool.ranThisTick(level)
+                                            && pool.bufferedEu().stored() == 100
+                                            && menu.getSlot(0).hasItem()
+                                            && menu.getSlot(1).hasItem()
+                                            && !menu.getSlot(6).hasItem(),
+                                    "blocked output consumed input or power");
+                            menu.getSlot(8).set(ItemStack.EMPTY);
+                        })
+                .thenExecuteAfter(
+                        6,
+                        () -> {
+                            helper.assertTrue(
+                                    !menu.getSlot(0).hasItem() && !menu.getSlot(1).hasItem(),
+                                    "overlapping inputs did not match");
+                            helper.assertTrue(
+                                    menu.getSlot(6).getItem().getCount() == 16
+                                            && menu.getSlot(8).getItem().getCount() == 15
+                                            && menu.getSlot(7).getItem().getCount() == 1,
+                                    "incorrect native stack split or component merge");
+                            helper.assertTrue(
+                                    pool.bufferedEu().stored() == 93
+                                            && pool.bufferedEu().capacity() == 64100,
+                                    "addon upgrade was not applied exactly once");
+                        })
+                .thenSucceed();
     }
 }

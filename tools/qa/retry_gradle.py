@@ -34,6 +34,13 @@ TRANSIENT_PATTERNS: tuple[re.Pattern[str], ...] = (
         r"Failed to download[^\n]*(?:429|5\d\d|timed out|Connection reset)",
         re.IGNORECASE,
     ),
+    # Spotless wraps upstream Maven Central resolution errors on cold caches into
+    # a generic missing-repository message without printing the underlying HTTP error.
+    re.compile(
+        r"You need to add a repository containing the "
+        r"'\[com\.google\.googlejavaformat:google-java-format:[^\]]+\]' artifact",
+        re.IGNORECASE,
+    ),
 )
 
 

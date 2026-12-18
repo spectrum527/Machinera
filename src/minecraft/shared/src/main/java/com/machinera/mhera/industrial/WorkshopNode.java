@@ -1128,6 +1128,11 @@ public final class WorkshopNode extends WorkshopSaveBase
     }
 
     @Override
+    public boolean exposesMachineAccess() {
+        return kind != WorkshopKind.KINETIC_TRANSMITTER;
+    }
+
+    @Override
     public BlockEntity accessController() {
         return kind.kilnPort() && getLevel() instanceof ServerLevel level
                 ? WorkshopCokeKiln.controllerForPort(this, level)
