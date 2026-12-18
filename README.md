@@ -4,10 +4,10 @@
 
 ![机电纪元 (Machinera) 项目封面](assets/brand/cover.jpg)
 
-> `main` 维护 4.x，[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 保留 3.9.9。升级 3.2.5 或 3.9.9 世界时，先退出游戏或停服，复制世界并保留原档。仅在相同 Minecraft 和加载器版本的副本上，把已安装的纪元模组一起换成 4.x。首次打开世界时，机电纪元会[自动备份并迁移](tools/migration/README.md)，失败时阻止加载。请保留原版模组和配置，4.x 世界无法降级。
+> `main` 分支维护 4.x，[Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) 分支保留 3.9.9。升级 3.2.5 或 3.9.9 存档前，请先退出游戏或停服并复制存档备份，仅在相同 Minecraft 与加载器版本的副本上将已安装的纪元模组一并替换为 4.x。首次打开存档时，机电纪元会[自动备份并迁移](tools/migration/README.md)，迁移失败将阻止加载。请保留原有的 3.x 模组文件与配置备份，4.x 存档无法降级。
 > [4.0.0 变更与升级说明](docs/4.0.0.md)
 
-**机电纪元 (Machinera / `mhera`)** 是 **纪元（Era）科技模组生态** 的核心工业模组，受 IC2 启发而制作，融合了大量自创机制与体系化科技玩法，涵盖 FE 电网、加工机器、管道物流与核工业体系。
+机电纪元（Machinera，Mod ID：`mhera`）是纪元（Era）科技模组生态的核心工业模组，受 IndustrialCraft² 启发并加入多项原创机制，包含 FE 电网与矿物化工机器，并提供物品和流体管道及核反应堆。
 
 ## 游戏画廊
 
@@ -32,9 +32,9 @@
 
 ## 下载与安装
 
-以下是 4.1.0 本地构建的文件名。按 Minecraft 版本选择下表中的一个 JAR，放入对应实例的 `mods/` 目录。联机时客户端和专服安装同一份文件。
+按 Minecraft 版本选择对应的 `4.1.0` 构建包，放入游戏实例的 `mods/` 目录。多人联机时，客户端与专服需安装同一份 JAR。
 
-| Minecraft | 加载器 | Java | 下载 |
+| Minecraft | 加载器 | Java | 构建产物 |
 | --- | --- | ---: | --- |
 | 1.19.2 | Forge 43.5.0 | 17 | `mhera-forge-1.19.2-4.1.0.jar` |
 | 1.20.1 | Forge 47.4.28 | 17 | `mhera-forge-1.20.1-4.1.0.jar` |
@@ -42,55 +42,47 @@
 | 26.1.2 | NeoForge 26.1.2.128 | 25 | `mhera-neoforge-26.1.2-4.1.0.jar` |
 | 26.2 | NeoForge 26.2.0.95 | 25 | `mhera-neoforge-26.2-4.1.0.jar` |
 
-游玩的整体思路从寻找橡胶树、搭建第一台火力发电机与基础机器开始。详细起步路线、接线示例与进阶产线请参阅 [玩家指南与入门教程](docs/first-playable.md)；搭配同生态的 **百科纪元 (Wikiera)** 还可在游戏内直接浏览全套图文词条与合成配方。
-
-铅酸电池可储存 800 万 FE，电能等级与能量水晶相同。磷酸铁锂电池和三元锂电池分别可储存 8,000 万和 1.6 亿 FE，电能等级与兰波顿水晶相同。用两种锂电池各两枚升级超高压储电箱，可制成特高压储电箱，再加工成特高压充电座。两台设备的容量均为 6.4 亿 FE，电网输入和输出上限均为 32,768 FE/t。与三元锂电池直接充放电时，速率最高可达 131,072 FE/t。设备存电充足时，约 61 秒可充满一枚空电池。
-
-同口径的物品管或流体管可以混用不同材质。普通管面可收货、送货，主动取货需装抽吸嘴。注入嘴仅将所在面设为单向输出。物品可用染色管、限制管、红石分流管和管道分拣器控制去向。详见[管道运输规则](spec/logistics/routing.md)。
-
-打开机器界面，可从面板外侧的齿轮按钮分别设置六面的自动化权限。漏斗和管道可以给机器供料、装入合适的电池，并从产物格或已加工完成的工作格收货。详见 [管嘴合成与面权限](spec/logistics/nozzles-and-side-access.md)。
-
-The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息提示模组会显示机器的实际电量和储罐液量；Curios 提供背饰栏，安装后可把电池背包或电动喷气背包装在背饰位，并站上对应等级的充电座为其充电。详见 [联动与实测](spec/platform/optional-integrations.md)。
+起步流程、接线示例与产线说明见 [玩家指南与入门教程](docs/first-playable.md)。同时安装百科纪元（Wikiera）可在游戏内查阅图文词条与机器配方。模组可选兼容 JEI 与 EMI 配方查询、Jade / WTHIT / The One Probe 信息提示以及 Curios 饰品栏，详见 [可选联动说明](spec/platform/optional-integrations.md)。
 
 ## 纪元（Era）模组生态
 
-机电纪元 (`mhera`) 作为底层能源与工业核心，可与以下附属模组联动游玩：
+机电纪元（`mhera`）为以下同生态模组提供电力与工业支持。
 
 | 附属模组 | 玩法方向与联动 | 当前进度 |
 | --- | --- | --- |
-| [经贸纪元 (Monetera)](https://github.com/Alexme9125/Monetera) | 自创的经营策略玩法，包括工业铸币、商业银行与动态经济 | 基本可玩 |
-| [物流纪元 (Transitera)](https://github.com/spectrum527/Transitera) | 自创的实体物流玩法，包括自动运输船与电动货运无人机 | 基本可玩 |
-| 农厨纪元 | 中央厨房流水线预制菜玩法，与农夫乐事联动 | 正在开发 |
-| [环保纪元 (Ecolera)](https://github.com/Alexme9125/Ecolera) | 承接经典工业 2 高级太阳能附属的玩法，并加入自创的高级清洁能源玩法 | 正常维护 |
+| [经贸纪元 (Monetera)](https://github.com/Alexme9125/Monetera) | 工业铸币、商业银行、村庄贸易与动态经济 | 基本可玩 |
+| [物流纪元 (Transitera)](https://github.com/spectrum527/Transitera) | 电动智能运输船、货运无人机与远程站点调度 | 基本可玩 |
+| [农厨纪元 (Cultivera)](https://github.com/spectrum527/Cultivera) | 作物培育、自动化烹饪与酿造产线，可选联动农夫乐事 | 正在开发 |
+| [环保纪元 (Ecolera)](https://github.com/Alexme9125/Ecolera) | 高阶光伏、风力与水力发电、3×3×3 多方块机器、清洁燃气与热核聚变 | 正常维护 |
 | 动力纪元 | 与机械动力（Create）联动 | 已出计划 |
-| [冒险纪元 (Advera)](https://github.com/spectrum527/Advera) | 与各大冒险模组联动，让工业参与冒险模组的发展过程 | 基本可玩 |
-| [计算纪元 (Computera)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | 可编程计算机集群、终端脚本自动化与网络物流（当前仅支持 NeoForge 26.1.2） | 基本可玩 |
-| [百科纪元 (Wikiera)](https://github.com/spectrum527/Wikiera) | 为机电纪元及所有现有附属模组提供游戏内百科全书 | 正常维护 |
+| [冒险纪元 (Advera)](https://github.com/spectrum527/Advera) | 怪物魔力流体转化、装备模具复刻与冒险模组可选联动 | 基本可玩 |
+| [计算纪元 (Computera)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | 可编程计算机集群、终端脚本与容器网络物流（当前支持 NeoForge 26.1.2） | 基本可玩 |
+| [百科纪元 (Wikiera)](https://github.com/spectrum527/Wikiera) | 纪元生态通用的游戏内交互式百科手册 | 正常维护 |
 
-**注：**“基本可玩”的进度落后于“正常维护”，意味着数值平衡或部分机制尚不完善，游玩时可能遇到流程不够流畅等问题。上述分布于 `spectrum527`、`Alexme9125` 与 `MongolslingoNavy` 账号下的纪元生态仓库均由同一作者与维护团队（Alex9125 / Era Ecosystem）统一维护。
+“基本可玩”早于“正常维护”阶段，部分数值平衡或机制仍在调整。纪元生态各仓库分布在 `spectrum527`、`Alexme9125` 与 `MongolslingoNavy` 三个 GitHub 账号下，均由同一维护团队（Alex9125 / Era Ecosystem）开发维护。
 
 ## 开源协议与声明
 
-本项目由社区独立创作与维护，**与 IndustrialCraft² 原作权利方无商业或官方隶属关系**。
+本项目由社区独立开发维护，与 IndustrialCraft² 原作权利方无商业或官方隶属关系。
 
-- **源代码**：采用 **LGPL-3.0-only** 开源（[LICENSE](LICENSE) · [COPYING](COPYING)）。
-- **原创游戏美术与资源**：采用 **CC BY-SA 4.0**（[LICENSE-ASSETS](LICENSE-ASSETS) · [逐项素材来源](assets/SOURCES.md)）。
-- **项目图标与封面**：仅供标识本项目使用（[品牌标识条款](docs/branding.md)）。
-- **权利与署名声明**：详见随发行包分发的 [NOTICE.md](NOTICE.md)。
+- 源代码采用 LGPL-3.0-only 许可（[LICENSE](LICENSE) · [COPYING](COPYING)）。
+- 原创游戏美术与资源采用 CC BY-SA 4.0 许可（[LICENSE-ASSETS](LICENSE-ASSETS) · [素材来源清单](assets/SOURCES.md)）。
+- 项目图标与封面仅供标识本项目使用（[品牌标识条款](docs/branding.md)）。
+- 权利与署名说明见随发行包分发的 [NOTICE.md](NOTICE.md)。
 
 ## 参与开发与源码构建
 
-维护团队承诺项目保持**开源、非营利**，官方构建免费下载。欢迎提交 PR，也欢迎就玩法开发、多版本维护、原创美术、文档或测试申请共创。报告问题时请附上 Minecraft 和加载器版本、复现步骤及实际结果。
+本项目保持开源与非营利，构建包免费提供下载。欢迎提交 Pull Request，或参与玩法开发与多版本维护，也欢迎协助美术绘制和文档测试。反馈问题时请附上 Minecraft 与加载器版本、复现步骤和实际结果。
 
-[提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 PR](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+[提交问题](https://github.com/spectrum527/Machinera/issues/new/choose) · [提交 Pull Request](https://github.com/spectrum527/Machinera/compare) · [申请共创](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
 
-五个平台（Forge 1.19.2、Forge 1.20.1、NeoForge 1.21.1、NeoForge 26.1.2、NeoForge 26.2）均在同一 `main` 分支的单一 Gradle 工程下统一维护。在仓库根目录运行以下命令（Windows 使用 `gradlew.bat`）：
+Forge（1.19.2、1.20.1）与 NeoForge（1.21.1、26.1.2 与 26.2）五个目标平台均在 `main` 分支的同一 Gradle 工程中维护。可在仓库根目录运行以下命令构建（Windows 使用 `gradlew.bat`）。
 
 ```sh
-# 格式化与静态门禁检查 + 单元测试
+# 代码格式化、静态门禁检查与单元测试
 ./gradlew spotlessApply check
 
-# 统一构建全部五端发行包（NeoForge 三端 + Forge 1.19.2 / 1.20.1 SRG 重混淆）
+# 构建全部五端发行包（含 Forge 1.19.2 / 1.20.1 重混淆产物）
 ./gradlew build :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar
 
 # 按需单独构建 NeoForge 三端或 Forge 两端
@@ -99,4 +91,5 @@ The One Probe、JEI / EMI、Jade / WTHIT 和 Curios 均可按需安装。信息�
 ```
 
 ## 鸣谢与友情链接
-本项目获得来自LINUX.DO的社区支持：[LINUX.DO](https://linux.do)
+
+本项目获得 LINUX.DO 社区支持：[LINUX.DO](https://linux.do)
