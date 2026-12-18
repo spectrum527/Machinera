@@ -19,6 +19,7 @@ final class WorkshopAutomation {
                     INDUCTION,
                     ALLOY_FURNACE,
                     RECYCLER,
+                    FLUID_RECYCLER,
                     BLOCK_CUTTER,
                     CANNER,
                     CLASSIC_CANNER,
@@ -94,9 +95,11 @@ final class WorkshopAutomation {
         }
         long tick = level.getGameTime();
         boolean washer = node.kind == WorkshopKind.ORE_WASHER;
+        boolean fluidRecycler = node.kind == WorkshopKind.FLUID_RECYCLER;
         boolean electrolyzer = node.kind == WorkshopKind.ELECTROLYZER;
         int inputs = electrolyzer ? 4 : node.kind.inputs(node.mode) + (washer ? 1 : 0);
-        int outputs = electrolyzer ? 4 : node.kind.outputSlots() + (washer ? 1 : 0);
+        int outputs =
+                electrolyzer ? 4 : node.kind.outputSlots() + (washer || fluidRecycler ? 1 : 0);
         int inputLane = inputs == 0 ? -1 : Math.floorMod(tick, inputs);
         int outputLane = outputs == 0 ? -1 : Math.floorMod(tick, outputs);
         int feed =
@@ -110,7 +113,9 @@ final class WorkshopAutomation {
                         ? -1
                         : washer && outputLane == outputs - 1
                                 ? WorkshopInventory.WASHER_CONTAINER_RETURN_SLOT
-                                : WorkshopInventory.OUTPUT_START + outputLane;
+                                : fluidRecycler && outputLane == outputs - 1
+                                        ? WorkshopInventory.RETURN_SLOT
+                                        : WorkshopInventory.OUTPUT_START + outputLane;
         MachineAutomation.transfer(
                 level,
                 node.getBlockPos(),

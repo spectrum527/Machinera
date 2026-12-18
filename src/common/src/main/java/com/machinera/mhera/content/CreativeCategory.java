@@ -17,7 +17,7 @@ public enum CreativeCategory {
             advanced_ejector_upgrade advanced_miner advanced_pulling_upgrade batch_crafter blast_furnace
             block_cutter classic_canner classic_mass_fabricator coke_kiln coke_kiln_grate
             coke_kiln_hatch ejector_upgrade electrolyzer energy_storage_upgrade fermenter
-            fluid_ejector_upgrade fluid_pulling_upgrade fluid_spreader fluid_tank_expansion_upgrade
+            fluid_ejector_upgrade fluid_pulling_upgrade fluid_recycler fluid_spreader fluid_tank_expansion_upgrade
             item_tray_upgrade magnetic_stirring_upgrade mass_fabricator matter_generator miner
             overclocker_upgrade pattern_storage pulling_upgrade rapid_reaction_upgrade recycler
             redstone_inverter_upgrade remote_interface_upgrade replicator solar_distiller

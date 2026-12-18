@@ -16,10 +16,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * {@code compressor}, {@code metal_former_rolling}, {@code metal_former_extruding}, {@code
  * metal_former_cutting}, {@code ore_washer}, {@code centrifuge}, {@code blast_furnace}, {@code
  * alloy_furnace}, {@code block_cutter}, {@code canner_bottle}, {@code canner_enrich}, {@code
- * coke_kiln}, {@code recycler}, {@code electrolyzer}, {@code fermenter}, {@code mass_fabricator},
- * {@code uu_assembly}, {@code chemical_reaction_pool}, {@code heated_chemical_reaction_pool},
- * {@code semifluid_generator}, {@code fluid_heat_generator}) as well as {@code smelting} for
- * vanilla furnace categories.
+ * coke_kiln}, {@code recycler}, {@code fluid_recycler}, {@code electrolyzer}, {@code fermenter},
+ * {@code mass_fabricator}, {@code uu_assembly}, {@code chemical_reaction_pool}, {@code
+ * heated_chemical_reaction_pool}, {@code semifluid_generator}, {@code fluid_heat_generator}) as
+ * well as {@code smelting} for vanilla furnace categories.
  */
 public final class MheraRecipeViewerApi {
     private static final ConcurrentHashMap<String, CopyOnWriteArrayList<String>> CATALYSTS =

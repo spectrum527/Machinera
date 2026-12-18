@@ -114,6 +114,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
         if (node.kind == WorkshopKind.FLUID_SPREADER && slot == 0) {
             return acceptsSpreaderFluid(stack);
         }
+        if (node.kind == WorkshopKind.FLUID_RECYCLER && slot == 0) {
+            return acceptsFluidRecyclerContainer(stack);
+        }
         if (node.kind == WorkshopKind.ELECTROLYZER) {
             return acceptsElectrolyzerInput(slot, stack);
         }
@@ -209,6 +212,11 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                                 fluid, tag -> WorkshopPlatform.fluidTagged(fluid, tag)));
     }
 
+    static boolean acceptsFluidRecyclerContainer(ItemStack stack) {
+        return WorkshopCells.canDrain(
+                stack, WorkshopKind.FLUID_RECYCLER.inputVolume(), WorkshopPlatform::fluidExists);
+    }
+
     static boolean acceptsElectrolyzerInput(int slot, ItemStack stack) {
         if (slot == 0) {
             return WorkshopCells.canDrain(
@@ -250,7 +258,7 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                         ? IntStream.of(
                                 OUTPUT_START, OUTPUT_START + 1, OUTPUT_START + 2, OUTPUT_START + 3)
                         : IntStream.range(OUTPUT_START, OUTPUT_START + node.kind.outputSlots());
-        if (node.kind == WorkshopKind.BLAST_FURNACE) {
+        if (node.kind == WorkshopKind.BLAST_FURNACE || node.kind == WorkshopKind.FLUID_RECYCLER) {
             output = IntStream.concat(output, IntStream.of(RETURN_SLOT));
         } else if (node.kind == WorkshopKind.ORE_WASHER) {
             output = IntStream.concat(output, IntStream.of(WASHER_CONTAINER_RETURN_SLOT));
@@ -306,7 +314,9 @@ final class WorkshopInventory extends SimpleContainer implements ProcessingSlots
                 || (node.kind == WorkshopKind.ELECTROLYZER
                         && slot >= OUTPUT_START
                         && slot < OUTPUT_START + 4)
-                || (node.kind == WorkshopKind.BLAST_FURNACE && slot == RETURN_SLOT)
+                || ((node.kind == WorkshopKind.BLAST_FURNACE
+                                || node.kind == WorkshopKind.FLUID_RECYCLER)
+                        && slot == RETURN_SLOT)
                 || (node.kind == WorkshopKind.ORE_WASHER && slot == WASHER_CONTAINER_RETURN_SLOT)
                 || (slot == POWER_ITEM_SLOT
                         && node.kind.chargesItem()

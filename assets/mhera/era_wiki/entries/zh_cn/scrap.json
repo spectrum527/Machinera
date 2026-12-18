@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>。9 份废料可以合成 1 个§<item;mhera:scrap_box>，既可放入UU物质生成机的左侧槽位作增幅材料，也可手持右击或用发射器打开，随机获得原矿和矿粉，或食物、橡胶与钻石等物品。"
+          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>；也可通过§<link;mhera:fluid_recycler#overview;流体回收机>每销毁 100,000 mB 任意流体稳定产出 1 份废料。9 份废料可以合成 1 个§<item;mhera:scrap_box>，既可放入UU物质生成机的左侧槽位作增幅材料，也可手持右击或用发射器打开，随机获得原矿和矿粉，或食物、橡胶与钻石等物品。"
         },
         {
           "type": "table",

@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "assets/mhera"
 PANELS = (
-    "metal_former", "fermenter", "blast_furnace", "replicator", "solar_distiller", "coke_kiln",
+    "metal_former", "fermenter", "blast_furnace", "fluid_recycler", "replicator", "solar_distiller", "coke_kiln",
     "classic_electrolyzer", "steam_generator", "liquid_heat_exchanger", "magnetizer",
     "steam_kinetic_generator", "wind_kinetic_generator", "water_kinetic_generator",
     "manual_kinetic_generator", "electric_kinetic_generator", "stirling_kinetic_generator", "kinetic_generator",

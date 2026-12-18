@@ -5,6 +5,7 @@ import com.machinera.mhera.content.ChemicalReactionRecipes;
 import com.machinera.mhera.content.FluidFuelRegistry;
 import com.machinera.mhera.content.FluidFuelRegistry.FluidHeatFuel;
 import com.machinera.mhera.content.FluidFuelRegistry.SemifluidFuel;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.ProcessingMachine;
 import com.machinera.mhera.content.ThermalProcessRegistry;
 import com.machinera.mhera.content.ThermalProcessRegistry.ClassicElectrolyzerRecipe;
@@ -195,6 +196,22 @@ public final class MheraRecipeProvider implements EraRecipeProvider {
             if (recipe.outputId().equalsIgnoreCase(norm)) {
                 results.add(toUuAssemblyRecipe(recipe));
             }
+        }
+
+        // 10. Fluid Recycler
+        if (FluidRecyclerLogic.OUTPUT_ITEM_ID.equalsIgnoreCase(norm)) {
+            results.add(
+                    new WikiMachineRecipe(
+                            "mhera:fluid_recycler",
+                            "",
+                            List.of(),
+                            List.of(WikiItemStack.of(FluidRecyclerLogic.OUTPUT_ITEM_ID, 1)),
+                            FluidRecyclerLogic.BASE_ENERGY_PER_TICK,
+                            FluidRecyclerLogic.BASE_CYCLE_TICKS,
+                            FluidRecyclerLogic.FLUID_PER_SCRAP_MB + " mB Any Fluid",
+                            "",
+                            WikiBlock.ProgressStyle.ARROW,
+                            "FE"));
         }
 
         var probe = safeItemStack(norm);

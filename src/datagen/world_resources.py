@@ -475,6 +475,11 @@ def generate(repo, out, target, write):
         "M": "mhera:electric_motor", "H": "mhera:machine",
         "C": "mhera:circuit", "T": "mhera:fluid_cell",
     }, [], "mhera:fluid_spreader")
+    craft("fluid_recycler", ["PUP", "FRF", "PCP"], {
+        "P": "mhera:iron_plate", "U": "mhera:pump",
+        "F": "mhera:fluid_cell", "R": "mhera:recycler",
+        "C": "mhera:circuit",
+    }, [], "mhera:fluid_recycler")
 
 
 def iridium_chests(target, write):

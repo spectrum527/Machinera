@@ -106,6 +106,10 @@
       "facing": "horizontal",
       "active": true
     },
+    "fluid_recycler": {
+      "facing": "horizontal",
+      "active": true
+    },
     "block_cutter": {
       "facing": "horizontal",
       "active": true

@@ -1,6 +1,7 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.StirlingPhysics;
 import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
 import java.util.ArrayList;
@@ -107,6 +108,9 @@ abstract class WorkshopSaveBase extends BlockEntity {
             output.store("mhera_fuel_return", ItemStack.OPTIONAL_CODEC, node.completedFuel);
         output.putBoolean("mhera_coal_ash", node.solidProducesAsh);
         output.putInt("mhera_progress", node.progress);
+        if (node.kind == WorkshopKind.FLUID_RECYCLER && node.destroyedFluidMb > 0) {
+            output.putInt(FluidRecyclerLogic.NBT_DESTROYED_FLUID_MB, node.destroyedFluidMb);
+        }
         output.putInt("mhera_work_duration", node.cycleDuration);
         output.putInt("mhera_mode", node.mode);
         output.putInt("mhera_cycle_count", node.cycles);
@@ -156,6 +160,11 @@ abstract class WorkshopSaveBase extends BlockEntity {
             node.completedFuel = node.inventory.getItem(0).copy();
         node.solidProducesAsh = input.getBooleanOr("mhera_coal_ash", false);
         node.progress = Math.max(0, input.getIntOr("mhera_progress", 0));
+        node.destroyedFluidMb =
+                node.kind == WorkshopKind.FLUID_RECYCLER
+                        ? FluidRecyclerLogic.clampDestroyedFluidMb(
+                                input.getIntOr(FluidRecyclerLogic.NBT_DESTROYED_FLUID_MB, 0))
+                        : 0;
         node.mode = Math.floorMod(input.getIntOr("mhera_mode", 0), node.kind.modes());
         node.cycles = Math.max(0, input.getIntOr("mhera_cycle_count", 0));
         node.rotorWearTicks =

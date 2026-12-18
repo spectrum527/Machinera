@@ -174,6 +174,20 @@ final class WorkshopPanel {
                 }
             }
         }
+        if (menu.device().equals("fluid_recycler")) {
+            for (var meter : menu.layout().meters) {
+                if (meter.value() == Readout.INLET && meter.area().contains(x, y)) {
+                    if (button == 1 && shiftDown) {
+                        sendButton.accept(WorkshopMenu.BTN_FLUID_RECYCLER_TANK_DUMP);
+                        return true;
+                    }
+                    if (button == 0) {
+                        sendButton.accept(WorkshopMenu.BTN_FLUID_RECYCLER_TANK_INTERACT);
+                        return true;
+                    }
+                }
+            }
+        }
         return false;
     }
 
@@ -368,6 +382,9 @@ final class WorkshopPanel {
                 if (menu.device().equals("fluid_spreader") && meter.value() == Readout.INLET) {
                     return List.of(readout(menu, meter.value()), label("spreader_tank_hint"));
                 }
+                if (menu.device().equals("fluid_recycler") && meter.value() == Readout.INLET) {
+                    return List.of(readout(menu, meter.value()), label("fluid_recycler_tank_hint"));
+                }
                 if (meter.value() == Readout.ENERGY && menu.stirlingPendingTenths() > 0) {
                     return List.of(readout(menu, Readout.ENERGY), stirlingPending(menu));
                 }
@@ -446,7 +463,12 @@ final class WorkshopPanel {
             case PROGRESS ->
                     menu.fabricatesMatter()
                             ? label("matter_progress", matterPercent(menu.progress()))
-                            : label("progress", menu.progress(), menu.duration());
+                            : menu.device().equals("fluid_recycler")
+                                    ? label(
+                                            "fluid_recycler_progress",
+                                            menu.progress(),
+                                            menu.duration())
+                                    : label("progress", menu.progress(), menu.duration());
             case ENERGY ->
                     menu.fabricatesMatter()
                             ? label(

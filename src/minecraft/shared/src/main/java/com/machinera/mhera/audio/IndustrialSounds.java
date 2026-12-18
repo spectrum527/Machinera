@@ -109,7 +109,7 @@ public final class IndustrialSounds {
             case "mass_fabricator", "classic_mass_fabricator", "matter_generator" ->
                     "machine.fabricator.loop";
             case "miner", "advanced_miner" -> "machine.miner.operate";
-            case "recycler" -> "machine.recycler.operate";
+            case "recycler", "fluid_recycler" -> "machine.recycler.operate";
             case "pump" -> "machine.pump.operate";
             case "terraformer" -> "machine.terraformer.loop";
             default -> null;

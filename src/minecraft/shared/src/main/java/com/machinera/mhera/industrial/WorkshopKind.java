@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.content.ElectricHeaterPhysics;
 import com.machinera.mhera.content.FluidFuelRegistry;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 
 enum WorkshopKind {
@@ -11,6 +12,12 @@ enum WorkshopKind {
     BLAST_FURNACE("blast_furnace", 4000, 0, 0, 0),
     INDUCTION("induction_furnace", 200, 64, 40000, 2),
     RECYCLER("recycler", 45, 4, 720, 1),
+    FLUID_RECYCLER(
+            "fluid_recycler",
+            FluidRecyclerLogic.BASE_CYCLE_TICKS,
+            FluidRecyclerLogic.BASE_ENERGY_PER_TICK,
+            FluidRecyclerLogic.BASE_ENERGY_CAPACITY,
+            FluidRecyclerLogic.BASE_ENERGY_TIER),
     BLOCK_CUTTER("block_cutter", 500, 128, 128000, 2),
     CANNER("canner", 100, 4, 6400, 1),
     SOLID_CANNER("solid_canner", 100, 4, 6400, 1),
@@ -225,6 +232,7 @@ enum WorkshopKind {
                     INDUCTION,
                     ALLOY_FURNACE,
                     RECYCLER,
+                    FLUID_RECYCLER,
                     BLOCK_CUTTER,
                     CANNER,
                     SOLID_CANNER,
@@ -312,6 +320,7 @@ enum WorkshopKind {
             case FLUID_REGULATOR, FLUID_DISTRIBUTOR, WEIGHTED_DISTRIBUTOR -> 1000;
             case FERMENTER, HEAT_EXCHANGER -> 2000;
             case REPLICATOR -> 16000;
+            case FLUID_RECYCLER -> FluidRecyclerLogic.TANK_CAPACITY_MB;
             case SEMIFLUID, FLUID_HEAT -> FluidFuelRegistry.FUEL_TANK_MB;
             case STEAM_BOILER,
                     STEAM_REPRESSURIZER,

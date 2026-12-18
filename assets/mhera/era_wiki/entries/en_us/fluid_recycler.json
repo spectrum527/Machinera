@@ -1,0 +1,86 @@
+{
+  "id": "fluid_recycler",
+  "category": "ore_material_machines",
+  "order": 165,
+  "title": "Fluid Recycler",
+  "summary": "Fluid disposal machine that matches Recycler power draw (4 FE/t), destroys any fluid at 1,000 mB/t, and outputs 1 Scrap per 100,000 mB destroyed.",
+  "icon": "mhera:fluid_recycler",
+  "tags": [
+    "fluid recycler",
+    "recycler",
+    "scrap",
+    "fluid"
+  ],
+  "item_bindings": [
+    "mhera:fluid_recycler"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;mhera:fluid_recycler> is the fluid counterpart to the §<link;mhera:recycler#overview;Recycler>. It accepts any registered fluid through pipes, fluid-pulling upgrades, world bucket clicks, or its container drain slot, destroys fluid at 1,000 mB/t (1 B/t) while drawing 4 FE/t, and outputs 1 §<item;mhera:scrap> for every 100,000 mB (100 B) actually destroyed."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Power input",
+              "FE (4,096 FE/t base input limit)"
+            ],
+            [
+              "Base consumption",
+              "4 FE/t"
+            ],
+            [
+              "Internal buffer",
+              "720 FE"
+            ],
+            [
+              "Internal tank",
+              "32,000 mB (intake-only, any registered fluid)"
+            ],
+            [
+              "Base destruction rate",
+              "1,000 mB/t (1 B/t)"
+            ],
+            [
+              "Scrap threshold",
+              "100,000 mB (100 B) actually destroyed → 1 Scrap (400 FE base)"
+            ],
+            [
+              "Inventory slots",
+              "1 fluid container drain, 1 empty container return, 1 output, 1 discharge, 4 upgrade"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:fluid_recycler",
+          "title": "Fluid Recycler recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Fluid handling and upgrades",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Destruction progress carries across different fluid types and world reloads. When the tank drains to 0 mB, a different fluid can immediately enter without losing accumulated progress.",
+            "If the tank holds less than one tick's destruction rate or power runs low, the machine consumes only the available fluid and proportional FE (minimum 1 FE per active tick) and credits only the millibuckets actually destroyed.",
+            "When the §<item;mhera:scrap> output slot is full, the machine pauses cleanly without wasting fluid or power. Shift+Right-Clicking the tank gauge in the GUI clears leftover fluid without adding destruction progress.",
+            "Supports §<item;mhera:overclocker_upgrade> (scales destruction rate by 1 / 0.7^n up to 32,000 mB/t and power by 1.6^n), §<item;mhera:transformer_upgrade>, §<item;mhera:energy_storage_upgrade>, §<item;mhera:fluid_pulling_upgrade>, §<item;mhera:ejector_upgrade>, and §<item;mhera:pulling_upgrade>."
+          ]
+        }
+      ]
+    }
+  ]
+}

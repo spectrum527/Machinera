@@ -11,6 +11,7 @@ class AuthoredTankWindowTest(unittest.TestCase):
         frames = {
             'ore_washing_plant': (60, 20),
             'fluid_bottler': (78, 34),
+            'fluid_recycler': (59, 16),
             'fluid_regulator': (78, 34),
             'fluid_spreader': (60, 26),
         }

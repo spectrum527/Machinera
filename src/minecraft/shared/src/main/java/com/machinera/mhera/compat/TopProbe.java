@@ -1,5 +1,7 @@
 package com.machinera.mhera.compat;
 
+import com.machinera.mhera.content.FluidRecyclerLogic;
+import com.machinera.mhera.industrial.WorkshopNode;
 import com.machinera.mhera.logistics.FluidContents;
 import com.machinera.mhera.logistics.FluidContentsProvider;
 import com.machinera.mhera.logistics.TransportNode;
@@ -86,6 +88,13 @@ final class TopProbe {
                 info.text(
                         Component.translatable(
                                 "top.mhera.kinetic_output", kinetic.currentKineticOutput()));
+            }
+            if (device instanceof WorkshopNode node && node.isFluidRecycler()) {
+                info.text(
+                        Component.translatable(
+                                "top.mhera.fluid_recycler_progress",
+                                node.destroyedFluidMb(),
+                                FluidRecyclerLogic.FLUID_PER_SCRAP_MB));
             }
         }
     }

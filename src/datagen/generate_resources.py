@@ -663,7 +663,7 @@ if args.logistics:
     pickaxe += ['bronze_tank','iron_tank','steel_tank','iridium_tank']
     pickaxe += [f'{material}_{kind}_pipe_{size}' for material in ('bronze','steel')
                 for kind in ('item','fluid') for size in ('tiny','small','medium','large')]
-pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_spreader','kinetic_transmitter','tank']
+pickaxe += ['iron_storage_box','bronze_storage_box','steel_storage_box','iridium_storage_box','personal_chest','fluid_recycler','fluid_spreader','kinetic_transmitter','tank']
 
 minecraft_tag('mineable/pickaxe', pickaxe)
 minecraft_tag('needs_stone_tool', ('tin_ore','deepslate_tin_ore'))

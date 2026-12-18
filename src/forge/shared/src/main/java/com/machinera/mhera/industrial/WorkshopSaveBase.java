@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachinePortCache;
 import com.machinera.mhera.access.ProcessingItemPort;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.StirlingPhysics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -90,6 +91,9 @@ abstract class WorkshopSaveBase extends BlockEntity {
             tag.put("mhera_fuel_return", node.completedFuel.save(new CompoundTag()));
         tag.putBoolean("mhera_coal_ash", node.solidProducesAsh);
         tag.putInt("mhera_progress", node.progress);
+        if (node.kind == WorkshopKind.FLUID_RECYCLER && node.destroyedFluidMb > 0) {
+            tag.putInt(FluidRecyclerLogic.NBT_DESTROYED_FLUID_MB, node.destroyedFluidMb);
+        }
         tag.putInt("mhera_work_duration", node.cycleDuration);
         tag.putInt("mhera_mode", node.mode);
         tag.putInt("mhera_cycle_count", node.cycles);
@@ -142,6 +146,11 @@ abstract class WorkshopSaveBase extends BlockEntity {
             node.completedFuel = node.inventory.getItem(0).copy();
         node.solidProducesAsh = tag.getBoolean("mhera_coal_ash");
         node.progress = Math.max(0, tag.getInt("mhera_progress"));
+        node.destroyedFluidMb =
+                node.kind == WorkshopKind.FLUID_RECYCLER
+                        ? FluidRecyclerLogic.clampDestroyedFluidMb(
+                                tag.getInt(FluidRecyclerLogic.NBT_DESTROYED_FLUID_MB))
+                        : 0;
         node.mode = Math.floorMod(tag.getInt("mhera_mode"), node.kind.modes());
         node.cycles = Math.max(0, tag.getInt("mhera_cycle_count"));
         node.rotorWearTicks = Math.floorMod(Math.max(0, tag.getInt("mhera_rotor_wear_ticks")), 20);
@@ -174,7 +183,7 @@ abstract class WorkshopSaveBase extends BlockEntity {
         if (!isRemoved() && cap == ForgeCapabilities.ENERGY) return automation.energy(side).cast();
         if (!isRemoved()) {
             var node = (WorkshopNode) this;
-            if (cap == ForgeCapabilities.ITEM_HANDLER)
+            if (cap == ForgeCapabilities.ITEM_HANDLER && node.exposesMachineAccess())
                 return automation
                         .item(side, () -> new ProcessingItemPort(node.inventory, side))
                         .cast();

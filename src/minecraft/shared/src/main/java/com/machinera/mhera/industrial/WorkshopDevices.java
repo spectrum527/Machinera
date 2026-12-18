@@ -2,6 +2,7 @@ package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.content.ElectrolyzerFaceRouting;
+import com.machinera.mhera.content.FluidRecyclerLogic;
 import com.machinera.mhera.content.FluidSpreaderLogic;
 import com.machinera.mhera.content.PortableSprayRegistry;
 import com.machinera.mhera.content.ProcessingUpgrades;
@@ -12,6 +13,7 @@ import com.machinera.mhera.industrial.WorkshopPlans.Liquid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.phys.HitResult;
@@ -35,6 +37,7 @@ final class WorkshopDevices {
         switch (node.kind) {
             case FLUID_REGULATOR -> active = regulate(node, level, facing);
             case FLUID_DISTRIBUTOR -> active = distribute(node, level, facing);
+            case FLUID_RECYCLER -> active = recycleFluid(node);
             case FLUID_SPREADER -> active = spread(node, level, facing);
             case WEIGHTED_DISTRIBUTOR -> active = weighted(node, level, facing);
             case PUMP -> active = pump(node, level, facing);
@@ -61,6 +64,63 @@ final class WorkshopDevices {
         node.energy -= node.kind.workingEu;
         node.setChanged();
         return true;
+    }
+
+    private static boolean recycleFluid(WorkshopNode node) {
+        var scrap = WorkshopPlatform.stack(FluidRecyclerLogic.OUTPUT_ITEM_ID, 1);
+        node.preview = node.inlet.amount > 0 || node.destroyedFluidMb > 0 ? scrap : ItemStack.EMPTY;
+        int freeRoom = scrapOutputRoom(node, scrap);
+        var upgrades = WorkshopAutomation.basic(node);
+        var stats = WorkshopAutomation.stats(node, FluidRecyclerLogic.BASE_CYCLE_TICKS, upgrades);
+        var outcome =
+                FluidRecyclerLogic.tick(
+                        node.inlet.amount,
+                        node.energy,
+                        node.destroyedFluidMb,
+                        freeRoom,
+                        upgrades,
+                        stats);
+        if (!outcome.active()) {
+            return false;
+        }
+        node.inlet.drain(outcome.destroyedMb(), false);
+        node.energy = Math.max(0.0, node.energy - outcome.energySpent());
+        node.destroyedFluidMb = outcome.nextDestroyedFluidMb();
+        if (outcome.scrapProduced() > 0) {
+            insertScrap(node, scrap, outcome.scrapProduced());
+        }
+        node.preview = node.inlet.amount > 0 || node.destroyedFluidMb > 0 ? scrap : ItemStack.EMPTY;
+        node.setChanged();
+        return true;
+    }
+
+    private static int scrapOutputRoom(WorkshopNode node, ItemStack scrap) {
+        if (scrap.isEmpty()) {
+            return 0;
+        }
+        var current = node.inventory.getItem(WorkshopInventory.OUTPUT_START);
+        if (current.isEmpty()) {
+            return scrap.getMaxStackSize();
+        }
+        if (!WorkshopPlatform.sameItem(current, scrap)) {
+            return 0;
+        }
+        return Math.max(0, current.getMaxStackSize() - current.getCount());
+    }
+
+    private static void insertScrap(WorkshopNode node, ItemStack template, int count) {
+        if (count <= 0 || template.isEmpty()) {
+            return;
+        }
+        var current = node.inventory.getItem(WorkshopInventory.OUTPUT_START);
+        if (current.isEmpty()) {
+            var created = template.copy();
+            created.setCount(Math.min(count, template.getMaxStackSize()));
+            node.inventory.setItem(WorkshopInventory.OUTPUT_START, created);
+        } else if (WorkshopPlatform.sameItem(current, template)) {
+            int room = Math.max(0, current.getMaxStackSize() - current.getCount());
+            current.grow(Math.min(count, room));
+        }
     }
 
     private static boolean spread(WorkshopNode node, ServerLevel level, Direction facing) {
