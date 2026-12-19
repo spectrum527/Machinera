@@ -1,6 +1,8 @@
 package com.machinera.mhera.power;
 
+import com.machinera.mhera.equipment.JetpackMount;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.*;
 import net.minecraftforge.common.util.LazyOptional;
@@ -11,15 +13,16 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 public final class NativeItems {
     private NativeItems() {}
 
-    /** Mounting can happen after stack creation, so the provided view checks eligibility on use. */
+    /**
+     * Mounting can happen after stack creation, so the provided view checks eligibility on use.
+     *
+     * <p>Avoids calling stack-sensitive {@link ItemStack} hooks such as {@link
+     * ItemStack#getMaxStackSize()} during capability gathering, because third-party items may query
+     * capabilities inside those hooks and cause recursive capability gathering.
+     */
     public static void attach(AttachCapabilitiesEvent<ItemStack> event) {
         var stack = event.getObject();
-        if (stack.isEmpty()) return;
-        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id == null
-                || !id.getNamespace().equals("mhera")
-                        && stack.getMaxStackSize() != 1
-                        && !(stack.getItem() instanceof EuItem)) return;
+        if (!eligibleForAttachment(stack)) return;
         var view = LazyOptional.<IEnergyStorage>of(() -> new View(stack));
         event.addCapability(
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mhera", "fe"),
@@ -32,6 +35,17 @@ public final class NativeItems {
                     }
                 });
         event.addListener(view::invalidate);
+    }
+
+    private static boolean eligibleForAttachment(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        var item = stack.getItem();
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
+        if (id == null) return false;
+        return id.getNamespace().equals("mhera")
+                || EuItems.resolve(stack) != null
+                || item instanceof ArmorItem
+                || JetpackMount.installed(stack);
     }
 
     private static IEnergyStorage external(ItemStack stack) {
