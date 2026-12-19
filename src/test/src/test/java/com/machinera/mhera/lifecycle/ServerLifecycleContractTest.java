@@ -108,4 +108,49 @@ class ServerLifecycleContractTest {
         assertEquals(Set.of(A), lifecycle.worlds());
         assertEquals(1, lifecycle.tick());
     }
+
+    @Test
+    void loaderWorldNotificationsAreIdempotentAndIgnoreInactiveOrForeignThreads() {
+        lifecycle.initialize();
+        assertFalse(lifecycle.loadWorldIfAbsent(A));
+        assertFalse(lifecycle.unloadWorldIfLoaded(A));
+        assertThrows(IllegalArgumentException.class, () -> lifecycle.loadWorldIfAbsent(""));
+        assertThrows(IllegalArgumentException.class, () -> lifecycle.unloadWorldIfLoaded(" "));
+        assertThrows(NullPointerException.class, () -> lifecycle.loadWorldIfAbsent(null));
+        assertThrows(NullPointerException.class, () -> lifecycle.unloadWorldIfLoaded(null));
+        assertEquals(List.of(new ServerLifecycle.Initialized()), notifications);
+
+        lifecycle.start();
+        assertTrue(lifecycle.loadWorldIfAbsent(A));
+        assertFalse(lifecycle.loadWorldIfAbsent(A));
+        assertFalse(lifecycle.unloadWorldIfLoaded(B));
+        assertEquals(Set.of(A), lifecycle.worlds());
+
+        CompletableFuture.runAsync(
+                        () -> {
+                            assertFalse(lifecycle.loadWorldIfAbsent(B));
+                            assertFalse(lifecycle.unloadWorldIfLoaded(A));
+                        })
+                .join();
+        assertEquals(Set.of(A), lifecycle.worlds());
+
+        assertTrue(lifecycle.unloadWorldIfLoaded(A));
+        assertFalse(lifecycle.unloadWorldIfLoaded(A));
+        assertTrue(lifecycle.worlds().isEmpty());
+
+        assertTrue(lifecycle.loadWorldIfAbsent(A));
+        lifecycle.stop();
+        assertFalse(lifecycle.unloadWorldIfLoaded(A));
+        assertFalse(lifecycle.loadWorldIfAbsent(A));
+        assertEquals(
+                List.of(
+                        new ServerLifecycle.Initialized(),
+                        new ServerLifecycle.Started(),
+                        new ServerLifecycle.WorldLoaded(A),
+                        new ServerLifecycle.WorldUnloaded(A),
+                        new ServerLifecycle.WorldLoaded(A),
+                        new ServerLifecycle.WorldUnloaded(A),
+                        new ServerLifecycle.Stopped()),
+                notifications);
+    }
 }
