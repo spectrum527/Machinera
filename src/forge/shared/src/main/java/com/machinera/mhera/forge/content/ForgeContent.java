@@ -168,6 +168,13 @@ public final class ForgeContent {
                                 new FuelMaterialItem(
                                         itemProperties(path),
                                         IndustrialMaterials.COKE_BURN_TIME_TICKS));
+            } else if ("scrap".equals(path)) {
+                item(
+                        path,
+                        () ->
+                                new FuelMaterialItem(
+                                        itemProperties(path),
+                                        IndustrialMaterials.SCRAP_BURN_TIME_TICKS));
             } else if (com.machinera.mhera.content.CompatMaterialVisibility.itemIds()
                     .contains("mhera:" + path)) {
                 item(path, () -> new ForgeVersion.CreativeItem(itemProperties(path)) {});

@@ -407,8 +407,10 @@ class ChemicalReactionPoolTest {
                 "Sodium chloride to sodium chlorate output ratio must be 5:1");
         assertEquals(192, chlorate.effectiveEnergyPerTick());
 
-        // New low / medium / high heated chemical recipes & coke burn-time contract
+        // New low / medium / high heated chemical recipes & solid fuel burn-time contracts
         assertEquals(3_200, IndustrialMaterials.COKE_BURN_TIME_TICKS);
+        assertEquals(176, IndustrialMaterials.SCRAP_BURN_TIME_TICKS);
+        assertEquals(1_600, IndustrialMaterials.SCRAP_BOX_BURN_TIME_TICKS);
         assertEquals(
                 HeatTier.LOW,
                 ChemicalReactionRecipes.byId("mhera:chemical_reaction/alkali_lithium_leaching")
@@ -862,6 +864,14 @@ class ChemicalReactionPoolTest {
                     assertTrue(
                             fuelsJson.contains("\"mhera:coke\"") && fuelsJson.contains("3200"),
                             target + ": missing mhera:coke 3200 burn_time in furnace_fuels.json");
+                    assertTrue(
+                            fuelsJson.contains("\"mhera:scrap\"") && fuelsJson.contains("176"),
+                            target + ": missing mhera:scrap 176 burn_time in furnace_fuels.json");
+                    assertTrue(
+                            fuelsJson.contains("\"mhera:scrap_box\"") && fuelsJson.contains("1600"),
+                            target
+                                    + ": missing mhera:scrap_box 1600 burn_time in"
+                                    + " furnace_fuels.json");
                 }
                 if (!forge && !target.equals("1.21.1")) {
                     assertNotNull(

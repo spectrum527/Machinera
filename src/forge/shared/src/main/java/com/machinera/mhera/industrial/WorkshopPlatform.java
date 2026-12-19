@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.content.IndustrialMaterials;
 import com.machinera.mhera.content.RecyclerRules;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.machinera.mhera.forge.content.ForgeContent;
@@ -138,6 +139,12 @@ public final class WorkshopPlatform {
                                         ScrapBoxContents.open(level, player, box);
                                         return InteractionResultHolder.sidedSuccess(
                                                 box, level.isClientSide);
+                                    }
+
+                                    @Override
+                                    public int getBurnTime(
+                                            ItemStack stack, RecipeType<?> recipeType) {
+                                        return IndustrialMaterials.SCRAP_BOX_BURN_TIME_TICKS;
                                     }
                                 });
         bus.addListener(

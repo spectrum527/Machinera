@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>；也可通过§<link;mhera:fluid_recycler#overview;流体回收机>每销毁 100,000 mB 任意流体稳定产出 1 份废料。9 份废料可以合成 1 个§<item;mhera:scrap_box>，既可放入UU物质生成机的左侧槽位作增幅材料，也可手持右击或用发射器打开，随机获得原矿和矿粉，或食物、橡胶与钻石等物品。"
+          "text": "§<link;mhera:recycler#overview;回收机>处理黑名单以外的方块和物品时，有一定概率产出§<item;mhera:scrap>；也可通过§<link;mhera:fluid_recycler#overview;流体回收机>每销毁 360,000 mB 任意流体稳定产出 1 份废料。9 份废料可以合成 1 个§<item;mhera:scrap_box>，既可放入UU物质生成机的左侧槽位作增幅材料，也可作为固体燃料使用，或手持右击及用发射器打开，随机获得原矿和矿粉，或食物、橡胶与钻石等物品。"
         },
         {
           "type": "table",
@@ -42,6 +42,10 @@
             [
               "合成肥料",
               "可与骨粉或灰烬无序合成为§<item;mhera:fertilizer>"
+            ],
+            [
+              "固体燃料热值",
+              "废料燃烧 176 刻（火力发电机发电 1,760 FE，固体加热机供热 880 HU）；废料盒燃烧 1,600 刻（与煤炭一致，熔炉烧炼 8 件、铁炉烧炼 10 件，火力发电机发电 16,000 FE，固体加热机供热 8,000 HU）"
             ],
             [
               "开盒随机物品",

@@ -2,28 +2,31 @@ package com.machinera.mhera.content;
 
 /**
  * Pure-Java domain rules for the Fluid Recycler ({@code mhera:fluid_recycler}): base electrical
- * ratings mirroring the Recycler, overclocker throughput scaling, proportional FE consumption with
- * brownout handling, output backpressure, and exact Scrap accumulation per {@code 100,000 mB} of
- * fluid actually destroyed.
+ * ratings matching Recycler power draw, overclocker throughput scaling, proportional FE consumption
+ * with brownout handling, output backpressure, and exact Scrap accumulation per {@code 360,000 mB}
+ * of fluid actually destroyed (1,440 FE per Scrap, matching the Recycler's expected FE per Scrap).
  */
 public final class FluidRecyclerLogic {
     /** Base FE consumption per tick at full destruction rate, matching the Recycler. */
     public static final int BASE_ENERGY_PER_TICK = 4;
 
-    /** Base internal FE buffer capacity, matching the Recycler. */
-    public static final int BASE_ENERGY_CAPACITY = 720;
+    /** Base internal FE buffer capacity covering one full Scrap cycle (360 ticks * 4 FE/t). */
+    public static final int BASE_ENERGY_CAPACITY = 1_440;
 
     /** Base voltage tier (LV), matching the Recycler. */
     public static final int BASE_ENERGY_TIER = 1;
 
-    /** Base cycle length in ticks for one Scrap at {@link #BASE_DESTROY_MB_PER_TICK}. */
-    public static final int BASE_CYCLE_TICKS = 100;
+    /**
+     * Base cycle length in ticks for one Scrap at {@link #BASE_DESTROY_MB_PER_TICK}, matching the
+     * Recycler's expected 8 * 45 = 360 ticks per Scrap.
+     */
+    public static final int BASE_CYCLE_TICKS = 360;
 
     /** Base maximum fluid destroyed per tick in millibuckets (1 B/t). */
     public static final int BASE_DESTROY_MB_PER_TICK = 1_000;
 
-    /** Cumulative fluid actually destroyed required to produce one Scrap (100 B). */
-    public static final int FLUID_PER_SCRAP_MB = 100_000;
+    /** Cumulative fluid actually destroyed required to produce one Scrap (360 B, 1,440 FE base). */
+    public static final int FLUID_PER_SCRAP_MB = 360_000;
 
     /** Internal intake-only fluid tank capacity in millibuckets (32 B). */
     public static final int TANK_CAPACITY_MB = 32_000;
