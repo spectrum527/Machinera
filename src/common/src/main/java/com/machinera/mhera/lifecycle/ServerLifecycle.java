@@ -68,6 +68,22 @@ public final class ServerLifecycle {
         events.publish(WorldLoaded.class, new WorldLoaded(id));
     }
 
+    /**
+     * Handles a loader world-load notification, which hybrid servers or dynamic dimension managers
+     * may emit more than once for the same dimension or outside an active server session. Returns
+     * true if the dimension entered the loaded set and {@link WorldLoaded} was published.
+     */
+    public boolean loadWorldIfAbsent(String id) {
+        if (Objects.requireNonNull(id).isBlank()) {
+            throw new IllegalArgumentException("Missing dimension ID");
+        }
+        if (owner != Thread.currentThread() || !loaded.add(id)) {
+            return false;
+        }
+        events.publish(WorldLoaded.class, new WorldLoaded(id));
+        return true;
+    }
+
     /** Releases a loaded dimension before notifying consumers. */
     public void unloadWorld(String id) {
         requireServerThread();
@@ -78,6 +94,22 @@ public final class ServerLifecycle {
             throw new IllegalStateException("Dimension was not loaded: " + id);
         }
         events.publish(WorldUnloaded.class, new WorldUnloaded(id));
+    }
+
+    /**
+     * Handles a loader world-unload notification, which may repeat, target an untracked dimension,
+     * or arrive outside an active server session. Returns true if the dimension left the loaded set
+     * and {@link WorldUnloaded} was published.
+     */
+    public boolean unloadWorldIfLoaded(String id) {
+        if (Objects.requireNonNull(id).isBlank()) {
+            throw new IllegalArgumentException("Missing dimension ID");
+        }
+        if (owner != Thread.currentThread() || !loaded.remove(id)) {
+            return false;
+        }
+        events.publish(WorldUnloaded.class, new WorldUnloaded(id));
+        return true;
     }
 
     /** Returns an immutable view of the active dimension IDs at the time of this call. */

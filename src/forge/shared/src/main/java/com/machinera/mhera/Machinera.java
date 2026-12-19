@@ -88,8 +88,11 @@ public final class Machinera {
                 (LevelEvent.Load event) -> {
                     if (event.getLevel() instanceof ServerLevel level) {
                         String id = level.dimension().location().toString();
-                        lifecycle.loadWorld(id);
-                        LOG.info("Machinera world loaded {}", id);
+                        if (lifecycle.loadWorldIfAbsent(id)) {
+                            LOG.info("Machinera world loaded {}", id);
+                        } else {
+                            LOG.debug("Ignoring duplicate or inactive world load for {}", id);
+                        }
                     }
                 });
         gameBus.addListener(
@@ -102,8 +105,11 @@ public final class Machinera {
                 (LevelEvent.Unload event) -> {
                     if (event.getLevel() instanceof ServerLevel level) {
                         String id = level.dimension().location().toString();
-                        lifecycle.unloadWorld(id);
-                        LOG.info("Machinera world unloaded {}", id);
+                        if (lifecycle.unloadWorldIfLoaded(id)) {
+                            LOG.info("Machinera world unloaded {}", id);
+                        } else {
+                            LOG.debug("Ignoring duplicate or inactive world unload for {}", id);
+                        }
                     }
                 });
         gameBus.addListener(
