@@ -13,9 +13,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Unit and five-target packaging tests for the Fluid Recycler ({@code mhera:fluid_recycler}):
- * Recycler-matched FE ratings, 1,000 mB/t base destruction, overclocker throughput scaling,
- * proportional FE with brownout, output backpressure, exact 100,000 mB Scrap emission, and
- * cross-version JAR assets/data/wiki symmetry.
+ * Recycler-matched power draw and expected 1,440 FE per Scrap, 1,000 mB/t base destruction,
+ * overclocker throughput scaling, proportional FE with brownout, output backpressure, exact 360,000
+ * mB Scrap emission, and cross-version JAR assets/data/wiki symmetry.
  */
 class FluidRecyclerTest {
     private static ProcessingUpgrades.Stats baseStats(ProcessingUpgrades upgrades) {
@@ -31,14 +31,15 @@ class FluidRecyclerTest {
     }
 
     @Test
-    void baseSpecsAndHundredTickCycleMatchRecyclerPowerAndEmitOneScrap() {
+    void baseSpecsAndCycleMatchRecyclerExpectedFeAndEmitOneScrap() {
         var none = ProcessingUpgrades.NONE;
         var stats = baseStats(none);
         assertTrue(stats.operable());
         assertEquals("mhera:scrap", FluidRecyclerLogic.OUTPUT_ITEM_ID);
-        assertEquals(100_000, FluidRecyclerLogic.FLUID_PER_SCRAP_MB);
+        assertEquals(360_000, FluidRecyclerLogic.FLUID_PER_SCRAP_MB);
+        assertEquals(360, FluidRecyclerLogic.BASE_CYCLE_TICKS);
         assertEquals(4, stats.energyPerTick());
-        assertEquals(720, stats.capacity());
+        assertEquals(1_440, stats.capacity());
         assertEquals(1, stats.tier());
         assertEquals(4096L, none.inputLimit(FluidRecyclerLogic.BASE_ENERGY_PER_TICK));
         assertEquals(1_000, FluidRecyclerLogic.maxDestroyPerTickMb(none, stats));
@@ -47,8 +48,8 @@ class FluidRecyclerTest {
         int totalDestroyed = 0;
         int totalEnergy = 0;
         int scrap = 0;
-        for (int tick = 0; tick < 100; tick++) {
-            var outcome = FluidRecyclerLogic.tick(32_000, 720.0, destroyed, 64, none, stats);
+        for (int tick = 0; tick < 360; tick++) {
+            var outcome = FluidRecyclerLogic.tick(32_000, 1_440.0, destroyed, 64, none, stats);
             assertTrue(outcome.active());
             assertEquals(1_000, outcome.destroyedMb());
             assertEquals(4, outcome.energySpent());
@@ -57,8 +58,8 @@ class FluidRecyclerTest {
             scrap += outcome.scrapProduced();
             destroyed = outcome.nextDestroyedFluidMb();
         }
-        assertEquals(100_000, totalDestroyed);
-        assertEquals(400, totalEnergy);
+        assertEquals(360_000, totalDestroyed);
+        assertEquals(1_440, totalEnergy);
         assertEquals(1, scrap);
         assertEquals(0, destroyed);
     }
@@ -69,7 +70,7 @@ class FluidRecyclerTest {
         var stats = baseStats(none);
 
         // Partial fluid below 1,000 mB/t consumes available fluid and pays proportional FE.
-        var half = FluidRecyclerLogic.tick(500, 720.0, 99_700, 64, none, stats);
+        var half = FluidRecyclerLogic.tick(500, 1_440.0, 359_700, 64, none, stats);
         assertTrue(half.active());
         assertEquals(500, half.destroyedMb());
         assertEquals(2, half.energySpent());
@@ -77,7 +78,7 @@ class FluidRecyclerTest {
         assertEquals(200, half.nextDestroyedFluidMb());
 
         // Tiny trickle still pays at least 1 FE (no free-fluid exploit).
-        var trickle = FluidRecyclerLogic.tick(10, 720.0, 0, 64, none, stats);
+        var trickle = FluidRecyclerLogic.tick(10, 1_440.0, 0, 64, none, stats);
         assertTrue(trickle.active());
         assertEquals(10, trickle.destroyedMb());
         assertEquals(1, trickle.energySpent());
@@ -105,15 +106,15 @@ class FluidRecyclerTest {
         var stats = baseStats(none);
 
         // Full output slot pauses cleanly and preserves accumulated progress.
-        var blocked = FluidRecyclerLogic.tick(5_000, 720.0, 99_500, 0, none, stats);
+        var blocked = FluidRecyclerLogic.tick(5_000, 1_440.0, 359_500, 0, none, stats);
         assertFalse(blocked.active());
         assertEquals(0, blocked.destroyedMb());
         assertEquals(0, blocked.energySpent());
         assertEquals(0, blocked.scrapProduced());
-        assertEquals(99_500, blocked.nextDestroyedFluidMb());
+        assertEquals(359_500, blocked.nextDestroyedFluidMb());
 
         // Last remaining Scrap slot caps destruction so excess fluid stays in tank.
-        var lastScrap = FluidRecyclerLogic.tick(5_000, 720.0, 99_500, 1, none, stats);
+        var lastScrap = FluidRecyclerLogic.tick(5_000, 1_440.0, 359_500, 1, none, stats);
         assertTrue(lastScrap.active());
         assertEquals(500, lastScrap.destroyedMb());
         assertEquals(2, lastScrap.energySpent());
@@ -148,7 +149,7 @@ class FluidRecyclerTest {
         assertEquals(
                 FluidRecyclerLogic.TANK_CAPACITY_MB,
                 FluidRecyclerLogic.maxDestroyPerTickMb(oc12, s12));
-        var burst = FluidRecyclerLogic.tick(32_000, s12.capacity(), 80_000, 64, oc12, s12);
+        var burst = FluidRecyclerLogic.tick(32_000, s12.capacity(), 340_000, 64, oc12, s12);
         assertTrue(burst.active());
         assertEquals(32_000, burst.destroyedMb());
         assertEquals(s12.energyPerTick(), burst.energySpent());
@@ -167,13 +168,13 @@ class FluidRecyclerTest {
         // I/O upgrades multiply input throughput by 4^T up to 4 upgrades; storage adds 40k FE each.
         var io4 = new ProcessingUpgrades(0, 4, 2);
         assertEquals(4096L * 256L, io4.inputLimit(FluidRecyclerLogic.BASE_ENERGY_PER_TICK));
-        assertEquals(720 + 80_000, baseStats(io4).capacity());
+        assertEquals(1_440 + 80_000, baseStats(io4).capacity());
 
         // NBT load clamping rejects negative and oversized values.
         assertEquals(0, FluidRecyclerLogic.clampDestroyedFluidMb(-500));
         assertEquals(0, FluidRecyclerLogic.clampDestroyedFluidMb(0));
-        assertEquals(99_999, FluidRecyclerLogic.clampDestroyedFluidMb(99_999));
-        assertEquals(99_999, FluidRecyclerLogic.clampDestroyedFluidMb(150_000));
+        assertEquals(359_999, FluidRecyclerLogic.clampDestroyedFluidMb(359_999));
+        assertEquals(359_999, FluidRecyclerLogic.clampDestroyedFluidMb(400_000));
     }
 
     @Test

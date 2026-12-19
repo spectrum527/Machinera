@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>, or reliably at 1 Scrap per 100,000 mB of any fluid destroyed in a §<link;mhera:fluid_recycler#overview;Fluid Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds UU-Matter Fabricators in compact form or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
+          "text": "§<item;mhera:scrap> is produced randomly when feeding non-blacklisted blocks and surplus items into a §<link;mhera:recycler#overview;Recycler>, or reliably at 1 Scrap per 360,000 mB of any fluid destroyed in a §<link;mhera:fluid_recycler#overview;Fluid Recycler>. Nine Scrap craft one §<item;mhera:scrap_box>, which either feeds UU-Matter Fabricators in compact form, burns as solid fuel, or opens when right-clicked (or fired from a Dispenser) to drop random ores, dusts, food, rubber, or diamonds."
         },
         {
           "type": "table",
@@ -42,6 +42,10 @@
             [
               "Fertilizer crafting",
               "Combines shapelessly with Bone Meal or Ashes to craft §<item;mhera:fertilizer>"
+            ],
+            [
+              "Solid fuel burn time",
+              "Scrap burns for 176 ticks (1,760 FE in Fuel Generator, 880 HU in Solid Heat Generator); Scrap Box burns for 1,600 ticks (matching Coal: smelts 8 items in a Furnace or 10 in an Iron Furnace, 16,000 FE in Fuel Generator, 8,000 HU in Solid Heat Generator)"
             ],
             [
               "Loot opening",

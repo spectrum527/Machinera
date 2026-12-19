@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 165,
   "title": "流体回收机",
-  "summary": "与回收机保持相同功耗（4 FE/t）的流体销毁设备，基础速率 1,000 mB/t，每实际销毁 100,000 mB 流体产出 1 份废料。",
+  "summary": "与回收机保持相同功耗（4 FE/t）与单废料期望能耗（1,440 FE）的流体销毁设备，基础速率 1,000 mB/t，每实际销毁 360,000 mB 流体产出 1 份废料。",
   "icon": "mhera:fluid_recycler",
   "tags": [
     "流体回收机",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:fluid_recycler>是§<link;mhera:recycler#overview;回收机>的流体版本。它可通过管道、流体拉取升级、对机体右键倒桶或界面容器排空槽接收任意已注册流体，以 4 FE/t 的功耗和 1,000 mB/t（1 B/t）的基础速率销毁流体，每实际销毁 100,000 mB（100 B）流体产出 1 份§<item;mhera:scrap>。"
+          "text": "§<item;mhera:fluid_recycler>是§<link;mhera:recycler#overview;回收机>的流体版本。它可通过管道、流体拉取升级、对机体右键倒桶或界面容器排空槽接收任意已注册流体，以 4 FE/t 的功耗和 1,000 mB/t（1 B/t）的基础速率销毁流体，每实际销毁 360,000 mB（360 B）流体产出 1 份§<item;mhera:scrap>。"
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
             ],
             [
               "内置缓存",
-              "720 FE"
+              "1,440 FE"
             ],
             [
               "内置储罐",
@@ -52,7 +52,7 @@
             ],
             [
               "废料阈值",
-              "每实际销毁 100,000 mB（100 B）产出 1 份废料（基础耗电 400 FE）"
+              "每实际销毁 360,000 mB（360 B）产出 1 份废料（基础耗电 1,440 FE，与物品回收机期望一致）"
             ],
             [
               "槽位配置",

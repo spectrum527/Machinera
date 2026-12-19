@@ -3,7 +3,7 @@
   "category": "ore_material_machines",
   "order": 165,
   "title": "Fluid Recycler",
-  "summary": "Fluid disposal machine that matches Recycler power draw (4 FE/t), destroys any fluid at 1,000 mB/t, and outputs 1 Scrap per 100,000 mB destroyed.",
+  "summary": "Fluid disposal machine that matches Recycler power draw (4 FE/t) and expected FE per Scrap (1,440 FE), destroying any fluid at 1,000 mB/t and outputting 1 Scrap per 360,000 mB destroyed.",
   "icon": "mhera:fluid_recycler",
   "tags": [
     "fluid recycler",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:fluid_recycler> is the fluid counterpart to the §<link;mhera:recycler#overview;Recycler>. It accepts any registered fluid through pipes, fluid-pulling upgrades, world bucket clicks, or its container drain slot, destroys fluid at 1,000 mB/t (1 B/t) while drawing 4 FE/t, and outputs 1 §<item;mhera:scrap> for every 100,000 mB (100 B) actually destroyed."
+          "text": "The §<item;mhera:fluid_recycler> is the fluid counterpart to the §<link;mhera:recycler#overview;Recycler>. It accepts any registered fluid through pipes, fluid-pulling upgrades, world bucket clicks, or its container drain slot, destroys fluid at 1,000 mB/t (1 B/t) while drawing 4 FE/t, and outputs 1 §<item;mhera:scrap> for every 360,000 mB (360 B) actually destroyed."
         },
         {
           "type": "table",
@@ -40,7 +40,7 @@
             ],
             [
               "Internal buffer",
-              "720 FE"
+              "1,440 FE"
             ],
             [
               "Internal tank",
@@ -52,7 +52,7 @@
             ],
             [
               "Scrap threshold",
-              "100,000 mB (100 B) actually destroyed → 1 Scrap (400 FE base)"
+              "360,000 mB (360 B) actually destroyed → 1 Scrap (1,440 FE base, matching Recycler expected FE)"
             ],
             [
               "Inventory slots",

@@ -2,6 +2,7 @@ package com.machinera.mhera.machine;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.machinera.mhera.content.IndustrialMaterials;
 import com.machinera.mhera.machine.FuelGenerator.Snapshot;
 import java.util.function.IntSupplier;
 import org.junit.jupiter.api.Test;
@@ -155,5 +156,31 @@ class FuelGeneratorContractTest {
         assertEquals(40.0, generator.extractEnergy(100), 0.0);
         assertEquals(0.0, generator.extractEnergy(100), 0.0);
         assertEquals(new Snapshot(0, 0), generator.snapshot());
+    }
+
+    @Test
+    void scrapAndScrapBoxBurnTimesGenerateExpectedFeWithoutRemainderLoss() {
+        assertEquals(176, IndustrialMaterials.SCRAP_BURN_TIME_TICKS);
+        assertEquals(1_600, IndustrialMaterials.SCRAP_BOX_BURN_TIME_TICKS);
+        assertEquals(0, IndustrialMaterials.SCRAP_BURN_TIME_TICKS % 4);
+        assertTrue(
+                IndustrialMaterials.SCRAP_BURN_TIME_TICKS * 9
+                        <= IndustrialMaterials.SCRAP_BOX_BURN_TIME_TICKS);
+
+        var scrapFuel = new Fuel(IndustrialMaterials.SCRAP_BURN_TIME_TICKS, 1);
+        var scrapGen = generator(scrapFuel);
+        var scrapBlock = new BlockEntityBase(scrapGen);
+        scrapBlock.onLoad();
+        ticks(scrapBlock, 44);
+        assertEquals(new Snapshot(0, 1_760), scrapGen.snapshot());
+        assertEquals(1, scrapFuel.consumed);
+
+        var boxFuel = new Fuel(IndustrialMaterials.SCRAP_BOX_BURN_TIME_TICKS, 1);
+        var boxGen = generator(boxFuel);
+        var boxBlock = new BlockEntityBase(boxGen);
+        boxBlock.onLoad();
+        ticks(boxBlock, 400);
+        assertEquals(new Snapshot(0, 16_000), boxGen.snapshot());
+        assertEquals(1, boxFuel.consumed);
     }
 }

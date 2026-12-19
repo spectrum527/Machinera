@@ -20,6 +20,21 @@ public final class IndustrialMaterials {
     public static final int COKE_BURN_TIME_TICKS = 3_200;
 
     /**
+     * Standard furnace burn duration for Scrap ({@code mhera:scrap}) in ticks, aligned to the
+     * 4-tick generator and solid heater step (44 working ticks: 1,760 FE in the Fuel Generator or
+     * 880 HU in the Solid Heat Generator; 9 Scrap total 1,584 ticks, staying below a 1,600-tick
+     * Scrap Box).
+     */
+    public static final int SCRAP_BURN_TIME_TICKS = 176;
+
+    /**
+     * Standard furnace burn duration for Scrap Box ({@code mhera:scrap_box}) in ticks, matching
+     * vanilla Coal (smelts 8 items in a Furnace or 10 in an Iron Furnace; generates 16,000 FE in
+     * the Fuel Generator or 8,000 HU in the Solid Heat Generator).
+     */
+    public static final int SCRAP_BOX_BURN_TIME_TICKS = 1_600;
+
+    /**
      * Unqualified Machinera item paths, excluding the foundation items already registered by the
      * hosts.
      */

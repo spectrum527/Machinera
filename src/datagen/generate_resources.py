@@ -1137,6 +1137,8 @@ if not forge:
     write('data/neoforge/data_maps/item/furnace_fuels', {
         'values': {
             'mhera:coke': {'burn_time': 3200},
+            'mhera:scrap': {'burn_time': 176},
+            'mhera:scrap_box': {'burn_time': 1600},
         },
     })
 
