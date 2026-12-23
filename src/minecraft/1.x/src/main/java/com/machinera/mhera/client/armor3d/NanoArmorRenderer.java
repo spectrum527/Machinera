@@ -63,9 +63,10 @@ abstract class NanoArmorRenderer extends Model {
                 ArmorVertices.emit(p.last(), out, v, -1, light, OverlayTexture.NO_OVERLAY, offset);
     }
 
-    static ArmorVisuals.Geometry glow(ArmorVisuals.Draw piece, MultiBufferSource buffers) {
+    static ArmorVisuals.Geometry glow(
+            ArmorVisuals.Draw piece, MultiBufferSource buffers, float offset) {
         var type = RenderType.eyes(ArmorPlatform.id(piece.mesh().glow()));
-        return pass(buffers.getBuffer(type), LightTexture.FULL_BRIGHT, ArmorVisuals.GLOW_OFFSET);
+        return pass(buffers.getBuffer(type), LightTexture.FULL_BRIGHT, offset);
     }
 
     static boolean arm(
@@ -78,7 +79,8 @@ abstract class NanoArmorRenderer extends Model {
                 ArmorVisuals.worn(player.getItemBySlot(EquipmentSlot.CHEST), EquipmentSlot.CHEST);
         if (draw == null || player.isInvisible() || player.isSpectator()) return false;
         draw.arm(poses, arm, pass(ArmorPlatform.base(buffers, draw), light, 0));
-        if (draw.mesh().glow() != null) draw.arm(poses, arm, glow(draw, buffers));
+        if (draw.mesh().glow() != null)
+            draw.arm(poses, arm, glow(draw, buffers, ArmorVisuals.ARM_GLOW_OFFSET));
         return true;
     }
 }

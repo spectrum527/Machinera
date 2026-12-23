@@ -59,6 +59,10 @@ final class PackRenderLayer<T extends LivingEntity, M extends EntityModel<T>>
                     poses,
                     NanoArmorRenderer.pass(ArmorPlatform.base(buffers, piece), light, 0));
         if (!invisible && piece.mesh().glow() != null)
-            NanoArmorRenderer.render(piece, model, poses, NanoArmorRenderer.glow(piece, buffers));
+            NanoArmorRenderer.render(
+                    piece,
+                    model,
+                    poses,
+                    NanoArmorRenderer.glow(piece, buffers, ArmorVisuals.BODY_GLOW_OFFSET));
     }
 }

@@ -39,7 +39,15 @@ final class PackRenderLayer<S extends HumanoidRenderState, M extends HumanoidMod
         M pose = state instanceof ArmorStandRenderState stand && stand.isSmall ? small : normal;
         pose.setupAnim(state);
         for (var piece : gear) {
-            piece.render(poses, pose, passes(collector, light, piece, state.isInvisible));
+            piece.render(
+                    poses,
+                    pose,
+                    passes(
+                            collector,
+                            light,
+                            piece,
+                            state.isInvisible,
+                            ArmorVisuals.BODY_GLOW_OFFSET));
         }
     }
 
@@ -53,12 +61,16 @@ final class PackRenderLayer<S extends HumanoidRenderState, M extends HumanoidMod
         var draw =
                 ArmorVisuals.worn(player.getItemBySlot(EquipmentSlot.CHEST), EquipmentSlot.CHEST);
         if (draw == null) return false;
-        draw.arm(poses, arm, passes(collector, light, draw, false));
+        draw.arm(poses, arm, passes(collector, light, draw, false, ArmorVisuals.ARM_GLOW_OFFSET));
         return true;
     }
 
     private static ArmorVisuals.Geometry passes(
-            SubmitNodeCollector collector, int light, ArmorVisuals.Draw piece, boolean invisible) {
+            SubmitNodeCollector collector,
+            int light,
+            ArmorVisuals.Draw piece,
+            boolean invisible,
+            float glowOffset) {
         var base = RenderTypes.armorCutoutNoCull(ArmorPlatform.id(piece.mesh().texture()));
         var glow =
                 invisible || piece.mesh().glow() == null
@@ -92,7 +104,7 @@ final class PackRenderLayer<S extends HumanoidRenderState, M extends HumanoidMod
                                         -1,
                                         LightCoordsUtil.FULL_BRIGHT,
                                         OverlayTexture.NO_OVERLAY,
-                                        ArmorVisuals.GLOW_OFFSET));
+                                        glowOffset));
         };
     }
 }

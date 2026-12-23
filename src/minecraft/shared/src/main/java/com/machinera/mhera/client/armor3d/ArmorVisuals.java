@@ -26,7 +26,9 @@ import org.slf4j.LoggerFactory;
 final class ArmorVisuals {
     // The armor pass biases depth toward the camera. Lift the emissive mask by 1/20 of a
     // model pixel so the front panels remain visible at the third-person camera distance.
-    static final float GLOW_OFFSET = 0.05f / 16;
+    static final float BODY_GLOW_OFFSET = 0.05f / 16;
+    // The hand is close to the camera. A body-sized offset separates adjacent glowing faces.
+    static final float ARM_GLOW_OFFSET = 0.006f / 16;
 
     static final List<EquipmentSlot> SLOTS =
             List.of(
