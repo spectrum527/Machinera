@@ -1,5 +1,6 @@
 package com.machinera.mhera.equipment;
 
+import com.machinera.mhera.client.armor3d.NanoArmorExtensions;
 import com.machinera.mhera.equipment.ArmorEffects.Piece;
 import com.machinera.mhera.gameplay.PortableGear;
 import java.util.HashMap;
@@ -13,6 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
@@ -107,6 +110,17 @@ final class NativeArmor {
 
     private static final class SuitItem extends ArmorItem implements ArmorEffects.Wearable {
         private final Piece piece;
+
+        @Override
+        public ResourceLocation getArmorTexture(
+                ItemStack stack,
+                Entity wearer,
+                EquipmentSlot slot,
+                ArmorMaterial.Layer layer,
+                boolean innerModel) {
+            if (wearer == null || !wearer.level().isClientSide) return null;
+            return NanoArmorExtensions.texture(wearer, stack, slot);
+        }
 
         SuitItem(Piece piece, Holder<ArmorMaterial> material, Properties props) {
             super(material, type(piece), props);

@@ -1,5 +1,6 @@
 package com.machinera.mhera.forge;
 
+import com.machinera.mhera.client.armor3d.NanoArmorExtensions;
 import com.machinera.mhera.equipment.ArmorEffects;
 import com.machinera.mhera.equipment.ArmorEffects.Piece;
 import com.machinera.mhera.forge.content.ForgeContent;
@@ -54,6 +55,7 @@ import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 /** Forge 1.19.2 adapter isolating Minecraft 1.19.2 vs 1.20.1 API differences for shared code. */
 public final class ForgeVersion {
@@ -402,6 +404,18 @@ public final class ForgeVersion {
 
     private static final class SuitItem extends ArmorItem implements ArmorEffects.Wearable {
         private final Piece piece;
+
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(new NanoArmorExtensions());
+        }
+
+        @Override
+        public String getArmorTexture(
+                ItemStack stack, Entity wearer, EquipmentSlot slot, String type) {
+            if (wearer == null || !wearer.level.isClientSide) return null;
+            return NanoArmorExtensions.texture(wearer, stack, slot);
+        }
 
         SuitItem(Piece piece) {
             super(

@@ -27,6 +27,11 @@ public final class CuriosBack {
         return ModList.get().isLoaded("curios") ? Loaded.slots(wearer, group) : List.of();
     }
 
+    /** Back-slot appearances, respecting cosmetic priority, visibility and available slots. */
+    public static List<ItemStack> visibleBack(LivingEntity wearer) {
+        return ModList.get().isLoaded("curios") ? Loaded.visibleBack(wearer) : List.of();
+    }
+
     /** Live stacks a pad can charge, including worn gear, the player's inventory and Curios. */
     public static List<ItemStack> chargeableEquipment(LivingEntity wearer) {
         var stacks = new ArrayList<ItemStack>();
@@ -63,6 +68,13 @@ public final class CuriosBack {
     static void enqueueSlot() {}
 
     private static final class Loaded {
+        static List<ItemStack> visibleBack(LivingEntity wearer) {
+            var inventory = CuriosApi.getCuriosInventory(wearer).resolve().orElse(null);
+            if (inventory == null) return List.of();
+            return VisibleCurios.select(
+                    inventory.getStacksHandler("back").orElse(null), slot -> true);
+        }
+
         static List<ItemStack> slots(LivingEntity wearer, String group) {
             return CuriosApi.getCuriosInventory(wearer)
                     .resolve()

@@ -34,6 +34,36 @@ class BuildContractTest {
                     "\\s*(modId|versionRange|type|mandatory)\\s*=\\s*(?:\"([^\"]*)\"|(true|false))\\s*(?:#.*)?");
 
     @Test
+    void everyPlatformShipsTheWearableLayerAndItsGeometry() throws IOException {
+        for (var platform : platformJars()) {
+            try (var jar = new JarFile(platform.path().toFile())) {
+                for (String type :
+                        List.of(
+                                "MheraArmor3dEvents",
+                                "PackRenderLayer",
+                                "ArmorVisuals",
+                                "VanillaGeoModel")) {
+                    assertNotNull(
+                            jar.getJarEntry(
+                                    "com/machinera/mhera/client/armor3d/" + type + ".class"),
+                            platform.target() + " " + type);
+                }
+                assertEquals(
+                        23,
+                        jar.stream()
+                                .filter(
+                                        entry ->
+                                                entry.getName().startsWith("assets/mhera/geo/")
+                                                        && entry.getName().endsWith(".geo.json"))
+                                .count(),
+                        platform.target());
+                assertNull(jar.getJarEntry("assets/mhera/textures/armor/nano_layer_2.png"));
+                assertNull(jar.getJarEntry("assets/qa/armor3d/nano_layer_2.png"));
+            }
+        }
+    }
+
+    @Test
     void packagedCropContractsAndDataAreComplete() throws Exception {
         for (var platform : platformJars()) {
             try (var jar = new JarFile(platform.path().toFile())) {
@@ -117,7 +147,12 @@ class BuildContractTest {
                         platform.target());
                 assertTrue(text.contains("displayName=\"Machinera (机电纪元)\""), platform.target());
                 assertTrue(text.contains("authors=\"Alex9125\""), platform.target());
-                assertTrue(text.contains("logoFile=\"logo.png\""), platform.target());
+                if ("26.2".equals(platform.target())) {
+                    assertTrue(text.contains("iconFile=\"logo.png\""), platform.target());
+                    assertFalse(text.contains("logoFile="), platform.target());
+                } else {
+                    assertTrue(text.contains("logoFile=\"logo.png\""), platform.target());
+                }
                 assertTrue(text.contains("logoBlur=false"), platform.target());
                 assertNotNull(jar.getJarEntry("logo.png"), platform.target() + ": logo.png");
                 assertTrue(
