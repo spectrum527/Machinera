@@ -92,7 +92,7 @@ final class PackRenderLayer<S extends HumanoidRenderState, M extends HumanoidMod
                                         -1,
                                         LightCoordsUtil.FULL_BRIGHT,
                                         OverlayTexture.NO_OVERLAY,
-                                        0.0006f));
+                                        ArmorVisuals.GLOW_OFFSET));
         };
     }
 }

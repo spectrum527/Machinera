@@ -65,7 +65,7 @@ abstract class NanoArmorRenderer extends Model {
 
     static ArmorVisuals.Geometry glow(ArmorVisuals.Draw piece, MultiBufferSource buffers) {
         var type = RenderType.eyes(ArmorPlatform.id(piece.mesh().glow()));
-        return pass(buffers.getBuffer(type), LightTexture.FULL_BRIGHT, 0.0006f);
+        return pass(buffers.getBuffer(type), LightTexture.FULL_BRIGHT, ArmorVisuals.GLOW_OFFSET);
     }
 
     static boolean arm(

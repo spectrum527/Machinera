@@ -24,6 +24,10 @@ import org.slf4j.LoggerFactory;
 
 /** One appearance table for worn gear, first-person sleeves and visible Curios back modules. */
 final class ArmorVisuals {
+    // The armor pass biases depth toward the camera. Lift the emissive mask by 1/20 of a
+    // model pixel so the front panels remain visible at the third-person camera distance.
+    static final float GLOW_OFFSET = 0.05f / 16;
+
     static final List<EquipmentSlot> SLOTS =
             List.of(
                     EquipmentSlot.HEAD,
