@@ -2,7 +2,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(platformJava)
 base.archivesName = "mhera-neoforge-$minecraftVersion"
 sourceSets.main.java.srcDir('../shared/src/main/java')
 sourceSets.main.java.srcDir('../../minecraft/shared/src/main/java')
-dependencies { implementation project(':common') }
+sourceSets.test.java.srcDir('../../minecraft/shared/src/test/java')
+dependencies {
+    implementation project(':common')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+tasks.named('test', Test) { useJUnitPlatform() }
 apply from: rootProject.file('gradle/optional-mods.gradle')
 neoForge {
     enable {

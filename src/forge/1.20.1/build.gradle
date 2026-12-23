@@ -14,9 +14,11 @@ sourceSets {
     main {
         java.srcDir rootProject.file('src/forge/shared/src/main/java')
         java.srcDir rootProject.file('src/minecraft/shared/src/main/java')
+        java.srcDir rootProject.file('src/minecraft/1.x/src/main/java')
     }
     test {
         java.srcDir rootProject.file('src/forge/shared/src/test/java')
+        java.srcDir rootProject.file('src/minecraft/shared/src/test/java')
     }
 }
 
