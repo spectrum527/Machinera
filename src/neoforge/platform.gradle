@@ -15,6 +15,7 @@ neoForge {
         version = neoForgeVersion
         disableRecompilation = true
     }
+    addModdingDependenciesTo(sourceSets.test)
     runs {
         client { client() }
         server {
