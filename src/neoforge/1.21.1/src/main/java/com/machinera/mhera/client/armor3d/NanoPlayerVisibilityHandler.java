@@ -1,5 +1,7 @@
 package com.machinera.mhera.client.armor3d;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
@@ -22,36 +24,49 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-
-/**
- * 雙套裝（納米套＋量子套）玩家防穿模隱藏與第一人稱機械臂渲染處理器。
- */
+/** 雙套裝（納米套＋量子套）玩家防穿模隱藏與第一人稱機械臂渲染處理器。 */
 @EventBusSubscriber(modid = "mhera", value = Dist.CLIENT)
 public final class NanoPlayerVisibilityHandler {
-    private static final ResourceLocation NANO_HELMET = ResourceLocation.fromNamespaceAndPath("mhera", "nano_helmet");
-    private static final ResourceLocation NANO_CHESTPLATE = ResourceLocation.fromNamespaceAndPath("mhera", "nano_chestplate");
-    private static final ResourceLocation NANO_LEGGINGS = ResourceLocation.fromNamespaceAndPath("mhera", "nano_leggings");
+    private static final ResourceLocation NANO_HELMET =
+            ResourceLocation.fromNamespaceAndPath("mhera", "nano_helmet");
+    private static final ResourceLocation NANO_CHESTPLATE =
+            ResourceLocation.fromNamespaceAndPath("mhera", "nano_chestplate");
+    private static final ResourceLocation NANO_LEGGINGS =
+            ResourceLocation.fromNamespaceAndPath("mhera", "nano_leggings");
 
-    private static final ResourceLocation QUANTUM_HELMET = ResourceLocation.fromNamespaceAndPath("mhera", "quantum_helmet");
-    private static final ResourceLocation QUANTUM_CHESTPLATE = ResourceLocation.fromNamespaceAndPath("mhera", "quantum_chestplate");
-    private static final ResourceLocation QUANTUM_LEGGINGS = ResourceLocation.fromNamespaceAndPath("mhera", "quantum_leggings");
+    private static final ResourceLocation QUANTUM_HELMET =
+            ResourceLocation.fromNamespaceAndPath("mhera", "quantum_helmet");
+    private static final ResourceLocation QUANTUM_CHESTPLATE =
+            ResourceLocation.fromNamespaceAndPath("mhera", "quantum_chestplate");
+    private static final ResourceLocation QUANTUM_LEGGINGS =
+            ResourceLocation.fromNamespaceAndPath("mhera", "quantum_leggings");
 
-    private static final ResourceLocation HAZMAT_HELMET = ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_helmet");
-    private static final ResourceLocation HAZMAT_CHESTPLATE = ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_chestplate");
-    private static final ResourceLocation HAZMAT_LEGGINGS = ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_leggings");
+    private static final ResourceLocation HAZMAT_HELMET =
+            ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_helmet");
+    private static final ResourceLocation HAZMAT_CHESTPLATE =
+            ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_chestplate");
+    private static final ResourceLocation HAZMAT_LEGGINGS =
+            ResourceLocation.fromNamespaceAndPath("mhera", "hazmat_leggings");
 
-    private static final ResourceLocation BATPACK = ResourceLocation.fromNamespaceAndPath("mhera", "batpack");
-    private static final ResourceLocation ADV_BATPACK = ResourceLocation.fromNamespaceAndPath("mhera", "advanced_batpack");
-    private static final ResourceLocation ENERGY_PACK = ResourceLocation.fromNamespaceAndPath("mhera", "energy_pack");
-    private static final ResourceLocation CF_PACK = ResourceLocation.fromNamespaceAndPath("mhera", "cf_pack");
-    private static final ResourceLocation JETPACK = ResourceLocation.fromNamespaceAndPath("mhera", "jetpack");
-    private static final ResourceLocation ELECTRIC_JETPACK = ResourceLocation.fromNamespaceAndPath("mhera", "electric_jetpack");
+    private static final ResourceLocation BATPACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "batpack");
+    private static final ResourceLocation ADV_BATPACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "advanced_batpack");
+    private static final ResourceLocation ENERGY_PACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "energy_pack");
+    private static final ResourceLocation CF_PACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "cf_pack");
+    private static final ResourceLocation JETPACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "jetpack");
+    private static final ResourceLocation ELECTRIC_JETPACK =
+            ResourceLocation.fromNamespaceAndPath("mhera", "electric_jetpack");
 
-    private static final ResourceLocation SOLAR_HELMET = ResourceLocation.fromNamespaceAndPath("mhera", "solar_helmet");
-    private static final ResourceLocation NIGHT_VISION_GOGGLES = ResourceLocation.fromNamespaceAndPath("mhera", "night_vision_goggles");
-    private static final ResourceLocation ALLOY_CHESTPLATE = ResourceLocation.fromNamespaceAndPath("mhera", "alloy_chestplate");
+    private static final ResourceLocation SOLAR_HELMET =
+            ResourceLocation.fromNamespaceAndPath("mhera", "solar_helmet");
+    private static final ResourceLocation NIGHT_VISION_GOGGLES =
+            ResourceLocation.fromNamespaceAndPath("mhera", "night_vision_goggles");
+    private static final ResourceLocation ALLOY_CHESTPLATE =
+            ResourceLocation.fromNamespaceAndPath("mhera", "alloy_chestplate");
 
     private static final Deque<BufferEntry> BUFFER_STACK = new ArrayDeque<>();
     private static final Deque<Snapshot> SNAPSHOTS = new ArrayDeque<>();
@@ -61,15 +76,17 @@ public final class NanoPlayerVisibilityHandler {
     private static NanoArmorRenderer packArmRenderer;
     private static NanoArmorRenderer alloyArmRenderer;
 
-    private NanoPlayerVisibilityHandler() {
-    }
+    private NanoPlayerVisibilityHandler() {}
 
     public static MultiBufferSource currentBufferSource() {
         BufferEntry top = BUFFER_STACK.peek();
-        return top != null ? top.bufferSource : Minecraft.getInstance().renderBuffers().bufferSource();
+        return top != null
+                ? top.bufferSource
+                : Minecraft.getInstance().renderBuffers().bufferSource();
     }
 
-    private static boolean isWearingAny(LivingEntity entity, EquipmentSlot slot, ResourceLocation... ids) {
+    private static boolean isWearingAny(
+            LivingEntity entity, EquipmentSlot slot, ResourceLocation... ids) {
         Item item = entity.getItemBySlot(slot).getItem();
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
         for (ResourceLocation id : ids) {
@@ -89,11 +106,32 @@ public final class NanoPlayerVisibilityHandler {
         if (!(event.getRenderer().getModel() instanceof HumanoidModel<?> model)) {
             return;
         }
-        boolean hasHead = isWearingAny(entity, EquipmentSlot.HEAD, NANO_HELMET, QUANTUM_HELMET, HAZMAT_HELMET);
-        boolean hasOpenFaceHead = isWearingAny(entity, EquipmentSlot.HEAD, SOLAR_HELMET, NIGHT_VISION_GOGGLES);
-        boolean hasChest = isWearingAny(entity, EquipmentSlot.CHEST, NANO_CHESTPLATE, QUANTUM_CHESTPLATE, HAZMAT_CHESTPLATE,
-                ALLOY_CHESTPLATE, BATPACK, ADV_BATPACK, ENERGY_PACK, CF_PACK, JETPACK, ELECTRIC_JETPACK);
-        boolean hasLegs = isWearingAny(entity, EquipmentSlot.LEGS, NANO_LEGGINGS, QUANTUM_LEGGINGS, HAZMAT_LEGGINGS);
+        boolean hasHead =
+                isWearingAny(
+                        entity, EquipmentSlot.HEAD, NANO_HELMET, QUANTUM_HELMET, HAZMAT_HELMET);
+        boolean hasOpenFaceHead =
+                isWearingAny(entity, EquipmentSlot.HEAD, SOLAR_HELMET, NIGHT_VISION_GOGGLES);
+        boolean hasChest =
+                isWearingAny(
+                        entity,
+                        EquipmentSlot.CHEST,
+                        NANO_CHESTPLATE,
+                        QUANTUM_CHESTPLATE,
+                        HAZMAT_CHESTPLATE,
+                        ALLOY_CHESTPLATE,
+                        BATPACK,
+                        ADV_BATPACK,
+                        ENERGY_PACK,
+                        CF_PACK,
+                        JETPACK,
+                        ELECTRIC_JETPACK);
+        boolean hasLegs =
+                isWearingAny(
+                        entity,
+                        EquipmentSlot.LEGS,
+                        NANO_LEGGINGS,
+                        QUANTUM_LEGGINGS,
+                        HAZMAT_LEGGINGS);
 
         if (!hasHead && !hasOpenFaceHead && !hasChest && !hasLegs) {
             return;
@@ -149,12 +187,18 @@ public final class NanoPlayerVisibilityHandler {
         boolean isQuantum = QUANTUM_CHESTPLATE.equals(key);
         boolean isHazmat = HAZMAT_CHESTPLATE.equals(key);
         boolean isAlloy = ALLOY_CHESTPLATE.equals(key);
-        boolean isPack = BATPACK.equals(key) || ADV_BATPACK.equals(key) || ENERGY_PACK.equals(key)
-                || CF_PACK.equals(key) || JETPACK.equals(key) || ELECTRIC_JETPACK.equals(key);
+        boolean isPack =
+                BATPACK.equals(key)
+                        || ADV_BATPACK.equals(key)
+                        || ENERGY_PACK.equals(key)
+                        || CF_PACK.equals(key)
+                        || JETPACK.equals(key)
+                        || ELECTRIC_JETPACK.equals(key);
         if (!isNano && !isQuantum && !isHazmat && !isAlloy && !isPack) {
             return;
         }
-        if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof PlayerRenderer playerRenderer)) {
+        if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player)
+                instanceof PlayerRenderer playerRenderer)) {
             return;
         }
 
@@ -212,24 +256,32 @@ public final class NanoPlayerVisibilityHandler {
                 player,
                 chestStack,
                 playerModel,
-                isRight
-        );
+                isRight);
         event.setCanceled(true);
     }
 
-    private record BufferEntry(LivingEntity entity, MultiBufferSource bufferSource) {
-    }
+    private record BufferEntry(LivingEntity entity, MultiBufferSource bufferSource) {}
 
     private record Snapshot(
             HumanoidModel<?> model,
-            boolean head, boolean hat,
-            boolean body, boolean leftArm, boolean rightArm,
-            boolean leftLeg, boolean rightLeg,
-            boolean jacket, boolean leftSleeve, boolean rightSleeve,
-            boolean leftPants, boolean rightPants
-    ) {
+            boolean head,
+            boolean hat,
+            boolean body,
+            boolean leftArm,
+            boolean rightArm,
+            boolean leftLeg,
+            boolean rightLeg,
+            boolean jacket,
+            boolean leftSleeve,
+            boolean rightSleeve,
+            boolean leftPants,
+            boolean rightPants) {
         static Snapshot capture(HumanoidModel<?> m) {
-            boolean jacket = false, leftSleeve = false, rightSleeve = false, leftPants = false, rightPants = false;
+            boolean jacket = false,
+                    leftSleeve = false,
+                    rightSleeve = false,
+                    leftPants = false,
+                    rightPants = false;
             if (m instanceof PlayerModel<?> pm) {
                 jacket = pm.jacket.visible;
                 leftSleeve = pm.leftSleeve.visible;
@@ -239,11 +291,18 @@ public final class NanoPlayerVisibilityHandler {
             }
             return new Snapshot(
                     m,
-                    m.head.visible, m.hat.visible,
-                    m.body.visible, m.leftArm.visible, m.rightArm.visible,
-                    m.leftLeg.visible, m.rightLeg.visible,
-                    jacket, leftSleeve, rightSleeve, leftPants, rightPants
-            );
+                    m.head.visible,
+                    m.hat.visible,
+                    m.body.visible,
+                    m.leftArm.visible,
+                    m.rightArm.visible,
+                    m.leftLeg.visible,
+                    m.rightLeg.visible,
+                    jacket,
+                    leftSleeve,
+                    rightSleeve,
+                    leftPants,
+                    rightPants);
         }
 
         void restore() {

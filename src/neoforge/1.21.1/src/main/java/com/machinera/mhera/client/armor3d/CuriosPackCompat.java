@@ -1,19 +1,17 @@
 package com.machinera.mhera.client.armor3d;
 
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.fml.ModList;
 
-import java.lang.reflect.Method;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Predicate;
-
 /**
- * 零硬依賴 Curios 背部飾品欄讀取器：
- * 僅在遊戲有安裝 Curios 時透過快取反射讀取 back 槽位並尊重玩家的「隱藏飾品」開關；
- * 若未安裝 Curios 則完全靜默跳過，不造成任何依賴或崩潰。
+ * 零硬依賴 Curios 背部飾品欄讀取器： 僅在遊戲有安裝 Curios 時透過快取反射讀取 back 槽位並尊重玩家的「隱藏飾品」開關； 若未安裝 Curios
+ * 則完全靜默跳過，不造成任何依賴或崩潰。
  */
 public final class CuriosPackCompat {
     private static boolean initialized = false;
@@ -26,8 +24,7 @@ public final class CuriosPackCompat {
     private static Method getSlotsMethod;
     private static Method getStackInSlotMethod;
 
-    private CuriosPackCompat() {
-    }
+    private CuriosPackCompat() {}
 
     private static void ensureInit() {
         if (initialized) {
@@ -39,11 +36,18 @@ public final class CuriosPackCompat {
         }
         try {
             Class<?> curiosApi = Class.forName("top.theillusivec4.curios.api.CuriosApi");
-            Class<?> itemHandler = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
-            Class<?> stacksHandler = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler");
-            Class<?> dynamicHandler = Class.forName("top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler");
+            Class<?> itemHandler =
+                    Class.forName(
+                            "top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
+            Class<?> stacksHandler =
+                    Class.forName(
+                            "top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler");
+            Class<?> dynamicHandler =
+                    Class.forName(
+                            "top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler");
 
-            getCuriosInventoryMethod = curiosApi.getMethod("getCuriosInventory", LivingEntity.class);
+            getCuriosInventoryMethod =
+                    curiosApi.getMethod("getCuriosInventory", LivingEntity.class);
             getStacksHandlerMethod = itemHandler.getMethod("getStacksHandler", String.class);
             getStacksMethod = stacksHandler.getMethod("getStacks");
             getRendersMethod = stacksHandler.getMethod("getRenders");
@@ -55,7 +59,8 @@ public final class CuriosPackCompat {
         }
     }
 
-    public static ItemStack findVisibleBackPack(LivingEntity entity, Predicate<ItemStack> predicate) {
+    public static ItemStack findVisibleBackPack(
+            LivingEntity entity, Predicate<ItemStack> predicate) {
         ensureInit();
         if (!available || entity == null) {
             return ItemStack.EMPTY;
@@ -81,7 +86,9 @@ public final class CuriosPackCompat {
                     continue;
                 }
                 Object stackObj = getStackInSlotMethod.invoke(dynamicStacks, i);
-                if (stackObj instanceof ItemStack stack && !stack.isEmpty() && predicate.test(stack)) {
+                if (stackObj instanceof ItemStack stack
+                        && !stack.isEmpty()
+                        && predicate.test(stack)) {
                     return stack;
                 }
             }
@@ -92,6 +99,8 @@ public final class CuriosPackCompat {
     }
 
     public static boolean hasVisibleElytra(LivingEntity entity) {
-        return !findVisibleBackPack(entity, stack -> stack.is(Items.ELYTRA) || stack.canElytraFly(entity)).isEmpty();
+        return !findVisibleBackPack(
+                        entity, stack -> stack.is(Items.ELYTRA) || stack.canElytraFly(entity))
+                .isEmpty();
     }
 }

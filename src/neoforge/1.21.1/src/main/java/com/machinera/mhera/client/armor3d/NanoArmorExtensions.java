@@ -1,12 +1,11 @@
 package com.machinera.mhera.client.armor3d;
 
+import java.util.function.Supplier;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-
-import java.util.function.Supplier;
 
 public class NanoArmorExtensions implements IClientItemExtensions {
     private final Supplier<NanoArmorRenderer> factory;
@@ -18,8 +17,8 @@ public class NanoArmorExtensions implements IClientItemExtensions {
 
     @Override
     @SuppressWarnings("removal")
-    public HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot,
-                                                  HumanoidModel<?> original) {
+    public HumanoidModel<?> getHumanoidArmorModel(
+            LivingEntity entity, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
         if (this.renderer == null) {
             this.renderer = this.factory.get();
         }
