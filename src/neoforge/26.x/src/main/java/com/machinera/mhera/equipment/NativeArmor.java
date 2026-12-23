@@ -85,7 +85,7 @@ final class NativeArmor {
         return BuiltInRegistries.ITEM.getValue(id(path));
     }
 
-    private static Identifier id(String path) {
+    static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("mhera", path);
     }
 

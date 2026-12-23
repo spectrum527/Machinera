@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 200,
   "title": "Nightvision Goggles",
-  "summary": "Head-mounted goggles storing 800,000 FE that spend 800 FE in light level 7 or below to grant 12 seconds of Night Vision.",
+  "summary": "Brightens the view automatically at light level 7 or below and stores up to 800,000 FE.",
   "icon": "mhera:night_vision_goggles",
   "tags": [
     "nightvision goggles",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:night_vision_goggles> give hands-free visibility in caves and at night. When worn in the head slot at local raw brightness 7 or lower without an active Night Vision effect, they spend 800 FE to grant 240 ticks (12 seconds) of Night Vision."
+          "text": "At light level 7 or below, §<item;mhera:night_vision_goggles> brighten the view just like a QuantumSuit with charge in all four pieces. They add no potion effect, and taking them off immediately stops the extra lighting. An existing Night Vision effect continues normally and keeps the goggles from drawing power."
         },
         {
           "type": "table",
@@ -42,8 +42,8 @@
               "Local raw light level 7 or lower"
             ],
             [
-              "Cost and duration",
-              "800 FE per 240-tick (12 s) refresh (about 200 minutes on a full charge)"
+              "Power use",
+              "800 FE every 240 ticks (12 seconds), about 200 minutes on a full charge"
             ]
           ]
         },

@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:quantum_chestplate> is the chest piece of the QuantumSuit, holding 40,000,000 FE and retaining 4 base armor points even when unpowered. Whenever the wearer catches fire, it spends 800 FE to put out the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
+          "text": "The §<item;mhera:quantum_chestplate> is the chest piece of the QuantumSuit, holding 40,000,000 FE. It provides 12 armor points when charged and 8 when empty. Whenever the wearer catches fire, it spends 800 FE to put out the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
         },
         {
           "type": "table",
@@ -38,8 +38,12 @@
               "48,000 FE/t"
             ],
             [
-              "Base armor points",
-              "4"
+              "Armor (charged / empty)",
+              "12 / 8"
+            ],
+            [
+              "Armor toughness (charged / empty)",
+              "3 / 2"
             ],
             [
               "FE cost per hit (per piece)",
@@ -65,6 +69,7 @@
         {
           "type": "bullets",
           "items": [
+            "Wearing all four QuantumSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Wearing all four charged QuantumSuit pieces enables full-suit energy absorption, potion-free low-light visibility, and a 1.4x mining speed multiplier.",
             "With all four pieces powered, the suit also blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and reduces Sodium Hydroxide damage to 25% without Blindness.",
             "An attached §<item;mhera:electric_jetpack> tracks and charges its 120,000 FE flight reserve separately from the chestplate's 40,000,000 FE buffer."

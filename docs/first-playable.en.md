@@ -283,9 +283,18 @@ Mining Drills, Diamond Drills, Iridium Drills, Chainsaws, Electric Wrenches, Min
 
 At full attack cooldown the powered Chainsaw and the Mining, Diamond and Iridium Drills deal 10, 6, 7 and 8 damage respectively. Each damaging hit costs 100, 50, 80 or 800 EU. The Mining Laser shows the selected mode by name and its EU per shot when you cycle it. The Nano Saber has a short activation and impact sound.
 
-Each QuantumSuit piece holds 10,000,000 EU. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
+Each QuantumSuit piece holds 40,000,000 FE. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
 
-A complete matching NanoSuit or QuantumSuit spends charge from all four pieces to absorb incoming damage. With all four empty, the NanoSuit has 0 armor. The QuantumSuit helmet, chestplate, leggings and boots retain 2, 4, 2 and 2 armor points. A fully worn, powered QuantumSuit brightens dark places and underwater views, and multiplies mining speed by 1.4. Both abilities work independently of potions.
+Each NanoSuit and QuantumSuit piece uses its own charge to absorb damage. Its armor and toughness drop when it runs out of power and return when it recharges. The table shows totals for each complete suit.
+
+| Suit | Armor when charged | Armor when empty | Toughness when charged | Toughness when empty |
+| --- | ---: | ---: | ---: | ---: |
+| NanoSuit | 24 | 10 | 8 | 4 |
+| QuantumSuit | 32 | 20 | 12 | 8 |
+
+A complete NanoSuit or QuantumSuit prevents attack knockback even when empty. This protection ends if you remove a piece or mix the two suits.
+
+Wearing all four QuantumSuit pieces with charge remaining in each brightens dark places and underwater views and multiplies mining speed by 1.4. Nightvision Goggles use the same lighting at light level 7 or below, spending 800 FE every 12 seconds. Neither adds a Night Vision potion effect.
 
 Wearing a BatPack, Advanced BatPack, or Energy Pack recharges handheld electric tools automatically as you mine. With Curios installed, battery packs and jetpacks work from the back slot and charge on Charge Pads; if both your chestplate slot and back slot hold compatible gear, the chestplate takes priority.
 

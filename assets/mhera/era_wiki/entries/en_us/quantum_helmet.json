@@ -35,8 +35,12 @@
               "40,000,000 FE, charging at 48,000 FE/t"
             ],
             [
-              "Base armor points",
-              "2 (retained even when unpowered)"
+              "Armor (charged / empty)",
+              "5 / 3"
+            ],
+            [
+              "Armor toughness (charged / empty)",
+              "3 / 2"
             ],
             [
               "Underwater air refill (air at or below 100)",
@@ -70,6 +74,7 @@
         {
           "type": "bullets",
           "items": [
+            "Wearing all four QuantumSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Wearing all four charged QuantumSuit pieces brightens dark areas without adding a Night Vision potion effect and multiplies block breaking speed by 1.4x.",
             "Recharges in an §<link;mhera:mfsu#overview;EV Storage Unit>, an EV Charge Pad, or with a §<item;mhera:charging_lapotron_crystal>."
           ]

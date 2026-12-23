@@ -21,7 +21,8 @@ abstract class QuantumLightmapMixin {
 
     @Inject(method = "extract", at = @At("HEAD"), remap = false)
     private void mhera$begin(LightmapRenderState state, float partialTick, CallbackInfo callback) {
-        boolean active = ArmorEffects.poweredQuantum(Minecraft.getInstance().player);
+        var client = Minecraft.getInstance();
+        boolean active = ArmorEffects.nightVision(client.player, client.level);
         if (active != mhera$active) needsUpdate = true;
         mhera$active = active;
     }

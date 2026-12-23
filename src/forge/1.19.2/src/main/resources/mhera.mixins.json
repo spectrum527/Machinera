@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "com.machinera.mhera.mixin",
   "compatibilityLevel": "JAVA_17",
+  "mixins": ["PoweredArmorMixin"],
   "server": ["ServerWorldAccessMixin"],
   "client": ["QuantumLightmapMixin", "ClientWorldAccessMixin"],
   "injectors": {"defaultRequire": 1}

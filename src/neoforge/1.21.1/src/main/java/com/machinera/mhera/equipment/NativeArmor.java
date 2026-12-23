@@ -94,7 +94,7 @@ final class NativeArmor {
         return BuiltInRegistries.ITEM.get(id(path));
     }
 
-    private static ResourceLocation id(String path) {
+    static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("mhera", path);
     }
 

@@ -1,11 +1,13 @@
 package com.machinera.mhera.gametest;
 
+import com.machinera.mhera.armortest.ElectricArmorChecks;
 import com.machinera.mhera.equipment.ArmorEffects;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.gameplay.PortableGear;
 import com.machinera.mhera.industrial.Radiation;
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -171,7 +173,13 @@ final class ArmorChecks {
         poweredImpact(level, player, "quantum", 200000, check);
         level.getServer().setDifficulty(priorDifficulty, true);
         miningAndNightVision(level, player, check);
-        unchargedQuantumPieces(player, check);
+        ElectricArmorChecks.goggles(
+                level,
+                player,
+                equip(player, EquipmentSlot.HEAD, "night_vision_goggles", 1600),
+                PortableGear::stored,
+                ArmorChecks::tick,
+                check);
         killBoundary(level, check);
     }
 
@@ -251,10 +259,14 @@ final class ArmorChecks {
             String family,
             int cost,
             BiConsumer<String, Boolean> check) {
-        suit(player, family, 0);
-        check.accept(
-                family + "-empty-native-armor",
-                player.getArmorValue() == (family.equals("quantum") ? 10 : 0));
+        Consumer<String> attack = kind -> NativeArmorCheckAccess.impact(level, player, kind, 10);
+        ElectricArmorChecks.protection(
+                player,
+                family,
+                suit(player, family, 0),
+                PortableGear::restoreEnergy,
+                attack,
+                check);
         for (String source : new String[] {"melee", "fire", "fall", "magic", "void"}) {
             var stacks = suit(player, family, 800000);
             player.setHealth(20);
@@ -322,6 +334,7 @@ final class ArmorChecks {
                         && PortableGear.stored(mixed) == 800000 - otherCost
                         && stacks.subList(1, 4).stream()
                                 .allMatch(piece -> PortableGear.stored(piece) == 800000 - cost));
+        ElectricArmorChecks.mixed(player, family, attack, check);
 
         stacks = suit(player, family, 800000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
@@ -350,7 +363,9 @@ final class ArmorChecks {
         suit(player, "quantum", 200000);
         check.accept(
                 "quantum-vision-no-potion",
-                ArmorEffects.poweredQuantum(player) && !player.hasEffect(MobEffects.NIGHT_VISION));
+                ArmorEffects.poweredQuantum(player)
+                        && ArmorEffects.nightVision(player, level)
+                        && !player.hasEffect(MobEffects.NIGHT_VISION));
         float boosted = NativeArmorCheckAccess.miningSpeed(player);
         float boostedProgress =
                 Blocks.STONE
@@ -367,26 +382,15 @@ final class ArmorChecks {
                 normalProgress > 0 && Math.abs(boostedProgress - normalProgress * 1.4F) < 0.0001F);
         check.accept(
                 "quantum-mining-speed-one-point-four", Math.abs(boosted - normal * 1.4F) < 0.0001F);
-        check.accept("quantum-effect-stops-on-removal", !ArmorEffects.poweredQuantum(player));
+        check.accept(
+                "quantum-effect-stops-on-removal",
+                !ArmorEffects.poweredQuantum(player) && !ArmorEffects.nightVision(player, level));
         player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200));
         suit(player, "quantum", 200000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         tick(player);
         check.accept("player-night-vision-is-preserved", player.hasEffect(MobEffects.NIGHT_VISION));
         player.removeEffect(MobEffects.NIGHT_VISION);
-    }
-
-    private static void unchargedQuantumPieces(
-            ServerPlayer player, BiConsumer<String, Boolean> check) {
-        int[] expected = {2, 4, 2, 2};
-        for (int i = 0; i < SUIT_SLOTS.length; i++) {
-            for (var slot : SUIT_SLOTS) player.setItemSlot(slot, ItemStack.EMPTY);
-            equip(player, SUIT_SLOTS[i], "quantum_" + SUIT_PARTS[i], 0);
-            player.doTick();
-            check.accept(
-                    "quantum-empty-" + SUIT_PARTS[i] + "-armor-points",
-                    player.getArmorValue() == expected[i]);
-        }
     }
 
     private static void killBoundary(ServerLevel level, BiConsumer<String, Boolean> check) {

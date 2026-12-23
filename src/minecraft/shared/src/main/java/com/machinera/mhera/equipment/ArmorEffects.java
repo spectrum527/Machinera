@@ -11,14 +11,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** Server gameplay for worn industrial equipment shared by the supported loaders. */
+/** Gameplay and visual state for worn industrial equipment shared by the supported loaders. */
 public final class ArmorEffects {
     /** Native slot, material and physical durability of an industrial wearable. */
     public record Piece(
@@ -105,7 +106,7 @@ public final class ArmorEffects {
         return null;
     }
 
-    /** Reads the portable EU definition from an electric armor stack. */
+    /** Reads the portable FE definition from an electric armor stack. */
     public static PortableEquipment electric(ItemStack stack) {
         return stack.getItem() instanceof Wearable item ? item.piece().electric() : null;
     }
@@ -126,6 +127,8 @@ public final class ArmorEffects {
     private static final EquipmentSlot CHEST = EquipmentSlot.CHEST;
     private static final EquipmentSlot LEGS = EquipmentSlot.LEGS;
     private static final EquipmentSlot FEET = EquipmentSlot.FEET;
+    private static final int GOGGLES_COST = 800;
+    private static final int GOGGLES_TICKS = 240;
 
     /** Wearable items instantiated by the platform using native armor or equippable items. */
     public static final List<Piece> PIECES =
@@ -197,12 +200,7 @@ public final class ArmorEffects {
                         && wears(legs, "quantum_leggings")
                         && ArmorPlatform.spend(legs, 400);
         ArmorPlatform.sprint(player, boost);
-        if (wears(head, "night_vision_goggles")
-                && ArmorPlatform.dark(level, player.blockPosition())
-                && !player.hasEffect(MobEffects.NIGHT_VISION)
-                && ArmorPlatform.spend(head, 800)) {
-            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 240, 0, false, false));
-        }
+        if (wears(head, "night_vision_goggles")) tickGoggles(level, player, head);
         if (wears(head, "solar_helmet") && ArmorPlatform.sunlight(level, player)) {
             ArmorPlatform.chargeWorn(player, 4);
         }
@@ -211,6 +209,35 @@ public final class ArmorEffects {
         } else {
             WALKS.remove(player);
         }
+    }
+
+    private static boolean dark(Level level, LivingEntity wearer) {
+        return level.getMaxLocalRawBrightness(wearer.blockPosition()) <= 7;
+    }
+
+    private static void tickGoggles(ServerLevel level, ServerPlayer player, ItemStack goggles) {
+        long now = level.getGameTime();
+        long until = ArmorPlatform.gogglesUntil(goggles);
+        if (until > now) return;
+        if (!player.hasEffect(MobEffects.NIGHT_VISION)
+                && dark(level, player)
+                && ArmorPlatform.spend(goggles, GOGGLES_COST)) {
+            ArmorPlatform.setGogglesUntil(goggles, now + GOGGLES_TICKS);
+        } else if (until != 0) {
+            ArmorPlatform.setGogglesUntil(goggles, 0);
+        }
+    }
+
+    /** Whether the local lightmap should be brightened by the worn equipment. */
+    public static boolean nightVision(LivingEntity wearer, Level level) {
+        if (wearer == null || level == null) return false;
+        var head = wearer.getItemBySlot(HEAD);
+        if (!wears(head, "night_vision_goggles")) return poweredQuantum(wearer);
+        if (!wearer.isAlive() || wearer.isSpectator()) return false;
+        // Keep the last paid interval even if it used the last FE. Predict renewal in the dark
+        // so a delayed equipment packet cannot cause a dark frame between intervals.
+        return ArmorPlatform.gogglesUntil(head) > level.getGameTime()
+                || (ArmorPlatform.energy(head) >= GOGGLES_COST && dark(level, wearer));
     }
 
     private static void quantumHelmet(ServerLevel level, ServerPlayer player, ItemStack helmet) {
@@ -295,6 +322,12 @@ public final class ArmorEffects {
         }
     }
 
+    // Knockback resistance belongs to a complete physical suit, even when an impact drains it.
+    static void equipmentChanged(LivingEntity wearer, EquipmentSlot slot) {
+        if (ARMOR.contains(slot))
+            ArmorPlatform.knockbackResistance(wearer, completeSuit(wearer) != null);
+    }
+
     /** Whether the four matching nano pieces currently contain usable charge. */
     public static boolean poweredNano(LivingEntity wearer) {
         if (wearer == null || wornCompleteSuit(wearer) != SuitTier.NANO) return false;
@@ -355,19 +388,18 @@ public final class ArmorEffects {
         return (float) Math.min(1, absorbed);
     }
 
+    /** Sum only this mod's equipped armor modifiers, excluding base points and other equipment. */
+    public static double equippedArmorPoints(AttributeInstance armor) {
+        double points = 0;
+        for (var slot : ARMOR) points += ArmorPlatform.armorPoints(armor, slot);
+        return points;
+    }
+
     static Defense protection(ItemStack stack) {
         var suit = suit(stack);
         if (suit == null || !(stack.getItem() instanceof Wearable wearable)) return null;
-        var slot = wearable.piece().slot();
-        int points =
-                suit == Suit.QUANTUM
-                        ? switch (slot) {
-                            case HEAD, LEGS, FEET -> 2;
-                            case CHEST -> 4;
-                            default -> 0;
-                        }
-                        : 0;
-        return new Defense(slot, points, 0);
+        var stats = ArmorPlatform.energy(stack) > 0 ? suit.charged() : suit.empty();
+        return stats.forSlot(wearable.piece().slot());
     }
 
     private static Suit suit(ItemStack stack) {
@@ -378,9 +410,30 @@ public final class ArmorEffects {
         };
     }
 
-    private record Suit(int minimum, int perDamage) {
-        private static final Suit NANO = new Suit(5_000, 1_250);
-        private static final Suit QUANTUM = new Suit(20_000, 5_000);
+    private record Suit(int minimum, int perDamage, Protection charged, Protection empty) {
+        private static final Suit NANO =
+                new Suit(
+                        5_000, 1_250, new Protection(4, 9, 7, 4, 2), new Protection(2, 4, 2, 2, 1));
+        private static final Suit QUANTUM =
+                new Suit(
+                        20_000,
+                        5_000,
+                        new Protection(5, 12, 10, 5, 3),
+                        new Protection(3, 8, 6, 3, 2));
+    }
+
+    private record Protection(int helmet, int chestplate, int leggings, int boots, int toughness) {
+        Defense forSlot(EquipmentSlot slot) {
+            int armor =
+                    switch (slot) {
+                        case HEAD -> helmet;
+                        case CHEST -> chestplate;
+                        case LEGS -> leggings;
+                        case FEET -> boots;
+                        default -> throw new IllegalArgumentException("Not an armor slot: " + slot);
+                    };
+            return new Defense(slot, armor, toughness);
+        }
     }
 
     record Defense(EquipmentSlot slot, int armor, int toughness) {}

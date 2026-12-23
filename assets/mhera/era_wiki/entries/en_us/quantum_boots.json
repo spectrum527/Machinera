@@ -37,8 +37,12 @@
               "48,000 FE/t"
             ],
             [
-              "Base armor points",
-              "2"
+              "Armor (charged / empty)",
+              "5 / 3"
+            ],
+            [
+              "Armor toughness (charged / empty)",
+              "3 / 2"
             ],
             [
               "Boosted jump cost",
@@ -64,6 +68,7 @@
         {
           "type": "bullets",
           "items": [
+            "Wearing all four QuantumSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Charged QuantumSuit pieces absorb fall impact using stored FE; check remaining charge across the suit before making high jumps.",
             "Wearing all four charged QuantumSuit pieces also enables dark-area visibility and 1.4x block breaking speed."
           ]

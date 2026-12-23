@@ -46,8 +46,12 @@
               "max(20,000 FE, incoming damage x 5,000 FE)"
             ],
             [
-              "Unpowered armor value",
-              "0"
+              "Armor (charged / empty)",
+              "9 / 4"
+            ],
+            [
+              "Armor toughness (charged / empty)",
+              "2 / 1"
             ],
             [
               "Upgrade path",
@@ -69,6 +73,7 @@
         {
           "type": "bullets",
           "items": [
+            "Wearing all four NanoSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Each worn NanoSuit piece covers one quarter of an incoming hit, scaling proportionally if a piece holds less FE than the full hit cost.",
             "Wearing all four powered NanoSuit pieces blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and reduces Sodium Hydroxide damage to 25% without Blindness.",
             "Recharges in an §<link;mhera:mfe#overview;HV Storage Unit>, §<link;mhera:mfsu#overview;EV Storage Unit>, or HV or EV Charge Pad."

@@ -37,8 +37,12 @@
               "48,000 FE/t"
             ],
             [
-              "Base armor points",
-              "2"
+              "Armor (charged / empty)",
+              "10 / 6"
+            ],
+            [
+              "Armor toughness (charged / empty)",
+              "3 / 2"
             ],
             [
               "Sprint boost drain",
@@ -64,6 +68,7 @@
         {
           "type": "bullets",
           "items": [
+            "Wearing all four QuantumSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Sprint boost turns off automatically when walking normally, swimming underwater, or riding a vehicle.",
             "Pairs well with §<link;mhera:quantum_boots#overview;QuantumSuit Boots> boosted jumps across rough terrain."
           ]

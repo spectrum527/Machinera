@@ -1,5 +1,6 @@
 package com.machinera.mhera.forge.qa;
 
+import com.machinera.mhera.armortest.ElectricArmorChecks;
 import com.machinera.mhera.equipment.ArmorEffects;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.forge.equipment.ForgeGear;
@@ -7,6 +8,7 @@ import com.machinera.mhera.industrial.Radiation;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -16,12 +18,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent;
@@ -181,7 +185,13 @@ final class ForgeArmorChecks {
         poweredImpact(level, player, "quantum", 200_000, check);
         level.getServer().setDifficulty(priorDifficulty, true);
         miningAndNightVision(level, player, check);
-        unchargedQuantumPieces(player, check);
+        ElectricArmorChecks.goggles(
+                level,
+                player,
+                equip(player, EquipmentSlot.HEAD, "night_vision_goggles", 1600),
+                ForgeGear::stored,
+                ForgeArmorChecks::tick,
+                check);
         killBoundary(level, check);
     }
 
@@ -279,10 +289,9 @@ final class ForgeArmorChecks {
             String family,
             int cost,
             BiConsumer<String, Boolean> check) {
-        suit(player, family, 0);
-        check.accept(
-                family + "-empty-native-armor",
-                player.getArmorValue() == (family.equals("quantum") ? 10 : 0));
+        Consumer<String> attack = kind -> impact(player, kind, 10);
+        ElectricArmorChecks.protection(
+                player, family, suit(player, family, 0), ForgeGear::restoreEnergy, attack, check);
         for (String source : new String[] {"melee", "fire", "fall", "magic", "void"}) {
             var stacks = suit(player, family, 800_000);
             player.setHealth(20);
@@ -339,6 +348,7 @@ final class ForgeArmorChecks {
                         && ForgeGear.stored(mixed) == 800_000 - otherCost
                         && stacks.subList(1, 4).stream()
                                 .allMatch(piece -> ForgeGear.stored(piece) == 800_000 - cost));
+        ElectricArmorChecks.mixed(player, family, attack, check);
 
         stacks = suit(player, family, 800_000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
@@ -367,7 +377,9 @@ final class ForgeArmorChecks {
         suit(player, "quantum", 200_000);
         check.accept(
                 "quantum-vision-no-potion",
-                ArmorEffects.poweredQuantum(player) && !player.hasEffect(MobEffects.NIGHT_VISION));
+                ArmorEffects.poweredQuantum(player)
+                        && ArmorEffects.nightVision(player, level)
+                        && !player.hasEffect(MobEffects.NIGHT_VISION));
         float boosted =
                 player.getDigSpeed(Blocks.STONE.defaultBlockState(), player.blockPosition());
         float boostedProgress =
@@ -385,26 +397,15 @@ final class ForgeArmorChecks {
                 normalProgress > 0 && Math.abs(boostedProgress - normalProgress * 1.4F) < 0.0001F);
         check.accept(
                 "quantum-mining-speed-one-point-four", Math.abs(boosted - normal * 1.4F) < 0.0001F);
-        check.accept("quantum-effect-stops-on-removal", !ArmorEffects.poweredQuantum(player));
+        check.accept(
+                "quantum-effect-stops-on-removal",
+                !ArmorEffects.poweredQuantum(player) && !ArmorEffects.nightVision(player, level));
         player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 200));
         suit(player, "quantum", 200_000);
         player.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         tick(player);
         check.accept("player-night-vision-is-preserved", player.hasEffect(MobEffects.NIGHT_VISION));
         player.removeEffect(MobEffects.NIGHT_VISION);
-    }
-
-    private static void unchargedQuantumPieces(
-            ServerPlayer player, BiConsumer<String, Boolean> check) {
-        int[] expected = {2, 4, 2, 2};
-        for (int i = 0; i < SUIT_SLOTS.length; i++) {
-            for (var slot : SUIT_SLOTS) player.setItemSlot(slot, ItemStack.EMPTY);
-            equip(player, SUIT_SLOTS[i], "quantum_" + SUIT_PARTS[i], 0);
-            player.doTick();
-            check.accept(
-                    "quantum-empty-" + SUIT_PARTS[i] + "-armor-points",
-                    player.getArmorValue() == expected[i]);
-        }
     }
 
     private static void killBoundary(ServerLevel level, BiConsumer<String, Boolean> check) {
@@ -417,6 +418,16 @@ final class ForgeArmorChecks {
     }
 
     private static void impact(ServerPlayer player, String kind, float amount) {
+        if (kind.equals("punch")) {
+            new Arrow(player.getLevel(), player.getX() - 2, player.getY(), player.getZ()) {
+                void hit() {
+                    setKnockback(2);
+                    setDeltaMovement(1, 0, 0);
+                    onHitEntity(new EntityHitResult(player));
+                }
+            }.hit();
+            return;
+        }
         var source =
                 switch (kind) {
                     case "melee" ->
