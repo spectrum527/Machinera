@@ -88,7 +88,8 @@ tasks.named('processResources') {
     }
     from('../metadata') {
         expand version: project.version, neoForgeVersion: neoForgeVersion,
-                minecraftVersion: minecraftVersion, loaderMetadata: loaderMetadata
+                minecraftVersion: minecraftVersion, loaderMetadata: loaderMetadata,
+                iconKey: minecraftVersion == '26.2' ? 'iconFile' : 'logoFile'
     }
 }
 tasks.named('jar') {

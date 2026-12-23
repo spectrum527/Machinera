@@ -147,7 +147,12 @@ class BuildContractTest {
                         platform.target());
                 assertTrue(text.contains("displayName=\"Machinera (机电纪元)\""), platform.target());
                 assertTrue(text.contains("authors=\"Alex9125\""), platform.target());
-                assertTrue(text.contains("logoFile=\"logo.png\""), platform.target());
+                if ("26.2".equals(platform.target())) {
+                    assertTrue(text.contains("iconFile=\"logo.png\""), platform.target());
+                    assertFalse(text.contains("logoFile="), platform.target());
+                } else {
+                    assertTrue(text.contains("logoFile=\"logo.png\""), platform.target());
+                }
                 assertTrue(text.contains("logoBlur=false"), platform.target());
                 assertNotNull(jar.getJarEntry("logo.png"), platform.target() + ": logo.png");
                 assertTrue(
