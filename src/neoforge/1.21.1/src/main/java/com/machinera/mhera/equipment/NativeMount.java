@@ -30,10 +30,9 @@ final class NativeMount {
                 && armor.getEquipmentSlot() == EquipmentSlot.CHEST;
     }
 
-    static ItemStack electricJetpack() {
+    static ItemStack electricJetpack(String path) {
         return new ItemStack(
-                BuiltInRegistries.ITEM.get(
-                        ResourceLocation.fromNamespaceAndPath("mhera", "electric_jetpack")));
+                BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("mhera", path)));
     }
 
     private static final class AttachRecipe extends CustomRecipe {

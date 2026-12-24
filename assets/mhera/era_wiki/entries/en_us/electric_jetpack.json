@@ -3,10 +3,10 @@
   "category": "armor_vehicles",
   "order": 220,
   "title": "Electric Jetpack",
-  "summary": "Electric flight pack holding 120,000 FE that spends 32 FE/t on thrust and 28 FE/t on hover, and mounts onto chestplates.",
+  "summary": "Stores 400,000 FE for thrust and hovering. Can be mounted on a chestplate.",
   "icon": "mhera:electric_jetpack",
   "tags": [
-    "electric jetpack",
+    "Electric Jetpack",
     "flight",
     "hover"
   ],
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:electric_jetpack> provides FE-powered climb thrust and hover control from a 120,000 FE reserve. Wear it directly in the chest or Curios back slot, or attach it to an unmounted chestplate with a §<link;mhera:jetpack_attachment_plate#overview;Jetpack Attachment Plate>."
+          "text": "Use a storage unit or a charge pad to recharge. Mount the pack with a §<item;mhera:jetpack_attachment_plate>. Flight draws only from the pack’s independent reserve."
         },
         {
           "type": "table",
@@ -30,20 +30,16 @@
           ],
           "rows": [
             [
-              "Energy capacity",
-              "120,000 FE"
+              "Capacity",
+              "400,000 FE"
             ],
             [
-              "Charging rate",
+              "Charge limit",
               "240 FE/t"
             ],
             [
-              "Normal / hover drain",
-              "32 FE/t / 28 FE/t"
-            ],
-            [
-              "Mounting",
-              "Direct chest/back wear or chestplate attachment"
+              "Thrust / hover",
+              "32 / 28 FE/t"
             ]
           ]
         },
@@ -51,6 +47,20 @@
           "type": "recipe",
           "item": "mhera:electric_jetpack",
           "title": "Electric Jetpack recipe"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Flight controls",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wear the pack in your chest slot or a functional Curios back slot. Tap G to change modes or hold it for half a second to turn the pack off or on. Jump normally while it is off. You can rebind the controls.",
+            "Hold Jump for thrust and release to fall. In hover mode, use Jump to climb or Sneak + Jump to descend. Release both to hold altitude.",
+            "A warning appears below 10%. The chest slot takes priority. When that pack runs out, the spare takes over. The last pack reserves about five seconds for a controlled descent of roughly 15 blocks. Pick a landing spot early."
+          ]
         }
       ]
     }

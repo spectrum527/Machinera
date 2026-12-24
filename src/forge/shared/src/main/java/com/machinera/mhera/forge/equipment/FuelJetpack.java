@@ -1,7 +1,8 @@
 package com.machinera.mhera.forge.equipment;
 
+import com.machinera.mhera.content.Jetpack;
+import com.machinera.mhera.equipment.FlightTank;
 import com.machinera.mhera.forge.content.ForgeContent;
-import com.machinera.mhera.industrial.WorkshopPlatform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
@@ -13,40 +14,59 @@ import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** The wearable 30-bucket biogas tank. */
-final class FuelJetpack extends Item {
-    private static final int CAPACITY = 30_000;
+/** The original fuel tank and the early compressed-air tank. */
+final class FuelJetpack extends Item implements FlightTank {
+    private static final String CREDIT = "mhera_jetpack_heat";
+    private final Jetpack kind;
 
-    FuelJetpack() {
-        super(ForgeContent.itemProperties("jetpack").stacksTo(1));
+    FuelJetpack(Jetpack kind) {
+        super(ForgeContent.itemProperties(kind.path).stacksTo(1));
+        this.kind = kind;
     }
 
-    private static boolean accepts(FluidStack fluid) {
-        if (fluid.isEmpty()) return false;
+    @Override
+    public Jetpack kind() {
+        return kind;
+    }
+
+    private int heatOf(FluidStack fluid) {
+        if (fluid.isEmpty()) return 0;
         var key = ForgeRegistries.FLUIDS.getKey(fluid.getFluid());
-        return key != null
-                && WorkshopPlatform.fluidMatches(key.toString(), "mhera:biogas", "forge:biogas");
+        return key == null ? 0 : heat(key.toString());
     }
 
     @Override
     public ICapabilityProvider initCapabilities(ItemStack stack, CompoundTag serialized) {
-        return new FluidHandlerItemStack(stack, CAPACITY) {
+        return new FluidHandlerItemStack(stack, kind.capacity) {
             @Override
             public boolean canFillFluidType(FluidStack fluid) {
-                return super.canFillFluidType(fluid) && accepts(fluid);
+                return super.canFillFluidType(fluid) && heatOf(fluid) > 0;
             }
         };
     }
 
-    static boolean consume(ItemStack pack, boolean hover, boolean creative) {
-        var holder = pack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).resolve();
-        if (holder.isEmpty()) return false;
-        var tank = holder.orElseThrow();
-        var stored = tank.getFluidInTank(0);
-        if (!accepts(stored)) return false;
-        int demand = hover ? 1 : 2;
-        if (tank.drain(demand, FluidAction.SIMULATE).getAmount() != demand) return false;
-        return creative || tank.drain(demand, FluidAction.EXECUTE).getAmount() == demand;
+    @Override
+    public Jetpack.Fuel fuel(ItemStack stack) {
+        var stored =
+                stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM)
+                        .map(handler -> handler.getFluidInTank(0))
+                        .orElse(FluidStack.EMPTY);
+        return new Jetpack.Fuel(
+                Math.min(kind.capacity, stored.getAmount()),
+                heatOf(stored),
+                kind == Jetpack.GAS && stack.hasTag() ? stack.getTag().getInt(CREDIT) : 0);
+    }
+
+    @Override
+    public boolean withdraw(ItemStack stack, Jetpack.Debit debit) {
+        int amount = debit.millibuckets();
+        var tank = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).resolve().orElse(null);
+        if (tank == null
+                || tank.drain(amount, FluidAction.SIMULATE).getAmount() != amount
+                || tank.drain(amount, FluidAction.EXECUTE).getAmount() != amount) return false;
+        if (debit.credit() > 0) stack.getOrCreateTag().putInt(CREDIT, debit.credit());
+        else stack.removeTagKey(CREDIT);
+        return true;
     }
 
     @Override
@@ -56,22 +76,16 @@ final class FuelJetpack extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return volume(stack) > 0;
+        return fuel(stack).volume() > 0;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return (int) Math.round(13D * volume(stack) / CAPACITY);
+        return (int) Math.round(13D * fuel(stack).volume() / kind.capacity);
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        return 0xB7CC6E;
-    }
-
-    private static int volume(ItemStack stack) {
-        return stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM)
-                .map(handler -> handler.getFluidInTank(0).getAmount())
-                .orElse(0);
+        return kind == Jetpack.AIR ? 0x69CFE9 : 0xB7CC6E;
     }
 }

@@ -345,7 +345,7 @@ final class LegacyRecords {
                 props,
                 props,
                 forge ? "mhera_mounted_jetpack_fe" : "mhera:mounted_jetpack_fe",
-                120000,
+                PortableEquipment.ELECTRIC_JETPACK.capacity,
                 forge ? "mhera_mounted_jetpack" : "mhera:mounted_jetpack");
         if (count != 1)
             for (String balance : BALANCES)

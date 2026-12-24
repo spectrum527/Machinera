@@ -63,6 +63,15 @@ public final class ClientServices {
         registerMenuScreen(modBus, WorkshopPlatform::menuType, WorkshopScreen::new);
         registerMenuScreen(modBus, ChemicalPoolPlatform::menuType, ChemicalPoolScreen::new);
         Client.registerReload(modBus, STATUS_LISTENER, services.resources);
+        gameBus.addListener(
+                net.neoforged.neoforge.client.event.RenderGuiEvent.Post.class,
+                event -> {
+                    var client = Minecraft.getInstance();
+                    if (!ClientScreenAccess.hudHidden(client))
+                        com.machinera.mhera.equipment.JetpackClient.draw(
+                                com.machinera.mhera.gui.PanelGraphics.at(
+                                        event.getGuiGraphics(), client.font, 0, 0));
+                });
         gameBus.addListener(ScreenEvent.KeyPressed.Pre.class, services::rememberScreenInput);
         gameBus.addListener(InputEvent.Key.class, services::onKey);
         gameBus.addListener(InputEvent.MouseButton.Pre.class, services::onMouseButton);

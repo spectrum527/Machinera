@@ -127,7 +127,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In Enrich fluid mode, placing an empty cell or bucket in the left container slot fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of §<item;mhera:coolant> from 8 down to 1 (saving 87.5%). The center tank-swap button moves fluid between the inlet and outlet tanks directly inside the interface without external piping. Fill mode accepts empty and partially filled containers to top up 4,000 mB tools such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, while Empty mode also drains large unstackable containers exceeding 8,000 mB (such as a 30,000 mB Fuel Jetpack) in batches based on available tank space."
+          "text": "In Enrich fluid mode, placing an empty cell or bucket in the left container slot fills that container directly with the enriched fluid instead of sending it to the outlet tank. Using Distilled Water cuts Lapis Lazuli Dust consumption per bucket of §<item;mhera:coolant> from 8 down to 1 (saving 87.5%). The center tank-swap button moves fluid between the inlet and outlet tanks directly inside the interface without external piping. Fill mode accepts empty and partially filled containers to top up 4,000 mB tools such as the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> and §<link;mhera:chemical_sprayer#overview;Chemical Sprayer>, while Empty mode also drains large unstackable containers exceeding 8,000 mB (such as a 30,000 mB Gas Jetpack) in batches based on available tank space."
         }
       ]
     }

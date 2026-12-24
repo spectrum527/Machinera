@@ -1,5 +1,6 @@
 package com.machinera.mhera.audio;
 
+import com.machinera.mhera.client.HudCorner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,6 +17,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public final class MachineSoundConfig {
     private static final ForgeConfigSpec SPEC;
     private static final ForgeConfigSpec.BooleanValue ENABLED;
+    private static final ForgeConfigSpec.EnumValue<HudCorner> JETPACK_HUD;
 
     static {
         var builder = new ForgeConfigSpec.Builder();
@@ -23,6 +25,10 @@ public final class MachineSoundConfig {
                 builder.comment(ClientMachineAudio.COMMENT)
                         .translation(ClientMachineAudio.OPTION)
                         .define("machineSounds", true);
+        JETPACK_HUD =
+                builder.comment("Corner for the jetpack flight display on this client.")
+                        .translation(HudCorner.OPTION)
+                        .defineEnum("jetpackHudPosition", HudCorner.DEFAULT);
         SPEC = builder.build();
     }
 
@@ -53,11 +59,31 @@ public final class MachineSoundConfig {
                         OptionInstance.cachedConstantTooltip(tooltip),
                         enabled(),
                         MachineSoundConfig::setEnabled);
+        var hud =
+                new OptionInstance<>(
+                        HudCorner.OPTION + ".short",
+                        OptionInstance.cachedConstantTooltip(
+                                Component.translatable(HudCorner.OPTION + ".tooltip")),
+                        (caption, corner) -> corner.getTranslatedName(),
+                        new OptionInstance.Enum<>(
+                                java.util.List.of(HudCorner.values()),
+                                com.mojang.serialization.Codec.STRING.xmap(
+                                        HudCorner::valueOf, HudCorner::name)),
+                        jetpackHudPosition(),
+                        corner -> {
+                            JETPACK_HUD.set(corner);
+                            JETPACK_HUD.save();
+                        });
         return new SimpleOptionsSubScreen(
                 parent,
                 client.options,
                 Component.translatable("mhera.configuration.title"),
-                new OptionInstance<?>[] {sounds}) {};
+                new OptionInstance<?>[] {sounds, hud}) {};
+    }
+
+    /** The local HUD corner, including during client startup before config loading. */
+    public static HudCorner jetpackHudPosition() {
+        return SPEC.isLoaded() ? JETPACK_HUD.get() : HudCorner.DEFAULT;
     }
 
     static boolean enabled() {

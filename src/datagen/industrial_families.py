@@ -341,6 +341,14 @@ def _crafting(repo, registered, eligible, forge, modern, write):
             ["mhera:deepslate_tin_ore"], ["mhera:deepslate_lead_ore"], ["mhera:deepslate_uranium_ore"]
         ):
             continue
+        # Keep the published recipe IDs and shapes while changing the equipment progression.
+        if result == "mhera:jetpack":
+            replacements = {"mhera:iron_casing": "mhera:steel_casing",
+                            "mhera:circuit": "mhera:advanced_circuit"}
+            options = [[replacements.get(item, item) for item in slot] for slot in options]
+        if result == "mhera:quantum_chestplate":
+            options = [["mhera:energy_pack"] if slot == ["mhera:electric_jetpack"] else slot
+                       for slot in options]
         if result == "mhera:fluid_cell":
             # The reference aliases both cell recipes to the same pane. A full glass center
             # leaves both manufacturing routes reachable in the same native recipe book.

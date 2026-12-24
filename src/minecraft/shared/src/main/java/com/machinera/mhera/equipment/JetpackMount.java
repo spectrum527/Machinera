@@ -1,5 +1,6 @@
 package com.machinera.mhera.equipment;
 
+import com.machinera.mhera.content.Jetpack;
 import com.machinera.mhera.content.PortableEquipment;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 
 /** Electric jetpack mounting, charging and recovery from the original chest item. */
 public final class JetpackMount {
-    private static final PortableEquipment PACK = PortableEquipment.ELECTRIC_JETPACK;
     private static final Map<ServerPlayer, BeforeDamage> DAMAGED = new WeakHashMap<>();
 
     private JetpackMount() {}
@@ -20,25 +20,39 @@ public final class JetpackMount {
         return !stack.isEmpty() && MountPlatform.read(stack) >= 0;
     }
 
-    /** Reads available flight energy within the attached pack. */
-    public static double energy(ItemStack stack) {
-        return installed(stack) ? PACK.stored(MountPlatform.read(stack)) : 0;
+    /** Old mounts have no type flag and retain the ordinary electric unit. */
+    public static PortableEquipment device(ItemStack stack) {
+        return MountPlatform.highVoltage(stack)
+                ? PortableEquipment.HIGH_VOLTAGE_ELECTRIC_JETPACK
+                : PortableEquipment.ELECTRIC_JETPACK;
     }
 
-    /** Transfers EU accepted into the installed flight unit. */
+    /** Reads available flight energy within the attached pack. */
+    public static double energy(ItemStack stack) {
+        return installed(stack) ? device(stack).stored(MountPlatform.read(stack)) : 0;
+    }
+
+    /** Transfers FE accepted into the installed flight unit. */
     public static double charge(ItemStack stack, double offered, int tier) {
         if (!installed(stack) || stack.getCount() != 1) return 0;
-        double prior = PACK.stored(MountPlatform.read(stack));
-        double accepted = PACK.chargeAmount(offered, prior, tier);
+        double prior = device(stack).stored(MountPlatform.read(stack));
+        double accepted = device(stack).chargeAmount(offered, prior, tier);
         if (accepted > 0) MountPlatform.write(stack, prior + accepted);
         return accepted;
     }
 
     /** Pays for one thrust or hover tick from the separately tracked attached pack. */
     public static boolean thrust(ItemStack stack, boolean hover, boolean creative) {
-        if (!installed(stack)) return false;
-        int cost = hover ? 28 : 32;
-        double energy = PACK.stored(MountPlatform.read(stack));
+        var pack =
+                device(stack) == PortableEquipment.HIGH_VOLTAGE_ELECTRIC_JETPACK
+                        ? Jetpack.HIGH_VOLTAGE
+                        : Jetpack.ELECTRIC;
+        return spend(stack, pack.cost(hover ? Jetpack.Mode.HOVER : Jetpack.Mode.NORMAL), creative);
+    }
+
+    static boolean spend(ItemStack stack, int cost, boolean creative) {
+        if (cost <= 0 || !installed(stack)) return false;
+        double energy = energy(stack);
         if (energy < cost) return false;
         if (!creative) MountPlatform.write(stack, energy - cost);
         return true;
@@ -52,8 +66,11 @@ public final class JetpackMount {
         for (var stack : inputs) {
             if (stack.isEmpty()) continue;
             String id = MountPlatform.itemId(stack);
-            if (id.equals("mhera:electric_jetpack") && jetpack.isEmpty()) jetpack = stack;
-            else if (id.equals("mhera:jetpack_attachment_plate") && !plate) plate = true;
+            if (id.equals("mhera:electric_jetpack")
+                    || id.equals("mhera:high_voltage_electric_jetpack")) {
+                if (!jetpack.isEmpty()) return ItemStack.EMPTY;
+                jetpack = stack;
+            } else if (id.equals("mhera:jetpack_attachment_plate") && !plate) plate = true;
             else if (chest.isEmpty() && MountPlatform.chestArmor(stack) && !installed(stack))
                 chest = stack;
             else return ItemStack.EMPTY;
@@ -61,7 +78,10 @@ public final class JetpackMount {
         if (chest.isEmpty() || jetpack.isEmpty() || !plate) return ItemStack.EMPTY;
         var mounted = chest.copy();
         mounted.setCount(1);
-        MountPlatform.write(mounted, PACK.stored(MountPlatform.packEnergy(jetpack)));
+        MountPlatform.highVoltage(
+                mounted,
+                MountPlatform.itemId(jetpack).equals("mhera:high_voltage_electric_jetpack"));
+        MountPlatform.write(mounted, device(mounted).stored(MountPlatform.packEnergy(jetpack)));
         return mounted;
     }
 
@@ -69,7 +89,7 @@ public final class JetpackMount {
     public static void beforeDamage(ServerPlayer player) {
         var chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (installed(chest))
-            DAMAGED.put(player, new BeforeDamage(chest, MountPlatform.read(chest)));
+            DAMAGED.put(player, new BeforeDamage(chest, device(chest).path, energy(chest)));
         else DAMAGED.remove(player);
     }
 
@@ -77,9 +97,9 @@ public final class JetpackMount {
     public static void afterDamage(ServerPlayer player) {
         var snapshot = DAMAGED.remove(player);
         if (snapshot == null || !snapshot.chest().isEmpty()) return;
-        var recovered = MountPlatform.recover(PACK.stored(snapshot.eu()));
+        var recovered = MountPlatform.recover(snapshot.path(), snapshot.fe());
         if (!player.getInventory().add(recovered)) player.drop(recovered, false);
     }
 
-    private record BeforeDamage(ItemStack chest, double eu) {}
+    private record BeforeDamage(ItemStack chest, String path, double fe) {}
 }

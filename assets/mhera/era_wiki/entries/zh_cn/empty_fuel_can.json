@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:empty_fuel_can>由锡板合成，除了用于合成沼气§<item;mhera:jetpack>外，还可与 6 枚§<item;mhera:coalfuel_cell>一起放入§<link;mhera:canner#overview;经典装罐机>，装填成§<item;mhera:filled_fuel_can>。装满的油桶在熔炉、铁炉或火力发电机中可燃烧 15,288 刻（约合 9.55 块煤炭），燃尽后会自动返还空油桶。"
+          "text": "§<item;mhera:empty_fuel_can>由锡板合成，可与 6 枚§<item;mhera:coalfuel_cell>一起放入§<link;mhera:canner#overview;经典装罐机>，装填成§<item;mhera:filled_fuel_can>。装满的油桶在熔炉、铁炉或火力发电机中可燃烧 15,288 刻（约合 9.55 块煤炭），燃尽后会自动返还空油桶。"
         },
         {
           "type": "table",

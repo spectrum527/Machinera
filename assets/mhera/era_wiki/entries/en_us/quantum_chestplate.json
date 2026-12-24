@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 150,
   "title": "QuantumSuit Bodyarmor",
-  "summary": "Electric chestplate storing 40,000,000 FE that absorbs damage and spends 800 FE to extinguish fire on the wearer.",
+  "summary": "Electric chestplate storing 48,000,000 FE that absorbs damage and spends 800 FE to extinguish fire on the wearer.",
   "icon": "mhera:quantum_chestplate",
   "tags": [
     "quantumsuit bodyarmor",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:quantum_chestplate> is the chest piece of the QuantumSuit, holding 40,000,000 FE. It provides 12 armor points when charged and 8 when empty. Whenever the wearer catches fire, it spends 800 FE to put out the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
+          "text": "The §<item;mhera:quantum_chestplate> is the chest piece of the QuantumSuit, holding 48,000,000 FE. It provides 12 armor points when charged and 8 when empty. Whenever the wearer catches fire, it spends 800 FE to put out the flames, and it can mount an §<item;mhera:electric_jetpack> using a §<item;mhera:jetpack_attachment_plate>."
         },
         {
           "type": "table",
@@ -31,7 +31,7 @@
           "rows": [
             [
               "Energy capacity",
-              "40,000,000 FE"
+              "48,000,000 FE"
             ],
             [
               "Charging rate",
@@ -72,7 +72,7 @@
             "Wearing all four QuantumSuit pieces prevents attack knockback, even when the suit runs out of power.",
             "Wearing all four charged QuantumSuit pieces enables full-suit energy absorption, potion-free low-light visibility, and a 1.4x mining speed multiplier.",
             "With all four pieces powered, the suit also blocks §<link;mhera:chemical_sprayer#overview;Chemical Sprayer> and §<link;mhera:fluid_spreader#overview;Fluid Spreader> Chlorine completely and reduces Sodium Hydroxide damage to 25% without Blindness.",
-            "An attached §<item;mhera:electric_jetpack> tracks and charges its 120,000 FE flight reserve separately from the chestplate's 40,000,000 FE buffer."
+            "A §<item;mhera:lapotron_crystal> and an §<item;mhera:energy_pack> provide the armor’s storage capacity. For flight, fit either electric jetpack with an attachment plate. The pack uses its own charge."
           ]
         }
       ]

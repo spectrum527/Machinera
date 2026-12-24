@@ -49,7 +49,7 @@ class BuildContractTest {
                             platform.target() + " " + type);
                 }
                 assertEquals(
-                        23,
+                        29,
                         jar.stream()
                                 .filter(
                                         entry ->
@@ -57,6 +57,15 @@ class BuildContractTest {
                                                         && entry.getName().endsWith(".geo.json"))
                                 .count(),
                         platform.target());
+                for (var pack :
+                        List.of("compressed_gas_jetpack", "high_voltage_electric_jetpack")) {
+                    for (var prefix : List.of("", "nano_pack_", "quantum_pack_")) {
+                        assertNotNull(
+                                jar.getJarEntry("assets/mhera/geo/" + prefix + pack + ".geo.json"));
+                    }
+                    assertNotNull(
+                            jar.getJarEntry("assets/mhera/textures/items/armor/" + pack + ".png"));
+                }
                 assertNull(jar.getJarEntry("assets/mhera/textures/armor/nano_layer_2.png"));
                 assertNull(jar.getJarEntry("assets/qa/armor3d/nano_layer_2.png"));
             }

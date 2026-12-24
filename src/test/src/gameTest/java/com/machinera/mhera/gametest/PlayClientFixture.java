@@ -48,6 +48,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
@@ -126,6 +127,17 @@ public final class PlayClientFixture {
             result.addProperty("world", mc.level != null);
             UiProbe.record(mc, mc.screen, result);
             result.addProperty(
+                    "hudPosition",
+                    com.machinera.mhera.audio.MachineSoundConfig.jetpackHudPosition().name());
+            result.addProperty("hudWidth", mc.getWindow().getGuiScaledWidth());
+            result.addProperty("hudHeight", mc.getWindow().getGuiScaledHeight());
+            result.addProperty("probeLoaded", ModList.get().isLoaded("theoneprobe"));
+            if (mc.screen instanceof ConfigurationScreen.ConfigurationSectionScreen) {
+                var labels = new com.google.gson.JsonArray();
+                buttons(mc.screen).forEach(button -> labels.add(button.getMessage().getString()));
+                result.add("settingButtons", labels);
+            }
+            result.addProperty(
                     "player", mc.player == null ? "" : mc.player.getGameProfile().getName());
             result.addProperty("integrated", mc.getSingleplayerServer() != null);
             result.addProperty("reloadDone", reload.isDone());
@@ -194,6 +206,32 @@ public final class PlayClientFixture {
             if (mc.player != null) {
                 result.addProperty("menuId", mc.player.containerMenu.containerId);
                 result.addProperty("height", mc.player.getY());
+                result.addProperty("flightX", mc.player.getX());
+                result.addProperty("flightZ", mc.player.getZ());
+                result.addProperty(
+                        "flightSpeed", mc.player.getDeltaMovement().horizontalDistance() * 20);
+                result.addProperty("flightYSpeed", mc.player.getDeltaMovement().y * 20);
+                result.addProperty("flightHp", mc.player.getHealth());
+                result.addProperty("flightTick", mc.player.tickCount);
+                var worn = mc.player.getItemBySlot(EquipmentSlot.CHEST);
+                if (worn.getItem() instanceof com.machinera.mhera.equipment.FlightTank tank) {
+                    var fuel = tank.fuel(worn);
+                    result.addProperty("flightFuel", fuel.volume());
+                    result.addProperty("flightHeat", fuel.available());
+                }
+                result.addProperty(
+                        "flightKey",
+                        Arrays.stream(mc.options.keyMappings)
+                                .filter(k -> k.getName().equals("key.mhera.jetpack_hover"))
+                                .findFirst()
+                                .orElseThrow()
+                                .getKey()
+                                .getName());
+                result.addProperty(
+                        "chestItem",
+                        BuiltInRegistries.ITEM
+                                .getKey(mc.player.getItemBySlot(EquipmentSlot.CHEST).getItem())
+                                .toString());
                 result.addProperty("grounded", mc.player.onGround());
                 var vehicle = mc.player.getVehicle();
                 result.addProperty(
@@ -276,16 +314,37 @@ public final class PlayClientFixture {
                 KeyMapping.resetMapping();
             }
             case "press-sounds" -> press(mc, GLFW.GLFW_KEY_F8);
-            case "sound-settings" -> {
+            case "hud-next" -> {
+                var choices =
+                        Arrays.stream(com.machinera.mhera.client.HudCorner.values())
+                                .map(choice -> choice.getTranslatedName().getString())
+                                .toList();
+                buttons(mc.screen)
+                        .filter(
+                                button ->
+                                        button.active
+                                                && choices.contains(
+                                                        button.getMessage().getString()))
+                        .findFirst()
+                        .orElseThrow()
+                        .onPress();
+            }
+            case "client-settings", "sound-settings" -> {
                 var mod = ModList.get().getModContainerById("mhera").orElseThrow();
                 var factory = mod.getCustomExtension(IConfigScreenFactory.class).orElseThrow();
                 mc.setScreen(factory.createScreen(mod, mc.screen));
             }
-            case "sound-disable", "sound-enable", "sound-done" -> {
+            case "sound-disable",
+                    "sound-enable",
+                    "sound-done",
+                    "settings-reset",
+                    "settings-undo" -> {
                 var target =
                         switch (action) {
                             case "sound-disable" -> CommonComponents.OPTION_ON;
                             case "sound-enable" -> CommonComponents.OPTION_OFF;
+                            case "settings-reset" -> ConfigurationScreen.RESET;
+                            case "settings-undo" -> ConfigurationScreen.UNDO;
                             default -> CommonComponents.GUI_DONE;
                         };
                 buttons(mc.screen)
@@ -371,6 +430,27 @@ public final class PlayClientFixture {
                 mc.getToasts().clear();
             }
             case "machine-screenshot" -> shot(mc, "ic2-machine.png");
+            case "flight-walk", "flight-stand" -> {
+                mc.options.keyUp.setDown(action.equals("flight-walk"));
+                mc.options.keySprint.setDown(action.equals("flight-walk"));
+            }
+            case "flight-crouch", "flight-release" ->
+                    mc.options.keyShift.setDown(action.equals("flight-crouch"));
+            case "hud-narrow" -> GLFW.glfwSetWindowSize(mc.getWindow().getWindow(), 820, 520);
+            case "flight-g" -> press(mc, GLFW.GLFW_KEY_G);
+            case "flight-back" ->
+                    mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            case "flight-first" ->
+                    mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            case "flight-air-pack", "flight-high-pack" -> shot(mc, action + ".png");
+            case "flight-g-down", "flight-g-up" ->
+                    mc.keyboardHandler.keyPress(
+                            mc.getWindow().getWindow(),
+                            GLFW.GLFW_KEY_G,
+                            0,
+                            action.equals("flight-g-down") ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE,
+                            0);
+            case "flight-hud", "flight-reserve", "flight-ground" -> shot(mc, action + ".png");
             case "flight-ready" -> mc.getConnection().sendCommand("ic2accept flight");
             case "flight-start" -> mc.options.keyJump.setDown(true);
             case "flight-stop" -> mc.options.keyJump.setDown(false);

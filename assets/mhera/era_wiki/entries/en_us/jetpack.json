@@ -2,13 +2,15 @@
   "id": "jetpack",
   "category": "armor_vehicles",
   "order": 210,
-  "title": "Jetpack",
-  "summary": "Biogas-fueled flight pack holding 30,000 mB of Biogas, consuming 2 mB/t during normal thrust and 1 mB/t in hover mode.",
+  "title": "Gas Jetpack",
+  "summary": "A single-fuel tank for normal thrust, hovering and high-speed flight.",
   "icon": "mhera:jetpack",
   "tags": [
     "jetpack",
+    "hydrogen",
     "biogas",
-    "flight"
+    "natural gas",
+    "water gas"
   ],
   "item_bindings": [
     "mhera:jetpack"
@@ -20,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:jetpack> is a fluid-powered flight pack worn in the chest slot (or Curios back slot) that runs only on §<link;mhera:biogas#overview;Biogas>. Its 30,000 mB tank burns 2 mB/t during normal climb thrust and 1 mB/t in hover mode, giving longer flight time per fill than the Electric Jetpack."
+          "text": "The steel tank takes Hydrogen, Biogas, and Natural Gas or Water Gas from Ecolera. All four deliver the same thrust but last for different lengths of time."
         },
         {
           "type": "table",
@@ -30,39 +32,47 @@
           ],
           "rows": [
             [
-              "Registry ID",
-              "mhera:jetpack"
+              "Tank",
+              "30,000 mB"
             ],
             [
-              "Accepted fuel",
-              "Biogas (mhera:biogas / #c:biogas)"
+              "Biogas (normal / hover / high-speed)",
+              "2 / 1 / 6 mB/t"
             ],
             [
-              "Tank capacity",
-              "30,000 mB (30 buckets of Biogas)"
-            ],
-            [
-              "Normal / hover consumption",
-              "2 mB/t / 1 mB/t"
+              "Relative range",
+              "Biogas 100%, Natural Gas and Water Gas 62.5%, Hydrogen 37.5%"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "mhera:jetpack",
-          "title": "Jetpack recipe"
+          "title": "Gas Jetpack recipe"
         }
       ]
     },
     {
       "id": "refill",
-      "title": "Fueling notes",
+      "title": "Refueling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Feed gas into the inlet tank of the §<item;mhera:canner>, choose Fill containers and insert the pack. Top it up with the same gas or drain it before switching fuels."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Flight controls",
       "blocks": [
         {
           "type": "bullets",
           "items": [
-            "Produce Biogas from Biomass (made from Bio Chaff and water) in a §<link;mhera:fermenter#overview;Fermenter> or §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>.",
-            "Fill the pack with Biogas in a fluid canning machine; right-clicking with it in hand equips it directly when the chest armor slot is empty."
+            "Wear the pack in your chest slot or a functional Curios back slot. Tap G to change modes or hold it for half a second to turn the pack off or on. Jump normally while it is off. You can rebind the controls.",
+            "Hold Jump for thrust and release to fall. In hover mode, use Jump to climb or Sneak + Jump to descend. Release both to hold altitude.",
+            "In high-speed mode, hold Jump to take off and accelerate where you look, up to 36 blocks/s. Release to glide without using energy. Hold Sneak + Jump to brake. Braking keeps you in high-speed mode. Hitting a wall at speed hurts.",
+            "A warning appears below 10%. The chest slot takes priority. When that pack runs out, the spare takes over. The last pack reserves about five seconds for a controlled descent of roughly 15 blocks. Pick a landing spot early."
           ]
         }
       ]

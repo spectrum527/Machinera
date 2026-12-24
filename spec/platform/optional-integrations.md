@@ -12,9 +12,11 @@
 
 ## §3 Curios
 
-`batpack`、`advanced_batpack`、`energy_pack`、`electric_jetpack` 和 `jetpack` 可以装入 Curios 的 `back` 槽位。前三种电池背包可在背饰位供电，电力和燃油喷气背包可在背饰位飞行。胸甲栏也有适用装备时，优先使用胸甲栏里的那件。
+Curios 的 `back` 功能槽可装入三种电池背包（`batpack`、`advanced_batpack`、`energy_pack`）和四种喷气背包（`compressed_gas_jetpack`、`jetpack`、`electric_jetpack`、`high_voltage_electric_jetpack`）。电池背包可在背饰栏供电。
 
-玩家站上合适等级的充电座后，四种电力背包按物品容量、充电等级和座内储能结算。电量写回背饰栏里的原物品，充电座扣去相同数量的 EU。同一件装备每轮只结算一次，取下后保有已充入的电量。燃油喷气背包沿用其燃油补给方式。
+飞行优先使用胸甲栏的背包或挂载件，耗尽后改用背饰栏的备用背包。若正在高速飞行而备用背包只有普通和悬停模式，则自动转入悬停。
+
+玩家站上充电座后，三种电池背包和两种电动喷气背包均可补电。电量写回背饰栏的原物品，充电座扣去相同数量的 FE。同一件装备每轮只结算一次。压缩气体和燃气喷气背包使用各自对应的流体。
 
 ## §4 JEI 与 EMI 配方查看器
 

@@ -16,7 +16,13 @@ final class CuriosChecks {
         var context = new SlotContext("back", player, 0, false, true);
         for (var path :
                 new String[] {
-                    "batpack", "advanced_batpack", "energy_pack", "electric_jetpack", "jetpack"
+                    "batpack",
+                    "advanced_batpack",
+                    "energy_pack",
+                    "electric_jetpack",
+                    "jetpack",
+                    "high_voltage_electric_jetpack",
+                    "compressed_gas_jetpack"
                 }) {
             OptionalCompatFixture.require(
                     CuriosApi.getCuriosHelper()

@@ -53,7 +53,7 @@ public final class OptionalCompatFixture {
             var pack = new ItemStack(CompatHost.item("batpack"));
             if (curios) {
                 CuriosChecks.equip(player, pack);
-                report.add("Curios validates all five Machinera packs and rejects diamond");
+                report.add("Curios validates all seven Machinera packs and rejects diamond");
                 require(CuriosBack.slots(player).get(0) == pack, "live Curios item reference");
                 player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
             } else {

@@ -616,7 +616,7 @@ def generate(repo, out, forge, modern, write):
         "mhera:bronze_chestplate", "mhera:hazmat_chestplate", "mhera:alloy_chestplate",
         "mhera:nano_chestplate", "mhera:quantum_chestplate",
         "mhera:batpack", "mhera:advanced_batpack", "mhera:energy_pack",
-        "mhera:jetpack", "mhera:electric_jetpack", "mhera:cf_pack",
+        "mhera:compressed_gas_jetpack", "mhera:jetpack", "mhera:high_voltage_electric_jetpack", "mhera:electric_jetpack", "mhera:cf_pack",
     ]
     leg_armor = [
         "mhera:bronze_leggings", "mhera:hazmat_leggings", "mhera:nano_leggings", "mhera:quantum_leggings",

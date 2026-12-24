@@ -26,7 +26,7 @@
         },
         {
           "type": "paragraph",
-          "text": "It generates 64 FE/mB (64,000 FE per 1,000 mB bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> and supplies up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>. Biogas is also the sole fuel for the §<link;mhera:jetpack#overview;Jetpack> and fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (12 mB/t, 7.0-block range, 5.0 fire damage)."
+          "text": "It generates 64 FE/mB (64,000 FE per 1,000 mB bucket) in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> and supplies up to 40 HU/t in a §<link;mhera:fluid_heat_generator#overview;Liquid Fuel Firebox>. Biogas also powers the §<link;mhera:jetpack#overview;Gas Jetpack> and fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (12 mB/t, 7.0-block range, 5.0 fire damage)."
         },
         {
           "type": "table",

@@ -398,22 +398,30 @@ final class PlayClientFixture {
                 var factory = mod.getCustomExtension(ConfigScreenFactory.class).orElseThrow();
                 mc.setScreen(factory.screenFunction().apply(mc, mc.screen));
             }
-            case "toggle-sound-setting" -> {
-                String label =
-                        Component.translatable("mhera.configuration.machineSounds").getString();
-                mc.screen.children().stream()
-                        .filter(ContainerEventHandler.class::isInstance)
-                        .map(ContainerEventHandler.class::cast)
-                        .flatMap(options -> options.children().stream())
-                        .filter(ContainerEventHandler.class::isInstance)
-                        .map(ContainerEventHandler.class::cast)
-                        .flatMap(row -> row.children().stream())
-                        .filter(CycleButton.class::isInstance)
-                        .map(CycleButton.class::cast)
-                        .filter(button -> button.getMessage().getString().contains(label))
-                        .findFirst()
-                        .orElseThrow()
-                        .onPress();
+            case "toggle-sound-setting", "cycle-hud-setting" -> {
+                String keyName =
+                        action.equals("cycle-hud-setting")
+                                ? com.machinera.mhera.client.HudCorner.OPTION + ".short"
+                                : "mhera.configuration.machineSounds";
+                String label = Component.translatable(keyName).getString();
+                var option =
+                        mc.screen.children().stream()
+                                .filter(ContainerEventHandler.class::isInstance)
+                                .map(ContainerEventHandler.class::cast)
+                                .flatMap(options -> options.children().stream())
+                                .filter(ContainerEventHandler.class::isInstance)
+                                .map(ContainerEventHandler.class::cast)
+                                .flatMap(row -> row.children().stream())
+                                .filter(CycleButton.class::isInstance)
+                                .map(CycleButton.class::cast)
+                                .filter(button -> button.getMessage().getString().contains(label))
+                                .findFirst()
+                                .orElseThrow();
+                option.onPress();
+                if (mc.font.width(option.getMessage()) > option.getWidth() - 6) {
+                    throw new IllegalStateException(
+                            "Option text overflows button: " + option.getMessage().getString());
+                }
             }
             case "esc" -> press(mc, GLFW.GLFW_KEY_ESCAPE);
             case "chat" -> mc.setScreen(new ChatScreen(""));

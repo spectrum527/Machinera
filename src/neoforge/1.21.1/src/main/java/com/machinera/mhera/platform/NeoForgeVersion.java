@@ -130,6 +130,15 @@ public final class NeoForgeVersion {
     public static final class Client {
         private Client() {}
 
+        /** The legacy binding name keeps existing player overrides. */
+        public static KeyMapping jetpackKey() {
+            return new KeyMapping(
+                    "key.mhera.jetpack_hover",
+                    KeyConflictContext.IN_GAME,
+                    InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_G),
+                    "key.categories.mhera");
+        }
+
         /** {@return an unbound key mapping active in gameplay} */
         public static KeyMapping gameplayKey(String translationKey) {
             return new KeyMapping(

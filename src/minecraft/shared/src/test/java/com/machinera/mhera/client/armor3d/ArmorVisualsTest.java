@@ -40,9 +40,9 @@ class ArmorVisualsTest {
                     assertTrue(resource.isPresent(), path);
                     return resource;
                 });
-        assertEquals(23, reads.size());
+        assertEquals(29, reads.size());
         assertTrue(reads.values().stream().allMatch(count -> count == 1));
-        assertEquals(22, ArmorVisuals.ITEMS.size());
+        assertEquals(24, ArmorVisuals.ITEMS.size());
         for (String id : ArmorVisuals.ITEMS.keySet()) assertNotNull(draw(id), id);
         var sleeves = new HashSet<List<VanillaGeoModel.Vertex>>();
         for (var entry : ArmorVisuals.ITEMS.entrySet()) {

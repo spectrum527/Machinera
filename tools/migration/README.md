@@ -70,7 +70,7 @@ JAR 内的升级逻辑使用同一套字段规则。离线工具的映射以 [re
 | 所有者 | 3.x 记录 | 4.0.0 处理 |
 | --- | --- | --- |
 | 机电纪元 | `stored_energy`、`mhera_energy`、`eu`，含 `machine.eu` 和 `generator.stored_energy` | `fe` 为 Long。分开转换 `credit_fe`、`offer_fe`、`output`、`water_fraction` 和 `mhera_amplifier`，保留加工 tick 与液量。旧面板权限分别复制到物品和流体掩码。 |
-| 机电纪元物品 | `mhera_energy` 或 `mhera:eu`，独立的 `mhera_mounted_jetpack` 或 `mhera:mounted_jetpack` | 按加载器写入 `mhera_fe` 或 `mhera:fe`。挂载键增加 `_fe`，上限 120,000 FE。保留已装空电与未安装的区别。 |
+| 机电纪元物品 | `mhera_energy` 或 `mhera:eu`，独立的 `mhera_mounted_jetpack` 或 `mhera:mounted_jetpack` | 按加载器写入 `mhera_fe` 或 `mhera:fe`。挂载键增加 `_fe`，普通飞行模块上限 400,000 FE。保留已装空电与未安装的区别。 |
 | 冒险纪元 | `StoredEu`、`PendingEu`、`PendingFuelMaxEu` 及 NeoForge 的 `avera_*` | `fe`、`pending_fe`、`pending_max_fe_per_tick` 均为 Long，燃料和模式保留。 |
 | 环保纪元 | 太阳能、量子、燃气与分子设备的储能、产能、总费用、已用和待用量 | `fe`、`pending_fe`、`total_fe`、`energy_used_fe`、`energy_in_fe` 分列，`production_fe` 为 Int。头盔 `EceraEnergy` 或 `ecera:eu` 写入物品 FE。 |
 | 农厨纪元 | `cvera` 和物品 `cvera_machine` 的版本 1 | 版本 2。转换 `energy` 至 `fe`、`draw`、`reserve` 和 `signature.power`，保留 `paid`、`ticks`、库存与酒质。 |

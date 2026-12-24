@@ -3,7 +3,7 @@
   "category": "armor_vehicles",
   "order": 230,
   "title": "Jetpack Attachment Plate",
-  "summary": "Mounting plate that installs an Electric Jetpack onto a chestplate and recovers the jetpack if a durability chestplate breaks.",
+  "summary": "Fits either electric jetpack to a chestplate with a separate flight reserve.",
   "icon": "mhera:jetpack_attachment_plate",
   "tags": [
     "jetpack attachment plate",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:jetpack_attachment_plate> mounts an §<item;mhera:electric_jetpack> onto a chestplate so you keep armor protection while flying. Combine any unmounted chestplate, one attachment plate, and one Electric Jetpack shapelessly in a crafting grid to add the 120,000 FE flight module."
+          "text": "Combine an unmodified chestplate, a plate and either an §<item;mhera:electric_jetpack> or a §<item;mhera:high_voltage_electric_jetpack> in any arrangement. The plate is consumed. The armor keeps its properties and the pack keeps its charge."
         },
         {
           "type": "table",
@@ -30,20 +30,12 @@
           ],
           "rows": [
             [
-              "Registry ID",
-              "mhera:jetpack_attachment_plate"
+              "Electric",
+              "400,000 FE"
             ],
             [
-              "Mounting recipe",
-              "Any unmounted chestplate + Jetpack Attachment Plate + Electric Jetpack"
-            ],
-            [
-              "Mounted flight reserve",
-              "120,000 FE tracked separately (recharges in chargers)"
-            ],
-            [
-              "Break recovery",
-              "Returns the standalone Electric Jetpack with its remaining FE if a durability chestplate breaks"
+              "High voltage",
+              "4,000,000 FE"
             ]
           ]
         },
@@ -61,8 +53,8 @@
         {
           "type": "bullets",
           "items": [
-            "On powered NanoSuit or QuantumSuit chestplates, chargers fill the armor buffer first and send any remainder into the 120,000 FE flight unit; on ordinary chestplates, storage units such as an LV Storage Unit still recharge the flight unit directly.",
-            "The attachment plate is consumed on installation. If a standard durability chestplate breaks from combat wear, the standalone Electric Jetpack returns to your inventory or drops at your feet."
+            "Charging fills the armor first and routes the remainder to the pack. Flight never draws from the armor.",
+            "If the armor breaks in combat, you recover the same type of pack with its remaining charge. It drops at your feet if your inventory is full."
           ]
         }
       ]

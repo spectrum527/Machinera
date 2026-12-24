@@ -21,6 +21,12 @@ public interface PanelCanvas {
             int textureWidth,
             int textureHeight);
 
+    /** Draw an atlas region with an 8-bit opacity, e.g. a fading instrument. */
+    default void blitFaded(
+            String gui, int x, int y, int u, int v, int width, int height, int alpha) {
+        if (alpha > 0) blit(gui, x, y, u, v, width, height);
+    }
+
     /** Draws the registered fluid's still sprite using its native texture atlas and tint. */
     void fluid(int registryId, int x, int y, int width, int height);
 

@@ -111,6 +111,28 @@ class RecordTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 edit(invalid)
 
+    def test_jetpacks_keep_existing_charge_when_capacity_increases(self):
+        for loader, container, old, new, prefix in (
+            ("forge", "tag", "mhera_energy", "mhera_fe", "mhera_"),
+            ("neoforge", "components", "mhera:eu", "mhera:fe", "mhera:"),
+        ):
+            old_mount = prefix + "mounted_jetpack"
+            pack = compound(**{old: legacy(30_000)})
+            suit = compound(**{old: legacy(10_000_000), old_mount: legacy(30_000)})
+            if loader == "forge":
+                gas = compound(Fluid=compound(FluidName=string("mhera:biogas"), Amount=integer(750)))
+            else:
+                gas = compound(**{"mhera:jetpack_fuel": compound(id=string("mhera:biogas"), amount=integer(750))})
+            fuel_data = encode("", gas)
+            for item, props in (("electric_jetpack", pack), ("quantum_chestplate", suit), ("jetpack", gas)):
+                stack = compound(id=string("mhera:" + item), count=integer(1), **{container: props})
+                Records(loader, ERA).visit(stack.value, "players/jetpack.dat")
+            self.assertEqual(pack.value[new], Tag(LONG, 120_000))
+            self.assertEqual(suit.value[new], Tag(LONG, 40_000_000))
+            self.assertEqual(suit.value[old_mount + "_fe"], Tag(LONG, 120_000))
+            self.assertNotIn(old_mount + "_high_voltage", suit.value)
+            self.assertEqual(encode("", gas), fuel_data)
+
     def test_offline_player_nested_components_empty_mount_and_charged_stack(self):
         item = compound(id=string("mhera:nano_chestplate"), count=integer(1), components=compound(**{
             "mhera:eu": legacy(1.5), "mhera:mounted_jetpack": legacy(0),
