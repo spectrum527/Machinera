@@ -48,6 +48,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
@@ -131,8 +132,7 @@ public final class PlayClientFixture {
             result.addProperty("hudWidth", mc.getWindow().getGuiScaledWidth());
             result.addProperty("hudHeight", mc.getWindow().getGuiScaledHeight());
             result.addProperty("probeLoaded", ModList.get().isLoaded("theoneprobe"));
-            if (mc.screen != null
-                    && mc.screen.getClass().getSimpleName().startsWith("Configuration")) {
+            if (mc.screen instanceof ConfigurationScreen.ConfigurationSectionScreen) {
                 var labels = new com.google.gson.JsonArray();
                 buttons(mc.screen).forEach(button -> labels.add(button.getMessage().getString()));
                 result.add("settingButtons", labels);
@@ -334,11 +334,17 @@ public final class PlayClientFixture {
                 var factory = mod.getCustomExtension(IConfigScreenFactory.class).orElseThrow();
                 mc.setScreen(factory.createScreen(mod, mc.screen));
             }
-            case "sound-disable", "sound-enable", "sound-done" -> {
+            case "sound-disable",
+                    "sound-enable",
+                    "sound-done",
+                    "settings-reset",
+                    "settings-undo" -> {
                 var target =
                         switch (action) {
                             case "sound-disable" -> CommonComponents.OPTION_ON;
                             case "sound-enable" -> CommonComponents.OPTION_OFF;
+                            case "settings-reset" -> ConfigurationScreen.RESET;
+                            case "settings-undo" -> ConfigurationScreen.UNDO;
                             default -> CommonComponents.GUI_DONE;
                         };
                 buttons(mc.screen)

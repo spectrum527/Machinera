@@ -2,6 +2,8 @@ package com.machinera.mhera.audio;
 
 import com.machinera.mhera.client.HudCorner;
 import com.machinera.mhera.platform.NeoForgeVersion.Client;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
@@ -34,7 +36,9 @@ public final class MachineSoundConfig {
     /** Installs the client file, mod-list settings screen and machine cue filter. */
     public static void install(ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, SPEC);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        container.registerExtensionPoint(
+                IConfigScreenFactory.class,
+                (mod, parent) -> new ConfigurationScreen(mod, parent, ClientSettings::new));
         NeoForge.EVENT_BUS.addListener(
                 PlaySoundEvent.class,
                 event -> {
@@ -45,6 +49,32 @@ public final class MachineSoundConfig {
                         event.setSound(null);
                     }
                 });
+    }
+
+    // A file watcher may reload the previous save between a button click and Done. Replay
+    // only this screen's edits, leaving unrelated configuration changes intact.
+    private static final class ClientSettings
+            extends ConfigurationScreen.ConfigurationSectionScreen {
+        private HudCorner corner;
+        private Boolean sounds;
+
+        ClientSettings(Screen parent, ModConfig.Type type, ModConfig config, Component title) {
+            super(parent, type, config, title);
+        }
+
+        @Override
+        protected void onChanged(String key) {
+            super.onChanged(key);
+            if (key.equals("jetpackHudPosition")) corner = JETPACK_HUD.get();
+            if (key.equals("machineSounds")) sounds = ENABLED.get();
+        }
+
+        @Override
+        public void onClose() {
+            if (corner != null) JETPACK_HUD.set(corner);
+            if (sounds != null) ENABLED.set(sounds);
+            super.onClose();
+        }
     }
 
     /** The local HUD corner, including during client startup before config loading. */

@@ -28,7 +28,7 @@ def exercise(run, peer):
                      and s["soundBindings"] == 1 and s["soundKey"] == "key.keyboard.unknown")
         check_file(client, True)
         client.act("sound-settings")
-        client.check("settings", lambda s: s["screen"] == "ConfigurationSectionScreen", 10)
+        client.check("settings", lambda s: bool(s.get("settingButtons")), 10)
         client.act("snapshot-ui:settings")
         client.act("esc")
         client.check("closed", lambda s: s["screen"] == "TitleScreen")

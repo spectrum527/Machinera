@@ -21,13 +21,25 @@ def exercise(run, probe):
 
     def settings():
         c.act("client-settings")
-        s = c.check("settings", lambda s: s["screen"] == "ConfigurationSectionScreen", 8)
+        s = c.check("settings", lambda s: bool(s.get("settingButtons")), 8)
         print(s["settingButtons"], flush=True)
         return s
 
-    def advance(target):
+    def advance(target, reload=False):
         print("Setting", target, flush=True)
-        c.act("hud-next")
+        selected = c.act("hud-next")
+        if reload:
+            # Reproduce the loader re-reading the last save while the player is editing.
+            assert selected["hudPosition"] == target
+            config.write_text(
+                config.read_text().replace("machineSounds = true", "machineSounds = false")
+            )
+            c.check(
+                "reload-before-done",
+                lambda s: s["hudPosition"] == "BOTTOM_RIGHT"
+                and s.get("settingButtons") == selected["settingButtons"],
+                8,
+            )
         c.act("sound-done")
         s = c.check(
             "saved-" + target,
@@ -35,17 +47,34 @@ def exercise(run, probe):
             8,
         )
         assert re.search(rf'(?m)^\s*jetpackHudPosition\s*=\s*"{target}"', config.read_text())
-        assert "machineSounds = true" in config.read_text()
+        expected = "false" if reload else "true"
+        assert f"machineSounds = {expected}" in config.read_text()
         return s
 
     s = c.check("title", lambda s: s["screen"] == "TitleScreen" and not s["overlay"])
     assert s["hudPosition"] == CORNERS[0] and s["probeLoaded"] == probe
     settings()
     shot("client-settings")
-    advance("BOTTOM_LEFT")
-    for corner in ("TOP_LEFT", "TOP_RIGHT", "BOTTOM_RIGHT"):
-        settings()
-        advance(corner)
+    advance("BOTTOM_LEFT", reload=True)
+    settings()
+    c.act("sound-enable")
+    advance("TOP_LEFT")
+    settings()
+    advance("TOP_RIGHT")
+    settings()
+    c.act("hud-next")
+    c.act("settings-undo")
+    c.act("sound-done")
+    c.check("undo", lambda s: s["screen"] == "TitleScreen" and s["hudPosition"] == "TOP_RIGHT", 6)
+    settings()
+    c.act("settings-reset")
+    c.act("sound-done")
+    c.check(
+        "saved-BOTTOM_RIGHT",
+        lambda s: s["screen"] == "TitleScreen" and s["hudPosition"] == "BOTTOM_RIGHT",
+        6,
+    )
+    assert 'jetpackHudPosition = "BOTTOM_RIGHT"' in config.read_text()
     c.enter("connect", "dedicated")
     for line in (
         "gamemode survival @p",
