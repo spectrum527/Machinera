@@ -37,7 +37,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Spraying liquid foam into air or plain scaffolds with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> places walk-through wet §<item;mhera:foam> with no collision box. Wet foam hardens into §<item;mhera:white_wall> on random ticks (1/3 chance per random tick), or cures immediately when right-clicked with sand, consuming 1 sand."
+          "text": "Spray directly or onto a plain wooden scaffold with the §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> to make a §<item;mhera:white_wall>. Free-sprayed foam has a 1 in 3 chance to harden each time it receives a random tick. Foam placed on scaffolds hardens on its first random tick. Right-click with sand to harden it immediately at a cost of 1 Sand per block."
         },
         {
           "type": "table",
@@ -48,7 +48,7 @@
           "rows": [
             [
               "Wet block",
-              "§<item;mhera:foam> (no collision; 1/3 chance per random tick to harden, or instant when right-clicked with sand)"
+              "You can walk through wet §<item;mhera:foam> until it hardens."
             ],
             [
               "Cured wall stats",

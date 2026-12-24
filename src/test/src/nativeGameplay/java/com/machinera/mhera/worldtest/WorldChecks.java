@@ -1,6 +1,7 @@
 package com.machinera.mhera.worldtest;
 
 import com.machinera.mhera.api.crop.minecraft.CropAccess;
+import com.machinera.mhera.foamtest.FoamChecks;
 import com.machinera.mhera.power.WorldPowerPort;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -57,6 +58,7 @@ public final class WorldChecks {
     private final Charge charge;
     private final BiConsumer<String, Boolean> check;
     private final RandomSource random = RandomSource.create(365673L);
+    private final FoamChecks foamChecks;
     private ProcessorMeter processorMeter;
     private int dischargeSlot, outputSlot;
     private String legacyDurationPath;
@@ -81,6 +83,7 @@ public final class WorldChecks {
         this.items = items;
         this.charge = charge;
         this.check = check;
+        this.foamChecks = new FoamChecks(blocks, items, check);
     }
 
     /** Supplies the slot indexes and synchronized native readings for this release. */
@@ -358,6 +361,7 @@ public final class WorldChecks {
 
     /** Samples the live batch recipe, then verifies changing configuration without a restart. */
     public boolean automationTick(ServerLevel level, ServerPlayer player, int tick) {
+        boolean foamReady = foamChecks.tick(level, player, FOAM.above(22));
         processorTick(level, player, tick);
         var batch = device(level, player, BATCH);
         if (firstBatchTick == 0 && !batch.slots.get(9).getItem().isEmpty()) {
@@ -391,7 +395,8 @@ public final class WorldChecks {
             set(level, CHUNK_LOADER.west(), Blocks.REDSTONE_BLOCK);
         }
         tickWetMiner(level, player);
-        return batchRetemplated
+        return foamReady
+                && batchRetemplated
                 && !batch.slots.get(9).getItem().isEmpty()
                 && poweredChunkObserved
                 && !loaded
@@ -404,6 +409,7 @@ public final class WorldChecks {
 
     /** Samples the native tick outcomes after energy, crops and terrain have updated. */
     public void checkOutcomes(ServerLevel level, ServerPlayer player) {
+        foamChecks.verify();
         checkMiningLoot(level, player);
         for (int i = 0; i < 120 && age(level, POTATO) < 3; i++) tickPlot(level, POTATO);
         verify("potato-grew", age(level, POTATO) == 3);

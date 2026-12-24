@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 120,
   "title": "Scaffolds and Iron Fence",
-  "summary": "Climbable construction frames and formwork; reinforcing a scaffold with an Iron Fence extends overhang to 6 blocks and casts Construction Foam into Reinforced Stone.",
+  "summary": "Climb scaffolds or use them to build temporary platforms. Foam hardens faster on a scaffold. The frame determines the finished block and which materials you recover.",
   "icon": "mhera:wooden_scaffold",
   "tags": [
     "scaffold",
@@ -25,28 +25,45 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Wooden and Iron Scaffolds are climbable construction frames that also act as formwork for Construction Foam. Right-clicking a placed scaffold with an §<item;mhera:iron_fence>, or combining them shapelessly in a crafting grid, upgrades it into a reinforced scaffold. Reinforcing extends horizontal overhang from 4 to 6 blocks, and spraying foam onto it with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> cures the foam directly into §<link;mhera:reinforced_stone#overview;Reinforced Stone>."
+          "text": "Right-click a plain wooden or iron scaffold with an §<item;mhera:iron_fence>, or combine the two in a crafting grid. Reinforcement extends the horizontal reach from 4 to 6 blocks. Both plain and reinforced wooden scaffolds burn for 300 ticks each, the same as a plank."
+        },
+        {
+          "type": "paragraph",
+          "text": "Foam applied with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> hardens on its first random tick. Spraying consumes a plain iron scaffold. Both reinforced types use up the iron fence and drop the original frame."
         },
         {
           "type": "table",
           "headers": [
-            "Block",
-            "Horizontal overhang and foam curing result"
+            "Scaffold",
+            "Hardened block",
+            "Returned on spraying"
           ],
           "rows": [
             [
-              "§<item;mhera:wooden_scaffold> / §<item;mhera:iron_scaffold>",
-              "Up to 4 blocks overhang; sprayed foam hardens into white Construction Foam Wall"
+              "§<item;mhera:wooden_scaffold>",
+              "§<item;mhera:white_wall>",
+              "§<item;mhera:wooden_scaffold>"
             ],
             [
-              "§<item;mhera:reinforced_wooden_scaffold> / §<item;mhera:reinforced_iron_scaffold>",
-              "Up to 6 blocks overhang; sprayed foam hardens into §<item;mhera:reinforced_stone>"
+              "§<item;mhera:iron_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "None"
             ],
             [
-              "§<item;mhera:iron_fence>",
-              "6 Iron Plates craft 12 Iron Fences (or extruded from Iron Item Casings); reinforces scaffolds and pairs with the Magnetizer for rapid climbing"
+              "§<item;mhera:reinforced_wooden_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "§<item;mhera:wooden_scaffold>"
+            ],
+            [
+              "§<item;mhera:reinforced_iron_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "§<item;mhera:iron_scaffold>"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Craft 12 Iron Fences from 6 Iron Plates or extrude Iron Item Casings. Iron Fences also work with the Magnetizer for fast climbing."
         },
         {
           "type": "recipe",

@@ -98,15 +98,20 @@ final class WorldBlocks {
                         "reinforced_iron_scaffold")) {
             boolean iron = name.contains("iron");
             boolean reinforced = name.startsWith("reinforced");
-            ordinary(
-                    name,
-                    p ->
-                            new Scaffold(
-                                    p.strength(iron ? 1.2F : 0.3F)
-                                            .sound(iron ? SoundType.METAL : SoundType.WOOD)
-                                            .noOcclusion()
-                                            .dynamicShape(),
-                                    reinforced));
+            var scaffold =
+                    WorldPlatform.registerBlock(
+                            name,
+                            p ->
+                                    new Scaffold(
+                                            p.strength(iron ? 1.2F : 0.3F)
+                                                    .sound(iron ? SoundType.METAL : SoundType.WOOD)
+                                                    .noOcclusion()
+                                                    .dynamicShape(),
+                                            iron,
+                                            reinforced),
+                            iron);
+            if (!iron)
+                WorldPlatform.registerItem(name, p -> new WoodenScaffoldItem(scaffold.get(), p));
         }
 
         ordinary("rubber_planks", p -> new Block(wood(p)));
@@ -153,9 +158,11 @@ final class WorldBlocks {
         WorldPlatform.registerItem("painter", Item::new);
         WorldPlatform.registerItem("water_sheet", Item::new);
         WorldPlatform.registerItem("lava_sheet", Item::new);
-        WorldPlatform.registerItem("foam_sprayer", p -> new FoamEquip(p.stacksTo(1), 8000));
         WorldPlatform.registerItem(
-                "cf_pack", p -> new FoamEquip(WorldNative.packProperties(p), 80_000));
+                "foam_sprayer", p -> new FoamEquip(p.stacksTo(1), FoamEquip.SPRAYER_CAPACITY));
+        WorldPlatform.registerItem(
+                "cf_pack",
+                p -> new FoamEquip(WorldNative.packProperties(p), FoamEquip.PACK_CAPACITY));
 
         ordinary(
                 "mining_pipe",
@@ -191,22 +198,24 @@ final class WorldBlocks {
 
     static final class WetFoam extends Block {
         static final BooleanProperty REINFORCED = BooleanProperty.create("reinforced");
+        static final BooleanProperty SCAFFOLDED = BooleanProperty.create("scaffolded");
 
         WetFoam(Properties settings) {
             super(settings);
-            registerDefaultState(defaultBlockState().setValue(REINFORCED, false));
+            registerDefaultState(
+                    defaultBlockState().setValue(REINFORCED, false).setValue(SCAFFOLDED, false));
         }
 
         @Override
         protected void createBlockStateDefinition(
                 StateDefinition.Builder<Block, BlockState> builder) {
-            builder.add(REINFORCED);
+            builder.add(REINFORCED, SCAFFOLDED);
         }
 
         @Override
         public void randomTick(
                 BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-            if (random.nextInt(3) == 0) harden(level, pos, state);
+            if (state.getValue(SCAFFOLDED) || random.nextInt(3) == 0) harden(level, pos, state);
         }
 
         boolean harden(ServerLevel level, BlockPos pos, BlockState state) {
@@ -223,11 +232,26 @@ final class WorldBlocks {
     }
 
     static final class Scaffold extends net.minecraft.world.level.block.ScaffoldingBlock {
+        // One recipe consumes three planks and three sticks for four frames.
+        static final int WOOD_BURN_TICKS = 300;
+        private final boolean iron;
         private final boolean reinforced;
 
-        Scaffold(Properties settings, boolean reinforced) {
+        Scaffold(Properties settings, boolean iron, boolean reinforced) {
             super(settings);
+            this.iron = iron;
             this.reinforced = reinforced;
+        }
+
+        boolean castsStone() {
+            return iron || reinforced;
+        }
+
+        void returnFrame(ServerLevel level, BlockPos pos) {
+            // A plain iron frame becomes the reinforcement. Upgraded frames spend the fence.
+            if (iron && !reinforced) return;
+            var base = WorldNative.item(iron ? "mhera:iron_scaffold" : "mhera:wooden_scaffold");
+            Block.popResource(level, pos, base.getDefaultInstance());
         }
 
         @Override

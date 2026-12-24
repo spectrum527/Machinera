@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 140,
   "title": "防爆石",
-  "summary": "硬度 12.0、爆炸抗性 180.0 的重型防爆石材，用于建造核反应堆安全壳与防爆机房，可直接合成或通过强化脚手架浇筑建筑泡沫制得。",
+  "summary": "防爆石的硬度为 12.0，爆炸抗性为 180.0，适合建造核反应堆安全壳与防爆机房。可用高级合金合成，也可在铁架或强化架上浇筑建筑泡沫制得。",
   "icon": "mhera:reinforced_stone",
   "tags": [
     "防爆石",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:reinforced_stone>具备 12.0 硬度与 180.0 爆炸抗性，用于建造核反应堆防爆掩体与实验舱。除了用高级合金在工作台直接合成外，大面积施工时可以先搭设§<link;mhera:wooden_scaffold#overview;强化脚手架>，再用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>喷涂§<link;mhera:construction_foam#overview;建筑泡沫>并用沙子右击立即硬化，无需消耗高级合金即可成片浇筑防爆石墙体。"
+          "text": "用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>把§<link;mhera:construction_foam#overview;建筑泡沫>喷到§<link;mhera:wooden_scaffold#overview;铁质脚手架>上，风干后即可得到§<item;mhera:reinforced_stone>。普通铁架会被消耗。若用强化木架或强化铁架，只消耗加固用的铁栅栏，底架可回收。用沙子右击湿泡沫可立即固化。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "获取途径",
-              "用高级合金合成，或在强化脚手架、强化铁质脚手架上喷涂建筑泡沫固化"
+              "用高级合金合成，或在铁质脚手架、强化脚手架、强化铁质脚手架上喷涂建筑泡沫"
             ]
           ]
         },
