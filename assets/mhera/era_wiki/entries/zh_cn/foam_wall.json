@@ -38,7 +38,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "使用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>向空气或普通脚手架喷涂，即可放置无碰撞箱、可直接穿过的湿态§<item;mhera:foam>。湿泡沫在每个随机刻有 1/3 概率自然硬化为§<item;mhera:white_wall>，也可以手持任意沙子右击，消耗 1 份沙子立即固化。"
+          "text": "用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>直接喷涂，或喷在普通木架上，湿泡沫风干后便会形成§<item;mhera:white_wall>。直接喷出的泡沫每次收到随机刻时有 1/3 的概率固化。在脚手架上喷出的泡沫第一次收到随机刻就会固化。手持沙子右击湿泡沫可消耗 1 份沙子使其立即固化。"
         },
         {
           "type": "table",
@@ -49,7 +49,7 @@
           "rows": [
             [
               "湿泡沫方块",
-              "§<item;mhera:foam>（无碰撞箱；每随机刻 1/3 概率硬化，或用沙子右击立即固化）"
+              "§<item;mhera:foam>未固化时可直接穿过"
             ],
             [
               "成品墙硬度 / 抗爆",

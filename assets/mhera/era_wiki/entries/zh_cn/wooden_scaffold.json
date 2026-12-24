@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 120,
   "title": "脚手架与铁栅栏",
-  "summary": "可攀爬的建筑排架与防爆石浇筑骨架；用铁栅栏加固为强化脚手架后，水平悬挑上限增至 6 格，喷涂建筑泡沫可直接固化为防爆石。",
+  "summary": "脚手架可以攀爬，也能搭建临时平台。向脚手架喷涂建筑泡沫能加快风干，成品和可回收的材料取决于架子的种类。",
   "icon": "mhera:wooden_scaffold",
   "tags": [
     "脚手架",
@@ -26,28 +26,45 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "木质与铁质脚手架既可攀爬施工，也能充当建筑泡沫的浇筑骨架。手持§<item;mhera:iron_fence>右击已放置的普通脚手架，或在工作台中无序合成，均可将其升级为强化脚手架。强化后水平悬挑距离从 4 格增加到 6 格，使用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>向其喷涂建筑泡沫即可直接固化为§<link;mhera:reinforced_stone#overview;防爆石>。"
+          "text": "用§<item;mhera:iron_fence>右击普通木架或铁架即可加固，也可以把脚手架和铁栅栏放在工作台里无序合成。加固后，水平悬挑上限从 4 格增至 6 格。木架和强化木架都可用作燃料，每个燃烧 300 刻，和一块木板相同。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>喷涂后，泡沫在第一次随机刻就会固化。普通铁架整架消耗。两种强化架只消耗加固用的铁栅栏，普通底架会掉在原处。"
         },
         {
           "type": "table",
           "headers": [
-            "方块",
-            "水平悬挑上限与泡沫浇筑结果"
+            "脚手架",
+            "固化结果",
+            "喷涂时返还"
           ],
           "rows": [
             [
-              "§<item;mhera:wooden_scaffold> / §<item;mhera:iron_scaffold>",
-              "水平最多外挑 4 格；喷涂建筑泡沫固化后变为白色建筑泡沫墙"
+              "§<item;mhera:wooden_scaffold>",
+              "§<item;mhera:white_wall>",
+              "§<item;mhera:wooden_scaffold>"
             ],
             [
-              "§<item;mhera:reinforced_wooden_scaffold> / §<item;mhera:reinforced_iron_scaffold>",
-              "水平最多外挑 6 格；喷涂建筑泡沫固化后直接变为§<item;mhera:reinforced_stone>"
+              "§<item;mhera:iron_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "无"
             ],
             [
-              "§<item;mhera:iron_fence>",
-              "6 张铁板合成 12 个（也可由铁质外壳挤压成型），用于加固脚手架及搭配磁化机快速攀爬"
+              "§<item;mhera:reinforced_wooden_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "§<item;mhera:wooden_scaffold>"
+            ],
+            [
+              "§<item;mhera:reinforced_iron_scaffold>",
+              "§<item;mhera:reinforced_stone>",
+              "§<item;mhera:iron_scaffold>"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "6 张铁板可合成 12 个铁栅栏，也可用铁质外壳挤压制成铁栅栏。铁栅栏还可配合磁化机快速攀爬。"
         },
         {
           "type": "recipe",

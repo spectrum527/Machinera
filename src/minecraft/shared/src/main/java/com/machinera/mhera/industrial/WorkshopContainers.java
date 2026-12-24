@@ -1,5 +1,6 @@
 package com.machinera.mhera.industrial;
 
+import com.machinera.mhera.world.FoamEquip;
 import net.minecraft.world.item.ItemStack;
 
 /** Container routing local to the two bottling machines. No global capability changes. */
@@ -10,12 +11,31 @@ final class WorkshopContainers {
         return !item.isEmpty() && WorkshopPlatform.sameItem(item, new ItemStack(item.getItem()));
     }
 
+    static boolean canFill(ItemStack item) {
+        return item.getItem() instanceof FoamEquip tool
+                ? tool.room(item) > 0
+                : WorkshopPlatform.canSupplyContainer(item, true);
+    }
+
+    static WorkshopPlans.ContainerResult fill(WorkshopNode.Tank tank, ItemStack item) {
+        if (!(item.getItem() instanceof FoamEquip tool))
+            return WorkshopPlatform.fillContainer(tank, item);
+        if (!WorkshopThermal.matchesCanonical(tank.id, "mhera:construction_foam")) return null;
+        // Planning also runs while the output slot is blocked. Only commit the copy on completion.
+        var filled = item.copy();
+        filled.setCount(1);
+        int moved = tool.fill(filled, tank.amount);
+        return moved == 0
+                ? null
+                : new WorkshopPlans.ContainerResult(
+                        filled, new WorkshopPlans.Liquid(tank.id, moved));
+    }
+
     static boolean accepts(ItemStack item, boolean filling, int capacity) {
         if (item.isEmpty()) return false;
         String id = WorkshopPlatform.itemId(item);
         if (filling) {
-            return ContainerFillingProvider.canFill(id) && plain(item)
-                    || WorkshopPlatform.canSupplyContainer(item, true);
+            return ContainerFillingProvider.canFill(id) && plain(item) || canFill(item);
         }
         var mapping = ContainerFillingProvider.lookup(id, false, "");
         if (mapping != null) return mapping.accepts(false, "", capacity) && plain(item);
@@ -39,7 +59,7 @@ final class WorkshopContainers {
                     : new WorkshopPlans.ContainerResult(
                             result, new WorkshopPlans.Liquid(mapping.fluid(), mapping.amountMb()));
         }
-        if (filling) return WorkshopPlatform.fillContainer(tank, item);
+        if (filling) return fill(tank, item);
         var moved = WorkshopPlatform.drainWholeContainer(tank, item);
         return moved == null && item.getMaxStackSize() == 1
                 ? WorkshopPlatform.drainPartialContainer(tank, item)

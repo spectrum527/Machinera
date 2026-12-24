@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:cf_pack> stores up to 80,000 mB of liquid §<link;mhera:construction_foam#overview;Construction Foam> in the chest armor slot for large-scale wall and reinforced stone construction. While worn, a handheld §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> draws from both its own 8,000 mB tank and the backpack's 80,000 mB reserve, placing up to 880 foam blocks before refilling."
+          "text": "Equip the §<item;mhera:cf_pack> in the chest slot. The §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> uses its own supply first, then draws from the backpack even when the sprayer is empty. Together they hold enough foam for 880 blocks."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Equip slot",
-              "Chest armor slot (right-click to equip when empty)"
+              "Drag the backpack into the chest slot or right-click to equip it when the slot is empty."
             ],
             [
               "Paired tool",
@@ -61,8 +61,9 @@
         {
           "type": "bullets",
           "items": [
-            "Hold the backpack and a §<item;mhera:construction_foam_bucket> in opposite hands and right-click to add 1,000 mB and return an empty bucket.",
-            "Sneak-right-click a tank containing liquid Construction Foam to refill directly."
+            "With the backpack in hand, right-click a liquid foam source or hold a §<item;mhera:construction_foam_bucket> in your off hand and right-click. Both methods add 1,000 mB. If you use a bucket, you get it back empty.",
+            "Sneak and right-click a tank or the output of a canning machine to draw foam directly.",
+            "A Bottling Plant or §<link;mhera:canner#modes;Fluid/Solid Canning Machine> can top up a partially filled backpack."
           ]
         }
       ]

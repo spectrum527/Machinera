@@ -413,10 +413,10 @@ final class WorkshopPlans {
             WorkshopNode node, Recipe recipe, Input additive, Liquid requested, Liquid product) {
         if (additive.slot() == 0) return null;
         var vessel = node.inventory.getItem(0);
-        if (!WorkshopPlatform.canSupplyContainer(vessel, true)) return null;
+        if (!WorkshopContainers.canFill(vessel)) return null;
         var tank = new WorkshopNode.Tank(product.amount());
         tank.fill(product.id(), product.amount(), false);
-        var filled = WorkshopPlatform.fillContainer(tank, vessel);
+        var filled = WorkshopContainers.fill(tank, vessel);
         if (filled == null
                 || filled.stack().isEmpty()
                 || filled.liquid().amount() != product.amount()) return null;
@@ -498,7 +498,7 @@ final class WorkshopPlans {
         if (kind == WorkshopKind.CANNER) {
             if (mode == 1 || mode == 2)
                 return WorkshopContainers.accepts(item, mode == 1, kind.outputVolume());
-            if (mode == 3 && slot == 0) return WorkshopPlatform.canSupplyContainer(item, true);
+            if (mode == 3 && slot == 0) return WorkshopContainers.canFill(item);
         }
         int ingredient = kind == WorkshopKind.SOLID_CANNER ? 1 - slot : slot;
         boolean canning = WorkshopRecipeRegistry.CANNER_BOTTLE.equals(kind.recipes(mode));

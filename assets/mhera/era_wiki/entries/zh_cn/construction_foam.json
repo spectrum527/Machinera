@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 180,
   "title": "建筑泡沫粉、颗粒与浆液",
-  "summary": "由石粉、黏土粉与沙子等配制的速凝建筑浆料，灌入建筑泡沫喷枪或背包后可浇筑泡沫墙与防爆石。",
+  "summary": "建筑泡沫粉遇水可制成液态建筑泡沫。用喷枪喷出后，泡沫可固化成墙体或防爆石，也能包覆导线。",
   "icon": "mhera:cf_powder",
   "tags": [
     "建筑泡沫粉",
@@ -25,7 +25,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cf_powder>由石粉和黏土粉配合沙子与煤粉合成，也可进一步制成固态§<item;mhera:pellet>。在流体/固体装罐机富集模式中将 1 份建筑泡沫粉混入 1,000 mB 水，或在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中将石粉 ×2、黏土粉 ×2 与沙子 ×2 加 1,000 mB 水反应，都能制得 1,000 mB 液态建筑泡沫（对应§<item;mhera:construction_foam_cell>和§<item;mhera:construction_foam_bucket>）。"
+          "text": "在工作台上用 6 份石粉、2 份沙子和 1 个黏土球合成 1 份§<item;mhera:cf_powder>。左右两列放满石粉，正中放黏土球，上下各放 1 份沙子。泡沫粉和§<item;mhera:pellet>可以等量互换。"
+        },
+        {
+          "type": "paragraph",
+          "text": "手持 1 份建筑泡沫粉右击水源，水源就会变成液态建筑泡沫。用§<item;mhera:foam_sprayer>或§<item;mhera:cf_pack>右击这格液体，可吸取 1,000 mB。装备需留出至少 1,000 mB 空间。流水和含水方块不能用来制浆。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:canner#modes;流体/固体装罐机>在“富集流体”模式下用 1 份泡沫粉和 1,000 mB 水制取 1,000 mB 泡沫。§<link;mhera:chemical_reaction_pool#overview;化学反应池>也能用 2 份石粉、2 份黏土粉、2 份沙子和 1,000 mB 水制取等量泡沫，另产 1 份矿渣。"
         },
         {
           "type": "recipe",

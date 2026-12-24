@@ -3,7 +3,7 @@
   "category": "crops_construction",
   "order": 140,
   "title": "Reinforced Stone",
-  "summary": "Heavy containment block with 12.0 hardness and 180.0 blast resistance for reactor shielding, crafted with Advanced Alloy or cast by foaming reinforced scaffolds.",
+  "summary": "Reinforced Stone has 12.0 hardness and 180.0 blast resistance. Craft it with Advanced Alloy or cast it on iron or reinforced scaffolds to build reactor shields.",
   "icon": "mhera:reinforced_stone",
   "tags": [
     "reinforced stone",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:reinforced_stone> has 12.0 hardness and 180.0 blast resistance for shielding nuclear reactor bunkers and test rooms. Craft it directly with Advanced Alloy, or cast walls in bulk without alloy cost by placing §<link;mhera:wooden_scaffold#overview;Reinforced Scaffolds>, spraying §<link;mhera:construction_foam#overview;Construction Foam> with a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer>, and right-clicking with sand to harden it immediately."
+          "text": "Use a §<link;mhera:foam_sprayer#overview;Construction Foam Sprayer> to apply §<link;mhera:construction_foam#overview;Construction Foam> to an §<link;mhera:wooden_scaffold#overview;Iron Scaffold>. The frame is consumed and the foam hardens into §<item;mhera:reinforced_stone>. Reinforced wooden and iron scaffolds use up the fence and return the original frame. Right-click wet foam with sand to harden it immediately."
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "Acquisition",
-              "Crafted with Advanced Alloy, or cured from Construction Foam on Reinforced Scaffolds or Reinforced Iron Scaffolds"
+              "Craft with Advanced Alloy or spray foam on an Iron Scaffold, Reinforced Scaffold or Reinforced Iron Scaffold."
             ]
           ]
         },

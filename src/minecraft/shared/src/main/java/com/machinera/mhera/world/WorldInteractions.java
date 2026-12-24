@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -34,13 +33,7 @@ final class WorldInteractions {
         boolean server = level instanceof ServerLevel;
         if (MachineAutomation.selectSide(level, player, stack, face)) return true;
 
-        if (stack.getItem() instanceof FoamEquip sprayer) {
-            if (sprayer.refillBucket(player, hand, stack, server)) return true;
-            if (player.isShiftKeyDown()
-                    && sprayer.room(stack) > 0
-                    && WorldFluidAccess.refillFoam(level, pos, face, stack, sprayer)) return true;
-            if (sprayer.spray(level, pos, face, player, hand, stack)) return true;
-        }
+        if (FoamEquip.interact(level, player, hand, item, pos, face)) return true;
         if (state.getBlock() instanceof WorldBlocks.WetFoam foam && isSand(stack)) {
             if (level instanceof ServerLevel world
                     && foam.harden(world, pos, state)
@@ -189,19 +182,8 @@ final class WorldInteractions {
                                 : InteractionHand.MAIN_HAND);
         if (MachineAutomation.filter(level, player, tool, other)) return true;
         boolean server = level instanceof ServerLevel;
-        if (tool.getItem() instanceof FoamEquip sprayer) {
-            if (sprayer.refillBucket(player, hand, tool, server)) return true;
-            if (sprayer.pack()
-                    && player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()
-                    && !player.isShiftKeyDown()) {
-                if (server) {
-                    player.setItemSlot(EquipmentSlot.CHEST, tool.copy());
-                    if (!player.isCreative()) tool.shrink(1);
-                }
-                return true;
-            }
-        }
         String item = WorldNative.itemId(tool);
+        if (FoamEquip.interact(level, player, hand, item, null, null)) return true;
         if (item.equals("mhera:cropnalyzer")) {
             var opposite =
                     hand == InteractionHand.MAIN_HAND

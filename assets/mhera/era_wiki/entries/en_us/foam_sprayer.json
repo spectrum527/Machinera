@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 200,
   "title": "Construction Foam Sprayer",
-  "summary": "Unpowered fluid applicator holding 8,000 mB of Construction Foam that places up to 10 foam blocks, cable casings, or scaffold fills at 100 mB per block.",
+  "summary": "This unpowered sprayer holds 8,000 mB of Construction Foam. It uses 100 mB per block to build walls, cast Reinforced Stone or cover cables.",
   "icon": "mhera:foam_sprayer",
   "tags": [
     "construction foam sprayer",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;mhera:foam_sprayer> sprays liquid §<link;mhera:construction_foam#overview;Construction Foam> without needing FE. Normal right-clicking places up to 10 connected blocks across a plane, scaffold frame, or cable line, while sneak-right-clicking places a single block at 100 mB each."
+          "text": "The §<item;mhera:foam_sprayer> needs no power. Right-click a block face to spray §<link;mhera:construction_foam#overview;Construction Foam> onto it. When you aim into open air, the spray starts about 3 blocks ahead. Each spray covers up to 10 blocks. Sneak and right-click to place just one. Foam follows connected scaffolds or cables when aimed at them."
         },
         {
           "type": "table",
@@ -65,9 +65,10 @@
         {
           "type": "bullets",
           "items": [
-            "Hold a §<item;mhera:construction_foam_bucket> in the other hand and right-click to add 1,000 mB and return an empty bucket, sneak-right-click a foam tank, or refill inside a canning machine.",
-            "Wet foam sprayed into open air or plain scaffolds hardens into §<link;mhera:foam_wall#overview;Construction Foam Wall (White)>; foam sprayed onto reinforced wooden or iron scaffolds hardens into §<link;mhera:reinforced_stone#overview;Reinforced Stone>.",
-            "Spraying bare or insulated cables encases them in foam, and right-clicking wet foam with sand hardens it on the spot."
+            "Right-click a liquid foam source or hold a §<item;mhera:construction_foam_bucket> in your off hand and right-click to add 1,000 mB. The bucket comes back empty. You can also sneak and right-click a tank of foam.",
+            "Refill the sprayer in a Bottling Plant or use Fill containers on a §<link;mhera:canner#modes;Fluid/Solid Canning Machine> with foam in the input tank. Enrich fluid mode can also fill the sprayer as it makes foam.",
+            "Free-sprayed foam cures into a white §<link;mhera:foam_wall#overview;Construction Foam Wall>. Foam dries faster on §<link;mhera:wooden_scaffold#overview;scaffolds>. Plain wooden frames make white walls. Iron frames and both reinforced types make §<link;mhera:reinforced_stone#overview;Reinforced Stone>.",
+            "Spray cables to encase them. Right-click wet foam or a fresh cable casing with sand to harden it immediately."
           ]
         }
       ]

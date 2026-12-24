@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cf_pack>可储存最多 80,000 mB 液态§<link;mhera:construction_foam#overview;建筑泡沫>，用于大型墙体与防爆石工程施工。穿戴在胸甲槽后，手持§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>喷涂时会合并调用喷枪自身的 8,000 mB 与背包内的 80,000 mB 储量，合计可连续喷涂 880 格泡沫。"
+          "text": "把§<item;mhera:cf_pack>放入胸甲槽后，§<link;mhera:foam_sprayer#overview;建筑泡沫喷枪>会先用自身的泡沫，再从背包取用。喷枪空了也能用背包里的泡沫施工。喷枪和背包都装满时，一共可喷 880 格。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "穿戴位置",
-              "胸甲槽（胸甲栏为空时手持右击可直接穿戴）"
+              "拖入胸甲槽，或在胸甲槽为空时手持背包右击穿戴"
             ],
             [
               "配套工具",
@@ -61,8 +61,9 @@
         {
           "type": "bullets",
           "items": [
-            "一手持§<item;mhera:construction_foam_bucket>、另一手持建筑泡沫背包右击，每次注入 1,000 mB 并返还空桶。",
-            "也可手持背包潜行右击装有液态建筑泡沫的储罐直接抽取补满。"
+            "手持背包右击液态建筑泡沫源，或副手拿§<item;mhera:construction_foam_bucket>右击，每次补入 1,000 mB。用桶补液会返还空桶。",
+            "潜行右击装有建筑泡沫的储罐或装罐机，可直接抽取泡沫。",
+            "背包也能放入流体装罐机或§<link;mhera:canner#modes;流体/固体装罐机>补液。已有的泡沫会保留。"
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "tools_weapons",
   "order": 200,
   "title": "建筑泡沫喷枪",
-  "summary": "内置 8,000 mB 储罐的无电喷涂工具，每格消耗 100 mB 建筑泡沫，用于铺设泡沫墙、包覆导线或填充强化脚手架。",
+  "summary": "建筑泡沫喷枪可储存 8,000 mB 建筑泡沫，每格消耗 100 mB。可直接喷墙，也可浇筑防爆石或包覆导线。",
   "icon": "mhera:foam_sprayer",
   "tags": [
     "建筑泡沫喷枪",
@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:foam_sprayer>无需电力即可快速喷涂液态§<link;mhera:construction_foam#overview;建筑泡沫>。普通右击一次最多沿平面、相连脚手架或导线连续喷涂 10 格，潜行右击则精准喷涂单格，每格固定消耗 100 mB 泡沫。"
+          "text": "§<item;mhera:foam_sprayer>无需电力。对准方块表面或空中右击即可喷出§<link;mhera:construction_foam#overview;建筑泡沫>。对空喷涂从视线前方约 3 格处开始。普通右击一次最多喷 10 格，潜行右击只喷 1 格。喷在相连的脚手架或导线上时，泡沫会沿着它们铺开。"
         },
         {
           "type": "table",
@@ -66,9 +66,10 @@
         {
           "type": "bullets",
           "items": [
-            "另一只手持§<item;mhera:construction_foam_bucket>右击可向喷枪注入 1,000 mB 泡沫并返还空桶；也可潜行右击装有建筑泡沫的储罐，或在流体装罐机中补液。",
-            "直接喷在空气中或普通脚手架上的湿泡沫固化后变为白色§<link;mhera:foam_wall#overview;建筑泡沫墙>；喷在强化木质或强化铁质脚手架上固化后变为§<link;mhera:reinforced_stone#overview;防爆石>。",
-            "对着未包覆的导线喷涂会生成泡沫包覆导线；手持沙子右击湿泡沫可立即使其固化。"
+            "用喷枪右击液态建筑泡沫源，或副手拿§<item;mhera:construction_foam_bucket>右击，每次补入 1,000 mB。用桶补液会返还空桶。也可以潜行右击装有泡沫的储罐。",
+            "将喷枪放入流体装罐机的灌装槽，或在§<link;mhera:canner#modes;流体/固体装罐机>中选择“灌装容器”，从输入罐补液。选择“富集流体”时也能将新制的泡沫直接灌进喷枪。",
+            "直接喷出的泡沫风干后形成白色§<link;mhera:foam_wall#overview;建筑泡沫墙>。在§<link;mhera:wooden_scaffold#overview;脚手架>上喷涂会加快风干。普通木架制成白墙，铁架和两种强化架制成§<link;mhera:reinforced_stone#overview;防爆石>。",
+            "对准导线喷涂可包覆导线。用沙子右击湿泡沫或尚未固化的包覆层，可使其立即固化。"
           ]
         }
       ]

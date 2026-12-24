@@ -3,7 +3,7 @@
   "category": "fluids_cells",
   "order": 180,
   "title": "Construction Foam, CF Powder, and Pellet",
-  "summary": "Quick-setting building foam mixed from Stone Dust, Clay Dust, Sand, and Water to fill CF Sprayers and CF Backpacks for Foam Walls and Reinforced Stone.",
+  "summary": "Mix CF Powder with water to make liquid Construction Foam. Spray it to build walls, cast Reinforced Stone or cover cables.",
   "icon": "mhera:cf_powder",
   "tags": [
     "cf powder",
@@ -24,7 +24,15 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;mhera:cf_powder> is crafted from Stone Dust, Clay Dust, Sand, and Coal Dust, and can be shaped into solid §<item;mhera:pellet>. Mixing 1 CF Powder with 1,000 mB of Water in a Canning Machine's enrich mode, or reacting 2 Stone Dust, 2 Clay Dust, 2 Sand, and 1,000 mB of Water in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>, yields 1,000 mB of liquid Construction Foam (§<item;mhera:construction_foam_cell> and §<item;mhera:construction_foam_bucket>)."
+          "text": "Craft 1 §<item;mhera:cf_powder> with 6 Stone Dust, 2 Sand and 1 Clay Ball. Fill the left and right columns with Stone Dust, put the Clay Ball in the center and place Sand above and below it. CF Powder and §<item;mhera:pellet> convert one for one."
+        },
+        {
+          "type": "paragraph",
+          "text": "Right-click a water source with 1 CF Powder to turn it into liquid Construction Foam. Right-click the resulting source with a §<item;mhera:foam_sprayer> or §<item;mhera:cf_pack> with at least 1,000 mB of free space to collect the entire bucket. Flowing water and waterlogged blocks cannot be used."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Enrich fluid mode, the §<link;mhera:canner#modes;Fluid/Solid Canning Machine> turns 1 CF Powder and 1,000 mB of water into 1,000 mB of foam. The §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> produces the same amount of foam and 1 Slag from 2 Stone Dust, 2 Clay Dust, 2 Sand and 1,000 mB of water."
         },
         {
           "type": "recipe",

@@ -67,7 +67,7 @@ public final class WorldPlatform {
                     "foam_mb",
                     () ->
                             DataComponentType.<Integer>builder()
-                                    .persistent(Codec.intRange(0, 80_000))
+                                    .persistent(Codec.intRange(0, FoamEquip.PACK_CAPACITY))
                                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                                     .build());
     private static final java.util.function.Supplier<BlockEntityType<CropPlot>> PLOT =

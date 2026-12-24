@@ -23,6 +23,7 @@ sourceSets {
     qa {
         java.srcDir rootProject.file('src/test/src/nativeGameplay/java/com/machinera/mhera/armortest')
         java.srcDir rootProject.file('src/test/src/nativeGameplay/java/com/machinera/mhera/fluidtest')
+        java.srcDir rootProject.file('src/test/src/nativeGameplay/java/com/machinera/mhera/foamtest')
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
