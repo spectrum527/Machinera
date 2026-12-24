@@ -7,6 +7,10 @@ import net.minecraft.client.gui.screens.Screen;
 final class ClientScreenAccess {
     private ClientScreenAccess() {}
 
+    static boolean hudHidden(Minecraft client) {
+        return client.gui.hud.isHidden();
+    }
+
     static boolean hasScreenOrOverlay(Minecraft client) {
         var gui = client.gui;
         return gui.screen() != null || gui.overlay() != null;

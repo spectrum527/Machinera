@@ -1,0 +1,73 @@
+{
+  "id": "high_voltage_electric_jetpack",
+  "category": "armor_vehicles",
+  "order": 225,
+  "title": "高压电动喷气背包",
+  "summary": "储电 4,000,000 FE，支持沿视线加速、无动力滑翔和反推制动。",
+  "icon": "mhera:high_voltage_electric_jetpack",
+  "tags": [
+    "高压电动喷气背包",
+    "飞行",
+    "悬停"
+  ],
+  "item_bindings": [
+    "mhera:high_voltage_electric_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用 1 个普通电动喷气背包、1 颗能量水晶和 4 块高级合金合成。可以用储电箱或充电座补电。用§<item;mhera:jetpack_attachment_plate>挂载到胸甲后，背包单独储电，飞行只消耗背包的电量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "最大储电量",
+              "4,000,000 FE"
+            ],
+            [
+              "充电速率上限",
+              "8,192 FE/t"
+            ],
+            [
+              "普通喷气 / 悬停",
+              "128 / 96 FE/t"
+            ],
+            [
+              "高速推进或反推",
+              "384 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_voltage_electric_jetpack",
+          "title": "高压电动喷气背包合成配方"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "飞行操作",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "背包装在胸甲栏或 Curios 功能背饰栏。短按 G 切换模式，长按半秒关闭或重新开启。关闭后跳跃不消耗能源。按键可在控制设置中修改。",
+            "普通模式下按住跳跃键上升，松开后自然下落。悬停时按跳跃键上升，潜行和跳跃一起按可以下降，松开后保持高度。",
+            "高速喷气模式下按住跳跃键起飞并沿视线加速，最高 36 格/秒。松开后滑翔，不消耗能源。潜行和跳跃一起按可反推制动，刹停后仍处于高速模式。高速撞墙会受伤。",
+            "余量低于 10% 时会收到提醒。胸甲栏的背包优先供能，用尽后自动启用备用背包。最后一个背包会预留约 5 秒的缓降用量，最多下降约 15 格。请提前找好落脚点。"
+          ]
+        }
+      ]
+    }
+  ]
+}

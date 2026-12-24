@@ -1,5 +1,6 @@
 package com.machinera.mhera.audio;
 
+import com.machinera.mhera.client.HudCorner;
 import com.machinera.mhera.platform.NeoForgeVersion.Client;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class MachineSoundConfig {
     private static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue ENABLED;
+    private static final ModConfigSpec.EnumValue<HudCorner> JETPACK_HUD;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -20,6 +22,10 @@ public final class MachineSoundConfig {
                 builder.comment(ClientMachineAudio.COMMENT)
                         .translation(ClientMachineAudio.OPTION)
                         .define("machineSounds", true);
+        JETPACK_HUD =
+                builder.comment("Corner for the jetpack flight display on this client.")
+                        .translation(HudCorner.OPTION)
+                        .defineEnum("jetpackHudPosition", HudCorner.DEFAULT);
         SPEC = builder.build();
     }
 
@@ -39,6 +45,11 @@ public final class MachineSoundConfig {
                         event.setSound(null);
                     }
                 });
+    }
+
+    /** The local HUD corner, including during client startup before config loading. */
+    public static HudCorner jetpackHudPosition() {
+        return SPEC.isLoaded() ? JETPACK_HUD.get() : HudCorner.DEFAULT;
     }
 
     static boolean enabled() {

@@ -4,7 +4,6 @@ import com.machinera.mhera.forge.content.ForgeContent;
 import com.machinera.mhera.forge.equipment.ForgeGear;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -52,15 +51,7 @@ public final class MountPlatform {
                 });
         gameBus.addListener(
                 (ItemTooltipEvent event) -> {
-                    if (JetpackMount.installed(event.getItemStack())) {
-                        event.getToolTip()
-                                .add(
-                                        Component.translatable(
-                                                "item.mhera.jetpack.mounted",
-                                                Math.round(
-                                                        JetpackMount.energy(
-                                                                event.getItemStack()))));
-                    }
+                    JetpackSupply.tooltip(event.getItemStack(), event.getToolTip());
                 });
     }
 
@@ -76,6 +67,17 @@ public final class MountPlatform {
         return ForgeGear.stored(stack);
     }
 
+    private static final String HIGH_VOLTAGE = "mhera_mounted_jetpack_high_voltage";
+
+    static boolean highVoltage(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().getBoolean(HIGH_VOLTAGE);
+    }
+
+    static void highVoltage(ItemStack stack, boolean high) {
+        if (high) stack.getOrCreateTag().putBoolean(HIGH_VOLTAGE, true);
+        else stack.removeTagKey(HIGH_VOLTAGE);
+    }
+
     static double read(ItemStack stack) {
         return stack.hasTag() && stack.getTag().contains(MOUNTED)
                 ? stack.getTag().getLong(MOUNTED)
@@ -86,11 +88,9 @@ public final class MountPlatform {
         stack.getOrCreateTag().putLong(MOUNTED, (long) eu);
     }
 
-    static ItemStack recover(double eu) {
+    static ItemStack recover(String path, double eu) {
         var pack =
-                new ItemStack(
-                        ForgeRegistries.ITEMS.getValue(
-                                new ResourceLocation("mhera", "electric_jetpack")));
+                new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("mhera", path)));
         ForgeGear.restoreEnergy(pack, eu);
         return pack;
     }

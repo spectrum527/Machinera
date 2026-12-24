@@ -61,6 +61,24 @@ public final class PanelGraphics {
                         textureHeight);
             }
 
+            @Override
+            public void blitFaded(
+                    String gui, int x, int y, int u, int v, int width, int height, int alpha) {
+                if (alpha <= 0 || width <= 0 || height <= 0) return;
+                g.blit(
+                        net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+                        texture(gui),
+                        left + x,
+                        top + y,
+                        (float) u,
+                        (float) v,
+                        width,
+                        height,
+                        256,
+                        256,
+                        (alpha << 24) | 0xffffff);
+            }
+
             public void fluid(int id, int x, int y, int width, int height) {
                 if (width <= 0 || height <= 0) return;
                 var fluid = net.minecraft.core.registries.BuiltInRegistries.FLUID.byId(id);

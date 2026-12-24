@@ -195,8 +195,59 @@ final class ForgeArmorChecks {
         killBoundary(level, check);
     }
 
+    private static void flightTank(
+            String path, String id, int capacity, int heat, BiConsumer<String, Boolean> check) {
+        var item = new ItemStack(item(path));
+        var tank =
+                item.getCapability(
+                                net.minecraftforge.common.capabilities.ForgeCapabilities
+                                        .FLUID_HANDLER_ITEM)
+                        .resolve()
+                        .orElseThrow();
+        var gas = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("mhera", id));
+        var fill = net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+        var source = (com.machinera.mhera.equipment.FlightTank) item.getItem();
+        check.accept(
+                "forge-" + path + "-filter",
+                tank.fill(
+                                        new net.minecraftforge.fluids.FluidStack(
+                                                net.minecraft.world.level.material.Fluids.WATER,
+                                                1000),
+                                        fill)
+                                == 0
+                        && tank.fill(
+                                        new net.minecraftforge.fluids.FluidStack(gas, capacity + 1),
+                                        fill)
+                                == capacity);
+        int cost = source.kind().cost(com.machinera.mhera.content.Jetpack.Mode.NORMAL);
+        for (int i = 0; i < 3; i++) {
+            var debit = source.fuel(item).pay(cost);
+            if (debit == null || !source.withdraw(item, debit))
+                throw new AssertionError("charge " + path);
+        }
+        check.accept(
+                "forge-" + path + "-can-fly",
+                source.fuel(item.copy()).available() == capacity * heat - 3 * cost);
+    }
+
     private static void mountedPack(
             ServerLevel level, ServerPlayer player, BiConsumer<String, Boolean> check) {
+        flightTank("compressed_gas_jetpack", "air", 8000, 1, check);
+        flightTank("jetpack", "hydrogen", 30000, 24, check);
+        var high = new ItemStack(item("high_voltage_electric_jetpack"));
+        var quantum = new ItemStack(item("quantum_chestplate"));
+        ForgeGear.restoreEnergy(high, 4_000_000);
+        ForgeGear.restoreEnergy(quantum, 48_000_000);
+        var mounted =
+                JetpackMount.craft(
+                        java.util.List.of(
+                                high, quantum, new ItemStack(item("jetpack_attachment_plate"))));
+        check.accept(
+                "forge-hv-mount-keeps-armor-charge",
+                JetpackMount.thrust(mounted, false, false)
+                        && JetpackMount.energy(mounted) == 3_999_872
+                        && ForgeGear.stored(mounted) == 48_000_000
+                        && com.machinera.mhera.power.FeItems.capacity(mounted) == 52_000_000);
         var electric = item("electric_jetpack");
         var plate = new ItemStack(item("jetpack_attachment_plate"));
         var charge = new ItemStack(electric);

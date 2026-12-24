@@ -499,6 +499,11 @@ if args.logistics:
             ['mhera:bronze_casing', 'mhera:bronze_casing', 'mhera:bronze_fluid_pipe_tiny', 'minecraft:' + actuator], 1)
     shapeless['pump_cover_lv']=(['mhera:bronze_fluid_pipe_medium','minecraft:piston','mhera:insulated_copper_cable'],1)
     shapeless['pump_cover_mv']=(['mhera:steel_fluid_pipe_medium','minecraft:piston','mhera:insulated_gold_cable'],1)
+    R['compressed_gas_jetpack'] = (['ICI', 'TFT', 'R R'], {
+        'I': mod('iron_casing'), 'C': mod('circuit'), 'T': mod('tin_casing'),
+        'F': mod('fluid_cell'), 'R': mod('rubber')}, 1)
+    R['high_voltage_electric_jetpack'] = (['AEA', 'AJA'], {
+        'A': mod('alloy'), 'E': mod('energy_crystal'), 'J': mod('electric_jetpack')}, 1)
     R['lead_acid_battery'] = (['PCP', 'BSB', 'PRP'], {
         'P': mod('lead_plate'), 'C': mod('double_insulated_gold_cable'),
         'B': mod('advanced_re_battery'), 'S': mod('sulfur_dust'), 'R': mod('rubber')}, 1)
@@ -750,7 +755,7 @@ if args.target == 'forge-1.20.1':
             "mhera:advanced_batpack",
             "mhera:energy_pack",
             "mhera:electric_jetpack",
-            "mhera:jetpack",
+            "mhera:compressed_gas_jetpack", "mhera:jetpack", "mhera:high_voltage_electric_jetpack",
         ],
     })
     write("data/mhera/curios/entities/back", {

@@ -35,10 +35,9 @@ final class NativeMount {
                 && !stack.has(DataComponents.GLIDER);
     }
 
-    static ItemStack electricJetpack() {
+    static ItemStack electricJetpack(String path) {
         return new ItemStack(
-                BuiltInRegistries.ITEM.getValue(
-                        Identifier.fromNamespaceAndPath("mhera", "electric_jetpack")));
+                BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("mhera", path)));
     }
 
     private static final class AttachRecipe extends CustomRecipe {

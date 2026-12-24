@@ -1,6 +1,5 @@
 package com.machinera.mhera.power;
 
-import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.JetpackMount;
 import net.minecraft.world.item.ItemStack;
 
@@ -38,8 +37,7 @@ public final class FeItems {
                         ? (long) EuItems.capacity(stack)
                         : NativeItems.amount(stack, true);
         return combined(
-                main,
-                JetpackMount.installed(stack) ? PortableEquipment.ELECTRIC_JETPACK.capacity : 0);
+                main, JetpackMount.installed(stack) ? JetpackMount.device(stack).capacity : 0);
     }
 
     /** Whether an item can receive charge in an accessible slot. */

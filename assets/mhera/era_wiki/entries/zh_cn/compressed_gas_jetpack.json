@@ -1,0 +1,78 @@
+{
+  "id": "compressed_gas_jetpack",
+  "category": "armor_vehicles",
+  "order": 205,
+  "title": "压缩气体喷气背包",
+  "summary": "用压缩空气短途飞行，支持普通喷气和悬停。",
+  "icon": "mhera:compressed_gas_jetpack",
+  "tags": [
+    "压缩空气",
+    "喷气背包",
+    "悬停"
+  ],
+  "item_bindings": [
+    "mhera:compressed_gas_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用铁质外壳、锡质外壳、电路板、通用流体单元和橡胶即可制作。只接受压缩空气。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "数值"
+          ],
+          "rows": [
+            [
+              "储气量",
+              "8,000 mB"
+            ],
+            [
+              "普通喷气 / 悬停",
+              "4 mB/t / 2 mB/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:compressed_gas_jetpack",
+          "title": "压缩气体喷气背包合成配方"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "title": "用压缩机和装罐机充气",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "把空的§<item;mhera:fluid_cell>放入§<item;mhera:compressor>，每个§<item;mhera:air_cell>装有 1,000 mB 压缩空气。",
+            "把§<item;mhera:canner>切到「排空容器」，放入压缩空气单元，取回空单元。按中间的储罐互换按钮，把空气换到输入罐。",
+            "切到「灌装容器」，放入背包。一个单元就能起飞，装满需要八个。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "飞行操作",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "背包装在胸甲栏或 Curios 功能背饰栏。短按 G 切换模式，长按半秒关闭或重新开启。关闭后跳跃不消耗能源。按键可在控制设置中修改。",
+            "普通模式下按住跳跃键上升，松开后自然下落。悬停时按跳跃键上升，潜行和跳跃一起按可以下降，松开后保持高度。",
+            "余量低于 10% 时会收到提醒。胸甲栏的背包优先供能，用尽后自动启用备用背包。最后一个背包会预留约 5 秒的缓降用量，最多下降约 15 格。请提前找好落脚点。"
+          ]
+        }
+      ]
+    }
+  ]
+}

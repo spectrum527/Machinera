@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Crafted from Tin Plates, the §<item;mhera:empty_fuel_can> is used to build the Biogas §<item;mhera:jetpack> and to package concentrated fuel. Combining one empty can with six §<item;mhera:coalfuel_cell> items in a §<link;mhera:canner#overview;Classic Canner> produces a §<item;mhera:filled_fuel_can> that burns for 15,288 ticks (~9.55 Coal) in furnaces, Iron Furnaces, or Generators, returning the empty can afterward."
+          "text": "Crafted from Tin Plates, the §<item;mhera:empty_fuel_can> holds concentrated fuel. Combining one empty can with six §<item;mhera:coalfuel_cell> items in a §<link;mhera:canner#overview;Classic Canner> produces a §<item;mhera:filled_fuel_can> that burns for 15,288 ticks (~9.55 Coal) in furnaces, Iron Furnaces, or Generators, returning the empty can afterward."
         },
         {
           "type": "table",

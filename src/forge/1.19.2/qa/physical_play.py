@@ -185,9 +185,23 @@ def machine_sound_settings(client):
                      and re.search(rf"(?m)^\s*machineSounds\s*=\s*{value}\b", config.read_text()), 10)
 
 
+def jetpack_hud_settings(client):
+    config = client.directory / "config/mhera-client.toml"
+    for corner in ("BOTTOM_LEFT", "TOP_LEFT", "TOP_RIGHT", "BOTTOM_RIGHT"):
+        client.act("sound-settings")
+        client.check("hud-settings-" + corner, lambda s: s["title"] == "Machinera Settings", 10)
+        client.act("cycle-hud-setting")
+        client.act("snapshot-ui:hud_" + corner.lower())
+        client.act("esc")
+        client.check("hud-saved-" + corner, lambda s: s["screen"] == "TitleScreen"
+                     and re.search(rf'(?m)^\s*jetpackHudPosition\s*=\s*"{corner}"', config.read_text()), 10)
+        assert "machineSounds = true" in config.read_text()
+
+
 def normal(client):
     session = client.run
     machine_sound_settings(client)
+    jetpack_hud_settings(client)
     # The player stands still with screens open during the resource and machine checks.
     session.command("gamerule doMobSpawning false")
     client.enter("connect", "dedicated-join")

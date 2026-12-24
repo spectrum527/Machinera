@@ -1,7 +1,6 @@
 package com.machinera.mhera.industrial;
 
 import com.machinera.mhera.access.MachineAccess;
-import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.equipment.JetpackMount;
 import com.machinera.mhera.reactor.ElectricReactor;
 import com.machinera.mhera.reactor.ReactorComponentRegistry;
@@ -194,8 +193,7 @@ final class PowerInventory extends SimpleContainer
             return false;
         return PowerPlatform.storedEnergy(stack) >= PowerPlatform.equipmentCapacity(stack)
                 && (!JetpackMount.installed(stack)
-                        || JetpackMount.energy(stack)
-                                >= PortableEquipment.ELECTRIC_JETPACK.capacity);
+                        || JetpackMount.energy(stack) >= JetpackMount.device(stack).capacity);
     }
 
     @Override

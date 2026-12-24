@@ -123,6 +123,11 @@ public final class ForgeVersion {
 
     private ForgeVersion() {}
 
+    /** Uses the same native damage source as a gliding wall impact. */
+    public static void jetpackImpact(ServerPlayer player, float damage) {
+        player.hurt(DamageSource.FLY_INTO_WALL, damage);
+    }
+
     public static Level level(Entity entity) {
         return entity.level;
     }
@@ -278,6 +283,17 @@ public final class ForgeVersion {
 
     /** Client-only 1.19.2 rendering helpers (loaded only on Dist.CLIENT). */
     public static final class Client {
+        /** Adapts the active HUD draw context to the shared flight display. */
+        public static void jetpackHud(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+            if (net.minecraft.client.Minecraft.getInstance().options.hideGui) return;
+            com.machinera.mhera.equipment.JetpackClient.draw(
+                    com.machinera.mhera.gui.PanelGraphics.at(
+                            event.getPoseStack(),
+                            net.minecraft.client.Minecraft.getInstance().font,
+                            0,
+                            0));
+        }
+
         private Client() {}
 
         public static net.minecraft.client.renderer.entity.EntityRenderer<Boat>

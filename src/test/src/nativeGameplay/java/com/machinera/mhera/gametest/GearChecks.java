@@ -335,7 +335,33 @@ final class GearChecks {
                         .orElseThrow();
     }
 
+    static void verifyTank(String gas, int heat, BiConsumer<String, Boolean> check) {
+        var fluid =
+                BuiltInRegistries.FLUID.stream()
+                        .filter(f -> gas.equals(BuiltInRegistries.FLUID.getKey(f).toString()))
+                        .findFirst()
+                        .orElseThrow();
+        var pack =
+                NativeTransferAccess.filledCell(
+                        new ItemStack(NativeGameplayFixture.item("jetpack")),
+                        new FluidStack(fluid, 30000));
+        var tank = (com.machinera.mhera.equipment.FlightTank) pack.getItem();
+        check.accept("gas-pack-heat-" + gas, tank.fuel(pack).available() == 30000 * heat);
+        for (int i = 0; i < 10; i++) {
+            var debit = tank.fuel(pack).pay(128);
+            if (debit == null || !tank.withdraw(pack, debit))
+                throw new AssertionError("Fuel payment failed: " + gas);
+        }
+        check.accept(
+                "gas-pack-conserves-heat-" + gas,
+                tank.fuel(pack).available() == 30000 * heat - 1280
+                        && NativeTransferAccess.itemFluidVolume(pack)
+                                == 30000 - (1280 + heat - 1) / heat);
+    }
+
     private void fillJetpack(ServerLevel level, BiConsumer<String, Boolean> check) {
+        verifyTank("mhera:hydrogen", 24, check);
+        verifyTank("mhera:biogas", 64, check);
         var pos = BOX.south(3);
         var player = FakePlayerFactory.getMinecraft(level);
         NativeGameplayFixture.place(level, player, "bronze_tank", pos);

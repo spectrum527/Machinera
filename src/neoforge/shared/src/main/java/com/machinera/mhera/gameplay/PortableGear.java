@@ -209,7 +209,7 @@ public final class PortableGear {
         var custom = euItem(stack);
         if (custom != null) {
             boolean main = custom.acceptsEuCharge(stack);
-            var pack = PortableEquipment.ELECTRIC_JETPACK;
+            var pack = JetpackMount.device(stack);
             boolean mount = JetpackMount.installed(stack);
             return (main || mount)
                     && (!main || custom.getStoredEu(stack) >= custom.getMaxEu(stack))
@@ -217,7 +217,7 @@ public final class PortableGear {
         }
         var device = type(stack);
         boolean main = device != null && device.kind != Kind.DISPOSABLE;
-        var pack = PortableEquipment.ELECTRIC_JETPACK;
+        var pack = JetpackMount.device(stack);
         boolean mount = JetpackMount.installed(stack);
         return (main || mount)
                 && (!main || stored(stack) >= device.capacity)
@@ -376,38 +376,13 @@ public final class PortableGear {
         if (custom != null) return custom.getEuTier(stack);
         var device = type(stack);
         if (device != null) return device.tier;
-        return JetpackMount.installed(stack) ? PortableEquipment.ELECTRIC_JETPACK.tier : 0;
+        return JetpackMount.installed(stack) ? JetpackMount.device(stack).tier : 0;
     }
 
     static boolean boatPower(LivingEntity rider, boolean draw) {
         var pack = boatPack(rider);
         if (stored(pack) < 16) return false;
         if (draw) setStored(pack, stored(pack) - 16);
-        return true;
-    }
-
-    private static ItemStack jetpack(LivingEntity player) {
-        return CuriosBack.preferChest(
-                player,
-                stack ->
-                        type(stack) == PortableEquipment.ELECTRIC_JETPACK
-                                || stack.getItem() instanceof FuelJetpack
-                                || JetpackMount.installed(stack));
-    }
-
-    static boolean hasJetpack(LivingEntity player) {
-        return !jetpack(player).isEmpty();
-    }
-
-    static boolean payForFlight(ServerPlayer player, boolean hover) {
-        var stack = jetpack(player);
-        if (JetpackMount.installed(stack))
-            return JetpackMount.thrust(stack, hover, player.isCreative());
-        if (stack.getItem() instanceof FuelJetpack)
-            return FuelJetpack.consume(stack, hover, player.isCreative());
-        int cost = hover ? 28 : 32;
-        if (stack.isEmpty() || stored(stack) < cost) return false;
-        if (!player.isCreative()) setStored(stack, stored(stack) - cost);
         return true;
     }
 

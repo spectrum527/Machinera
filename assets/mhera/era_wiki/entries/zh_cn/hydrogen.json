@@ -27,6 +27,10 @@
         },
         {
           "type": "paragraph",
+          "text": "氢气也可在装罐机中灌入§<item;mhera:jetpack>。"
+        },
+        {
+          "type": "paragraph",
           "text": "在热量达到 50,000 HU 及以上的§<link;mhera:blast_furnace#overview;高炉>中，氢气可配合铁矿炼钢。处理铁矿石、粗铁或粉碎铁矿石时每炉消耗 200 mB 且耗时 200 刻，处理纯净粉碎铁矿石仅需 150 mB 且耗时 150 刻（铁锭和铁粉不能使用氢气）。氢气也能在§<link;mhera:chemical_reaction_pool#overview;化学反应池>中与氧气合成蒸馏水或蒸汽、浓缩§<link;mhera:heavy_water#overview;重水>，或灌入§<link;mhera:high_pressure_flamethrower#overview;高压火焰喷射器>作为喷火燃料（8.5 格射程，6.5 火焰伤害）。"
         },
         {

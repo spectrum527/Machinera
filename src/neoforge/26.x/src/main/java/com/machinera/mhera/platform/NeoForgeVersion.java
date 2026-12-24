@@ -131,6 +131,15 @@ public final class NeoForgeVersion {
 
         private Client() {}
 
+        /** The legacy binding name keeps existing player overrides. */
+        public static KeyMapping jetpackKey() {
+            return new KeyMapping(
+                    "key.mhera.jetpack_hover",
+                    KeyConflictContext.IN_GAME,
+                    InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_G),
+                    CATEGORY);
+        }
+
         private static void installPayloadReceivers(
                 IEventBus modBus, Supplier<NeoForgeNetwork.Bindings> bindings) {
             modBus.addListener(

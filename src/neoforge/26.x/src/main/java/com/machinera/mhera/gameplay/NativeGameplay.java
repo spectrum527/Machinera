@@ -93,25 +93,52 @@ public final class NativeGameplay {
                 .isCanceled();
     }
 
+    static void registerFlightStep(
+            net.neoforged.neoforge.network.registration.PayloadRegistrar registrar) {
+        registrar.playToClient(JetpackControls.Step.TYPE, JetpackControls.Step.CODEC);
+    }
+
+    static void installFlightClient(IEventBus modBus) {
+        modBus.addListener(
+                net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent
+                        .class,
+                event ->
+                        event.register(
+                                JetpackControls.Step.TYPE,
+                                net.neoforged.neoforge.network.registration.HandlerThread.MAIN,
+                                (step, ctx) ->
+                                        com.machinera.mhera.equipment.JetpackClient.receive(
+                                                step.frame())));
+    }
+
+    static void jetpackImpact(ServerPlayer player, float damage) {
+        player.hurtServer(
+                (ServerLevel) player.level(), player.damageSources().flyIntoWall(), damage);
+    }
+
     static void registerFlightFuel(IEventBus bus) {
         bus.addListener(
                 RegisterCapabilitiesEvent.class,
-                event ->
+                event -> {
+                    for (var holder : java.util.List.of(FuelJetpack.air, FuelJetpack.item)) {
+                        var pack = holder.get();
                         event.registerItem(
                                 Capabilities.Fluid.ITEM,
                                 (stack, access) ->
                                         new ItemAccessFluidHandler(
                                                 access,
                                                 FuelJetpack.fluid.get(),
-                                                FuelJetpack.CAPACITY) {
+                                                pack.kind().capacity) {
                                             @Override
                                             public boolean isValid(
                                                     int index, FluidResource liquid) {
                                                 return super.isValid(index, liquid)
-                                                        && FuelJetpack.accepts(liquid.getFluid());
+                                                        && pack.accepts(liquid.getFluid());
                                             }
                                         },
-                                FuelJetpack.item.get()));
+                                pack);
+                    }
+                });
     }
 
     static <T extends Block> DeferredBlock<T> block(

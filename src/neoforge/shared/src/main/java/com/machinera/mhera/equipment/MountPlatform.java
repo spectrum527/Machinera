@@ -5,7 +5,6 @@ import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +18,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Saves mounted flight units as a component and observes native armor break operations. */
 public final class MountPlatform {
     private static Supplier<DataComponentType<Long>> mounted;
+    private static Supplier<DataComponentType<Boolean>> highVoltage;
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mhera");
     private static final Supplier<RecipeSerializer<?>> ATTACHMENT =
@@ -41,6 +41,14 @@ public final class MountPlatform {
                                         .persistent(Codec.LONG)
                                         .networkSynchronized(ByteBufCodecs.VAR_LONG)
                                         .build());
+        highVoltage =
+                components.register(
+                        "mounted_jetpack_high_voltage",
+                        () ->
+                                DataComponentType.<Boolean>builder()
+                                        .persistent(Codec.BOOL)
+                                        .networkSynchronized(ByteBufCodecs.BOOL)
+                                        .build());
         RECIPES.register(modBus);
         gameBus.addListener(
                 LivingIncomingDamageEvent.class,
@@ -57,15 +65,7 @@ public final class MountPlatform {
         gameBus.addListener(
                 ItemTooltipEvent.class,
                 event -> {
-                    if (JetpackMount.installed(event.getItemStack())) {
-                        event.getToolTip()
-                                .add(
-                                        Component.translatable(
-                                                "item.mhera.jetpack.mounted",
-                                                Math.round(
-                                                        JetpackMount.energy(
-                                                                event.getItemStack()))));
-                    }
+                    JetpackSupply.tooltip(event.getItemStack(), event.getToolTip());
                 });
     }
 
@@ -85,6 +85,15 @@ public final class MountPlatform {
         return PortableGear.stored(stack);
     }
 
+    static boolean highVoltage(ItemStack stack) {
+        return highVoltage != null && stack.getOrDefault(highVoltage.get(), false);
+    }
+
+    static void highVoltage(ItemStack stack, boolean high) {
+        if (high) stack.set(highVoltage.get(), true);
+        else stack.remove(highVoltage.get());
+    }
+
     static double read(ItemStack stack) {
         if (mounted == null) return -1.0;
         return stack.getOrDefault(mounted.get(), -1L);
@@ -94,8 +103,8 @@ public final class MountPlatform {
         stack.set(mounted.get(), (long) eu);
     }
 
-    static ItemStack recover(double eu) {
-        var pack = NativeMount.electricJetpack();
+    static ItemStack recover(String path, double eu) {
+        var pack = NativeMount.electricJetpack(path);
         PortableGear.restoreEnergy(pack, eu);
         return pack;
     }

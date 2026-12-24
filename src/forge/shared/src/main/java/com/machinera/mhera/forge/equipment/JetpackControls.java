@@ -1,174 +1,100 @@
 package com.machinera.mhera.forge.equipment;
 
-import com.machinera.mhera.equipment.ArmorEffects;
+import com.machinera.mhera.equipment.JetpackClient;
+import com.machinera.mhera.equipment.JetpackFlight;
+import com.machinera.mhera.equipment.JetpackFrame;
 import com.machinera.mhera.forge.ForgeVersion;
 import com.mojang.blaze3d.platform.InputConstants;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+import org.lwjgl.glfw.GLFW;
 
-/** Short-lived jump input and hover mode for the currently equipped jetpack. */
+/** Forge event adapters. The pilot state and movement rules are shared by all five targets. */
 final class JetpackControls {
-    private final Map<ServerPlayer, Flight> flight = new WeakHashMap<>();
-    private final Map<ServerPlayer, Integer> quantum = new WeakHashMap<>();
+    private record Input(int keys) {}
 
     static void install(IEventBus modBus, IEventBus gameBus) {
-        var controls = new JetpackControls();
         var channel =
                 NetworkRegistry.newSimpleChannel(
                         new ResourceLocation("mhera", "jetpack_input"),
-                        () -> "3",
-                        "3"::equals,
-                        "3"::equals);
+                        () -> "4",
+                        "4"::equals,
+                        "4"::equals);
+        var controls =
+                new JetpackFlight(
+                        (player, frame) ->
+                                channel.send(PacketDistributor.PLAYER.with(() -> player), frame),
+                        (player, message) -> player.displayClientMessage(message, true),
+                        ForgeVersion::jetpackImpact);
         channel.messageBuilder(Input.class, 0, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(
-                        (input, buffer) -> {
-                            buffer.writeBoolean(input.pressed());
-                            buffer.writeBoolean(input.toggleHover());
-                            buffer.writeBoolean(input.quantumBoost());
-                        })
-                .decoder(
-                        buffer ->
-                                new Input(
-                                        buffer.readBoolean(),
-                                        buffer.readBoolean(),
-                                        buffer.readBoolean()))
+                .encoder((input, buffer) -> buffer.writeByte(input.keys()))
+                .decoder(buffer -> new Input(buffer.readUnsignedByte()))
                 .consumerMainThread(
                         (input, context) -> {
                             var player = context.get().getSender();
-                            if (player != null) controls.accept(player, input);
+                            if (player != null) controls.accept(player, input.keys());
                         })
+                .add();
+        channel.messageBuilder(JetpackFrame.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(JetpackFrame::write)
+                .decoder(JetpackFrame::read)
+                .consumerMainThread((frame, context) -> JetpackClient.receive(frame))
                 .add();
         gameBus.addListener(
                 (TickEvent.PlayerTickEvent event) -> {
                     if (event.phase == TickEvent.Phase.END
-                            && event.player instanceof ServerPlayer player) {
-                        controls.tick(player);
-                    }
+                            && event.player instanceof ServerPlayer player)
+                        controls.tick(player, ForgeVersion.serverLevel(player));
                 });
         gameBus.addListener(
                 (LivingJumpEvent event) -> {
-                    if (event.getEntity() instanceof ServerPlayer player
-                            && controls.quantum.getOrDefault(player, -1)
-                                    >= player.server.getTickCount()) {
-                        ArmorEffects.boost(player);
-                    }
+                    if (event.getEntity() instanceof ServerPlayer player) controls.jump(player);
                 });
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            var client = new Client();
+        if (FMLEnvironment.dist == Dist.CLIENT) Client.install(modBus, gameBus, channel);
+    }
+
+    private static final class Client {
+        static void install(IEventBus modBus, IEventBus gameBus, SimpleChannel channel) {
+            var mode =
+                    new KeyMapping(
+                            "key.mhera.jetpack_hover", GLFW.GLFW_KEY_G, "key.categories.mhera");
+            var boost =
+                    new KeyMapping(
+                            "key.mhera.quantum_boost",
+                            InputConstants.UNKNOWN.getValue(),
+                            "key.categories.mhera");
+            var client = new JetpackClient(mode, boost);
             modBus.addListener(
                     (RegisterKeyMappingsEvent event) -> {
-                        event.register(client.hover);
-                        event.register(client.boost);
+                        event.register(mode);
+                        event.register(boost);
                     });
             gameBus.addListener(
                     (TickEvent.ClientTickEvent event) -> {
-                        if (event.phase == TickEvent.Phase.END) client.send(channel::sendToServer);
+                        if (event.phase == TickEvent.Phase.END)
+                            client.tick(
+                                    Minecraft.getInstance().getConnection() == null
+                                            ? null
+                                            : keys -> channel.sendToServer(new Input(keys)),
+                                    Minecraft.getInstance().player != null
+                                            && ForgeVersion.onGround(
+                                                    Minecraft.getInstance().player));
                     });
-        }
-    }
-
-    private void accept(ServerPlayer player, Input input) {
-        if (input.quantumBoost() && ArmorEffects.hasBoostBoots(player))
-            quantum.put(player, player.server.getTickCount() + 12);
-        else quantum.remove(player);
-        if (!ForgeGear.hasJetpack(player)) {
-            flight.remove(player);
-            return;
-        }
-        var previous = flight.get(player);
-        boolean hover = (previous != null && previous.hover()) ^ input.toggleHover();
-        flight.put(
-                player, new Flight(input.pressed() ? player.server.getTickCount() + 12 : 0, hover));
-        if (input.toggleHover())
-            player.displayClientMessage(
-                    net.minecraft.network.chat.Component.translatable(
-                            hover ? "item.mhera.jetpack.hover_on" : "item.mhera.jetpack.hover_off"),
-                    true);
-    }
-
-    private void tick(ServerPlayer player) {
-        var state = flight.get(player);
-        if (state == null) return;
-        if (!ForgeGear.hasJetpack(player)) {
-            flight.remove(player);
-            return;
-        }
-        boolean thrust = state.until() != 0 && player.server.getTickCount() <= state.until();
-        if (!thrust && !state.hover()) {
-            flight.remove(player);
-            return;
-        }
-        if ((!thrust && ForgeVersion.onGround(player))
-                || player.isPassenger()
-                || player.isSpectator()
-                || player.isUnderWater()
-                || player.getAbilities().flying) {
-            if (thrust) flight.put(player, new Flight(0, state.hover()));
-            return;
-        }
-        if (!ForgeGear.payForFlight(player, state.hover())) {
-            if (thrust) flight.put(player, new Flight(0, state.hover()));
-            return;
-        }
-        var velocity = player.getDeltaMovement();
-        double vertical = state.hover() ? (thrust ? 0.22 : 0.0) : Math.min(0.45, velocity.y + 0.16);
-        player.setDeltaMovement(velocity.x, vertical, velocity.z);
-        player.resetFallDistance();
-        player.hurtMarked = true;
-    }
-
-    private record Flight(int until, boolean hover) {}
-
-    private record Input(boolean pressed, boolean toggleHover, boolean quantumBoost) {}
-
-    private static final class Client {
-        private final KeyMapping hover =
-                new KeyMapping(
-                        "key.mhera.jetpack_hover",
-                        InputConstants.UNKNOWN.getValue(),
-                        "key.categories.mhera");
-        private final KeyMapping boost =
-                new KeyMapping(
-                        "key.mhera.quantum_boost",
-                        InputConstants.UNKNOWN.getValue(),
-                        "key.categories.mhera");
-        private boolean sent;
-        private boolean boostSent;
-        private int interval;
-
-        void send(java.util.function.Consumer<Input> send) {
-            var client = Minecraft.getInstance();
-            var player = client.player;
-            if (player == null || client.getConnection() == null) {
-                sent = false;
-                boostSent = false;
-                interval = 0;
-                return;
-            }
-            boolean pressed = client.options.keyJump.isDown() && ForgeGear.hasJetpack(player);
-            boolean toggle = hover.consumeClick() && ForgeGear.hasJetpack(player);
-            boolean boosted = boost.isDown() && ArmorEffects.hasBoostBoots(player);
-            if (toggle
-                    || pressed != sent
-                    || boosted != boostSent
-                    || (pressed || boosted) && ++interval >= 5) {
-                send.accept(new Input(pressed, toggle, boosted));
-                sent = pressed;
-                boostSent = boosted;
-                interval = 0;
-            }
+            gameBus.addListener(
+                    (RenderGuiEvent.Post event) -> ForgeVersion.Client.jetpackHud(event));
         }
     }
 }

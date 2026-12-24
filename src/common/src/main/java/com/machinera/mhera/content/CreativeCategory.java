@@ -80,7 +80,7 @@ public enum CreativeCategory {
             nano_leggings nano_boots quantum_helmet quantum_chestplate quantum_leggings quantum_boots
             advanced_batpack alloy_chestplate batpack black_painter blue_painter bronze_axe bronze_hoe
             bronze_pickaxe bronze_shovel bronze_sword brown_painter cf_pack chemical_sprayer crowbar
-            cyan_painter debug_item electric_jetpack electric_treetap energy_pack foam_sprayer
+            cyan_painter debug_item compressed_gas_jetpack electric_jetpack high_voltage_electric_jetpack electric_treetap energy_pack foam_sprayer
             frequency_transmitter gray_painter green_painter hazmat_chestplate hazmat_helmet
             hazmat_leggings heatpack high_pressure_flamethrower jetpack
             jetpack_attachment_plate light_blue_painter light_gray_painter lime_painter magenta_painter

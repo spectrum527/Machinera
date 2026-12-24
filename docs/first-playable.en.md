@@ -283,7 +283,7 @@ Mining Drills, Diamond Drills, Iridium Drills, Chainsaws, Electric Wrenches, Min
 
 At full attack cooldown the powered Chainsaw and the Mining, Diamond and Iridium Drills deal 10, 6, 7 and 8 damage respectively. Each damaging hit costs 100, 50, 80 or 800 EU. The Mining Laser shows the selected mode by name and its EU per shot when you cycle it. The Nano Saber has a short activation and impact sound.
 
-Each QuantumSuit piece holds 40,000,000 FE. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
+QuantumSuit Bodyarmor uses a Lapotron Crystal and an Energy Pack and holds 48,000,000 FE. The helmet, leggings and boots each hold 40,000,000 FE. Put a piece in the upper charging slot of an EV Storage Unit, or stand on a powered EV Charge Pad to charge worn pieces and gear in your hands, hotbar, or inventory. Hover over a piece to see its charge and tier 4 requirement.
 
 Each NanoSuit and QuantumSuit piece uses its own charge to absorb damage. Its armor and toughness drop when it runs out of power and return when it recharges. The table shows totals for each complete suit.
 
@@ -297,6 +297,26 @@ A complete NanoSuit or QuantumSuit prevents attack knockback even when empty. Th
 Wearing all four QuantumSuit pieces with charge remaining in each brightens dark places and underwater views and multiplies mining speed by 1.4. Nightvision Goggles use the same lighting at light level 7 or below, spending 800 FE every 12 seconds. Neither adds a Night Vision potion effect.
 
 Wearing a BatPack, Advanced BatPack, or Energy Pack recharges handheld electric tools automatically as you mine. With Curios installed, battery packs and jetpacks work from the back slot and charge on Charge Pads; if both your chestplate slot and back slot hold compatible gear, the chestplate takes priority.
+
+### Jetpacks
+
+Right-click to equip a pack in an empty chest slot, or use a functional Curios back slot. Tap **G** to cycle modes. Hold it for half a second to toggle power. You can jump normally with the pack off. Rebind the key under Machinera in Controls.
+
+The flight display shows the mode, remaining charge or fuel, and speed in high-speed mode. It fades after landing. Open Mods → Machinera → Config and use **Jetpack HUD position** to choose any corner. The default is bottom right. Your choice is saved on this client. With The One Probe installed, the top-left position leaves room for the probe.
+
+| Pack | Capacity | Normal thrust | Hover | High-speed boost or braking |
+|---|---|---|---|---|
+| Compressed Gas Jetpack | 8,000 mB | 4 mB/t | 2 mB/t | Unavailable |
+| Gas Jetpack on biogas | 30,000 mB | 2 mB/t | 1 mB/t | 6 mB/t |
+| Electric Jetpack | 400,000 FE | 32 FE/t | 28 FE/t | Unavailable |
+| High Voltage Electric Jetpack | 4,000,000 FE | 128 FE/t | 96 FE/t | 384 FE/t |
+
+- Hold Jump to climb. Release to fall in normal mode or hold altitude in hover mode. In hover mode, Sneak + Jump lowers you about 3 blocks per second. Sneak alone leaves your altitude unchanged.
+- In high-speed mode, hold Jump to launch and accelerate where you look. It takes about three seconds to reach 36 blocks per second. Release to glide without using energy. Hold Sneak + Jump for about 1.5 seconds to brake from full speed. Braking leaves you in high-speed mode. Hitting a wall at speed hurts.
+- Compress empty Universal Fluid Cells in a Compressor. In a Canner, use Empty containers to drain the air cells and collect the empty cells. Swap tanks, switch to Fill containers and insert the Compressed Gas Jetpack. Eight cells fill the pack.
+- The Gas Jetpack accepts one gas at a time. For the same volume, Ecolera’s Natural Gas and Water Gas each last 62.5% as long as Biogas. Hydrogen lasts 37.5% as long.
+- Combine either electric pack with an attachment plate and an unmodified chestplate in any shape. QuantumSuit Bodyarmor needs a pack to fly. Flight never draws from the armor’s charge.
+- The chest slot takes priority. An empty pack hands off to the Curios spare. If it lacks high-speed mode, it switches to hover. A warning appears below 10%. The last pack reserves about five seconds to descend roughly 15 blocks. A longer drop can still cause fall damage.
 
 ### Teleporters and trading machines
 

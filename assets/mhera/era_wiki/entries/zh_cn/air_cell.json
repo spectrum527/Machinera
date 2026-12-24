@@ -25,6 +25,10 @@
           "text": "将空的§<item;mhera:fluid_cell>放入§<link;mhera:compressor#overview;压缩机>，即可制得§<item;mhera:air_cell>（流体桶形态为§<item;mhera:air_bucket>）。把它通入§<link;mhera:blast_furnace#overview;高炉>后，可配合铁锭或铁粉炼制§<item;mhera:steel_ingot>，每锭消耗 4,000 mB 空气、耗时 4,000 刻，并在用完后返还空的通用流体单元；铁矿石类原料不能使用压缩空气。"
         },
         {
+          "type": "paragraph",
+          "text": "压缩空气也可在装罐机中灌入§<item;mhera:compressed_gas_jetpack>。"
+        },
+        {
           "type": "table",
           "headers": [
             "参数",

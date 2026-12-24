@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.machinera.mhera.audio.IndustrialSounds;
 import com.machinera.mhera.compat.CuriosBack;
+import com.machinera.mhera.content.Jetpack;
 import com.machinera.mhera.content.PortableEquipment;
 import com.machinera.mhera.content.PortableEquipment.Kind;
 import com.machinera.mhera.equipment.ArmorEffects;
@@ -139,7 +140,8 @@ public final class ForgeGear {
         ITEMS.register(
                 "bronze_sword",
                 () -> new SwordItem(bronze, 3, -2.4F, ForgeContent.itemProperties("bronze_sword")));
-        ITEMS.register("jetpack", FuelJetpack::new);
+        ITEMS.register("jetpack", () -> new FuelJetpack(Jetpack.GAS));
+        ITEMS.register("compressed_gas_jetpack", () -> new FuelJetpack(Jetpack.AIR));
         ArmorPlatform.install(ITEMS, gameBus);
         MountPlatform.install(ITEMS, modBus, gameBus);
         SprayPlatform.install(ITEMS);
@@ -330,7 +332,7 @@ public final class ForgeGear {
         var custom = euItem(stack);
         if (custom != null) {
             boolean main = custom.acceptsEuCharge(stack);
-            var pack = PortableEquipment.ELECTRIC_JETPACK;
+            var pack = JetpackMount.device(stack);
             boolean mount = JetpackMount.installed(stack);
             return (main || mount)
                     && (!main || custom.getStoredEu(stack) >= custom.getMaxEu(stack))
@@ -338,7 +340,7 @@ public final class ForgeGear {
         }
         var device = type(stack);
         boolean main = device != null && device.kind != Kind.DISPOSABLE;
-        var pack = PortableEquipment.ELECTRIC_JETPACK;
+        var pack = JetpackMount.device(stack);
         boolean mount = JetpackMount.installed(stack);
         return (main || mount)
                 && (!main || stored(stack) >= device.capacity)
@@ -496,38 +498,13 @@ public final class ForgeGear {
         if (custom != null) return custom.getEuTier(stack);
         var device = type(stack);
         if (device != null) return device.tier;
-        return JetpackMount.installed(stack) ? PortableEquipment.ELECTRIC_JETPACK.tier : 0;
+        return JetpackMount.installed(stack) ? JetpackMount.device(stack).tier : 0;
     }
 
     static boolean boatPower(LivingEntity rider, boolean draw) {
         var pack = boatPack(rider);
         if (stored(pack) < 16) return false;
         if (draw) setStored(pack, stored(pack) - 16);
-        return true;
-    }
-
-    private static ItemStack jetpack(LivingEntity player) {
-        return CuriosBack.preferChest(
-                player,
-                stack ->
-                        type(stack) == PortableEquipment.ELECTRIC_JETPACK
-                                || stack.getItem() instanceof FuelJetpack
-                                || JetpackMount.installed(stack));
-    }
-
-    static boolean hasJetpack(LivingEntity player) {
-        return !jetpack(player).isEmpty();
-    }
-
-    static boolean payForFlight(ServerPlayer player, boolean hover) {
-        var stack = jetpack(player);
-        if (JetpackMount.installed(stack))
-            return JetpackMount.thrust(stack, hover, player.isCreative());
-        if (stack.getItem() instanceof FuelJetpack)
-            return FuelJetpack.consume(stack, hover, player.isCreative());
-        int cost = hover ? 28 : 32;
-        if (stack.isEmpty() || stored(stack) < cost) return false;
-        if (!player.isCreative()) setStored(stack, stored(stack) - cost);
         return true;
     }
 

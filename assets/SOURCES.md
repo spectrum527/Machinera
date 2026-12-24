@@ -3138,3 +3138,16 @@
 | `assets/mhera/textures/item/tools_atlas.png` | new | ngdaniel1404 | CC BY-SA 4.0 | [原创工具图集](https://github.com/spectrum527/Machinera/pull/121) | 2026-12-23 |
 | `assets/mhera/textures/item/tools_atlas_cat4.png` | new | ngdaniel1404 | CC BY-SA 4.0 | [原创工具图集](https://github.com/spectrum527/Machinera/pull/121) | 2026-12-23 |
 | `assets/qa/armor3d/nano_layer_2.png` | new | ngdaniel1404 | CC BY-SA 4.0 | [原创装备纹理原稿（留档）](https://github.com/spectrum527/Machinera/pull/121) | 2026-12-23 |
+| `assets/mhera/textures/items/armor/compressed_gas_jetpack.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/JetpackSprites.java` | 2026-12-24 |
+| `assets/mhera/geo/compressed_gas_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/geo/nano_pack_compressed_gas_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `nano_pack_jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/geo/quantum_pack_compressed_gas_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `quantum_pack_jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/textures/items/armor/high_voltage_electric_jetpack.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创像素稿 `tools/art/JetpackSprites.java` | 2026-12-24 |
+| `assets/mhera/geo/high_voltage_electric_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `electric_jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/geo/nano_pack_high_voltage_electric_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `nano_pack_electric_jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/geo/quantum_pack_high_voltage_electric_jetpack.geo.json` | new | ngdaniel1404、Machinera 项目 | CC BY-SA 4.0 | 沿用本项目 `quantum_pack_electric_jetpack` 背带与装甲接口，独立设计推进器 | 2026-12-24 |
+| `assets/mhera/era_wiki/entries/zh_cn/compressed_gas_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
+| `assets/mhera/era_wiki/entries/zh_cn/high_voltage_electric_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
+| `assets/mhera/era_wiki/entries/en_us/compressed_gas_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
+| `assets/mhera/era_wiki/entries/en_us/high_voltage_electric_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
+| `assets/mhera/textures/gui/jetpack_hud.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创喷气背包飞行仪表 `tools/art/JetpackHudSprites.java` | 2026-12-24 |

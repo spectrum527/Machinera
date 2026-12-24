@@ -36,7 +36,7 @@ public final class PanelGraphics {
 
     /** Bind a Machinera panel to a translated origin in a live native screen. */
     public static PanelCanvas at(GuiGraphics g, Font font, int left, int top) {
-        return new PanelCanvas() {
+        return new FadingPanelCanvas() {
             public void blit(
                     String gui,
                     int x,

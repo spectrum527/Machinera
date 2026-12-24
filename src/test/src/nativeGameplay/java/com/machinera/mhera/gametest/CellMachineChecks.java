@@ -26,6 +26,10 @@ final class CellMachineChecks {
     private static final BlockPos PUMP = EXTRACTOR.east(2);
     private static final BlockPos FILLER = PUMP.east(2);
     private static final BlockPos DRAINER = FILLER.east(2);
+    private static final BlockPos AIR_COMPRESSOR = DRAINER.east(2);
+    private static final BlockPos AIR_CANNER = AIR_COMPRESSOR.east(2);
+    private AbstractContainerMenu jetpackMenu;
+    private WorkshopNode airCanner;
     private static final Component MARK = Component.literal("Air cell circuit");
 
     private IndustrialMachine extractor;
@@ -55,6 +59,14 @@ final class CellMachineChecks {
                 insert(world, COMPRESSOR, cell("fluid_cell", true))
                         && insert(world, EXTRACTOR, cell("basic_water_cell", true)));
         compressor.receive(2400);
+        NativeGameplayFixture.place(world, owner, "compressor", AIR_COMPRESSOR);
+        var airCompressor = (IndustrialMachine) world.getBlockEntity(AIR_COMPRESSOR);
+        check.accept(
+                "jetpack-empty-cell-in-compressor",
+                insert(world, AIR_COMPRESSOR, cell("fluid_cell", false)));
+        airCompressor.receive(2400);
+        airCanner = canner(world, owner, AIR_CANNER, 2);
+        jetpackMenu = airCanner.createMenu(54, owner.getInventory(), owner);
         extractor.receive(2400);
 
         NativeGameplayFixture.place(world, owner, "pump", PUMP);
@@ -139,7 +151,49 @@ final class CellMachineChecks {
                             && insert(world, EXTRACTOR, air));
             extractor.receive(2400);
         }
+        if (ticks == 315) {
+            var air = NativeTransferAccess.cargo(world, AIR_COMPRESSOR, Direction.DOWN).copy();
+            check.accept(
+                    "jetpack-canner-accepts-compressed-air",
+                    isFilled(air, "air_cell", 1000)
+                            && NativeTransferAccess.extract(
+                                            world, AIR_COMPRESSOR, Direction.DOWN, 1, false)
+                                    == 1
+                            && jetpackMenu.getSlot(0).mayPlace(air));
+            jetpackMenu.getSlot(0).set(air);
+        }
+        if (ticks == 455) {
+            var owner = FakePlayerFactory.getMinecraft(world);
+            var before = owner.position();
+            owner.setPos(AIR_CANNER.getX() + .5, AIR_CANNER.getY() + .5, AIR_CANNER.getZ() + 1.5);
+            try {
+                check.accept(
+                        "jetpack-canner-recovers-empty-cell",
+                        isFilled(jetpackMenu.getSlot(9).getItem(), "fluid_cell", 0)
+                                && airCanner.fluidContents().get(1).amount() == 1000);
+                jetpackMenu.getSlot(9).set(ItemStack.EMPTY);
+                check.accept(
+                        "jetpack-canner-swaps-air-to-input",
+                        jetpackMenu.clickMenuButton(owner, 1)
+                                && airCanner.fluidContents().getFirst().amount() == 1000);
+                for (int i = 0; i < 3; i++)
+                    check.accept(
+                            "jetpack-canner-cycle-" + i, jetpackMenu.clickMenuButton(owner, 0));
+                var pack = cell("compressed_gas_jetpack", false);
+                check.accept(
+                        "jetpack-canner-accepts-backpack", jetpackMenu.getSlot(0).mayPlace(pack));
+                jetpackMenu.getSlot(0).set(pack);
+            } finally {
+                owner.setPos(before.x, before.y, before.z);
+            }
+        }
         if (ticks == 630) {
+            var pack = jetpackMenu.getSlot(9).getItem();
+            check.accept(
+                    "jetpack-compressor-to-canner-conserves-air",
+                    is(pack, "compressed_gas_jetpack")
+                            && NativeTransferAccess.itemFluidVolume(pack) == 1000
+                            && airCanner.fluidContents().getFirst().amount() == 0);
             var empty = NativeTransferAccess.cargo(world, EXTRACTOR, Direction.DOWN);
             check.accept(
                     "cell-extractor-returns-one-marked-universal-shell",

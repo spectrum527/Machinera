@@ -1,0 +1,73 @@
+{
+  "id": "high_voltage_electric_jetpack",
+  "category": "armor_vehicles",
+  "order": 225,
+  "title": "High Voltage Electric Jetpack",
+  "summary": "Stores 4,000,000 FE for powered high-speed flight, gliding and braking.",
+  "icon": "mhera:high_voltage_electric_jetpack",
+  "tags": [
+    "High Voltage Electric Jetpack",
+    "flight",
+    "hover"
+  ],
+  "item_bindings": [
+    "mhera:high_voltage_electric_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Upgrade an Electric Jetpack with one Energy Crystal and four Advanced Alloy plates. Use a storage unit or a charge pad to recharge. Mount the pack with a §<item;mhera:jetpack_attachment_plate>. Flight draws only from the pack’s independent reserve."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Capacity",
+              "4,000,000 FE"
+            ],
+            [
+              "Charge limit",
+              "8,192 FE/t"
+            ],
+            [
+              "Thrust / hover",
+              "128 / 96 FE/t"
+            ],
+            [
+              "Boost or braking",
+              "384 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:high_voltage_electric_jetpack",
+          "title": "High Voltage Electric Jetpack recipe"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Flight controls",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wear the pack in your chest slot or a functional Curios back slot. Tap G to change modes or hold it for half a second to turn the pack off or on. Jump normally while it is off. You can rebind the controls.",
+            "Hold Jump for thrust and release to fall. In hover mode, use Jump to climb or Sneak + Jump to descend. Release both to hold altitude.",
+            "In high-speed mode, hold Jump to take off and accelerate where you look, up to 36 blocks/s. Release to glide without using energy. Hold Sneak + Jump to brake. Braking keeps you in high-speed mode. Hitting a wall at speed hurts.",
+            "A warning appears below 10%. The chest slot takes priority. When that pack runs out, the spare takes over. The last pack reserves about five seconds for a controlled descent of roughly 15 blocks. Pick a landing spot early."
+          ]
+        }
+      ]
+    }
+  ]
+}

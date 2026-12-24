@@ -88,22 +88,42 @@ public final class NativeGameplay {
                 .isCanceled();
     }
 
+    static void registerFlightStep(
+            net.neoforged.neoforge.network.registration.PayloadRegistrar registrar) {
+        registrar.playToClient(
+                JetpackControls.Step.TYPE,
+                JetpackControls.Step.CODEC,
+                (step, ctx) -> com.machinera.mhera.equipment.JetpackClient.receive(step.frame()));
+    }
+
+    static void installFlightClient(IEventBus modBus) {
+        // 1.21.1 binds both sides during payload registration.
+    }
+
+    static void jetpackImpact(ServerPlayer player, float damage) {
+        player.hurt(player.damageSources().flyIntoWall(), damage);
+    }
+
     static void registerFlightFuel(IEventBus bus) {
         bus.addListener(
                 RegisterCapabilitiesEvent.class,
-                event ->
+                event -> {
+                    for (var holder : java.util.List.of(FuelJetpack.air, FuelJetpack.item)) {
+                        var pack = holder.get();
                         event.registerItem(
                                 Capabilities.FluidHandler.ITEM,
                                 (stack, ignored) ->
                                         new FluidHandlerItemStack(
-                                                FuelJetpack.fluid, stack, FuelJetpack.CAPACITY) {
+                                                FuelJetpack.fluid, stack, pack.kind().capacity) {
                                             @Override
                                             public boolean canFillFluidType(FluidStack liquid) {
                                                 return super.canFillFluidType(liquid)
-                                                        && FuelJetpack.accepts(liquid.getFluid());
+                                                        && pack.accepts(liquid.getFluid());
                                             }
                                         },
-                                FuelJetpack.item.get()));
+                                pack);
+                    }
+                });
     }
 
     static <T extends Block> DeferredBlock<T> block(

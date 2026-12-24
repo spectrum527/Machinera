@@ -25,6 +25,10 @@
           "text": "Compressing an empty §<item;mhera:fluid_cell> in a §<link;mhera:compressor#overview;Compressor> yields a §<item;mhera:air_cell> (also carried in §<item;mhera:air_bucket>). Fed into a §<link;mhera:blast_furnace#overview;Blast Furnace>, Compressed Air smelts Iron Ingots or Iron Dust into §<item;mhera:steel_ingot> at 4,000 mB and 4,000 ticks per ingot, returning the empty Universal Fluid Cell; iron ores cannot use Compressed Air."
         },
         {
+          "type": "paragraph",
+          "text": "Compressed air can also fill the §<item;mhera:compressed_gas_jetpack> in a Canner."
+        },
+        {
           "type": "table",
           "headers": [
             "Property",

@@ -1,4 +1,4 @@
 {
   "replace": false,
-  "values": ["mhera:batpack", "mhera:advanced_batpack", "mhera:energy_pack", "mhera:electric_jetpack", "mhera:jetpack"]
+  "values": ["mhera:batpack", "mhera:advanced_batpack", "mhera:energy_pack", "mhera:electric_jetpack", "mhera:compressed_gas_jetpack", "mhera:jetpack", "mhera:high_voltage_electric_jetpack"]
 }

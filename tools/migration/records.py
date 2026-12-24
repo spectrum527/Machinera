@@ -16,7 +16,8 @@ ADAPTERS = {
 }
 STORAGE = {
     "mhera:batbox": 160000, "mhera:cesu": 1200000, "mhera:mfe": 16000000,
-    "mhera:mfsu": 160000000, "mhera:re_battery": 40000, "mhera:electric_jetpack": 120000,
+    "mhera:mfsu": 160000000, "mhera:re_battery": 40000, "mhera:electric_jetpack": 400000,
+    "mhera:quantum_chestplate": 48000000,
     "mhera:advanced_re_battery": 400000, "mhera:energy_crystal": 4000000,
     "mhera:lapotron_crystal": 40000000, "mnera:comm_terminal": 80000,
     "trera:operation_terminal": 40000,
@@ -312,7 +313,7 @@ class Records:
             self.convert(custom, where, ("mnera_energy_eu", "energy_eu"), "mnera_fe" if self.forge else "mnera:fe",
                          output=props, cap=80000)
         self.convert(props, where, ("mhera_mounted_jetpack" if self.forge else "mhera:mounted_jetpack",),
-                     "mhera_mounted_jetpack_fe" if self.forge else "mhera:mounted_jetpack_fe", cap=120000)
+                     "mhera_mounted_jetpack_fe" if self.forge else "mhera:mounted_jetpack_fe", cap=400000)
         if count != 1:
             for name in ("mhera_fe", "mhera:fe", "ecera_fe", "ecera:fe", "mnera_fe", "mnera:fe",
                          "trera_fe", "trera:fe", "mhera_mounted_jetpack_fe", "mhera:mounted_jetpack_fe"):

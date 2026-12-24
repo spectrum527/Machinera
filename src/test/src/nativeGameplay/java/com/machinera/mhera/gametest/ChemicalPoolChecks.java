@@ -551,6 +551,8 @@ final class ChemicalPoolChecks {
     private void setupEcolera(
             ServerLevel level, FakePlayer player, BiConsumer<String, Boolean> check) {
         check("ecolera-mod-loaded", ModList.get().isLoaded("ecera"));
+        GearChecks.verifyTank("ecera:natural_gas", 40, check);
+        GearChecks.verifyTank("ecera:water_gas", 40, check);
         check(
                 "ecolera-recipes-loaded",
                 ChemicalReactionRecipes.all().stream()

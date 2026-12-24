@@ -24,6 +24,8 @@
     "energy_pack": {},
     "electric_jetpack": {},
     "jetpack": {},
+    "compressed_gas_jetpack": {"texture": "items/armor/compressed_gas_jetpack"},
+    "high_voltage_electric_jetpack": {"texture": "items/armor/high_voltage_electric_jetpack"},
     "jetpack_attachment_plate": {},
     "rubber_boots": {},
     "hazmat_helmet": {},

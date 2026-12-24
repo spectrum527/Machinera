@@ -1,0 +1,78 @@
+{
+  "id": "compressed_gas_jetpack",
+  "category": "armor_vehicles",
+  "order": 205,
+  "title": "Compressed Gas Jetpack",
+  "summary": "A short-range pack for thrust and hovering on compressed air.",
+  "icon": "mhera:compressed_gas_jetpack",
+  "tags": [
+    "compressed air",
+    "jetpack",
+    "hover"
+  ],
+  "item_bindings": [
+    "mhera:compressed_gas_jetpack"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft the pack from iron and tin casings, a circuit, a Universal Fluid Cell and rubber. It takes only compressed air."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Tank",
+              "8,000 mB"
+            ],
+            [
+              "Thrust / hover",
+              "4 mB/t / 2 mB/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:compressed_gas_jetpack",
+          "title": "Compressed Gas Jetpack recipe"
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "title": "Filling from a compressor",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Put an empty §<item;mhera:fluid_cell> in a §<item;mhera:compressor>. Each §<item;mhera:air_cell> holds 1,000 mB of compressed air.",
+            "Set the §<item;mhera:canner> to Empty containers, insert the air cells and collect the empty cells. Use the tank swap button to move the air to the input tank.",
+            "Switch to Fill containers and insert the pack. One cell is enough to fly. Eight fill the tank."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Flight controls",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wear the pack in your chest slot or a functional Curios back slot. Tap G to change modes or hold it for half a second to turn the pack off or on. Jump normally while it is off. You can rebind the controls.",
+            "Hold Jump for thrust and release to fall. In hover mode, use Jump to climb or Sneak + Jump to descend. Release both to hold altitude.",
+            "A warning appears below 10%. The chest slot takes priority. When that pack runs out, the spare takes over. The last pack reserves about five seconds for a controlled descent of roughly 15 blocks. Pick a landing spot early."
+          ]
+        }
+      ]
+    }
+  ]
+}

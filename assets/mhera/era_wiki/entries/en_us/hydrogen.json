@@ -27,6 +27,10 @@
         },
         {
           "type": "paragraph",
+          "text": "Hydrogen can also fill the §<item;mhera:jetpack> in a Canner."
+        },
+        {
+          "type": "paragraph",
           "text": "In a §<link;mhera:blast_furnace#overview;Blast Furnace> at 50,000 HU or above, Hydrogen smelts Iron Ore, Raw Iron, or Crushed Iron Ore into steel in 200 ticks (200 mB), and Purified Crushed Iron Ore in 150 ticks (150 mB). Iron Ingots and Iron Dust cannot run on Hydrogen. Hydrogen also reacts with Oxygen in the §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> to make Distilled Water, Steam, or §<link;mhera:heavy_water#overview;Heavy Water>, and fuels the §<link;mhera:high_pressure_flamethrower#overview;High-Pressure Flamethrower> (8.5-block range, 6.5 fire damage)."
         },
         {

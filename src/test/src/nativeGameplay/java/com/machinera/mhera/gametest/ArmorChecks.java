@@ -185,6 +185,35 @@ final class ArmorChecks {
 
     private static void mountedPack(
             ServerLevel level, ServerPlayer player, BiConsumer<String, Boolean> check) {
+        var hv = new ItemStack(NativeGameplayFixture.item("high_voltage_electric_jetpack"));
+        var quantum = new ItemStack(NativeGameplayFixture.item("quantum_chestplate"));
+        PortableGear.restoreEnergy(hv, 3_999_999);
+        PortableGear.restoreEnergy(quantum, 48_000_000);
+        var fitted =
+                NativeArmorCheckAccess.craft(
+                        level,
+                        CraftingInput.of(
+                                2,
+                                2,
+                                List.of(
+                                        quantum,
+                                        hv,
+                                        new ItemStack(
+                                                NativeGameplayFixture.item(
+                                                        "jetpack_attachment_plate")),
+                                        ItemStack.EMPTY)));
+        check.accept(
+                "high-voltage-mount-retains-two-reservoirs",
+                fitted.is(quantum.getItem())
+                        && JetpackMount.energy(fitted) == 3_999_999
+                        && PortableGear.stored(fitted) == 48_000_000
+                        && com.machinera.mhera.power.FeItems.capacity(fitted) == 52_000_000
+                        && !com.machinera.mhera.power.FeItems.full(fitted)
+                        && com.machinera.mhera.power.FeItems.charge(fitted, 400) == 1
+                        && com.machinera.mhera.power.FeItems.full(fitted)
+                        && JetpackMount.thrust(fitted, true, false)
+                        && JetpackMount.energy(fitted) == 3_999_904
+                        && PortableGear.stored(fitted) == 48_000_000);
         var electric = NativeGameplayFixture.item("electric_jetpack");
         var plate = new ItemStack(NativeGameplayFixture.item("jetpack_attachment_plate"));
         var charge = new ItemStack(electric);

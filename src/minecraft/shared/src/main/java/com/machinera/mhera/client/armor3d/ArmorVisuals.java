@@ -2,6 +2,7 @@ package com.machinera.mhera.client.armor3d;
 
 import com.machinera.mhera.compat.CuriosBack;
 import com.machinera.mhera.equipment.ArmorEffects;
+import com.machinera.mhera.equipment.JetpackMount;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.io.IOException;
 import java.util.HashMap;
@@ -153,7 +154,9 @@ final class ArmorVisuals {
                         "energy_pack",
                         "cf_pack",
                         "jetpack",
-                        "electric_jetpack")) {
+                        "electric_jetpack",
+                        "high_voltage_electric_jetpack",
+                        "compressed_gas_jetpack")) {
             items.put(id, new Style(id, "packs_layer_1", EquipmentSlot.CHEST, PACK, true));
             if (id.equals("cf_pack")) continue;
             for (String suit : List.of("nano", "quantum")) {
@@ -216,7 +219,12 @@ final class ArmorVisuals {
         var chest = wearer.getItemBySlot(EquipmentSlot.CHEST);
         String chestId = chest.isEmpty() ? "" : ArmorPlatform.path(chest);
         Style front = ITEMS.get(chestId);
-        if (backUnavailable || (front != null && front.pack)) return null;
+        if (front != null && front.pack) return null;
+        if (JetpackMount.installed(chest)) {
+            return module(
+                    chest, chestId, front, JetpackMount.device(chest).path, false, chest.hasFoil());
+        }
+        if (backUnavailable) return null;
         List<ItemStack> visible;
         try {
             visible = CuriosBack.visibleBack(wearer);
@@ -230,37 +238,48 @@ final class ArmorVisuals {
             String id = ArmorPlatform.path(stack);
             Style pack = ITEMS.get(id);
             if (pack == null || !pack.pack) continue;
-            Style variant =
-                    switch (chestId) {
-                        case "nano_chestplate" -> MODULES.get("nano_pack_" + id);
-                        case "quantum_chestplate" -> MODULES.get("quantum_pack_" + id);
-                        default -> null;
-                    };
-            Mesh mesh =
-                    variant == null
-                                    || front == null
-                                    || !meshes.containsKey(front)
-                                    || ArmorPlatform.trimmed(chest)
-                            ? null
-                            : meshes.get(variant);
-            float offset = 0;
-            if (mesh == null) {
-                mesh = meshes.get(pack);
-                if (mesh == null) continue;
-                offset = chest.isEmpty() ? -0.35f : chestId.equals("hazmat_chestplate") ? 2 : 0.85f;
-            }
-            boolean wings =
-                    mesh.model.has(Bone.WINGS.key)
-                            && (wearer.isFallFlying()
-                                    || visible.stream()
-                                            .anyMatch(
-                                                    s ->
-                                                            s.getItem() == Items.ELYTRA
-                                                                    || ArmorPlatform.glider(
-                                                                            s, wearer)));
-            return new Draw(mesh, wings ? WINGS : BACK, stack.hasFoil(), offset);
+            boolean gliding =
+                    wearer.isFallFlying()
+                            || visible.stream()
+                                    .anyMatch(
+                                            s ->
+                                                    s.getItem() == Items.ELYTRA
+                                                            || ArmorPlatform.glider(s, wearer));
+            return module(chest, chestId, front, id, gliding, stack.hasFoil());
         }
         return null;
+    }
+
+    private static Draw module(
+            ItemStack chest,
+            String chestId,
+            Style front,
+            String id,
+            boolean gliding,
+            boolean foil) {
+        Style pack = ITEMS.get(id);
+        if (pack == null) return null;
+        Style variant =
+                switch (chestId) {
+                    case "nano_chestplate" -> MODULES.get("nano_pack_" + id);
+                    case "quantum_chestplate" -> MODULES.get("quantum_pack_" + id);
+                    default -> null;
+                };
+        Mesh mesh =
+                variant == null
+                                || front == null
+                                || !meshes.containsKey(front)
+                                || ArmorPlatform.trimmed(chest)
+                        ? null
+                        : meshes.get(variant);
+        float offset = 0;
+        if (mesh == null) {
+            mesh = meshes.get(pack);
+            if (mesh == null) return null;
+            offset = chest.isEmpty() ? -0.35f : chestId.equals("hazmat_chestplate") ? 2 : 0.85f;
+        }
+        boolean wings = mesh.model.has(Bone.WINGS.key) && gliding;
+        return new Draw(mesh, wings ? WINGS : BACK, foil, offset);
     }
 
     private static Optional<Mesh> load(

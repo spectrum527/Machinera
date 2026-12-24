@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from protocol_mismatch import check_variant, await_incompatible, verify_incompatible
 import re
+import shutil
 import signal
 import socket
 import subprocess
@@ -252,7 +253,8 @@ def companion(run, language):
 
 
 @contextmanager
-def launch(directory=None, mode="normal", prepared=False, startup_timeout=120, language="en_us"):
+def launch(directory=None, mode="normal", prepared=False, startup_timeout=120, language="en_us",
+           extra_mods=()):
     """Yield the real processes after starting the server, and stop both on exit."""
     if mode not in ("normal", "bad"):
         raise ValueError(f"Unknown protocol mode {mode}")
@@ -271,6 +273,11 @@ def launch(directory=None, mode="normal", prepared=False, startup_timeout=120, l
         directory = Path(tempfile.mkdtemp(prefix="run-", dir=RUNS)) / "session"
     directory = Path(directory).resolve()
     _setup(directory, port, language)
+    for mod in extra_mods:
+        for side in ("client", "server"):
+            folder = directory / side / "mods"
+            folder.mkdir(exist_ok=True)
+            shutil.copyfile(mod, folder / Path(mod).name)
 
     client = server = None
     client_role = "client-base" if mode == "bad" else "client"
