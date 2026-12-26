@@ -20,7 +20,7 @@
 
 ## 立体装备与工具
 
-[ngdaniel1404 的原始贡献](https://github.com/spectrum527/Machinera/pull/121)包含装备几何、贴图、工具模型和首版渲染实现。五端共用 [ArmorVisuals](../src/minecraft/shared/src/main/java/com/machinera/mhera/client/armor3d/ArmorVisuals.java)。增加新外观时先核对 `ArmorEffects.PIECES` 的装备槽位，再登记模型和图集。背包的胸部穿戴、第一人称和 Curios 背部外观使用同一套定义。
+[ngdaniel1404 的原始贡献](https://github.com/Alexme9125/Machinera/pull/121)包含装备几何、贴图、工具模型和首版渲染实现。五端共用 [ArmorVisuals](../src/minecraft/shared/src/main/java/com/machinera/mhera/client/armor3d/ArmorVisuals.java)。增加新外观时先核对 `ArmorEffects.PIECES` 的装备槽位，再登记模型和图集。背包的胸部穿戴、第一人称和 Curios 背部外观使用同一套定义。
 
 - 每个 `*.geo.json` 导出一个 Bedrock 1.12.0 几何体，立方体使用逐面 UV。支持立方体旋转，骨骼跟随原版人形模型。纳米和量子套装的头、躯干、手臂与大腿以首个立方体作为内衬，第三人称显示时按内衬尺寸适配皮肤外层。
 - 胸甲需要 `armorBody`、`armorRightArm` 和 `armorLeftArm`。独立背包还需要 `armorBack`。套装背部变体仅需 `armorBack`，可选 `armorWings`。基础贴图缺失或关键骨骼为空时保留原版显示。发光遮罩缺失时仍可画基础贴图。带纹饰的护甲沿用原版模型。

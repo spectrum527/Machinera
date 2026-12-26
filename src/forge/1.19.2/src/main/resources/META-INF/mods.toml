@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="[43,44)"
 license="LGPL-3.0-only"
-issueTrackerURL="https://github.com/spectrum527/Machinera/issues"
+issueTrackerURL="https://github.com/Alexme9125/Machinera/issues"
 
 [[mods]]
 modId="mhera"
 version="${version}"
 displayName="Machinera (机电纪元)"
-displayURL="https://github.com/spectrum527/Machinera"
+displayURL="https://github.com/Alexme9125/Machinera"
 logoFile="logo.png"
 logoBlur=false
 authors="Alex9125"

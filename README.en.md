@@ -4,7 +4,7 @@
 
 ![Machinera project cover](assets/brand/cover.jpg)
 
-> `main` tracks 4.x, and [Legacy](https://github.com/spectrum527/Machinera/tree/Legacy) retains 3.9.9. Before upgrading a 3.2.5 or 3.9.9 world, close the game or stop the server and copy the save. Keep the original untouched, and update all installed Era mods to 4.x together on the copy using the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and stops loading if migration fails. Keep your 3.x mod files and configuration backup, as 4.x worlds cannot be downgraded.
+> `main` tracks 4.x. The [v3.9.9 tag](https://github.com/Alexme9125/Machinera/tree/v3.9.9) preserves the source for 3.9.9. Before upgrading a 3.2.5 or 3.9.9 world, close the game or stop the server and copy the save. Keep the original untouched, and update all installed Era mods to 4.x together on the copy using the same Minecraft and loader versions. Machinera [backs up and migrates the world](tools/migration/README.md) on first open and stops loading if migration fails. Keep your 3.x mod files and configuration backup, as 4.x worlds cannot be downgraded.
 > [4.0.0 changes and upgrade notes](docs/4.0.0.md#english-release-notes)
 
 Machinera (`mhera`) is the core industrial mod of the Era tech mod ecosystem. Inspired by IndustrialCraft², it adds original mechanics across FE power grids, ore and chemical processing machines, item and fluid pipes, and nuclear reactors.
@@ -69,13 +69,13 @@ Machinera (`mhera`) provides the FE power grid and industrial foundation for the
 | Companion mod | Gameplay and integration | Status |
 | --- | --- | --- |
 | [Monetera (`mnera`)](https://github.com/Alexme9125/Monetera) | Industrial minting, banking, village trade, and a dynamic economy | Basically playable |
-| [Transitera (`trera`)](https://github.com/spectrum527/Transitera) | Electric cargo boats, transport drones, and remote station scheduling | Basically playable |
-| [Cultivera (`cvera`)](https://github.com/spectrum527/Cultivera) | Crop cultivation, automated cooking, and brewing lines with optional Farmer's Delight support | In development |
+| [Transitera (`trera`)](https://github.com/Alexme9125/Transitera) | Electric cargo boats, transport drones, and remote station scheduling | Basically playable |
+| [Cultivera (`cvera`)](https://github.com/Alexme9125/Cultivera) | Crop cultivation, automated cooking, and brewing lines with optional Farmer's Delight support | In development |
 | [Ecolera (`ecera`)](https://github.com/Alexme9125/Ecolera) | High-tier solar panels, wind and water turbines, 3×3×3 multiblock machines, clean fuel gases, and fusion power | Actively maintained |
 | Kinetics Era | Integration with Create | Planned |
-| [Advera (`avera`)](https://github.com/spectrum527/Advera) | Monster mana fluid processing, mold-based gear replication, and optional adventure mod integration | Basically playable |
+| [Advera (`avera`)](https://github.com/Alexme9125/Advera) | Monster mana fluid processing, mold-based gear replication, and optional adventure mod integration | Basically playable |
 | [Computera (`cpera`)](https://github.com/MongolslingoNavy/computera-minecraft-mod) | Programmable computer clusters, terminal scripting, and container network logistics (currently NeoForge 26.1.2) | Basically playable |
-| [Wikiera (`wikiera`)](https://github.com/spectrum527/Wikiera) | Interactive in-game handbook shared across the Era ecosystem | Actively maintained |
+| [Wikiera (`wikiera`)](https://github.com/Alexme9125/Wikiera) | Interactive in-game handbook shared across the Era ecosystem | Actively maintained |
 
 "Basically playable" is an earlier stage than "Actively maintained", meaning balance or certain mechanics are still being adjusted. All Era ecosystem repositories across the `spectrum527`, `Alexme9125`, and `MongolslingoNavy` GitHub accounts are developed and maintained by the same team (Alex9125 / Era Ecosystem).
 
@@ -92,7 +92,7 @@ Machinera is independently developed and maintained by its community and has no 
 
 This project remains open source and non-profit, and release builds are free to download. Pull requests are welcome, and contributors can also apply to collaborate on gameplay, multi-version maintenance, original artwork, documentation, or testing. When reporting a bug, include your Minecraft and loader versions, reproduction steps, and actual results.
 
-[Report an issue](https://github.com/spectrum527/Machinera/issues/new/choose) · [Open a pull request](https://github.com/spectrum527/Machinera/compare) · [Apply to collaborate](https://github.com/spectrum527/Machinera/issues/new?template=co-creation.yml)
+[Report an issue](https://github.com/Alexme9125/Machinera/issues/new/choose) · [Open a pull request](https://github.com/Alexme9125/Machinera/compare) · [Apply to collaborate](https://github.com/Alexme9125/Machinera/issues/new?template=co-creation.yml)
 
 All five targets (Forge 1.19.2, Forge 1.20.1, NeoForge 1.21.1, NeoForge 26.1.2, and NeoForge 26.2) are maintained in one Gradle build on `main`. Run the commands below from the repository root (use `gradlew.bat` on Windows).
 

@@ -30,7 +30,7 @@ def download(url, path):
     subprocess.run(
         ["curl", "--fail", "--silent", "--show-error", "--location", "--proto", "=https",
          "--connect-timeout", "10", "--max-time", "60", "--retry", "2",
-         "--user-agent", "Machinera/CI (github.com/spectrum527/Machinera)",
+         "--user-agent", "Machinera/CI (github.com/Alexme9125/Machinera)",
          "--output", str(path), url],
         check=True,
     )

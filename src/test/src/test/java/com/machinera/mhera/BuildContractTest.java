@@ -165,7 +165,7 @@ class BuildContractTest {
                 assertTrue(text.contains("logoBlur=false"), platform.target());
                 assertNotNull(jar.getJarEntry("logo.png"), platform.target() + ": logo.png");
                 assertTrue(
-                        text.contains("displayURL=\"https://github.com/spectrum527/Machinera\""),
+                        text.contains("displayURL=\"https://github.com/Alexme9125/Machinera\""),
                         platform.target());
                 assertTrue(text.contains("[[dependencies.mhera]]"), platform.target());
                 assertFalse(text.contains("modId=\"ic2\""), platform.target());
