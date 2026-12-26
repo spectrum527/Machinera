@@ -2,6 +2,7 @@ package com.machinera.mhera.gametest;
 
 import com.machinera.mhera.gameplay.IndustrialMachine;
 import com.machinera.mhera.gameplay.PortableGear;
+import com.machinera.mhera.power.FeItems;
 import com.machinera.mhera.power.PortableCharging;
 import com.machinera.mhera.wrenchtest.WrenchHits;
 import java.util.function.BiConsumer;
@@ -142,6 +143,26 @@ final class GearChecks {
         check.accept("nano-saber-switches-on", activeSaber(saber));
         player.gameMode.useItem(player, level, saber, InteractionHand.MAIN_HAND);
         check.accept("nano-saber-switches-off", !activeSaber(saber));
+
+        var quantum = new ItemStack(NativeGameplayFixture.item("quantum_saber"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, quantum);
+        check.accept(
+                "quantum-saber-native-charge",
+                !quantum.isDamageableItem()
+                        && FeItems.capacity(quantum) == 640_000
+                        && FeItems.charge(quantum, 4_000) == 2_000);
+        player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
+        check.accept("quantum-saber-switches-on", activeSaber(quantum));
+        player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
+        check.accept("quantum-saber-switches-off", !activeSaber(quantum));
+        player.gameMode.useItem(player, level, quantum, InteractionHand.MAIN_HAND);
+        check.accept(
+                "quantum-saber-stays-off-after-empty-and-recharge",
+                activeSaber(quantum)
+                        && PortableGear.spend(quantum, 2_000)
+                        && FeItems.stored(quantum) == 0
+                        && FeItems.charge(quantum, 2_000) == 2_000
+                        && !activeSaber(quantum));
     }
 
     private static boolean activeSaber(ItemStack stack) {

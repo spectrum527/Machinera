@@ -26,7 +26,9 @@ final class NativeSaber {
 
     static final class Client {
         static void install(IEventBus bus) {
-            // The item model selects the active blade from the synced component.
+            bus.addListener(
+                    net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent.class,
+                    SaberRenderer::register);
         }
     }
 }

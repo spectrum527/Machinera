@@ -1,0 +1,47 @@
+{
+  "id": "quantum_saber",
+  "category": "tools_weapons",
+  "order": 131,
+  "title": "量子光剑",
+  "summary": "由纳米剑升级的电动武器，攻击速度为每秒 1.6 次。",
+  "icon": "mhera:quantum_saber",
+  "tags": [
+    "量子光剑",
+    "近战武器",
+    "光刃"
+  ],
+  "item_bindings": [
+    "mhera:quantum_saber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "概述",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将§<item;mhera:nano_saber>放在工作台中间，正上方放一个§<item;mhera:lapotron_crystal>，两侧各放一块§<item;mhera:iridium>。安装支持此配方的冒险纪元后，曜铜锭也可用作外壳材料。"
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_saber",
+          "title": "量子光剑合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "使用要点",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "光剑没有耐久度，最多储存 640,000 FE，每刻最多充入 2,000 FE。电量达到 16 FE 后右击可开启光刃，再次右击收起。",
+            "开启时每 16 刻消耗 256 FE，收起后不耗电。白色刃芯和蓝色光晕在暗处仍然可见，不会照亮周围方块。",
+            "剑柄提供 4 点攻击伤害加成。光刃开启且电量足够时，攻击伤害加成提高到 20，每次命中消耗 1,600 FE。"
+          ]
+        }
+      ]
+    }
+  ]
+}

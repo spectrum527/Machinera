@@ -1,0 +1,47 @@
+{
+  "id": "quantum_saber",
+  "category": "tools_weapons",
+  "order": 131,
+  "title": "Quantum Saber",
+  "summary": "A powered upgrade to the Nano Saber with an attack speed of 1.6.",
+  "icon": "mhera:quantum_saber",
+  "tags": [
+    "Quantum Saber",
+    "Melee weapons",
+    "Energy blade"
+  ],
+  "item_bindings": [
+    "mhera:quantum_saber"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place a §<item;mhera:nano_saber> between two §<item;mhera:iridium> with a §<item;mhera:lapotron_crystal> directly above it. Compatible versions of Advera also accept Radiant Copper Ingots for the casing."
+        },
+        {
+          "type": "recipe",
+          "item": "mhera:quantum_saber",
+          "title": "Quantum Saber recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Usage notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Charge the hilt up to 640,000 FE at up to 2,000 FE/t. Right-click with at least 16 FE to ignite the blade. Right-click again to turn it off. The saber has no durability.",
+            "The blade draws 256 FE every 16 ticks while active. Its white core and blue halo stay visible in darkness without lighting nearby blocks.",
+            "The hilt adds 4 attack damage. An active blade with enough charge adds 20 attack damage and consumes 1,600 FE per hit."
+          ]
+        }
+      ]
+    }
+  ]
+}

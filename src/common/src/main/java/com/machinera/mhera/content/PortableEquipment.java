@@ -40,6 +40,8 @@ public enum PortableEquipment {
     QUANTUM_BOOTS("quantum_boots", 40000000, 48000, 4, Kind.ARMOR),
     MINING_LASER("mining_laser", 1200000, 2048, 3, Kind.LASER),
     NANO_SABER("nano_saber", 640000, 2000, 3, Kind.TOOL),
+    QUANTUM_SABER(
+            "quantum_saber", NANO_SABER.capacity, NANO_SABER.rate, NANO_SABER.tier, Kind.TOOL),
     ELECTRIC_TREETAP("electric_treetap", 40000, 400, 1, Kind.TOOL, 1, 200),
     ELECTRIC_WRENCH("electric_wrench", 48000, 1000, 1, Kind.TOOL, 1, 400),
     WIND_METER("wind_meter", 40000, 400, 1, Kind.TOOL, 1, 200),

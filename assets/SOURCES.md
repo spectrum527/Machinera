@@ -3151,3 +3151,7 @@
 | `assets/mhera/era_wiki/entries/en_us/compressed_gas_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
 | `assets/mhera/era_wiki/entries/en_us/high_voltage_electric_jetpack.json` | new | Machinera 项目 | LGPL-3.0-only | 喷气背包飞行与补给说明 | 2026-12-24 |
 | `assets/mhera/textures/gui/jetpack_hud.png` | new | Machinera 项目 | CC BY-SA 4.0 | 原创喷气背包飞行仪表 `tools/art/JetpackHudSprites.java` | 2026-12-24 |
+| `assets/mhera/textures/items/tool/electric/quantum_saber.png` | new | Advera 项目 | CC BY-SA 4.0 | 从冒险纪元迁入的量子光剑粒子贴图，原图 `assets/avera/textures/item/quantum_saber.png` | 2026-12-25 |
+| `assets/mhera/textures/items/tool/electric/quantum_saber_active.png` | new | Advera 项目 | CC BY-SA 4.0 | 从冒险纪元迁入的量子光剑粒子贴图，原图 `assets/avera/textures/item/quantum_saber_active.png` | 2026-12-25 |
+| `assets/mhera/era_wiki/entries/zh_cn/quantum_saber.json` | new | Machinera 项目 | LGPL-3.0-only | 量子光剑合成与充电说明 | 2026-12-25 |
+| `assets/mhera/era_wiki/entries/en_us/quantum_saber.json` | new | Machinera 项目 | LGPL-3.0-only | 量子光剑合成与充电说明 | 2026-12-25 |

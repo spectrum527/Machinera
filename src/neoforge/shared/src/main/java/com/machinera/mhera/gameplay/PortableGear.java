@@ -34,19 +34,21 @@ public final class PortableGear {
     private PortableGear() {}
 
     static void install(DeferredRegister.Items items, IEventBus gameBus) {
+        com.machinera.mhera.platform.NeoForgeVersion.addAlias(
+                items, "avera:quantum_saber", "mhera:quantum_saber");
         for (var device : PortableEquipment.CATALOG) {
             if (device.kind == Kind.ARMOR) continue;
             items.registerItem(
                     device.path,
-                    properties ->
-                            new PoweredItem(
-                                    device,
-                                    device.kind == Kind.TOOL
-                                            ? properties.durability(
-                                                    device == PortableEquipment.NANO_SABER
-                                                            ? 1_561
-                                                            : 250)
-                                            : properties.stacksTo(device.emptyStackSize())));
+                    properties -> {
+                        if (device == PortableEquipment.QUANTUM_SABER)
+                            return new SaberItem(properties);
+                        if (device.kind == Kind.TOOL)
+                            properties.durability(
+                                    device == PortableEquipment.NANO_SABER ? 1561 : 250);
+                        else properties.stacksTo(device.emptyStackSize());
+                        return new PoweredItem(device, properties);
+                    });
         }
         gameBus.addListener(
                 PlayerTickEvent.Post.class,
@@ -321,6 +323,7 @@ public final class PortableGear {
             stack.set(DataComponents.MAX_STACK_SIZE, 1);
         } else {
             stack.remove(IndustrialContent.FE.get());
+            if (type(stack) == PortableEquipment.QUANTUM_SABER) NeoSaber.setActive(stack, false);
             stack.set(DataComponents.MAX_STACK_SIZE, type(stack).emptyStackSize());
         }
     }
@@ -401,7 +404,7 @@ public final class PortableGear {
         return InteractionResult.SUCCESS;
     }
 
-    private static final class PoweredItem extends Item {
+    static class PoweredItem extends Item {
         private final PortableEquipment device;
 
         PoweredItem(PortableEquipment device, Properties properties) {
