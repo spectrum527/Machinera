@@ -502,6 +502,11 @@ if args.logistics:
     R['compressed_gas_jetpack'] = (['ICI', 'TFT', 'R R'], {
         'I': mod('iron_casing'), 'C': mod('circuit'), 'T': mod('tin_casing'),
         'F': mod('fluid_cell'), 'R': mod('rubber')}, 1)
+    # Add-ons can supply more casing materials without registering a second saber.
+    data(('tags/items/' if forge else 'tags/item/') + 'quantum_saber_casings',
+         {'replace': False, 'values': ['mhera:iridium']})
+    R['quantum_saber'] = ([' C ', 'ISI'], {
+        'C': mod('lapotron_crystal'), 'S': mod('nano_saber'), 'I': '#mhera:quantum_saber_casings'}, 1)
     R['high_voltage_electric_jetpack'] = (['AEA', 'AJA'], {
         'A': mod('alloy'), 'E': mod('energy_crystal'), 'J': mod('electric_jetpack')}, 1)
     R['lead_acid_battery'] = (['PCP', 'BSB', 'PRP'], {

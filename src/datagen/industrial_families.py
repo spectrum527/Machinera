@@ -17,6 +17,46 @@ INVERTED_BUCKET_DISPLAY = {
 }
 
 
+def quantum_saber_models(path, modern, write, checked, model):
+    active = path+"_active"
+    # Local +Y follows the blade. Mirror both hand rotations around the same grip.
+    display = {
+        f"{view}_{hand}hand": {"rotation": [0, -90 * side, angle * side],
+                              "translation": translation, "scale": [scale] * 3}
+        for hand, side in (("right", 1), ("left", -1))
+        for view, angle, translation, scale in (
+            ("firstperson", -17, [-0.4, 4.8, -0.55], 0.65),
+            ("thirdperson", -18, [0, 5.4, 2.85], 0.96),
+        )
+    }
+    display.update({
+        "ground": {"rotation": [0, 0, -75], "translation": [0, 3, 0], "scale": [0.55] * 3},
+        "fixed": {"rotation": [0, 0, -45], "scale": [0.76] * 3},
+        "head": {"translation": [0, 13, 0], "scale": [0.7] * 3},
+    })
+    def saber_model(lit):
+        icon = active if lit else path
+        gui = {"rotation": [0, 0, -45], "translation": [-1, -1, 0] if lit else [6, 6, 0],
+               "scale": [0.83 if lit else 1.36] * 3}
+        result = {"textures": {"particle": checked(f"items/tool/electric/{icon}")}, "display": {**display, "gui": gui}}
+        if not modern:
+            result["parent"] = "builtin/entity"
+        return result
+
+    base = saber_model(False)
+    model(f"item/{active}", saber_model(True))
+    if modern:
+        def special(icon):
+            return {"type": "minecraft:special", "base": f"mhera:item/{icon}",
+                    "model": {"type": "mhera:quantum_saber"}}
+        definition = {"type": "minecraft:condition", "property": "minecraft:has_component",
+                      "component": "mhera:saber_active", "on_true": special(active), "on_false": special(path)}
+        write("assets/mhera/items/" + path, {"model": definition})
+    else:
+        base["overrides"] = [{"predicate": {"mhera:saber_active": 1}, "model": f"mhera:item/{active}"}]
+    model("item/" + path, base)
+
+
 def sprite_model(name, texture, handheld):
     parent = "minecraft:item/handheld" if handheld else "minecraft:item/generated"
     result = {"parent": parent, "textures": {"layer0": texture}}
@@ -171,6 +211,9 @@ def generate(repo, out, target, write):
 
     for name, entry in items.items():
         if entry.get("customModel"):
+            continue
+        if name == "quantum_saber":
+            quantum_saber_models(name, modern, write, checked, model)
             continue
         sprite = entry.get("texture")
         if not sprite:

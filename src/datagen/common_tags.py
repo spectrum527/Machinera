@@ -8,7 +8,7 @@ _DYE_COLORS = (
 )
 
 _AUX_ITEM_MODELS = frozenset({
-    "re_battery_1", "re_battery_2", "re_battery_3", "re_battery_4", "nano_saber_active",
+    "re_battery_1", "re_battery_2", "re_battery_3", "re_battery_4", "nano_saber_active", "quantum_saber_active",
     "quantum_helmet_charged", "quantum_chestplate_charged", "quantum_leggings_charged", "quantum_boots_charged",
 })
 
@@ -597,7 +597,7 @@ def generate(repo, out, forge, modern, write):
     axes = ["mhera:bronze_axe", "mhera:chainsaw"]
     shovels = ["mhera:bronze_shovel"]
     hoes = ["mhera:bronze_hoe"]
-    swords = ["mhera:bronze_sword", "mhera:nano_saber"]
+    swords = ["mhera:bronze_sword", "mhera:nano_saber", "mhera:quantum_saber"]
     wrenches = ["mhera:wrench", "mhera:electric_wrench"]
     other_tools = [
         "mhera:mining_laser", "mhera:forge_hammer", "mhera:cutter", "mhera:crowbar",

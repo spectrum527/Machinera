@@ -2,6 +2,7 @@ package com.machinera.mhera.gameplay;
 
 import com.machinera.mhera.audio.SaberAudio;
 import com.machinera.mhera.content.PortableEquipment;
+import com.machinera.mhera.equipment.QuantumSaber;
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
@@ -22,9 +23,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Powered saber transitions, charge use and standard game combat attributes. */
 final class NeoSaber {
-    private static final int SWING = 1_600;
-    private static final int IDLE = 256;
-    private static final int START_THRESHOLD = 16;
     private static Supplier<DataComponentType<Boolean>> state;
 
     private NeoSaber() {}
@@ -34,6 +32,13 @@ final class NeoSaber {
             IEventBus gameBus,
             DeferredRegister<DataComponentType<?>> components,
             Dist side) {
+        com.machinera.mhera.platform.NeoForgeVersion.addAlias(
+                components, "avera:saber_active", "mhera:saber_active");
+        com.machinera.mhera.platform.NeoForgeVersion.addAlias(
+                components, "avera:saber_fe", "mhera:fe");
+        gameBus.addListener(
+                net.neoforged.neoforge.event.entity.player.ItemTooltipEvent.class,
+                event -> QuantumSaber.tooltip(event.getItemStack(), event.getToolTip()));
         state =
                 components.register(
                         "saber_active",
@@ -63,20 +68,26 @@ final class NeoSaber {
         if (side == Dist.CLIENT) NativeSaber.Client.install(modBus);
     }
 
+    static void setActive(ItemStack stack, boolean enabled) {
+        if (enabled) stack.set(state.get(), true);
+        else stack.remove(state.get());
+    }
+
     static boolean active(ItemStack stack) {
-        return PortableGear.type(stack) == PortableEquipment.NANO_SABER
+        var type = PortableGear.type(stack);
+        return (type == PortableEquipment.NANO_SABER || type == PortableEquipment.QUANTUM_SABER)
                 && stack.getOrDefault(state.get(), false);
     }
 
     private static boolean poweredStrike(ItemStack stack) {
-        return active(stack) && PortableGear.stored(stack) >= SWING;
+        return active(stack) && PortableGear.stored(stack) >= QuantumSaber.HIT_FE;
     }
 
     static void use(PlayerInteractEvent.RightClickItem event) {
         var stack = event.getItemStack();
         if (!active(stack)
                 && !event.getEntity().isCreative()
-                && PortableGear.stored(stack) < START_THRESHOLD) return;
+                && PortableGear.stored(stack) < QuantumSaber.START_FE) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) return;
@@ -89,9 +100,9 @@ final class NeoSaber {
 
     static void tick(ServerPlayer player, ItemStack stack) {
         if (!player.isCreative()
-                && player.level().getGameTime() % 16 == 0
+                && player.level().getGameTime() % QuantumSaber.IDLE_TICKS == 0
                 && active(stack)
-                && !PortableGear.spend(stack, IDLE)) {
+                && !PortableGear.spend(stack, QuantumSaber.IDLE_FE)) {
             stack.remove(state.get());
         }
     }
@@ -101,8 +112,16 @@ final class NeoSaber {
         if (!source.is(DamageTypes.PLAYER_ATTACK)
                 || !(source.getEntity() instanceof ServerPlayer player)) return;
         var stack = player.getMainHandItem();
+        if (stack.getItem() instanceof QuantumSaber) {
+            if (event.getAmount() > 0
+                    && source.getDirectEntity() == player
+                    && active(stack)
+                    && !player.isCreative()
+                    && !PortableGear.spend(stack, QuantumSaber.HIT_FE)) setActive(stack, false);
+            return;
+        }
         if (!poweredStrike(stack)) return;
-        if (!player.isCreative() && !PortableGear.spend(stack, SWING)) {
+        if (!player.isCreative() && !PortableGear.spend(stack, QuantumSaber.HIT_FE)) {
             stack.remove(state.get());
             return;
         }

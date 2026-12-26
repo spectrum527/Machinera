@@ -72,19 +72,16 @@ public final class ForgeGear {
             if (entry != PortableEquipment.RE_BATTERY && entry.kind != Kind.ARMOR) {
                 ITEMS.register(
                         entry.path,
-                        () ->
-                                new PoweredItem(
-                                        entry,
-                                        entry.kind == Kind.TOOL
-                                                ? ForgeContent.itemProperties(entry.path)
-                                                        .durability(
-                                                                entry
-                                                                                == PortableEquipment
-                                                                                        .NANO_SABER
-                                                                        ? 1_561
-                                                                        : 250)
-                                                : ForgeContent.itemProperties(entry.path)
-                                                        .stacksTo(entry.emptyStackSize())));
+                        () -> {
+                            var properties = ForgeContent.itemProperties(entry.path);
+                            if (entry == PortableEquipment.QUANTUM_SABER)
+                                return new SaberItem(properties);
+                            if (entry.kind == Kind.TOOL)
+                                properties.durability(
+                                        entry == PortableEquipment.NANO_SABER ? 1561 : 250);
+                            else properties.stacksTo(entry.emptyStackSize());
+                            return new PoweredItem(entry, properties);
+                        });
             }
         }
         var bronze =
@@ -436,7 +433,10 @@ public final class ForgeGear {
             return;
         }
         if (amount > 0) stack.getOrCreateTag().putLong(ENERGY, (long) amount);
-        else stack.removeTagKey(ENERGY);
+        else {
+            stack.removeTagKey(ENERGY);
+            if (type(stack) == PortableEquipment.QUANTUM_SABER) ForgeSaber.setActive(stack, false);
+        }
     }
 
     /** Restores a transferred portable item's original charge. */

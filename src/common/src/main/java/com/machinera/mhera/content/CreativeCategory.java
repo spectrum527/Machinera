@@ -75,7 +75,7 @@ public enum CreativeCategory {
             "forge_hammer",
             """
             treetap rubber_bark_blade forge_hammer cutter wrench electric_wrench meter wind_meter cropnalyzer scanner
-            advanced_scanner drill diamond_drill iridium_drill chainsaw mining_laser nano_saber
+            advanced_scanner drill diamond_drill iridium_drill chainsaw mining_laser nano_saber quantum_saber
             bronze_helmet bronze_chestplate bronze_leggings bronze_boots nano_helmet nano_chestplate
             nano_leggings nano_boots quantum_helmet quantum_chestplate quantum_leggings quantum_boots
             advanced_batpack alloy_chestplate batpack black_painter blue_painter bronze_axe bronze_hoe

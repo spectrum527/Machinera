@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GENERATOR = ROOT / "src/datagen/generate_resources.py"
 TARGETS = ("forge-1.19.2", "forge-1.20.1", "neoforge-1.21.1", "neoforge-26.1.2", "neoforge-26.2")
 AUX_ITEM_MODELS = frozenset({
-    "re_battery_1", "re_battery_2", "re_battery_3", "re_battery_4", "nano_saber_active",
+    "re_battery_1", "re_battery_2", "re_battery_3", "re_battery_4", "nano_saber_active", "quantum_saber_active",
     "quantum_helmet_charged", "quantum_chestplate_charged", "quantum_leggings_charged", "quantum_boots_charged",
 })
 DUAL_INTEROP_FLUIDS = frozenset({"steam", "superheated_steam", "biogas", "creosote", "ethanol"})
@@ -213,6 +213,48 @@ class CommonTagsAndRecipesTest(unittest.TestCase):
                         path = out / rel_path
                         self.assertTrue(path.is_file(), f"Missing {rel_path} for {target}")
                         return json.loads(path.read_text(encoding="utf-8"))
+
+                    # The base mod supplies both the recipe and the renderer without Advera.
+                    saber = read_json(f"data/mhera/{recipe_dir}/quantum_saber.json")
+                    self.assertEqual(saber["pattern"], [" C ", "ISI"])
+                    self.assertEqual({k: _ingredient_value(v) for k, v in saber["key"].items()}, {
+                        "C": "mhera:lapotron_crystal", "S": "mhera:nano_saber",
+                        "I": "#mhera:quantum_saber_casings",
+                    })
+                    casings = read_json(f"data/mhera/tags/{item_dir}/quantum_saber_casings.json")
+                    self.assertEqual(casings["values"], ["mhera:iridium"])
+                    swords = read_json(f"data/minecraft/tags/{item_dir}/swords.json")
+                    self.assertIn("mhera:quantum_saber", swords["values"])
+                    if forge:
+                        forge_swords = read_json("data/forge/tags/items/tools/swords.json")
+                        self.assertIn("mhera:quantum_saber", forge_swords["values"])
+                    off = read_json("assets/mhera/models/item/quantum_saber.json")
+                    on = read_json("assets/mhera/models/item/quantum_saber_active.json")
+                    for model, suffix in ((off, ""), (on, "_active")):
+                        self.assertEqual(model["textures"]["particle"],
+                                         f"mhera:items/tool/electric/quantum_saber{suffix}")
+                    for view in ("firstperson", "thirdperson"):
+                        for side in ("left", "right"):
+                            key = f"{view}_{side}hand"
+                            self.assertEqual(off["display"][key], on["display"][key])
+                        right = off["display"][view + "_righthand"]
+                        x, y, z = right["rotation"]
+                        self.assertEqual(off["display"][view + "_lefthand"],
+                                         {**right, "rotation": [x, -y, -z]})
+                    if modern:
+                        switch = read_json("assets/mhera/items/quantum_saber.json")["model"]
+                        self.assertEqual(switch["type"], "minecraft:condition")
+                        self.assertEqual(switch["property"], "minecraft:has_component")
+                        self.assertEqual(switch["component"], "mhera:saber_active")
+                        for state, suffix in (("on_true", "_active"), ("on_false", "")):
+                            self.assertEqual(switch[state]["type"], "minecraft:special")
+                            self.assertEqual(switch[state]["model"]["type"], "mhera:quantum_saber")
+                            self.assertEqual(switch[state]["base"], f"mhera:item/quantum_saber{suffix}")
+                    else:
+                        self.assertEqual(off["parent"], "builtin/entity")
+                        self.assertEqual(on["parent"], "builtin/entity")
+                        self.assertEqual(off["overrides"], [{"predicate": {"mhera:saber_active": 1},
+                                                            "model": "mhera:item/quantum_saber_active"}])
 
                     # Shears loot table + crop_harvester recipe
                     leaves_loot = read_json(f"data/mhera/{loot_dir}/blocks/rubber_leaves.json")
